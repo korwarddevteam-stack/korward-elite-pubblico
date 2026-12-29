@@ -42781,6 +42781,8 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
           if(q.m&&q.la>-1.5&&q.t<2){q.t+=aDt;q.la=window.__CPM_OST2082?Math.max(0.6,q.la-2*aDt):q.la-2*aDt;q.m.position.x=hero.position.x+ux*L*_q5-uz*q.la;q.m.position.z=hero.position.z+uz*L*_q5+ux*q.la;_q06=[q,ux,uz];}}
         if(!_on1806){for(let i=0;i<_players.length;i++){const m=_players[i]&&_players[i].mesh;if(m)m._l1806=null;}}else for(let i=0;i<_players.length;i++){const m=_players[i]&&_players[i].mesh;if(!m||m===hero||(all[i]&&all[i].gk)||(sr.current._o1800&&sr.current._o1800.c78&&sr.current._o1800.c78.m===m)/* [giro 1978] l'avversario del contrasto sta dov'e' */)continue;
           if((m._slot2112!=null||m._g2676===1)&&Math.hypot(m.position.x-hero.position.x,m.position.z-hero.position.z)<1.6)continue;/* chi abbraccia sta al suo posto: ci pensa la camera (giro 656). Chi arriva ad abbracciarlo ci gira attorno */
+          /* [giro 3721] e chi sta andando a raccogliere il pallone libero ci arriva: col pallone dentro il corridoio la spinta lo teneva fermo a un passo (1,2-1,3 u) fino alla fine (seme 595 hl 3, a macchina carica) */
+          const _pr21=sr.current._pkCol415;if(_pr21&&_pr21.m===m&&_pr21.k===P.hlSitKey&&!sr.current._on1700&&!sr.current._c1263&&Math.hypot(m.position.x-camera.position.x,m.position.z-camera.position.z)>2.5&&!(typeof window!=='undefined'&&window.__CPM_NO_G3721)){m._l1806=null;continue;}
           _via1806(m);}
         /* [giro 2083 PO-2310, rosso __CPM_NO_G2083, guardiano vista-compagno-2083] anche negli stacchi sul compagno (cross 1281, tiro 1807) nessuno a ridosso dell'obiettivo. MISURATO su 15 azioni riuscite: in 4
            un giocatore riempiva il quadro a 3,3-4,5 u dalla camera (gi102 per meta' dello stacco). Chi non c'entra (non eroe, non chi riceve, non portiere, non a un passo dal pallone) resta fuori dal cono dell'immagine
@@ -51938,6 +51940,17 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
             A._sx96-=ux*g*kA;A._sz96-=uz*g*kA;B._sx96+=ux*g*kB;B._sz96+=uz*g*kB;mv++;}
           if(!mv)break;}
         if(_cop3214)for(const [A,B] of _cop3214){const dx=B._sx96-A._sx96,dz=B._sz96-A._sz96;(A._v3214||(A._v3214=new Map())).set(B,{a:Math.atan2(dx,dz),d:Math.hypot(dx,dz),f:sr.current._n798,k:P.hlSitKey});}
+        /* [giro 3721 PO-3948, rosso __CPM_NO_G3721, guardiano secondo-dietro-3721] IL SECONDO DIFENSORE RESTA UN PASSO DIETRO FINCHE' IL TIRO NON PARTE. MISURATO (partita vera, seme 595 hl 3, «Conduci palla al piede e tira»):
+           due avversari inseguivano l'eroe; mentre lui caricava il tiro il secondo girava intorno a tutti e due a meno di un metro, passando dentro il compagno (0,6 u) e coprendo il calcio. Ora il piu' arretrato dei due corre un paio di metri
+           dietro all'eroe e frena con lui; a pallone partito torna libero. Chi mura e l'esito non cambiano. */
+        {const S1=sr.current;let D1=S1._s3721;const _k1=P&&P.hlSitKey;if(D1&&(D1.k!==_k1||!isResult))D1=S1._s3721=null;
+          if(isResult&&hero&&!P.hlDef&&P.hlType==='shot'&&P.hlVariant!=='shot_volley'&&!P.hlSetPiece&&!P.ceremony&&!P.shootout&&!(typeof window!=='undefined'&&window.__CPM_NO_G3721)){
+            if(!D1)D1=S1._s3721={k:_k1,m:null,r:null,fin:false};
+            if(!D1.fin&&((ballArcActive&&ballArcT>0.2)||celebT>=0)){D1.fin=true;if(D1.m&&D1.m._rea42===D1.r){if(P.hlOutcomeKind==='blocked'&&!(celebT>=0)){D1.r.x=clamp(hero.position.x-3,-47,45);D1.r.z=clamp(hero.position.z-(ball.position.z<hero.position.z?-1:1)*1.6,-32,32);}else D1.m._rea42=null;}}/* tiro murato: il pallone e' ancora li', resta dietro dal lato libero invece di attraversare la mischia */
+            if(!D1.fin&&!D1.m&&Math.hypot(ball.position.x-hero.position.x,ball.position.z-hero.position.z)<2.2){const L=[];S1.players.forEach((pp,i)=>{const a=(P.allPlayers||[])[i],m=pp&&pp.mesh;if(!a||a.team!=='away'||a.gk||!m||m.visible===false)return;const d=Math.hypot(m.position.x-hero.position.x,m.position.z-hero.position.z);if(d<2.6)L.push(m);});
+              if(L.length>1){L.sort((a,b)=>a.position.x-b.position.x);const m=L[0];if(m.position.x<hero.position.x-0.5&&!(m._rea42&&m._rea42.k===_k1)){D1.m=m;D1.sg=m.position.z<hero.position.z?-1:1;D1.r=m._rea42={k:_k1,g49:1,g70:1,x:0,z:0};}}}
+            if(D1.m&&D1.m._rea42===D1.r){const m=D1.m,r=D1.r;if(!D1.fin){r.x=clamp(hero.position.x-2.3,-47,45);r.z=clamp(hero.position.z+D1.sg*0.6,-32,32);}m._ctx=r.x;m._ctz=r.z;
+              const x=r.x-m.position.x,z=r.z-m.position.z,l=Math.hypot(x,z)||1,v=((m._vx||0)*x+(m._vz||0)*z)/l;if(v<0&&l>0.2){const f=v*(1-Math.exp(-aDt*9));m._vx-=x/l*f;m._vz-=z/l*f;}}}}
         /* [giro 2849 PO-3076, rosso __CPM_NO_G2849, guardiano corsia-tiro-2849] I COMPAGNI LIBERANO LA CORSIA DEL TIRO. VISTO (semi 834 h2, 832 h4): un compagno senza compiti
            restava fermo a un passo dall'eroe, spalla a spalla e in mezzo fra lui e la porta, mentre lui calciava. Fino al pallone partito chi sta davanti all'eroe a meno di 2 u
            dalla linea verso la porta (e fino a 9 u da lui) si sposta correndo a 3,4 u da quella linea, dal lato dove si trova. Chi ha un compito nella scena non si tocca. */
