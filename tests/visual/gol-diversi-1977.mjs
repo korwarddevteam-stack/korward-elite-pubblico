@@ -2,6 +2,7 @@
 // esultanza a braccia alzate: camera DISEGNATA da 1,2 s dopo l'inizio dell'esultanza.
 // Verde: riprese 0,1,2,3,0 nell'ordine; 1 = camera bassa (fine <= 0,75 u); 2 = arretra (altezza dell'eroe che scende di almeno il 15%); 3 = gira attorno (almeno 0,45 rad);
 //        l'eroe sempre leggibile e intero (altezza fra 0,28 e 0,75 in ogni fotogramma) e al centro.
+// [giro 3301] Si misura da 1,35 s (prima 1,2): a 1,2 la camera sta ancora arrivando sull eroe (gi72: altezza 0,26 a 1,0 s, 0,30 a 1,06, poi sale).
 // Rosso (__CPM_NO_G1977): una ripresa sola, mai bassa e mai che arretra. (Il rientro dopo lo stacco nero, altezza sotto 0,28, oggi e' coperto da un'altra regola: 0,280-0,345 anche nel rosso.)
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -13,7 +14,7 @@ const film = rosso => new Promise(ok => {
   const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: ['ignore', 'ignore', 'inherit'], env: { ...process.env, CPM_OUT: d, CPM_GI: GI.join(','), CPM_ESITO: 'success', CPM_TOD: 'night',
     CPM_OGNI: 0, CPM_SEC: 6.5, CPM_CEL: 'arms_up', CPM_HEAT: 0, CPM_W: 384, CPM_H: 758, CPM_ARRAY: '__CPM_G1700W', CPM_FLAGS: rosso ? '__CPM_NO_G1977' : '' } });
   p.on('exit', () => { let W = []; try { W = JSON.parse(fs.readFileSync(d + '/array.json')); } catch (e) {} fs.rmSync(d, { recursive: true, force: true });
-    const S = {}; for (const q of W) if (q.t >= 1.2 && q.z && q.v != null) (S[q.sk] = S[q.sk] || []).push(q);
+    const S = {}; for (const q of W) if (q.t >= 1.35 && q.z && q.v != null) (S[q.sk] = S[q.sk] || []).push(q);
     ok(Object.values(S).map(f => { const u = f[f.length - 1], h = f.map(q => q.h); let giro = 0; for (const q of f) giro = Math.max(giro, d5(u.az - q.az));
       return { n: f.length, v: u.v, cy: u.cy, min: Math.min(...h), max: Math.max(...h), cala: 1 - u.h / Math.max(...h), giro, x: Math.max(...f.map(q => Math.abs(q.x))) }; })); });
 });

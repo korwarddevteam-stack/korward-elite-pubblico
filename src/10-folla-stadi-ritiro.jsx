@@ -445,11 +445,43 @@ const STADIUM_LG_TPL={
 let EVO2567=null;
 function no2567(){try{return typeof window!=="undefined"&&!!window.__CPM_NO_G2567;}catch(_e){return false;}}
 function ricordaEvo2567(p){const e=p&&p.clubEvo,c=p&&p.club;EVO2567=(e&&c&&!c.isU18&&(p.proStatus||"u18")==="pro"&&e.stadiumTier>0&&e.clubId===(c.id||c.n)&&!no2567())?{id:e.clubId,t:e.stadiumTier}:null;return EVO2567;}
+/* [giro 3528 PO-3755 — Antonio 28/12 «È corretto lo stadio?», scheda «Tutti i 31 grandi club, adesso»] LO STADIO DEI GRANDI CLUB SEGUE QUELLO VERO.
+   MISURATO: forma e capienza uscivano dall'hash dell'id. Dei 31 club sopra i 48.000 posti, 17 avevano una curva scoperta estratta a sorte e 8 una
+   capienza lontana dal vero piu' del 20%. Qui: posti, modello, angoli, copertura (full = tutti i lati, west = solo tribuna principale, none = nessuna)
+   e tinta (tinta1239). `da` = impianto condiviso: i due club ricevono la stessa identica scheda. Fonti in docs/sviluppo/RAPPORTO-giro3528.md.
+   La capienza e' la BASE: promozioni e ampliamenti del club ci si sommano sopra come prima. Primavera e Nazionali escluse. Rosso __CPM_NO_G3528. */
+const STADI_VERI_3528={
+  juve:{cap:41507,tpl:"moderno_it",corner:"closed",roof:"full",tinta:1},
+  inter:{cap:75817,tpl:"storico_it",corner:"closed",roof:"full",tinta:2,da:"meazza"},milan:{cap:75817,tpl:"storico_it",corner:"closed",roof:"full",tinta:2,da:"meazza"},
+  napoli:{cap:54732,tpl:"storico_it",corner:"closed",roof:"full",tinta:0},
+  roma:{cap:70634,tpl:"storico_it",corner:"closed",roof:"full",tinta:1,da:"olimpico"},lazio:{cap:70634,tpl:"storico_it",corner:"closed",roof:"full",tinta:1,da:"olimpico"},
+  mcy:{cap:61470,tpl:"moderno_it",corner:"closed",roof:"full",tinta:1},liv:{cap:61276,tpl:"inglese",corner:"open",roof:"full",tinta:0},
+  ars:{cap:60704,tpl:"arena",corner:"closed",roof:"full",tinta:1},che:{cap:40173,tpl:"inglese",corner:"open",roof:"full",tinta:3},
+  mun:{cap:74244,tpl:"inglese",corner:"closed",roof:"full",tinta:4},tot:{cap:62850,tpl:"tedesco",corner:"closed",roof:"full",tinta:1},
+  new:{cap:52264,tpl:"inglese",corner:"closed",roof:"full",tinta:1,bassa:"est"},whu:{cap:62500,tpl:"olandese",corner:"closed",roof:"full",tinta:1},
+  rma:{cap:83186,tpl:"arena",corner:"closed",roof:"full",tinta:4},bar:{cap:62652,tpl:"spagnolo",corner:"closed",roof:"none",tinta:2},
+  atm:{cap:70813,tpl:"arena",corner:"closed",roof:"full",tinta:1},sev:{cap:42714,tpl:"spagnolo",corner:"closed",roof:"west",tinta:2},
+  val:{cap:49430,tpl:"spagnolo",corner:"closed",roof:"west",tinta:2},
+  bay:{cap:75024,tpl:"arena",corner:"closed",roof:"full",tinta:1,sedili:1},bvb:{cap:81365,tpl:"tedesco",corner:"closed",roof:"full",tinta:4},
+  bsc:{cap:74475,tpl:"storico_it",corner:"closed",roof:"full",tinta:2,sedili:0},
+  psg:{cap:47929,tpl:"francese",corner:"closed",roof:"full",tinta:2},marse:{cap:67394,tpl:"moderno_it",corner:"closed",roof:"full",tinta:1},
+  ben:{cap:68100,tpl:"spagnolo",corner:"closed",roof:"full",tinta:1},por:{cap:50033,tpl:"moderno_it",corner:"closed",roof:"full",tinta:1},
+  spo:{cap:50095,tpl:"olandese",corner:"closed",roof:"full",tinta:0},
+  ajax:{cap:55865,tpl:"arena",corner:"closed",roof:"full",tinta:4},feye:{cap:51117,tpl:"olandese",corner:"closed",roof:"full",tinta:4},
+  gal:{cap:52280,tpl:"moderno_it",corner:"closed",roof:"full",tinta:4},fenk:{cap:50530,tpl:"olandese",corner:"closed",roof:"full",tinta:1},
+  bes:{cap:42590,tpl:"moderno_it",corner:"closed",roof:"full",tinta:0},
+  /* [giro 3528, seguito — Antonio 28/12 «lo stadio arechi di Salerno, fallo please»] quattro tribune di cemento scoperte e staccate, senza raccordi negli angoli,
+     vicine al campo (nessuna pista), due anelli con quello alto molto piu' grande. E' l'impianto del 1990, non quello dei lavori iniziati nel 2026. */
+  sal:{cap:37180,tpl:"storico_it",corner:"open",roof:"none",tinta:2,dist:0.95,altoGrande:1},
+};
+function stadioVero3528(club){if(!club||club.isU18||/Primavera|Provini|Nazionale/.test(club.lg||"")||(typeof window!=='undefined'&&window.__CPM_NO_G3528))return null;
+  return Object.prototype.hasOwnProperty.call(STADI_VERI_3528,club.id)?STADI_VERI_3528[club.id]:null;}
 function stadiumConfigFor(club,evo){
   evo=evo||{};
   if(EVO2567&&evo.stadiumTier==null&&club&&!club.isU18&&!/Primavera|Provini/.test(club.lg||"")&&(club.id||club.n)===EVO2567.id)evo={...evo,stadiumTier:EVO2567.t};/* [giro 2567] */
   const isU18=!!(club&&club.isU18)||!!(club&&club.lg&&/Primavera|Provini/.test(club.lg));
-  const h=Math.abs(hashStr(String((club&&(club.id||club.n))||"club")+"|stadio"));
+  const vero=stadioVero3528(club);/* [giro 3528] */
+  const h=Math.abs(hashStr(String((vero&&vero.da)||(club&&(club.id||club.n))||"club")+"|stadio"));
   const p=clamp(((club&&(club.p||club.prestige))||60)+(evo.prestigeShift||0),30,99);
   const lg=(club&&club.lg)||"";
   let tplId=isU18?"provincia":(lg==="Nazionale"?"moderno_it":(STADIUM_LG_TPL[lg]||["comunale","storico_it"])[h%((STADIUM_LG_TPL[lg]||["comunale","storico_it"]).length)]);
@@ -459,6 +491,7 @@ function stadiumConfigFor(club,evo){
   //   affluenza (a.capacity) → coerenti. p include già evo.prestigeShift (passato a profileCapacity come override).
   const _prof=clubProfile(club);
   let capacity=Math.round(profileCapacity(_prof,p)*(0.94+((h>>>3)%13)/100)/500)*500;// jitter ±6% deterministico per club
+  if(vero)capacity=vero.cap;
   if(isU18)capacity=Math.min(capacity,3000);
   else if(lg!=="Nazionale")capacity=Math.max(capacity,9000);// pavimento PIAZZA: nessun club professionistico sotto ~9k (coerente col floor di computeCrowdContext)
   if(lg==="Nazionale")capacity=Math.max(capacity,62000);
@@ -475,6 +508,7 @@ function stadiumConfigFor(club,evo){
     if(capacity<12000&&(STADIUM_TEMPLATES[tplId].megaCurva||STADIUM_TEMPLATES[tplId].rings>=3))tplId="comunale";
   }
   {const _k46=stadiumKind46(h,lg,capacity,p,isU18);if(_k46&&STADIUM_TEMPLATES[_k46])tplId=_k46;}/* [giro 46 PO-071 fase 3] */
+  if(vero)tplId=vero.tpl;
   const tpl=STADIUM_TEMPLATES[tplId]||STADIUM_TEMPLATES.comunale;
   const modernity=clamp((tpl.mod||0.4)+(p-60)/160+(((h>>>7)%20)-10)/100+((evo.trophiesRecent||0)>0?0.08:0),0.05,1);
   // [5.89.0 S3] ATMOSFERA per club: fattore di intensità del tifo (0.8–1.2) da hash + template "caldi"
@@ -492,6 +526,8 @@ function stadiumConfigFor(club,evo){
     fence:tpl.fence,standH:tpl.standH*_jH,dist:tpl.dist*_jD,roofTone:_roofTone,wallTone:_wallTone,megaCurva:!!tpl.megaCurva,asym:!!tpl.asym,
     screens:p>82?2:1,ledBoards:modernity>0.55,seatCol:(club&&club.c)||"#8a8a92",seatCol2:(club&&club.c2)||"#3a3a44",seatScheme:isU18?0:((h>>>27)%4),tinta1239:isU18?0:(Math.abs(hashStr(String((club&&(club.id||club.n))||'c')+'|tinta1239'))%5),/* [giro 1239 parte 3] colori dei seggiolini */
     style:(typeof getStadiumStyle==="function")?getStadiumStyle(club):0,kind:tpl.kind||null};
+  if(vero){cfg.vero=true;cfg.corner=vero.corner;cfg.roof=vero.roof;cfg.tinta1239=vero.tinta;cfg.bassa=vero.bassa||null;if(vero.dist)cfg.dist=vero.dist;if(vero.altoGrande)cfg.altoGrande=1;if(vero.sedili!=null)cfg.seatScheme=vero.sedili;
+    if(vero.da){cfg.style=getStadiumStyle({id:vero.da,n:vero.da});cfg.seatScheme=0;}/* impianto condiviso: niente che dipenda da quale dei due club ospita */}
   return (club&&club.stadium)?{...cfg,...club.stadium}:cfg;
 }
 if(typeof window!=='undefined')window.stadiumConfigFor=stadiumConfigFor;// esposto per i test analitici

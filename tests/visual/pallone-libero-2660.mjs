@@ -45,10 +45,12 @@ async function scena(g, nome, ...accesi) {
 }
 const LAV = [['A1', 88, 'Leo'], ['A2', 88, 'Marco'], ['Ar', 88, 'Leo', '__CPM_NO_G2660'], ['B', 3, 'Id'], ['Br', 3, 'Id', '__CPM_NO_G2661'], ['C', 3, 'Id', '__CPM_K62'], ['Cr', 3, 'Id', '__CPM_NO_G2662', '__CPM_K62']], R = {}, coda = LAV.slice();
 await Promise.all([0, 1].map(async () => { while (coda.length) { const [k, g, n, ros, anche] = coda.shift(); /* gi88 a volte e' un tuffo (dipende da quanto lontano gli arriva): si ripete, al piu' 3 volte, finche' respinge col corpo; dichiarato nel conto */
-  for (let i = 0; i < 3 && !(R[k] && (g !== 88 || R[k].corpo)); i++) { const x = await scena(g, n, ros, anche); if (x) { x.prove = i + 1; R[k] = x; } if (x && g !== 88) break; } console.log(k, 'gi' + g, n, ros || 'verde', JSON.stringify(R[k])); } }));
+  /* [giro 3365] ripetendo con lo stesso nome usciva tre volte lo stesso tuffo: a ogni ripetizione cambia il nome (al piu' 7); e una scena A in cui sul pallone va un compagno (il portiere giustamente lo lascia, lo misura respinta-1686) o C in cui nessuno va sul pallone si rifa' (al piu' 3) */
+  const NOMI = g === 88 ? [n, 'Leo', 'Marco', 'Ugo', 'Ezio', 'Dario', 'Elio'].filter((q, i, a) => a.indexOf(q) === i) : [n, n, n], buona = q => q && (g === 88 ? q.corpo && (k === 'Ar' || !q.giro) : k[0] !== 'C' || q.giro);
+  for (let i = 0; i < NOMI.length && !buona(R[k]); i++) { const x = await scena(g, NOMI[i], ros, anche); if (x) { x.prove = i + 1; R[k] = x; } } console.log(k, 'gi' + g, n, ros || 'verde', JSON.stringify(R[k])); } }));
 await b.close().catch(() => {}); srv.close();
 const no = [];
-for (const [k] of LAV) if (!R[k] || (k[0] === 'A' && !R[k].corpo)) no.push(`${k} non giudicata`);
+for (const [k] of LAV) if (!R[k] || (k[0] === 'A' && (!R[k].corpo || (k !== 'Ar' && R[k].giro))/* col 2660 spento il portiere non raccoglie mai e quindi sul pallone va qualcun altro: e' il difetto, non un caso da rifare */)) no.push(`${k} non giudicata`);
 if (!no.length) {
   for (const k of ['A1', 'A2']) if (R[k].raccolta == null || R[k].raccolta > 120) no.push(`${k}: pallone libero non raccolto entro 2 s (${R[k].raccolta})`);
   if (R.Ar.raccolta != null) no.push('A rosso: raccoglie anche col 2660 spento, il controllo non separa');

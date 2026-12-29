@@ -24,12 +24,12 @@ const DIFETTO = ['ospedale', 'beneficenza', 'firma', 'sala', 'ufficio', 'inferme
 const CONTA = `const P0=window.__P1610,S=window.__B80;if(!P0.s||!window.__misura146)return;const n=(window.__n2019=(window.__n2019||0)+1);if(n%30!==20)return;
 const BAC=/^(pelvis|hips|mixamorig\\d*:?hips|Bip01[ _]?pelvis)$/i,R=new Map();
 P0.s.traverseVisible(o=>{if(!o.isSkinnedMesh||!o.skeleton||R.has(o.skeleton.bones[0]))return;let r=o;while(r.parent&&r.parent!==P0.s){let k=0;r.parent.traverse(q=>{if(q.isBone&&BAC.test(q.name))k++;});if(k>1)break;r=r.parent;}R.set(o.skeleton.bones[0],r);});
-const F=new Set();S.g1878=S.g1878||[];for(const r of R.values()){if(F.has(r))continue;F.add(r);let ru='',bimbo=false;r.traverse(q=>{const u=q.userData;if(u&&u.chi240)ru=ru||u.chi240.ruolo||'';if(u&&u.bimbo1108)bimbo=true;});if(bimbo||/bambin/.test(ru))continue;
+const F=new Set();S.g1878=S.g1878||[];for(const r of R.values()){if(F.has(r)||r.name==='autista2450'/* [giro 3395] seduto dietro il vetro del pullman, mani sul volante: non e' nella folla */)continue;F.add(r);let ru='',bimbo=false;r.traverse(q=>{const u=q.userData;if(u&&u.chi240)ru=ru||u.chi240.ruolo||'';if(u&&u.bimbo1108)bimbo=true;});if(bimbo||/bambin/.test(ru))continue;
 const m=window.__misura146(r);if(m&&!m.errore)S.g1878.push({id:r.uuid,ru:ru||'?',SjAj:m.SjAj,q:m.qS*m.H/m.Aj,sp:m.spiovV});}`;
 const srv = await startServer(), port = srv.address().port, b = await launchBrowser();
 const med = a => { a = a.filter(x => x != null && isFinite(x)).sort((p, q) => p - q); return a.length ? a[a.length >> 1] : null; }, r2 = x => x == null ? null : +x.toFixed(2);
 async function scena(nome, flag) {
-  const r = await apri(b, port, nome, { sec: SEC, eti: 'sp2019', flag, pagina: p => p.addInitScript(INIETTA146), conta: CONTA }).catch(e => ({ err: String(e && e.message || e).slice(0, 120) }));
+  const r = await apri(b, port, nome, { sec: nome === 'parata' ? SEC + 7 /* [giro 3395] la via si riempie dopo il pullman: a 3-6 s i corpi erano ancora 18 */ : SEC, eti: 'sp2019', flag, pagina: p => p.addInitScript(INIETTA146), conta: CONTA }).catch(e => ({ err: String(e && e.message || e).slice(0, 120) }));
   const g = {}; for (const x of (r.g1878 || [])) (g[x.id] = g[x.id] || []).push(x);
   const C = Object.values(g).map(L => ({ ru: L[0].ru, n: L.length, SjAj: r2(med(L.map(x => x.SjAj))), q: r2(med(L.map(x => x.q))), sp: r2(med(L.map(x => x.sp))) }));
   const ko = []; if (C.length < SCENE[nome]) ko.push(`non giudicato: ${C.length} corpi su ${SCENE[nome]} ${r.err || r.err1610 || ''}`);

@@ -21,7 +21,9 @@ const DOPO = process.argv[2] === '--dopo';/* [giro 3076 · PO-3303] npm run dopo
 const INSIEME = process.argv[2] === '--insieme';/* [giro 3077 · PO-3304] npm run insieme-3077: la scena aperta mentre la Home prepara il volto di un altro, coi due bracci nella stessa corsa, rosso CPM_ROSSO3077=1 */
 const NOZZE = process.argv[2] === '--nozze';/* [giro 3273 · PO-3500] npm run nozze-3273: la carriera con la scelta «Il matrimonio d'estate» in Home; i volti di
    invitati e padre si preparano mentre la scelta e' sullo schermo, e la scena si apre senza aspettarli. Rosso CPM_ROSSO3273=1 (window.__CPM_NO_G3273) */
-const FASI = (NOZZE ? 'riapre' : INSIEME ? 'prima,seconda' : DOPO ? 'prima,seconda,dopo' : process.env.CPM_FASI || 'prima,seconda,riapre').split(',');
+const AUTISTA = process.argv[2] === '--autista';/* [giro 3317 · PO-3544] npm run autista-3317: il pullman, coi modelli e gli abiti gia' sul telefono; l'autista si veste a fette
+   e nessun compito supera 400 ms (prima: 0,7-0,8 s in un colpo solo, a scena gia' visibile). Rosso CPM_ROSSO3317=1 (window.__CPM_NO_G3317) */
+const FASI = (AUTISTA ? 'prima,riapre' : NOZZE ? 'riapre' : INSIEME ? 'prima,seconda' : DOPO ? 'prima,seconda,dopo' : process.env.CPM_FASI || 'prima,seconda,riapre').split(',');
 const DIR = path.resolve(ROOT, process.env.CPM_SITO_DIR || 'dist-web');
 if (!process.env.CPM_SITO_DIR) execFileSync('node', [path.join(ROOT, 'tools/build-dist.mjs'), '--web'], { stdio: 'ignore' });
 const SAVE = fs.readFileSync(new URL('./fixtures/carriera-2483.json', import.meta.url), 'utf8');
@@ -54,8 +56,8 @@ const VITA = ['staff.prep1', 'staff.trainer2', 'staff.mental1', 'staff.piano-pal
    CPM_ROSSO3033=1 spegne le tre correzioni: la prova deve bocciare il tempo e i contatori. */
 const GUARDIA = process.argv[2] === '--guardia', TUTTE = process.argv[2] === '--tutte', ROSSO = process.env.CPM_ROSSO3033 === '1';
 const IND0 = 87;/* ms del conto fisso sul banco del 26/12 */ const LIM = { prima: 40, seconda: 8, riapre: 30 }, LIM_S = { parata: { prima: 55, seconda: 24, riapre: 50 }, ritiro: { seconda: 15 }, autografi: { seconda: 10 }, 'gente.murale': { seconda: 10 }, 'tensione.contesta': { seconda: 11 }, 'vita.matrimonio': { seconda: 14 }, aereo: { seconda: 6 }, sorteggio: { prima: 8, seconda: 3, riapre: 8 } };
-const FLAGS = { ...(process.env.CPM_FLAGS ? JSON.parse(process.env.CPM_FLAGS) : {}), ...(ROSSO ? { __CPM_NO_G3033: 1, __CPM_NO_G3034: 1, __CPM_NO_G3035: 1 } : {}), ...(process.env.CPM_ROSSO3076 === '1' ? { __CPM_NO_G3076: 1 } : {}), ...(process.env.CPM_ROSSO3077 === '1' ? { __CPM_NO_G3077: 1 } : {}), ...(process.env.CPM_ROSSO3273 === '1' ? { __CPM_NO_G3273: 1 } : {}) };
-const scelte = NOZZE ? ['vita.matrimonio'] : INSIEME ? ['firma'] : DOPO ? ['firma', 'spogliatoio'] : GUARDIA ? (ROSSO ? ['spogliatoio', 'tensione.contesta'] : ['tensione.contesta', 'gente.murale', 'firma', 'spogliatoio', 'ritiro']) : process.argv[2] && !TUTTE ? process.argv[2].split(',') : [...Object.keys(SCENE), ...VITA];
+const FLAGS = { ...(process.env.CPM_FLAGS ? JSON.parse(process.env.CPM_FLAGS) : {}), ...(ROSSO ? { __CPM_NO_G3033: 1, __CPM_NO_G3034: 1, __CPM_NO_G3035: 1 } : {}), ...(process.env.CPM_ROSSO3076 === '1' ? { __CPM_NO_G3076: 1 } : {}), ...(process.env.CPM_ROSSO3077 === '1' ? { __CPM_NO_G3077: 1 } : {}), ...(process.env.CPM_ROSSO3273 === '1' ? { __CPM_NO_G3273: 1, __CPM_NO_G3396: 1/* [giro 3451] coi volti gia' pronti la scena si apriva intera anche senza preparazione: il braccio rosso era cieco */ } : {}), ...(process.env.CPM_ROSSO3317 === '1' ? { __CPM_NO_G3317: 1 } : {}) };
+const scelte = AUTISTA ? ['pullman'] : NOZZE ? ['vita.matrimonio'] : INSIEME ? ['firma'] : DOPO ? ['firma', 'spogliatoio'] : GUARDIA ? (ROSSO ? ['spogliatoio', 'tensione.contesta'] : ['tensione.contesta', 'gente.murale', 'firma', 'spogliatoio', 'ritiro']) : process.argv[2] && !TUTTE ? process.argv[2].split(',') : [...Object.keys(SCENE), ...VITA];
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.glb': 'model/gltf-binary', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.gz': 'application/gzip' };
 const srv = http.createServer((q, r) => { let p = decodeURIComponent((q.url || '/').split('?')[0]); if (p === '/') p = '/index.html'; const fp = path.join(DIR, p);
   if (!fp.startsWith(DIR)) { r.writeHead(403); return r.end(); } fs.readFile(fp, (e, d) => { if (e) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': MIME[path.extname(fp).toLowerCase()] || 'application/octet-stream' }); r.end(d); }); });
@@ -114,6 +116,7 @@ async function prova(nome) { const vita = nome.includes('.'); const [comp, props
     if (process.env.CPM_FOTO) await page.screenshot({ path: `${process.env.CPM_FOTO}/${nome}-${fase}.jpg`, type: 'jpeg', quality: 70 }).catch(() => {});
     /* chi gioca guarda la scena: si chiude quando i volti hanno finito di arrivare (al massimo 60 s), non a meta' della loro preparazione */
     if (fase !== 'riapre') { const q0 = Date.now(); await page.evaluate(() => { window.__R3033.ferma = 1; });/* il disegno simulato lascia posto alla preparazione dei volti (un fotogramma su otto): sul banco una testa ci metteva 15-20 s, e la seconda apertura misurava la loro cottura invece del caricamento */ const manca = () => page.evaluate(() => { let n = 0; const s = window.__R3033.sc; if (s) s.traverse(x => { const U = x.userData && (x.userData.testa470 || x.userData.testa467); if (U && !U.pronta) n++; }); return n; }); while (Date.now() - q0 < 60000 && await manca()) await sleep(700); r.restano = await manca(); r.arrivo = Math.round((Date.now() - q0) / 1000); r.stato = await page.evaluate(() => JSON.stringify({ w: window.__CPM_T502, d: window.__CPM_DISCO502S, e: window.__CPM_ERR470, l: window.__CPM_G3015 }).slice(0, 700)); await sleep(3500); }
+    if (AUTISTA) { const q0 = Date.now(); while (Date.now() - q0 < 30000 && !(await page.evaluate(() => !!window.__CPM_W3317))) await sleep(300); r.w3317 = await page.evaluate(() => window.__CPM_W3317 || null); }/* [giro 3317] l'autista arriva a scena aperta: si aspetta che sia seduto */
     await page.evaluate(() => window.__chiudi3033()); return r; };
   try { let [page, cdp] = await pagina(); if (FASI.includes('prima') || FASI.includes('seconda')) { out.prima = await misura(page, cdp, 'prima'); await sleep(2500); if (FASI.includes('seconda')) { out.seconda = await misura(page, cdp, 'seconda'); await sleep(2500); } }
     if (DOPO) { const conta = () => page.evaluate(() => Object.values(window.__CPM_R3033.posti).map(c => c.n));
@@ -157,6 +160,11 @@ if (DOPO) { let rossi = 0; const ok = (c, t) => { if (!c) rossi++; console.log((
     ok(x.tetto[0] > 36 && x.tetto[1] === 36, `${x.scena}: pieno (${x.tetto[0]}) la partita lo riduce a ${x.tetto[1]}`);
     ok(x.piccolo.length === 0, `${x.scena}: telefono con 4 GB, contesti tenuti ${x.piccolo.length}`); }
   console.log(rossi ? `ROSSO: ${rossi} controlli non passati` : 'VERDE: dopo una partita la scena si apre come prima'); process.exitCode = rossi ? 1 : 0; }
+if (AUTISTA) { let rossi = 0; const ok = (c, t) => { if (!c) rossi++; console.log((c ? '  ok   ' : '  NO   ') + t); };
+  const x = R[0] || {}, w = x.riapre && x.riapre.w3317;
+  if (x.errore || !w) { console.log('NON GIUDICATO: ' + (x.errore || "l'autista non si e' seduto entro 30 s")); process.exitCode = 2; }
+  else { ok(w.pezzi >= 3, `autista vestito in ${w.pezzi} pezzi`); ok(w.mx <= 400, `il pezzo piu' lungo dura ${w.mx} ms (tetto 400)`); ok(x.riapre.vis != null, `scena visibile dopo ${x.riapre.vis} s`);
+    console.log(rossi ? `ROSSO: ${rossi} controlli non passati` : "VERDE: l'autista del pullman arriva senza fermare la scena"); process.exitCode = rossi ? 1 : 0; } }
 if (GUARDIA || TUTTE) {
   const conto = () => { const g = () => { const t = performance.now(); let a = 1; for (let i = 0; i < 6e7; i++) a = Math.imul(a ^ i, 2654435761); return [performance.now() - t, a]; }; g(); return Math.min(g()[0], g()[0], g()[0]); };
   const IND = Math.max(1, conto() / IND0); let rossi = 0; const ok = (c, t) => { if (!c) rossi++; console.log((c ? '  ok   ' : '  NO   ') + t); };

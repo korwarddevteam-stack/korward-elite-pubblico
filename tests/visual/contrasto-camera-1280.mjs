@@ -5,8 +5,9 @@
    (ndc x fino a -0,75) e al centro restava l'avversario battuto. Ora (src/12, ramo P.hlDef dell'esito) con esito riuscito e pallone
    entro 3 u dall'eroe lo sguardo sta 1,5 u davanti a lui e sulla sua linea.
    Misura (corpi accesi, teatro acceso, notte, 412x915, pagina nuova per scena, esito forzato riuscito, attesa vera): posizione dell'eroe
-   nel quadro fra 1,5 e 9 s dopo la scelta (__CPM_STATE().hero.ndc) a ogni campione dell'esito; «comodo» = |x| <= 0,6 e y fra -0,4 (sopra il pannello delle scelte)
+   nel quadro fra 1,5 e 9 s dopo la scelta (dal giro 3421 sul fotogramma DISEGNATO, __CPM_NDC3421: __CPM_STATE().hero.ndc e' la camera della regia, regola 241) a ogni campione dell'esito; «comodo» = |x| <= 0,6 e y fra -0,4 (sopra il pannello delle scelte)
    e 0,55. Testimone __CPM_T1280 (fotogrammi in cui la regola vale).
+   In tutti e due i bracci il finale 1800 e lo sguardo 3119 sono spenti: nel gioco comandano loro (vinto-quadro-3421, intervento-1800), qui si giudica solo la regola 1280 che ci sta sotto.
    Verde (gi168 «Tackle duro» e gi138): comodo in almeno il 75% dei campioni, testimone > 0.
    Rosso (__CPM_NO_G1280): la stessa misura scende sotto il 75% in almeno una scena (misurato 70% e 57% contro 95% e 100%). */
 import fs from 'node:fs';
@@ -18,7 +19,7 @@ const comodo = h => !!h && Math.abs(h.x) <= 0.6 && h.y >= -0.4 && h.y <= 0.55;
 async function scena(gi) {
   const page = await b.newPage({ viewport: { width: 412, height: 915 } }); await installCdnRoutes(page);
   await page.addInitScript(r => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; window.__CPM_REALWAIT = 1;
-    window.__CPM_TOD = 'night'; window.__CPM_FORCE_OUTCOME = 'success'; window.__CPM_T1280 = 0; if (r) window.__CPM_NO_G1280 = 1; }, rosso);
+    window.__CPM_TOD = 'night'; window.__CPM_FORCE_OUTCOME = 'success'; window.__CPM_T1280 = 0; window.__CPM_NDC3421 = []; window.__CPM_NO_G1800 = 1; window.__CPM_NO_G3119 = 1; if (r) window.__CPM_NO_G1280 = 1; }, rosso);
   await openMatch(page, port); await page.waitForFunction(() => window.__CPM_GLB_READY === true, null, { timeout: 90000 }).catch(() => {}); await sleep(600);
   await page.evaluate(g => window.__CPM_FORCE_SIT(g, true), gi).catch(() => {});
   /* subito dopo la forzatura la fase e' ancora quella della scena prima: si aspetta l'intro prima di cercare la scelta */
@@ -29,7 +30,7 @@ async function scena(gi) {
     if (ph === 'hl_intro') await page.mouse.click(206, 560).catch(() => {});
     if (ph === 'hl_choose' && !ris && Date.now() - t0 > 2500) { await sleep(1500); ris = true; tRis = Date.now(); await page.evaluate(() => window.__CPM_RESOLVE(0)).catch(() => {}); }
     if (ris && ph === 'hl_result' && Date.now() - tRis > 1500) {/* il primo secondo e mezzo e' il contatto, non la corsa col pallone */
-      const h = await page.evaluate(() => { const S = window.__CPM_STATE && window.__CPM_STATE(); return S && S.ok && S.hero.ndc ? { x: S.hero.ndc.x, y: S.hero.ndc.y } : null; }).catch(() => null);
+      const h = await page.evaluate(() => { const A = window.__CPM_NDC3421, a = A && A[A.length - 1]; return a && a[4] ? { x: a[1], y: a[2] } : null; }).catch(() => null);
       if (h) camp.push(h);
     }
     if (ris && Date.now() - tRis > 9000) break;/* la corsa col pallone dura qualche secondo; dopo l'eroe e' fermo e ogni regia lo inquadra */

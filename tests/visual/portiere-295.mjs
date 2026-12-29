@@ -36,8 +36,8 @@ const P = (s, k) => s.split(',').filter(Boolean).map(q => { const [gi, ai, gz] =
 const PALO = P(process.env.CPM_PALO || '1:0,62:1,86:0,90:0,88:0,9:0,3:0,11:0', 'post');
 const PARATA = P(process.env.CPM_PARATA || '165:0,90:0,9:0,11:0,10:0,17:2,7:0,4:0', 'saved');
 /* [giro 1622 PO-1849] pagine in piu' per il SOLO braccio 1: dal giro 1282 la costruzione non si gioca quando il pallone e' gia' arrivato
-   all'eroe per aria (gi1, 7, 9, 86, 88, 90…), quindi delle 16 pagine qui sopra ne restavano 6 con costruzione su 8 richieste. */
-const COSTR = P(process.env.CPM_COSTR || '3:1,4:1,10:1,0:0,0:1,165:1', 'saved').map(q => ({ ...q, solo1: 1 }));
+   all'eroe per aria (gi1, 7, 9, 86, 88, 90…), quindi delle 16 pagine qui sopra ne restavano 6 con costruzione su 8 richieste. [giro 3430] altre due, sul runner lento ne restavano 7. */
+const COSTR = P(process.env.CPM_COSTR || '3:1,4:1,10:1,0:0,0:1,165:1,10:2,0:2', 'saved').map(q => ({ ...q, solo1: 1 }));
 const TIPI = (process.env.CPM_TIPI || 'palo,parata').split(',');
 const SCENE = [...(TIPI.includes('palo') ? PALO : []), ...(TIPI.includes('parata') ? PARATA : []), ...COSTR];
 const PAR = +(process.env.CPM_PAR || 2), GLB = process.env.CPM_GLB !== '0', MISURA = !!process.env.CPM_MISURA;

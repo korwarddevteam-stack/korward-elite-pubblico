@@ -22,7 +22,7 @@ for (const [gs, as] of CASI) {
   const errs = []; page.on('pageerror', e => errs.push(String(e.message).slice(0, 120)));
   /* il difetto vive sotto i 24 fps (aDt >= 0,042): la CPU della pagina si rallenta (CPM_CPU700, default 3x) per stare li' anche sul banco veloce */
   if (CPU > 1) { try { const c = await page.context().newCDPSession(page); await c.send('Emulation.setCPUThrottlingRate', { rate: CPU }); } catch (e) { errs.push('cpu: ' + e.message); } }
-  await page.addInitScript(([r, q]) => { window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; window.__CPM_SPOSTA700 = q; if (r) window.__CPM_NO_G700 = 1; }, [ROSSO, SPOSTA]);
+  await page.addInitScript(([r, q]) => { window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; window.__CPM_SPOSTA700 = q; if (r) for (const g of ['G700', 'G2129', 'G2187', 'G3253', 'G3295']) window['__CPM_NO_' + g] = 1; }, [ROSSO, SPOSTA]);/* [giro 3366] i giri 2129-3295 portano il pallone al piede a passo costante: col solo 700 spento il difetto non si vedeva piu' */
   let W = null;
   try {
     await openMatch(page, port, { skipLoadAll: true, name: 'Piede700' }); await sleep(1500);

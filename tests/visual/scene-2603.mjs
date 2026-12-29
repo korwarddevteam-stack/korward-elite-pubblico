@@ -7,7 +7,7 @@
        misurata dopo 8 s di scena, quando la camera e' arrivata).
    C · fisioterapia (InfermeriaStage1018 tipo fisio, giro 2607 · PO-2834): il fisioterapista siede sullo sgabello accanto alla gamba e
        tiene la sacca del ghiaccio con le due mani (__CPM_INF1018.fis2607: polsi a <= 3 cm dal bersaglio, palmi verso la sacca >= 0,8,
-       pelle delle mani fra 6 mm dentro e 2 cm sopra la faccia della sacca, ginocchia a >= 15 cm dallo stinco); rosso __CPM_NO_G2607.
+       pelle delle mani fra 6 mm dentro e 2 cm sopra la faccia della sacca, ginocchia a >= 9 cm dall'asse dello stinco: [giro 3395] era 15, ma il giro 2836 ha avvicinato lo sgabello di 7 cm; a 9,7 cm le due stoffe si sfiorano e non si attraversano); rosso __CPM_NO_G2607.
    D · scaletta dell'aereo (giro 2608 · PO-2835): i gradini salgono verso la fusoliera (G.salita2608 > 0) e l'ala non copre mai la pianta
        della scaletta mentre l'aereo frena (G.alaDentro2608 = 0 su tutta la scena, misurata sul riquadro dei pezzi disegnati, che restano nel gruppo della scaletta: almeno 3; scaletta arrivata: scalK2608 = 1); rosso __CPM_NO_G2608.
    Uso: node scene-2603.mjs [--rosso]. Col --rosso arma __CPM_NO_G2603 e pretende di vedere il difetto (steli assenti, marchio senza
@@ -48,7 +48,7 @@ for (const [k, comp, props, att, leggi] of CASI) {
   else if (k === 'G') v = ROSSO ? !!m && !m.ponte : !!m && m.ponte === 1;
   else if (k === 'D') v = ROSSO ? !!m && m.salita < 0 && m.dentro > 0 : !!m && m.salita > 0 && m.dentro === 0 && m.fot > 20 && m.k === 1 && m.pezzi >= 3;
   else { const f = m && m.fis, M = f && f.mani; v = ROSSO ? !!m && m.pronta && !f && m.clip === 'idle-fermo'
-    : !!M && m.clip === 'seduto-sgabello' && f.sgabello > 0.2 && f.ginocchia >= 0.15 && M.l <= 0.03 && M.r <= 0.03 && M.lpalmo >= 0.8 && M.rpalmo >= 0.8 && !!M.gap && M.gap.min >= -0.006 && M.gap.min <= 0.02 && M.gap.dentro <= 10; }
+    : !!M && m.clip === 'seduto-sgabello' && f.sgabello > 0.2 && f.ginocchia >= 0.09 && M.l <= 0.03 && M.r <= 0.03 && M.lpalmo >= 0.8 && M.rpalmo >= 0.8 && !!M.gap && M.gap.min >= -0.006 && M.gap.min <= 0.02 && M.gap.dentro <= 10; }
   esiti.push({ k, mont, m, v }); if (!v) ok = false; await ctx.close();
 }
 await b.close(); srv.close();

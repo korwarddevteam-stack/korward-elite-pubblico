@@ -5,18 +5,21 @@
 //   A  file: CareerApp e' dichiarato nel secondo file e non nel primo; il primo sta sotto 1,10 MB compresso.
 //   B  «Continua» toccato col secondo file ancora in viaggio: compare l'attesa (data-attesa3039="CareerApp"), poi, arrivato il
 //      file, la carriera vera (calendario della stagione), senza attesa rimasta e senza errori.
+//   C  [giro 3448 · PO-3675] la carriera e' gia' tradotta quando si tocca «Continua»: nel secondo file CareerApp e' scritta come funzione fra
+//      parentesi (il browser la traduce mentre carica il file, non dentro il tocco). Rosso: CPM_ROSSO3448=1 (sito con CPM_NO_G3448=1).
 //   Rosso: CPM_ROSSO=1 costruisce il sito con CPM_NO_G3171=1 (carriera nel primo file, come prima) e deve vederlo rosso.
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import zlib from 'node:zlib';
 import { execFileSync } from 'node:child_process'; import { chromium } from 'playwright';
 const QUI = path.dirname(new URL(import.meta.url).pathname), ROOT = path.resolve(QUI, '..', '..'), DIR = path.join(ROOT, 'dist-web');
-const ROSSO = process.env.CPM_ROSSO === '1';
-const costruisci = rosso => execFileSync(process.execPath, ['tools/build-dist.mjs', '--web'], { cwd: ROOT, env: { ...process.env, ...(rosso ? { CPM_NO_G3171: '1' } : {}) }, stdio: ['ignore', 'pipe', 'inherit'], maxBuffer: 1 << 26 });
+const R48 = process.env.CPM_ROSSO3448 === '1', ROSSO = process.env.CPM_ROSSO === '1' || R48;
+const costruisci = rosso => execFileSync(process.execPath, ['tools/build-dist.mjs', '--web'], { cwd: ROOT, env: { ...process.env, ...(rosso ? (R48 ? { CPM_NO_G3448: '1' } : { CPM_NO_G3171: '1' }) : {}) }, stdio: ['ignore', 'pipe', 'inherit'], maxBuffer: 1 << 26 });
 if (!process.env.CPM_NO_BUILD3171) costruisci(ROSSO);
 const esiti = []; const g = (k, ok, msg) => { esiti.push([k, ok]); console.log(`${ok ? '✓' : '✗'} ${k} ${msg}`); };
 const files = fs.readdirSync(DIR); const a1 = files.find(f => /^app1-[0-9a-f]{12}\.js$/.test(f)), a2 = files.find(f => /^app2-[0-9a-f]{12}\.js$/.test(f));
 const t1 = a1 ? fs.readFileSync(path.join(DIR, a1), 'utf8') : '', t2 = a2 ? fs.readFileSync(path.join(DIR, a2), 'utf8') : '';
 const gz1 = t1 ? zlib.gzipSync(t1, { level: 6 }).length : 0, dich = /function CareerApp\s*\(/;
 g('A', !!(a1 && a2 && dich.test(t2) && !dich.test(t1) && gz1 <= 1.10 * 1048576), `primo file ${(gz1 / 1048576).toFixed(2)} MB compresso (tetto 1,10) · CareerApp nel secondo ${dich.test(t2)}, nel primo ${dich.test(t1)}`);
+g('C', /var CareerApp=\(function CareerApp\(/.test(t2), 'CareerApp tradotta al caricamento del secondo file');
 
 const save = (() => { const j = JSON.parse(fs.readFileSync(path.join(QUI, 'fixtures/save-1535-carriera.json'), 'utf8')); const s = j['cpm-v3'] ? JSON.parse(j['cpm-v3']) : j.player ? j : { phase: 'career', player: j }; s.player.tutorialDone = true; return s; })();
 const M = { '.js': 'text/javascript', '.html': 'text/html; charset=utf-8', '.json': 'application/json', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2' };

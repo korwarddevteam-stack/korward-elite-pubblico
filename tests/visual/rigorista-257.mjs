@@ -124,7 +124,7 @@ async function motore(rosso) {
         const M = creaMotorePossesso({ v2: true, brainLive: true, seed: s * 7919, giocatori: gio, eroe: { name: 'EROE', x: 58, y: 50, ovr: 75, premi, rig257 }, forza: { home: 70, away: 70 }, lato: 'home' });
         try { M.chiedi.origini(false, 15, true); } catch (e) {}
         for (let m = 1; m <= 90; m++) {
-          if (ponte && m === 30) { M.chiedi.piazzato({ lato: 'home', kind: 'pen', x: 89, y: 50, batt: M.HERO, hold: 6 }); if (M._S.fermo && M._S.fermo.kind === 'pen') { T.ponte.n++; if (M._S.fermo.batt === M.HERO) T.ponte.eroe++; } }
+          if (ponte && m === 30) { M.chiedi.piazzato({ lato: 'home', kind: 'pen', x: 89, y: 50, batt: M.HERO, hold: 6 }); if (M._S.fermo && M._S.fermo.kind === 'pen' && !((M._S.cartellini || {})[M.HERO] || {}).r /* [giro 3301] un eroe gia' espulso non puo' battere: la partita non conta */) { T.ponte.n++; if (M._S.fermo.batt === M.HERO) T.ponte.eroe++; } }
           for (let k = 0; k < 22; k++) { const o = M.tick({ min: m, dt: 1 / 22, dec: true }) || [];
             for (const e of o) { if (e.t === 'battuta' && e.kind === 'pen' && e.chi && e.chi.team === 'home') { T.pen++; if (e.chi.eroe) T.eroe++; const n = e.chi.eroe ? 'EROE' : e.chi.nome; T.batt[n] = (T.batt[n] | 0) + 1; }
               if (e.t === 'occasione_eroe' && e.origine && e.origine.kind === 'rigore') T.occ++; } } } }

@@ -10,7 +10,7 @@
    C · CORPO (pagina nuova per caso, lezione 7.483): i casi di misura-419 sul PERCORSO VERO (origine _ORIG26: il pallone vola dalla
        bandierina o dal crossatore sul corpo dell'eroe); angolo corpo↔porta al contatto dal testimone __CPM_CONT121 (fotogramma in cui
        l'arco del colpo parte). Verde: tutti ≤ 35° (la soglia del testimone 53 che scrive la bozza del PO). Rosso: almeno 5 casi su 8
-       oltre 35° (misurato prima della correzione: 7 su 8, 8-84°). Caso senza contatto di testa = non giudicato = rosso.
+       oltre 35° (misurato prima della correzione: 7 su 8, 8-84°; dal giro 3367 il rosso tiene il corpo girato di 100° dalla sonda, vedi misura-419). Caso senza contatto di testa = non giudicato = rosso.
    Uso: node testa-419.mjs · CPM_SOLO=T|C · CPM_BRACCIO=verde|rosso */
 import path from 'node:path'; import { fileURLToPath } from 'node:url';
 const DIR = path.dirname(fileURLToPath(import.meta.url));
@@ -54,7 +54,7 @@ for (const braccio of bracci) {
     else if (rosso && !R.potenza.some(m => /Conclusione potente/.test(m))) g.push('T rosso: il difetto del PO («Testa di potenza» → «Conclusione potente») non ricompare');
   }
   if (!solo || solo === 'C') {
-    const R = []; for (let i = 0; i < CASI419.length; i += 2) R.push(...await Promise.all(CASI419.slice(i, i + 2).map(c => caso419(b, port, c, { rosso: rosso ? ['__CPM_NO_G419'] : [] }))));
+    const R = []; for (let i = 0; i < CASI419.length; i += 2) R.push(...await Promise.all(CASI419.slice(i, i + 2).map(c => caso419(b, port, c, { rosso: rosso ? ['__CPM_NO_G419'] : [], gira: rosso ? 100 : 0 }))));
     for (const r of R) console.log(`C ${braccio} ${r.k}: ${r.err || `corpo↔porta ${r.ang}° (bozza ${r.a53}°) · eroe x ${r.x} z ${r.z} · porta ${r.porta} u · pallone ${r.palla} u · origine ${r.o26}`}`);
     const giud = R.filter(r => !r.err && r.ang != null && r.o26 > 0 && /header/.test(r.archi || ''));
     if (giud.length !== CASI419.length) g.push(`C ${braccio}: non giudicati ${CASI419.length - giud.length} casi (${R.filter(r => !giud.includes(r)).map(r => r.k + ':' + (r.err || 'senza contatto di testa o senza origine')).join(', ')})`);

@@ -23,6 +23,8 @@ async function scene(rosso) {
     for (let k = 0; k < 8; k++) { try { await pg.clock.pauseAt(new Date(await pg.evaluate(() => Date.now()) + 100 + k * 300)); break; } catch (e) { if (k === 7) throw e; } }
     await pg.evaluate(q => { window.__CPM_G1628 = []; window.__CPM_VIS204_FORCE(q[0], q[1], !!q[2]); }, c);
     const S = [];
+    /* [giro 3366] sul runner la prima scena a volte non fa in tempo a partire (0 campioni): si aspetta il testimone */
+    for (let i = 0; i < 60 && !(await pg.evaluate(() => window.__CPM_G1628.length)); i++) { await pg.clock.runFor(50); await sleep(100); }
     for (let i = 0; i < 90; i++) {
       await pg.clock.runFor(50);
       const s = await pg.evaluate(() => { const W = window.__CPM_G1628, w = W[W.length - 1]; if (!w) return null; const B = window.__CPM_BALL(), o = { u: w.u, b: [B.x - 50, B.worldY, (B.y - 50) * 0.68], h: [] };
