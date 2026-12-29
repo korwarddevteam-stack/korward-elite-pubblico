@@ -18,4 +18,4 @@
 
 **Non girati.** Gate completo, partita-vera, career-critical.
 
-**Adeguato.** largo-eroe-3255 era rosso dal giro 3630 (stesso esito sul commit c6570a591): sul seme 429, dopo il tiro murato, l'eroe ora rincorre chi raccoglie il pallone e gli arriva a 0,95 u di proposito. I due bracci girano col 3630 spento; soglie invariate. Il braccio rosso del seme 428 balla (0,79 / 0,92).
+**Adeguato.** largo-eroe-3255 era rosso dal giro 3630 (stesso esito sul commit c6570a591): sul seme 429, dopo il tiro murato, l'eroe ora rincorre chi raccoglie il pallone e nell'ultimo tratto gli arriva a 0,95-1 u di proposito. Fino al passo 170 il verde chiede ancora 1,1 u; solo nell'ultimo tratto 0,9. Rosso invariato (0,62).
