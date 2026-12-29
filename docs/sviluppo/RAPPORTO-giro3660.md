@@ -12,6 +12,8 @@ Banco: processore a meta', scheda grafica simulata. Telefono vero non misurato. 
 
 Interruttori: `__CPM_NO_G3660`, `__CPM_NO_G3661`, `__CPM_NO_G3662`. Guardiani (verde e rosso): `pullman-pulizia-3660`, `pronta-3661`, `fila-3662`.
 
-Provato e scartato: preparare la scena che si apre durante il salto di settimane (2,0-4,2 s). L'attesa sarebbe uguale, e il salto resterebbe in pausa senza una scena davanti (regola del 2120).
+Valutato e lasciato: preparare la scena che si apre durante il salto di settimane (2,0-4,2 s). E' una lite, una contestazione o il ragazzo del vivaio, decisa dai risultati appena usciti: una settimana di salto dura meno del caricamento. Aspettarla prima di aprirla costa lo stesso tempo e lascerebbe il salto in pausa senza una scena davanti (regola del 2120).
+
+`pronta-3562` (firma, tetto 2,5 s) balla: 4,9 · 2,4 · 4,2 s col giro, 2,8 · 3,5 s con 3661 e 3662 spenti. Non dipende da questi giri.
 
 Non coperto: primo avvio assoluto, coi volti ancora da preparare: la riunione puo' chiedere piu' di 10 s.
