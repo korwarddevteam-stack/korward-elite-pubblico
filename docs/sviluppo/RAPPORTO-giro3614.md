@@ -28,3 +28,6 @@ Misure vere di riferimento: le stesse del `RAPPORTO-giro3593.md`.
 - `rincorsa-3593`: nove casi invece di cinque (punizione del compagno, dell'eroe gia' battuta, giocata in porta e in area), al massimo tre pagine insieme.
 - `punizione-ferma-3211`: finestra 3,9 s (la rincorsa dura di piu'); il primo fotogramma del volo non conta come scivolamento.
 - `punizione-932`: aspetta la chiusura della visione precedente, come `punizione-926` dal giro 1445; accetta la clip del calcio da fermo.
+- `barriera-area-1769`: la rincorsa si conta dal suo inizio nuovo (0,95 s prima); **soglia cambiata**: strada minima da 3 a 2,8 u, perche' la rincorsa nuova misura 2,9-3,0 u
+  (era lunga 3,4 u ma percorsa in 0,88 s). Il rosso si distingue dal peso della corsa (0,00 contro 1,00), che non cambia. Finestra dell'arbitro piu' lunga di un secondo.
+- `calcio-serie-1767`: sulla macchina lenta di GitHub la prima scena trovava i corpi non pronti (0 campioni): si rifa' una volta sola, poi resta «non giudicato» = rosso.

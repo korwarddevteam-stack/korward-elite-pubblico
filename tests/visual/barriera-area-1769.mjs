@@ -37,7 +37,8 @@ async function arbitro(gi, kind, esito, rosso) {
     await page.clock.runFor(1200);
     await page.evaluate(([k, o]) => { window.__CPM_FROZEN = false; window.__CPM_FORCE_OUTCOME = o; window.__CPM_FORCE_KIND = k; window.__CPM_RESOLVE(0); }, [kind, esito]);
     let min = 99, n = 0;
-    for (let i = 0; i < 40; i++) { await page.clock.runFor(60);
+    for (let i = 0; i < 56; i++) { await page.clock.runFor(60); // giro 3615: la rincorsa dell'eroe dura quasi un secondo di piu'
+
       const d = await page.evaluate(() => { const A = window.__CPM_AV1029(), r = A.find(q => q && q._isRef), w = A.filter(q => q && q.proc && q.proc._muro1760); if (!r || w.length < 3 || window.__CPM_PHASE() !== 'hl_result') return null; return Math.min(...w.map(q => Math.hypot(q.root.position.x - r.root.position.x, q.root.position.z - r.root.position.z))); });
       if (d != null) { n++; min = Math.min(min, d); } }
     return { min, n };
@@ -52,7 +53,7 @@ function giudica(r, rosso) {
     const peso = Math.max(...pr.map(s => s.k[2])), rin = di(pr[0].k, pr.at(-1).k);
     let mu = 9, co = 9, str = 9; for (const s of S) { for (const a of s.a) for (const w of s.m) mu = Math.min(mu, di(a, w)); s.a.forEach((a, i) => s.a.forEach((o, j) => { if (j > i) co = Math.min(co, di(a, o)); })); if (s.u > 1.1 && s.b[1] < 1.9 && s.u < 2.3) for (const a of s.a) str = Math.min(str, di(a, [s.b[0], s.b[2]])); }
     const corsa = S[0].a.filter((a, i) => S.at(-1).a[i][0] - a[0] >= 1.5).length;
-    const ko = []; if (peso < 0.8 || rin < 3) ko.push(`rincorsa senza corsa (peso ${peso.toFixed(2)}, ${rin.toFixed(1)} u)`); if (mu < (rosso ? 0.6 : 1.2)) ko.push(`corpo a ${mu.toFixed(2)} dalla barriera`); if (co < 0.75) ko.push(`due corpi in area a ${co.toFixed(2)}`); if (corsa < 7) ko.push(`in area corrono in ${corsa}`); if (str < 0.45) ko.push(`pallone attraverso un corpo (${str.toFixed(2)})`);
+    const ko = []; /* giro 3614: la rincorsa vera e' di 2,9-3,0 u in 1,64 s, dettata dal piede d'appoggio della clip (prima 3,4 u in 0,88 s, troppo veloce): velocita' e durata le giudica rincorsa-3593, qui basta la strada fatta correndo */ if (peso < 0.8 || rin < 2.8) ko.push(`rincorsa senza corsa (peso ${peso.toFixed(2)}, ${rin.toFixed(1)} u)`); if (mu < (rosso ? 0.6 : 1.2)) ko.push(`corpo a ${mu.toFixed(2)} dalla barriera`); if (co < 0.75) ko.push(`due corpi in area a ${co.toFixed(2)}`); if (corsa < 7) ko.push(`in area corrono in ${corsa}`); if (str < 0.45) ko.push(`pallone attraverso un corpo (${str.toFixed(2)})`);
     const pass = rosso ? ko.some(k => /rincorsa/.test(k)) && ko.some(k => /corrono in 0/.test(k)) && (c[1] < 82 || ko.some(k => /barriera/.test(k))) : !ko.length; ok = ok && pass;
     console.log(`${pass ? '✅' : '❌'} ${nome}: rincorsa ${rin.toFixed(1)} u, peso corsa ${peso.toFixed(2)} · barriera-corpi ${mu.toFixed(2)} · corpi in area ${co.toFixed(2)} · corrono ${corsa}/${S[0].a.length} · pallone-corpi ${str.toFixed(2)}${ko.length ? ' · ' + ko.join('; ') : ''}`);
   }
