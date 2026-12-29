@@ -1755,3 +1755,7 @@ Misura dopo: porta intera in tutte le scene di tiro del guardiano, pallone dentr
 - **Guardiano:** `parata-dritta-3786` (30 s), verde e rosso giusti su tre partenze. 16 controlli vicini verdi, mappa-unica, test:logic 81/0.
 - **Limite:** se il pallone rotola via di lato la camera non lo segue: restano eroe e porta (scelta del 3731).
 - Foto: `parata-dritta-3786-prima-dopo.jpg` (sopra prima, sotto dopo). Non girati: gate completo, partita-vera, telefono.
+
+### Aggiunta ai giri 3785 e 3786, dopo l'unione con la 814
+- `applausi-bimbi-3408` era ancora instabile: abbinava il bambino alla mossa del tifoso più vicino e a volte ne prendeva un altro. Ora segue il legame vero (`userData.rig1108.kid`). Un bambino visto meno di 2 secondi deve battere almeno una volta, sopra i 2 secondi due. 12 prove su 12 verdi, anche a coppie.
+- Rifatti 32 controlli dei giri recenti: 30 verdi al primo colpo; `intercetto-quadro-3734` rosso una volta a computer carico (gi57 0,68 contro 0,70), poi verde due volte su due.
