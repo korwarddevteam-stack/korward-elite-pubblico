@@ -1674,3 +1674,53 @@ Misura dopo: porta intera in tutte le scene di tiro del guardiano, pallone dentr
 - festa-libera-3472: i 1-4 fotogrammi rossi erano la camera in arrivo a 40 u/s che incrocia un avversario fermo per 0,03-0,07 s. Il criterio e' CAMBIATO: ora servono tre fotogrammi di fila per «coperto» e due per «addosso»; il rosso resta a 7-37 e 3-12.
 - Provata e scartata: scostare prima gli avversari durante l'arrivo della camera (non migliorava).
 - NON GIRATI: gate completo, partita-vera, telefono.
+
+## Giro 3746 · PO-3973 — Prima della scelta l'eroe non è più minuscolo quando il pallone è largo
+
+- **Difetto.** In partita vera, su «Il cross di … arriva alto in area!», per 3-4 secondi prima della scelta si vedeva un prato quasi vuoto con l'eroe alto il 3,5% dello schermo (semi 421, 423, 433; altre 5 scene su 51 nelle partite già registrate).
+- **Causa misurata.** Il pallone sta 10-11 u di lato. La rete che tiene il pallone nel quadro sa solo arretrare lungo l'asse della camera, e la portava a 48-62 u dall'eroe.
+- **Correzione** (src/12, prima di quella rete; rosso `__CPM_NO_G3746`). Solo prima della scelta, e solo quando la rete arretrerebbe di oltre 6 u: lo sguardo va a metà fra eroe e pallone e la camera gira al massimo di 35 gradi attorno all'eroe, scegliendo la posizione che arretra meno e che, se si può, tiene anche la porta. La scelta si fa una volta e si rifà solo se eroe o pallone si spostano di oltre 1,5 u.
+- **Misure.** Partite vere: 0,033 → 0,056 (seme 423) e 0,041 → 0,056 (seme 433), pallone sempre dentro. Le 191 scene forzate (127 giudicabili nei due bracci): nessuna perde il pallone o l'eroe; due sono più piccole di 0,004-0,006 (gi39, gi42), una ventina più grandi.
+- **Guardiano** `npm run lettura-vicina-3746` (due partite vere, verde e rosso, ~1 min), riga di src/12.
+- **Non finiti in 280 s:** ricevente-424, inquadra-273, linee-61, fasce-364 (braccio verde a posto, rosso interrotto). **Rosso a tratti già prima:** testa-insegue-3631 (media 2,8-3,1 u contro 2,4), uguale con la correzione spenta e sulla base senza il giro.
+- **Non girati:** gate completo, partita-vera, telefono.
+- **Dopo l'unione con la 811** `avvicino-3732` segnava uno scatto a 190 u/s (gi55): dal giro 3698 lo stacco nero della festa cade dentro la finestra misurata. Lo scatto è sotto il nero (stesso fotogramma, `__CPM_CUTLIVE` acceso): il testimone ora porta lo stacco e il controllo non conta quei fotogrammi (verde 38-46 u/s, rosso 74-87; soglie invariate).
+
+## Giro 3747 · PO-3974 — Cross alto calciato al volo: la camera non scatta più
+
+- **Difetto.** Su «Il cross di … arriva alto in area!» la camera parte da 25-30 u e, quando l'azione comincia senza stacco nero, arrivava dietro l'eroe in 0,35 s: fino a 100 u al secondo, a occhio uno scatto. In 55 registrazioni di partite vere i cinque movimenti più veloci erano tutti su questa scena.
+- **Correzione** (src/12, blocco del giro 1805; rosso `__CPM_NO_G3747`). Il tempo del passaggio cresce con la strada da fare, da 0,35 a 0,8 s. Da vicino e con lo stacco nero non cambia niente.
+- **Misure** (passo massimo fra due fotogrammi, in u ogni 1/30 di s): seme 444 da 3,1 a 1,8; seme 433 da 2,4 a 1,6. Eroe sempre nel quadro; la camera è al suo posto al momento del calcio. **Resta:** seme 433 hl 6 a 2,1, movimento di un'altra regola (dopo il gol).
+- **Guardiano** `npm run tiro-largo-svelto-3747` (due partite vere, verde e rosso, circa 1 min e mezzo).
+- **Controlli vecchi riparati** (il braccio rosso non trovava più il caso; il verde era a posto): `tiro-largo-1805` (gi5 sostituita da gi64, rosso già sulla base), `arrivo-tiro-1809` (aggiunta gi16, rosso uguale con la correzione spenta), `tiro-perso-3122` (il criterio del rosso è CAMBIATO: due scene su tre sotto 0,3 e nessuna sopra 0,7, perché il lato del giro cambia con l'ora di partenza; il criterio del verde è lo stesso).
+- **Non girati:** gate completo, partita-vera, telefono. Rosso già noto: quadro-tiro-1804.
+
+## Giro 3748 · PO-3975 — Ad azione finita i difensori si rialzano
+
+- **Difetto.** Partite vere, semi 441 e 448: dopo «assist parato», col pallone già di un avversario, 5-7 difensori restavano accovacciati in guardia fino alla fine della scena; sul tiro alto si rialzavano solo quando l'eroe si disperava.
+- **Correzione** (src/12, `_m3748` letto da `_attesa32`; rosso `__CPM_NO_G3748`). A esito mostrato si rialzano quando il pallone è uscito, è degli avversari o, su un tiro dell'eroe, si è fermato. Non vale nelle azioni in cui difende l'eroe.
+- **Misure** (avversari in guardia, media): 448 hl 2 da 6,2 a 0; 448 hl 4 da 3,5 a 0; 441 hl 3 da 7,0 a 0 (ultimi 12 fotogrammi, 60 per il tiro alto). **Resta:** in 448 hl 2 si rialzano solo nell'ultimo mezzo secondo circa, perché il difensore arriva tardi sul pallone.
+- **Guardiano** `npm run guardia-morta-3748` (due partite vere, verde e rosso, circa 1 min).
+- **Ritocco al 3747.** Con un'altra ora di partenza la camera del seme 444 arrivava a 2,15 (limite 2,1): il passaggio ora dura fino a 0,9 s (1,96 e 1,69). Il controllo giudica due partenze.
+- **Controllo vecchio:** in `guardia-finita-3530` il braccio rosso spegne anche il 3748, che rialza gli stessi avversari per un'altra via; soglie invariate.
+- **Rosso già prima:** `volano-366`, braccio rosso cieco (0,129 u; sulla base senza il giro 0,115; attesi 0,15); il verde è a posto.
+- **Non girati:** gate completo, partita-vera, telefono.
+- **Dopo l'unione con la 812:** circa 50 controlli rigirati, verdi. `finta-persa-2720` non giudicava più (col seme 61 l'eroe ora resta di fianco a chi scappa): spostato sul seme 63 con partenza fissa, soglie invariate. `gambe-festa-3471`, `sopra-i-corpi-2204` e `dribbling-suo-3294` rossi una volta a banco carico (memoria finita nel primo), verdi da soli.
+
+## Giro 3749 · PO-3976 — Cross respinto, il pallone resta sullo schermo
+
+- **Difetto.** Quando un avversario ferma il cross accanto all'eroe, la camera restava ferma e il pallone ai piedi dell'avversario usciva dal quadro fino a fine scena (gi96, semi 7, 52, 61: insieme nel quadro nello 0% degli ultimi fotogrammi).
+- **Correzione** (src/12, `O9.b49`; rosso `__CPM_NO_G3749`). Vale la ricerca d'inquadratura del 3734 anche per il pallone fermato entro 14 u dall'eroe. La ricerca conosce i limiti veri del campo: la prima stesura dava il 100% ma metteva la camera dietro i cartelloni (visto in foto).
+- **Misure:** eroe e pallone insieme nel quadro 100%, 83% e 100% (semi 52, 61, 7), contro 0%.
+- **Guardiano** `npm run cross-respinto-3749` (tre semi, verde e rosso, 83 s).
+- **Vicini verdi:** intercetto-quadro-3734, recupero-pallone-3640, intercetto-porta-2970, passaggio-lungo-3168, recupero-dietro-3158, finale-gira-2972, vinto-quadro-3421.
+- **Non girati:** gate completo, partita-vera, telefono.
+
+## Giro 3750 · PO-3977 — I difensori in guardia non affondano più nel prato
+
+- **Difetto.** Trovato riparando `volano-366`: quando un difensore passa dalla corsa alla guardia, le gambe si piegano in circa mezzo secondo (regola del 2316) ma il bacino scendeva tutto nel primo fotogramma. Piedi fino a 0,28 u sotto l'erba, 42% delle letture oltre 0,08.
+- **Correzione** (src/12, `_bacino3750` in coda a `_liscio2316`; rosso `__CPM_NO_G3750`). Il bacino si sposta di quanto le gambe ammorbidite portano il piede più basso lontano dalla quota della posa, in giù e in su.
+- **Misure** (seme 61, cinque scene, posa piena): suola da −0,279…0,018 a −0,065…0,082 u. **Resta:** durante il passaggio fra le due pose qualche lettura arriva ancora a −0,14 per pochi fotogrammi.
+- **Guardiano** `npm run volano-366` riscritto a passo fisso: 42 s invece di circa 235; verde, rosso 366 (0,188) e rosso 3750 tutti riconosciuti. La tolleranza passa da 0,06 (sei letture a orologio per scena) a 0,10 u, ma ora vale a ogni fotogramma e anche verso il basso.
+- **Vicini verdi:** 20 su gambe, piedi e difensori (`guardia-1683` dura 192 s).
+- **Non girati:** gate completo, partita-vera, telefono.
