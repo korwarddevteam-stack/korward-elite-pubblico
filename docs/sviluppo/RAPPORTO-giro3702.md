@@ -1,5 +1,7 @@
 # Giro 3702 · PO-3929 · La convocazione dal divano si apre subito
 
+> Superato: il montaggio lo fa il giro 3669 (808). Di questo giro resta solo l'orologio fermo sotto il velo, vedi RAPPORTO-giro3703.md.
+
 **Richiesta (Antonio, 28/12).** «Spingi tanto sull'ottimizzazione delle scene 3D perché il caricamento è molto lento.»
 
 **Censimento.** Coi volti gia' cotti (vedi 3664), 29 scene su 38 aperte a freddo, CPU 2 volte piu' lenta: 2-30 s, mediana circa 10; nessuna apre con volti mancanti (fermato prima delle ultime 9). Confrontando con

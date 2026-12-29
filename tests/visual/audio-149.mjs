@@ -52,7 +52,7 @@ let F149 = null; try { F149 = mF && Function('return ' + mF[1])(); } catch (_e) 
 const attese = {}; for (const [n, v] of Object.entries(REG.file)) (attese[v.evento] = attese[v.evento] || { g: v.g, f: [] }).f.push(n);
 const swTxt = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8'); const mS = swTxt.match(/const AUDIO149 = \[(.*?)\];/);
 const swL = mS ? [...mS[1].matchAll(/'\.\/assets\/audio\/([^']+)\.ogg'/g)].map(x => x[1]).sort() : [];
-ok('5 tabella del gioco e precarica di sw.js = registro', !!F149 && JSON.stringify(F149) === JSON.stringify(attese) && JSON.stringify(swL) === JSON.stringify([...Object.keys(REG.file), 'music/menu/429-a-orchestra', 'music/ceremony/inno-centrocampo'].sort()) /* [giro 1133] +2: brano della home (giro 430) e inno (giro 1010), nel registro 'altri' */, `F149 ${F149 ? Object.keys(F149).length + ' eventi' : 'ASSENTE'} · sw.js ${swL.length} ogg`);
+ok('5 tabella del gioco e precarica di sw.js = registro', !!F149 && JSON.stringify(F149) === JSON.stringify(attese) && JSON.stringify(swL) === JSON.stringify([...Object.keys(REG.file), 'music/menu/3584-tutti-in-campo', 'music/ceremony/inno-centrocampo'].sort()) /* [giro 1133] +2: brano della home (giro 430) e inno (giro 1010), nel registro 'altri' */, `F149 ${F149 ? Object.keys(F149).length + ' eventi' : 'ASSENTE'} · sw.js ${swL.length} ogg`);
 
 /* ---------------- B. browser ---------------- */
 if (!process.env.CPM_NO_BUILD) execFileSync('node', [path.join(ROOT, 'tools/build-dist.mjs'), '--web'], { stdio: 'ignore' });

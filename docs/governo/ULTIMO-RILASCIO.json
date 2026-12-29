@@ -1,10 +1,10 @@
 {
-  "versione": "7.999.806",
-  "precedente": "7.999.805",
-  "quando": "2026-12-29T01:20:00Z",
+  "versione": "7.999.808",
+  "precedente": "7.999.807",
+  "quando": "2026-12-29T12:30:00Z",
   "tag": null,
   "modo": "manuale-PO",
-  "corsa_treno": "gate completo verde sul ramo",
-  "nota": "I bambini hanno finalmente un aspetto da bambini: corpo, testa e posa più piccoli e proporzionati (giri 3460-3461, approvati da Antonio); la fascia di statistiche e pagelle della partita 2D ha il fondo pieno, i colori delle squadre e tasti disegnati (giro 3330); i telefoni da 2-4 GB preparano le scene dietro la Home una alla volta e dopo la firma visite e arrivo allo stadio arrivano pronti (giri 3658-3659); le scene nascoste non muovono i corpi a ogni pezzo (giro 3665); nello scambio col compagno il pallone resta sullo schermo e nel cross col dribbling c'è un solo stacco nero (giri 3642-3643); in «Rientra e tira» e mentre stacchi di testa o colpisci al volo i compagni girano al largo (giri 3647-3648); dopo un tiro sbagliato la gamba non scatta più quando riprendi a correre (giro 3650)",
+  "corsa_treno": "gate completo sul ramo",
+  "nota": "La partita e le scene a schermo intero hanno una rete di sicurezza: se il disegno 3D si ferma per 8 s o la grafica si perde per più di 3 s, la scena si chiude da sola col suo tasto, e in partita il 3D si rimonta una volta e poi si passa al campo 2D (giro 3707); nel pre-partita del capitano lo sguardo è all'altezza degli occhi, non più verso il pavimento (giro 3708); a inizio stagione conferenza e serata di presentazione si preparano insieme, prima dell'intervista della settimana (giro 3693); la convocazione dal divano e le interviste si montano dietro la Home (giri 3669, 3692); sulla finta e tiro nessun compagno finisce addosso all'eroe e sul tiro murato il pallone raccolto è coerente (giri 3671-3672); i bambini dell'ingresso costano meno a ogni fotogramma (giro 3622)",
   "data": "2026-12-21T12:10:00Z"
 }

@@ -1,0 +1,36 @@
+#!/usr/bin/env node
+/* [giro 3675 · PO-3902, Antonio 28/12 «Spingi tanto sull'ottimizzazione delle scene 3D perché il caricamento è molto lento»] IL PULLMAN DEL RITIRO E' PRONTO ANCHE SOTTO I 6 GB.
+   Il telefono finto dichiara CPM_GB (4). Percorso vero di pronta-3498: Continua · WH ms di Home · Avvia Stagione · GUARDA ms di pullman · Parti per il ritiro. Processore CPU volte piu' lento.
+     A · dal tocco su «Avvia Stagione» al pullman che si vede: al massimo TP secondi, con le sue cinque persone
+     B · la pagina del ritiro si apre col campo entro TETTO secondi (montato sotto il pullman)
+     C · in Home resta viva una scena sola   D · finito il racconto non resta nessuna scena in attesa   E · nessun errore
+   Uso: npm run pullman-3675 · CPM_ROSSO=1 (__CPM_NO_G3675) deve bocciare A. */
+import fs from 'node:fs';
+if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
+const { startServer, launchBrowser, installCdnRoutes, sleep } = await import('./lib/harness.mjs'); const { SAVE489, clicca, statoR } = await import('./misura-489.mjs');
+const GB = +(process.env.CPM_GB || 4), TP = +(process.env.CPM_TP || 1.5), GUARDA = +(process.env.CPM_GUARDA || 9000), ROSSO = process.env.CPM_ROSSO === '1', CPU = +(process.env.CPM_CPU || 2), TETTO = +(process.env.CPM_TETTO || 1.5), WH = +(process.env.CPM_WH || 15000), FOTO = process.env.CPM_FOTO || '';
+const srv = await startServer(), b = await launchBrowser(), ko = new Set(), err = []; const ok = (l, c, m) => { if (!c) ko.add(l); console.log((c ? '  ✓ ' : '  ✗ ') + l + ' · ' + m); };
+const ctx = await b.newContext({ viewport: { width: 384, height: 758 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' }); await installCdnRoutes(ctx); const page = await ctx.newPage(); page.on('pageerror', e => err.push(String(e.message).slice(0, 160)));
+await page.addInitScript(([s, r, gb]) => { Object.defineProperty(Navigator.prototype, 'deviceMemory', { configurable: true, get: () => gb }); Object.assign(window, { __CPM_GLB: true, __CPM_TOD: 'day', __CPM_G2794: 1, __CPM_DISCO502: 1, __CPM_DISCO3034: 1 }, r ? { __CPM_NO_G3675: 1 } : {}); try { localStorage.setItem('cpm-v3', s); localStorage.setItem('cpm-intro-seen', '1'); } catch (e) {}
+  window.__L = []; try { new PerformanceObserver(l => l.getEntries().forEach(e => window.__L.push([Math.round(e.startTime), Math.round(e.duration)]))).observe({ entryTypes: ['longtask'] }); } catch (e) {}
+  const R = window.__R98 = { a: null, v: null }; const g = () => { const C = document.querySelector('[data-cpm="ritiro489"]'); if (C && R.a == null) R.a = performance.now();
+    if (C) { const cv = [...C.querySelectorAll('canvas')].filter(c => c.width > 50 && c.getBoundingClientRect().height > 90), veli = [...C.querySelectorAll('[data-att2756],[data-att1175a],.a1029v')].filter(e => getComputedStyle(e).display !== 'none' && getComputedStyle(e).visibility !== 'hidden' && +getComputedStyle(e).opacity > .5);
+      if (cv.length && !veli.length && cv.some(c => !/brightness\(0\)/.test(c.style.filter || '')) && (window.__CPM_R481 || {}).pronta) { R.v = performance.now(); return; } } requestAnimationFrame(g); }; requestAnimationFrame(g); }, [JSON.stringify(SAVE489), +ROSSO, GB]);
+await page.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 }); await page.waitForFunction(() => document.getElementById('root').children.length > 0, null, { timeout: 90000 }); await sleep(1500);
+await page.locator('button,[role=button]').filter({ hasText: /Continua/ }).first().click({ timeout: 20000 }); await sleep(1500); await clicca(page, '^Non ora$');
+const cdp = await ctx.newCDPSession(page); await cdp.send('Emulation.setCPUThrottlingRate', { rate: CPU }); const t0 = await page.evaluate(() => performance.now()); await sleep(WH);
+const vive = await page.evaluate(() => [...document.querySelectorAll('[data-pronta3441="attesa"]')].map(e => e.dataset.k3441)); console.log('  in Home aspetta: ' + (vive.join() || 'niente'));
+const ta = await page.evaluate(() => performance.now()); await page.locator('button', { hasText: /Avvia Stagione/i }).last().click({ timeout: 20000 });
+const pv = await page.waitForFunction(() => { const c = [...document.querySelectorAll('canvas')].find(c => !c.closest('[data-pronta3441="attesa"]') && c.getBoundingClientRect().height > 200); if (!c || /brightness\(0\)/.test(c.style.filter || '')) return 0; const velo = [...document.querySelectorAll('[data-att2756],[data-att1175a],.a1029v')].some(e => { const k = getComputedStyle(e); return !e.closest('[data-pronta3441="attesa"]') && k.display !== 'none' && k.visibility !== 'hidden' && +k.opacity > .5; }); const g = window.__CPM_G1020; return !velo && g && g.pronta && g.fot > 2 && performance.now(); }, null, { timeout: 60000, polling: 60 }).then(h => h.jsonValue());
+await sleep(GUARDA); const nP = await page.evaluate(() => ((window.__CPM_G1020 || {}).imbarco3342 || {}).n || 0); if (FOTO) await page.screenshot({ path: `${FOTO}/pullman-${GB}-${ROSSO ? 'rosso' : 'verde'}.png` });
+for (let k = 0; k < 8 && !(await page.locator('button', { hasText: /Parti per il ritiro/i }).count()); k++) await sleep(800);
+const tc = await page.evaluate(() => performance.now()); await page.locator('button', { hasText: /Parti per il ritiro/i }).last().click({ timeout: 10000 });
+await page.waitForFunction(() => window.__R98.v, null, { timeout: 90000, polling: 200 }); if (FOTO) await page.screenshot({ path: `${FOTO}/ritiro-1-${ROSSO ? 'rosso' : 'verde'}.png` });
+const R = await page.evaluate(() => ({ ...window.__R98, L: window.__L, modo: document.querySelector('[data-cpm="ritiro489"]').dataset.scena518 })), S = await statoR(page);
+ok('A', (pv - ta) / 1000 <= TP && nP === 5, `dal tocco al pullman ${((pv - ta) / 1000).toFixed(2)} s (tetto ${TP}), persone ${nP}`);
+ok('B', (R.v - R.a) / 1000 <= TETTO && S && S.pronta, `pagina del ritiro senza campo per ${((R.v - R.a) / 1000).toFixed(2)} s (tetto ${TETTO})`);
+ok('C', vive.length <= (GB < 4 ? 1 : 2)/* giro 3678: da 4 GB i posti sono due */, `scene vive in Home ${vive.length}`);
+for (let k = 0; k < 14 && await clicca(page, '^(Vai al finale|Avanti)'); k++) await sleep(500); await page.evaluate(() => { const D = [...document.querySelectorAll('button')].filter(x => x.offsetParent && !/Salta|Vai|Avanti/.test(x.textContent)); D.length && D[D.length > 1 ? 0 : 0].click(); }); await sleep(2500);
+const D = await page.evaluate(() => ({ el: document.querySelectorAll('[data-k3441="ritiro"],[data-k3441="partenza"]').length, altre: [...document.querySelectorAll('[data-pronta3441]')].map(e => e.dataset.k3441 + ' ' + e.dataset.pronta3441).join()/* [giro 3559] a ritiro chiuso un'altra scena in fila puo' ripartire */, rit: !!document.querySelector('[data-cpm="ritiro489"]') })); ok('D', !D.el && !D.rit, `alla fine ${JSON.stringify(D)}`);
+ok('E', !err.length, `errori ${err.length ? err[0] : 0}`);
+await b.close(); srv.close(); const K = [...ko].sort().join(), buono = ROSSO ? ko.has('A') && !['C', 'E'].some(x => ko.has(x)) : !ko.size; console.log(`${buono ? 'PASS' : 'FAIL'} [${ROSSO ? 'rosso' : 'verde'} ${GB} GB] ${ROSSO ? 'atteso A, ' : ''}falliti: ${K || 'nessuno'}`); process.exit(buono ? 0 : 1);

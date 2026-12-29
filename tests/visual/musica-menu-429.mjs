@@ -28,6 +28,7 @@ const ROOT = path.resolve(QUI, '../..');
 const DIST = path.resolve(process.env.CPM_DIST || path.join(ROOT, 'dist-web'));
 const REG = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/audio/LICENZE.json'), 'utf8'));
 const NOMI = { A: 'music/menu/429-a-orchestra', B: 'music/menu/429-b-elettronica', C: 'music/menu/429-c-stadio' };
+const MENU = 'music/menu/3584-tutti-in-campo'; /* [giro 3584] nella home suona la sigla */
 const DEFAULT = 'music/menu/spiaggia-loop';
 const sha = (p) => crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
 
@@ -117,7 +118,7 @@ async function gioco(scelta, rosso) {
   await b.close(); return { monta, s, naturale: naturale || null, errs };
 }
 async function braccio(rosso) {
-  const passi = []; const want = NOMI.A, reg = REG.altri[`${want}.ogg`];
+  const passi = []; const want = MENU, reg = REG.altri[`${want}.ogg`];
   for (const L of rosso ? [null] : ['B', 'C', null]) {
     const r = await gioco(L, rosso);
     passi.push({ nome: L ? `7${L} il vecchio cpm-menu429=${L} e' ignorato: il menu suona A` : '8 senza nulla il menu suona A',
