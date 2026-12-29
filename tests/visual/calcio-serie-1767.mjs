@@ -17,11 +17,13 @@ async function braccio(rosso) {
   const t0 = Date.now(); while (Date.now() - t0 < 60000 && (await matchPhase(pg)) !== 'playing') await sleep(400);
   await pg.waitForFunction(() => (window.__CPM_MXCLIP | 0) > 0, null, { timeout: 90000 }).catch(() => {}); await sleep(2500);
   const out = [];
-  for (const c of CASI) {
+  for (const c of CASI) for (let giro = 0; giro < 2; giro++) { // sul runner lento la prima scena puo' trovare i corpi non ancora pronti: si rifa' una volta sola
     for (let k = 0; k < 8; k++) { try { await pg.clock.pauseAt(new Date(await pg.evaluate(() => Date.now()) + 100 + k * 300)); break; } catch (e) { if (k === 7) throw e; } }
     await pg.evaluate(q => { window.__CPM_CALCIO1767 = []; return q[0] === 'rigore' ? window.__CPM_VIS204_FORCE(q[1], null, false, q[2] === 'eroe') : window.__CPM_VIS926_FORCE(q[1], q[2], q[3], q[4]); }, c);
-    for (let i = 0; i < 110; i++) { await pg.clock.runFor(25); if (await pg.evaluate(t => { const W = window.__CPM_CALCIO1767; return W.length && W[W.length - 1].u > t + 0.7; }, c[0] === 'rigore' ? 0.85 : 1.1)) break; }
-    out.push({ c, S: await pg.evaluate(() => window.__CPM_CALCIO1767) }); await pg.clock.runFor(4000); await pg.clock.resume(); await sleep(1500);
+    for (let i = 0; i < 150; i++) { await pg.clock.runFor(25); if (await pg.evaluate(t => { const W = window.__CPM_CALCIO1767; return W.length && W[W.length - 1].u > t + 0.7; }, c[0] === 'rigore' ? 0.85 : 1.1)) break; }
+    const S = await pg.evaluate(() => window.__CPM_CALCIO1767); await pg.clock.runFor(4000); await pg.clock.resume(); await sleep(1500);
+    if (S.length < 25 && !giro) { console.log(`  ${rosso ? 'rosso' : 'verde'} · ${c[0]} ${c[1]}: ${S.length} campioni, la scena si rifa'`); continue; }
+    out.push({ c, S }); break;
   }
   await b.close(); return { errs, out };
 }

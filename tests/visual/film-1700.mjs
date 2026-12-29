@@ -84,7 +84,9 @@ if (E.CPM_GI) {
 if (E.CPM_VIS) {
   await page.evaluate(() => { window.__CPM_AUTOPLAY(false); window.__FILM.on(); }); const fuori = {}, SEC = +(E.CPM_SEC || 5); let nv = 0;
   for (const v of E.CPM_VIS.split(',')) { const [es, chi] = v.split(':'), fr = [], nome = 'vis' + nv++;
-    console.log(nome, v, await page.evaluate(([e, h, a]) => window.__CPM_VIS204_FORCE(e, null, false, h, a ? 'A' : 'H'), [es, chi === 'eroe', chi === 'avv']));
+    const pz = /^pun_/.test(chi || '') ? chi.split('_') : null; /* [giro 3614] goal:pun_79_58_46[_eroe] = punizione di sola visione dal punto 79,58 verso 46 */
+    if (pz) console.log(nome, v, await page.evaluate(q => window.__CPM_VIS926_FORCE(q[0], q[1], q[2], q[3], q[4]), [es, +pz[1], +pz[2], +pz[3], pz[4] === 'eroe']));
+    else console.log(nome, v, await page.evaluate(([e, h, a]) => window.__CPM_VIS204_FORCE(e, null, false, h, a ? 'A' : 'H'), [es, chi === 'eroe', chi === 'avv']));
     for (let i = 0; i < SEC * 1000 / DT; i++) { const foto = OGNI > 0 && i % OGNI === 0; fr.push(await page.evaluate(async ([d, s]) => { await window.__FILM.passo(d, s); return { t: performance.now(), tit: document.body.innerText.includes('PROVA') }; }, [DT, !foto]));
       if (foto) await page.screenshot({ path: OUT + `/${nome}-${String(i).padStart(4, '0')}.jpg`, type: 'jpeg', quality: 85, animations: 'allow' }); }
     fuori[nome] = fr; for (let i = 0; i < 40; i++) await page.evaluate(() => window.__FILM.passo(100, true)); }

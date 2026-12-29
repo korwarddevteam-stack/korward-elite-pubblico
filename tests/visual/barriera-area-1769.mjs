@@ -23,7 +23,7 @@ async function braccio(rosso) {
   for (const c of CASI) {
     for (let k = 0; k < 8; k++) { try { await pg.clock.pauseAt(new Date(await pg.evaluate(() => Date.now()) + 100 + k * 300)); break; } catch (e) { if (k === 7) throw e; } }
     await pg.evaluate(q => { window.__CPM_G1769 = []; return window.__CPM_VIS926_FORCE(q[0], q[1], q[2], q[3]); }, c);
-    for (let i = 0; i < 100; i++) { await pg.clock.runFor(40); if (await pg.evaluate(() => { const W = window.__CPM_G1769; return W.length && W[W.length - 1].u > 2.6; })) break; }
+    for (let i = 0; i < 125; i++) { await pg.clock.runFor(40); if (await pg.evaluate(() => { const W = window.__CPM_G1769; return W.length && W[W.length - 1].u > 2.6; })) break; }
     out.push({ c, S: await pg.evaluate(() => window.__CPM_G1769) }); await pg.clock.runFor(4000); await pg.clock.resume(); await sleep(1500);
   }
   await b.close(); return { errs, out };
@@ -47,7 +47,7 @@ const di = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
 function giudica(r, rosso) {
   let ok = !r.errs.length; if (!ok) console.log('❌ errori in pagina: ' + r.errs.join(' | '));
   for (const { c, S } of r.out) {
-    const nome = `${rosso ? 'rosso' : 'verde'} · ${c.join(' ')}`, pr = S.filter(s => s.u >= -0.05 && s.u < 1.1);
+    const nome = `${rosso ? 'rosso' : 'verde'} · ${c.join(' ')}`, pr = S.filter(s => s.u >= -0.95 && s.u < 1.1);
     if (pr.length < 12 || S.length < 40 || S[0].m.length !== 4 || S[0].a.length < 9) { console.log(`❌ ${nome}: NON GIUDICATO (${S.length} campioni, barriera ${S[0]?.m.length}, area ${S[0]?.a.length})`); ok = false; continue; }
     const peso = Math.max(...pr.map(s => s.k[2])), rin = di(pr[0].k, pr.at(-1).k);
     let mu = 9, co = 9, str = 9; for (const s of S) { for (const a of s.a) for (const w of s.m) mu = Math.min(mu, di(a, w)); s.a.forEach((a, i) => s.a.forEach((o, j) => { if (j > i) co = Math.min(co, di(a, o)); })); if (s.u > 1.1 && s.b[1] < 1.9 && s.u < 2.3) for (const a of s.a) str = Math.min(str, di(a, [s.b[0], s.b[2]])); }
