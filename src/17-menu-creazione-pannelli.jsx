@@ -183,6 +183,7 @@ const CREDITI254=[
     {n:"«Interface Sounds» e «85 Short Music Jingles»",d:"Suoni dell'interfaccia e jingle della carriera. Fonte: opengameart.org",aut:"Kenney (kenney.nl)",lic:"CC0 1.0 (pubblico dominio)"},
     {n:"«Victory Fanfare Short»",d:"Fanfara di trofei e cerimonie. Fonte: opengameart.org",aut:"cynicmusic",lic:"CC0 1.0 (pubblico dominio)"},
     {n:"«Beach Sports Theme (Loop)»",d:"Musica dei menu. Fonte: opengameart.org",aut:"Trex0n (Cal McEachern)",lic:"CC0 1.0 (pubblico dominio)"},
+    ...((typeof window!=='undefined'&&window.__CPM_NO_G3584)?[]:[/* [giro 3584] la sigla */{n:"«Tutti in campo»",d:"Sigla del gioco. Basso e batteria registrati dal vero da Karoryfer Samples e Versilian Studios, CC0",aut:"Realizzata per Korward Elite"}]),
     {n:"«Aeitian National Anthem»",d:"Inno a centrocampo (primi 9 secondi, con dissolvenza). Fonte: opengameart.org",aut:"Spring",lic:"CC0 (pubblico dominio)"},
     {n:"«Happy Adventure (Loop)»",d:"Musica della carriera. Fonte: opengameart.org",aut:"TinyWorlds",lic:"CC0 1.0 (pubblico dominio)"},
     /* [giro 2696] i cinque temi, CC0: attribuzione non richiesta, voci di cortesia */
@@ -330,7 +331,7 @@ function _gap1204(){try{return (typeof window!=='undefined'&&window.__CPM_NO_G12
    Chi tocca prima trova tutto come prima. Rosso __CPM_NO_G3473. */
 /* [giro 3627 · PO-3854, Antonio 28/12 «il caricamento e' molto lento, a volte diversi secondi»] LA PRIMA SCENA DOPO «CONTINUA» COMINCIA QUI. Il corpo dei calciatori (3,7 MB) e i volti di eroe, mister,
    presidente e staff serviranno alla prima scena, e si chiedevano solo arrivati nella Home. Mai con poca memoria, risparmio dati o 3D spento. Rosso window.__CPM_NO_G3627 */
-function scaldaModello3627(p){try{const n=navigator;if(window.__CPM_NO_G3627||window.__CPM_GLB===false||typeof loadGLB!=='function'||(n.deviceMemory>0&&n.deviceMemory<4)||(n.connection&&n.connection.saveData))return;
+function scaldaModello3627(p){try{const n=navigator;if(window.__CPM_NO_G3627||window.__CPM_GLB===false||typeof loadGLB!=='function'||(n.deviceMemory>0&&n.deviceMemory<(window.__CPM_NO_G3677?4:2))/* [giro 3677 · PO-3904] anche da 2 GB: dal 3658 le scene si preparano pure li' e questi file servono comunque in Home, solo piu' tardi */||(n.connection&&n.connection.saveData))return;
   const W=window.__CPM_W3627={t0:performance.now()};loadGLB('./assets/cgtrader-review-lod1-kit-adapter.glb').then(()=>{W.ms=performance.now()-W.t0;if(typeof scaldaPersone3013==='function')scaldaPersone3013(p,false);sospesa3667(p);}).catch(()=>{});}catch(_e){}}
 /* [giro 3667 · PO-3894, Antonio 28/12 «il caricamento e' molto lento, a volte diversi secondi»] L'INTERVISTA (O IL COLLOQUIO COL MISTER) LASCIATA A META' SI PREPARA DAL MENU. Chi chiude il gioco davanti a una domanda la ritrova appena tocca
    «Continua» (giro 201): nessuna Home prima, quindi nessun momento per prepararla, e la sala partiva da zero (5 s sul banco). La domanda e' scritta nel salvataggio: si monta qui, con le stesse chiavi e la stessa

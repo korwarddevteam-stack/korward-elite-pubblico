@@ -5036,6 +5036,11 @@ function _tenda624(av,sm,U,lod){try{const S=TESTE470,T=THREE,M=U.mod;if(!sm.isSk
    passa oltre senza leggere ne' cuocere. Rosso __CPM_NO_G1222 = riferimento forte (il comportamento di prima). Testimone __CPM_T1222.saltati. */
 function _rif1222(o){try{if(typeof WeakRef==='function'&&!(typeof window!=='undefined'&&window.__CPM_NO_G1222))return new WeakRef(o);}catch(_e){}return _forte1222(o);}
 function _forte1222(o){return {deref:()=>o};}
+/* [giro 3663 · PO-3890, rosso __CPM_NO_G3663, guardiano fila-chiusa-3663] I VOLTI DI UNA SCENA CHIUSA NON FANNO ASPETTARE QUELLA DOPO. La fila tiene i corpi per riferimento debole (giro 1222), ma il
+   volto in lavorazione tiene il suo corpo, quindi la scena, quindi tutti gli altri: dopo la parata la fila continuava coi volti di una scena che non c'era piu' (46 in attesa, 20 s sul banco, scena in memoria). */
+const _CHIUSE3663=typeof WeakSet==='function'?new WeakSet():null;
+function _chiudi3663(S){try{if(_CHIUSE3663&&S)S.forEach(s=>_CHIUSE3663.add(s));}catch(_e){}}
+function _chiusa3663(o){try{if(!_CHIUSE3663||(typeof window!=='undefined'&&window.__CPM_NO_G3663))return false;let q=o;while(q.parent)q=q.parent;return _CHIUSE3663.has(q);}catch(_e){return false;}}
 function _salto1222(){try{const W=typeof window!=='undefined'&&window.__CPM_T1222;if(W)W.saltati=(W.saltati|0)+1;}catch(_e){}}
 /* testa470(corpo, figurina, opzioni): figurina = {n, file, p} (aspettoFigurina225) oppure {n, file, p} dato a mano (banco). Asincrona. */
 function testa470(av,fig,opz){try{if(!av||!fig||typeof THREE==='undefined'||typeof document==='undefined')return false;const n=typeof fig==='object'?fig.n:fig;if(n==null)return false;
@@ -5049,7 +5054,7 @@ function testa470(av,fig,opz){try{if(!av||!fig||typeof THREE==='undefined'||type
        in attesa della cottura (heap misurato 350 MB contro 140): ora ce n'e' una sola viva, come quando la cottura era immediata. */
     const tc502=_ora502();/* [giro 502] testimone dei tempi per corpo (solo se la sonda ha creato window.__CPM_T502) */
     const wav1222=_rif1222(av);_nota3069(n,file,U.pelle,wav1222);/* [giro 1222] la fila tiene il corpo per riferimento debole: vedi _rif1222 */
-    const coda502=()=>{const j3014=fatto=>{const av=wav1222.deref();if(!av||av.userData.testa470!==U){_salto1222();fatto();return;}const tj502=_ora502();_prep470(()=>{const S=TESTE470,riga=S.dati.t[n+''];if(!riga||av.userData.testa470!==U||U.pronta){fatto();return;}
+    const coda502=()=>{const j3014=fatto=>{const av=wav1222.deref();if(!av||av.userData.testa470!==U||_chiusa3663(av)){_salto1222();fatto();return;}const tj502=_ora502();_prep470(()=>{const S=TESTE470,riga=S.dati.t[n+''];if(!riga||av.userData.testa470!==U||U.pronta){fatto();return;}
       _disco502(n,riga,U.pelle,()=>_leggi470(n,file,riga,U.pelle,R=>{if(av.userData.testa470!==U){fatto();return;}try{U.rit=R;if(!R.mod)R.mod=_modello470(R);U.mod=R.mod;_lru496(n,R);
           /* [giro 496] la cottura va in coda e a fette (_cotto496): chi chiede la stessa figurina mentre cuoce aspetta la stessa trama */
           const fine0=()=>{if(av.userData.testa470!==U||!R.tex)return;try{U.tex=R.tex;const tv=_ora502();_veste470(av);U.pronta=true;try{const W=window.__CPM_T502;if(W)W.push([Math.round(tc502),Math.round(tj502-tc502),Math.round(tv-tc502),Math.round(_ora502()-tv),n,R.disco502?1:0]);}catch(_e){}}catch(e){try{window.__CPM_ERR470=String(e&&e.stack||e);}catch(_e){}}},fine=()=>_quando508(fine0);/* [giro 508] la testa pronta si indossa fuori dalle fasi lente (nuova trama e nuovo programma al primo disegno) */
@@ -7018,7 +7023,7 @@ const _DIETRO3559=new Set(['zona','riunione','presidente','festa','firma','fasci
    4,7-5,9 s. Ora, se la piazza era gia' pronta, il campo continua; altrimenti torna in fila e riparte sotto la piazza, appena si vede. Rosso window.__CPM_NO_G3656, guardiano pronta-3498 */
 const _SEGUITO3656={ritiro:'partenza'};/* [giro 3659 · PO-3886] con poca memoria il trasferimento restava freddo dopo la firma: visite 4,2 s, arrivo allo stadio 5,3 (robot, 2 GB dichiarati). Qui il seguito si monta sotto la scena che si guarda, uno solo:
    visite sotto la firma, stadio sotto le visite. Due scene insieme restano molto sotto la partita. Rosso window.__CPM_NO_G3659 */
-const _SEGUITO3659={infermeria:'firma',arrivoclub:'infermeria'};
+const _SEGUITO3659={infermeria:'firma',arrivoclub:'infermeria',...(typeof window!=='undefined'&&window.__CPM_NO_G3676?{}:{parata:'gala'})};/* [giro 3676 · PO-3903] la parata si monta sotto il gala che si guarda: con 2-3 GB restava in fila fino alla fine della serata (12 s sul banco). Rosso window.__CPM_NO_G3676 */
 function _segue3656(q,k){if(typeof window!=='undefined'&&(window.__CPM_NO_G3656||_poca3658()&&window.__CPM_NO_G3659))return false;const p=_SEGUITO3656[q]||(_poca3658()?_SEGUITO3659[q]:null),w=p&&(window.__CPM_W3441||{})[p];if(!w)return false;if(k)return p===k&&!!w.pronta;const P=_PR3441.get(p);return !!(P&&P.preso&&(w.viva||w.pronta));}
 function _g3559(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G3559);}catch(_e){return true;}}
 /* [giro 3658 · PO-3885, Antonio 28/12 «le prestazioni del gioco devono essere davvero importanti»] ANCHE CON POCA MEMORIA LA SCENA E' PRONTA. Sotto i 4 GB non si preparava niente (prudenza del 3441, mai misurata): i telefoni
@@ -7029,7 +7034,11 @@ function _poca3658(){const m=_ram3658();return m>=2&&m<4&&!(typeof window!=='und
 function _niente3658(){const m=_ram3658();return m>0&&m<4&&(!_poca3658()||typeof window!=='undefined'&&!!window.__CPM_IN_PARTITA923);}
 function _libera3658(){if(_poca3658())for(const [q,P] of [..._PR3441])if(!P.preso)_cedi3559(q);}
 try{if(typeof document!=='undefined')document.addEventListener('visibilitychange',()=>{if(document.hidden)_libera3658();});}catch(_e){}
-function _pari3559(){return typeof navigator!=='undefined'&&navigator.deviceMemory>0&&navigator.deviceMemory<6?1:2;}
+/* [giro 3678 · PO-3905, Antonio 28/12 «il caricamento è molto lento, a volte diversi secondi»] DUE SCENE PRONTE ANCHE DA 4 GB. Il telefono dichiara la memoria per scatti (2, 4, 8): «da 6 GB in su» voleva dire 8, e chi ne ha 4 o 6
+   teneva una scena sola: a fine stagione il gala occupava il posto e la cena del presidente si apriva fredda. In Home con due scene pronte si resta sotto il picco della partita; in cambio qui la partita butta le scene in attesa.
+   Rosso window.__CPM_NO_G3678 */
+function _media3678(){const m=_ram3658();return m>=4&&m<6&&!(typeof window!=='undefined'&&window.__CPM_NO_G3678);}
+function _pari3559(){const m=_ram3658();return m>0&&m<6&&!_media3678()?1:2;}
 /* [giro 3578 · PO-3805, Antonio 28/12 «il caricamento è molto lento, a volte diversi secondi»] LA SCENA SCELTA NON PERDE IL POSTO. Fra il tocco e l'apertura passa almeno un quarto di secondo: se in
    quell'attimo cominciava a prepararsi da sola un'altra scena (il ritiro dopo il pullman), quella scelta, pronta, tornava in fila e nessuno la rimontava: si apriva dopo 25 s. Chi e' stato toccato si
    segna qui e finche' non si apre le altre aspettano. Rosso window.__CPM_NO_G3578 */
@@ -7508,7 +7517,7 @@ function _velo1029(r){try{const R=r.render.bind(r);const V={fatto:false,t0:0,vel
     if(V.s2756&&!V.velato&&s&&s.isScene){_viaSchermo2756(V.s2756,true);V.s2756=null;}/* [giro 2756] una scena che non si vela si vede dal primo disegno */
     if(s&&s.userData&&s.userData.capelli1029)_capelliScena1029(r,s);}catch(_e){}
     const _u3397=V.velato?null:_viso3397(r,s),_f1914=_oriz1914(s,c),_n3256=V.fatto?_fuori3256(r,s,c):0;if(_f1914===null&&!_n3256&&!_u3397)return R(s,c);try{return R(s,c);}finally{if(_u3397){for(const o of _u3397.via)o.visible=true;for(const o of _u3397.omv)o.visible=true;}if(_n3256)_dentro3256(r);if(_f1914!==null){c.fov=_f1914;c.updateProjectionMatrix();}}};/* [giro 1914] ottica stretta solo per questo disegno *//* [giro 1029] sotto il velo si disegna un fotogramma su quattro: il tempo va alla cottura dei volti (rosso __CPM_NO_G1029W) *//* volti pronti: si disegna ancora UNA volta sotto il velo (la prima resa delle teste cotte compila i materiali: sul banco 8 s) e si alza al fotogramma dopo, cosi' la scena ferma l'orologio anche per quella resa */
-  const D2668=r.dispose;if(typeof D2668==='function')r.dispose=function(){if(V.velato&&_g2668())mostra(false);const z=D2668.apply(r,arguments);if(_g3398()){r.__v3397=r.__f3256=null;V.cam=null;try{if(V.S3398&&(typeof _CPM_TEST==='undefined'||!_CPM_TEST))_lascia3398(V.S3398);}catch(_e){}V.S3398=V.u3398=null;}return z;};/* [giro 3398] un disegnatore chiuso puo' restare in memoria (lo tiene un materiale comune): non deve tenere la scena *//* [giro 2668] */
+  const D2668=r.dispose;if(typeof D2668==='function')r.dispose=function(){if(V.velato&&_g2668())mostra(false);const z=D2668.apply(r,arguments);if(_g3398()){r.__v3397=r.__f3256=null;V.cam=null;_chiudi3663(V.S3398);try{if(V.S3398&&(typeof _CPM_TEST==='undefined'||!_CPM_TEST))_lascia3398(V.S3398);}catch(_e){}V.S3398=V.u3398=null;}return z;};/* [giro 3398] un disegnatore chiuso puo' restare in memoria (lo tiene un materiale comune): non deve tenere la scena *//* [giro 2668] */
   r.__velo1029=V;}catch(_e){}return r;}
 (function(){try{if(typeof THREE==='undefined'||!THREE.WebGLRenderer||THREE.WebGLRenderer.__v1029)return;const O=THREE.WebGLRenderer;
   const N=function(o){const r=new O(o);return _velo1029(r);};N.prototype=O.prototype;N.__v1029=true;THREE.WebGLRenderer=N;}catch(_e){}})();

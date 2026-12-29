@@ -29,7 +29,9 @@ async function braccio(rosso) {
     const ok = await page.waitForFunction(() => { const c = document.querySelector('#b3398 canvas'); return !!c && (window.__T3398 = window.__T3398 || performance.now(), performance.now() - window.__T3398 > 1500) && !_veloAttivo1029(); }, null, { timeout: 40000 }).then(() => true, () => false); await sleep(800);
     if (n === NOMI[0]) aperta = (await vivi()).scene;
     await page.evaluate(() => { window.__T3398 = 0; window.__R3398.unmount(); window.__R3398 = null; document.getElementById('b3398').remove(); }); await sleep(900);
-    R.push({ n, ok, ...await vivi() }); }
+    /* [giro 3663] il volto che si stava preparando tiene il suo corpo finche' non e' finito (una scena, misurato meno di 4 s): si aspetta la fine di quella fila, al massimo 15 s, poi si conta. Una perdita vera resta. */
+    const t0 = Date.now(); await page.waitForFunction(() => !_TURNO496.vivo && !_TURNO496.q.length, null, { timeout: 15000, polling: 200 }).catch(() => {}); const att = (Date.now() - t0) / 1000;
+    R.push({ n, ok, att, ...await vivi() }); }
   await b.close(); return { R, err, aperta };
 }
 const [V, X] = await Promise.all([BR === 'rosso' ? null : braccio(false), BR === 'verde' ? null : braccio(true)]); srv.close();
