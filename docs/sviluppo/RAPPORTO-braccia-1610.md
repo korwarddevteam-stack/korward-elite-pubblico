@@ -1506,3 +1506,14 @@ dribbling-226: gi18 riuscito (dribbling + assist) ha uno scatto di camera fuori 
 - **Resta**: 736 al 61' (nominato a 6,5 m, un altro a 2,6) e altri scarti di 0,1-3 m, quasi tutti senza scambio; non indagati.
 - **Controllo**: `marcatore-nominato-3599` (verde 5 scene con lo scambio, nessuna lontana; rosso 2 su 4). Vicini verdi: marcatore-2747, duello-quadro-3119, saltato-spalle-3555, dribbling-spalle-3531, giravolta-3558, portatore-286 (solo braccio verde, 9 casi), mappa-unica, test:logic 81/0. `pressing-143`: un rosso alla prima corsa (5,08 m), poi verde 6 volte su 6 con gli stessi numeri della 797.
 - Non girati: gate completo, partita-vera, telefono.
+
+## Giro 3601 · PO-3828 — Nello spogliatoio i compagni sono svegli, non afflitti
+
+Antonio 29/12: «I giocatori nello spogliatoio sembrano afflitti che pregano».
+
+- **Causa.** Tutti i seduti avevano la stessa clip: busto uguale (8-9 gradi) e sguardo a terra di 32-34 gradi, anche durante l'applauso, con le mani giunte davanti al petto.
+- **Correzione** (`Spogliatoio854`, src/16, rosso `__CPM_NO_G3601`): busti diversi fra loro (1,6-24 gradi), testa verso il vicino, poi verso chi parla, poi verso l'eroe che si alza; uno solo chino a sistemarsi il calzettone; durante l'applauso uno ascolta e gli altri battono; il mister guarda la squadra. Nella sconfitta le teste restano basse.
+- **Colore dei visi.** A testa alta la luce schiariva i visi (`SU3601`): distanza dal ritratto mediana da 10,1 a 6, massima da 11,6 a 9,6. Il testimone dei visi inquadrava mento e gola a testa alzata: ora usa la direzione vera del viso.
+- **Guardiano** `spogliatoio-svegli-3601` (club, capitano, cerchio, Nazionale, fascia, sconfitta; verde e rosso).
+- **Rossi già presenti prima:** visi-spogliatoio-2939 (compagni non inquadrati), braccia-vita-2570 (gomito di lei a 4,7 s, scena che cambia a ogni prova).
+- **Non girati:** gate completo, partita-vera, prova sul telefono.
