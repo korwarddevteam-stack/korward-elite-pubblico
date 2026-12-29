@@ -964,7 +964,7 @@ function prendiVolto3003(url){if(!url||_prima3003.img.has(url)||typeof Image==='
 function preparaVolti3003(crea){if(!_g3000(3003))return;
   /* dalla creazione anche le foto dell'apertura (giro 2995): 0,5 MB che su una rete lenta restavano in fila dietro a suoni e modelli, e il filmato si apriva nero */
   if(crea&&typeof _fo2995==='function'&&!window.__CPM_NO_G2995)for(let n=0;n<7;n++)prendiVolto3003(_fo2995(n));
-  const vai=()=>{VOLTI23.ascolta.delete(vai);AVATARS.forEach(a=>prendiVolto3003(voltoUrl("giocatore","avatar-"+a.id)));};
+  const vai=()=>{VOLTI23.ascolta.delete(vai);AVATARS.forEach(a=>prendiVolto3003(voltoUrl("giocatore","avatar-"+a.id,voltiCrea3758(a.id)[0])));};
   if(VOLTI23.idx)return vai();/* prima dei volti si registra chi li chiede: l'indice chiama gli ascolti e solo dopo si dichiara finito */VOLTI23.ascolta.add(vai);_caricaVolti23();}
 const _FETTE23={mister:[0,0.30],procuratore:[0.30,0.50],giornalista:[0.50,0.70],arbitro:[0.70,0.85],dirigente:[0.85,1]};
 /* volti dello staff classificati A VISTA (23/09, l'indice non ha il sesso); gli incerti 30, 244, 330, 344, 730 non stanno in nessuno dei due */
@@ -973,6 +973,10 @@ const _STAFF_M23=new Set([7,59,73,87,101,159,173,187,201,259,273,287,301,359,373
 const _STAFF_F23=new Set([8,16,44,116,130,144,216,230,316,416,430,444,516,530,544,616,630,644,716,744,816,830,844,918,936]);
 const _hash23=(x)=>{let h=2166136261>>>0;const t=String(x);for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}return h>>>0;};
 /* candidati per il volto dell'eroe: giovani giocatori con la carnagione e il colore di capelli dell'aspetto 3D scelto */
+/* [giro 3758 · PO-3985] nella creazione «castani» e «castano chiaro» pescavano la stessa lista: due riquadri con lo stesso volto. Qui il secondo parte da un altro (782).
+   Solo nella creazione, dove il volto scelto si salva: chi legge il primo della lista per una carriera vecchia lo trova com'era. Rosso __CPM_NO_G3758. */
+const _g3758=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3758);
+function voltiCrea3758(avatarId){const c=candidatiEroe23(avatarId),i=(avatarId|0)===4&&_g3758()?c.indexOf(782):-1;return i>0?c.slice(i).concat(c.slice(0,i)):c;}
 function candidatiEroe23(avatarId){
   const I=VOLTI23.idx;if(!I)return [];
   const av=(typeof AVATARS!=='undefined'&&AVATARS.find(a=>a.id===(avatarId|0)))||null;const lab=String(av&&av.label||"").toLowerCase();
@@ -990,9 +994,19 @@ function _eroe23(){try{return (typeof window!=='undefined'&&window.__CPM_EROE23)
 function voltoEroeId23(){const E=_eroe23();if(!E)return null;if(E.volto)return E.volto;const c=candidatiEroe23(E.avatarId);return c.length?c[0]:null;}
 /* da (tipo, chiave) al numero del volto; null = nessun volto (resta il riquadro neutro) */
 const VOLTI_BIMBI1095=[35,357,920,969,871,819,174,515,153,813,390,999,782,562,636,133,171,610,51,334,243,617,837,394,472,840,40,789,556,747,156,600,608,291,863,785,531,777,105,614,149,504,727,122,592,248,820,188,500];
+/* [giro 3759 · PO-3986, Antonio 29/12 «la Nadia Fracassi la fai diventare più figa»] LA VOCE CHE TI ACCOMPAGNA HA UN RITRATTO SUO, lo stesso ovunque compare: personaggio
+   inventato, nato dal volto 8 del catalogo (tools/ritratti/nadia-3759.py). Il volto 8 non lo prende piu' nessun'altra giornalista. Rosso __CPM_NO_G3759. */
+const VOCE3759={chi:"nadia-fracassi",n:1001,f:"voci/nadia-fracassi.webp",da:8};
+/* [giro 3781 · PO-4008, Antonio 29/12 «Cura la grafica allo stesso modo dei due Caronte, ok ai volti»] anche Corrado Bertelli ha il ritratto suo, con la stessa cura (luce, sorriso,
+   grandezza della testa, blu della telecronaca): tools/ritratti/corrado-3781.py, dal volto 501, che nessun altro giornalista prende piu'. Rosso __CPM_NO_G3781. */
+const VOCE3781={chi:"corrado-bertelli",n:1002,f:"voci/corrado-bertelli.webp",da:501};
+const _g3781=()=>typeof window!=='undefined'&&!window.__CPM_NO_G3781;
+const ACCESO3759=true;/* Antonio 29/12 19:29 «Quello nuovo!» */
+const _g3759=()=>typeof window!=='undefined'&&!window.__CPM_NO_G3759&&(ACCESO3759||!!window.__CPM_G3759);
 function voltoId23(tipo,chiave,salto){
   const I=VOLTI23.idx;if(!I)return null;
   const sl=_slugVolto(chiave);const t=tipo||"giocatore";
+  if(t==="giornalista_f"&&sl===VOCE3759.chi&&_g3759())return VOCE3759.n;if(t==="giornalista"&&sl===VOCE3781.chi&&_g3781())return VOCE3781.n;
   if(t==="padre"){/* [giro 860 · PO-1087] il padre del figlio d'arte porta il volto che aveva da eroe (famiglia.padre.voltoEroe): chiave «volto-N» */
     if(typeof window!=='undefined'&&window.__CPM_NO_G860)return null;const m=/^volto-(\d+)$/.exec(sl);return m?+m[1]:null;}
   if(t==="giocatore"){const E=_eroe23();
@@ -1024,7 +1038,7 @@ function voltoId23(tipo,chiave,salto){
      giorno, soglia 5; gli altri volti dello stesso giro al massimo 3,0). Provato e tolto: smorzare il lucido in cottura su tutti i volti
      (6,2 -> 5,8, la striscia e' grigia, non piu' chiara della pelle). Lo staff non lo pesca piu'. Rosso window.__CPM_NO_G1099. */
   const _no1099=(typeof window!=='undefined'&&window.__CPM_NO_G1099)?null:_LUCIDI1099;
-  for(let k=0;k<pool.length;k++){const n=pool[(i+k)%pool.length].n;if(n===riservato)continue;if(_no1099&&t!=="giocatore"&&t!=="avversario"&&_no1099.has(n))continue;if(salti-->0)continue;return n;}
+  for(let k=0;k<pool.length;k++){const n=pool[(i+k)%pool.length].n;if(n===riservato)continue;if(n===VOCE3759.da&&t==="giornalista_f"&&_g3759())continue;if(n===VOCE3781.da&&t==="giornalista"&&_g3781())continue;if(_no1099&&t!=="giocatore"&&t!=="avversario"&&_no1099.has(n))continue;if(salti-->0)continue;return n;}
   return null;
 }
 /* [23/09 POC] UNA PERSONA, UNA FACCIA, IN OGNI SCENA. Dentro un `ScenaVolti23` ogni figurina registra il volto che mostra; se
@@ -1032,7 +1046,7 @@ function voltoId23(tipo,chiave,salto){
    rendering (deterministico), e fuori dalle collisioni il volto resta quello di sempre. */
 const ScenaCtx23=React.createContext(null);
 function ScenaVolti23({children}){const r=React.useRef(null);if(!r.current)r.current={chi:new Map(),perChiave:new Map()};return <ScenaCtx23.Provider value={r.current}>{children}</ScenaCtx23.Provider>;}
-function _fileVolto23(n){const I=VOLTI23.idx;if(!I||n==null)return null;const r=I.g.find(x=>x.n===n)||I.s.find(x=>x.n===n);return r?I.base+r.f:null;}
+function _fileVolto23(n){const I=VOLTI23.idx;if(!I||n==null)return null;if(n===VOCE3759.n)return I.base+VOCE3759.f;if(n===VOCE3781.n)return I.base+VOCE3781.f;const r=I.g.find(x=>x.n===n)||I.s.find(x=>x.n===n);return r?I.base+r.f:null;}
 function voltoUrl(tipo,chiave,voltoId){
   try{
     const k=(tipo||"giocatore")+"/"+_slugVolto(chiave);
@@ -18493,21 +18507,102 @@ function useGuida2655(pronte,scena,dati){
       <div style={{...(_filo2940()?{background:TINTE.testo,color:TINTE.bg}:{background:TH.success,color:"#06210f"}),fontSize:FS.bodyLg,fontWeight:FW.black,borderRadius:RAD.pill,padding:"9px 18px",boxShadow:TH.shadow,textAlign:"center"}}>{bene}</div></div>}</>;
   return {k,visti,viva,mostrata:k&&su===k?k:null,fatta,nodo};
 }
-const Guida2655=({l,n,tot,dati,onMostrata,onAssente,onAvanti,onSalta})=>{
-  const radice=React.useRef(null),nuvola=React.useRef(null),t0=React.useRef(Date.now()),mostrata=React.useRef(false),portata=React.useRef(false),torna=React.useRef(null);
+/* [giro 3772 · PO-3999, Antonio 29/12 «spiega appena ha una squadra, con i due caronte» · «devi spiegare menù pulsanti ecc»] LA GUIDA DEI TASTI. Prima, arrivati alla
+   prima Home, i cronisti dicevano solo il saluto (e nemmeno quello a chi aveva saltato la guida della partita). Ora Corrado e Nadia mostrano uno per uno
+   i tasti di Adesso, e le altre tre schede la prima volta che si aprono: stesso motore della guida alla partita (foro, anello, fumetto), sceneggiatura sua.
+   Memoria nella CARRIERA (player.casa3772 = passo per scheda), scritta solo all'arrivo nel club: una volta per carriera, mai in quelle gia' avviate, vale anche
+   se la guida della partita e' stata saltata. Si salta subito; si rivede dalle Opzioni (riv). Un elemento che non c'e' (classifica prima di
+   giocare) si passa oltre. Rosso __CPM_NO_G3772 = solo il saluto di prima. */
+const _g3772=()=>_g2655()&&_corta3004()&&_g3000(3018)&&_F2794()&&!window.__CPM_NO_G3772;
+const CASA3772={
+  dashboard:[
+    {id:"gioca",chi:0,rit:900,sel:'[data-cpm="gioca2794"]',t:"Eccoti a casa! Questo tasto è la tua prossima mossa: prima vivi la settimana, poi giochi la partita."},
+    {id:"salta",chi:1,sel:'[data-cpm="freccia2794"]',t:"Questo invece corre: scegli quante settimane saltare e il gioco le fa da solo. Si ferma quando tocca a te decidere."},
+    {id:"settimane",chi:0,sel:'.f2794-filo',t:"La tua stagione: ogni casella è una settimana, con la sigla dell'avversario. Toccane una per i dettagli."},
+    {id:"gara",chi:1,sel:'.f2794-gara > *',t:"Il prossimo avversario: quanto è forte (il prestigio) e chi parte favorito."},
+    {id:"opzioni",chi:1,sel:'[data-cpm="filo2794"] [aria-label="Opzioni"]',t:"L'ingranaggio apre le opzioni: audio, testo più grande, salvataggi. Da lì rivedi anche questa guida."},
+    {id:"notizie",chi:0,sel:'[data-cpm="altre2794"]',t:"Qui dentro ci sono le notizie e le voci della settimana. Aprilo quando vuoi sapere che aria tira."},
+    {id:"menu",chi:1,sel:'.cpm-nav-tabs',t:"Il menù ha quattro voci.\nAdesso: la settimana e le scelte da fare.\nTu: attributi, storia e trofei.\nSquadra: classifica, calendario, compagni.\nAffari: contratto, procuratore, offerte."},
+    {id:"saluto",sel:'[data-cpm="gioca2794"]',t:"Se non sai cosa fare, premi sempre questo. Da qui cammini da solo: noi ci ritroviamo in telecronaca. Buona carriera!"}],
+  tu:[
+    {id:"tu-valore",chi:0,rit:700,sel:'[data-eroe2797]',t:"Questo sei tu. Il numero grande è quanto vali oggi: cresce con gli allenamenti e con le partite."},
+    {id:"tu-fiducia",chi:1,sel:'[data-cpm="gradini235-home"] > *:first-child',t:"Questa è la fiducia del mister. Più è alta, più spesso giochi dall'inizio."},
+    {id:"tu-porte",chi:0,sel:'[data-cpm="porte2794"]',t:"Da qui apri i tuoi attributi, la tua storia coi trofei e la Nazionale."}],
+  squadra:[
+    {id:"sq-calendario",chi:1,rit:700,sel:'[data-porta="calendario"]',t:"Nel calendario ci sono tutte le tue partite. Accanto trovi le coppe."},
+    {id:"sq-club",chi:0,sel:'[data-porta="club"]',t:"Qui il mister e lo stadio. In «Rosa» conosci i compagni."},
+    {id:"sq-classifica",chi:1,rit:700,sel:'[data-cpm="classifica2794"]',se:p=>(p.standings||[]).some(x=>(x.played||0)>0),t:"La classifica: la tua squadra è quella in oro. Toccala per vederla tutta."}],/* in fondo: compare solo dopo la prima giornata */
+  affari:[
+    {id:"af-porte",chi:1,rit:700,sel:'[data-cpm="porte2794"]',t:"Il tuo contratto e il procuratore, cioè chi tratta con i club al posto tuo."},
+    {id:"af-chiuso",chi:0,sel:'[data-cpm="chiuso2796"]',t:"Offerte, soldi e proprietà si aprono col primo contratto da professionista. È il tuo primo traguardo!"}]};
+/* [giro 3781 · PO-4008, Antonio 29/12 «È importante che il giocatore la prima volta che accede ad una schermata abbia una guida che poi può saltare»] LA GUIDA AL PRIMO INGRESSO IN OGNI
+   SCHERMATA dietro le quattro schede: una o due battute, vere per quello che la pagina mostra anche quando e' vuota. Chiave = scheda e pagina (qui3781); «a.s» vale per tutto lo staff.
+   Una pagina nuova di VISTE2810/2795/2796 aggiunge qui la sua battuta (lo pretende il guardiano guida-schermate-3781). Rosso __CPM_NO_G3781. */
+const _T3781='[data-cpm="testa2794"]',_d3781=k=>'.cpm-scroll [data-cpm="'+k+'"]',_p3781=k=>'.cpm-scroll [data-porta="'+k+'"]';
+const SCHERMATE3781=(()=>{const u=(t,chi,sel)=>[[t,chi,sel]],G={
+  "p.attributi":[["I tuoi attributi. Quelli in oro con la freccia sono i due in cui cresci di più allenandoti.",0,_d3781("attributi2810")+" > div:nth-child(2)"],["Da professionista puoi avere un personal trainer: scegli tu cosa migliorare.",1,_p3781("piano2810")]],
+  "p.ruolo":u("Qui leggi a che gradino sei in squadra e cosa ti manca per salire.",1),
+  "p.storia":[["La tua bacheca: i trofei e i premi che vinci finiscono qui.",0,_d3781("bacheca2810")],["Il resto è la tua carriera scritta: stagioni, imprese, persone e tifosi.",1,_d3781("porte2794")]],
+  "p.trofei":u("Tutti i trofei e i premi che hai vinto.",0),"p.stagioni":u("Ogni stagione che finisci lascia qui la sua riga, con gol, assist e presenze.",0),
+  "p.record":u("I tuoi numeri migliori, da battere.",0),"p.imprese":u("I traguardi della carriera. Quelli in verde li hai già raggiunti.",1),
+  "p.ricordi":u("Le cartoline e le pagine di diario di quello che ti succede.",0),"p.persone":u("Chi ti sta intorno: qui vedi com'è il rapporto coi giornalisti, e più avanti con chi incontri.",1),
+  "p.cuore":u("La squadra per cui tifi da bambino. Se è un'altra, cambiala da qui: il tuo procuratore lo terrà a mente.",1),
+  "p.tifosi":u("I tuoi seguaci. Gli sponsor li guardano: più ne hai, più valgono le loro offerte.",1),"p.ritiro":u("Da qui annunci la tua ultima stagione. Decidi tu quando.",0),
+  nazionale:u("La tua Nazionale: chi la allena, i prossimi tornei e cosa serve per essere chiamato.",0),
+  calendar:u("In cima c'è la partita di questa settimana. Sotto, le prossime; quando le giochi, qui trovi i risultati.",0,_d3781("ora2795")),
+  standings:u("La classifica completa. Se vuoi vedere gli altri campionati, scegli la lega in alto.",0),
+  "c.club":[["Il tuo club. Il prestigio, su 100, dice quanto è forte e conosciuto.",0,_d3781("club2795-testa")],["Tocca «Mister» per sapere cosa pensa di te, «Stadio» per vedere dove giochi.",1,_d3781("porte2794")]],
+  "c.rosa":[["Il tuo posto di oggi: qui leggi se parti titolare, in rotazione o dalla panchina.",0,_d3781("posto2795")],["Chi tira rigori e punizioni, e chi è il capitano. Tocca per vedere a che punto sei tu.",1,_p3781("gerarchie")]],
+  "c.gerarchie":u("Chi viene prima di te per i rigori e le punizioni. Si sale con il tiro, i voti e la fiducia del mister.",1),
+  "c.spogliatoio":u("Il legame coi compagni. Sotto ogni nome c'è il prossimo traguardo e cosa ci guadagni.",1),"c.tutti":u("Tutti i compagni, ruolo per ruolo. L'ultimo numero è quanto valgono; tu sei quello con la stella.",0),
+  "c.mister":u("Chi ti allena e come gioca. La barra è la sua fiducia in te: più sale, più giochi.",1),"c.presidente":u("Cosa ha in mente il club e com'è il rapporto col presidente. Le promesse mantenute lo fanno crescere.",1),
+  "c.stadio":u("Lo stadio di casa, e quanta gente ci sta.",0),"c.bacheca":u("I trofei del club.",0),"c.stagioni":u("Com'è finita ogni stagione del club, anno per anno.",0),
+  "a.contr":[["In cima c'è scritto cosa fare col contratto, anche quando non c'è niente da fare.",1,_d3781("decidi2796")],["Il tuo stipendio a confronto con quello che prenderesti altrove. Appena sotto, quando scade.",0,_d3781("altrove2798"),p=>(p.proStatus||"u18")==="pro"]],
+  "a.merc":u("Qui leggi se il mercato è aperto e se un club ti vuole.",1,_d3781("decidi2796")),"a.cessione":u("Se vuoi cambiare squadra, chiedilo da qui. Attento: la fiducia del mister scende.",1),
+  "a.proc":[["Il procuratore tratta con i club al posto tuo e si tiene una parte dello stipendio.",1,_T3781],["Ogni settimana puoi dargli un compito. Quello con la stella te lo consiglia lui.",0,_d3781("agente198-compito"),p=>(p.proStatus||"u18")==="pro"&&!!p.hasAgent&&!p.agentTask]],
+  "a.chiedi":u("Digli cosa vorresti: si muoverà per quello.",0),"a.piano":u("Quanto vuole farti valere entro fine stagione, e cosa pensa di te. Da qui puoi anche cambiarlo.",1),
+  "a.conto":u("Quanti soldi hai, quanto entra e quanto esce ogni settimana.",1),"a.investi":u("Qui metti al lavoro una parte dei tuoi soldi.",1),
+  "a.staff":u("Persone che paghi tu, ogni settimana, per rendere di più. Lavorano solo se le attivi.",1),"a.s":u("«Attiva» lo mette al lavoro per te. Il costo esce ogni settimana, finché non lo fermi.",0),
+  "a.prop":u("Quello che possiedi. Ogni acquisto cambia come ti vedono i tifosi, il mister e la stampa.",0),"a.accademia":u("Un vivaio col tuo nome. Serve un bel conto in banca.",1),
+  "a.compra":u("Sotto ogni acquisto leggi quanto costa e cosa cambia per te, nel bene e nel male.",1),"a.voci":u("Cosa si dice in giro di te e di quello che compri.",0),
+  "a.coppe":[["Qui leggi a che punto sei con le coppe.",0,_d3781("decidi2796")],["Per sapere come ci si arriva, turno per turno, apri questo.",1,_p3781("guida")]],
+  "a.nazionale":u("La Coppa Nazionale: chi perde esce.",0),"a.europa":u("Il tuo cammino in Europa.",0),"a.partite":u("Le tue partite in Europa, coi risultati.",0),"a.marcatori":u("Chi segna di più in Europa.",0),
+  "a.torneo":u("Il torneo che giochi con la Nazionale.",0),"a.guida":u("Come funziona ogni coppa: chi ci va, quando si gioca, quanti turni.",1),"a.storico":u("Chi ha vinto le coppe, anno per anno.",0)};
+  const o={};for(const k in G)o[k]=G[k].map(([t,chi,sel,se],i)=>({id:k+"."+i,chi,t,rit:i?250:700,sel:sel||_T3781,se}));return o;})();
+/* dove si trova il giocatore, col nome che usa la guida */
+const qui3781=(tab,pro,clu,aff)=>!_g3781()?tab:tab==="profile"?"p."+(pro||"storia"):tab==="club"?"c."+(clu||"club"):["agente","ufficio","coppe"].includes(tab)?"a."+(/^s-/.test(aff)?"s":aff):tab;
+const arrivo3772=p=>p.tutorialDone===true||!_g3772()?p.casa3772:{};/* solo chi arriva adesso nel suo primo club */
+const casaViva3772=p=>{const c=p&&p.casa3772;return _g3772()&&!!c&&typeof c==="object"&&!c.basta&&(_g3781()/* si apre quando ci entri, anche se succede alla terza stagione */||!!c.riv||((p.season||1)===1&&(p.week||1)<=8));};
+function useCasa3772(player,setPlayer,tab,libera,onFine){
+  const [bene,setBene]=React.useState(null);React.useEffect(()=>{if(!bene)return;const t=setTimeout(()=>setBene(null),1800);return()=>clearTimeout(t);},[bene]);
+  const viva=casaViva3772(player),L=(CASA3772[tab]||(_g3781()&&SCHERMATE3781[tab])||[]).filter(x=>!x.se||x.se(player)),i=viva?(player.casa3772[tab]|0):0,l=viva&&libera?L[i]:null;
+  const torna=()=>{const s=document.querySelector('.cpm-scroll');if(s)s.scrollTo({top:0,behavior:"smooth"});};
+  const vai=()=>{setPlayer(p=>({...p,casa3772:{...(p.casa3772||{}),[tab]:i+1}}));if(i+1>=L.length)torna();if(l.id==="saluto"){setBene("Buona carriera!");onFine();}};
+  const pagina=()=>{setPlayer(p=>({...p,casa3772:{...(p.casa3772||{}),[tab]:99}}));torna();if(tab==="dashboard")onFine();};/* [giro 3781] solo questa schermata: le altre si presentano quando ci entri */
+  const basta=()=>{setPlayer(p=>({...p,casa3772:{basta:1}}));torna();setBene("Guida saltata. La ritrovi nelle Opzioni.");onFine();};
+  return {k:l?l.id:null,nodo:<>{l&&<Guida2655 key={"casa"+l.id} l={{...l,casa:1,porta:true,attende:true,testo:()=>l.t}} n={i+1} tot={L.length} dati={{}} onMostrata={()=>{}} onAssente={vai} onAvanti={vai} onSalta={basta} onPagina={pagina}/>}
+    {bene&&<div data-cpm="bene3772" role="status" style={{position:"fixed",top:"calc(14px + env(safe-area-inset-top,0px))",left:0,right:0,zIndex:99991,display:"flex",justifyContent:"center",pointerEvents:"none",padding:"0 16px"}}>
+      <div style={{background:TINTE.testo,color:TINTE.bg,fontSize:FS.bodyLg,fontWeight:FW.black,borderRadius:RAD.pill,padding:"9px 18px",boxShadow:TH.shadow,textAlign:"center"}}>{bene}</div></div>}</>};
+}
+const _tasto3781=(k,t,f,st,pieno)=><button type="button" data-g2655={k} className="cpm-focus" onClick={f} style={{minHeight:48,padding:"6px 10px",borderRadius:RAD.sm,border:pieno?"none":"1px solid "+TH.cardBorder,background:pieno?TINTE.testo:"transparent",color:pieno?TINTE.bg:TH.text,fontFamily:"inherit",fontSize:pieno?FS.bodyLg:FS.body,fontWeight:pieno?FW.black:FW.bold,lineHeight:1.2,cursor:"pointer",...st}}>{t}</button>;
+const Guida2655=({l,n,tot,dati,onMostrata,onAssente,onAvanti,onSalta,onPagina})=>{const g81=_g3781()&&_g3000(3018),[chiede,setChiede]=React.useState(false),rChiede=React.useRef(false);rChiede.current=chiede;
+  const radice=React.useRef(null),nuvola=React.useRef(null),t0=React.useRef(Date.now()),mostrata=React.useRef(false),portata=React.useRef(false),manca=React.useRef(0),alza=React.useRef(0),torna=React.useRef(null);
   const [b,setB]=React.useState(null);const [scossa,setScossa]=React.useState(0);const testo=React.useRef(null);
   React.useEffect(()=>{let vivo=true;
     const giro=()=>{if(!vivo)return;const R=radice.current;if(!R)return;
       /* il puntino dell'eroe sul campo 2D: la tela dice dov'e' (src/15) */
       const punto=e=>{const q=e.__eroe2655;if(!q||performance.now()-q.t>1500&&!mostrata.current)return null;const r=e.getBoundingClientRect(),s=r.width/(e.clientWidth||r.width);return new DOMRect(r.left+(q.x-q.r)*s,r.top+(q.y-q.r)*s,q.r*2*s,q.r*2*s);};
-      const rett=e=>e.dataset.cpm==="campo2d"?punto(e):e.getBoundingClientRect();
+      const rett=e=>e.dataset.cpm==="campo2d"?punto(e):l.id==="menu"&&e.lastElementChild?(r=>new DOMRect(r.left,r.top,r.width,Math.min(r.height,Math.max(...[...e.querySelectorAll("button")].map(x=>x.getBoundingClientRect().bottom))-r.top+4)))(e.getBoundingClientRect())/* da PC la colonna del menu' e' lunga e vuota */:e.getBoundingClientRect();
       const vis=e=>{if(!rett(e))return false;const r=e.getBoundingClientRect();return r.width>2&&r.height>1&&r.bottom>0&&r.top<innerHeight&&getComputedStyle(e).visibility!=="hidden";};
       const e=[...document.querySelectorAll(l.sel)].find(vis);const eta=Date.now()-t0.current;
       if(!e&&l.porta&&!portata.current){const f=document.querySelector(l.sel);const sc=f&&f.closest(".cpm-scroll"),h=document.elementFromPoint(innerWidth/2,innerHeight*0.6);/* mai spostare la pagina sotto una finestra aperta */
         if(f&&(!sc||(sc.contains(h)&&![...document.querySelectorAll('[role="dialog"]')].some(x=>x.offsetWidth)))){portata.current=true;if(l.id==="fiducia"&&sc)torna.current=[sc,sc.scrollTop];f.scrollIntoView({block:"center"});t0.current=Date.now();return;}}
+      if(l.casa&&!e){const a=document.querySelector('[data-cpm="barra2794"]'),r=a&&a.getBoundingClientRect(),h=r&&document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);/* la schermata e' libera e l'elemento non c'e': si passa oltre */
+        if(mostrata.current||h&&a.contains(h)){if(++manca.current>12){vivo=false;onAssente();return;}}}else manca.current=0;
       if(!mostrata.current){
         let libero=false;if(e&&eta>=(l.rit||250)){const r=rett(e),y=Math.min(Math.max((Math.max(0,r.top)+Math.min(innerHeight,r.bottom))/2,1),innerHeight-2);
           const h=document.elementFromPoint(r.left+r.width/2,y);libero=!!h&&(h===e||e.contains(h)||h.contains(e)||(getComputedStyle(e).pointerEvents==="none"&&!!e.parentElement&&e.parentElement.contains(h)));}
+        if(!libero&&l.casa&&e&&!portata.current&&eta>900&&e.closest('.cpm-scroll')){portata.current=true;e.scrollIntoView({block:"center"});return;}/* mezza sotto la barra: la si porta in vista */
         if(!libero){if((!l.attende||(e&&e.dataset.cpm==="solo-166-velo"))/* le altre non fermano il tempo: si aspetta */&&eta>(l.rit||0)+(e?6000:1500)){vivo=false;onAssente();}return;}
         mostrata.current=true;testo.current=l.testo(dati);onMostrata();try{(window.__CPM_G2655=window.__CPM_G2655||[]).push({id:l.id,testo:testo.current,t:Date.now()});}catch(_e){}
       }
@@ -18516,13 +18611,15 @@ const Guida2655=({l,n,tot,dati,onMostrata,onAssente,onAvanti,onSalta})=>{
       const W=R.offsetWidth,H=R.offsetHeight,x1=Math.max(0,(r.left-o.left)/z-m),y1=Math.max(0,(r.top-o.top)/z-m),x2=Math.min(W,(r.right-o.left)/z+m),y2=Math.min(H,(r.bottom-o.top)/z+m);
       const h=nuvola.current?nuvola.current.offsetHeight:170;
       const sopra=y1,sotto=H-y2;const g=v=>Math.min(14,(v-h)/2),y=sopra>=h+4&&(sopra>=sotto||sotto<h+4)?y1-h-g(sopra):sotto>=h+4?y2+g(sotto):Math.max(4,H-h-8);
+      if(l.casa&&alza.current<3&&nuvola.current&&y<y2&&y+h>y1){const sc=e.closest('.cpm-scroll');alza.current++;if(sc)sc.scrollTop+=(y2+h+18-H)*z;}/* schermo basso: la scheda sale quanto serve al fumetto per starle sotto */
+      let lx=null,ly=y;if(l.casa&&W>=900)lx=Math.min(Math.max(8,(x1+x2)/2-200),W-408);if(l.casa&&W>=900&&x2<W*0.4){lx=x2+16;ly=Math.min(Math.max(8,y1),H-h-8);}/* PC: il menu' sta a sinistra, il fumetto gli sta accanto */
       const ax=Math.max(0,(a.left-o.left)/z-5),ay=Math.max(0,(a.top-o.top)/z-4),aw=Math.min(W-ax,a.width/z+10),ah=Math.min(H-ay,a.height/z+8);
-      setB(q=>q&&Math.abs(q.ax-ax)+Math.abs(q.ay-ay)+Math.abs(q.aw-aw)+Math.abs(q.ah-ah)+Math.abs(q.x1-x1)+Math.abs(q.y1-y1)+Math.abs(q.x2-x2)+Math.abs(q.y2-y2)+Math.abs(q.y-y)<2?q:{x1,y1,x2,y2,y,ax,ay,aw,ah});
+      setB(q=>q&&Math.abs(q.ax-ax)+Math.abs(q.ay-ay)+Math.abs(q.aw-aw)+Math.abs(q.ah-ah)+Math.abs(q.x1-x1)+Math.abs(q.y1-y1)+Math.abs(q.x2-x2)+Math.abs(q.y2-y2)+Math.abs(q.y-ly)<2?q:{x1,y1,x2,y2,y:ly,lx,ax,ay,aw,ah});
     };
     giro();const iv=setInterval(giro,120);window.addEventListener("resize",giro);
     return()=>{vivo=false;clearInterval(iv);window.removeEventListener("resize",giro);if(torna.current)torna.current[0].scrollTo({top:torna.current[1],behavior:"smooth"});};},[]);// eslint-disable-line
   /* tastiera: mentre si legge i tasti non devono arrivare alla scena sotto */
-  React.useEffect(()=>{if(!b||l.fai)return;const f=e=>{if(e.key==="Tab")return;e.stopImmediatePropagation();if(e.key==="Enter"||e.key===" "){e.preventDefault();if(!e.repeat)onAvanti();}};
+  React.useEffect(()=>{if(!b||l.fai)return;const f=e=>{if(e.key==="Tab")return;e.stopImmediatePropagation();if(e.key==="Enter"||e.key===" "){e.preventDefault();if(!e.repeat){if(rChiede.current)setChiede(false);else onAvanti();}}};
     window.addEventListener("keydown",f,true);return()=>window.removeEventListener("keydown",f,true);},[!!b]);// eslint-disable-line
   const ombra=st=><div data-g2655="ombra" onClick={()=>setScossa(x=>x+1)} style={{position:"absolute",background:"rgba(4,7,16,0.72)",pointerEvents:"auto",...st}}/>;
   return <div ref={radice} data-cpm="guida2655" data-lezione={l.id} data-pausa417ok="" style={{position:"fixed",inset:0,zIndex:99990,pointerEvents:"none"}}>{b&&<>
@@ -18530,12 +18627,20 @@ const Guida2655=({l,n,tot,dati,onMostrata,onAssente,onAvanti,onSalta})=>{
     {ombra({left:0,right:0,top:0,height:b.y1})}{ombra({left:0,right:0,top:b.y2,bottom:0})}{ombra({left:0,width:b.x1,top:b.y1,height:b.y2-b.y1})}{ombra({left:b.x2,right:0,top:b.y1,height:b.y2-b.y1})}
     {!l.fai&&<div onClick={()=>setScossa(x=>x+1)} style={{position:"absolute",left:b.x1,top:b.y1,width:b.x2-b.x1,height:b.y2-b.y1,pointerEvents:"auto"}}/>}
     <div data-g2655="anello" style={{position:"absolute",left:b.ax,top:b.ay,width:b.aw,height:b.ah,boxSizing:"border-box",border:"2px solid "+TINTE.oro,borderRadius:RAD.md,pointerEvents:"none",animation:"cpmAnello2655 1.6s ease-in-out infinite"}}/>
-    <div ref={nuvola} key={"n"+scossa} data-g2655="nuvola" role="dialog" aria-label={"Guida, passo "+n+" di "+tot} style={{position:"absolute",left:16,right:16,top:b.y,margin:"0 auto",maxWidth:400,boxSizing:"border-box",pointerEvents:"auto",background:TH.card,color:TH.text,border:"1px solid "+TH.cardBorder,borderRadius:RAD.lg,boxShadow:TH.shadow,padding:l.id==="saluto"?"14px 16px 14px":"14px 16px 8px",animation:scossa?"cpmScossa2655 .22s ease-in-out 2":undefined}}>
-      {_g3000(3018)?<div style={{display:"flex",gap:10,alignItems:"flex-start"}}>{l.id==="saluto"?<span style={{display:"flex",flexDirection:"column",gap:4}}><Tondo3018 chi={0} d={46}/><Tondo3018 chi={1} d={46}/></span>:<Tondo3018 chi={_CHI3018[l.id]||0} d={46}/>}<div style={{flex:1,minWidth:0}}>{l.id==="saluto"?<div style={{fontSize:FS.small,fontWeight:FW.bold,color:TINTE.oro,lineHeight:1.3}}>{_coppia3018().map(x=>x.split(" ")[0]).join(" e ")}</div>:<Nome3018 chi={_CHI3018[l.id]||0}/>}<div data-g2655="testo" aria-live="polite" style={{fontSize:FS.subhead,fontWeight:FW.bold,lineHeight:1.3}}>{testo.current}</div></div></div>
+    <div ref={nuvola} key={"n"+scossa} data-g2655="nuvola" role="dialog" aria-label={"Guida, passo "+n+" di "+tot} style={{position:"absolute",left:16,right:16,top:b.y,margin:"0 auto",...(b.lx!=null?{left:b.lx,right:"auto",margin:0,width:400}:{}),maxWidth:400,boxSizing:"border-box",pointerEvents:"auto",background:TH.card,color:TH.text,border:"1px solid "+TH.cardBorder,borderRadius:RAD.lg,boxShadow:TH.shadow,padding:g81?0:l.id==="saluto"?"14px 16px 14px":"14px 16px 8px",animation:scossa?"cpmScossa2655 .22s ease-in-out 2":undefined}}>
+      {g81?<><Testata3781 chi={l.casa?l.chi:_CHI3018[l.id]||0} duo={l.id==="saluto"} n={n} tot={tot} h={window.innerHeight<700?60:74}/>
+        {/* [giro 3781 · PO-4008, Antonio 29/12 «Chiedi conferma prima di saltare però, perché poi non gli compare più»] */}
+        <div style={{padding:"12px 14px 12px"}}>{chiede?<div data-g2655="conferma"><div data-g2655="testo" aria-live="polite" style={{fontSize:FS.subhead,fontWeight:FW.bold,lineHeight:1.3}}>{l.casa?"Vuoi saltare la guida?":"Vuoi saltare la guida della partita?"}</div>
+            <div style={{marginTop:4,fontSize:FS.body,lineHeight:1.35,color:TH.muted}}>{l.casa?"Se la salti tutta non compare più da sola: la ritrovi nelle Opzioni.":"Non compare più da sola: la ritrovi quando metti in pausa."}</div>
+            {_tasto3781("resta","Continua la guida",()=>setChiede(false),{width:"100%",marginTop:SP.md},1)}
+            <div style={{display:"flex",gap:SP.sm,marginTop:SP.sm}}>{l.casa&&onPagina&&_tasto3781("salta-pagina","Salta questa schermata",onPagina,{flex:"1 1 0"})}{_tasto3781("salta-tutto",l.casa?"Salta tutta la guida":"Sì, salta",onSalta,{flex:"1 1 0"})}</div></div>
+          :<><div data-g2655="testo" aria-live="polite" style={{fontSize:FS.subhead,fontWeight:FW.bold,lineHeight:1.3,whiteSpace:"pre-line"}}>{testo.current}</div>
+            <div style={{display:"flex",gap:SP.sm,marginTop:SP.md,justifyContent:"flex-end"}}>{l.id!=="saluto"&&_tasto3781("salta","Salta",()=>setChiede(true),{flex:l.fai?"0 0 auto":"0 0 30%"})}{!l.fai&&_tasto3781("capito",l.id==="saluto"?"Grazie, vado":"Ho capito",onAvanti,{flex:"1 1 0"},1)}</div></>}</div></>
+      :<>{_g3000(3018)?<div style={{display:"flex",gap:10,alignItems:"flex-start"}}>{l.id==="saluto"?<span style={{display:"flex",flexDirection:"column",gap:4}}><Tondo3018 chi={0} d={46}/><Tondo3018 chi={1} d={46}/></span>:<Tondo3018 chi={l.casa?l.chi:_CHI3018[l.id]||0} d={46}/>}<div style={{flex:1,minWidth:0}}>{l.id==="saluto"?<div style={{fontSize:FS.small,fontWeight:FW.bold,color:TINTE.oro,lineHeight:1.3}}>{_coppia3018().map(x=>x.split(" ")[0]).join(" e ")}</div>:<Nome3018 chi={l.casa?l.chi:_CHI3018[l.id]||0}/>}<div data-g2655="testo" aria-live="polite" style={{fontSize:FS.subhead,fontWeight:FW.bold,lineHeight:1.3,whiteSpace:"pre-line"}}>{testo.current}</div></div></div>
       :<div data-g2655="testo" aria-live="polite" style={{fontSize:FS.subhead,fontWeight:FW.bold,lineHeight:1.35}}>{testo.current}</div>}
       {!l.fai&&<button type="button" data-g2655="capito" className="cpm-focus" onClick={onAvanti} style={{display:"block",width:"100%",minHeight:48,marginTop:SP.md,border:"none",borderRadius:RAD.sm,background:TINTE.testo,color:TINTE.bg,fontFamily:"inherit",fontSize:FS.bodyLg,fontWeight:FW.black,cursor:"pointer"}}>{l.id==="saluto"?"Grazie, vado":"Ho capito"}</button>}
       <div style={{display:l.id==="saluto"?"none":"flex",alignItems:"center",justifyContent:"space-between",marginTop:4,color:TH.muted,fontSize:FS.small}}><span data-g2655="conto">{n} di {tot}</span>
-        <button type="button" data-g2655="salta" className="cpm-focus" onClick={onSalta} style={{minHeight:44,padding:"0 4px",background:"none",border:"none",color:TH.muted,fontFamily:"inherit",fontSize:FS.small,fontWeight:FW.bold,cursor:"pointer"}}>Salta la guida</button></div>
+        <button type="button" data-g2655="salta" className="cpm-focus" onClick={onSalta} style={{minHeight:44,padding:"0 4px",background:"none",border:"none",color:TH.muted,fontFamily:"inherit",fontSize:FS.small,fontWeight:FW.bold,cursor:"pointer"}}>Salta la guida</button></div></>}
     </div></>}</div>;
 };
 /* [giro 531 · PO-728, foto PO 01/12 «evita Scroll»] LE FINESTRE-DIALOGO STANNO IN UNA SCHERMATA. Nel confronto col procuratore (e nel
@@ -53692,7 +53797,7 @@ function JerseyIcon({color="#3b82f6",number,name,isPlayer=false,size=46,pattern=
         <rect x="14" y="46.6" width="24" height={_trim?"2.4":"2"} fill={_trim||detail} opacity={_trim?"0.95":"0.5"}/>
         {/* numero: ombra + testo */}
         <text x="26.5" y="37.4" textAnchor="middle" dominantBaseline="central" fill="rgba(0,0,0,0.30)" fontSize="16.5" fontWeight="900" fontFamily={_g110(24)?"'Barlow','Segoe UI',system-ui,Roboto,sans-serif":"Arial,Helvetica,sans-serif"}>{number}</text>
-        <text x="26" y="36.4" textAnchor="middle" dominantBaseline="central" fill={txtCol} fontSize="16.5" fontWeight="900" fontFamily={_g110(24)?"'Barlow','Segoe UI',system-ui,Roboto,sans-serif":"Arial,Helvetica,sans-serif"} letterSpacing="-0.6">{number}</text>
+        <text x="26" y="36.4" textAnchor="middle" dominantBaseline="central" fill={txtCol} {...(pat&&_g3758()?{stroke:light?"#ffffff":"#10141d",strokeWidth:4.4,strokeLinejoin:"round",style:{paintOrder:"stroke"}}:{})}/* [giro 3758] sulle maglie a strisce il numero bianco spariva nelle strisce chiare: ha un contorno scuro */ fontSize="16.5" fontWeight="900" fontFamily={_g110(24)?"'Barlow','Segoe UI',system-ui,Roboto,sans-serif":"Arial,Helvetica,sans-serif"} letterSpacing="-0.6">{number}</text>
       </svg>
       <div style={{fontSize:FS.caption,color:isPlayer?(labelW?"#fde68a":TH.goldText):"rgba(255,255,255,0.82)",fontWeight:isPlayer?800:600,textAlign:"center",width:labelW||(S+8),lineHeight:1.1,letterSpacing:"0.3px",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>
         {lastName}
@@ -96647,7 +96752,7 @@ function CreateScreen({onCreate,legacyBonus,onClearLegacy,onBack}){
   const _nomeIntero850=_pad850?(name.trim()+" "+_cog850).trim():name.trim();
   /* [23/09 POC — SCELTA DEL VOLTO DELL'EROE] i candidati seguono l'aspetto scelto (carnagione e capelli, cosi' il ritratto somiglia all'eroe 3D); «altro volto» scorre le alternative. Il volto scelto e' salvato in player.voltoEroe. */
   const [,_rifV23]=React.useReducer(x=>x+1,0);React.useEffect(()=>{if(VOLTI23.idx)return;VOLTI23.ascolta.add(_rifV23);_caricaVolti23();return ()=>{VOLTI23.ascolta.delete(_rifV23);};},[]);
-  const _cand23=candidatiEroe23(avatarId);const _off850=(_pad850&&_pad850.voltoEroe&&(_pad850.avatarId|0)===avatarId)?(_cand23.indexOf(_pad850.voltoEroe)+1):0;/* [giro 850] il figlio parte dal volto accanto a quello del padre: stessa famiglia, non lo stesso */
+  const _cand23=voltiCrea3758(avatarId);const _off850=(_pad850&&_pad850.voltoEroe&&(_pad850.avatarId|0)===avatarId)?(_cand23.indexOf(_pad850.voltoEroe)+1):0;/* [giro 850] il figlio parte dal volto accanto a quello del padre: stessa famiglia, non lo stesso */
   const voltoScelto=_cand23.length?_cand23[(voltoVar+_off850)%_cand23.length]:null;
   const[archetypeId,setArchetypeId]=useState("finalizzatore");/* [giro 67 PO-098] 4 stili */
   /* [giro 369 · PO-419] piede scelto alla creazione: il preselezionato e' quello di sempre (F8, da nome+nazione) finche' non lo si tocca */
@@ -101238,7 +101343,7 @@ function _aTratti3455(g,ok){let n=0,mx=0;const giro=()=>{const t0=performance.no
 function _sfoca3455(A,r,N){const C=new Float32Array(N*N),D=new Float32Array(N*N),R=new Float64Array(N);
   for(let y=0,o=0;y<N;y++,o+=N)for(let x=0;x<N;x++){const a=x<r?0:x-r,b=x+r>=N?N-1:x+r;let q=0;for(let u=a;u<=b;u++)q+=A[o+u];C[o+x]=q/(b-a+1);}
   for(let y=0;y<N;y++){R.fill(0);let n=0;for(let u=-r;u<=r;u++){const Y=y+u;if(Y<0)continue;const o=(Y<N?Y:N-1)*N;for(let x=0;x<N;x++)R[x]+=C[o+x];n++;}for(let x=0,o=y*N;x<N;x++)D[o+x]=R[x]/n;}return D;}
-function ritaglia2797(url,tinta,motivo,morbido=1){const k=url+"|"+tinta+"|"+morbido+(motivo?"|"+motivo:"");if(_RIT2797.has(k))return _RIT2797.get(k);
+function ritaglia2797(url,tinta,motivo,morbido=1){if(url&&(url.endsWith(VOCE3759.f)||url.endsWith(VOCE3781.f)))return Promise.resolve(url.replace(/\.webp$/,"-ritaglio.webp"));/* [giro 3759] i ricci di Nadia sono gia' scontornati nel file: qui restava un alone chiaro */const k=url+"|"+tinta+"|"+morbido+(motivo?"|"+motivo:"");if(_RIT2797.has(k))return _RIT2797.get(k);
   const P=new Promise((ok)=>{const im=new Image();im.onerror=()=>ok(null);im.onload=()=>_aTratti3455((function*(){const N=300,cv=document.createElement("canvas");cv.width=cv.height=N;const g=cv.getContext("2d",{willReadFrequently:true});g.drawImage(im,0,0,N,N);const D=g.getImageData(0,0,N,N),d=D.data,V=new Uint8Array(N*N),Q=[];yield;
       const mi=i=>Math.min(d[i*4],d[i*4+1],d[i*4+2]),ma=i=>Math.max(d[i*4],d[i*4+1],d[i*4+2]),metti=(i,da)=>{if(!V[i]&&(mi(i)>222||(da!=null&&mi(i)>165&&ma(i)-mi(i)<16&&Math.abs(mi(i)-mi(da))<=3))/* l'ombra grigia del fondo sfuma piano: si toglie anche lei */){V[i]=1;Q.push(i);}};for(let x=0;x<N;x++){metti(x);metti(x*N);metti(x*N+N-1);}
       {let z=0;while(Q.length){if(++z%4096===0)yield;const i=Q.pop(),x=i%N,y=(i/N)|0;if(x>0)metti(i-1,i);if(x<N-1)metti(i+1,i);if(y>0)metti(i-N,i);if(y<N-1)metti(i+N,i);}}
@@ -101975,21 +102080,30 @@ function useAlto3000(){const vv=typeof window!=="undefined"&&window.visualViewpo
 const _coppia3018=()=>[TELECRONISTI[0].v,TELECRONISTI[0].t];
 const _tipo3018=n=>TELECRONISTE_F23.has(n)?"giornalista_f":"giornalista";
 const Tondo3018=({chi,d=44})=>{const n=_coppia3018()[chi];return <span data-cpm="volto3018" data-chi={chi} style={{width:d,height:d,flexShrink:0,borderRadius:RAD.pill,overflow:"hidden",border:"2px solid "+TINTE.oro,background:"#2a3346",display:"flex",alignItems:"flex-end",justifyContent:"center"}}><Volto2797 sagoma tipo={_tipo3018(n)} chiave={n} tinta="#2a3346" h={d}/></span>;};
+/* [giro 3781 · PO-4008] LA TESTATA DEL FUMETTO e' una striscia della schermata di benvenuto: i riflettori, il pubblico e tutti e due i cronisti. Chi parla sta davanti e in luce, l'altro
+   dietro, in ombra; al saluto sono in luce tutti e due. */
+const Testata3781=({chi,duo,n,tot,h=74})=>{const N=_coppia3018(),c=(DI2797.player&&DI2797.player.club)||_GRANATA3000,busto=(i,su)=><span key={i} {...(su?{"data-cpm":"volto3018","data-chi":i}:{})} style={{display:"block",height:h,overflow:"visible",flexShrink:0,marginLeft:i?-Math.round(h*0.34):0,zIndex:su&&!duo?2:1,filter:su?"none":"brightness(.42) saturate(.7)",transform:su?"none":"scale(.9)",transformOrigin:"50% 100%"}}><Volto2797 sagoma tipo={_tipo3018(N[i])} chiave={N[i]} tinta="#2a3346" h={h}/></span>;
+  return <div data-g2655="testata" style={{position:"relative",height:h+8,margin:"-1px -1px 0",overflow:"hidden",borderRadius:RAD.lg+"px "+RAD.lg+"px 0 0",display:"flex",alignItems:"flex-end",gap:SP.md,padding:"0 16px 0 10px",borderBottom:"2px solid "+TINTE.oro,background:"radial-gradient(150px 90px at 6% 0,rgba(255,244,214,.34),transparent 72%),radial-gradient(170px 100px at 98% 0,rgba(255,244,214,.26),transparent 72%),linear-gradient(180deg,rgba(6,8,14,.1),rgba(6,8,14,.72)),radial-gradient(circle,rgba(255,236,196,.26) 1.3px,transparent 1.9px) 0 0/11px 9px,"+tinta2797(c.c||"#7a1f2b")}}>
+    <span aria-hidden="true" style={{display:"flex",alignItems:"flex-end",flexShrink:0}}>{[0,1].map(i=>busto(i,duo||i===chi))}</span>
+    <span style={{flex:"1 1 0",minWidth:0,paddingBottom:10,textShadow:"0 1px 4px rgba(0,0,0,.7)"}}><b style={{display:"block",...fsTV(FS.title,FW.black),lineHeight:1.1,color:TINTE.testo,overflowWrap:"anywhere"}}>{duo?N.map(x=>x.split(" ")[0]).join(" e "):N[chi]}</b>
+      <span data-g2655="conto" style={{display:"block",marginTop:3,fontSize:FS.small,fontWeight:FW.bold,color:TINTE.oro,visibility:tot>1?"visible":"hidden"}}>{n} di {tot}</span></span></div>;};
 const Nome3018=({chi})=><div style={{fontSize:FS.small,fontWeight:FW.bold,color:TINTE.oro,lineHeight:1.3}}>{_coppia3018()[chi]}</div>;
 const Voce3018=({chi=0,children})=><div data-cpm="voce3018" style={{display:"flex",gap:10,alignItems:"flex-start",marginTop:SP.sm}}><Tondo3018 chi={chi} d={48}/><div style={{flex:1,minWidth:0}}><Nome3018 chi={chi}/><div style={{fontSize:FS.bodyLg,lineHeight:1.35,color:TINTE.testo}}>{children}</div></div></div>;
 /* chi ha gia' una carriera salvata le conosce: niente benvenuto */
 function serveBenvenuto3018(){try{return _g3000(3018)&&!["cpm-v3","cpm-v3-s2","cpm-v3-s3"].some(k=>localStorage.getItem(k));}catch(_e){return false;}}
 function Benvenuto3018({onIndietro,onFine}){const[n,setN]=useState(0),c=_GRANATA3000,N=_coppia3018(),rif=useRef(null),[h,setH]=useState(0);
   React.useLayoutEffect(()=>{const e=rif.current;if(!e)return;const f=()=>setH(Math.max(0,Math.min(250,e.clientHeight,e.clientWidth*0.56)));f();if(typeof ResizeObserver==="undefined")return;const ro=new ResizeObserver(f);ro.observe(e);return()=>ro.disconnect();},[]);
-  const sopra=<div ref={rif} style={{flex:"1 1 0",minHeight:0,width:"100%",display:"flex",alignItems:"flex-end",justifyContent:"center"}}>{h>40&&N.map((x,i)=><Volto2797 key={x} sagoma tipo={_tipo3018(x)} chiave={x} tinta="#2a3346" h={h} style={{margin:"0 -6px",WebkitMaskImage:"linear-gradient(#000 82%,transparent)",maskImage:"linear-gradient(#000 82%,transparent)"}}/>)}</div>;
+  const sopra=<div ref={rif} style={{flex:"1 1 0",minHeight:0,width:"100%",display:"flex",alignItems:"flex-end",justifyContent:"center",...(_g3781()?{WebkitMaskImage:"linear-gradient(#000 calc(100% - 46px),transparent)",maskImage:"linear-gradient(#000 calc(100% - 46px),transparent)"}:{})}}>{h>40&&N.map((x,i)=><Volto2797 key={x} sagoma tipo={_tipo3018(x)} chiave={x} tinta="#2a3346" h={h} style={_g3781()?{margin:i?"0 0 0 "+-Math.round(h*0.15)+"px":0,zIndex:i?1:2,WebkitMaskImage:"linear-gradient("+(i?270:90)+"deg,transparent,#000 13%)",maskImage:"linear-gradient("+(i?270:90)+"deg,transparent,#000 13%)"}/* [giro 3781] spalla a spalla, senza il taglio dritto delle spalle ai lati */:{margin:"0 -6px",WebkitMaskImage:"linear-gradient(#000 82%,transparent)",maskImage:"linear-gradient(#000 82%,transparent)"}}/>)}</div>;
   const r=(ico,t,x)=><div style={{display:"flex",gap:SP.md,alignItems:"flex-start",padding:"8px 0",borderTop:"1px solid rgba(255,255,255,0.14)"}}><span style={{color:TINTE.oro,flexShrink:0,marginTop:1}}><Ico2797 k={ico} d={24}/></span><span style={{minWidth:0}}><b style={{display:"block",fontSize:FS.bodyLg,lineHeight:1.25}}>{t}</b><span style={{display:"block",fontSize:FS.body,lineHeight:1.35}}>{x}</span></span></div>;
   const salta=<button type="button" data-cpm="salta3018" onClick={onFine} className="cpm-press cpm-focus" style={{minHeight:44,border:0,background:"none",color:TINTE.testo,fontFamily:"inherit",fontSize:FS.body,fontWeight:FW.bold,cursor:"pointer"}}>Salta</button>;
   if(!n)return(<Scena3000 key="b0" cpm="benvenuto3018" dati={{"data-passo":0}} luogo="stadio" club={c} indietro={onIndietro} sopra={sopra} occhiello={"In diretta su "+TELECRONISTI[0].em} titolo="Benvenuto!"
     piede={<><Tasto3000 cpm="benvenuto3018-avanti" onClick={()=>setN(1)}>Piacere mio</Tasto3000>{salta}</>}>
-    <Voce3018 chi={0}>Sono la voce delle tue partite: ogni tua giocata la racconto io.</Voce3018><Voce3018 chi={1}>E io te la spiego. Ti accompagniamo noi fino alla tua prima squadra.</Voce3018></Scena3000>);
-  return(<Scena3000 key="b1" cpm="benvenuto3018" dati={{"data-passo":1}} luogo="citta" club={c} indietro={()=>setN(0)} sopra={<Busto3000 chiave="avatar-0" tinta={c.c}/>} titolo="Il calciatore sei tu" chi={1} voce="Non alleni una squadra: sei un giocatore, e vivi la sua carriera dalla Primavera."
+    <Voce3018 chi={0}>Sono la voce delle tue partite: ogni tua giocata la racconto io.</Voce3018><Voce3018 chi={1}>{_g3758()?"E io ti spiego come si gioca, un passo alla volta. Siamo con te fino al tuo primo club.":"E io te la spiego. Ti accompagniamo noi fino alla tua prima squadra."}</Voce3018></Scena3000>);
+  return(<Scena3000 key="b1" cpm="benvenuto3018" dati={{"data-passo":1}} luogo="citta" club={c} indietro={()=>setN(0)} sopra={<Busto3000 chiave="avatar-0" tinta={c.c}/>} titolo="Il calciatore sei tu" chi={1} voce={_g3758()?"Non guidi una squadra: guidi un solo giocatore, dai 17 anni al ritiro.":"Non alleni una squadra: sei un giocatore, e vivi la sua carriera dalla Primavera."}
     piede={<><Tasto3000 cpm="benvenuto3018-crea" onClick={onFine}>Crea il tuo calciatore</Tasto3000></>}>
-        <div style={{marginTop:SP.md}}>{r("fulmine","In partita","Quando la palla arriva a te il gioco si ferma, e scegli tu la giocata.")}{r("spogliatoio","In settimana","Ti alleni, recuperi le forze e ti guadagni la fiducia del mister.")}{r("affari","Fuori dal campo","Firmi contratti, spendi i tuoi soldi e decidi come vivere.")}</div></Scena3000>);}
+        {/* [giro 3758 · PO-3985, Antonio 29/12 «spiega meglio»] da dove si parte, cosa si decide, cosa succede fra due partite, dove si arriva */}
+        {_g3758()?<div data-cpm="spiega3758" style={{marginTop:SP.xs}}>{r("cerca","Si parte dai provini","Tre partite davanti agli osservatori, poi scegli fra i club che ti vogliono.")}{r("fulmine","In partita","Quando la palla arriva a te il gioco si ferma e decidi tu: tiri, passi o dribbli.")}{r("spogliatoio","Tra una partita e l'altra","Ti alleni, riposi e firmi contratti. Più il mister si fida di te, più giochi.")}{r("coppe","Dove puoi arrivare","Prima squadra, Nazionale, Trofeo d'Oro.")}</div>
+        :<div style={{marginTop:SP.md}}>{r("fulmine","In partita","Quando la palla arriva a te il gioco si ferma, e scegli tu la giocata.")}{r("spogliatoio","In settimana","Ti alleni, recuperi le forze e ti guadagni la fiducia del mister.")}{r("affari","Fuori dal campo","Firmi contratti, spendi i tuoi soldi e decidi come vivere.")}</div>}</Scena3000>);}
 function Scena3000({cpm,luogo,club,passo,tot,indietro,occhiello,titolo,sotto,sopra,children,piede,z=60,dati,voce,chi,stretta}){const alto=useAlto3000(),c=club||_GRANATA3000;
   return(<div data-cpm={cpm} data-scena3000="1" {...(dati||{})} style={{position:"fixed",top:0,left:0,right:0,...(alto?{height:alto}:{bottom:0}),zIndex:z,background:sfondo2797(luogo,c),color:TINTE.testo,overflow:"hidden"}}>
     <div style={{height:"100%",maxWidth:480,margin:"0 auto",boxSizing:"border-box",padding:"calc(14px + env(safe-area-inset-top,0px)) 18px calc(14px + env(safe-area-inset-bottom,0px))",display:"flex",flexDirection:"column",overflowY:"auto"}}>
@@ -102019,6 +102133,20 @@ const Cosa3094=({c,club,max=230})=>{const rif=useRef(null),[h,setH]=useState(0);
 /* il fischio finale: il volto quando hai lasciato il segno (gol, voto da 8, serata grande), altrimenti la partita. null = volto */
 function fine3094(d){if(!_g3094()||d.tono==="grande"||d.gol>0||d.voto>=8)return null;if(d.voto==null)return{che:"lavagna"};if(d.assist>0)return{che:"scarpini"};if(d.tono==="vinta")return{che:"sciarpa"};return d.tono==="persa"?cosa3093("maglia",{...(DI2797.player||{}),name:d.nome}).cosa:{che:"pallone"};}
 /* ---- 3000 · la creazione ---- */
+/* [giro 3758 · PO-3985, Antonio 29/12 «non c'è modo di scorrere i volti»] UNA STRISCIA CHE SCORRE CON TUTTO: dito, rotella, trascinamento col mouse, frecce della tastiera e due
+   tasti ai lati che ci sono solo se da quella parte c'e' altro. Il riquadro scelto (`scelto` = la sua posizione) si porta sempre al centro. */
+function Striscia3758({cpm,nome,scelto,children}){const rif=useRef(null),tr=useRef(null),[q,setQ]=useState([false,false]);
+  const guarda=()=>{const e=rif.current;if(!e)return;const a=e.scrollLeft>4,b=e.scrollLeft<e.scrollWidth-e.clientWidth-4;setQ(x=>x[0]===a&&x[1]===b?x:[a,b]);};
+  const vai=(x,piano)=>{const e=rif.current;if(e)e.scrollTo({left:x,behavior:piano&&!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion:reduce)").matches)?"smooth":"auto"});};
+  React.useEffect(()=>{const e=rif.current;if(!e)return;guarda();const ro=typeof ResizeObserver!=="undefined"?new ResizeObserver(guarda):null;if(ro)ro.observe(e);
+    const ruota=v=>{if(v.ctrlKey||Math.abs(v.deltaY)<=Math.abs(v.deltaX))return;const p=e.scrollLeft;e.scrollLeft+=v.deltaMode===1?v.deltaY*32:v.deltaY;if(e.scrollLeft!==p)v.preventDefault();};e.addEventListener("wheel",ruota,{passive:false});
+    return()=>{if(ro)ro.disconnect();e.removeEventListener("wheel",ruota);};},[]);
+  const primo=useRef(true);React.useEffect(()=>{const e=rif.current,f=e&&e.children[scelto];if(!f)return;vai(f.offsetLeft-e.offsetLeft-(e.clientWidth-f.offsetWidth)/2,!primo.current);primo.current=false;},[scelto]);
+  const giu=v=>{if(v.pointerType==="mouse"&&v.button===0)tr.current={x:v.clientX,s:rif.current.scrollLeft,m:false};},muovi=v=>{const t=tr.current;if(!t||t.fine)return;if(!v.buttons){tr.current=null;return;}const d=v.clientX-t.x;if(!t.m&&Math.abs(d)<6)return;t.m=true;rif.current.scrollLeft=t.s-d;};
+  const su=()=>{const t=tr.current;if(!t)return;if(t.m){t.fine=true;setTimeout(()=>{if(tr.current===t)tr.current=null;},0);}else tr.current=null;};
+  const tasti=v=>{const d=v.key==="ArrowRight"?1:v.key==="ArrowLeft"?-1:0;if(!d)return;const L=[...rif.current.children],i=L.indexOf(document.activeElement),f=L[i+d];if(i<0||!f)return;v.preventDefault();f.focus();};
+  const lato=d=><button type="button" data-cpm={cpm+(d>0?"-dopo":"-prima")} aria-label={d>0?"Vedi altri a destra":"Vedi altri a sinistra"} onClick={()=>vai(rif.current.scrollLeft+d*rif.current.clientWidth*0.7,true)} className="cpm-press cpm-focus" style={{position:"absolute",top:0,bottom:0,[d>0?"right":"left"]:0,width:46,padding:0,border:0,cursor:"pointer",color:TINTE.oro,background:"none",display:"flex",alignItems:"center",justifyContent:d>0?"flex-end":"flex-start"}}><i aria-hidden="true" style={{position:"absolute",inset:0,background:"linear-gradient("+(d>0?"90deg":"270deg")+",rgba(10,12,18,0),rgba(10,12,18,0.94) 46%)"}}/><svg style={{position:"relative"}} width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d>0?"M9 5l7 7-7 7":"M15 5l-7 7 7 7"}/></svg></button>;
+  return <div data-cpm={cpm} style={{position:"relative",margin:"10px -18px 0"}}><div ref={rif} role="group" aria-label={nome} onScroll={guarda} onPointerDown={giu} onPointerMove={muovi} onPointerUp={su} onPointerLeave={su} onClickCapture={v=>{if(tr.current&&tr.current.fine){v.preventDefault();v.stopPropagation();}}} onDragStart={v=>v.preventDefault()} onKeyDown={tasti} style={{display:"flex",gap:6,overflowX:"auto",padding:"2px 18px 4px",scrollbarWidth:"none"}}>{children}</div>{q[0]&&lato(-1)}{q[1]&&lato(1)}</div>;}
 function Crea3000({name,setName,max,cognome,padre,legacyBonus,nation,setNation,avatarId,setAvatarId,avs,volti,volto,voltoVar,setVoltoVar,piede,setPiede,fis,dreamClub,setDreamClub,challengeId,setChallengeId,onBack,go}){
   const[primo]=useState(serveBenvenuto3018),[passo,setPasso]=useState(primo&&!padre&&!legacyBonus?0:1),[apri,setApri]=useState(null),[cerca,setCerca]=useState(""),c=_GRANATA3000,ok=!!name.trim(),N=volti.length;
   React.useEffect(()=>{preparaVolti3003(true);},[]);React.useEffect(()=>{if(N>1&&_g3000(3003)&&VOLTI23.idx)[1,2,-1].forEach(d=>prendiVolto3003(voltoUrl("giocatore","avatar-"+avatarId,volti[((voltoVar+d)%N+N)%N])));},[avatarId,voltoVar,N]);/* [giro 3003] i volti accanto arrivano prima del tocco sulla freccia */
@@ -102026,16 +102154,19 @@ function Crea3000({name,setName,max,cognome,padre,legacyBonus,nation,setNation,a
   const freccia=(d,t)=><button type="button" data-cpm={"volto3000-"+(d>0?"dopo":"prima")} aria-label={t} onClick={()=>gira(d)} className="cpm-press cpm-focus" style={{position:"absolute",top:"50%",marginTop:-26,[d>0?"right":"left"]:0,width:52,height:52,padding:0,borderRadius:RAD.pill,border:"1px solid rgba(255,255,255,0.24)",background:"rgba(10,12,18,0.6)",color:TINTE.testo,cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center"}}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d>0?"M9 5l7 7-7 7":"M15 5l-7 7 7 7"}/></svg></button>;
   const sopra=<div style={{position:"relative",flex:"1 1 0",minHeight:0,width:"100%",display:"flex"}}><Busto3000 chiave={"avatar-"+avatarId} voltoId={volto} tinta={c.c}/>{passo===1&&N>1&&<>{freccia(-1,"Volto precedente")}{freccia(1,"Volto successivo")}</>}</div>;
   if(passo===0)return <Benvenuto3018 onIndietro={onBack} onFine={()=>setPasso(1)}/>;/* [giro 3018] */
-  if(passo===1)return(<Scena3000 cpm="crea3000" dati={{"data-passo":1}} luogo="spogliatoio" club={c} passo={1} tot={2} chi={0} voce={padre?"Un cognome che conosco già. Adesso tocca a lui.":"Scegli il volto e scrivi il tuo nome: è quello che griderò ai tuoi gol."} indietro={onBack} sopra={sopra} titolo={padre?"Tuo figlio":"Chi sei?"}
-    piede={<Tasto3000 cpm="crea-avanti-v2" off={!ok} onClick={()=>setPasso(2)}>{ok?"Avanti":"Scrivi il tuo nome"}</Tasto3000>}>
-    <div data-cpm="aspetti3000" role="group" aria-label="Aspetto" style={{display:"flex",gap:6,overflowX:"auto",margin:"10px -18px 0",padding:"2px 18px 4px",scrollbarWidth:"none"}}>{avs.map(a=>{const sel=a.id===avatarId;return(<button key={a.id} type="button" aria-label={a.label} aria-pressed={sel} onClick={()=>{setAvatarId(a.id);setVoltoVar(0);}} className="cpm-press cpm-focus" style={{flexShrink:0,width:58,height:58,padding:0,overflow:"hidden",borderRadius:RAD.md,border:"2px solid "+(sel?TINTE.oro:"rgba(255,255,255,0.18)"),background:"rgba(16,20,29,0.7)",cursor:"pointer",display:"flex",alignItems:"flex-end",justifyContent:"center"}}><Volto2797 sagoma tipo="giocatore" chiave={"avatar-"+a.id} voltoId={sel?volto:null} tinta={c.c} h={54}/></button>);})}</div>
+  if(passo===1)return(<Scena3000 cpm="crea3000" dati={{"data-passo":1}} luogo="spogliatoio" club={c} passo={1} tot={2} chi={0} voce={padre?"Un cognome che conosco già. Adesso tocca a lui.":_g3758()?"Scegli il volto, poi scrivi nome e cognome. Il cognome lo griderò ai tuoi gol!":"Scegli il volto e scrivi il tuo nome: è quello che griderò ai tuoi gol."} indietro={onBack} sopra={sopra} titolo={padre?"Tuo figlio":"Chi sei?"}
+    piede={<Tasto3000 cpm="crea-avanti-v2" off={!ok} onClick={()=>setPasso(2)}>{ok?"Avanti":padre?"Scrivi il suo nome":_g3758()?"Scrivi nome e cognome":"Scrivi il tuo nome"}</Tasto3000>}>
+    {_g3758()?<Striscia3758 cpm="aspetti3000" nome="Aspetto" scelto={avs.findIndex(a=>a.id===avatarId)}>{avs.map(a=>{const sel=a.id===avatarId;return(<button key={a.id} type="button" aria-label={a.label} aria-pressed={sel} onClick={()=>{setAvatarId(a.id);setVoltoVar(0);}} className="cpm-press cpm-focus" style={{flexShrink:0,width:58,height:58,padding:0,overflow:"hidden",borderRadius:RAD.md,border:"2px solid "+(sel?TINTE.oro:"rgba(255,255,255,0.18)"),background:"rgba(16,20,29,0.7)",cursor:"pointer",display:"flex",alignItems:"flex-end",justifyContent:"center"}}><Volto2797 sagoma tipo="giocatore" chiave={"avatar-"+a.id} voltoId={sel?volto:voltiCrea3758(a.id)[0]} tinta={c.c} h={54}/></button>);})}</Striscia3758>
+    :<div data-cpm="aspetti3000" role="group" aria-label="Aspetto" style={{display:"flex",gap:6,overflowX:"auto",margin:"10px -18px 0",padding:"2px 18px 4px",scrollbarWidth:"none"}}>{avs.map(a=>{const sel=a.id===avatarId;return(<button key={a.id} type="button" aria-label={a.label} aria-pressed={sel} onClick={()=>{setAvatarId(a.id);setVoltoVar(0);}} className="cpm-press cpm-focus" style={{flexShrink:0,width:58,height:58,padding:0,overflow:"hidden",borderRadius:RAD.md,border:"2px solid "+(sel?TINTE.oro:"rgba(255,255,255,0.18)"),background:"rgba(16,20,29,0.7)",cursor:"pointer",display:"flex",alignItems:"flex-end",justifyContent:"center"}}><Volto2797 sagoma tipo="giocatore" chiave={"avatar-"+a.id} voltoId={sel?volto:null} tinta={c.c} h={54}/></button>);})}</div>}
     <style>{`#cpm-nome401:focus{border-color:${TINTE.oro}!important;box-shadow:none!important}`}</style>
-    <input id="cpm-nome401" name="cpm-hero-name" aria-label="Il tuo nome" value={name} maxLength={max} placeholder="Il tuo nome" autoComplete="off" autoCorrect="off" spellCheck={false} enterKeyHint="done" onChange={e=>setName(e.target.value)} onKeyDown={e=>{if(e.key==="Enter"){e.preventDefault();e.target.blur();}}}
-      style={{width:"100%",boxSizing:"border-box",minHeight:56,marginTop:10,padding:"8px 16px",borderRadius:RAD.lg,border:"2px solid "+(ok?"rgba(255,255,255,0.3)":TINTE.oro),background:"rgba(10,12,18,0.82)",color:TINTE.testo,fontFamily:"inherit",fontSize:FS.title,fontWeight:FW.bold,textAlign:"center"}}/>
-    {(padre||name.length>=max)&&<div style={{marginTop:6,fontSize:FS.small,textAlign:"center",color:TINTE.testo}}>{padre?<>Cognome: <b>{cognome}</b>, come tuo padre</>:"È il nome più lungo che ci sta"}</div>}
+    {_g3758()&&<label htmlFor="cpm-nome401" data-cpm="etichetta3758" style={{display:"block",marginTop:10,fontSize:FS.body,fontWeight:FW.bold,color:TINTE.testo}}>{padre?"Il nome di tuo figlio":"Nome e cognome"}</label>}
+    <input id="cpm-nome401" name="cpm-hero-name" aria-label={_g3758()?undefined:"Il tuo nome"} autoCapitalize="words" value={name} maxLength={max} placeholder={_g3758()?(padre?"Es. Matteo":"Es. Matteo Bellini"):"Il tuo nome"} autoComplete="off" autoCorrect="off" spellCheck={false} enterKeyHint="done" onChange={e=>setName(e.target.value)} onKeyDown={e=>{if(e.key==="Enter"){e.preventDefault();e.target.blur();}}}
+      style={{width:"100%",boxSizing:"border-box",minHeight:56,marginTop:_g3758()?4:10,padding:"8px 16px",borderRadius:RAD.lg,border:"2px solid "+(ok?"rgba(255,255,255,0.3)":TINTE.oro),background:"rgba(10,12,18,0.82)",color:TINTE.testo,fontFamily:"inherit",fontSize:FS.title,fontWeight:FW.bold,textAlign:"center"}}/>
+    {_g3758()&&!padre&&<div data-cpm="maglia3758" aria-live="polite" style={{marginTop:6,minHeight:"1.35em",fontSize:FS.small,lineHeight:1.35,textAlign:"center",color:TINTE.testo}}>{!ok?"Il cognome va anche sulla maglia":name.length>=max?"È il nome più lungo che ci sta":<>{/\s\S/.test(name.trim())?"":"Manca il cognome. "}Sulla maglia: <b style={{color:TINTE.oro}}>{_surnBG(name).toUpperCase()}</b></>}</div>}
+    {(padre||!_g3758()&&name.length>=max)&&<div style={{marginTop:6,fontSize:FS.small,textAlign:"center",color:TINTE.testo}}>{padre?<>Cognome: <b>{cognome}</b>, come tuo padre</>:"È il nome più lungo che ci sta"}</div>}
   </Scena3000>);
   const sfida=challengeId?CHALLENGES.find(x=>x.id===challengeId):null;
-  const extra=(k,t,v,invito)=><button type="button" data-cpm={"extra3000-"+k} onClick={()=>setApri(k)} className="cpm-press cpm-focus" style={{flex:invito?"1.7 1 0":"1 1 0",minWidth:0,minHeight:52,padding:"7px 12px",borderRadius:RAD.md,border:"1px solid "+(invito?TINTE.oro:"rgba(255,255,255,0.2)"),background:"rgba(16,20,29,0.66)",color:TINTE.testo,fontFamily:"inherit",textAlign:"left",cursor:"pointer"}}><span style={{display:"block",fontSize:FS.body,fontWeight:FW.bold,lineHeight:1.2}}>{t}</span><span style={{display:"block",fontSize:FS.small,lineHeight:1.25,color:v?TINTE.oro:TINTE.sec,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:v?"nowrap":"normal"}}>{v||invito||"Facoltativo"}</span></button>;
+  const extra=(k,t,v,invito,nota)=><button type="button" data-cpm={"extra3000-"+k} onClick={()=>setApri(k)} className="cpm-press cpm-focus" style={{flex:invito?"1.7 1 0":"1 1 0",minWidth:0,minHeight:52,padding:"7px 12px",borderRadius:RAD.md,border:"1px solid "+(invito?TINTE.oro:"rgba(255,255,255,0.2)"),background:"rgba(16,20,29,0.66)",color:TINTE.testo,fontFamily:"inherit",textAlign:"left",cursor:"pointer"}}><span style={{display:"block",fontSize:FS.body,fontWeight:FW.bold,lineHeight:1.2}}>{t}</span><span style={{display:"block",fontSize:FS.small,lineHeight:1.25,color:v?TINTE.oro:TINTE.sec,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:v?"nowrap":"normal"}}>{v||invito||nota||"Facoltativo"}</span></button>;
   const et={display:"block",fontSize:FS.small,fontWeight:FW.bold,color:TINTE.testo,margin:"14px 0 6px"};
   return(<><Scena3000 cpm="crea3000" dati={{"data-passo":2}} luogo="citta" club={c} passo={2} tot={2} chi={1} voce="Il piede conta: con l'altro tiri e crossi peggio." indietro={()=>setPasso(1)} sopra={sopra} titolo={"Piacere, "+name.trim().split(/\s+/)[0]}
     piede={<Tasto3000 cpm="crea-inizia3000" dati={{"data-pesante213":""}} onClick={go} sotto="Tre partite davanti agli osservatori">Inizia i provini</Tasto3000>}>
@@ -102043,7 +102174,7 @@ function Crea3000({name,setName,max,cognome,padre,legacyBonus,nation,setNation,a
       <label style={{minWidth:0}}><span style={et}>Nazionalità</span><select data-cpm="crea-nazione" value={nation} disabled={!!padre} onChange={e=>setNation(e.target.value)} style={{width:"100%",minHeight:50,padding:"8px 10px",borderRadius:RAD.md,border:"1px solid rgba(255,255,255,0.24)",background:TINTE.sup,color:TINTE.testo,fontFamily:"inherit",fontSize:FS.bodyLg,fontWeight:FW.bold}}>{NATIONS.map(n=><option key={n}>{n}</option>)}</select></label>
       {setPiede&&<div style={{minWidth:0}}><span style={et}>Piede preferito</span><div data-cpm="crea-piede369" role="group" aria-label="Piede preferito" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:4,padding:3,borderRadius:RAD.md,border:"1px solid rgba(255,255,255,0.24)",background:TINTE.sup}}>{[["L","Sinistro"],["R","Destro"]].map(([k,t])=>{const sel=piede===k;return <button key={k} type="button" data-piede={k} aria-pressed={sel} onClick={()=>setPiede(k)} className="cpm-press cpm-focus" style={{minHeight:44,padding:"0 2px",border:0,borderRadius:RAD.sm,background:sel?TINTE.testo:"transparent",color:sel?TINTE.bg:TINTE.testo,fontFamily:"inherit",fontSize:FS.body,fontWeight:FW.bold,cursor:"pointer"}}>{t}</button>;})}</div></div>}
     </div>
-    <div style={{display:"flex",gap:SP.sm,marginTop:14}}>{extra("sogno","Squadra del cuore",dreamClub&&dreamClub.n,"Il tuo agente partirà da qui")}{extra("sfida","Sfida in più",sfida&&sfida.name)}</div>
+    <div style={{display:"flex",gap:SP.sm,marginTop:14}}>{extra("sogno","Squadra del cuore",dreamClub&&dreamClub.n,_g3758()?"L'agente punterà a portarti lì":"Il tuo agente partirà da qui")}{extra("sfida","Sfida in più",sfida&&sfida.name,null,_g3758()?"Se ti va":null)}</div>
     {(padre||legacyBonus)&&<p data-cpm={padre?"figlio850-testa":undefined} style={{fontSize:FS.small,lineHeight:1.4,margin:"10px 0 0",color:TINTE.testo}}>{padre?"Figlio di "+padre.nome+", "+padre.gol+" gol in "+padre.presenze+" presenze.":"Eredità "+legacyBonus.label+"."}{legacyBonus&&legacyBonus.statBoost?" Parti con +"+legacyBonus.statBoost+" in tutti gli attributi.":""}</p>}
   </Scena3000>
   {apri==="sogno"&&<Modal open cpm="sogno3000" title="Squadra del cuore" onClose={()=>setApri(null)} quadro={{luogo:"stadio",chi:null}} footer={<Btn fw onClick={()=>setApri(null)}>{dreamClub?"Fatto":"Chiudi"}</Btn>}>
@@ -102053,15 +102184,22 @@ function Crea3000({name,setName,max,cognome,padre,legacyBonus,nation,setNation,a
     <div style={{display:"flex",flexDirection:"column",gap:6}}>{sfideScelta3775().map(x=>{const sel=challengeId===x.id;return(<button key={x.id} type="button" aria-pressed={sel} onClick={()=>setChallengeId(sel?null:x.id)} className="cpm-press cpm-focus" style={{padding:"10px 12px",borderRadius:RAD.md,border:"2px solid "+(sel?TINTE.oro:"transparent"),background:TINTE.tasto,color:TINTE.testo,fontFamily:"inherit",cursor:"pointer",textAlign:"left"}}><b style={{display:"block",fontSize:FS.body}}>{x.name}</b><span style={{display:"block",fontSize:FS.small,lineHeight:1.35}}>{x.desc}</span></button>);})}</div></Modal>}</>);
 }
 /* ---- 3001 · i provini: la vigilia e l'esito ---- */
+const PROVINI3758=[/* i testi delle tre vigilie, tutti qui: voce del cronista, cosa ottieni */
+  {voce:"Un provino è una partita di prova: i club mandano gli osservatori a cercare giocatori.",ottieni:"Dopo tre provini scegli fra i club che ti vogliono."},
+  {voce:"Se hai poca energia, scegli la giocata più sicura: riesce più facilmente.",ottieni:"Dopo il prossimo provino arrivano i club."},
+  {voce:"È l'ultima partita prima delle offerte. Fammi alzare la voce!",ottieni:"Finita questa, scegli il tuo club."}];
 function Vigilia3001({n,casa,ospite,stadio,cielo,ora,onGioca,onSolo,testi,onStudia,guardia}){const nomi=["Primo provino","Secondo provino","Ultimo provino"];
-  const S=t=><div style={{flex:"1 1 0",minWidth:0,textAlign:"center"}}><div style={{display:"flex",justifyContent:"center",filter:"drop-shadow(0 8px 14px rgba(0,0,0,.5))"}}><TeamBadge team={t} size={104}/></div><div style={{...fsTV(FS.subhead,FW.bold),lineHeight:1.15,marginTop:10,color:TINTE.testo,overflowWrap:"anywhere"}}>{t.name||t.n}</div></div>;
+  const chiaro=_g3758(),S=(t,tuo)=><div data-cpm={tuo?"tu3758":undefined} style={{flex:"1 1 0",minWidth:0,textAlign:"center"}}><div style={{display:"flex",justifyContent:"center",filter:"drop-shadow(0 8px 14px rgba(0,0,0,.5))"}}><TeamBadge team={t} size={104}/></div><div style={{...fsTV(FS.subhead,FW.bold),lineHeight:1.15,marginTop:10,color:TINTE.testo,overflowWrap:"anywhere"}}>{t.name||t.n}</div>{chiaro&&<span style={{display:"inline-block",fontSize:FS.small,fontWeight:FW.bold,lineHeight:1.3,marginTop:4,padding:"2px 10px",borderRadius:RAD.pill,background:tuo?TINTE.oro:"rgba(10,12,18,0.82)",color:tuo?TINTE.bg:TINTE.testo}}>{tuo?"La tua squadra":"Avversari"}</span>}</div>;
+  /* [giro 3758 · PO-3985, Antonio 29/12 «spiega meglio»] cos'e' un provino, da che parte giochi, come ti fai notare, cosa ottieni, che differenza c'e' fra i due tasti */
+  const riga=(t,x)=><div style={{display:"flex",gap:SP.sm,fontSize:FS.body,lineHeight:1.35,marginTop:4}}><b style={{width:92,flexShrink:0,color:TINTE.oro}}>{t}</b><span style={{minWidth:0}}>{x}</span></div>;
   return(<div onClickCapture={guardia}><Scena3000 cpm="vigilia3001" luogo="stadio" club={_GRANATA3000} passo={n+1} tot={3} occhiello={nomi[n]||nomi[2]} titolo={["Fatti vedere","Lascia il segno","Convincili adesso"][n]||"Fatti vedere"}
-    chi={n===1?1:0} voce={n===0?"Oggi ti raccontiamo noi. Gli osservatori guardano gol, assist e voto: dopo tre provini arrivano i club.":n===1?"Un consiglio: se hai poca energia, scegli la giocata più sicura. Contano ancora gol, assist e voto.":"Ultima occasione prima delle offerte. Fammi alzare la voce!"}
+    chi={n===1?1:0} voce={chiaro?PROVINI3758[Math.min(2,n)].voce:n===0?"Oggi ti raccontiamo noi. Gli osservatori guardano gol, assist e voto: dopo tre provini arrivano i club.":n===1?"Un consiglio: se hai poca energia, scegli la giocata più sicura. Contano ancora gol, assist e voto.":"Ultima occasione prima delle offerte. Fammi alzare la voce!"}
     sotto={n===0?"Gli osservatori guardano gol, assist e voto. Dopo tre provini arrivano i club.":n===1?"Gli osservatori sono tornati: contano ancora gol, assist e voto.":"È l'ultima occasione prima delle offerte."}
-    sopra={<div style={{width:"100%",display:"flex",alignItems:"flex-start",gap:SP.sm,margin:"auto 0"}}>{S(casa)}<span aria-hidden="true" style={{...fsTV(FS.h,FW.black),color:TINTE.oro,marginTop:38}}>VS</span>{S(ospite)}</div>}
-    piede={<><Tasto3000 cpm="gioca-336" onClick={onGioca} sotto={testi.gioca}>Gioca la partita</Tasto3000>
-      {onSolo&&<Tasto3000 secondo cpm="solo-243" dati={{"data-pesante213":""}} onClick={onSolo} sotto={testi.solo}>Gioca solo i momenti salienti</Tasto3000>}
+    sopra={<div style={{width:"100%",display:"flex",alignItems:"flex-start",gap:SP.sm,margin:"auto 0"}}>{S(casa,(casa||{}).id===GRANATA3017.id)}<span aria-hidden="true" style={{...fsTV(FS.h,FW.black),color:TINTE.oro,marginTop:38}}>VS</span>{S(ospite,(ospite||{}).id===GRANATA3017.id)}</div>}
+    piede={<><Tasto3000 cpm="gioca-336" onClick={onGioca} sotto={chiaro?(n===0?"Consigliato: vedi tutta la gara e giochi le tue azioni.":"Vedi tutta la gara e giochi le tue azioni."):testi.gioca}>Gioca la partita</Tasto3000>
+      {onSolo&&<Tasto3000 secondo cpm="solo-243" dati={{"data-pesante213":""}} onClick={onSolo} sotto={chiaro?"Più veloce: solo le tue azioni, una dopo l'altra.":testi.solo}>Gioca solo i momenti salienti</Tasto3000>}
       {onStudia&&<button type="button" data-cpm="analisi-392" onClick={onStudia} className="cpm-press cpm-focus" style={{minHeight:44,border:0,background:"none",color:TINTE.testo,fontFamily:"inherit",fontSize:FS.body,fontWeight:FW.bold,cursor:"pointer"}}>Studia l'avversario ›</button>}</>}>
+    {chiaro&&<div data-cpm="provino3758" style={{marginTop:SP.sm}}>{riga("Cosa fare","Segna, fai assist, prendi un bel voto.")}{riga("Cosa ottieni",PROVINI3758[Math.min(2,n)].ottieni)}</div>}
     <div style={{fontSize:FS.small,color:TINTE.testo,opacity:.85,marginTop:SP.sm}}>{[stadio,cielo,"ore "+ora].filter(Boolean).join(" · ")}</div></Scena3000></div>);}
 function EsitoProvino3001({player,club,n,last,results,opps,titolo,misura,fine,guida,onAvanti}){const v=x=>String(x).replace(".",",");
   const dato=(t,x,k)=><div {...(k?{"data-g2655":k}:{})} style={{flex:"1 1 0",textAlign:"center",padding:"10px 4px",borderRadius:RAD.md,background:"rgba(16,20,29,0.72)",border:"1px solid rgba(255,255,255,0.14)"}}><b className="cpm-num" style={{display:"block",...fsTV(FS.displayLg,FW.black),lineHeight:1,color:TINTE.testo}}>{x}</b><span style={{fontSize:FS.small,color:TINTE.testo}}>{t}</span></div>;
@@ -102093,7 +102231,7 @@ function Arrivo3003({player,onParti,onPassi}){React.useEffect(()=>{try{AudioMgr.
 const PRIMA3004={get tu(){return _g3000(3018)?"Qui ci sei tu. Più è alta la fiducia del mister, più spesso giochi dall'inizio.":"Qui ci sei tu: forma, attributi e storia.";},squadra:"Qui trovi classifica, calendario, coppe e compagni.",affari:"Qui ci sono contratto, offerte e soldi."};
 function PrimaVisita3004({k,player}){const ch="cpm-prima3004-"+k,[su,setSu]=useState(()=>{try{return _g3000(3004)&&(player.season||1)===1&&(player.week||1)<=8&&player.tutorialDone===true&&localStorage.getItem(ch)!=="1";}catch(_e){return false;}});
   useEffect(()=>{if(su)try{localStorage.setItem(ch,"1");}catch(_e){}},[]);// eslint-disable-line
-  if(!su||!PRIMA3004[k])return null;
+  if(!su||!PRIMA3004[k]||(_g3772()&&player.casa3772))return null;/* [giro 3772] le schede le spiegano i cronisti */
   return(<div data-cpm="prima3004" style={{display:"flex",alignItems:"center",gap:SP.md,padding:"4px 4px 4px 14px",marginBottom:_sb(SP.sm),borderRadius:RAD.md,border:"1px solid "+TINTE.oro,background:TINTE.sup,color:TINTE.testo,fontSize:FS.body,lineHeight:1.35}}><span style={{flex:1}}>{PRIMA3004[k]}</span><button type="button" aria-label="Chiudi il suggerimento" onClick={()=>setSu(false)} className="cpm-press cpm-focus" style={{minWidth:44,minHeight:44,border:0,background:"none",color:TINTE.testo,fontFamily:"inherit",fontSize:FS.title,cursor:"pointer"}}>×</button></div>);}
 /* [giro 3019 · PO-3246 — Antonio 27/12 «La home dei provini è ancora questa??», «è proprio la grafica che è scadente rispetto al gioco»]
    IL TITOLO DI CHI NON HA ANCORA UNA CARRIERA: una scena vera del gioco a tutto schermo (le foto dell'apertura, gia' nel pacchetto e gia' in
@@ -103045,7 +103183,7 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
      scrive simulaPronto929Ref nel disegno, la guardia delle finestre la scrive guardia929Ref), dopo il disegno compare la nuvoletta. Mai sopra
      la guida del primo giorno, il wizard d'apertura, la fila delle finestre (_fila23), le Opzioni o una festa. */
   /* [giro 2655 · PO-2882] ultima lezione della guida: la fiducia del mister, in Home dopo la prima partita ufficiale, a finestre chiuse */
-  const _g55c=useGuida2655(_fil&&_g3000(3018)?(tab==="dashboard"&&screen==="dashboard"&&player.tutorialDone===true&&((player.matches||0)===0||(leggi2655()||{}).riv)?["saluto"]:[]):screen===(_fil?"tu":"dashboard")&&tab===(_fil?"tu":"dashboard")&&(player.matches||0)>0&&!player.contractExpired&&_g235()?["fiducia"]:[],"home|"+(player.week||1)+"|"+(player.matches||0));
+  const _g55c=useGuida2655(_fil&&_g3000(3018)?(tab==="dashboard"&&screen==="dashboard"&&player.tutorialDone===true&&(((player.matches||0)===0&&!(_g3772()&&player.casa3772))||(leggi2655()||{}).riv&&!casaViva3772(player))?["saluto"]:[]):screen===(_fil?"tu":"dashboard")&&tab===(_fil?"tu":"dashboard")&&(player.matches||0)>0&&!player.contractExpired&&_g235()?["fiducia"]:[],"home|"+(player.week||1)+"|"+(player.matches||0));
   const _sett2655=React.useRef(null);if(_g55c.k)_sett2655.current=player.season+"|"+player.week;/* un avviso per volta: «Hai poco tempo?» aspetta la settimana dopo la lezione */
   const[simula929,setSimula929]=useState(false);const simulaPronto929Ref=useRef(false);const guardia929Ref=useRef(false);simulaPronto929Ref.current=false;
   useEffect(()=>{if(simula929||!_g929())return;const _s=player&&player.suggerimenti929;if(!_s||_s.veloce)return;
@@ -103406,6 +103544,8 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
     const _sn=p.season||1, _fresco=!!p.loan||((p.history||[]).some(h=>h&&(h.season||0)>=_sn));
     return _fresco?{...p,presentedClub:"__nuovo__"}:{...p,presentedClub:(p.club.id||p.club.n||"")}; }); }catch(_e){} },[]);
   const[showSettings,setShowSettings]=useState(false);/* [7.92.0] menu Impostazioni dedicato */
+  const _casa3772=useCasa3772(player,setPlayer,qui3781(tab,vista2810,vista2795,_qui2796()),_fil&&screen===tab&&player.tutorialDone===true&&!guida922&&!showSettings,()=>_g55c.fatta("saluto"));/* [giro 3772] Corrado e Nadia mostrano tasti e menu' */
+  if(_casa3772.k)_sett2655.current=player.season+"|"+player.week;
   const[,setRiv471]=useState(0);useEffect(()=>{const f=()=>setRiv471(x=>x+1);try{window.addEventListener("cpm-strumenti471",f);}catch(_e){}return()=>{try{window.removeEventListener("cpm-strumenti471",f);}catch(_e){}};},[]);/* [giro 471] sblocco/blocco degli strumenti dal gesto in Opzioni: ridisegna la card 🐞 */
   useEffect(()=>{document.body.style.background=TH.bg;},[]);/* [PO-302 tappa 4] un tema solo (src/01): niente piu' Object.assign del tema a ogni render */
   const[notif,setNotif]=useState(null);
@@ -104562,7 +104702,7 @@ const getThisWeekMatchday=()=>{
     if(pend.includes("stampa"))doOpeningPledge("equilibrato");
     setPlayer(p=>{const sn=p.season||1;const q={...p};if(pend.includes("presidente"))q.presidentModalSeason=sn;if(pend.includes("mercato"))q.mercatoSeen=sn;if(pend.includes("maglia"))q.jerseyNumSeason=sn;if(pend.includes("presentazione"))q.presentSeason=sn;return q;});
     /* [giro 2654] chiuse tutte le voci non serve un'altra finestra che dica «Tutto pronto»: si torna alla Home, dove il tasto dice la prossima mossa */
-    if(_g2654()&&pend.every(x=>VEL425.includes(x))){setOpeningWiz(false);_arma2391(0);setOpeningWizTot(0);if(!((leggi2655()||{}).attiva&&_g3000(3018)))/* [giro 3018] col saluto dei cronisti l'avviso copriva la riga delle notizie */notify("✅ Tutto pronto: la stagione può cominciare!",TH.success);return;}
+    if(_g2654()&&pend.every(x=>VEL425.includes(x))){setOpeningWiz(false);_arma2391(0);setOpeningWizTot(0);if(!((leggi2655()||{}).attiva&&_g3000(3018))&&!(_g3772()&&(player.season||1)===1))/* [giro 3018] col saluto dei cronisti l'avviso copriva la riga delle notizie */notify("✅ Tutto pronto: la stagione può cominciare!",TH.success);return;}
     notify("⚡ Apertura veloce: tutto a posto.",TH.success);};
   const openingGate=()=>{const pend=openingPending();if(!pend.length)return false;
     setScreen("dashboard");setTab("dashboard");
@@ -112420,6 +112560,7 @@ const getThisWeekMatchday=()=>{
   const _o3005=_g3005();/* [giro 3005 · PO-3233] Opzioni per gruppi */
   const _copiaRie=()=>{const txt=buildCareerCard(player);if(navigator.clipboard){navigator.clipboard.writeText(txt).then(()=>notify("📋 Riepilogo copiato!",TH.success)).catch(()=>notify("Clipboard non disponibile",TH.warning));}else{notify("Clipboard non disponibile",TH.warning);}};
   const _rivGiorno=()=>{setTutStep(0);setGuida922(true);setShowSettings(false);setScreen("dashboard");setTab("dashboard");};
+  const _rivCasa=()=>{setPlayer(p=>({...p,casa3772:{riv:1}}));setShowSettings(false);setScreen("dashboard");setTab("dashboard");};
   const _rivPartita=()=>{rivedi2655(true);setShowSettings(false);notify("📘 La guida riparte alla prossima partita.",TH.success);};
   const _rivIntro=()=>{try{window.dispatchEvent(new CustomEvent('cpm-replay-intro'));}catch(_e){}};
   const _opz2797={width:"100%",minHeight:44,padding:"10px 14px",borderRadius:RAD.md,border:0,background:TINTE.tasto,color:TINTE.testo,cursor:"pointer",fontFamily:"inherit",fontSize:FS.body,fontWeight:FW.medium,marginBottom:8};/* un solo disegno per i tasti delle Opzioni */
@@ -112449,7 +112590,7 @@ const getThisWeekMatchday=()=>{
       <Notif msg={vedi3244?null/* [giro 3243 grafica] niente avvisi sopra l'arrivo */:((interviewModal&&!(typeof window!=='undefined'&&window.__CPM_NO_IV247))||(modaliN256>0&&modaleAperto256())||(!(typeof window!=='undefined'&&window.__CPM_NO_G1307)&&(impScena863||scelta2569||infScena1018||autScena883))||(!(typeof window!=='undefined'&&window.__CPM_NO_G1645)&&simula929&&guardia929Ref.current)||(_fil&&saltaFine163&&/^\W*(vittoria|pareggio|sconfitta)\b/i.test((notif&&notif.msg)||"")))?null/* [giro 2794] il risultato e' gia' nel filo e nel racconto del salto */:notif?.msg} color={notif?.color} alto={!!interviewModal||(!_fil&&!!(notif&&notif.alto))}/>{/* [giro 1645 · PO-1872, percorso del tester nuovo 24/12] ne' sopra il suggerimento «Hai poco tempo?» (giro 929): a 384x758 «⚡ Apertura veloce:
          tutto a posto» copriva due righe del suo testo. Rosso __CPM_NO_G1645 */}{/* [giro 1307 · PO-1534] e mai sopra una scena a tutto schermo (impegno, infermeria, autografi): «⚡ Apertura veloce: tutto a posto» copriva il titolo degli autografi. Rosso __CPM_NO_G1307 */}{/* [giro 19 PO-247] il toast non copre le risposte dell'intervista · [giro 23] e con l'intervista aperta non c'e' proprio · [giro 26 PO-256] mai sopra un Modal aperto */}
       {/* [7.92.0] menu IMPOSTAZIONI dedicato (overlay full-screen), apribile dal Profilo */}
-      {showSettings&&<SettingsScreen gruppi={_o3005?{carriera:[{k:"salva",ico:"salva",t:"Salva la carriera",s:lastSaved?"Ultimo salvataggio alle "+new Date(lastSaved).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"}):"Si salva anche da sola",f:doSave},{k:"file",ico:"copiaFile",t:"Salva una copia su file",s:"Per tenerla al sicuro o portarla su un altro telefono",f:exportSave},{k:"riepilogo",ico:"riepilogo",t:"Copia il riepilogo",s:"Numeri e trofei, da incollare in un messaggio",f:_copiaRie}],guida:[_g922()&&{k:"giorno",ico:"guida",cpm:"guida922-rivedi",t:"Il primo giorno",s:"Rivedi come funziona la settimana",f:_rivGiorno},_g2655()&&{k:"partita",ico:"partita",cpm:"guida2655-rivedi",t:"La partita",s:"Le spiegazioni ripartono alla prossima gara",f:_rivPartita},{k:"intro",ico:"filmato",t:"Il filmato iniziale",s:"Rivedi l'inizio della storia",f:_rivIntro}]}:null} strumenti={_o3005&&!collaudoAperto471()&&!devToolsOn()?null:<>
+      {showSettings&&<SettingsScreen gruppi={_o3005?{carriera:[{k:"salva",ico:"salva",t:"Salva la carriera",s:lastSaved?"Ultimo salvataggio alle "+new Date(lastSaved).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"}):"Si salva anche da sola",f:doSave},{k:"file",ico:"copiaFile",t:"Salva una copia su file",s:"Per tenerla al sicuro o portarla su un altro telefono",f:exportSave},{k:"riepilogo",ico:"riepilogo",t:"Copia il riepilogo",s:"Numeri e trofei, da incollare in un messaggio",f:_copiaRie}],guida:[_g3772()&&{k:"casa",ico:"guida",cpm:"guida3772-rivedi",t:_g3781()?"Le schermate":"I tasti e il menù",s:_g3781()?"Corrado e Nadia ti spiegano di nuovo ogni pagina, quando la apri":"Corrado e Nadia te li mostrano di nuovo",f:_rivCasa},_g922()&&{k:"giorno",ico:"guida",cpm:"guida922-rivedi",t:"Il primo giorno",s:"Rivedi come funziona la settimana",f:_rivGiorno},_g2655()&&{k:"partita",ico:"partita",cpm:"guida2655-rivedi",t:"La partita",s:"Le spiegazioni ripartono alla prossima gara",f:_rivPartita},{k:"intro",ico:"filmato",t:"Il filmato iniziale",s:"Rivedi l'inizio della storia",f:_rivIntro}]}:null} strumenti={_o3005&&!collaudoAperto471()&&!devToolsOn()?null:<>
           {_fil&&!_o3005&&<div data-cpm="servizi2794" style={{display:"flex",flexDirection:"column",gap:8}}>{/* [giro 2794] salvataggio, sostegno e segnalazioni stavano in ogni schermata */}
             <Btn v="secondary" fw style={{fontSize:FS.body}} onClick={doSave}>{"Salva la carriera"+(lastSaved?" · ultimo "+new Date(lastSaved).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"}):"")}</Btn>
             <Btn v="secondary" fw style={{fontSize:FS.body}} onClick={apriSegnala1573}>Problemi e idee</Btn>
@@ -112569,16 +112710,16 @@ const getThisWeekMatchday=()=>{
           name={player.name}
           step={tutStep}
           rivista={guida922&&player.tutorialDone===true}
-          player={player} onParti={openingPending().length&&openingPending().every(x=>VEL425.includes(x))?()=>{setPlayer(p=>({...p,tutorialDone:true}));doVeloce425();}:null}
-          onPassi={()=>{setPlayer(p=>({...p,tutorialDone:true}));setOpModo425({s:player.season||1,m:"completa"});openingGate();}}/* [giro 3003] */
+          player={player} onParti={openingPending().length&&openingPending().every(x=>VEL425.includes(x))?()=>{setPlayer(p=>({...p,tutorialDone:true,casa3772:arrivo3772(p)}));doVeloce425();}:null}
+          onPassi={()=>{setPlayer(p=>({...p,tutorialDone:true,casa3772:arrivo3772(p)}));setOpModo425({s:player.season||1,m:"completa"});openingGate();}}/* [giro 3003] */
           onNext={()=>{
             if(tutStep<_passi2794().length-1&&!(_g2654()&&_g922()&&!(guida922&&player.tutorialDone===true))){setTutStep(t=>t+1);}
-            else{setGuida922(false);setPlayer(p=>({...p,tutorialDone:true}));}
+            else{setGuida922(false);setPlayer(p=>({...p,tutorialDone:true,casa3772:arrivo3772(p)}));}
           }}
-          onSkip={()=>{setGuida922(false);setPlayer(p=>({...p,tutorialDone:true}));}}
+          onSkip={()=>{setGuida922(false);setPlayer(p=>({...p,tutorialDone:true,casa3772:arrivo3772(p)}));}}
         />
       )}
-      {_g55c.nodo}{/* [giro 2655] */}
+      {_g55c.nodo}{_casa3772.nodo}{/* [giro 2655] */}
       {simula929&&_sett2655.current!==player.season+"|"+player.week&&guardia929Ref.current&&<Suggerimento929 k="veloce" onChiudi={()=>{setSimula929(false);setPlayer(p=>({...p,suggerimenti929:{...(p.suggerimenti929||{}),veloce:true}}));if(typeof window!=='undefined'){try{(window.__CPM_SUGG929=window.__CPM_SUGG929||[]).push({k:"veloce",chiuso:1});}catch(_e){}}}}/>/* [giro 929 · PO-714] */}
       {/* Week event toast */}
       {weekEvent&&<div style={{position:"fixed",top:70,left:"50%",transform:"translateX(-50%)",background:TH.card,border:"1px solid "+TH.cardBorder,color:TH.text,padding:"12px 20px",borderRadius:RAD.md,fontSize:FS.small,fontWeight:600,zIndex:9998,boxShadow:TH.shadow,maxWidth:340,textAlign:"center"}}>{weekEvent.txt}</div>}
