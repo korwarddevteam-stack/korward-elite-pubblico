@@ -78,6 +78,7 @@
     "fine-3538": "node fine-3538.mjs",
     "rete-3707": "node rete-3707.mjs && CPM_ROSSO=1 node rete-3707.mjs",
     "capitano-3708": "node capitano-3708.mjs",
+    "rete-velo-3726": "node rete-velo-3726.mjs",
     "fine-3538:rosso": "CPM_ROSSO=1 node fine-3538.mjs",
     "pronta-3537": "node pronta-3537.mjs",
     "pronta-3537:rosso": "CPM_ROSSO=1 node pronta-3537.mjs",
