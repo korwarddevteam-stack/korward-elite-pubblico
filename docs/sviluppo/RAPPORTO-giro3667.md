@@ -19,3 +19,6 @@ e la stessa firma della carriera. Lo stesso per la verifica trimestrale e il col
 | zona mista, 3 s nel menu | 6,1 s | 3,4 s |
 
 Controllo `pronta-3667` (verde e rosso). Telefono vero non misurato.
+
+## Intervista e ufficio in sospeso insieme
+Capita davvero (salvataggio 2729). La prima stesura preparava solo l'ufficio, ma a schermo va prima l'intervista. Ora si preparano in quell'ordine, e l'ufficio aspetta la fine dell'intervista (al massimo 90 s): 0,4 s e 0,6 s. Con meno di 6 GB se ne tiene pronta una sola, la prima.
