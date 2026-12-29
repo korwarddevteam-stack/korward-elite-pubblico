@@ -5276,7 +5276,8 @@ function ThreeMatchView(props){
       if(typeof window!=='undefined')window.__CPM_AA3216V={chiesto:_aa3216,mem:(typeof navigator!=='undefined'&&navigator.deviceMemory)||null};}catch(_e3216){}
     try{try{renderer=new THREE.WebGLRenderer({antialias:isDesktop||_aa3216,powerPreference:'high-performance'});}catch(_eAA){if(!_aa3216)throw _eAA;_aa3216=false;renderer=new THREE.WebGLRenderer({antialias:isDesktop,powerPreference:'high-performance'});}
       try{if(typeof window!=='undefined'&&window.__CPM_AA3216V){const _at=renderer.getContext().getContextAttributes();window.__CPM_AA3216V.attivo=!!(_at&&_at.antialias);window.__CPM_AA3216V.campioni=renderer.getContext().getParameter(renderer.getContext().SAMPLES);}}catch(_e){}
-      _gpuDi3075(renderer);/* [giro 3075] il nome della scheda grafica, una volta */}
+      _gpuDi3075(renderer);/* [giro 3075] il nome della scheda grafica, una volta */
+      try{renderer.__partita3707=true;if(typeof window!=='undefined')window.__CPM_R3707=renderer;}catch(_e){}/* [giro 3707] la partita ha la sua rete di sicurezza (src/15): la rete delle scene la lascia stare */}
     catch(_eGL){
       try{mount.innerHTML='<div style="display:flex;align-items:center;justify-content:center;height:100%;min-height:120px;color:#94a3b8;font-size:12px;text-align:center;padding:14px">Grafica 3D non disponibile su questo dispositivo.<br/>La partita prosegue normalmente.</div>';}catch(_e){}
       if(typeof window!=='undefined')window.__CPM_MATCH_ACTIVE=false;
