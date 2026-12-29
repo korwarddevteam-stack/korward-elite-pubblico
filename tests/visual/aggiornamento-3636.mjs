@@ -16,7 +16,7 @@ import fs from 'node:fs'; import { createRequire } from 'node:module';
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
 const ROSSO = process.env.CPM_ROSSO === '1', KO = [], qui = new URL('.', import.meta.url).pathname, require = createRequire(import.meta.url);
 // S
-const NEUTRE = { trame: '_SOTTO3636 _chiave3478 _salta3478 _g3478 _g3034 _CPM_TEST _M3478 GAME_VERSION _prendi3478 _presa3574 _MU3574 _W3574 THREE _posa3574 _MASC573 _TIENI1521 _W3478 _imp3319 _PELLE2908 _W3635 _RIC3635 _FILA3635 _metti3478 _apri3478',
+const NEUTRE = { trame: '_DR3737 _FA3737 _SOTTO3636 _chiave3478 _salta3478 _g3478 _g3034 _CPM_TEST _M3478 GAME_VERSION _prendi3478 _presa3574 _MU3574 _W3574 THREE _posa3574 _MASC573 _TIENI1521 _W3478 _imp3319 _PELLE2908 _W3635 _RIC3635 _FILA3635 _metti3478 _apri3478',
   calze: '_SOTTO3636 _chiave3319 _g3319 _g3034 _CPM_TEST _chiave3034 _M3034 _M3478 GAME_VERSION THREE _C3452 _prendi3319 _M3319 _TIENI1521 _W3319 _imp3319 _chiave3452 _GAMBE1745 _prendi3452 _metti3452 CAP3452 _banco3452 _metti3319 _apri3319 _gid74 _W3452', gesti: 'THREE CHIAVI570' };
 const FERMA = new Set(['_firma3636', '_chiave3034']); // la firma e la chiave vecchia (solo braccio rosso) non si seguono
 if (!ROSSO) { const B = require('@babel/standalone'), html = fs.readFileSync(qui + '../../CARRIER-MANAGER-AV.html', 'utf8'), a = html.indexOf('<script type="text/babel"'), code = html.slice(html.indexOf('>', a) + 1, html.lastIndexOf('</script>'));
