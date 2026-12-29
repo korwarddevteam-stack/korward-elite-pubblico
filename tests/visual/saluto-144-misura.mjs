@@ -12,7 +12,7 @@ export async function campionaSaluto(page, beat, durMs = 90000) {
     { const tw = performance.now(); while ((P.t144 || 0) >= 1 && performance.now() - tw < 20000) await new Promise(r => setTimeout(r, 50)); }
     const t0 = performance.now(), el0 = P.el;
     while (performance.now() - t0 < dur && !((P.t144 || 0) >= 6.0)) {
-      const z = P.men.map(m => +m.position.z.toFixed(3)); let k = 0; z.forEach((v, i) => { if (v > z[k]) k = i; });
+      const z = P.men.map((m, i) => +(m.position.z - (P.posto3773 ? P.posto3773(i) - 6 : 0)).toFixed(3));/* [giro 3773] la fila e' un gruppo su due righe: ognuno si misura dal SUO posto, riportato a 6 */ let k = 0; z.forEach((v, i) => { if (v > z[k]) k = i; });
       const m = P.men[k], B = ossa[k]; m.updateMatrixWorld(true);
       const W = (n, v) => B[n].getWorldPosition(v);
       const mr = W('hand_r', va).y - W('upperarm_r', vb).y, ml = W('hand_l', va).y - W('upperarm_l', vb).y;

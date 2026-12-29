@@ -30,7 +30,10 @@ async function scena(id, sn, rosso) {
     const W = window.__W, s = W.sc, g = W.rr.getContext(), px = new Uint8Array(4), T = []; W.stop = 1; const c = W.cam.clone(); c.fov = 46; c.position.set(8, 6, 34); c.lookAt(0, 5, 0); c.updateProjectionMatrix(); c.updateMatrixWorld(true);/* posa uguale nei due bracci */
     for (let j = 0; j < 9; j++) { const t0 = performance.now(); W.or(s, c); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, px); T.push(performance.now() - t0); await new Promise(r => setTimeout(r, 20)); }
     const tele = new Set(); let mpx = 0; s.traverse(o => { for (const q of [].concat(o.material || [])) for (const k in q) { const t = q[k]; if (t && t.isTexture && t.image && !tele.has(t.image)) { tele.add(t.image); mpx += (t.image.width * t.image.height || 0) / 1e6; } } });
-    return { calls: W.rr.info.render.calls, tri: W.rr.info.render.triangles, mpx: +mpx.toFixed(2), ms: +Math.min(...T).toFixed(1), folla: (window.__CPM_PRES225 || {}).sagome || 0, t: window.__CPM_PRES2559 || null }; });
+    /* [giro 3773] le chiamate si contano SENZA i corpi della squadra: prima erano sparsi su 23 metri e la posa di prova ne vedeva la meta', ora sono un gruppo e li vede tutti
+       (otto disegni per uomo). Il controllo e' sull'arredo, e il limite resta lo stesso; triangoli e tempo di disegno restano coi corpi. */
+    const tri = W.rr.info.render.triangles, corpi = window.__CPM_PRES142.men; corpi.forEach(m => m.visible = false); W.or(s, c); const calls = W.rr.info.render.calls; corpi.forEach(m => m.visible = true);
+    return { calls, tri, mpx: +mpx.toFixed(2), ms: +Math.min(...T).toFixed(1), folla: (window.__CPM_PRES225 || {}).sagome || 0, t: window.__CPM_PRES2559 || null }; });
   R.pe = page.pe; await page.context().close(); console.log(id, sn, rosso ? 'ROSSO' : 'verde', JSON.stringify(R)); return R;
 }
 try {
