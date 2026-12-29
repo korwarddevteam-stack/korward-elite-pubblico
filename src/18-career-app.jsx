@@ -976,6 +976,7 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
   // [6.73.0] RETE DI SICUREZZA anti-loop «stessa partita»: traccia i matchday REALMENTE committati questa sessione.
   //   getThisWeekMatchday non ri-serve mai un matchday già giocato, anche se un desync di stato lo mostrasse «non giocato».
   const _committedMdRef=useRef(new Set());
+  const [firma3619,setFirma3619]=useState(false);const _accetta3619Ref=useRef(null),_avanza3620Ref=useRef(null);/* [giri 3619-3620] firma e avanzamento che aspettano le partite del motore */
   const _corsa1520Ref=useRef(false);/* [giro 1520] Simula a pezzi in corsa */
   /* [7.312.0] …e da qui il registro finisce NEL SALVATAGGIO. Un effect di specchiatura invece di toccare i
      ~10 path che committano una gara: ogni volta che il player cambia (cioe' subito dopo ogni commit, che e'
@@ -2806,7 +2807,7 @@ const getThisWeekMatchday=()=>{
     _tryNatCallup(W,true);
   }catch(_e){}},[player.season,player.week]);// eslint-disable-line
   /* [giro 3477 · PO-3704] club della tua stessa lega: le giornate passate del calendario nuovo si preparano a pezzi mentre leggi l'offerta */
-  useEffect(()=>{try{if(!transferOffer||transferOffer.isRenewal||!transferOffer.club)return;return preparaOfferta3477(player,transferOffer.club,player.leagueOverrides||{})||undefined;}catch(_e){}},[transferOffer]);// eslint-disable-line
+  useEffect(()=>{try{if(!transferOffer||transferOffer.isRenewal||!transferOffer.club)return;const _f=preparaOfferta3477(player,transferOffer.club,player.leagueOverrides||{});return()=>{if(_f)_f();setFirma3619(false);};}catch(_e){}},[transferOffer]);// eslint-disable-line
   /* [giro 323] l'offerta di gennaio resta aperta finche' il giocatore non decide (anche dopo un ricarico), fino alla chiusura della finestra (W23) */
   useEffect(()=>{try{const x=player.salto323;if(!_g323()||!x||!x.aperta||x.accettato||transferOffer)return;
     if((player.proStatus||"u18")!=="u18"||x.s!==(player.season||1)||(player.week||1)>23||_offAtt201(player))return;
@@ -3484,7 +3485,7 @@ const getThisWeekMatchday=()=>{
   useEffect(()=>{if(typeof scaldaParata2716!=='function')return;const D=seasonEndData;if(D&&(screen==="seasonAwards"||screen==="seasonEnd")&&(D.isChampion||(D.euro&&D.euro.champion))){scaldaParata2716(D.club?{...player,club:D.club,season:D.season||player.season}:player,true);return;}
     if(!par2716)return;const t=setTimeout(()=>{try{scaldaParata2716(player,false);}catch(_e){}},(+window.__CPM_MS2356)||4500);return()=>clearTimeout(t);},[screen,par2716,player.week,player.season,seasonEndData]);// eslint-disable-line
   /* [giro 3441 · PO-3668] la parata si monta dietro il gala dei premi, fra una busta e l'altra: finito il gala si apre subito. Se si va altrove si smonta */
-  useEffect(()=>{if(typeof preparaParata3441!=='function')return;if(screen==="seasonAwards"&&seasonEndData)return dopoVelo3441(()=>preparaParata3441(seasonEndData,player));
+  useEffect(()=>{if(typeof preparaParata3441!=='function')return;if(screen==="seasonAwards"&&seasonEndData)return dopoVelo3441(()=>preparaParata3441(seasonEndData,player),presto3625);/* [giro 3625 · PO-3852] 0,9 s dopo l'apertura del gala invece di 3,6: chi salta in fretta la serata trovava la parata ancora da montare */
     if(screen!=="seasonEnd")buttaScena3441('parata');},[screen,seasonEndData]);// eslint-disable-line
   /* [giro 3466 · PO-3693] la serata dei premi: pronta dalla Home a campionato finito (o a ultima gara giocata). Se non sei sul podio resta per «La notte dei premi» della sintesi */
   /* [giro 3504 · PO-3731] settimana di una partita pesante: la sala della riunione tecnica si prepara nella Home, quando nessun'altra scena sta aspettando. Rosso __CPM_NO_G3504 */
@@ -3542,6 +3543,8 @@ const getThisWeekMatchday=()=>{
   const gala3466=screen==="dashboard"&&player.proStatus!=="u18"&&((player.week||1)>38||((player.week||1)===38&&!(player.calendar||[]).some(m=>m&&m.week===38&&!m.played)));
   /* [giro 3545 · PO-3772] campione senza nessun podio personale: il gala non si apre (giro 2992) e si va dritti alla parata, che cosi' si preparava solo al tocco. I premi sono
      una funzione dei dati della stagione, nessun sorteggio: qui si sa gia' come finira'. In quel caso dietro la Home si monta la parata al posto del gala. Rosso __CPM_NO_G3545 */
+  /* [giro 3625 · PO-3852] a stagione finita il tasto e' uno solo, «Chiudi la stagione»: gala e parata partono 0,9 s dopo la Home, non 3,6. Rosso __CPM_NO_G3625 */
+  const presto3625=typeof window!=='undefined'&&window.__CPM_NO_G3625?0:3;
   const fin3545=React.useMemo(()=>{try{if(!gala3466||(typeof window!=='undefined'&&window.__CPM_NO_G3545)||!_g2992())return null;
     const fs=ordinaClassifica259(player.standings||[],(a,b)=>b.pts-a.pts||b.gd-a.gd||b.gf-a.gf),id=player.club?.id||player.club?.n,pos=fs.findIndex(t=>t.id===id||(t.n||t.name)===(player.club?.n||player.club?.name));
     if(pos!==0&&!(player.euro&&player.euro.champion))return null;const aw=(player.lastAwards&&player.lastAwards.season===(player.season||1)&&player.lastAwards.aw)||generateSeasonAwards(player,fs);
@@ -3551,8 +3554,8 @@ const getThisWeekMatchday=()=>{
      prepara anche lei. Le due aspettano insieme come pullman e spogliatoio (giro 3464). Rosso __CPM_NO_G3547 */
   useEffect(()=>{if(!fin3545||!fin3545.podio||(typeof window!=='undefined'&&window.__CPM_NO_G3547)||(typeof navigator!=='undefined'&&navigator.deviceMemory>0&&navigator.deviceMemory<6))return;
     const iv=setInterval(()=>{if(statoScelta3437('gala')!=='pronta')return;clearInterval(iv);preparaParata3441(fin3545,player);},400);return()=>clearInterval(iv);},[!!(fin3545&&fin3545.podio),player.season]);// eslint-disable-line
-  useEffect(()=>{if(!par3545)return;const via=dopoVelo3441(()=>preparaParata3441(par3545,player));return()=>via();},[!!par3545,player.season]);// eslint-disable-line
-  useEffect(()=>{if(typeof preparaGala3466!=='function')return;if(gala3466&&!par3545)return dopoVelo3441(()=>preparaGala3466(player));
+  useEffect(()=>{if(!par3545)return;const via=dopoVelo3441(()=>preparaParata3441(par3545,player),presto3625);return()=>via();},[!!par3545,player.season]);// eslint-disable-line
+  useEffect(()=>{if(typeof preparaGala3466!=='function')return;if(gala3466&&!par3545)return dopoVelo3441(()=>preparaGala3466(player),presto3625);
     if(screen!=="seasonAwards"&&screen!=="seasonEnd")buttaScena3441('gala');},[gala3466,!!par3545,screen,player.season,player.avatarId]);// eslint-disable-line
   /* [giro 3489 · PO-3716] la firma del contratto si prepara mentre si legge la proposta, il discorso del presidente mentre la sua card sta sulla Home (src/16) */
   const chiavePres3489=(d,p)=>JSON.stringify([d.ids,d.tipo,d.luogo,d.vr,p.club&&p.club.id,p.name,p.avatarId|0,p.jerseyNum||10,(p.trophies||[]).length]);
@@ -7443,7 +7446,31 @@ const getThisWeekMatchday=()=>{
   };
 
   // advance week: calendar-driven, simulates missed matches; intercepts season end for rich screen
-  const doAdvanceWeek=()=>{
+  /* [giro 3620 · PO-3847] AVANZA CON UNA PARTITA NON GIOCATA (infortunato, svincolato): la partita che si gioca senza di te girava intera dentro
+     l'avanzamento (0,3-0,6 s di pagina ferma a CPU x4, a ogni settimana di infortunio). Ora si gioca prima, a pezzi, con lo stesso strumento della
+     Simula (giro 1520), e l'avanzamento la trova pronta. Le due chiamate al motore stanno qui perche' preparazione e avanzamento usino gli stessi
+     dati. Rosso __CPM_NO_G3620. */
+  const _simNaz3620=(p,md,opp)=>{const _hN=NAT_CLUB_DATA[p.nation||"Italia"]||{p:80,c:"#1e40af",c2:"#ffffff",a:(p.nation||"NAZ").slice(0,3).toUpperCase()};
+    const _sdN=(Math.abs(hashStr("natfradv|"+(p.season||1)+"|"+(p.week||1)+"|"+(md.opponentName||"x")))>>>0)||1;
+    return{_sdN,simN:simulateMatch({id:"nat-me",n:p.nation||"Italia",a:_hN.a,p:_hN.p,c:_hN.c,c2:_hN.c2},opp,p.ovr||65,true,_sdN,undefined,{motore:true,stileEroe:(typeof stileMotore==='function'?stileMotore(p):null)})};};
+  const _simClub3620=(p,md,opp,_wSd,senza)=>simulateMatch(p.club,opp,p.ovr||65,md.isHome,(_wSd+(md.matchday||0)*31+1)>>>0,p.clubPrestigeShifts||{},{motore:true,giocatore:senza?null:p,/* [giro 69 PO-156] */stileEroe:(typeof stileMotore==='function'?stileMotore(p):null),stile:(p.coach&&p.coach.style)||null});
+  const _primaAvanza3620=(p)=>{const _kSp74=m=>(m.type==="cup"||m.type==="euro_group"||m.type==="euro"||m.type==="national")?0:1;// [6.74.0 QA-2] le SPECIALI (coppa/europa/nazionale [6.81.0]) hanno rami dedicati completi → priorità come primaria; la lega va nel loop extra (che aggiorna classifica+stat correttamente)
+    return(p.calendar||[]).filter(m=>m.week===(p.week||1)&&!m.played&&!_isStaleMd(p,m)).sort((a,b)=>_kSp74(a)-_kSp74(b));/* [7.418.0] anche AVANZA pescava dal calendario grezzo: stessa rete unica del vivo e della Simula */};
+  const _oppAvanza3620=(p,md)=>{const isNatMd81=md.type==="national";const _ndA81=isNatMd81?(NAT_CLUB_DATA[md.opponentName]||{id:"xx-nt",a:"INT",p:78,c:"#888888",c2:"#ffffff",nat:"🏳️"}):null;
+    return isNatMd81?{id:_ndA81.id,n:md.opponentName||"Avversario",a:_ndA81.a,p:_ndA81.p,c:_ndA81.c,c2:_ndA81.c2}
+      :(md.type==="euro_group"||md.type==="euro")
+      ?(md.opponentData||CLUBS.find(c=>c.id===md.opponentId)||CLUBS.find(c=>c.n===md.opponentName))
+      :avversarioDiGiornata(getLeagueClubs(p),md,p);/* [7.999.106] prima: non trovato → settimana avanzata senza simulare */};
+  const _prepAvanza3620=()=>{
+    if(_corsa1520Ref.current)return true;/* una partita a pezzi e' gia' in corsa: il secondo tocco non conta */
+    if(typeof window!=='undefined'&&window.__CPM_NO_G3620)return false;
+    if((player.week||1)<=1||(player.week||1)>38||chiamata912(player))return false;
+    const md=_primaAvanza3620(player)[0];if(!md)return false;const opp=_oppAvanza3620(player,md);if(!opp)return false;
+    let ok=false;try{ok=preparaSimula1520(()=>{if(md.type==="national")_simNaz3620(player,md,opp);else _simClub3620(player,md,opp,standingsSeed(player.club?.id||player.club?.n,player.season,player.week),!!(player.injured||player.contractExpired||(_g310E()&&player.isSuspended)));},
+      ()=>{_corsa1520Ref.current=false;_avanza3620Ref.current("pronto3620");});}catch(_e){ok=false;}
+    if(ok)_corsa1520Ref.current=true;return ok;};
+  const doAdvanceWeek=(_pronto3620)=>{
+    if(_pronto3620!=="pronto3620"&&_prepAvanza3620())return;
     /* [P0 #4] un doppio tocco su «Conferma avanzamento» avanzava di DUE settimane */
     if(!(typeof window!=="undefined"&&window.__CPM_NO_P0_4)){if(_tapAdv449.current)return;_tapAdv449.current=true;}
     if(typeof window!=="undefined"&&(_CPM_TEST||_SIT_TEST)){try{window.__CPM_TAP449=window.__CPM_TAP449||{adv:0,evt:0};window.__CPM_TAP449.adv++;}catch(_e){}}/* [P0 #4] contatore test-only delle applicazioni REALI */
@@ -7623,8 +7650,7 @@ const getThisWeekMatchday=()=>{
     const prevAgentTask=player.agentTask; // Sprint 35: capture before setPlayer for notify
     setPlayer(p=>{
       // Sprint 104: auto-simulate ALL unplayed matches this week (not just the first)
-      const _kSp74=m=>(m.type==="cup"||m.type==="euro_group"||m.type==="euro"||m.type==="national")?0:1;// [6.74.0 QA-2] le SPECIALI (coppa/europa/nazionale [6.81.0]) hanno rami dedicati completi → priorità come primaria; la lega va nel loop extra (che aggiorna classifica+stat correttamente)
-      const _weekMds=(p.calendar||[]).filter(m=>m.week===(p.week||1)&&!m.played&&!_isStaleMd(p,m)).sort((a,b)=>_kSp74(a)-_kSp74(b));/* [7.418.0] anche AVANZA pescava dal calendario grezzo: stessa rete unica del vivo e della Simula */
+      const _weekMds=_primaAvanza3620(p);
       /* [giro 912 · PO-356 A, D2] Avanza nella settimana della chiamata: la partita dei grandi (se non giocata) si simula, la Primavera
          gioca senza l'eroe. */
       const _ps912A=!!chiamata912(p)&&!p.isSuspended;if(_ps912A)p=esordioSimulato912(p);
@@ -7633,17 +7659,11 @@ const getThisWeekMatchday=()=>{
       if(md){
         const lc=getLeagueClubs(p);
         const isEuroG=md.type==="euro_group";const isEuroKO=md.type==="euro";const isNatMd81=md.type==="national";
-        const _ndA81=isNatMd81?(NAT_CLUB_DATA[md.opponentName]||{id:"xx-nt",a:"INT",p:78,c:"#888888",c2:"#ffffff",nat:"🏳️"}):null;
-        const opp=isNatMd81?{id:_ndA81.id,n:md.opponentName||"Avversario",a:_ndA81.a,p:_ndA81.p,c:_ndA81.c,c2:_ndA81.c2}
-          :(isEuroG||isEuroKO)
-          ?(md.opponentData||CLUBS.find(c=>c.id===md.opponentId)||CLUBS.find(c=>c.n===md.opponentName))
-          :avversarioDiGiornata(lc,md,p);/* [7.999.106] prima: non trovato → settimana avanzata senza simulare */
+        const opp=_oppAvanza3620(p,md);
         if(opp&&isNatMd81){
           // [6.81.0] AVANZA con amichevole Nazionale pendente: la convocazione NON si salta → si simula
           //   (le nazionali giocano comunque), cap/gol accreditati, voce marcata. Niente standings di club.
-          const _hN=NAT_CLUB_DATA[p.nation||"Italia"]||{p:80,c:"#1e40af",c2:"#ffffff",a:(p.nation||"NAZ").slice(0,3).toUpperCase()};
-          const _sdN=(Math.abs(hashStr("natfradv|"+(p.season||1)+"|"+(p.week||1)+"|"+(md.opponentName||"x")))>>>0)||1;
-          const simN=simulateMatch({id:"nat-me",n:p.nation||"Italia",a:_hN.a,p:_hN.p,c:_hN.c,c2:_hN.c2},opp,p.ovr||65,true,_sdN,undefined,{motore:true,stileEroe:(typeof stileMotore==='function'?stileMotore(p):null)});
+          const{_sdN,simN}=_simNaz3620(p,md,opp);
           const _psN=(typeof _pSimStats==="function")?_pSimStats(simN,p.ovr||65,p.archetype?.id||p.archetype||"",seededRng((_sdN+2)>>>0)):{goals:0,assists:0};
           const newCalN=(p.calendar||[]).map(m=>m.matchday===md.matchday?{...m,played:true,result:{homeScore:simN.homeScore,awayScore:simN.awayScore,won:simN.won,drew:simN.drew},simulated:true}:m);
           if(p.injured){/* [7.8.28 QA] INFORTUNATO: la Nazionale gioca senza di te — voce marcata (niente loop), NIENTE cap/gol/morale (prima Avanza accreditava Cap #N a un giocatore ai box) */
@@ -7656,7 +7676,7 @@ const getThisWeekMatchday=()=>{
         } else if(opp){
           const _wSd=standingsSeed(p.club?.id||p.club?.n,p.season,p.week);// [5.76.0 BUG-6]
           const _sqA310=_g310E()&&!!p.isSuspended&&md.type!=="national";/* [giro 310] squalificato: Avanza gli fa scontare la giornata (prima giocava) */
-          const sim=simulateMatch(p.club,opp,p.ovr||65,md.isHome,(_wSd+(md.matchday||0)*31+1)>>>0,p.clubPrestigeShifts||{},{motore:true,giocatore:(p.injured||p.contractExpired||_sqA310||_ps912A)?null:p,/* [giro 69 PO-156] */stileEroe:(typeof stileMotore==='function'?stileMotore(p):null),stile:(p.coach&&p.coach.style)||null});
+          const sim=_simClub3620(p,md,opp,_wSd,!!(p.injured||p.contractExpired||_sqA310||_ps912A));
           const isCupMd=md.type==="cup";
           if(isEuroG){
             const egPts=(sim.won?3:sim.drew?1:0);
@@ -8967,6 +8987,10 @@ const getThisWeekMatchday=()=>{
   const acceptTransfer=(arg)=>{
     const tc=(arg&&arg.club&&arg.cessione870)?arg:transferOffer;/* [giro 870] la cessione accettata nella notte del mercato passa di qui con la sua offerta */
     if(!tc)return;
+    if(!tc.isRenewal&&tc.club&&!(arg&&arg.pronta3619)){/* [giro 3619] le giornate del club nuovo non sono ancora pronte: si finiscono a pezzi, poi si firma */
+      if(firma3619)return;
+      const _c870=!!(arg&&arg.cessione870);let _asp=false;try{_asp=attendiOfferta3619(player,tc.club,player.leagueOverrides||{},()=>{setFirma3619(false);_accetta3619Ref.current({...(_c870?tc:{}),pronta3619:true});});}catch(_e){_asp=false;}
+      if(_asp){setFirma3619(true);return;}}
     if(tc.isRenewal){
       // Contract renewal: same club, new contract terms, clear expired flag
       const baseRenewalWage=tc.wage||player.contract?.wage||500;
@@ -9335,6 +9359,7 @@ const getThisWeekMatchday=()=>{
     const isRecordTransfer=(player.ovr||65)>=85&&(tc.club?.p||0)>=90;
     if(isRecordTransfer){setTimeout(()=>notify(`🌟 TRASFERIMENTO RECORD! Popolarità e valore alle stelle!`,"#f59e0b"),800);setPlayer(p=>({...p,popularity:clamp((p.popularity||20)+popGain(p,20),0,100),value:Math.max((p.value||1),Math.min((p.value||1)*1.5,260))}));}/* [7.40.1] il vecchio cap 50 alla nuova scala AVREBBE RIDOTTO il valore di una star >50M (min→50): mai sotto il valore corrente, tetto 260M */
   };
+  _accetta3619Ref.current=acceptTransfer;_avanza3620Ref.current=doAdvanceWeek;/* sempre la versione dell'ultimo disegno */
 
   const ovr=player.ovr||calcOvr(player.stats),week=player.week||1,season=player.season||1;
 
@@ -10989,7 +11014,7 @@ const getThisWeekMatchday=()=>{
         const _az1247=(<div data-cpm="offerta1247-azioni" style={{flex:1,minWidth:0}}>
             <div style={{display:"flex",gap:8}}>
               <Btn onClick={declineTransferOffer} v="secondary" size="lg" fw>{(transferOffer.salto323&&_g910()&&!((player.salto323&&player.salto323.coda)||[]).length)?"Resto in Primavera fino a giugno":"Rifiuta"}</Btn>{/* [giro 910 · PO-625] */}
-              <Btn onClick={acceptTransfer} v="primary" size="lg" fw>Accetta</Btn>
+              <Btn onClick={acceptTransfer} loading={firma3619} v="primary" size="lg" fw>Accetta</Btn>
             </div>
             {_g201()&&!transferOffer.isRenewal&&(()=>{const _sc=transferOffer._scad201||_scad201(player.week||1);return(
               <Btn data-cpm="offerta201-dopo" v="ghost" fw style={{marginTop:8}} onClick={()=>{const o=transferOffer;setTransferOffer(null);
