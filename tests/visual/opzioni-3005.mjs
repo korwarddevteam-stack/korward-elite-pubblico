@@ -1,7 +1,6 @@
 /* [giro 3005 · PO-3234, Antonio 26/12 «Il sostieni il progetto ed il problema/idee è molto nascosto. Migliora anche il menù opzioni»] Nel filo, a 384x758 e a
    360x640 col testo +30%: in Adesso «Sostieni il progetto» e «Problemi e idee» si vedono e si toccano SENZA scorrere, non stanno sotto niente e non coprono la
-   barra; in Opzioni gli stessi due sono la prima riga, i gruppi arrivano nell'ordine giusto, le righe hanno tutte la stessa forma (disegno, nome, freccia, alte
-   almeno 44 e larghe uguali) e fanno quello che dicono. ROSSO CPM_ROSSO=1 (__CPM_NO_G3005). CPM_FOTO=cartella salva le foto. */
+   barra; in Opzioni ci sono gli stessi due (il resto di Opzioni: opzioni-3757, giro 3757). ROSSO CPM_ROSSO=1 (__CPM_NO_G3005). CPM_FOTO=cartella salva le foto. */
 import fs from 'node:fs'; import path from 'node:path';
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
 const A_ok = v => /^v\d+\.\d+\.\d+/.test(v), ROSSO = process.env.CPM_ROSSO === '1', FOTO = process.env.CPM_FOTO || '', cad = [];
@@ -31,17 +30,10 @@ for (const [nome, W, H, testo] of [['384x758', 384, 758, ''], ['360x640 testo gr
   if (A.length) { await page.click('[data-servizio="segnala"]'); await sleep(500); if (!await page.$('[data-cpm="segnala1573-pannello"]')) dice('«Problemi e idee» da Adesso non apre il riquadro'); else { await page.click('[data-cpm="segnala1573"] [aria-label="Chiudi"]'); await sleep(900); }
     await page.click('[data-servizio="sostieni"]').catch(() => {}); await sleep(200); if (!(await page.evaluate(() => window.__APERTI.length))) dice('«Sostieni il progetto» non apre niente'); }
   await page.click('[aria-label="Opzioni"]'); await sleep(900); await foto('opzioni');
-  const C = await vista(page, '[data-cpm="cima3005"] button'), G = await page.evaluate(() => [...document.querySelectorAll('[data-gruppo3005]')].map(e => [e.dataset.gruppo3005, e.getBoundingClientRect().top]).sort((a, c) => a[1] - c[1]).map(x => x[0])), R = await vista(page, '[data-riga3005]');
-  console.log(nome, 'Opzioni', G.join(' > '), R.length, 'righe');
-  if (C.length !== 2) dice('in cima a Opzioni i riquadri sono ' + C.length); for (const x of C) if (!x.suo || x.giu > H || x.taglio) dice(`Opzioni «${x.t}» non in vista`);
-  if (!/^La tua carriera > Guida > Lettura > Suono/.test(G.join(' > '))) dice('gruppi fuori ordine: ' + G.join(' > '));
-  if (R.length < 7 || new Set(R.map(x => x.w)).size > 1 || R.some(x => !x.ico || x.h < 44 || x.taglio)) dice('righe di forme diverse: ' + JSON.stringify(R.map(x => [x.t.slice(0, 18), x.w, x.h, x.ico])));
-  if (!R[0] || !/^Salva la carriera/.test(R[0].t) || !R[0].suo || R[0].giu > H) dice('«Salva la carriera» non si vede subito');
-  if (await page.$('[data-cpm="servizi2794"]')) dice('resta la lista di prima');
-  const doppi = await page.evaluate(() => [...document.querySelectorAll('[role=dialog] button')].filter(x => /problemi e idee|segnala un problema/i.test(x.innerText)).length); if (doppi > 1) dice('«Problemi e idee» compare due volte in Opzioni');
-  if (R.length) { const g = await page.$('[data-cpm="guida922-rivedi"]'); if (!g) dice('manca la guida del primo giorno'); else { await g.scrollIntoViewIfNeeded(); await g.click(); await sleep(900); if (await page.$('[data-cpm="cima3005"]')) dice('la guida del primo giorno non riparte'); } }
+  /* [giro 3757] cosa c'e' dentro Opzioni lo giudica opzioni-3757; qui resta che i due servizi ci siano una volta sola */
+  const C = await vista(page, '[data-cpm="cima3005"] button'); if (C.length !== 2 || C.some(x => x.taglio)) dice('in Opzioni i due servizi sono ' + JSON.stringify(C.map(x => x.t)));
   if (errori.length) dice('errori di pagina ' + errori.slice(0, 3).join(' · ')); await page.close(); }
 await b.close(); srv.close();
 for (const c of cad) console.log('  ✗ ' + c);
-if (ROSSO) { const ok = cad.some(x => /mancano i due servizi/.test(x)) && cad.some(x => /fuori ordine/.test(x)); console.log(ok ? 'ROSSO come deve: servizi nascosti e lista di prima' : '✗ il rosso non cade'); process.exit(ok ? 0 : 1); }
-console.log(cad.length ? '✗ opzioni-3005' : '✓ opzioni-3005: i due servizi sempre in vista, Opzioni per gruppi con righe uguali'); process.exit(cad.length ? 1 : 0);
+if (ROSSO) { const ok = cad.some(x => /mancano i due servizi/.test(x)) && cad.some(x => /in Opzioni i due servizi sono/.test(x)); console.log(ok ? 'ROSSO come deve: servizi nascosti' : '✗ il rosso non cade'); process.exit(ok ? 0 : 1); }
+console.log(cad.length ? '✗ opzioni-3005' : '✓ opzioni-3005: i due servizi si vedono in Adesso e in Opzioni'); process.exit(cad.length ? 1 : 0);

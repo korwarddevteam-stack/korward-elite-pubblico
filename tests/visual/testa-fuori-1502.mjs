@@ -19,10 +19,11 @@ const esiti = {}; const righe = [];
 await Promise.all(BRACCI.map(async br => {
   const L = [];
   for (let k = 0; k < N; k++) {
-    const opz = { bandiera: br === 'rosso' ? '__CPM_NO_G1502' : null, tempoScena: true, prima: 0.3, giri: 4 };
+    const opz = { bandiera: br === 'rosso' ? '__CPM_NO_G1502' : null, tempoScena: true, prima: 0.3, giri: 4, no1621: br === 'rosso', y1502: -0.3 };/* [giro 3760] il giro 1621 (sotto il tetto il punto piu' lontano dal portiere) copriva da solo il difetto: nel rosso si spegne anche lui. Nei due bracci il pallone passa a quota 2,65 col portiere a 5,5 u dalla linea, dov'era alla misura (oggi al colpo e' gia' rientrato) */
     let o = await tiro(null, port, sc, opz); if (o.skip && /^errore/.test(o.skip)) o = await tiro(null, port, sc, opz);
     const m = o.skip ? { nonGiud: o.skip } : misura(o); const w = o.w367 || {};
     if (!o.skip && (!o.w367 || !o.sc680 || o.sc680.giri < 4)) m.nonGiud = 'testimone del tiro o giri del pressing mancanti';
+    if (m.dopoLato != null && m.linea) m.dopoLato = +Math.max(0, m.dopoLato - m.linea).toFixed(2);/* [giro 3697] dal giro 1165 il pallone prosegue dietro la linea: su un colpo obliquo quella strada (fino a 2,1 m) non e' larghezza del colpo */
     L.push({ m, w, gk: o.sc680 && o.sc680.gk });
   }
   esiti[br] = L;

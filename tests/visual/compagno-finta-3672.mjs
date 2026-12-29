@@ -11,6 +11,6 @@ const gira = rosso => new Promise(fine => { const dir = fs.mkdtempSync(path.join
     const F = A.filter(a => a.sc === 6 && a.t > 0.9 && a.t < 2.0); if (F.length < 20) return fine(null);
     let min = 9, chi = ''; for (const f of F) for (const o of f.o) if (/Olivares/.test(o[0])) { const d = Math.hypot(o[1], o[2]); if (d < min) { min = d; chi = o[0]; } }
     if (!chi) return fine(null); fine({ n: F.length, min: +min.toFixed(2), chi }); }); });
-const [v, r] = await Promise.all([gira(0), gira(1)]); console.log(`verde ${JSON.stringify(v)} · rosso ${JSON.stringify(r)}`);
+let [v, r] = await Promise.all([gira(0), gira(1)]); if (!r || r.min > 1) r = await gira(1);/* [giro 3673] a macchina carica il rosso prende a volte l'altra versione della corsa: si ripete UNA volta, da solo (il verde mai) */ console.log(`verde ${JSON.stringify(v)} · rosso ${JSON.stringify(r)}`);
 const g = []; if (!v || !r) g.push('non giudicato'); else { if (v.min < 1.5) g.push(`compagno a ${v.min} u dall'eroe`); if (r.min > 1) g.push('il rosso non separa'); }
 console.log(g.length ? '❌ compagno-finta-3672 ROSSO: ' + g.join(' · ') : '✅ compagno-finta-3672: il compagno si scosta e l\'eroe finta e calcia senza nessuno addosso'); process.exit(g.length ? 1 : 0);

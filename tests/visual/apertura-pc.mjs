@@ -2,6 +2,7 @@
    Stagione 1, tre passi, percorsi coi tasti veri. A ogni passo su PC si giudica: il luogo c'e' ed e' disegnato una volta sola e riempie la sua meta' · chi parla (o la cosa) e'
    grande (almeno il 40% dell'altezza) e non esce dal riquadro · la colonna sta dentro lo schermo e non scorre · le risposte, «Veloce» e «Chiudi» ci sono.
    Sul telefono la disposizione da PC non deve entrare. Verde + rosso (CPM_NO_CINEMA=1: la finestra stretta di prima, deve cadere). CPM_FOTO=<prefisso> salva le foto. */
+import fs from 'node:fs';
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
 const ROSSO = !!process.env.CPM_NO_CINEMA, FOTO = process.env.CPM_FOTO, v = 62, male = []; let visti = 0;
 const save = { phase: 'career', player: { name: 'Marco Ferri', nation: 'Italia', avatarId: 0, proStatus: 'u18', season: 1, week: 1, weekLived: false, age: 17, ovr: v, tutorialDone: true, position: 'ATT', jerseyNum: 9,
@@ -36,5 +37,20 @@ for (const [n, w, h] of CASI) {
   }
   for (const k of ['presidente', 'maglia', 'presentazione', 'fine']) if (!passi.has(k)) no(`passo «${k}» non visto`); await page.close();
 }
-await b.close(); srv.close(); if (visti < 24) male.push(`copertura: ${visti} schermate`);
+/* LE ALTRE FINESTRE DELLA CARRIERA (Antonio 29/12 22:03 «Va bene»): stessa disposizione da sole, perche' la da' Modal. Aperte coi ganci del banco, da un salvataggio alla settimana 35 */
+{ const j = JSON.parse(fs.readFileSync(new URL('./fixtures/save-1541-sett35.json', import.meta.url))), sv = j['cpm-v3'] ? JSON.parse(j['cpm-v3']) : j.player ? j : { phase: 'career', player: j }; sv.player.coachPactSeason = sv.player.season; sv.player.tutorialDone = true;
+  const F = [['impulso', 'apriSettimana', 'impulso', 1], ['spogliatoio', 'apriSettimana', 'spogliatoio', 1], ['offerta', 'forceOffer', 'marse'], ['partita', 'apriPartita', 'normale'], ['mister', 'misterCerca249', null, 1], ['verifica', 'apriVerifica421', null, 1], ['procuratore', 'apriIntro253', null]];
+  await Promise.all([['pc', 1280, 800], ['telefono', 384, 758]].map(async ([n, w, h]) => { const pc = w >= 900, no = t => male.push(`${n} ${t}`), page = await b.newPage({ viewport: { width: w, height: h }, isMobile: !pc, hasTouch: !pc }); await installCdnRoutes(page); page.on('pageerror', e => no('errore ' + e.message.slice(0, 160)));
+    await page.addInitScript(([s, r]) => { window.__CPM_G2794 = 1; window.__CPM_NO_G2655 = 1; if (r) window.__CPM_NO_CINEMA = 1; localStorage.setItem('cpm-v3', JSON.stringify(s)); }, [sv, ROSSO]);
+    for (const [k, g, x, testa] of F) { await page.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 90000 });
+      await page.waitForFunction(() => { const x = [...document.querySelectorAll('button')].find(q => /Continua/i.test(q.textContent || '')); if (x) x.click(); return !!window.__CPM_CAREER && !!document.querySelector('.cpm-nav-tabs button'); }, null, { timeout: 60000, polling: 300 }); await sleep(1200);
+      await page.evaluate(([g, x]) => window.__CPM_CAREER[g](x), [g, x]); if (!await page.waitForSelector('.cpm-velo150 .cpm-pan150', { timeout: 8000 }).catch(() => null)) { no(`${k}: la finestra non si apre`); continue; } await sleep(900); visti++;
+      const m = await page.evaluate(() => { const q = s => { const e = document.querySelector('.cpm-velo150 ' + s); if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height, r: r.right, b: r.bottom }; }, p = document.querySelector('.cpm-velo150 .cpm-pan150'); return { c: q('[data-cpm="cinema"]'), f: q('[data-cpm="cinema-busto"],.cpm-velo150 [data-cpm="cinema-cosa"]'), t: q('[data-cpm="testa1266"]'), p: q('.cpm-pan150'), ox: p.scrollWidth - p.clientWidth, W: innerWidth, H: innerHeight }; });
+      if (FOTO) await page.screenshot({ path: `${FOTO}-${n}-altre-${k}.png` });
+      if (!pc) { if (m.c) no(`${k}: sul telefono e' entrata la disposizione da PC`); continue; }
+      if (!m.c || m.c.w < m.W * .5 || m.c.h < m.H - 2) { no(`${k}: manca il luogo a tutta altezza`); continue; }
+      if (!m.f || m.f.h < m.H * .4) no(`${k}: protagonista piccolo o assente`); if (m.p.x < m.c.r - 2 || m.p.r > m.W + 1 || m.p.h < m.H - 2 || m.ox > 1) no(`${k}: colonna fuori posto`);
+      if (testa && (!m.t || m.t.y > 1 || m.t.w < m.p.w - 6)) no(`${k}: la fascia del titolo non sta in cima alla colonna`); }
+    await page.close(); })); }
+await b.close(); srv.close(); if (visti < 38) male.push(`copertura: ${visti} schermate`);
 for (const m of male) console.log(' ✗ ' + m); console.log(`${ROSSO ? '[rosso] ' : ''}apertura-pc: ${male.length ? 'ROSSO' : 'VERDE'} · ${visti} schermate`); process.exit(male.length ? 1 : 0);
