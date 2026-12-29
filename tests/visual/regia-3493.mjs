@@ -48,7 +48,7 @@ async function braccio(rosso) {
         await p.evaluate(k => AudioMgr.tema(k, false), k); await sleep(300); } }
       await b.close(); },
     ...[AMB.slice(0, 5), AMB.slice(5)].map(L => async () => { const { b, p } = await apri();/* B */ R.amb = R.amb || {};
-      await p.evaluate(() => { AudioMgr.scene('home'); AudioMgr.setOn('music', false); });
+      await p.evaluate(() => { AudioMgr.scene('loading')/* [giro 3585] nel menu ora si sente solo la musica */; AudioMgr.setOn('music', false); });
       for (const k of L) { const v = loud(await suona(p, 'amb-' + k, `AudioMgr.ambiente('${k}',true)`, 4500, { pulisci: false }), { salta: 1.8 }).m_mediana;
         await p.evaluate(k => AudioMgr.ambiente(k, false), k); await sleep(2200); const a = await p.evaluate(() => __CPM_REGIA3493().amb); R.amb[k] = { db: v, chiuso: !a.aperti.length }; }
       await b.close(); }),

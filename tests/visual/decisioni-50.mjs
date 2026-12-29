@@ -11,8 +11,8 @@ await page.waitForFunction(() => typeof offerGrowthMult === 'function' && typeof
 const m = await page.evaluate(() => {
   const sc = CHALLENGES.find(c => c.id === 'scalata');
   return { dentro: offerGrowthMult({ season: 3, growthBoost: { pct: 14, until: 3 } }), dopo: offerGrowthMult({ season: 4, growthBoost: { pct: 14, until: 3 } }),
-    vecchio: offerGrowthMult({ season: 3 }), coppa: sc.check({ trophies: [{ season: 2, type: 'cup' }, { season: 2, isNational: true, league: 'Coppa delle Nazioni' }] }),
-    campionato: sc.check({ trophies: [{ season: 2, league: 'Lega A' }] }) }; });
+    vecchio: offerGrowthMult({ season: 3 }), coppa: sc.check({ proStatus: 'pro', u18Seasons: 0, season: 3, trophies: [{ season: 2, type: 'cup' }, { season: 2, isNational: true, league: 'Coppa delle Nazioni' }] }),
+    campionato: sc.check({ proStatus: 'pro', u18Seasons: 0, season: 3, trophies: [{ season: 2, league: 'Lega A' }] })/* [giro 3775] la regola chiede un titolo DA PRO: il giocatore della prova lo e' */ }; });
 await b.close(); srv.close();
 console.log(`\n=== DECISIONI 7.999.50 === ${rosso ? '[ROSSO]' : '[VERDE]'}\n  crescita: dentro ${m.dentro} · dopo ${m.dopo} · salvataggio vecchio ${m.vecchio}\n  La Scalata: con sola coppa/Nazionale ${m.coppa} · con campionato ${m.campionato}`);
 const ok = rosso ? (m.dentro === 1 && m.coppa === true) : (Math.abs(m.dentro - 1.14) < 1e-9 && m.dopo === 1 && m.vecchio === 1 && m.coppa === false && m.campionato === true);

@@ -34,7 +34,7 @@ def main():
             lati.append(abs(xs[i] - ox) / iod if (bordi - prof[xs[i]] > 4 and 0 < i < len(xs) - 1) else None)
         if None in lati or abs(lati[0] - lati[1]) / (lati[0] + lati[1]) > 0.2: out[n] = None; scart += 1; continue
         out[n] = round(lati[0] + lati[1], 3)
-    vv = np.array([x for x in out.values() if x])
+    vv = np.array([x for n, x in out.items() if x and int(n) <= 1000])  # la mediana di riferimento resta quella delle 1.000 figurine (i presidenti, 1001+, non la spostano)
     js = {'v': 1, 'nota': 'distanza fra le narici / distanza fra le iridi, per figurina (null = lettura scartata) · giro 493, tools/visi-493.py',
           'mediana': round(float(np.median(vv)), 3), 't': out}
     json.dump(js, open(os.path.join(R, 'assets/teste470/visi-493.json'), 'w'), separators=(',', ':'))

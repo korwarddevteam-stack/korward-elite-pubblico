@@ -8,7 +8,7 @@ import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-const FILM = [['76,77,86,88,104', 0], ['76,64', 2]], SCENE = FILM.flatMap(([l, a]) => l.split(',').map(g => g + ':' + a));
+const FILM = [['76,77,86,88,104', 0], ['76,64,16', 2]]/* gi16 dal giro 3747: il volo di gi64 e' piu' corto di prima e il rosso ci cade solo per 2 fotogrammi */, SCENE = FILM.flatMap(([l, a]) => l.split(',').map(g => g + ':' + a));
 const uno = (gis, az, rosso) => new Promise(ok => {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), 'at1809-'));
   const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: ['ignore', 'inherit', 'inherit'], env: { ...process.env, CPM_OUT: d, CPM_GI: gis, CPM_AZ: az, CPM_DSF: '0.3',

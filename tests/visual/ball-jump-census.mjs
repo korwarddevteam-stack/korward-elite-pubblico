@@ -255,9 +255,13 @@ const classe = s => {
   if (NO_G691) return 'vero-scoperto';
   if (!v) return 'non-giudicato';
   const arco = (v.ar || v.src === 'arco' || /(^|\+)arco(\+|$)/.test(v.tutti || '')) && v.al && v.ad;
-  const passo = (arco ? v.al / v.ad : TETTO825(v)) * (v.dts || 0.05);
+  /* [giro 3761] un tiro alto o largo OLTRE LA LINEA DI FONDO (x > 48,6, giri 1165 e 1624) vola ancora alla velocita' del tiro: il tetto di 15 u/s degli esiti vale in campo.
+     E quando il pubblico prende il pallone (`trib`, giro 1624: secondo rimbalzo sui gradoni) il pallone si posa dietro il cartellone in un fotogramma: e' voluto, dichiarato dal gioco. */
+  const oltre = v.src === 'esito:deflect' && s.x > 48.6;
+  const passo = (arco ? v.al / v.ad : oltre ? VCONT691 : TETTO825(v)) * (v.dts || 0.05);
   s.passo = +passo.toFixed(2); s.vs = Math.round(s.d / (v.dts || 0.05));
   if (copertoDaStacco826(v, s.fb, NO_G826)) return 'vero-coperto';/* [giro 826 PO-1020] dentro il NERO VERO (opacita' >= 0,9 nel fotogramma), non nella maschera di parete: il giocatore non lo vede, qualunque sia la causa */
+  if (v.trib && oltre) return 'pubblico';
   if ((arco || continuo711(v)) && s.d <= 1.5 * passo + 0.5) return 'velocita';
   return 'vero-scoperto';
 };
@@ -266,7 +270,7 @@ const daProva = s => !!(s.v && (s.v.src === 'prova274' || /prova274/.test(s.v.tu
 console.log(`\n=== ${salti.length} salti (>=6u in un fotogramma) su ${scene} scene ===`);
 for (const s of salti.slice(0, 40)) console.log(`  ${String(s.d).padStart(5)}u · parete ${String(s.ta).padStart(7)}→${String(s.tb).padStart(7)} ms (${String(s.dt).padStart(3)}) · scena ${s.v ? (s.v.dts * 1000).toFixed(0).padStart(3) + ' ms' : '   ? '} · passo ${s.passo != null ? String(s.passo).padStart(5) : '    ?'}u · ${(s.v ? s.v.src : '(varco assente)').padEnd(14)} · ${s.cl.padEnd(13)} · x ${String(s.x).padStart(6)} z ${String(s.z).padStart(6)} · dopo: ${bit(s.fb)}`);
 { const per = {}; for (const s of salti) per[s.cl] = (per[s.cl] || 0) + 1;
-  console.log(`\n=== separazione [giro 691]: ${['vero-coperto', 'vero-scoperto', 'velocita', 'non-giudicato'].map(k => `${k} ${per[k] || 0}`).join(' · ')} su ${salti.length} coppie${NO_G691 ? ' · BRACCIO ROSSO CPM_NO_G691 (lettura di prima)' : ''}${DT691 ? ' · provocato: tempo di scena reale' : ''}${SALTO691 ? ' · provocato: salto vero' : ''} ===`); }
+  console.log(`\n=== separazione [giro 691]: ${['vero-coperto', 'vero-scoperto', 'velocita', 'pubblico', 'non-giudicato'].map(k => `${k} ${per[k] || 0}`).join(' · ')} su ${salti.length} coppie${NO_G691 ? ' · BRACCIO ROSSO CPM_NO_G691 (lettura di prima)' : ''}${DT691 ? ' · provocato: tempo di scena reale' : ''}${SALTO691 ? ' · provocato: salto vero' : ''} ===`); }
 if (salti.length) {
   const perX = {};
   for (const s of salti) { const k = Math.round(s.x); perX[k] = (perX[k] || 0) + 1; }

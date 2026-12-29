@@ -20,7 +20,7 @@ const srv = await startServer(), b = await launchBrowser();
 
 async function scena(c, rosso) {
   const prepara = p => p.addInitScript(f => {
-    window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; window.__CPM_TOD = 'day'; for (const x of f) window[x] = 1;
+    window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; window.__CPM_TOD = 'day'; window.__CPM_NO_ESIT2112 = 1;/* [giro 3699] sul runner lento il tempo per scegliere scadeva al fotogramma 13 (gi70 mai giudicata): qui sceglie la sonda */ for (const x of f) window[x] = 1;
     const iv = setInterval(() => { const T = window.THREE; if (!T || !T.WebGLRenderer) return; clearInterval(iv); const R = T.WebGLRenderer;
       const W = function (o) { const r = new R(o), orig = r.render.bind(r);
         r.render = (S, C) => { const M = window.__M2268; if (M && !r.getRenderTarget() && S.isScene) { try { M.tick(S); } catch (e) { M.err = String(e); } } return M && S.isScene ? undefined : orig(S, C); }; return r; };
@@ -65,7 +65,7 @@ const med = a => { const s = a.slice().sort((x, y) => x - y), m = s.length >> 1;
 const braccio = async rosso => { const o = [], q = CASI.slice(); await Promise.all([0, 1].map(async () => { while (q.length) { const c = q.shift(); let x = await scena(c, rosso); if (x.err) x = await scena(c, rosso);/* una ripetizione */
   x.g = c.g; o.push(x); console.log(`  ${rosso ? 'rosso' : 'verde'} gi${c.g} ${c.o}: ${x.err ? 'NON GIUDICATA ' + x.err : 'A ' + x.A.toFixed(1) + ' · B ' + x.B + ' · C ' + x.C.toFixed(1) + ' · D ' + x.D.toFixed(2) + ' · E ' + x.E.toFixed(1)}`); } }));
   if (o.some(x => x.err)) return null;
-  return { A: med(o.map(x => x.A)), B: o.reduce((s, x) => s + x.B, 0) / o.length, C: (rosso ? Math.min : Math.max)(...o.filter(x => x.g === 1 || x.g === 6 || (!rosso && x.g === 70)).map(x => x.C)), D: Math.max(...o.map(x => x.D)), E: Math.max(...o.map(x => x.E)) }; };
+  return { A: med(o.map(x => x.A)), B: (L => L.reduce((s, x) => s + x.B, 0) / L.length)(rosso ? o.filter(x => x.g !== 6 && x.g !== 70) : o),/* [giro 3699] nel rosso gli scatti si vedono dopo le parate di gi1, gi3 e gi97 (4-7, 2, 2); nei tiri fuori di gi6 e gi70 vanno da 0 a 9 a caso e la media ballava attorno alla soglia, che resta 2,5 */ C: (rosso ? Math.min : Math.max)(...o.filter(x => x.g === 1 || x.g === 6 || (!rosso && x.g === 70)).map(x => x.C)), D: Math.max(...o.map(x => x.D)), E: Math.max(...o.map(x => x.E)) }; };
 const SV = { A: 11, B: 1.25, C: 18, D: 4, E: 4 }, SR = { A: 13, B: 2.5, C: 30, D: 8, E: 7 }, solo = process.env.CPM_BRACCIO || ''; const motivi = [];
 for (const r of [false, true]) { if (solo && solo !== (r ? 'rosso' : 'verde')) continue; let m = await braccio(r); if (r && m && Object.keys(SR).some(k => m[k] < SR[k])) { console.log('  braccio rosso sotto soglia: una ripetizione, vale il massimo delle due corse'); const n = await braccio(r); if (n) for (const k in n) m[k] = Math.max(m[k], n[k]); }
   if (!m) { motivi.push(`braccio ${r ? 'rosso' : 'verde'} non giudicato`); continue; }
