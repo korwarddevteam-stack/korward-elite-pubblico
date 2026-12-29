@@ -27,7 +27,22 @@ Il braccio rosso riproduce cio' che si vede nella foto delle 12:14:40 (scelte + 
 
 Guardiano `npm run partita-coperta-3705` (verde e rosso), nella riga src/16 della MAPPA.
 
+## Succede solo in Nazionale? (Antonio, 29/12 15:20, dopo il ritorno del difetto con Italia-Portogallo)
+Quasi. Lo spogliatoio 3D prima della partita c'e' solo in Nazionale (una volta per raduno), nei derby, nelle finali e al debutto (`contaSpogliatoio854`). E' lui che prepara i corpi mentre, sotto il pre-partita, si monta il campo: i due montaggi partono a circa un secondo l'uno dall'altro. In una normale partita di campionato lo spogliatoio non c'e'; dove arriva il pullman il campo si monta dopo.
+
+Percorso vero, tocchi veri, niente provocato (Home, pre-partita, formazioni, spogliatoio, ingresso; salvataggio con una qualificazione europea; processore rallentato dal pre-partita in poi, rete 3623 spenta):
+
+| processore | correzione | spogliatoio in preparazione al disegno di servizio | partita coperta |
+|---|---|---|---|
+| pieno | spenta | no (parte 1 s dopo) | no |
+| x4 | spenta | si' | **si'**, fino all'ingresso in campo |
+| x8 | spenta | si' | **si'**, fino allo smontaggio |
+| x4 | accesa | no | no |
+| x8 | accesa | si' | no |
+
+Spogliatoio a x8, dal tocco a quando si vede: 8,5 -> 2,8 s (una prova sola).
+
 ## Cosa non e' provato
-- La coincidenza sul banco e' provocata: due robot da 9 minuti l'uno col difetto acceso non l'hanno incontrata da soli.
-- Sul telefono di Antonio non c'e' una registrazione: che sia questa la causa di quella mattina e' una deduzione da codice, foto e riproduzione.
+- Sul telefono di Antonio non c'e' una registrazione: che sia questa la causa e' una deduzione da codice, foto e percorso rifatto sul banco.
+- Derby, finali e debutto: stesso codice, percorso non giocato.
 - Le reti 3623, 3707 e 3709 restano come seconda difesa.
