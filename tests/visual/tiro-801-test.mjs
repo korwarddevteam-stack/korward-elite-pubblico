@@ -19,7 +19,8 @@
    [giro 805, PO-1052] BRACCIO COSTRUZIONE: anche il ramo `build` (lato e profondita' dell'appoggio) usa lo stesso generatore, sale
    «|build|lato805», rosso __CPM_NO_G805. Scene: gi118/2, gi140/0, gi60/2 (le sole del catalogo che armano l'arco di costruzione sul
    banco; la costruzione-gol diventa «chance» e la consegna allo smarcato gi158/gi37 non arma l'arco di costruzione: seminate ma non
-   giudicabili qui). CPM_FAM=costruzione gira solo questo braccio; CPM_B805=g:a,... cambia il campione.
+   giudicabili qui). [giro 3650] Censite le sette azioni di costruzione del catalogo: gi118, gi140, gi60, gi29, gi123 e gi124 oggi tengono il
+   pallone al piede dell'eroe e non armano nessun arco (niente da seminare); resta gi79/1, l'unica che lo arma. CPM_FAM=costruzione gira solo questo braccio; CPM_B805=g:a,... cambia il campione.
      CPM_CHROME=/opt/pw-browsers/chromium node tiro-801-test.mjs   [CPM_ROSSO=1]   [CPM_ESITO=success|fail]   [CPM_PAR=3]   [CPM_FAM=tiri] */
 import { startServer, launchBrowser, installCdnRoutes, openMatch, forceSituation, sleep, waitBallSettle } from './lib/harness.mjs';
 const ROSSO = !!process.env.CPM_ROSSO, ESITO = process.env.CPM_ESITO || 'success', PAR = +(process.env.CPM_PAR || 3);
@@ -27,7 +28,7 @@ const TIRI = [[8, 0, 'da fuori'], [3, 1, 'potenza'], [62, 1, 'di prima'], [0, 0,
 const FAM802 = [[5, 0, 'rigore', 'rigore'], [58, 2, 'rigore 2', 'rigore'], [13, 0, 'punizione diretta', 'punizione'], [14, 1, 'punizione cross alto', 'punizione'], [14, 2, 'punizione corta', 'punizione'], [15, 0, 'punizione cross basso', 'punizione'],
   [63, 2, 'cross secondo palo', 'cross'], [16, 1, 'cross arretrato', 'cross'], [16, 0, 'cross teso', 'cross'], [46, 0, 'cross primo palo', 'cross'],
   [31, 0, 'contrasto', 'contrasto'], [54, 1, 'contrasto 2', 'contrasto'], [30, 0, 'dribbling', 'dribbling'], [174, 2, 'dribbling 2', 'dribbling']];
-const FAM805 = (process.env.CPM_B805 || '118:2,140:0,60:2').split(',').map((x, i) => { const [g, a] = x.split(':').map(Number); return [g, a, 'costruzione ' + g + '/' + a, 'costruzione']; });
+const FAM805 = (process.env.CPM_B805 || '79:1').split(',').map((x, i) => { const [g, a] = x.split(':').map(Number); return [g, a, 'costruzione ' + g + '/' + a, 'costruzione']; });
 // col dribbling perso il gioco non arma nessun arco (src/12 «salta l'arco di tiro»): nessun sorteggio da seminare, la famiglia non si gioca con CPM_ESITO=fail
 const SCENE = process.env.CPM_FAM === 'tiri' ? TIRI : process.env.CPM_FAM === 'costruzione' ? FAM805 : [...TIRI, ...FAM802.filter(x => !(ESITO === 'fail' && x[3] === 'dribbling')), ...FAM805];
 const srv = await startServer(); const port = srv.address().port;

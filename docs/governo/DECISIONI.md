@@ -5,6 +5,7 @@ Le decisioni del PO non si richiedono e non si contraddicono: per cambiarle serv
 
 | Data | Decisione | Chi | Motivo / note | Alternative scartate |
 |---|---|---|---|---|
+| 29/12/2026 08:18 UTC | «Ok ai bambini»: i bambini nuovi (aspetto da bambini, giro 3461) vanno online | PO (Antonio) | approvati sulle foto nel thread «Dare ai bambini un aspetto da bambini»; PO-3688 | — |
 | 29/07/2026 | Le verifiche percettive (foto di gesti, pose, scene) si fanno **con i corpi GLB accesi** | PO | 26 bocciature nate da verifiche con GLB spento | verifiche GLB-off |
 | 16/09/2026 | Il motore della partita segue `docs/REAL-MATCH-ENGINE.md` (20 punti del PO) | PO | simulazione vera, highlight che rappresenta ciò che il motore ha deciso | highlight scriptati |
 | 16/09/2026 | Ogni release scrive la sua riga di roadmap | PO | nessuna release non dichiarata | — |

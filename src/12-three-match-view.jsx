@@ -6257,13 +6257,18 @@ function ThreeMatchView(props){
          16. Nei primi quattro fotogrammi del gesto (peso che sale, sotto 0,82) lo scarto vale anche per le gambe e si consuma prima del contatto
          (0,24 s dopo); nel colpo di testa, dove il piede non tocca il pallone, vale per i piedi fino alla fine. */
       const on63=!(typeof window!=='undefined'&&window.__CPM_NO_G2363),ini63=on63&&!!av._gName&&(av._gw||0)<(av._gName==='volley'?0.95:0.82)/* la rovesciata colpisce piu' tardi (0,36 s) */,testa63=on63&&av._gName==='header';
-      const k=Math.exp(-dt/0.055),passo=dt*30;
+      const k=Math.exp(-dt/0.055),passo=dt*30;const on3650=!(typeof window!=='undefined'&&window.__CPM_NO_G3650);
       for(const o of L.o){const q=o.b.quaternion;if(nuovo){o.raw.copy(q);o.out.copy(q);o.s=false;o.vel=0;continue;}
         const w=q.angleTo(o.raw)/passo;/* radianti per trentesimo di secondo */if(o.s){o.d.slerp(_id2316,1-k);if(o.d.angleTo(_id2316)<0.004)o.s=false;}
         if(w>0.21&&w>2*o.vel&&!(o.g&&gesto&&!(ini63||(testa63&&o.pie)))){/* scarto = da dove l'osso si vedeva a dove la posa lo vuole, meno il passo che stava gia' facendo */
           _q2316.copy(q).normalize().invert();o.d.copy(o.out).normalize().multiply(_q2316);const a=o.d.angleTo(_id2316),l=Math.min(a,(o.vel*1.2+0.05)*passo);if(a>1e-4){o.d.slerp(_id2316,l/a);o.s=true;if(typeof window!=='undefined'&&window.__CPM_G2316){window.__CPM_G2316.n=(window.__CPM_G2316.n||0)+1;}}o.vel=Math.min(w,o.vel*1.5+0.05);}
         else o.vel=w;
-        o.raw.copy(q);if(o.s)q.premultiply(o.d);o.out.copy(q);}};
+        o.raw.copy(q);if(o.s)q.premultiply(o.d);
+        /* [giro 3650 · PO-3877, rosso __CPM_NO_G3650, guardiano corpo-tiro-2314] LA GAMBA CHE RIPARTE NON SCATTA. MISURATO (5 tiri sbagliati, 30 fps): quando la corsa cambia andatura dopo il
+           tiro la posa salta di 41 gradi e continua a muoversi; lo scarto se ne toglieva quasi meta' a ogni fotogramma NELLO STESSO VERSO e il polpaccio girava di 32-40 gradi in 33 ms coi vicini a
+           13-17. Ora, finche' c'e' scarto e fuori dai gesti, il giro disegnato cresce al massimo di 1,6 volte per fotogramma: quello che manca resta nello scarto. */
+        if(o.g&&o.s&&!gesto&&on3650){const a=q.angleTo(o.out),c=((o.uv||0)*1.6+0.07)*passo;if(a>c&&a>0.2*passo){_q2316.copy(o.out).normalize().slerp(q.normalize(),c/a);q.copy(_q2316);o.d.copy(q).multiply(_q2316.copy(o.raw).normalize().invert());}}
+        o.uv=q.angleTo(o.out)/passo;o.out.copy(q);}};
     /* [giro 3044 · PO-3271] L'ANIMAZIONE DEI CORPI CALCOLA SOLO CIO' CHE SI MUOVE (Antonio 26/12: «spingi sulle ottimizzazioni»).
        Misurato sui corpi in campo (25 mixer, 3-4 clip accese ciascuno, 225 tracce per clip): le 75 tracce di scala e 74 delle 75 di posizione
        valgono sempre quanto l'osso ha gia' a riposo (scarto massimo 0,002 centimetri), ma il mixer le interpolava, le mescolava e le confrontava a
@@ -17620,12 +17625,18 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
               /* [giro 3402 PO-3629, rosso __CPM_NO_G3402, guardiano compagno-cede-3402] ANCHE QUANDO L'EROE PARTE IN CORSA VERSO IL CROSS O IL TIRO. MISURATO (partita vera, seme 486 hl 7, «Dribbling sul fondo e cross»): un
                  compagno fermo a 1,6 u di fianco gli attraversava la strada appena partiva, corpo dentro corpo. Il compagno vicino resta sul suo lato della corsa (2 u) finche' l'eroe non lo ha passato, poi va dove deve. Chi riceve lo scambio (piu' vicino al pallone) e' libero. */
               const _hl=Math.hypot(_hu,_hw),_s02=_hl>1.2?null:(tlSeg||[]).find(g=>g&&g.fromId==='HERO'&&g.toId==='HERO'&&g.from&&g.to&&Math.hypot(g.to[0]-g.from[0],g.to[1]-g.from[1])>5),_v02=_s02?[G2X(_s02.to[0])-G2X(_s02.from[0]),G2Z(_s02.to[1])-G2Z(_s02.from[1])]:[_hu,_hw],_vl=Math.hypot(_v02[0],_v02[1]),_hv=_vl>0.01?[_v02[0]/_vl,_v02[1]/_vl]:[1,0]/* fermo sulla finta: conta la corsa che sta per fare */,_p02=tlOn&&(_hl>1.2||!!_s02)&&_hl<16&&ball.position.y<1&&!(typeof window!=='undefined'&&window.__CPM_NO_G3402);
+              /* [giro 3647 PO-3874, rosso __CPM_NO_G3647, guardiano compagno-tiro-3647] FINO AL CALCIO, NON SOLO FINO ALLA FINE DELLA CORSA. MISURATO (partita vera, seme 573 hl 3, «Rientra e tira»): la regola 3402 si spegneva appena la
+                 costruzione finiva; nel mezzo secondo di caricamento un compagno attraversava l'eroe (0,9 u) proprio mentre calciava. Resta accesa finche' il pallone e' al piede, sulla direzione dell'ultima corsa. */
+              /* [giro 3648 PO-3875, rosso __CPM_NO_G3648, guardiano compagno-testa-3648] E MENTRE L'EROE ASPETTA E COLPISCE IL PALLONE ALTO. MISURATO (partita vera, seme 576 hl 2, «Testa piazzata all'angolo»): un compagno in corsa verso la porta gli
+                 passava attraverso (0,6 u) proprio nello stacco. Sul colpo di testa e sul tiro al volo i compagni girano a 1,9 u finche' il pallone non e' partito. */
+              const _c48=!_o5.on&&(P.hlType==='header'||P.hlVariant==='shot_volley')&&!(typeof window!=='undefined'&&window.__CPM_NO_G3648);
+              if(_p02&&_hl>1.2)_o5.v47=_hv;const _no47=typeof window!=='undefined'&&!!window.__CPM_NO_G3647,_c47=!_no47&&!_p02&&!_o5.on&&!tlOn&&!!_o5.v47&&ball.position.y<1&&Math.hypot(ball.position.x-hero.position.x,ball.position.z-hero.position.z)<2.2&&!(typeof window!=='undefined'&&window.__CPM_NO_G3402),_u47=_c47?_o5.v47:_hv;
               for(let i=0;i<_players.length;i++){const m=_players[i]&&_players[i].mesh;if(!m||m===hero||(all[i]&&all[i].gk))continue;let q=m._q3255;if(!q||q.k!==P.hlSitKey)q=m._q3255={k:P.hlSitKey,x:m.position.x,z:m.position.z,u:0,w:0,s:0};
                 const rx=m.position.x-hero.position.x,rz=m.position.z-hero.position.z,d=Math.hypot(rx,rz),vx=(m.position.x-q.x)/aDt-_hu,vz=(m.position.z-q.z)/aDt-_hw,w=Math.hypot(vx,vz);let tu=0,tw=0;
                 if(_o5.on&&d<_o5.min)_o5.min=d;
-                const _m79=_p79&&all[i]&&all[i].team==='home';if(_m79){if(Math.abs(rx)<4.5){if(!q.l79)q.l79=rz<0?-1:1;const manca=2.4-rz*q.l79;if(manca>0)tw=q.l79*Math.min(5,manca*6);}}else if(_p02&&all[i]&&all[i].team==='home'&&d<4.5&&Math.hypot(ball.position.x-hero.position.x,ball.position.z-hero.position.z)<Math.hypot(ball.position.x-m.position.x,ball.position.z-m.position.z)+0.3){const _la=rx*-_hv[1]+rz*_hv[0];if(rx*_hv[0]+rz*_hv[1]>-1.9){if(!q.l02)q.l02=_la<0?-1:1;const manca=2-_la*q.l02;if(manca>0){const t=Math.min(_s02?3:7,manca*9)*q.l02;tu=-_hv[1]*t;tw=_hv[0]*t;}}}else if((_o5.on||_p79)&&!_no5&&d<9&&w<25){const tc=w>1?-(rx*vx+rz*vz)/(w*w):-1;
-                  if(tc>-0.02&&tc<0.8){const ex=-vz/w,ez=vx/w,la=rx*ex+rz*ez;if(!q.s||la*q.s<-0.2)q.s=la<0?-1:1;const manca=1.3-la*q.s;if(manca>0){const t=Math.min(4,manca/Math.max(tc,0.12));tu=ex*q.s*t;tw=ez*q.s*t;}}else q.s=0;
-                  if(d<1.2&&d>0.01){const t=Math.min(4,(1.2-d)*12);tu+=rx/d*t;tw+=rz/d*t;}}
+                const _m79=_p79&&all[i]&&all[i].team==='home';if(_m79){if(Math.abs(rx)<4.5){if(!q.l79)q.l79=rz<0?-1:1;const manca=2.4-rz*q.l79;if(manca>0)tw=q.l79*Math.min(5,manca*6);}}else if((_p02||_c47)&&all[i]&&all[i].team==='home'&&d<(_no47?4.5:7)&&Math.hypot(ball.position.x-hero.position.x,ball.position.z-hero.position.z)<Math.hypot(ball.position.x-m.position.x,ball.position.z-m.position.z)+0.3){const _la=rx*-_u47[1]+rz*_u47[0];if(rx*_u47[0]+rz*_u47[1]>-1.9){if(!q.l02){const _lv=_no47||Math.abs(_la)>1.5?0:(m.position.x-q.x)/aDt*-_u47[1]+(m.position.z-q.z)/aDt*_u47[0];q.l02=_la+clamp(_lv,-4,4)*0.5<0?-1:1;}/* chi sta davanti si scosta dalla parte in cui gia' va */const manca=2-_la*q.l02;if(manca>0){const t=Math.min(_s02?3:7,manca*9)*q.l02;tu=-_u47[1]*t;tw=_u47[0]*t;}}}else if((_o5.on||_p79||(_c48&&all[i]&&all[i].team==='home'))&&!_no5&&d<9&&w<25){const _r48=_c48&&all[i]&&all[i].team==='home'?1.9:1.3,_f48=_r48>1.3?6.5:4;const tc=w>1?-(rx*vx+rz*vz)/(w*w):-1;
+                  if(tc>-0.02&&tc<0.8){const ex=-vz/w,ez=vx/w,la=rx*ex+rz*ez;if(!q.s||la*q.s<-0.2)q.s=la<0?-1:1;const manca=_r48-la*q.s;if(manca>0){const t=Math.min(_f48,manca/Math.max(tc,0.12));tu=ex*q.s*t;tw=ez*q.s*t;}}else q.s=0;
+                  if(d<_r48-0.1&&d>0.01){const t=Math.min(_f48,(_r48-0.1-d)*12);tu+=rx/d*t;tw+=rz/d*t;}}
                 const du=tu-q.u,dw=tw-q.w,dl=Math.hypot(du,dw),a=20*aDt;if(dl>a){q.u+=du/dl*a;q.w+=dw/dl*a;}else{q.u=tu;q.w=tw;}
                 m.position.x+=q.u*aDt;m.position.z+=q.w*aDt;q.x=m.position.x;q.z=m.position.z;}
               if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST))window.__CPM_G3255={k:P.hlSitKey,on:_o5.on,min:+_o5.min.toFixed(2)};}}}

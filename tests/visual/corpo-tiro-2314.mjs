@@ -7,6 +7,7 @@
    Soglie da 5 corse per braccio: braccia verde 0-2, rosso 6-10; gambe verde 2-5, rosso 10-14 (tetto a meta).
    [giro 3301] Il gioco e' migliorato e i numeri sono scesi in tutti e due i bracci: gambe verde 0, rosso 4 · braccia verde 0, rosso 27. Tetto del verde
    per le gambe da 7 a 1, rosso da 8 a 3: il controllo e' piu' severo e separa ancora.
+   [giro 3650] La gamba che riparte non scatta piu': gambe verde 0 (prima 1-2), rosso 2. Tetto del verde da 1 a 0, rosso da 3 a 2. __CPM_NO_G3650 da solo riporta i 2 scatti.
    Bracci: verde (tutto acceso) · rosso (__CPM_NO_G2313..2316, e 2268, 2268B, 2271B, 2272 del ramo dei portieri che coprono una parte degli stessi scatti). I due bracci girano insieme. CPM_GI per altre scene. */
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -32,6 +33,6 @@ const [v, r] = (await Promise.all([gira('verde', ''), gira('rosso', ROSSO)])).ma
 for (const [n, x] of [['verde', v], ['rosso', r]]) console.log(n, x ? `scene ${x.scene} · scatti delle braccia ${x.braccia} (massimo ${x.max} gradi) · delle gambe ${x.gambe} · difensori che si buttano a pallone passato ${x.tardi} su ${x.chi.length}` : 'nessuna misura');
 const n = GI.split(',').length, giud = v && r && v.scene >= n && r.scene >= n && v.chi.length > 0;
 const errori = []; if (!giud) errori.push('NON GIUDICATO: mancano scene'); else {
-  if (v.braccia > 2) errori.push(`verde: ${v.braccia} scatti delle braccia (massimo 2)`); if (v.gambe > 1) errori.push(`verde: ${v.gambe} scatti delle gambe (massimo 1)`); if (v.tardi) errori.push(`verde: ${v.tardi} difensori si buttano a pallone passato`);
-  if (r.braccia < 4 || r.gambe < 3) errori.push(`rosso: solo ${r.braccia} scatti delle braccia e ${r.gambe} delle gambe, il controllo non separa`); if (!r.tardi) errori.push('rosso: nessun difensore in ritardo, il controllo non separa'); }
+  if (v.braccia > 2) errori.push(`verde: ${v.braccia} scatti delle braccia (massimo 2)`); if (v.gambe > 0) errori.push(`verde: ${v.gambe} scatti delle gambe (massimo 0)`); if (v.tardi) errori.push(`verde: ${v.tardi} difensori si buttano a pallone passato`);
+  if (r.braccia < 4 || r.gambe < 2) errori.push(`rosso: solo ${r.braccia} scatti delle braccia e ${r.gambe} delle gambe, il controllo non separa`); if (!r.tardi) errori.push('rosso: nessun difensore in ritardo, il controllo non separa'); }
 console.log(errori.length ? 'ROSSO · ' + errori.join(' · ') : 'VERDE · corpo-tiro-2314'); process.exit(errori.length ? 1 : 0);
