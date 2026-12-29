@@ -35,3 +35,8 @@ Prima azione 3D: nessun fermo sopra 0,45 s all'apertura (un giro per braccio, CP
 **Resta** (CPU x2, ~10 s): montaggio dei corpi, panchina, apertura della partita. Non toccato in questo giro.
 
 **Rosso** `__CPM_NO_G3718`. **Guardiano** `npm run salta-3718`.
+
+## Dopo l'unione con la 811
+- `rete-lenta-3741`: il braccio rosso usciva 1 perche' con la semina del 3716 il silenzio piu' lungo scende a 8,4 s (la rete taglia a 12). Senza la semina il rosso si ripresenta (17,0 s): non e' un difetto della rete. Il guardiano lo corregge il thread del 3706 (braccio rosso a processore 16x); qui il file non e' toccato.
+- Confronto 810/811 a processore 4x (alternate, dal tocco all'ingresso che si muove): carriera di Salerno 42,2 s (810, la rete rifa' il 3D 4 volte su 4) contro 30,8 s (811, mai); save-1541 32,6 contro 30,5 s (rumore). La 811 non e' piu' lenta.
+- Non girati: gate completo, partita-vera, mappa intera, prove di memoria.
