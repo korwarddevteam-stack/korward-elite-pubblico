@@ -20976,7 +20976,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                 let f2=112;h2.font='900 '+f2+'px Barlow, Arial, sans-serif';while(f2>44&&h2.measureText(tx).width>900){f2-=4;h2.font='900 '+f2+'px Barlow, Arial, sans-serif';}
                 h2.shadowColor='rgba(212,160,23,0.85)';h2.shadowBlur=18;h2.fillText(tx,512,214);h2.shadowBlur=0;
                 h2.fillStyle='#d4a017';h2.fillRect(262,290,500,4);
-                h2.fillStyle='#f3f4f6';h2.font='700 44px Barlow, Arial, sans-serif';const _sub=(_ck422==="cup"?"VINCITORI":"CAMPIONI")+" \u00b7 STAGIONE "+String((propsRef.current&&propsRef.current.season)||1);h2.fillText(_sub,512,352);
+                h2.fillStyle='#f3f4f6';h2.font='700 44px Barlow, Arial, sans-serif';const _sub=(P.ceremony&&P.ceremony.giovane3770)?"VINCITORI":(_ck422==="cup"?"VINCITORI":"CAMPIONI")+" \u00b7 STAGIONE "+String((propsRef.current&&propsRef.current.season)||1);h2.fillText(_sub,512,352);
                 const _tx64=new THREE.CanvasTexture(c2);_tx64.anisotropy=4;
                 const wall=new THREE.Mesh(new THREE.BoxGeometry(7.4,3.3,0.18),new THREE.MeshLambertMaterial({color:0x14111f}));wall.position.set(0,1.75,-0.12);
                 const face=new THREE.Mesh(new THREE.PlaneGeometry(7.0,3.06),new THREE.MeshBasicMaterial({map:_tx64}));face.position.set(0,1.75,0.0);
@@ -21007,7 +21007,10 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                 const _earR=new THREE.Mesh(new THREE.TorusGeometry(0.28,0.06,10,18,Math.PI),_goldMat);_earR.position.set(0.30,0.98,0);_earR.rotation.z=-Math.PI/2;_ex.add(_earR);
                 if(_oro1750){sagoma1750([_earL,_earR]);if(trophyGrp._c1750)trophyGrp._c1750.visible=false;_ex.add(coppa1750({tipo:'int',mat:_oro1750,env:_env1750,srgb:true,lin:true,nastri:_nas1750}));}}
             if(_g1711()&&_ck422!=="league"){const _k17=(_ck422==="int"||_ck422==="euro")?'int':'cup';trophyGrp.children.forEach(ch=>{if(ch!==_ex)ch.visible=false;});while(_ex.children.length)_ex.remove(_ex.children[0]);
-              _ex.add(_oro1750?coppa1750({tipo:_k17,presa:_MAN1711[_k17],mat:_oro1750,env:_env1750,srgb:true,lin:true,nastri:_nas1750}):_coppa1711(THREE,_k17,_goldMat,_plMat));}/* [giro 1711] la coppa cesellata del 1750 coi manici a portata di mano */
+              /* [giro 3770, Antonio 29/12 «una coppa molto semplice, non figa come le altre»] il torneo dei provini: coppetta d'argento liscia su legno, stessi manici (stessa presa), un quinto piu' piccola */
+              if(P.ceremony&&P.ceremony.giovane3770){const _ar=_env1750?metallo1750({env:_env1750,colore:0xe2e6ec,lin:true,forza:2.3,rug:0.3,emi:0x14161a}):new THREE.MeshStandardMaterial({color:0xc3c9d1,metalness:0.7,roughness:0.4});
+                _ex.add(_coppa1711(THREE,'cup',_ar,new THREE.MeshLambertMaterial({color:new THREE.Color(0x8a5a34).convertSRGBToLinear()})));trophyGrp.scale.setScalar(0.5*_K1161());}
+              else _ex.add(_oro1750?coppa1750({tipo:_k17,presa:_MAN1711[_k17],mat:_oro1750,env:_env1750,srgb:true,lin:true,nastri:_nas1750}):_coppa1711(THREE,_k17,_goldMat,_plMat));}/* [giro 1711] la coppa cesellata del 1750 coi manici a portata di mano */
             }catch(_e425){}
             /* il MISTER: costruito pigro alla prima cerimonia — abito scuro, corporatura civile */
             /* [7.429.0 collaudo PO «premiazione con mister che e' un burattino»] il primo mister era un
