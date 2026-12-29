@@ -50,10 +50,12 @@ function misura(A) {
   return { n, a, b, ex };
 }
 console.log("[abbraccio-raccordo-2688] dall'assolo all'abbraccio nessun compagno si inchioda ne' salta (banco)");
-const BR = ['__CPM_J469', '__CPM_J469,__CPM_NO_G2688', '__CPM_J469,__CPM_NO_G2689,__CPM_NO_G3214,__CPM_NO_G3267']/* [giro 3302] i giri 3214 e 3267 fermano da soli lo scambio di posto e il salto: nel rosso si spengono anche loro */;
+/* [giro 3682] il giro 3211 (punizione con la rincorsa) ha spostato i tempi della festa in queste due scene: col 2688 o il 2689 spento il difetto non si
+   ripresentava e il controllo non provava piu' niente. Nei soli bracci rossi si spegne anche il 3211; col 3211 spento da solo il gioco resta A0 B0 (misurato). */
+const BR = ['__CPM_J469', '__CPM_J469,__CPM_NO_G2688,__CPM_NO_G3211', '__CPM_J469,__CPM_NO_G2689,__CPM_NO_G3214,__CPM_NO_G3267,__CPM_NO_G3211']/* [giro 3302] i giri 3214 e 3267 fermano da soli lo scambio di posto e il salto: nel rosso si spengono anche loro */;
 const LAVORI = SCENE.flatMap(s => BR.map(f => () => film(s, f)));
 const out = new Array(LAVORI.length); { let q = 0; const corri = async () => { while (q < LAVORI.length) { const j = q++; out[j] = await LAVORI[j](); } };
-  await Promise.all([corri(), corri(), corri()]); }/* tre film alla volta */
+  await Promise.all([corri(), corri()]); }/* due film alla volta: con tre la memoria finiva */
 if (out.some(x => !x)) { console.log('NON GIUDICATO: un film non e\' partito'); process.exit(2); }
 const T = BR.map(() => ({ n: 0, a: 0, b: 0 }));
 SCENE.forEach((s, j) => { const m = BR.map((_, k) => misura(out[j * BR.length + k]));
