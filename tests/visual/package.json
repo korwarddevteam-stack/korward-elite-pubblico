@@ -69,6 +69,8 @@
     "pronta-3506:rosso": "CPM_ROSSO=1 node pronta-3506.mjs",
     "pronta-3505": "node pronta-3505.mjs",
     "pronta-3505:rosso": "CPM_ROSSO=1 node pronta-3505.mjs",
+    "pronta-3661": "CPM_SUBITO=7 node pronta-3504.mjs && CPM_SUBITO=7 CPM_ROSSO=3661 node pronta-3504.mjs",
+    "fila-3662": "node fila-3662.mjs && CPM_ROSSO=1 node fila-3662.mjs",
     "pronta-3504": "node pronta-3504.mjs",
     "pronta-3504:rosso": "CPM_ROSSO=1 node pronta-3504.mjs",
     "pronta-3503": "node pronta-3503.mjs",
