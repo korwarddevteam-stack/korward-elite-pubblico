@@ -1620,3 +1620,40 @@ Correzione (src/12, rosso `__CPM_NO_G3681`): la regola vale fino alla fine dell'
 Misura: con la forma finale 25 passate su 26 a zero, una con un solo fotogramma; prima fino a 8 fotogrammi. Il controllo ora non conta chi sta sotto il quadro (camera a 4,6 u d'altezza) e stampa chi passa. Prima e dopo: festa-3681-prima-dopo.jpg.
 Riparato anche largo-eroe-3255 (il rosso spegne 3647 e 3402, che da soli tenevano i compagni a 0,88 u).
 Aperti: abbraccio-raccordo-2688 ha il braccio rosso cieco anche col 3681 spento (il verde è a zero); festa-882 supera 280 s e non è giudicata.
+
+## Giro 3682 · PO-3909 — Il controllo sull'abbraccio torna a vedere il difetto (solo prove)
+
+abbraccio-raccordo-2688 aveva il braccio rosso cieco: la rincorsa della punizione (3211) spostava i tempi della festa e nascondeva lo scatto. Il braccio rosso ora spegne anche `__CPM_NO_G3211`; soglie uguali, due film alla volta invece di tre (memoria). Verde 0/0, rosso 1 e 3.
+Riparato anche frenata-2210, instabile (rosso cieco una volta su tre): censite 76 scene, cambiate quattro, soglie uguali, verde quattro volte su quattro (rosso 5-6 arresti in 5 scene).
+
+## Giro 3683 · PO-3910 — Nel dribbling e sul tiro nessun difensore scatta da un punto all'altro
+
+Misura (36 scene forzate, seme 52): 7 salti di 0,6-1,4 u in un fotogramma. Due cause: 1) la guida del difensore nel duello correva a 13 u/s fissi e si fermava di colpo sul punto; 2) il limite finale scambiava per uno stacco di scena un corpo rimasto indietro e lo portava subito a destinazione.
+Correzione (src/12, rosso `__CPM_NO_G3683`): la guida frena con la distanza, segue la velocità del punto e cambia velocità al massimo di 120 u/s²; il corpo in ritardo rincorre frenando (massimo 14 u/s) e si salta solo se è saltato anche il punto logico.
+Misura dopo: 0 salti su 36 scene. Guardiano duello-frenata-3683 (verde 0, rosso 3).
+
+## Giro 3684 · PO-3911 — Chi corre ad abbracciare l'eroe si gira in modo graduale
+
+Misura (14 gol, semi 52 e 7): 5 scatti da 73 a 140 gradi in un fotogramma, perché tre regole scrivevano a turno il verso del corpo. Ora una sola (`_gira3684`, src/12, rosso `__CPM_NO_G3684`), a velocità limitata; chi abbraccia non è più girato verso la direzione di corsa.
+Misura dopo: 0 scatti. Guardiano abbraccio-giro-3684 (verde 0, rosso 3-5).
+Rigiocate anche 18 partite intere: nessuna camera che salta, nessuno che si gira di colpo. Il pallone che sparisce dietro la porta sul tiro alto è voluto (lo prende il pubblico, giro 1624).
+Non girati: gate completo, partita-vera, telefono.
+
+## Giro 3731 · PO-3958 — Dopo un tiro parato porta, portiere, eroe e pallone restano nello stesso quadro
+
+Visto in partite vere (semi 401 e 403) e misurato su 16 tiri parati al banco: l'eroe stava al centro esatto, la porta era tagliata in 9 casi e il pallone fuori dallo schermo in 11, fino a fine scena.
+Correzione (src/12, blocco del finale 1800, rosso `__CPM_NO_G3731`): la camera resta dietro l'eroe ma gira (al massimo 0,6 rad) e arretra (fino a 4 u) del minimo che fa stare insieme eroe, pali e pallone; lo sguardo sta in mezzo a loro, prima i pali e poi il pallone, con l'eroe mai oltre 0,6 del semiquadro. Se il pallone è troppo lontano restano eroe e porta. Vale per tiro, testa, punizione e rigore falliti.
+Misura dopo: porta intera in tutte le scene di tiro del guardiano, pallone dentro in 5 su 6. Guardiano parata-quadro-3731.
+
+## Giro 3732 · PO-3959 — dopo il gol la camera si avvicina all'eroe senza scatto
+- **Visto** in partita vera (seme 423, highlight 6, gol di testa): la camera era a 33 u dall'eroe, il conto della distanza cominciava da 16 (tetto fisso) e i 17 u mancanti li faceva in tre decimi, con punte di 116 u al secondo.
+- **Corretto** in `src/12` (camera dell'esultanza da solo, giri 1413/1700): il conto parte dalla distanza vera, si avvicina al piu' a 36 u/s e da lontano gira piu' piano. Stessa partita: punta 68 u/s. Rosso `__CPM_NO_G3732`.
+- **Guardiano** `avvicino-3732` (sei gol, camera messa a 33 u nei due bracci): verde 37-46 u/s, rosso 74-87.
+- **Riparato** `sopra-i-corpi-2204`, gia' rosso sulla base: in una scena un avversario che cammina passava davanti per un fotogramma a camera arrivata. Cambiata la scena, soglie uguali.
+- **Guardato e lasciato**: il pallone che cambia posto all'inizio dell'azione (167 highlight): succede sotto lo stacco nero o col campo 2D ancora sullo schermo, non si vede.
+
+## Giro 3733 · PO-3960 — duello perso: la camera passa dietro l'eroe senza frustata
+- **Misurato** (partite vere semi 421-424): mezzo giro in 0,6 s, lo sguardo a 232-283 gradi al secondo.
+- **Corretto** in `src/12` (finale 1800, ramo `_g55`): parte un decimo prima, appena il pallone e' dell'altro, e gira al piu' a 2,7 rad/s invece di 3,6. Stesse partite: 167-207 gradi/s, pallone fuori quadro da 13 a 7 fotogrammi. Rosso `__CPM_NO_G3733`.
+- **Guardiano** `duello-giro-3733` (cinque scene): verde 156-209 gradi/s, rosso 216-276; pallone fuori 11 fotogrammi contro 32.
+- **Limite**: in gi155 il pallone resta fuori 0,3 s contro 0,1 di prima. Sul gol subito la camera gira ancora in fretta: e' voluto (giro 1708), deve arrivare prima del pallone.

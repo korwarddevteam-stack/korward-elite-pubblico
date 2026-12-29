@@ -1,10 +1,10 @@
 {
-  "versione": "7.999.809",
-  "precedente": "7.999.808",
-  "quando": "2026-12-29T13:30:00Z",
+  "versione": "7.999.811",
+  "precedente": "7.999.810",
+  "quando": "2026-12-29T17:55:00Z",
   "tag": null,
   "modo": "manuale-PO",
   "corsa_treno": "gate completo sul ramo",
-  "nota": "Dopo una partita la rete di sicurezza delle scene non trattiene più la scena in memoria (da 262 a 170 MB nella Home) e un'attesa dimenticata non ferma più gli orologi delle altre scene (giro 3623); lo scambio di maglia diventa una stretta di mano con la mano sulla spalla, al posto dell'abbraccio, come scelto da Antonio (giro 3691); ogni pulsante e scheda mostra una piccola ondina sotto il dito (giro 3710); dopo il gol nessun compagno passa davanti alla camera (giri 3680-3681); la convocazione dal divano parte senza perdere il primo tocco e i bambini e il fumo della parata si preparano senza fermare il gioco (giri 3702-3703); con «Vai al prossimo momento» la sala della riunione tecnica è pronta mentre si legge il colloquio (giro 3694) e la presentazione al club nuovo non si apre più a freddo (giro 3695); su telefoni da 2-3 GB pullman e campo del ritiro, scena toccata, seguito e gala si preparano meglio (giri 3686-3689); controlli dei portieri e del tiro riparati (giro 3654)",
+  "nota": "Una partita lenta non finisce più su «La partita in 3D non si carica» (giri 3706/3741); il compagno non attraversa il duello, la camera non scatta dopo un gol o un duello perso e dopo una parata si vede la porta, il pallone vola a velocità vera sui gol subiti e sui colpi di testa.",
   "data": "2026-12-21T12:10:00Z"
 }
