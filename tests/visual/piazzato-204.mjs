@@ -30,7 +30,7 @@ const pallaOk = (e, b) => { if (!b) return false; const z = Math.abs(b.bz);
   if (e === 'wide') return z > 3.6; if (e === 'post') return z >= 3.0 && z <= 3.7; return false; };
 function giudica(r) {
   const x = r.J && r.J.res && r.J.res[0]; if (!x) return { giudicata: false };
-  const P = x.pen || []; const neg = P.filter(e => e.t === 'scena_negata191');
+  const P = x.pen || []; const neg = P.filter(e => e.t === 'scena_negata191' && (e.ult || {}).intent === 'penalty'); /* giro 3616: dal giro 932 anche la punizione dell'eroe gia' calciata passa da qui, con la sua scena (vis926) e il suo esito «BARRIERA!»: la giudica punizione-932 */
   const casi = neg.map(n => { const v = (x.vis204 || []).find(q => q.min === n.min); const ult = n.ult || {};
     const dom = (x.visDom || []).filter(q => q.min >= n.min && q.min <= n.min + 1); const esitoDom = (dom.find(q => q.esito) || {}).esito || null;
     const fasi = [...new Set(dom.map(q => q.ph))];

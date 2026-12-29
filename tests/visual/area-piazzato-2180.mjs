@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 const braccio = rosso => new Promise(ok => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'g2180-'));
-  const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: ['ignore', 'ignore', 'inherit'], env: { ...process.env, CPM_OUT: d, CPM_GI: '14,15', CPM_AZ: '0', CPM_INIT: "window.__CPM_FORCE_KIND='chance'", CPM_ESITO: 'success', CPM_SEC: '5.1', CPM_OGNI: '0', CPM_W: '384', CPM_H: '758', CPM_FLAGS: '__CPM_CONTA2178=0,__CPM_NO_G1281,__CPM_NO_G1807' + (rosso ? ',__CPM_NO_G2180' : '') } });
+  const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: ['ignore', 'ignore', 'inherit'], env: { ...process.env, CPM_OUT: d, CPM_GI: '14,15', CPM_AZ: '0', CPM_INIT: "window.__CPM_FORCE_KIND='chance'", CPM_ESITO: 'success', CPM_SEC: '6.3', CPM_OGNI: '0', CPM_W: '384', CPM_H: '758', CPM_FLAGS: '__CPM_CONTA2178=0,__CPM_NO_G1281,__CPM_NO_G1807' + (rosso ? ',__CPM_NO_G2180' : '') } });
   p.on('exit', () => { let S = {}; try { S = JSON.parse(fs.readFileSync(d + '/scene.json')); } catch (e) {} fs.rmSync(d, { recursive: true, force: true });
     ok(['14', '15'].map(gi => { const G = (S[gi] || []).filter(g => g.ph === 'hl_result' && g.c && g.hw), u = G.slice(-20), r = u.map(g => Math.hypot(g.c[0] - g.hw[0], g.c[2] - g.hw[1]));
       return { n: G.length, min: +Math.min(...r).toFixed(1), max: +Math.max(...r).toFixed(1), bene: u.filter((g, i) => r[i] >= 9 && r[i] <= 15 && g.c[0] < g.hw[0] - 6).length }; })); }); });
