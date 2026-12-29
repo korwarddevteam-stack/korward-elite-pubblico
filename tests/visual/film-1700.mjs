@@ -29,7 +29,7 @@ export const OROLOGIO = () => { /* orologio della pagina guidato dalla sonda */
   const P = window.WebGL2RenderingContext && WebGL2RenderingContext.prototype, P1 = window.WebGLRenderingContext && WebGLRenderingContext.prototype;
   for (const p of [P, P1]) if (p) for (const m of ['drawElements', 'drawArrays', 'drawElementsInstanced', 'drawArraysInstanced']) if (p[m]) { const o = p[m]; p[m] = function (...a) { if (window.__SALTA) return; return o.apply(this, a); }; }
   const ciclo = () => { if (!film) { timer(); raf(); } rST(ciclo, 8); }; rST(ciclo, 8);
-  window.__FILM = { on() { V = now(); film = true; }, off() { off = V - rNow(); film = false; window.__SALTA = false; },
+  window.__FILM = { tondo(k, f) { V = Math.ceil(V / k) * k + f; }, on() { V = now(); film = true; }, off() { off = V - rNow(); film = false; window.__SALTA = false; },
     async passo(ms, salta) { window.__SALTA = !!salta; V += ms; for (const a of document.getAnimations()) { try { if (!a.__f) { a.__f = 1; a.pause(); } a.currentTime = (+a.currentTime || 0) + ms; } catch (e) {} } timer(); raf(); await new Promise(r => rST(r, 0)); } }; };
 await page.addInitScript(OROLOGIO);
 if (E.CPM_INIT) await page.addInitScript({ content: E.CPM_INIT }); /* misure proprie di un guardiano (funzioni lette con CPM_LEGGI) */
@@ -47,7 +47,7 @@ await page.evaluate(() => { try { window.__CPM_CAREER.dismiss(); } catch (e) {} 
 seg('carriera'); await page.evaluate(() => window.__CPM_CAREER.playMatch());
 /* formazioni e ingresso in campo a orologio guidato: passi da 100 ms senza disegno (dal vero duravano 90 s) */
 await page.evaluate(() => window.__FILM.on());
-await att(() => !!window.__CPM_AUTOPLAY, 20000);
+await att(() => !!window.__CPM_AUTOPLAY, 20000); if (E.CPM_CASO) await page.evaluate(() => window.__FILM.tondo(60000, 0)); /* [giro 3735] CPM_CASO=1,2,3...: l'orologio guidato parte sempre dalla stessa ora (e ogni numero e' una partenza diversa). Senza, partiva dall'ora vera del caricamento: la stessa scena forzata cambiava da una prova all'altra e i controlli al limite uscivano rossi a caso. Con lo stesso numero otto prove su otto sono identiche */
 await page.evaluate(([s, p]) => window.__CPM_AUTOPLAY(true, { seed: s, policy: p, tickMs: 150 }), [SEME, E.CPM_POLITICA || 'shot']);
 for (let k = 0; k < 1500; k++) { const ph = await page.evaluate(() => { try { return window.__CPM_PHASE ? window.__CPM_PHASE() : ''; } catch (e) { return ''; } }); if (E.CPM_TEMPI && ph !== globalThis.__pp) { globalThis.__pp = ph; seg('fase ' + ph + ' passo ' + k); } if (ph === 'playing' || ph.startsWith('hl_')) break; await page.evaluate(() => window.__FILM.passo(100, true)); await sleep(8); }
 /* i corpi si caricano in tempo vero: si aspettano */
@@ -65,6 +65,7 @@ if (E.CPM_GI) {
   for (const gi of E.CPM_GI.split(',').map(Number)) {
     const k = E.CPM_AZ != null ? +E.CPM_AZ : await page.evaluate(([g, f]) => window.__CPM_SITS[g].actions.findIndex(a => !f || a.fail === f), [gi, E.CPM_FALLO || '']).catch(() => -1);
     if (k < 0) continue;
+    if (E.CPM_CASO) await page.evaluate(f => window.__FILM.tondo(20000, f), (+E.CPM_CASO - 1) * 370);
     await page.evaluate(([g, p]) => { if (p) { const z = { x: [p[0] - 1, p[0] + 1], y: [p[1] - 1, p[1] + 1] }; SITUATIONS[g].startZone = z; } window.__CPM_FORCE_SIT(g, true, p ? { x: p[0], y: p[1] } : undefined); }, [gi, E.CPM_POS ? E.CPM_POS.split(',').map(Number) : null]); /* [giro 3366] CPM_POS="88,46": la scena si gioca in quel punto del campo */
     let visto = false, att0 = 0, nI = 0; /* CPM_INTRO=n: foto della presentazione ogni n fotogrammi (giro 1976) */ for (let i = 0; i < 400; i++) { const fi = !!E.CPM_INTRO && visto && nI++ % +E.CPM_INTRO === 0; const ph = await page.evaluate(([d, z]) => window.__FILM.passo(d, z).then(() => window.__CPM_PHASE()), [DT, !fi]); if (fi) await page.screenshot({ path: OUT + `/gi${gi}-intro-${String(nI).padStart(4, '0')}.jpg`, type: 'jpeg', quality: 85, animations: 'allow' }); if (ph === 'hl_intro') visto = true; if (ph === 'hl_choose' && (visto || i > 60) && ++att0 > +(E.CPM_ATTESA || 45)) break; }
     if (E.CPM_ESITO) await page.evaluate(e => { window.__CPM_FORCE_OUTCOME = e; }, E.CPM_ESITO);

@@ -15,12 +15,14 @@ export const SCENE_DEF = '165:0,90:0,9:0,11:0,10:0,7:0,4:0,17:2';
 export async function misura410(b, port, sc, dz, flag, foto) {
   const page = await b.newPage({ viewport: { width: 412, height: 915 } }); await installCdnRoutes(page);
   await page.addInitScript(([fl]) => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_REC = true; window.__CPM_CINE = 1; (fl || '').split(',').forEach(k => { if (k) window[k] = 1; });
-    const L = window.__M410 = []; const f = () => { try { const R = window.__CPM_GKTL; if (R && R.length) { for (const q of R) { if (L.length < 20000) L.push(q); if (window.__F410 === 1 && q.gx > 20 && q.arcT > 0.01 && q.bx >= q.gx - 1.0) { window.__CPM_FROZEN = true; window.__F410 = 2; } } window.__CPM_GKTL = []; } } catch (e) {} requestAnimationFrame(f); }; requestAnimationFrame(f); }, [flag || '']);
+    const L = window.__M410 = []; const f = () => { try { const R = window.__CPM_GKTL; if (R && R.length) { const A4 = window.__CPM_GKACT; for (const q of R) { if (L.length < 20000 && A4 && A4.d148) L.push(q);/* [giro 3761] solo da quando il portiere ha la sua conclusione: un passaggio della costruzione ancora in volo si leggeva come il tiro («contatto non trovato, gesto null») */ if (window.__F410 === 1 && q.gx > 20 && q.arcT > 0.01 && q.bx >= q.gx - 1.0) { window.__CPM_FROZEN = true; window.__F410 = 2; } } window.__CPM_GKTL = []; } } catch (e) {} requestAnimationFrame(f); }; requestAnimationFrame(f); }, [flag || '']);
   const o = { sc, dz };
   try {
     await openMatch(page, port); await sleep(800);
     if (!await page.evaluate(g => window.__CPM_FORCE_SIT(g, true), sc.gi)) { await page.close(); o.err = 'force fallito'; return o; }
-    await sleep(300);
+    /* [giro 3761] si sceglie dopo 1,2 s di SCENA, come un giocatore. Con 0,3 s veri, sulla macchina carica gi90 partiva prima che la scena fosse a posto:
+       volo di 0,43 s invece di 0,49-0,60, e il pallone passava il portiere a 1 u (2 casi su 30); rifatta 6 volte non capitava piu'. */
+    const s0 = await page.evaluate(() => { window.__CPM_FROZEN = false; return window.__CPM_SCENET || 0; }); await page.waitForFunction(t => (window.__CPM_SCENET || 0) - t > 1.2, s0, { timeout: 120000, polling: 100 }).catch(() => {});
     await page.evaluate(d => { window.__CPM_FROZEN = false; window.__CPM_GKTL = []; window.__M410.length = 0; window.__CPM_GKACT = {}; window.__CPM_FORCE_OUTCOME = 'fail'; window.__CPM_FORCE_KIND = 'saved'; window.__CPM_SVZ410 = d; window.__CPM_W410 = null; }, dz);
     await sleep(400);
     if (foto) await page.evaluate(() => { window.__F410 = 1; });

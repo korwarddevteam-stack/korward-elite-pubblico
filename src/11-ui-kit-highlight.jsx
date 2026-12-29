@@ -218,21 +218,102 @@ function useGuida2655(pronte,scena,dati){
       <div style={{...(_filo2940()?{background:TINTE.testo,color:TINTE.bg}:{background:TH.success,color:"#06210f"}),fontSize:FS.bodyLg,fontWeight:FW.black,borderRadius:RAD.pill,padding:"9px 18px",boxShadow:TH.shadow,textAlign:"center"}}>{bene}</div></div>}</>;
   return {k,visti,viva,mostrata:k&&su===k?k:null,fatta,nodo};
 }
-const Guida2655=({l,n,tot,dati,onMostrata,onAssente,onAvanti,onSalta})=>{
-  const radice=React.useRef(null),nuvola=React.useRef(null),t0=React.useRef(Date.now()),mostrata=React.useRef(false),portata=React.useRef(false),torna=React.useRef(null);
+/* [giro 3772 · PO-3999, Antonio 29/12 «spiega appena ha una squadra, con i due caronte» · «devi spiegare menù pulsanti ecc»] LA GUIDA DEI TASTI. Prima, arrivati alla
+   prima Home, i cronisti dicevano solo il saluto (e nemmeno quello a chi aveva saltato la guida della partita). Ora Corrado e Nadia mostrano uno per uno
+   i tasti di Adesso, e le altre tre schede la prima volta che si aprono: stesso motore della guida alla partita (foro, anello, fumetto), sceneggiatura sua.
+   Memoria nella CARRIERA (player.casa3772 = passo per scheda), scritta solo all'arrivo nel club: una volta per carriera, mai in quelle gia' avviate, vale anche
+   se la guida della partita e' stata saltata. Si salta subito; si rivede dalle Opzioni (riv). Un elemento che non c'e' (classifica prima di
+   giocare) si passa oltre. Rosso __CPM_NO_G3772 = solo il saluto di prima. */
+const _g3772=()=>_g2655()&&_corta3004()&&_g3000(3018)&&_F2794()&&!window.__CPM_NO_G3772;
+const CASA3772={
+  dashboard:[
+    {id:"gioca",chi:0,rit:900,sel:'[data-cpm="gioca2794"]',t:"Eccoti a casa! Questo tasto è la tua prossima mossa: prima vivi la settimana, poi giochi la partita."},
+    {id:"salta",chi:1,sel:'[data-cpm="freccia2794"]',t:"Questo invece corre: scegli quante settimane saltare e il gioco le fa da solo. Si ferma quando tocca a te decidere."},
+    {id:"settimane",chi:0,sel:'.f2794-filo',t:"La tua stagione: ogni casella è una settimana, con la sigla dell'avversario. Toccane una per i dettagli."},
+    {id:"gara",chi:1,sel:'.f2794-gara > *',t:"Il prossimo avversario: quanto è forte (il prestigio) e chi parte favorito."},
+    {id:"opzioni",chi:1,sel:'[data-cpm="filo2794"] [aria-label="Opzioni"]',t:"L'ingranaggio apre le opzioni: audio, testo più grande, salvataggi. Da lì rivedi anche questa guida."},
+    {id:"notizie",chi:0,sel:'[data-cpm="altre2794"]',t:"Qui dentro ci sono le notizie e le voci della settimana. Aprilo quando vuoi sapere che aria tira."},
+    {id:"menu",chi:1,sel:'.cpm-nav-tabs',t:"Il menù ha quattro voci.\nAdesso: la settimana e le scelte da fare.\nTu: attributi, storia e trofei.\nSquadra: classifica, calendario, compagni.\nAffari: contratto, procuratore, offerte."},
+    {id:"saluto",sel:'[data-cpm="gioca2794"]',t:"Se non sai cosa fare, premi sempre questo. Da qui cammini da solo: noi ci ritroviamo in telecronaca. Buona carriera!"}],
+  tu:[
+    {id:"tu-valore",chi:0,rit:700,sel:'[data-eroe2797]',t:"Questo sei tu. Il numero grande è quanto vali oggi: cresce con gli allenamenti e con le partite."},
+    {id:"tu-fiducia",chi:1,sel:'[data-cpm="gradini235-home"] > *:first-child',t:"Questa è la fiducia del mister. Più è alta, più spesso giochi dall'inizio."},
+    {id:"tu-porte",chi:0,sel:'[data-cpm="porte2794"]',t:"Da qui apri i tuoi attributi, la tua storia coi trofei e la Nazionale."}],
+  squadra:[
+    {id:"sq-calendario",chi:1,rit:700,sel:'[data-porta="calendario"]',t:"Nel calendario ci sono tutte le tue partite. Accanto trovi le coppe."},
+    {id:"sq-club",chi:0,sel:'[data-porta="club"]',t:"Qui il mister e lo stadio. In «Rosa» conosci i compagni."},
+    {id:"sq-classifica",chi:1,rit:700,sel:'[data-cpm="classifica2794"]',se:p=>(p.standings||[]).some(x=>(x.played||0)>0),t:"La classifica: la tua squadra è quella in oro. Toccala per vederla tutta."}],/* in fondo: compare solo dopo la prima giornata */
+  affari:[
+    {id:"af-porte",chi:1,rit:700,sel:'[data-cpm="porte2794"]',t:"Il tuo contratto e il procuratore, cioè chi tratta con i club al posto tuo."},
+    {id:"af-chiuso",chi:0,sel:'[data-cpm="chiuso2796"]',t:"Offerte, soldi e proprietà si aprono col primo contratto da professionista. È il tuo primo traguardo!"}]};
+/* [giro 3781 · PO-4008, Antonio 29/12 «È importante che il giocatore la prima volta che accede ad una schermata abbia una guida che poi può saltare»] LA GUIDA AL PRIMO INGRESSO IN OGNI
+   SCHERMATA dietro le quattro schede: una o due battute, vere per quello che la pagina mostra anche quando e' vuota. Chiave = scheda e pagina (qui3781); «a.s» vale per tutto lo staff.
+   Una pagina nuova di VISTE2810/2795/2796 aggiunge qui la sua battuta (lo pretende il guardiano guida-schermate-3781). Rosso __CPM_NO_G3781. */
+const _T3781='[data-cpm="testa2794"]',_d3781=k=>'.cpm-scroll [data-cpm="'+k+'"]',_p3781=k=>'.cpm-scroll [data-porta="'+k+'"]';
+const SCHERMATE3781=(()=>{const u=(t,chi,sel)=>[[t,chi,sel]],G={
+  "p.attributi":[["I tuoi attributi. Quelli in oro con la freccia sono i due in cui cresci di più allenandoti.",0,_d3781("attributi2810")+" > div:nth-child(2)"],["Da professionista puoi avere un personal trainer: scegli tu cosa migliorare.",1,_p3781("piano2810")]],
+  "p.ruolo":u("Qui leggi a che gradino sei in squadra e cosa ti manca per salire.",1),
+  "p.storia":[["La tua bacheca: i trofei e i premi che vinci finiscono qui.",0,_d3781("bacheca2810")],["Il resto è la tua carriera scritta: stagioni, imprese, persone e tifosi.",1,_d3781("porte2794")]],
+  "p.trofei":u("Tutti i trofei e i premi che hai vinto.",0),"p.stagioni":u("Ogni stagione che finisci lascia qui la sua riga, con gol, assist e presenze.",0),
+  "p.record":u("I tuoi numeri migliori, da battere.",0),"p.imprese":u("I traguardi della carriera. Quelli in verde li hai già raggiunti.",1),
+  "p.ricordi":u("Le cartoline e le pagine di diario di quello che ti succede.",0),"p.persone":u("Chi ti sta intorno: qui vedi com'è il rapporto coi giornalisti, e più avanti con chi incontri.",1),
+  "p.cuore":u("La squadra per cui tifi da bambino. Se è un'altra, cambiala da qui: il tuo procuratore lo terrà a mente.",1),
+  "p.tifosi":u("I tuoi seguaci. Gli sponsor li guardano: più ne hai, più valgono le loro offerte.",1),"p.ritiro":u("Da qui annunci la tua ultima stagione. Decidi tu quando.",0),
+  nazionale:u("La tua Nazionale: chi la allena, i prossimi tornei e cosa serve per essere chiamato.",0),
+  calendar:u("In cima c'è la partita di questa settimana. Sotto, le prossime; quando le giochi, qui trovi i risultati.",0,_d3781("ora2795")),
+  standings:u("La classifica completa. Se vuoi vedere gli altri campionati, scegli la lega in alto.",0),
+  "c.club":[["Il tuo club. Il prestigio, su 100, dice quanto è forte e conosciuto.",0,_d3781("club2795-testa")],["Tocca «Mister» per sapere cosa pensa di te, «Stadio» per vedere dove giochi.",1,_d3781("porte2794")]],
+  "c.rosa":[["Il tuo posto di oggi: qui leggi se parti titolare, in rotazione o dalla panchina.",0,_d3781("posto2795")],["Chi tira rigori e punizioni, e chi è il capitano. Tocca per vedere a che punto sei tu.",1,_p3781("gerarchie")]],
+  "c.gerarchie":u("Chi viene prima di te per i rigori e le punizioni. Si sale con il tiro, i voti e la fiducia del mister.",1),
+  "c.spogliatoio":u("Il legame coi compagni. Sotto ogni nome c'è il prossimo traguardo e cosa ci guadagni.",1),"c.tutti":u("Tutti i compagni, ruolo per ruolo. L'ultimo numero è quanto valgono; tu sei quello con la stella.",0),
+  "c.mister":u("Chi ti allena e come gioca. La barra è la sua fiducia in te: più sale, più giochi.",1),"c.presidente":u("Cosa ha in mente il club e com'è il rapporto col presidente. Le promesse mantenute lo fanno crescere.",1),
+  "c.stadio":u("Lo stadio di casa, e quanta gente ci sta.",0),"c.bacheca":u("I trofei del club.",0),"c.stagioni":u("Com'è finita ogni stagione del club, anno per anno.",0),
+  "a.contr":[["In cima c'è scritto cosa fare col contratto, anche quando non c'è niente da fare.",1,_d3781("decidi2796")],["Il tuo stipendio a confronto con quello che prenderesti altrove. Appena sotto, quando scade.",0,_d3781("altrove2798"),p=>(p.proStatus||"u18")==="pro"]],
+  "a.merc":u("Qui leggi se il mercato è aperto e se un club ti vuole.",1,_d3781("decidi2796")),"a.cessione":u("Se vuoi cambiare squadra, chiedilo da qui. Attento: la fiducia del mister scende.",1),
+  "a.proc":[["Il procuratore tratta con i club al posto tuo e si tiene una parte dello stipendio.",1,_T3781],["Ogni settimana puoi dargli un compito. Quello con la stella te lo consiglia lui.",0,_d3781("agente198-compito"),p=>(p.proStatus||"u18")==="pro"&&!!p.hasAgent&&!p.agentTask]],
+  "a.chiedi":u("Digli cosa vorresti: si muoverà per quello.",0),"a.piano":u("Quanto vuole farti valere entro fine stagione, e cosa pensa di te. Da qui puoi anche cambiarlo.",1),
+  "a.conto":u("Quanti soldi hai, quanto entra e quanto esce ogni settimana.",1),"a.investi":u("Qui metti al lavoro una parte dei tuoi soldi.",1),
+  "a.staff":u("Persone che paghi tu, ogni settimana, per rendere di più. Lavorano solo se le attivi.",1),"a.s":u("«Attiva» lo mette al lavoro per te. Il costo esce ogni settimana, finché non lo fermi.",0),
+  "a.prop":u("Quello che possiedi. Ogni acquisto cambia come ti vedono i tifosi, il mister e la stampa.",0),"a.accademia":u("Un vivaio col tuo nome. Serve un bel conto in banca.",1),
+  "a.compra":u("Sotto ogni acquisto leggi quanto costa e cosa cambia per te, nel bene e nel male.",1),"a.voci":u("Cosa si dice in giro di te e di quello che compri.",0),
+  "a.coppe":[["Qui leggi a che punto sei con le coppe.",0,_d3781("decidi2796")],["Per sapere come ci si arriva, turno per turno, apri questo.",1,_p3781("guida")]],
+  "a.nazionale":u("La Coppa Nazionale: chi perde esce.",0),"a.europa":u("Il tuo cammino in Europa.",0),"a.partite":u("Le tue partite in Europa, coi risultati.",0),"a.marcatori":u("Chi segna di più in Europa.",0),
+  "a.torneo":u("Il torneo che giochi con la Nazionale.",0),"a.guida":u("Come funziona ogni coppa: chi ci va, quando si gioca, quanti turni.",1),"a.storico":u("Chi ha vinto le coppe, anno per anno.",0)};
+  const o={};for(const k in G)o[k]=G[k].map(([t,chi,sel,se],i)=>({id:k+"."+i,chi,t,rit:i?250:700,sel:sel||_T3781,se}));return o;})();
+/* dove si trova il giocatore, col nome che usa la guida */
+const qui3781=(tab,pro,clu,aff)=>!_g3781()?tab:tab==="profile"?"p."+(pro||"storia"):tab==="club"?"c."+(clu||"club"):["agente","ufficio","coppe"].includes(tab)?"a."+(/^s-/.test(aff)?"s":aff):tab;
+const arrivo3772=p=>p.tutorialDone===true||!_g3772()?p.casa3772:{};/* solo chi arriva adesso nel suo primo club */
+const casaViva3772=p=>{const c=p&&p.casa3772;return _g3772()&&!!c&&typeof c==="object"&&!c.basta&&(_g3781()/* si apre quando ci entri, anche se succede alla terza stagione */||!!c.riv||((p.season||1)===1&&(p.week||1)<=8));};
+function useCasa3772(player,setPlayer,tab,libera,onFine){
+  const [bene,setBene]=React.useState(null);React.useEffect(()=>{if(!bene)return;const t=setTimeout(()=>setBene(null),1800);return()=>clearTimeout(t);},[bene]);
+  const viva=casaViva3772(player),L=(CASA3772[tab]||(_g3781()&&SCHERMATE3781[tab])||[]).filter(x=>!x.se||x.se(player)),i=viva?(player.casa3772[tab]|0):0,l=viva&&libera?L[i]:null;
+  const torna=()=>{const s=document.querySelector('.cpm-scroll');if(s)s.scrollTo({top:0,behavior:"smooth"});};
+  const vai=()=>{setPlayer(p=>({...p,casa3772:{...(p.casa3772||{}),[tab]:i+1}}));if(i+1>=L.length)torna();if(l.id==="saluto"){setBene("Buona carriera!");onFine();}};
+  const pagina=()=>{setPlayer(p=>({...p,casa3772:{...(p.casa3772||{}),[tab]:99}}));torna();if(tab==="dashboard")onFine();};/* [giro 3781] solo questa schermata: le altre si presentano quando ci entri */
+  const basta=()=>{setPlayer(p=>({...p,casa3772:{basta:1}}));torna();setBene("Guida saltata. La ritrovi nelle Opzioni.");onFine();};
+  return {k:l?l.id:null,nodo:<>{l&&<Guida2655 key={"casa"+l.id} l={{...l,casa:1,porta:true,attende:true,testo:()=>l.t}} n={i+1} tot={L.length} dati={{}} onMostrata={()=>{}} onAssente={vai} onAvanti={vai} onSalta={basta} onPagina={pagina}/>}
+    {bene&&<div data-cpm="bene3772" role="status" style={{position:"fixed",top:"calc(14px + env(safe-area-inset-top,0px))",left:0,right:0,zIndex:99991,display:"flex",justifyContent:"center",pointerEvents:"none",padding:"0 16px"}}>
+      <div style={{background:TINTE.testo,color:TINTE.bg,fontSize:FS.bodyLg,fontWeight:FW.black,borderRadius:RAD.pill,padding:"9px 18px",boxShadow:TH.shadow,textAlign:"center"}}>{bene}</div></div>}</>};
+}
+const _tasto3781=(k,t,f,st,pieno)=><button type="button" data-g2655={k} className="cpm-focus" onClick={f} style={{minHeight:48,padding:"6px 10px",borderRadius:RAD.sm,border:pieno?"none":"1px solid "+TH.cardBorder,background:pieno?TINTE.testo:"transparent",color:pieno?TINTE.bg:TH.text,fontFamily:"inherit",fontSize:pieno?FS.bodyLg:FS.body,fontWeight:pieno?FW.black:FW.bold,lineHeight:1.2,cursor:"pointer",...st}}>{t}</button>;
+const Guida2655=({l,n,tot,dati,onMostrata,onAssente,onAvanti,onSalta,onPagina})=>{const g81=_g3781()&&_g3000(3018),[chiede,setChiede]=React.useState(false),rChiede=React.useRef(false);rChiede.current=chiede;
+  const radice=React.useRef(null),nuvola=React.useRef(null),t0=React.useRef(Date.now()),mostrata=React.useRef(false),portata=React.useRef(false),manca=React.useRef(0),alza=React.useRef(0),torna=React.useRef(null);
   const [b,setB]=React.useState(null);const [scossa,setScossa]=React.useState(0);const testo=React.useRef(null);
   React.useEffect(()=>{let vivo=true;
     const giro=()=>{if(!vivo)return;const R=radice.current;if(!R)return;
       /* il puntino dell'eroe sul campo 2D: la tela dice dov'e' (src/15) */
       const punto=e=>{const q=e.__eroe2655;if(!q||performance.now()-q.t>1500&&!mostrata.current)return null;const r=e.getBoundingClientRect(),s=r.width/(e.clientWidth||r.width);return new DOMRect(r.left+(q.x-q.r)*s,r.top+(q.y-q.r)*s,q.r*2*s,q.r*2*s);};
-      const rett=e=>e.dataset.cpm==="campo2d"?punto(e):e.getBoundingClientRect();
+      const rett=e=>e.dataset.cpm==="campo2d"?punto(e):l.id==="menu"&&e.lastElementChild?(r=>new DOMRect(r.left,r.top,r.width,Math.min(r.height,Math.max(...[...e.querySelectorAll("button")].map(x=>x.getBoundingClientRect().bottom))-r.top+4)))(e.getBoundingClientRect())/* da PC la colonna del menu' e' lunga e vuota */:e.getBoundingClientRect();
       const vis=e=>{if(!rett(e))return false;const r=e.getBoundingClientRect();return r.width>2&&r.height>1&&r.bottom>0&&r.top<innerHeight&&getComputedStyle(e).visibility!=="hidden";};
       const e=[...document.querySelectorAll(l.sel)].find(vis);const eta=Date.now()-t0.current;
       if(!e&&l.porta&&!portata.current){const f=document.querySelector(l.sel);const sc=f&&f.closest(".cpm-scroll"),h=document.elementFromPoint(innerWidth/2,innerHeight*0.6);/* mai spostare la pagina sotto una finestra aperta */
         if(f&&(!sc||(sc.contains(h)&&![...document.querySelectorAll('[role="dialog"]')].some(x=>x.offsetWidth)))){portata.current=true;if(l.id==="fiducia"&&sc)torna.current=[sc,sc.scrollTop];f.scrollIntoView({block:"center"});t0.current=Date.now();return;}}
+      if(l.casa&&!e){const a=document.querySelector('[data-cpm="barra2794"]'),r=a&&a.getBoundingClientRect(),h=r&&document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);/* la schermata e' libera e l'elemento non c'e': si passa oltre */
+        if(mostrata.current||h&&a.contains(h)){if(++manca.current>12){vivo=false;onAssente();return;}}}else manca.current=0;
       if(!mostrata.current){
         let libero=false;if(e&&eta>=(l.rit||250)){const r=rett(e),y=Math.min(Math.max((Math.max(0,r.top)+Math.min(innerHeight,r.bottom))/2,1),innerHeight-2);
           const h=document.elementFromPoint(r.left+r.width/2,y);libero=!!h&&(h===e||e.contains(h)||h.contains(e)||(getComputedStyle(e).pointerEvents==="none"&&!!e.parentElement&&e.parentElement.contains(h)));}
+        if(!libero&&l.casa&&e&&!portata.current&&eta>900&&e.closest('.cpm-scroll')){portata.current=true;e.scrollIntoView({block:"center"});return;}/* mezza sotto la barra: la si porta in vista */
         if(!libero){if((!l.attende||(e&&e.dataset.cpm==="solo-166-velo"))/* le altre non fermano il tempo: si aspetta */&&eta>(l.rit||0)+(e?6000:1500)){vivo=false;onAssente();}return;}
         mostrata.current=true;testo.current=l.testo(dati);onMostrata();try{(window.__CPM_G2655=window.__CPM_G2655||[]).push({id:l.id,testo:testo.current,t:Date.now()});}catch(_e){}
       }
@@ -241,13 +322,15 @@ const Guida2655=({l,n,tot,dati,onMostrata,onAssente,onAvanti,onSalta})=>{
       const W=R.offsetWidth,H=R.offsetHeight,x1=Math.max(0,(r.left-o.left)/z-m),y1=Math.max(0,(r.top-o.top)/z-m),x2=Math.min(W,(r.right-o.left)/z+m),y2=Math.min(H,(r.bottom-o.top)/z+m);
       const h=nuvola.current?nuvola.current.offsetHeight:170;
       const sopra=y1,sotto=H-y2;const g=v=>Math.min(14,(v-h)/2),y=sopra>=h+4&&(sopra>=sotto||sotto<h+4)?y1-h-g(sopra):sotto>=h+4?y2+g(sotto):Math.max(4,H-h-8);
+      if(l.casa&&alza.current<3&&nuvola.current&&y<y2&&y+h>y1){const sc=e.closest('.cpm-scroll');alza.current++;if(sc)sc.scrollTop+=(y2+h+18-H)*z;}/* schermo basso: la scheda sale quanto serve al fumetto per starle sotto */
+      let lx=null,ly=y;if(l.casa&&W>=900)lx=Math.min(Math.max(8,(x1+x2)/2-200),W-408);if(l.casa&&W>=900&&x2<W*0.4){lx=x2+16;ly=Math.min(Math.max(8,y1),H-h-8);}/* PC: il menu' sta a sinistra, il fumetto gli sta accanto */
       const ax=Math.max(0,(a.left-o.left)/z-5),ay=Math.max(0,(a.top-o.top)/z-4),aw=Math.min(W-ax,a.width/z+10),ah=Math.min(H-ay,a.height/z+8);
-      setB(q=>q&&Math.abs(q.ax-ax)+Math.abs(q.ay-ay)+Math.abs(q.aw-aw)+Math.abs(q.ah-ah)+Math.abs(q.x1-x1)+Math.abs(q.y1-y1)+Math.abs(q.x2-x2)+Math.abs(q.y2-y2)+Math.abs(q.y-y)<2?q:{x1,y1,x2,y2,y,ax,ay,aw,ah});
+      setB(q=>q&&Math.abs(q.ax-ax)+Math.abs(q.ay-ay)+Math.abs(q.aw-aw)+Math.abs(q.ah-ah)+Math.abs(q.x1-x1)+Math.abs(q.y1-y1)+Math.abs(q.x2-x2)+Math.abs(q.y2-y2)+Math.abs(q.y-ly)<2?q:{x1,y1,x2,y2,y:ly,lx,ax,ay,aw,ah});
     };
     giro();const iv=setInterval(giro,120);window.addEventListener("resize",giro);
     return()=>{vivo=false;clearInterval(iv);window.removeEventListener("resize",giro);if(torna.current)torna.current[0].scrollTo({top:torna.current[1],behavior:"smooth"});};},[]);// eslint-disable-line
   /* tastiera: mentre si legge i tasti non devono arrivare alla scena sotto */
-  React.useEffect(()=>{if(!b||l.fai)return;const f=e=>{if(e.key==="Tab")return;e.stopImmediatePropagation();if(e.key==="Enter"||e.key===" "){e.preventDefault();if(!e.repeat)onAvanti();}};
+  React.useEffect(()=>{if(!b||l.fai)return;const f=e=>{if(e.key==="Tab")return;e.stopImmediatePropagation();if(e.key==="Enter"||e.key===" "){e.preventDefault();if(!e.repeat){if(rChiede.current)setChiede(false);else onAvanti();}}};
     window.addEventListener("keydown",f,true);return()=>window.removeEventListener("keydown",f,true);},[!!b]);// eslint-disable-line
   const ombra=st=><div data-g2655="ombra" onClick={()=>setScossa(x=>x+1)} style={{position:"absolute",background:"rgba(4,7,16,0.72)",pointerEvents:"auto",...st}}/>;
   return <div ref={radice} data-cpm="guida2655" data-lezione={l.id} data-pausa417ok="" style={{position:"fixed",inset:0,zIndex:99990,pointerEvents:"none"}}>{b&&<>
@@ -255,12 +338,20 @@ const Guida2655=({l,n,tot,dati,onMostrata,onAssente,onAvanti,onSalta})=>{
     {ombra({left:0,right:0,top:0,height:b.y1})}{ombra({left:0,right:0,top:b.y2,bottom:0})}{ombra({left:0,width:b.x1,top:b.y1,height:b.y2-b.y1})}{ombra({left:b.x2,right:0,top:b.y1,height:b.y2-b.y1})}
     {!l.fai&&<div onClick={()=>setScossa(x=>x+1)} style={{position:"absolute",left:b.x1,top:b.y1,width:b.x2-b.x1,height:b.y2-b.y1,pointerEvents:"auto"}}/>}
     <div data-g2655="anello" style={{position:"absolute",left:b.ax,top:b.ay,width:b.aw,height:b.ah,boxSizing:"border-box",border:"2px solid "+TINTE.oro,borderRadius:RAD.md,pointerEvents:"none",animation:"cpmAnello2655 1.6s ease-in-out infinite"}}/>
-    <div ref={nuvola} key={"n"+scossa} data-g2655="nuvola" role="dialog" aria-label={"Guida, passo "+n+" di "+tot} style={{position:"absolute",left:16,right:16,top:b.y,margin:"0 auto",maxWidth:400,boxSizing:"border-box",pointerEvents:"auto",background:TH.card,color:TH.text,border:"1px solid "+TH.cardBorder,borderRadius:RAD.lg,boxShadow:TH.shadow,padding:l.id==="saluto"?"14px 16px 14px":"14px 16px 8px",animation:scossa?"cpmScossa2655 .22s ease-in-out 2":undefined}}>
-      {_g3000(3018)?<div style={{display:"flex",gap:10,alignItems:"flex-start"}}>{l.id==="saluto"?<span style={{display:"flex",flexDirection:"column",gap:4}}><Tondo3018 chi={0} d={46}/><Tondo3018 chi={1} d={46}/></span>:<Tondo3018 chi={_CHI3018[l.id]||0} d={46}/>}<div style={{flex:1,minWidth:0}}>{l.id==="saluto"?<div style={{fontSize:FS.small,fontWeight:FW.bold,color:TINTE.oro,lineHeight:1.3}}>{_coppia3018().map(x=>x.split(" ")[0]).join(" e ")}</div>:<Nome3018 chi={_CHI3018[l.id]||0}/>}<div data-g2655="testo" aria-live="polite" style={{fontSize:FS.subhead,fontWeight:FW.bold,lineHeight:1.3}}>{testo.current}</div></div></div>
+    <div ref={nuvola} key={"n"+scossa} data-g2655="nuvola" role="dialog" aria-label={"Guida, passo "+n+" di "+tot} style={{position:"absolute",left:16,right:16,top:b.y,margin:"0 auto",...(b.lx!=null?{left:b.lx,right:"auto",margin:0,width:400}:{}),maxWidth:400,boxSizing:"border-box",pointerEvents:"auto",background:TH.card,color:TH.text,border:"1px solid "+TH.cardBorder,borderRadius:RAD.lg,boxShadow:TH.shadow,padding:g81?0:l.id==="saluto"?"14px 16px 14px":"14px 16px 8px",animation:scossa?"cpmScossa2655 .22s ease-in-out 2":undefined}}>
+      {g81?<><Testata3781 chi={l.casa?l.chi:_CHI3018[l.id]||0} duo={l.id==="saluto"} n={n} tot={tot} h={window.innerHeight<700?60:74}/>
+        {/* [giro 3781 · PO-4008, Antonio 29/12 «Chiedi conferma prima di saltare però, perché poi non gli compare più»] */}
+        <div style={{padding:"12px 14px 12px"}}>{chiede?<div data-g2655="conferma"><div data-g2655="testo" aria-live="polite" style={{fontSize:FS.subhead,fontWeight:FW.bold,lineHeight:1.3}}>{l.casa?"Vuoi saltare la guida?":"Vuoi saltare la guida della partita?"}</div>
+            <div style={{marginTop:4,fontSize:FS.body,lineHeight:1.35,color:TH.muted}}>{l.casa?"Se la salti tutta non compare più da sola: la ritrovi nelle Opzioni.":"Non compare più da sola: la ritrovi quando metti in pausa."}</div>
+            {_tasto3781("resta","Continua la guida",()=>setChiede(false),{width:"100%",marginTop:SP.md},1)}
+            <div style={{display:"flex",gap:SP.sm,marginTop:SP.sm}}>{l.casa&&onPagina&&_tasto3781("salta-pagina","Salta questa schermata",onPagina,{flex:"1 1 0"})}{_tasto3781("salta-tutto",l.casa?"Salta tutta la guida":"Sì, salta",onSalta,{flex:"1 1 0"})}</div></div>
+          :<><div data-g2655="testo" aria-live="polite" style={{fontSize:FS.subhead,fontWeight:FW.bold,lineHeight:1.3,whiteSpace:"pre-line"}}>{testo.current}</div>
+            <div style={{display:"flex",gap:SP.sm,marginTop:SP.md,justifyContent:"flex-end"}}>{l.id!=="saluto"&&_tasto3781("salta","Salta",()=>setChiede(true),{flex:l.fai?"0 0 auto":"0 0 30%"})}{!l.fai&&_tasto3781("capito",l.id==="saluto"?"Grazie, vado":"Ho capito",onAvanti,{flex:"1 1 0"},1)}</div></>}</div></>
+      :<>{_g3000(3018)?<div style={{display:"flex",gap:10,alignItems:"flex-start"}}>{l.id==="saluto"?<span style={{display:"flex",flexDirection:"column",gap:4}}><Tondo3018 chi={0} d={46}/><Tondo3018 chi={1} d={46}/></span>:<Tondo3018 chi={l.casa?l.chi:_CHI3018[l.id]||0} d={46}/>}<div style={{flex:1,minWidth:0}}>{l.id==="saluto"?<div style={{fontSize:FS.small,fontWeight:FW.bold,color:TINTE.oro,lineHeight:1.3}}>{_coppia3018().map(x=>x.split(" ")[0]).join(" e ")}</div>:<Nome3018 chi={l.casa?l.chi:_CHI3018[l.id]||0}/>}<div data-g2655="testo" aria-live="polite" style={{fontSize:FS.subhead,fontWeight:FW.bold,lineHeight:1.3,whiteSpace:"pre-line"}}>{testo.current}</div></div></div>
       :<div data-g2655="testo" aria-live="polite" style={{fontSize:FS.subhead,fontWeight:FW.bold,lineHeight:1.35}}>{testo.current}</div>}
       {!l.fai&&<button type="button" data-g2655="capito" className="cpm-focus" onClick={onAvanti} style={{display:"block",width:"100%",minHeight:48,marginTop:SP.md,border:"none",borderRadius:RAD.sm,background:TINTE.testo,color:TINTE.bg,fontFamily:"inherit",fontSize:FS.bodyLg,fontWeight:FW.black,cursor:"pointer"}}>{l.id==="saluto"?"Grazie, vado":"Ho capito"}</button>}
       <div style={{display:l.id==="saluto"?"none":"flex",alignItems:"center",justifyContent:"space-between",marginTop:4,color:TH.muted,fontSize:FS.small}}><span data-g2655="conto">{n} di {tot}</span>
-        <button type="button" data-g2655="salta" className="cpm-focus" onClick={onSalta} style={{minHeight:44,padding:"0 4px",background:"none",border:"none",color:TH.muted,fontFamily:"inherit",fontSize:FS.small,fontWeight:FW.bold,cursor:"pointer"}}>Salta la guida</button></div>
+        <button type="button" data-g2655="salta" className="cpm-focus" onClick={onSalta} style={{minHeight:44,padding:"0 4px",background:"none",border:"none",color:TH.muted,fontFamily:"inherit",fontSize:FS.small,fontWeight:FW.bold,cursor:"pointer"}}>Salta la guida</button></div></>}
     </div></>}</div>;
 };
 /* [giro 531 · PO-728, foto PO 01/12 «evita Scroll»] LE FINESTRE-DIALOGO STANNO IN UNA SCHERMATA. Nel confronto col procuratore (e nel
@@ -882,11 +973,12 @@ const Dentro2940=React.createContext(false);
 const club2940=()=>({c:_TP235.c||"#8e1f33"});
 /* chi sta nella testata di una finestra e' chi si vede grande nel quadro sopra (il volto piccolo allora si toglie: due volte la stessa faccia) */
 const Chi2797=React.createContext(null);
-function Testa2940({occhiello,titolo,sotto,vis,ico,onClose,id,piena=true,club,cpm}){
+function Testa2940({occhiello,titolo,sotto,vis,ico,onClose,onBack,id,piena=true,club,cpm}){
   const _di=React.useContext(Chi2797),_p=_di&&React.isValidElement(vis)?vis.props:{},_vc=_p.coachName||_p.chiave||null,_vt=_p.coachName?"mister":_p.tipo||"giocatore";
   useEffect(()=>{if(_di&&_vc)_di({tipo:_vt,chiave:_vc,tinta:_p.tinta});},[_vc,_vt,_di]);
   const v=vis||(ico&&ICO2797[ico]?<Ico2797 k={ico} d={34}/>:null);
   return(<div data-cpm={cpm||"testa2940"} style={{position:"relative",overflow:"hidden",display:"flex",alignItems:"center",gap:SP.md,minHeight:76,padding:"12px 14px 12px 16px",color:TINTE.testo,background:scena2797(club||club2940()),textAlign:"left",flexShrink:0,...(piena?{borderBottom:"1px solid "+TINTE.bordo}:{borderRadius:RAD.lg,border:"1px solid "+TINTE.bordo})}}>
+    {onBack&&<button type="button" onClick={onBack} aria-label="Indietro" className="cpm-press cpm-focus" style={{flexShrink:0,minWidth:44,minHeight:44,padding:0,borderRadius:RAD.md,border:"1px solid rgba(255,255,255,0.18)",background:"rgba(0,0,0,0.28)",color:TINTE.testo,fontFamily:"inherit",fontSize:FS.h,lineHeight:1,cursor:"pointer"}}>‹</button>}{/* [giro 3757] prima del titolo: e' anche il tasto che preme l'Indietro del telefono */}
     <span style={{flex:"1 1 0",minWidth:0,display:"block"}}>
       {occhiello&&<span data-cpm="testa2940-occhiello" style={{display:"block",...fsTV(FS.caption,FW.bold),letterSpacing:"0.08em",textTransform:"uppercase",color:TINTE.oro,lineHeight:1.3}}>{occhiello}</span>}
       <span data-cpm="finestra-titolo" id={id} role="heading" aria-level={2} style={{display:"block",...fsTV(FS.title,FW.bold),lineHeight:1.15,color:TINTE.testo,overflowWrap:"anywhere"}}>{titolo}</span>
@@ -972,8 +1064,9 @@ function TestaFinestra1266({vis,occhiello,titolo,sotto,sottoColore,id}){
 /* z = livello dello scrim (le finestre-impulso stanno a 9997, sotto i dialoghi bloccanti); cpm/pannelloCpm = data-cpm di scrim e pannello. */
 function Modal({open=true,onClose,children,testa,title,footer,width=440,dismissable=true,style={},z=9998,cpm,pannelloCpm,foglio=false,quadro}){
   const[_chi,_setChi]=useState(null);if(!open)return null;const _q=_filo2940()&&!(typeof window!=="undefined"&&window.__CPM_NO_G2797Q);/* [giro 2797] nel filo ogni finestra e' un foglio in basso, e sopra c'e' un quadro: mai mezza schermata vuota */
-  return(<div data-cpm={cpm} onClick={dismissable?onClose:undefined} className={"cpm-fade cpm-velo150"+((foglio||_q)&&_g114()?" cpm-foglio114":"")/* [giro 114 G184-06] sul telefono la finestra e' un foglio ancorato in basso (azioni sotto il pollice), centrata da 900 px */} style={{position:"fixed",inset:0,background:TH.scrim,zIndex:z,display:"flex",alignItems:"center",justifyContent:"center",padding:SP.lg}}>
-    {_q&&<Quadro2797 q={quadro} testa2797={_chi}/>}
+  const _cq=_q&&!window.__CPM_NO_CINEMA&&!(quadro&&quadro.cinema===0);/* su PC ogni finestra e' a due meta': il luogo a sinistra, domande e risposte a destra (il CSS e _cinema guardano le misure). quadro={{cinema:0}} per le finestre di servizio */
+  return(<div data-cpm={cpm} onClick={dismissable?onClose:undefined} className={"cpm-fade cpm-velo150"+((foglio||_q)&&_g114()?" cpm-foglio114":"")+(_cq?" cpm-cinema"+(quadro&&quadro.cinema?"":" cin-gen"):"")/* [giro 114 G184-06] sul telefono la finestra e' un foglio ancorato in basso (azioni sotto il pollice), centrata da 900 px */} style={{position:"fixed",inset:0,background:TH.scrim,zIndex:z,display:"flex",alignItems:"center",justifyContent:"center",padding:SP.lg,"--cin":_cq?club2940().c:undefined}}>
+    {_q&&<Quadro2797 q={_cq?{...(quadro||{}),cinema:1}:quadro} testa2797={_chi}/>}
     <Chi2797.Provider value={_q?_setChi:null}><ModalPannello testa={testa} title={title} footer={footer} onClose={onClose} dismissable={dismissable} width={width} style={style} cpm={pannelloCpm}>{children}</ModalPannello></Chi2797.Provider>
   </div>);
 }
@@ -1967,6 +2060,7 @@ function buildFolla129(scene,planes,o){
     }
   }
   try{if(_E860&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&typeof window!=='undefined')window.__CPM_G860=Object.assign(window.__CPM_G860||{},{liberi:_n860});}catch(_e){}
+  if(o.prato3773&&L.length){/* [giro 3773 · PO-4000] i tifosi in piedi alle transenne, accanto al palco della presentazione: le stesse persone degli spalti, stessi disegni */const Q=L.filter(e=>!e.st.vip&&!e.st.umb&&!e.st.fam);let h=3773;const rr=()=>{h=(Math.imul(h,1664525)+1013904223)>>>0;return h/4294967296;};if(Q.length)for(const [x,z,yaw] of o.prato3773){const s=Q[(rr()*Q.length)|0];L.push({p73:x<0?1:2,x,y:0.04,z,yaw,st:Object.assign({},s.st,{seated:false,flag:false,depth:1}),ob:s.ob,kC:1,r1:rr(),r2:rr(),r3:rr()});}}
   /* [giro 1735 · PO-1962 — rosso __CPM_NO_G1735] IL SETTORE OSPITI SI RICONOSCE. In tribuna lo spicchio ospite toccava i tifosi di casa, posto
      accanto a posto. Ora fra i due c'e' una striscia di seggiolini vuoti con gli steward (uno ogni tre file, giubbotto giallo, voltati verso gli ospiti)
      e una rete sulla pendenza; altri steward in prima fila davanti alla curva ospite; chi viaggia veste quasi sempre i colori della squadra.
@@ -2257,8 +2351,8 @@ function buildFolla129(scene,planes,o){
        fino all'orizzonte e il quadro ne disegnava 3 da 350-540 tifosi (120 mila triangoli). Con o.binZ la folla si divide a tratti di via per
        lato (x<0 / x>=0): three scarta i tratti fuori dal quadro. Senza o.binZ: i 24 spicchi d'angolo di prima. */
     const _bz=o.binZ>0?+o.binZ:0;let _z0=0,_nz=0;if(_bz){let a=1e9,b=-1e9;for(let k=0;k<n;k++){const z=L[k].z;if(z<a)a=z;if(z>b)b=z;}_z0=a;_nz=Math.max(1,Math.ceil((b-a+1e-6)/_bz));}
-    const NB=_bz?2*_nz:24,bins=[];for(let b=0;b<NB;b++)bins.push([]);
-    for(let k=0;k<n;k++){const e=L[k];if(_bz){bins[(e.x<0?0:_nz)+Math.min(_nz-1,Math.max(0,((e.z-_z0)/_bz)|0))].push(k);continue;}const a=Math.atan2(e.z,e.x)/(Math.PI*2)+0.5;bins[Math.min(NB-1,Math.max(0,(a*NB)|0))].push(k);}
+    const NB=_bz?2*_nz:24,bins=[];for(let b=0;b<NB+(o.prato3773?2:0);b++)bins.push([]);/* [giro 3773] chi sta alle transenne ha i suoi due gruppi: negli spicchi degli spalti li allargava fino al centro del campo e nessuno spicchio usciva piu' dal quadro */
+    for(let k=0;k<n;k++){const e=L[k];if(e.p73){bins[NB+e.p73-1].push(k);continue;}if(_bz){bins[(e.x<0?0:_nz)+Math.min(_nz-1,Math.max(0,((e.z-_z0)/_bz)|0))].push(k);continue;}const a=Math.atan2(e.z,e.x)/(Math.PI*2)+0.5;bins[Math.min(NB-1,Math.max(0,(a*NB)|0))].push(k);}
     pezzi2538.length=0;const G=new THREE.Group();G.name="folla499";G.userData.forma499="3d";
     const sub=(arr,st,ids,T)=>{const o2=new T(ids.length*st);for(let i=0;i<ids.length;i++)for(let c=0;c<st;c++)o2[i*st+c]=arr[ids[i]*st+c];return o2;};
     const mkSub=(bg,ids,nome)=>{const m=ids.length,geo=bg.clone();
@@ -3458,6 +3552,17 @@ function* buildStadiumG3588(scene,homeHex,awayHex,stadCfg={prestige:65,style:0})
     const t=new THREE.CanvasTexture(cv);t.wrapS=THREE.RepeatWrapping;t.wrapT=THREE.ClampToEdgeWrapping;
     return t;
   }catch(_e){return null;}})();
+  /* [stadio dei provini · Antonio 29/12 «va bene lo stadio dei provini, migliorerei solo un pò la tribuna, c'è un muro di cemento sotto i led» — rosso
+     __CPM_NO_PANNPROV] fra il prato e la fascia col nome restava nudo il basamento delle tribune, visibile negli angoli e sopra i cartelloni. Ora e' rivestito di
+     pannelli imbottiti nel colore di casa, con giunte, filetto chiaro in alto e zoccolo scuro in basso. Solo dove lo stadio lo chiede (tpl.pannelliProvino:
+     src/15 lo accende nei provini): gli altri impianti restano uguali. Una trama e un materiale per tutto lo stadio. */
+  const _pannProv=(T&&T.pannelliProvino&&!(typeof window!=='undefined'&&window.__CPM_NO_PANNPROV))?(()=>{try{
+    const cv=document.createElement("canvas");cv.width=512;cv.height=128;const x=cv.getContext("2d"),L=(c,k)=>{const q=new THREE.Color(c).lerp(new THREE.Color(0x3c3a40),0.24)/* stoffa, non smalto */.multiplyScalar(k).convertSRGBToLinear();return "rgb("+[q.r,q.g,q.b].map(v=>Math.round(v*255)).join(",")+")";};
+    for(let i=0;i<4;i++){const g=x.createLinearGradient(i*128,0,i*128+128,0);g.addColorStop(0,L(homeHex,0.72));g.addColorStop(0.14,L(homeHex,0.98));g.addColorStop(0.6,L(homeHex,i%2?0.95:1));g.addColorStop(1,L(homeHex,0.76));
+      x.fillStyle=g;x.fillRect(i*128,0,128,128);x.fillStyle=L("#14161c",1);x.fillRect(i*128,0,3,128);}
+    x.fillStyle=L("#e9e4da",1);x.fillRect(0,5,512,7);x.fillStyle=L("#1d2027",1);x.fillRect(0,112,512,16);
+    const t=new THREE.CanvasTexture(cv);t.wrapS=THREE.RepeatWrapping;t.anisotropy=4;return new THREE.MeshLambertMaterial({color:0xffffff,map:t,side:THREE.DoubleSide});}catch(_e){return null;}})():null;
+  try{if(typeof window!=='undefined')window.__CPM_PANNPROV=!!_pannProv;}catch(_e){}/* testimone di prova */
   const frontRows=[];
   const _gronde1673=[];/* [giro 1673] fili delle coperture vere: le testate a tetto stanno li' */
   const _tst2112=[];/* [giro hl2112 N] profili delle tribune per le testate */
@@ -3561,6 +3666,10 @@ function* buildStadiumG3588(scene,homeHex,awayHex,stadCfg={prestige:65,style:0})
          alla faccia del muro: occlude il cemento per profondita' REALE. La gerarchia col tifo resta perche' i
          teli ultras sono TRASPARENTI (quindi disegnati dopo ogni opaco) e appesi piu' avanti, a 0.14. */
       _bn.position.set(0,1.85,-(standD+3)/2-0.06);_bn.rotation.y=Math.PI;g.add(_bn);}}
+    if(_pannProv){/* rivestimento del muro sotto la fascia LED: un piano per tribuna, due dove si apre il tunnel; la trama va a metri (un pannello = 2 u) */
+      const _bw=standW+2,_tr=_v411?[-1,1].map(sd=>[(_bw-_v411.w)/2,sd*(_v411.w/2+(_bw-_v411.w)/4)]):[[_bw,0]];
+      _tr.forEach(([w,xc])=>{const gm=new THREE.PlaneGeometry(w,1.95),uv=gm.attributes.uv;for(let i=0;i<uv.count;i++)uv.setX(i,uv.getX(i)*Math.round(w/8));
+        const m=new THREE.Mesh(gm,_pannProv);m.position.set(xc,0.975,-(standD+3)/2-0.06);m.rotation.y=Math.PI;m.receiveShadow=true;m.name='pannelli-provino';g.add(m);});}
     // Roof: PENSILINA arretrata sopra il fondo dell'anello alto — il vecchio sbalzo in avanti, visto
     // dalla camera broadcast alta, COPRIVA l'anello inferiore (banda opaca al posto dei tifosi)
     if(cx===0){const _lv=opts.lvl!=null?opts.lvl:_lvl437,D=standD,H=standH,tre=_nt>=3,rt=tre?H*1.34+2.4:H+1.8,zb=D*(tre?0.52:_lv<=0?0.34:0.36),dp=_lv<=0?D*0.20:D*(_lv>=3?0.62:_lv>=2?0.52:0.40);
@@ -4456,7 +4565,7 @@ function* buildStadiumG3588(scene,homeHex,awayHex,stadCfg={prestige:65,style:0})
     let nM=0,tri=0,nT=0;scene.traverse(o=>{if(o.isMesh&&o.geometry){nM++;if(o.userData&&o.userData.t1048)nT++;const g=o.geometry,c=((g.index?g.index.count:(g.attributes.position?g.attributes.position.count:0))/3);tri+=o.isInstancedMesh?c*o.count:c;}});
     const w=(window.__CPM_STADI246=window.__CPM_STADI246||{});w.kind=K46;w.tpl=(T&&T.template)||null;w.cap=_capB;w.crown=_crown46;w.meshes=nM;w.tun1086=nT;w.tri=Math.round(tri);w.light=lightColor;}}catch(_e){}
   yield;/*3588*/let _folla129=null;
-  yield;/*3588*/if(_F129&&_f129Planes.length){try{_folla129=buildFolla129(scene,_f129Planes,{lontani2559:(typeof stadCfg==='object'&&stadCfg&&stadCfg.lontani2559)||0,raccolta2560:(typeof stadCfg==='object'&&stadCfg&&stadCfg.raccolta2560)||0,escludi860:(typeof stadCfg==='object'&&stadCfg.padre860&&_vip860)?_vip860:null,/* [giro 860] i posti davanti al padre restano liberi */dens:_F129.dens,forma:_F129.forma,isMobile:isMob,meteo:crowd.meteo23||"",capacity:_capB||null,tifi2704:_tifi2704,fill:crowd.fill,awayFill:crowd.awayFill,tamburi:quanti2675(crowd),sciarpate:11/* [giro 1731] gruppi per curva a piena intensita' */});}
+  yield;/*3588*/if(_F129&&_f129Planes.length){try{_folla129=buildFolla129(scene,_f129Planes,{prato3773:(typeof stadCfg==='object'&&stadCfg&&stadCfg.prato3773)||null,lontani2559:(typeof stadCfg==='object'&&stadCfg&&stadCfg.lontani2559)||0,raccolta2560:(typeof stadCfg==='object'&&stadCfg&&stadCfg.raccolta2560)||0,escludi860:(typeof stadCfg==='object'&&stadCfg.padre860&&_vip860)?_vip860:null,/* [giro 860] i posti davanti al padre restano liberi */dens:_F129.dens,forma:_F129.forma,isMobile:isMob,meteo:crowd.meteo23||"",capacity:_capB||null,tifi2704:_tifi2704,fill:crowd.fill,awayFill:crowd.awayFill,tamburi:quanti2675(crowd),sciarpate:11/* [giro 1731] gruppi per curva a piena intensita' */});}
     catch(e){try{if(typeof window!=='undefined')window.__CPM_FOLLA129_ERR=String(e&&e.message||e);}catch(_e){}}}
   return {sud458:(_sudStand&&_sudStand.g)||null,/* [giro 458] la Curva Sud costruita: il maxischermo si misura sulla sua sagoma vera */stands127:[_ovStand.g,_esStand.g,_sudStand.g,_nordStand.g].filter(Boolean),folla129:_folla129,homeMats,awayMats,goalNet:awayGoalNet,reti1701:_reti1701,crowdAnims,frontRows,idleMs,burstMs,curve:_curveGeo,endH,lvl:_lvl437,kind:K46,tunnel:_tun46info,vip860:_vip860};// materiali per il goal pulse · redraw animati · prime file 3D (LOD1) · geometria curve per il tifo · [7.455.0] +endH/lvl: l'altezza REALE della tribuna di fondo e il livello architettonico, perche' il maxischermo si appoggi a cio' che c'e' davvero dietro invece che a una quota fissa
 }

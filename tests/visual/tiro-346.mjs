@@ -31,7 +31,7 @@ const fail = [], riep = {};
 const srv = await startServer(), port = srv.address().port, b = await launchBrowser();
 async function giro(casi, rosso) { const out = new Array(casi.length); let nx = 0;
   await Promise.all(Array.from({ length: Math.min(PAR, casi.length) }, async () => { while (nx < casi.length) { const i = nx++; out[i] = await caso(b, port, casi[i], rosso, true); console.log(riga(out[i]) + (out[i].err ? '' : ` · bersaglio x ${out[i].tx} · raccoglitore ${out[i].col ? 'sì' : 'no'} · fine a ${out[i].fine ? out[i].fine.dEroe : '?'} u dall'eroe`)); } })); return out; }
-const giud = o => !o.err && o.out && o.fineOk && o.pa && o.pa.length >= 5 && o.S && o.S.length >= 5;
+const giud = o => !o.err && (o.messo || o.id.includes('libero')) && o.out && o.fineOk && o.pa && o.pa.length >= 5 && o.S && o.S.length >= 5;
 const legno = o => giud(o) && o.pa.some(r => r.pt === 'post_rebound');
 if (!SOLO || SOLO === 'A') { console.log(`\n── A · VERDE · ${LEGNO.length} tiri sul legno + ${ALTRI.length} non sul legno`);
   const R = await giro(LEGNO, ''), ng = R.filter(o => !legno(o)), ok = R.filter(legno);

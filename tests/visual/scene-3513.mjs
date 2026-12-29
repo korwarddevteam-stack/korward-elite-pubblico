@@ -19,7 +19,7 @@ async function braccio(rosso) {
   const suona = async (p, nome, codice, ms) => aMp3(await registra(p, codice, ms, { pulisci: false }), path.join(TMP, `${nome}-${n0}.mp3`));
   const lavori = [
     ...[AMB.slice(0, 5), AMB.slice(5)].map((L, q) => async () => { const { b, p } = await apri();
-      await p.evaluate(() => { AudioMgr.scene('home'); AudioMgr.setOn('music', false); });
+      await p.evaluate(() => { AudioMgr.scene('loading')/* [giro 3585] nel menu ora si sente solo la musica */; AudioMgr.setOn('music', false); });
       for (const k of L) { const v = loud(await suona(p, 'amb-' + k, `AudioMgr.ambiente('${k}',true)`, 4500), { salta: 1.8 }).m_mediana;
         const a = await p.evaluate(k => __CPM_REGIA3493().amb.vivi.includes(k), k); await p.evaluate(k => AudioMgr.ambiente(k, false), k); await sleep(2200); R.amb[k] = { db: v, vivo: a, chiuso: await p.evaluate(() => !__CPM_REGIA3493().amb.aperti.length) }; }
       if (q) { await p.evaluate(() => AudioMgr.setOn('music', true)); for (const k of TEMI) { await p.evaluate(k => AudioMgr.tema(k, true), k); await p.waitForFunction(() => __CPM_TEMA2696().suona, null, { timeout: rosso ? 2000 : 15000 }).catch(() => {});

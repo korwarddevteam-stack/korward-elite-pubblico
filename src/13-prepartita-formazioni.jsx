@@ -642,7 +642,7 @@ function MatchdayCard({homeTeam,awayTeam,stadium,stadiumKind=null,attendance,lea
      gerarchia: Formazioni primario, poi secondari. Via la banda-bandiera a tutta larghezza e i box con
      gradiente. Rosso __CPM_NO_PREMATCH23: la schermata di prima. */
   if(trial2653&&typeof _g3000==="function"&&_g3000(3001)){const n=(arguments[0]&&arguments[0].provino3001)||0;/* [giro 3001] la vigilia di un provino, a tutto schermo */
-    return <Vigilia3001 n={n} casa={homeTeam||{}} ospite={awayTeam||{}} stadio={stadium} cielo={weather.replace(/^[^A-Za-zÀ-ú]+/,"")} ora={time} testi={_T917} onGioca={onContinue} onSolo={onSolo243} onStudia={(scoutReport||scoutLoading)&&n>0?onShowScout:null} guardia={_ferma2985}/>;}
+    return <Vigilia3001 torneo={arguments[0].torneo3770||null} n={n} casa={homeTeam||{}} ospite={awayTeam||{}} stadio={stadium} cielo={weather.replace(/^[^A-Za-zÀ-ú]+/,"")} ora={time} testi={_T917} onGioca={onContinue} onSolo={onSolo243} onStudia={(scoutReport||scoutLoading)&&n>0?onShowScout:null} guardia={_ferma2985}/>;}
   if(!(typeof window!=='undefined'&&window.__CPM_NO_PREMATCH23)){
     /* [giro 300 PO-565, scelta PO «Bordo d'accento»] il tasto dei salienti: fondo scuro come prima, bordo e titolo nel colore del club del giocatore (reso leggibile sul fondo del tasto con legCol944), icona ⚡; la nota resta dentro il tasto (giro 287). Rosso __CPM_NO_G300. */
     const _t300=(mySide==="away"?awayTeam:homeTeam)||{};const _c300=_g300()&&!_filo2940()?legCol944((typeof _t300.c==="string"&&_t300.c[0]==="#")?_t300.c:TH.primary,TINTE.tasto):null;
@@ -1005,7 +1005,7 @@ function JerseyIcon({color="#3b82f6",number,name,isPlayer=false,size=46,pattern=
         <rect x="14" y="46.6" width="24" height={_trim?"2.4":"2"} fill={_trim||detail} opacity={_trim?"0.95":"0.5"}/>
         {/* numero: ombra + testo */}
         <text x="26.5" y="37.4" textAnchor="middle" dominantBaseline="central" fill="rgba(0,0,0,0.30)" fontSize="16.5" fontWeight="900" fontFamily={_g110(24)?"'Barlow','Segoe UI',system-ui,Roboto,sans-serif":"Arial,Helvetica,sans-serif"}>{number}</text>
-        <text x="26" y="36.4" textAnchor="middle" dominantBaseline="central" fill={txtCol} fontSize="16.5" fontWeight="900" fontFamily={_g110(24)?"'Barlow','Segoe UI',system-ui,Roboto,sans-serif":"Arial,Helvetica,sans-serif"} letterSpacing="-0.6">{number}</text>
+        <text x="26" y="36.4" textAnchor="middle" dominantBaseline="central" fill={txtCol} {...(pat&&_g3758()?{stroke:light?"#ffffff":"#10141d",strokeWidth:4.4,strokeLinejoin:"round",style:{paintOrder:"stroke"}}:{})}/* [giro 3758] sulle maglie a strisce il numero bianco spariva nelle strisce chiare: ha un contorno scuro */ fontSize="16.5" fontWeight="900" fontFamily={_g110(24)?"'Barlow','Segoe UI',system-ui,Roboto,sans-serif":"Arial,Helvetica,sans-serif"} letterSpacing="-0.6">{number}</text>
       </svg>
       <div style={{fontSize:FS.caption,color:isPlayer?(labelW?"#fde68a":TH.goldText):"rgba(255,255,255,0.82)",fontWeight:isPlayer?800:600,textAlign:"center",width:labelW||(S+8),lineHeight:1.1,letterSpacing:"0.3px",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>
         {lastName}

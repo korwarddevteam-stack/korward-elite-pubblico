@@ -22,8 +22,8 @@ const foto = FOTO ? (async () => { const st = () => p.evaluate(() => { const P =
   for (const tt of [0.6, 1.2, 1.8, 2.4, 3.0]) { for (let k = 0; k < 600; k++) { const x = await st(); if (x && x.w > 0.3 && x.t >= tt) break; if (x && x.t > tt + 0.6) break; await sleep(40); } await p.screenshot({ path: `${FOTO}-t${String(tt).replace('.', '')}.png` }); } })() : null;
 const S = await p.evaluate(async () => { const P = window.__CPM_PRES142; const S = []; const t0 = performance.now(); let visto = false, fuori = false;
   while (performance.now() - t0 < 150000) { await new Promise(r => requestAnimationFrame(r)); const i = P.pi144; if (i == null || i < 0) continue; const m = P.men[i];
-    S.push({ t: P.t144, w: P.w144 || 0, ts: P.ts240 || 0, z: m.position.z, br: P.braccio(i), mn: P.mani240 ? P.mani240(i) : null });
-    const z = m.position.z; if (z > 6.5) visto = true; if (visto && z < 6.02 && (P.t144 || 0) > 3) { if (fuori) break; fuori = true; } if ((P.t144 || 0) > 16) break; }
+    S.push({ t: P.t144, w: P.w144 || 0, ts: P.ts240 || 0, z: m.position.z - (P.posto3773 ? P.posto3773(i) - 6 : 0), br: P.braccio(i), mn: P.mani240 ? P.mani240(i) : null });
+    const z = m.position.z - (P.posto3773 ? P.posto3773(i) - 6 : 0); if (z > 6.5) visto = true; if (visto && z < 6.02 && (P.t144 || 0) > 3) { if (fuori) break; fuori = true; } if ((P.t144 || 0) > 16) break; }
   return S; });
 if (foto) await foto;
 await b.close(); srv.close();

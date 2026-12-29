@@ -14,9 +14,10 @@ const CLUB = { id: 'prova1029', n: 'Atletico Valdora', a: 'ATV', c: '#8a1c2b', c
 const srv = await startServer(); const url = `http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`; const b = await launchBrowser({ args: ['--js-flags=--expose-gc'] });
 function conta(png, x0, x1, y0, y1, f) { const { width: w, height: h, data: d } = png; let n = 0, t = 0; for (let y = Math.floor(h * y0); y < Math.floor(h * y1); y++) for (let x = Math.floor(w * x0); x < Math.floor(w * x1); x++) { const i = (y * w + x) * 4; if (f(d, i, w)) n++; t++; } return +(100 * n / t).toFixed(2); }
 const lum = (d, i) => 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
-async function braccio(rosso) {
+async function braccio(rosso, vecchia) {
   const ctx = await b.newContext({ viewport: { width: 384, height: 758 }, deviceScaleFactor: 1 }); const page = await ctx.newPage(); await installCdnRoutes(page);
   if (rosso) await page.addInitScript(() => { window.__CPM_NO_G1758 = 1; });
+  if (vecchia) await page.addInitScript(() => { window.__CPM_NO_G3773 = 1; });
   await page.addInitScript(() => { window.__CPM_T1758 = 0.95; window.__CPM_NO_G2449 = 1; /* la camera ravvicinata del giro 2449 lascia le fiamme fuori dal quadro della fila: qui si giudicano le fiamme */ window.__CPM_TEMA2559 = 'fuochi'; /* [giro 2559] cannoni e fasci solo nella festa dei fuochi di un club grande */ });
   const pe = []; page.on('pageerror', e => pe.push(String(e.message).slice(0, 160)));
   await page.goto(url, { waitUntil: 'load', timeout: 120000 });
@@ -38,7 +39,10 @@ async function braccio(rosso) {
 }
 let ok = true; const no = m => { ok = false; console.log('✗ ' + m); };
 try {
-  const V = await braccio(false), Rr = await braccio(true); const V2 = await braccio(false), R2 = await braccio(true); V.fps = Math.max(V.fps, V2.fps); Rr.fps = Math.max(Rr.fps, R2.fps);
+  const V = await braccio(false), Rr = await braccio(true); const V2 = await braccio(false), R2 = await braccio(true); V.fps = Math.max(V.fps, V2.fps);
+  /* [giro 3773] le chiamate di disegno si contano con l'inquadratura del giro 1758: quella nuova ha in quadro la squadra (4 corpi x 8 pezzi) e piu' tribuna, e il conto direbbe quello, non gli arredi.
+     Limite invariato; il costo della scena nuova lo giudicano presentazione-3773 e presentazione-2559, i fotogrammi al secondo qui sotto */
+  const V3 = await braccio(false, true); Rr.fps = Math.max(Rr.fps, R2.fps);
   if (V.pe.length || Rr.pe.length) no('errori di pagina: ' + (V.pe[0] || Rr.pe[0]));
   const A = V.arredi || {}; if (!(A.passerella && A.lampadine > 40 && A.cannoni === 9 && A.fasci === 22 && A.nuvole && A.luna)) no(`A verde: ${JSON.stringify(V.arredi)}`); else console.log('A ' + JSON.stringify(A));
   if (Rr.arredi) no(`A rosso: ${JSON.stringify(Rr.arredi)} (atteso assente)`);
@@ -46,11 +50,11 @@ try {
   if (!(V.club > 40 && Rr.club < 5 && Rr.erba > 60)) no(`B passerella: verde ${V.club}% rosso ${Rr.club}% (erba ${Rr.erba}%)`);
   if (!(V.fasci > 1.5 && V.fasci > 3 * Rr.fasci + 1)/* 2559: nella fascia alta entra anche il bordo della copertura, uguale nei due bracci */) no(`B fasci: verde ${V.fasci}% rosso ${Rr.fasci}%`);
   console.log(`B fiamme ${V.fiamme} vs ${Rr.fiamme}% · passerella ${V.club} vs ${Rr.club}% · fasci ${V.fasci} vs ${Rr.fasci}%`);
-  if (!(V.calls <= Rr.calls + 9 /* 2559: +2, il costo intero lo giudica presentazione-2559 */)) no(`D chiamate di disegno: verde ${V.calls} > rosso ${Rr.calls}`);
+  if (!(V3.calls <= Rr.calls + 9 /* 2559: +2, il costo intero lo giudica presentazione-2559 */)) no(`D chiamate di disegno: verde ${V3.calls} > rosso ${Rr.calls}`);
   if (!(V.fps >= 0.85 * Rr.fps)) no(`D fotogrammi: verde ${V.fps} < 0,85 x rosso ${Rr.fps}`);/* coordinatore 21/12 16:44: costo di ogni scena sotto il 15% */
   if (V.heapMB != null && Rr.heapMB != null && V.heapMB > Rr.heapMB + 15) no(`D heap dopo la raccolta: verde ${V.heapMB} MB > rosso ${Rr.heapMB} + 15`);
   if (!(V.mpx <= Rr.mpx + 1.5)) no(`D texture: verde ${V.mpx} Mpx > rosso ${Rr.mpx} + 1,5`);
-  console.log(`D costo: chiamate ${V.calls} vs ${Rr.calls} · fotogrammi/s ${V.fps} vs ${Rr.fps} · texture ${V.mpx} vs ${Rr.mpx} Mpx · heap ${V.heapMB} vs ${Rr.heapMB} MB`);
+  console.log(`D costo: chiamate ${V3.calls} (scena nuova ${V.calls}) vs ${Rr.calls} · fotogrammi/s ${V.fps} vs ${Rr.fps} · texture ${V.mpx} vs ${Rr.mpx} Mpx · heap ${V.heapMB} vs ${Rr.heapMB} MB`);
 } catch (e) { no('ERRORE ' + e.message); }
 await b.close(); srv.close();
 console.log(ok ? 'presentazione-1758: VERDE' : 'presentazione-1758: ROSSO'); process.exit(ok ? 0 : 1);
