@@ -42,7 +42,18 @@ Percorso vero, tocchi veri, niente provocato (Home, pre-partita, formazioni, spo
 
 Spogliatoio a x8, dal tocco a quando si vede: 8,5 -> 2,8 s (una prova sola).
 
+## Derby, finale ed esordio (percorsi veri, processore x8 dal pre-partita, due prove insieme, rete 3623 spenta)
+Lo spogliatoio stava preparando i corpi al disegno di servizio in tutte le prove a x8.
+
+| percorso | senza correzione | con la correzione |
+|---|---|---|
+| derby in casa | partita coperta | libera |
+| finale di Coppa | partita coperta (a x4 una prova passata per poco) | libera |
+| esordio | partita coperta | libera |
+| derby in trasferta | non provato | libera |
+
+Dal tocco allo spogliatoio visibile: derby 10,4 -> 3,3 s, finale 33 -> 1,5 s, esordio 31 -> 12 s. I 12 s dell'esordio sono il banco carico (due prove insieme a x8): da solo a x4 0,6 · 0,9 · 3,7 s (l'ultima leggendo 3 s per schermata). Nessun'altra correzione necessaria. Salvataggi ricavati da quelli di prova (derby: avversario scambiato; esordio: partite giocate azzerate).
+
 ## Cosa non e' provato
 - Sul telefono di Antonio non c'e' una registrazione: che sia questa la causa e' una deduzione da codice, foto e percorso rifatto sul banco.
-- Derby, finali e debutto: stesso codice, percorso non giocato.
 - Le reti 3623, 3707 e 3709 restano come seconda difesa.
