@@ -6388,7 +6388,12 @@ function ThreeMatchView(props){
        circa 0,15 s; la posa d'arrivo e i tempi non cambiano. Le gambe solo fuori dai gesti (il calcio resta quello della clip), mai i portieri. Il testimone
        window.__CPM_G2316 conta gli interventi. Lo scarto si toglie in testa al fotogramma dopo, come vuole l'invariante 256. */
     const _OS2316=/^(spine_0[123]|neck_01|head|clavicle_[lr]|upperarm_[lr]|lowerarm_[lr]|hand_[lr]|upperarm_twist_01_[lr]|lowerarm_twist_01_[lr]|pelvis|thigh_[lr]|calf_[lr]|foot_[lr])$/,_q2316=new THREE.Quaternion(),_id2316=new THREE.Quaternion();
-    const _togli2316=av=>{const L=av._l2316;if(!L||!L.attivo||L.v!==av.visualRoot)return;for(const o of L.o){const b=o.b;if(o.g){const u=b.userData;if(u.q469o&&b.quaternion.equals(u.q469o))b.quaternion.copy(u.q469i);}if(o.s&&b.quaternion.equals(o.out))b.quaternion.copy(o.raw);}};
+    const _togli2316=av=>{const L=av._l2316;if(L&&L.b50){if(L.b50.position.y===L.y50)L.b50.position.y=L.r50;L.b50=null;}if(!L||!L.attivo||L.v!==av.visualRoot)return;for(const o of L.o){const b=o.b;if(o.g){const u=b.userData;if(u.q469o&&b.quaternion.equals(u.q469o))b.quaternion.copy(u.q469i);}if(o.s&&b.quaternion.equals(o.out))b.quaternion.copy(o.raw);}};
+    const _v3750=new THREE.Vector3(),_basso3750=(G,k,cav)=>{let m=Infinity;for(const c of G)for(let n=cav?4:c.length;n>=4;n--){/* 5 = punta, 4 = caviglia; le quote sono nello spazio del padre del bacino */
+        _v3750.set(0,0,0);for(let i=n-1;i>=0;i--){const o=c[i];if(i<n-1)_v3750.applyQuaternion(k==='q'?o.b.quaternion:o[k]);if(i)_v3750.add(o.b.position);}const y=_v3750.y-(n===4?3:0);if(y<m)m=y;}return m;};
+    const _bacino3750=(av,L,gesto,k)=>{if(L.g50===undefined){const P=n=>L.o.find(o=>o.b.name===n),pe=P('pelvis');L.g50=null;const G=['l','r'].map(s=>{const f=P('foot_'+s),b=f&&f.b.children.find(c=>c.isBone&&/^ball/.test(c.name));return [pe,P('thigh_'+s),P('calf_'+s),f,b&&{b,raw:_id2316,out:_id2316}];});if(G.every(c=>c.every(Boolean)))L.g50=G;L.f50=0;}
+      const G=L.g50;if(!G)return;let d=0;if(gesto)d=L.f50*k;else if(G.some(c=>c.some(o=>o.s))){d=_basso3750(G,'raw')-_basso3750(G,'out');if(av._p469&&av._p469.w>0&&d>0)d=(d+Math.min(d,_basso3750(G,'raw',1)-_basso3750(G,'out',1)))/2;/* coi piedi piantati la regola dei passi raddrizza il piede: la punta conta per meta' */d=Math.max(-28,Math.min(28,d));}
+      L.f50=d;if(Math.abs(d)<0.02){L.f50=0;return;}const b=G[0][0].b;L.r50=b.position.y;b.position.y+=d;L.y50=b.position.y;L.b50=b;};
     const _liscio2316=(av,dt)=>{const ph=propsRef.current&&propsRef.current.matchPhase,L0=av._l2316;
       if(av._isGk||av._carta9||!ph||ph.slice(0,3)!=='hl_'||ceremonyT>=0||dt>0.06||!(dt>0)||(typeof window!=='undefined'&&window.__CPM_NO_G2316)){if(L0)L0.attivo=false;return;}
       const v=av.visualRoot,p=av.root.position;let L=L0;if(!L||L.v!==v){L=av._l2316={v,attivo:false,o:[],x:0,z:0};v.traverse(b=>{if(b.isBone&&_OS2316.test(b.name)&&!L.o.some(o=>o.b.name===b.name))L.o.push({b,g:/^(pelvis|thigh|calf|foot)/.test(b.name),pie:/^foot/.test(b.name),s:false,vel:0,raw:b.quaternion.clone(),out:b.quaternion.clone(),d:new THREE.Quaternion()});});}
@@ -6409,7 +6414,11 @@ function ThreeMatchView(props){
            tiro la posa salta di 41 gradi e continua a muoversi; lo scarto se ne toglieva quasi meta' a ogni fotogramma NELLO STESSO VERSO e il polpaccio girava di 32-40 gradi in 33 ms coi vicini a
            13-17. Ora, finche' c'e' scarto e fuori dai gesti, il giro disegnato cresce al massimo di 1,6 volte per fotogramma: quello che manca resta nello scarto. */
         if(o.g&&o.s&&!gesto&&on3650){const a=q.angleTo(o.out),c=((o.uv||0)*1.6+0.07)*passo;if(a>c&&a>0.2*passo){_q2316.copy(o.out).normalize().slerp(q.normalize(),c/a);q.copy(_q2316);o.d.copy(q).multiply(_q2316.copy(o.raw).normalize().invert());}}
-        o.uv=q.angleTo(o.out)/passo;o.out.copy(q);}};
+        o.uv=q.angleTo(o.out)/passo;o.out.copy(q);}
+      /* [giro 3750 · PO-3977, rosso __CPM_NO_G3750, guardiano volano-366] IL BACINO ACCOMPAGNA LE GAMBE. MISURATO (gi67/93/16, difensori che si mettono in guardia dalla corsa, 30 fps): le gambe
+         si piegano in circa mezzo secondo per la regola qui sopra, ma l'altezza del bacino della posa accovacciata arrivava intera nel primo fotogramma: piedi fino a 0,28 u sotto l'erba. Ora
+         il bacino si sposta di quanto le gambe ammorbidite portano il piede piu' basso lontano dalla quota che la posa gli da', in giu' e in su (chi si rialza non resta sospeso). */
+      if(!(typeof window!=='undefined'&&window.__CPM_NO_G3750))_bacino3750(av,L,gesto,k);};
     /* [giro 3044 · PO-3271] L'ANIMAZIONE DEI CORPI CALCOLA SOLO CIO' CHE SI MUOVE (Antonio 26/12: «spingi sulle ottimizzazioni»).
        Misurato sui corpi in campo (25 mixer, 3-4 clip accese ciascuno, 225 tracce per clip): le 75 tracce di scala e 74 delle 75 di posizione
        valgono sempre quanto l'osso ha gia' a riposo (scarto massimo 0,002 centimetri), ma il mixer le interpolava, le mescolava e le confrontava a

@@ -1715,3 +1715,12 @@ Misura dopo: porta intera in tutte le scene di tiro del guardiano, pallone dentr
 - **Guardiano** `npm run cross-respinto-3749` (tre semi, verde e rosso, 83 s).
 - **Vicini verdi:** intercetto-quadro-3734, recupero-pallone-3640, intercetto-porta-2970, passaggio-lungo-3168, recupero-dietro-3158, finale-gira-2972, vinto-quadro-3421.
 - **Non girati:** gate completo, partita-vera, telefono.
+
+## Giro 3750 · PO-3977 — I difensori in guardia non affondano più nel prato
+
+- **Difetto.** Trovato riparando `volano-366`: quando un difensore passa dalla corsa alla guardia, le gambe si piegano in circa mezzo secondo (regola del 2316) ma il bacino scendeva tutto nel primo fotogramma. Piedi fino a 0,28 u sotto l'erba, 42% delle letture oltre 0,08.
+- **Correzione** (src/12, `_bacino3750` in coda a `_liscio2316`; rosso `__CPM_NO_G3750`). Il bacino si sposta di quanto le gambe ammorbidite portano il piede più basso lontano dalla quota della posa, in giù e in su.
+- **Misure** (seme 61, cinque scene, posa piena): suola da −0,279…0,018 a −0,065…0,082 u. **Resta:** durante il passaggio fra le due pose qualche lettura arriva ancora a −0,14 per pochi fotogrammi.
+- **Guardiano** `npm run volano-366` riscritto a passo fisso: 42 s invece di circa 235; verde, rosso 366 (0,188) e rosso 3750 tutti riconosciuti. La tolleranza passa da 0,06 (sei letture a orologio per scena) a 0,10 u, ma ora vale a ogni fotogramma e anche verso il basso.
+- **Vicini verdi:** 20 su gambe, piedi e difensori (`guardia-1683` dura 192 s).
+- **Non girati:** gate completo, partita-vera, telefono.
