@@ -35,8 +35,8 @@ Percorso vero, tocchi veri, niente provocato (Home, pre-partita, formazioni, spo
 | processore | correzione | spogliatoio in preparazione al disegno di servizio | partita coperta |
 |---|---|---|---|
 | pieno | spenta | no (parte 1 s dopo) | no |
-| x4 | spenta | si' | **si'**, fino all'ingresso in campo |
-| x8 | spenta | si' | **si'**, fino allo smontaggio |
+| x4 | spenta | si' | **si'**, ancora coperta a partita cominciata (fine della prova) |
+| x8 | spenta | si' | **si'**, per 56 s, fino a dopo l'ingresso (campo rimontato) |
 | x4 | accesa | no | no |
 | x8 | accesa | si' | no |
 
