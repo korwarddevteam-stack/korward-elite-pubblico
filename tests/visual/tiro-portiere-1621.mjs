@@ -17,16 +17,21 @@ const TETTO = d => Math.min(4.0, Math.max(1.5, 1.0 + 0.10 * d)), SOLO = process.
 const srv = await startServer(), port = srv.address().port, lavori = [], motivi = []; let nx = 0, larghi = 0;
 for (const br of ['verde', 'rosso']) if (!SOLO || SOLO === br) for (const s of SCENE) lavori.push([br, ...s]);
 if (SOLO !== 'rosso') lavori.push(['verde', ...SOGLIA]); if (SOLO !== 'verde') lavori.push(['rosso3590', ...SOGLIA]);
+if (process.env.CPM_FAM) lavori.splice(0, 99, ...lavori.filter(l => l[3] === process.env.CPM_FAM));
 await Promise.all([0, 1, 2].map(async () => { while (nx < lavori.length) {
   const [br, gi, ai, fam, gk] = lavori[nx++]; const op = { tempoScena: true, prima: 0.3, giri: 4, fedele: true, gk1621: gk, no1621: br === 'rosso', no3590: br !== 'verde', no3566: br === 'rosso', no3512: true, no628: true, foto: process.env.CPM_FOTO ? `${process.env.CPM_FOTO}/1621-${fam}-${br}.png` : null };
   let o = await tiro(null, port, { gi, ai, fam }, op); if (o.skip && /^errore/.test(o.skip)) o = await tiro(null, port, { gi, ai, fam }, op);
   const m = misura(o), chi = `${br} gi${gi} ${fam}`;
   if (m.nonGiud || m.nonLinea) { motivi.push(`${chi}: non giudicato (${m.nonGiud || 'non arriva alla linea'})`); console.log(`  [${chi}] non giudicato ${m.nonGiud || ''}`); continue; }
   const T = (o.R || []).filter(r => r.at && r.aT >= 0 && r.gx != null && r.by < 2), corpo = T.length ? Math.min(...T.map(r => Math.hypot(r.bx - r.gx, r.bz - r.gz))) : null;
+  /* [giro 3592] il passo verso il pallone si misura per quello che e': quanto il corpo si e' spostato di lato verso la strada del pallone, dal calcio a quando gli passa accanto. La distanza da sola
+     dipendeva anche da quanto il pallone gli passava gia' vicino al calcio (GitHub: 0,90 u senza nessun passo). */
+  const vic = T.length ? T.reduce((a, r) => Math.hypot(r.bx - r.gx, r.bz - r.gz) < Math.hypot(a.bx - a.gx, a.bz - a.gz) ? r : a) : null, passo = vic ? +((vic.gz - T[0].gz) * Math.sign(vic.bz - vic.gz)).toFixed(3) : null;
+  if (/soglia/.test(fam)) console.log(`  [${chi}] passo di lato verso il pallone ${passo} u · traccia ${T.slice(0, 6).map(r => [r.aT, r.bx, r.bz, r.gx, r.gz].join(',')).join(' | ')}`);
   console.log(`  [${chi}] pallone ${m.kx};${m.kz} · da ${m.dist} m · esce a ${m.lato} m dal palo (tetto ${TETTO(m.dist).toFixed(2)}) · dal portiere almeno ${corpo == null ? '—' : corpo.toFixed(2)} u · bersaglio ${JSON.stringify(o.w367)} · portiere ${JSON.stringify(o.arm229 || null)}`);
   const largo = m.lato > TETTO(m.dist) + 0.35;
-  if (br === 'rosso3590') { if (!(corpo != null && corpo < 0.9)) motivi.push(`${chi}: il difetto non si vede (${corpo} u, servono meno di 0,9)`); continue; }
-  if (fam === 'pallonetto-soglia' && !(corpo >= 0.93)) motivi.push(`${chi}: il portiere fa un passo verso il pallone (${corpo} u, servono 0,93)`);
+  if (br === 'rosso3590') { if (!(passo != null && passo >= 0.1)) motivi.push(`${chi}: il difetto non si vede (passo ${passo} u, servono 0,1)`); continue; }
+  if (fam === 'pallonetto-soglia' && !(passo != null && passo <= 0.05)) motivi.push(`${chi}: il portiere fa un passo verso il pallone (${passo} u, al massimo 0,05)`);
   if (br === 'rosso') { if (largo || (corpo != null && corpo < 0.8)) larghi++; continue; }
   if (largo) motivi.push(`${chi}: esce a ${m.lato} m dal palo da ${m.dist} m`);
   if (m.inRete || m.tipi.join() !== 'wide') motivi.push(`${chi}: l'esito cambia (${m.tipi.join('/')})`);

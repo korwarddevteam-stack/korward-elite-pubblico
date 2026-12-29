@@ -69,3 +69,4 @@ Rifatte e verdi senza cambiare niente: terra-2407, calcio-serie-1767, parata-cro
 ## Giro 3592 (PO-3819): «Legno!» solo quando il pallone ha preso il legno (rosso __CPM_NO_G3592)
 - Visto nei filmati: rigore calciato alto col titolo «Legno!» sopra «Alta! La potenza c'era, la mira no», e rigore sul palo col titolo «Fallito» sopra «Sul legno! Il portiere era battuto». Causa: il titolo guardava se `woodwork` era pieno, ma quel campo porta anche «alto» e resta vuoto quando la frase non nomina palo o traversa. Guardiano `tabellone-piazzato-3301`, parte «titoli».
 - Filmati anche 4 punizioni (due gol, una parata, un palo) e altri 3 rigori: nessun altro difetto visibile.
+- `tiro-portiere-1621`: la scena «soglia» misurava la distanza, che dipende anche da quanto il pallone passa gia' vicino al calcio (GitHub 0,90 u contro 0,93 richiesti). Ora misura il passo di lato del portiere dal calcio al passaggio: 0 u col verde, 0,18 u col rosso (soglie 0,05 e 0,1).

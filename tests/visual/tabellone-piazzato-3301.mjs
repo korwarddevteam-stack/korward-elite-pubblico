@@ -21,8 +21,8 @@ const una = async br => { const casi = br === 'verde' ? CASI : CASI.filter(c => 
   const M = R.map(misura), ok = M.every((r, i) => br === 'verde' ? giusto(casi[i][1], r) : !!r && r.rete != null && r.punto != null && r.punto < r.rete - 0.1);
   casi.forEach(([g, s], i) => console.log(`  ${br} gi${g} ${s}: ${JSON.stringify(M[i]) || 'non giudicato'}`)); console.log(`${br.toUpperCase()} ${ok ? 'ok' : 'KO'}`); return ok; };
 const titoli = async br => { const T = await Promise.all(['pen_top:wide', 'pen_precise:post'].map(async sp => { const F = await film('5', sp, br === 'rosso' ? '__CPM_NO_G3592' : '', '11'); return (F.filter(f => f.tit && f.tab.esito).pop() || {}).tit || ''; }));
-  const legno = T.map(t => /Legno!/i.test(t)), righe = /Alta!/i.test(T[0]) && /Sul legno!/i.test(T[1]), ok = righe && (br === 'verde' ? !legno[0] && legno[1] : legno[0] && !legno[1]);
-  console.log(`  ${br} titoli: «${T[0].slice(0, 90)}» · «${T[1].slice(0, 90)}» ${righe ? ok ? 'ok' : 'KO' : 'non giudicato'}`); return ok; };
+  const legno = T.map(t => /^\s*Legno!/i.test(t)), righe = /Alta!/i.test(T[0]) && /Sul legno!/i.test(T[1]), ok = righe && (br === 'verde' ? !legno[0] && legno[1] : legno[0] && !legno[1]);
+  console.log(`  ${br} titoli: «${T[0].replace(/\s+/g, ' ').slice(0, 90)}» · «${T[1].replace(/\s+/g, ' ').slice(0, 90)}» ${righe ? ok ? 'ok' : 'KO' : 'non giudicato'}`); return ok; };
 const E = []; for (const br of (process.env.CPM_SOLO ? [process.env.CPM_SOLO] : ['verde', 'rosso'])) E.push(await titoli(br));
 for (const br of (process.env.CPM_SOLO ? [process.env.CPM_SOLO] : ['verde', 'rosso'])) E.push(await una(br)); const ko = !E.every(Boolean);
 console.log(ko ? '❌ tabellone-piazzato-3301 ROSSO' : '✅ tabellone-piazzato-3301: punteggio ed esito aspettano il pallone'); process.exit(ko ? 1 : 0);
