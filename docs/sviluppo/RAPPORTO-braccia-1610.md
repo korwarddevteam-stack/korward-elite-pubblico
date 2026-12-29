@@ -1588,3 +1588,35 @@ Unione con la 803: rifatti tutti i controlli dei miei giri recenti, verdi; `drib
 - **Verdi:** scatti-2212, gambe-2208, gambe-scatto-2687, gambe-1821, gambe-festa-3471, passi-1718, piedi-a-terra-1716, giravolta-3558, un-nero-3642, scambio-quadro-3643, marcatore-nominato-3599. Partite vere semi 1 e 1015 guardate.
 - **Rossi già prima:** frenata-2210 (il braccio rosso trova 2 arresti, verde 0). passi-rasoterra-1568 «non giudicato» (meno di cinque passaggi corti), uguale sulla base.
 - **Non girati:** gate completo, partita-vera, prova sul telefono.
+
+## Giro 3680 · PO-3907 — I controlli che non vedevano più il loro difetto
+
+Solo prove automatiche: nessun file del gioco è cambiato. Otto controlli erano rossi, o verdi senza provare niente, perché le scene su cui guardavano erano cambiate.
+
+| Controllo | Cosa non andava | Adesso |
+|---|---|---|
+| frenata-2210 | il rosso non produceva più frenate secche | scene nuove; verde 0, rosso 4 frenate in 3 scene (tre volte su tre) |
+| passaggio-1893 | guardava passaggi falliti, dove nessun compagno passa più (0 su 96 azioni) | azioni riuscite 25, 94, 165: verde 3 su 3 col piede a 0,14 u al massimo, rosso 0 su 3 |
+| passi-rasoterra-1568 | «non giudicato», meno di 5 passaggi corti | 8 passaggi; girato a passo fisso (a orologio, col computer carico, ne vedeva 3 su 8); verde massimo 0,30 u, rosso 8 su 8 a 1,22 u |
+| area-1894 | spegneva il 3169 e trovava un tiro da 37 u che in partita non esiste | gioco com'è; verde 8,6 u in 3 scene, rosso 2 scene oltre 25 u |
+| ricevente-2532 | il solo 2532 spento non cambia più il ricevente (18 partite vere, nessuno diverso) | il rosso spegne anche la scelta del motore: il passaggio va a un altro |
+| cross-corsa-3203 | gi165 non separava | gi148 azione 0: 26,1 contro 14,4 u/s |
+| risultato-attesa-3572 | la striscia nuova scrive il possesso «54% – 46%», cercava «54% · 46%» | legge tutte e due le forme; verde e rosso giusti |
+| finta-resta-3298 | già riscritto col giro 3644 | verde tre volte su tre |
+
+Censimenti fatti per arrivarci: 119 assist riusciti sul banco; 12 partite vere intere con politica «assist» (24 gol: 23 partono da meno di 18 u, uno da 26,6 u).
+Falso allarme, da non inseguire di nuovo: sul banco con l'esito forzato su «riuscito» un assist che il motore ha deciso non riuscito diventa «occasione» (testo «mischia» o «il compagno non conclude», eroe fuori quadro nel «dai e vai»). In partita quell'esito non esiste: o è gol, o è «assist servito, parato».
+Limite: area-1894 dipende dalle scene giocate prima (14 e 15 aprono la lista); a scena fredda si conclude da 21-26 u.
+Aperto (giro 3681): festa-libera-3472 rosso circa una volta su quattro. È un difetto vero e raro: un compagno passa a 1,8 u dalla camera per 7 fotogrammi durante l'esultanza.
+
+## Giro 3681 · PO-3908 — Dopo il gol nessuno passa davanti alla camera fino alla fine della scena
+
+Trovato ripetendo festa-libera-3472, rosso circa una volta su tre: un compagno in corsa a 10 u/s tagliava l'immagine a 1,7-2,9 u dall'obiettivo (gi64, seme 52).
+
+Cause misurate: 1) la regola che tiene libera la camera (3472) si spegneva col salto dell'eroe (8,7 s), ma l'esito dura fino a 12 s; 2) per i compagni valeva solo fino a 3 u dall'eroe, cioè nell'ultimo metro quando la camera è vicina; 3) finita l'esultanza ripartiva il largo-eroe (3255, ramo 3648 dei colpi di testa), che spingeva via a 6 u/s i compagni appena abbracciati.
+
+Correzione (src/12, rosso `__CPM_NO_G3681`): la regola vale fino alla fine dell'esito e fino a 0,3 u dall'eroe quando il salto è finito; chi corre verso il quadro si scosta prima di entrarci (0,14 s di anticipo); finita l'esultanza (`_coda3681`) i compagni tornano al loro posto a 3,2 u/s e il largo-eroe non riparte.
+
+Misura: con la forma finale 25 passate su 26 a zero, una con un solo fotogramma; prima fino a 8 fotogrammi. Il controllo ora non conta chi sta sotto il quadro (camera a 4,6 u d'altezza) e stampa chi passa. Prima e dopo: festa-3681-prima-dopo.jpg.
+Riparato anche largo-eroe-3255 (il rosso spegne 3647 e 3402, che da soli tenevano i compagni a 0,88 u).
+Aperti: abbraccio-raccordo-2688 ha il braccio rosso cieco anche col 3681 spento (il verde è a zero); festa-882 supera 280 s e non è giudicata.
