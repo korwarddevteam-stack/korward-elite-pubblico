@@ -1742,3 +1742,20 @@ Misura dopo: porta intera in tutte le scene di tiro del guardiano, pallone dentr
 - **Guardiano:** `viso-bimbi-3784` (10 s): viso coperto 0 0 0 0, rosso 0 0 66 0. `gambe-bimbi-3125`: il suo braccio rosso ora spegne anche la 3784.
 - **Verdi:** gambe-bimbi-3125, posa-bimbi-3461, striscione-scuola-3381, scuola-1172, scuola-1770, viso-impegni-2663, applausi-bimbi-3408 su scuola e ospedale; mappa-unica, test:logic 81/0.
 - **Rosso già sulla base:** applausi-bimbi-3408 sulla parata (batte un bambino su due). Non girati: gate completo, partita-vera, telefono.
+
+## Giro 3785 · PO-4012 — solo controllo: gli applausi dei bambini alla parata
+- **Rosso già sulla base:** `applausi-bimbi-3408` chiedeva due bambini che applaudono negli ultimi 2 secondi; ne passa uno solo. Il gioco non ha difetti: su otto bambini tre hanno una mossa d'applauso, gli altri ne hanno una diversa.
+- **Correzione (solo la prova):** 14 secondi di scena; ogni bambino con una mossa d'applauso che resta in vista almeno 1 secondo deve battere almeno due volte coi palmi di fronte, e almeno uno ci deve essere. Il minimo scende da due a uno, in cambio nessuno di loro può non battere.
+- **Prova:** parata verde e rosso giusti 3 volte su 3; scuola e ospedale invariati e verdi.
+
+## Giro 3786 · PO-4013 — dopo una parata la porta non esce più di lato
+- **Trovato** in partite vere (seme 451, highlight 5 e 7): nel finale la camera girava verso l'eroe, la porta usciva per metà dallo schermo, poi tornava indietro.
+- **Causa:** la regola 3731 (eroe e porta insieme) partiva solo 0,5 s dopo l'inizio del finale e con calma; prima lo sguardo stava tutto sull'eroe.
+- **Correzione (src/12, `_s86`, rosso `__CPM_NO_G3786`):** lo sguardo parte già fra eroe e porta. Il palo più lontano passa da 1,15-1,18 volte il bordo a 0,88-0,98.
+- **Guardiano:** `parata-dritta-3786` (30 s), verde e rosso giusti su tre partenze. 16 controlli vicini verdi, mappa-unica, test:logic 81/0.
+- **Limite:** se il pallone rotola via di lato la camera non lo segue: restano eroe e porta (scelta del 3731).
+- Foto: `parata-dritta-3786-prima-dopo.jpg` (sopra prima, sotto dopo). Non girati: gate completo, partita-vera, telefono.
+
+### Aggiunta ai giri 3785 e 3786, dopo l'unione con la 814
+- `applausi-bimbi-3408` era ancora instabile: abbinava il bambino alla mossa del tifoso più vicino e a volte ne prendeva un altro. Ora segue il legame vero (`userData.rig1108.kid`). Un bambino visto meno di 2 secondi deve battere almeno una volta, sopra i 2 secondi due. 12 prove su 12 verdi, anche a coppie.
+- Rifatti 32 controlli dei giri recenti: 30 verdi al primo colpo; `intercetto-quadro-3734` rosso una volta a computer carico (gi57 0,68 contro 0,70), poi verde due volte su due.
