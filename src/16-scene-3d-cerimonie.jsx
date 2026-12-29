@@ -7748,7 +7748,8 @@ function _segna3707(r){try{const R=r.render;r.__ult3707=0;r.__nato3707=performan
   _R3707.add(r);if(!_giro3707)_giro3707=setInterval(_guarda3707,1000);}catch(_e){}}
 let _giro3707=0;
 function _tasto3707(cv){/* solo dentro lo strato a tutto schermo della scena (il primo antenato fisso): mai un tasto della Home o del menu */let x=cv.parentElement;for(let k=0;x&&x!==document.body&&k<20;k++,x=x.parentElement){if(getComputedStyle(x).position==='fixed')break;}if(!x||x===document.body||getComputedStyle(x).position!=='fixed')return null;
-  for(const b of x.querySelectorAll('button,[role=button]')){const t=(b.textContent||'').trim();if(/^(Salta|Continua|Chiudi|Avanti|Prosegui|Fine)\b/i.test(t)&&b.getClientRects().length)return b;}return null;}
+  let primo=null;for(const b of x.querySelectorAll('button,[role=button]')){const t=(b.textContent||'').trim();if(!/^(Salta|Continua|Chiudi|Avanti|Prosegui|Fine)\b/i.test(t)||!b.getClientRects().length)continue;
+    if(window.__CPM_NO_G3793||/^Salta\b/i.test(t))return b;/* [giro 3793] «Salta» chiude la scena intera: viene prima di «Avanti →», che porta solo al passo dopo */primo=primo||b;}return primo;}
 const OROLOGIO3709=30000,MIO3709=45000;function _g3709(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G3709);}catch(_e){return true;}}
 function _guarda3707(){const ora=performance.now();if(!_R3707.size){clearInterval(_giro3707);_giro3707=0;return;}const vede=typeof document!=='undefined'&&!document.hidden;
   for(const r of [..._R3707]){try{const cv=r.domElement;if(!cv||!cv.isConnected){r.__via3707=r.__via3707||ora;if(ora-r.__via3707>5000){_R3707.delete(r);if(window.__CPM_R3707===r&&!window.__CPM_NO_G3623B)window.__CPM_R3707=null;/* [giro 3623] la partita finita non resta appesa alla pagina: da qui il disegnatore teneva viva tutta la sua scena */}continue;}r.__via3707=0;
@@ -7764,7 +7765,11 @@ function _guarda3707(){const ora=performance.now();if(!_R3707.size){clearInterva
     const V9=r.__velo1029,on9=_g3709(),mio9=V9&&V9.conta41?1:0,altri9=on9&&(typeof _VELATI1029!=='undefined'?_VELATI1029:0)-mio9>0,vivo9=ora-(r.__ult3707||0)<5000;/* il tempo conta finche' il conto resta aperto; per agire la scena deve aver disegnato da poco (sotto carico un fotogramma ogni 2-3 s), se no e' il caso «disegno fermo» */
     r.__oa3709=altri9?(r.__oa3709||ora):0;r.__om3709=on9&&mio9?(r.__om3709||ora):0;
     const orologio=vivo9&&(!!(r.__oa3709&&ora-r.__oa3709>OROLOGIO3709)||!!(r.__om3709&&ora-r.__om3709>MIO3709));
-    if(!fermo&&!perso&&!orologio||r.__fatto3707)continue;r.__fatto3707=true;const b=_tasto3707(cv);_diario3707({dove:'scena',perche:perso?'grafica persa':fermo?'disegno fermo':r.__oa3709&&ora-r.__oa3709>OROLOGIO3709?'orologio fermo (attesa di altri)':'orologio fermo (sua attesa)',ms:Math.round(fermo?ora-ult:ora-(r.__oa3709||r.__om3709)),tasto:b?(b.textContent||'').trim().slice(0,20):''});
+    if(!fermo&&!perso&&!orologio)continue;
+    /* [giro 3793 · PO-4020] UNA SCENA A PIU' PASSI SI SBLOCCA TUTTA. La rete toccava il suo tasto una volta sola: nella presentazione «Avanti →» porta al passo dopo, sulla stessa scena ferma, e li' restava.
+       Ora sceglie «Salta» quando c'e'; se manca e dopo altri FERMO3707 ms la scena e' ancora aperta e ferma, ritocca (al massimo 12 volte). Rosso window.__CPM_NO_G3793, guardiano rete-passi-3793. */
+    if(r.__fatto3707&&(window.__CPM_NO_G3793||!r.__tasto3793||(r.__volte3793|0)>=12||ora-r.__fatto3707<FERMO3707))continue;
+    r.__fatto3707=ora;r.__volte3793=(r.__volte3793|0)+1;const b=_tasto3707(cv);r.__tasto3793=!!b;_diario3707({dove:'scena',perche:perso?'grafica persa':fermo?'disegno fermo':r.__oa3709&&ora-r.__oa3709>OROLOGIO3709?'orologio fermo (attesa di altri)':'orologio fermo (sua attesa)',ms:Math.round(fermo?ora-ult:ora-(r.__oa3709||r.__om3709)),tasto:b?(b.textContent||'').trim().slice(0,20):''});
     if(b)try{b.click();}catch(_e){}}catch(_e){}}}
 
 function _g1029k(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1029K);}catch(_e){return true;}}
