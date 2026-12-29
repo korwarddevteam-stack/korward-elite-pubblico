@@ -19256,6 +19256,9 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                   const _bx=ball.position.x-_pc415.position.x,_bz=ball.position.z-_pc415.position.z,_bl=Math.hypot(_bx,_bz);if(p===_r71&&hero){const _s=(Math.abs(_bz)>0.25?_bz:_pc415.position.z-hero.position.z)>=0?1:-1;_vz=Math.abs(_vz)*_s;_q.sd98=-_s;}/* [giro 3671] esce dal lato del pallone, non attraversando la strada all'eroe */if(_bl>0.2){_q.bx=_vx;_q.bz=_vz;_q.vx=_bx/_bl;_q.vz=_bz/_bl;_q.ox=_bx-_q.vx*0.6;_q.oz=_bz-_q.vz*0.6;}}}
                 hlPostVX=0;hlPostVZ=0;hlPostVY=0;}}
             if(_q){_q.t+=aDt;
+              if(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_K3365&&awayGkMesh&&_pc415!==awayGkMesh&&!_q.k65){/* [giro 3699] solo sonde: chi esce palla al piede parte col portiere 2,4 u davanti sulla sua strada (in scena il caso non capita piu' da solo) */
+                const _g=(glbAvatars||[]).find(a=>a&&a.proc===awayGkMesh),_O=_g&&_g._oss25;if(_O){_q.k65=1;const _bx=_q.bx!=null?_q.bx:_q.vx,_bz=_q.bz!=null?_q.bz:_q.vz,_dx=(_O.a.x+_O.b.x)/2-_bx*2.4-_pc415.position.x,_dz=(_O.a.z+_O.b.z)/2-_bz*2.4-_pc415.position.z;
+                  _pc415.position.x+=_dx;_pc415.position.z+=_dz;ball.position.x+=_dx;ball.position.z+=_dz;_pc415._vx=_pc415._vz=0;_q.p0x=_pc415.position.x;_q.p0z=_pc415.position.z;const _a=(glbAvatars||[]).find(a=>a&&a.proc===_pc415);if(_a){_a.lx=_pc415.position.x;_a.lz=_pc415.position.z;}}}
               /* [giro 1598 PO-1825, rosso __CPM_NO_G1598] CHI TI ANTICIPA NON TI PASSA ATTRAVERSO. Misurato (banco gi47 «Filtrante» fallito, esito
                  intercept, corpi accesi, notte): il difensore che intercetta il passaggio raccoglie il pallone 4 u davanti all'eroe e lo conduce
                  verso la sua meta' campo, cioe' proprio dove sta l'eroe che ha appena passato: gli passava a 0,55 u col pallone a 0,15 u dai suoi

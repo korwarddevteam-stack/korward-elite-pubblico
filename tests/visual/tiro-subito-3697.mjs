@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* [giro 3697 · PO-3924] GUARDIANO: IL TIRO CHE CI SEGNANO VOLA COME UN TIRO (Antonio 25/12 «le conclusioni sono veramente poco naturali»).
    Otto scene difensive forzate con gol subito, corpi accesi, teatro acceso. Il pallone si legge a ogni fotogramma sull'orologio dello schermo (__CPM_SCENET, senza il rallentatore).
-   Per ogni scena: velocita' mediana del volo (dal calcio alla linea, saltati i primi 0,15 s) e strada fatta all'indietro (verso il centrocampo) negli 0,35 s prima del calcio.
+   Per ogni scena: velocita' mediana del volo (dal calcio alla linea, saltati i primi 0,15 s) e quanto il calcio parte piu' indietro (verso il centrocampo) di dove il pallone era arrivato negli 0,6 s prima.
    Verde: tutte giudicate, ogni volo fra 16 e 32 u/s, mai piu' di 0,8 u all'indietro. Rosso (__CPM_NO_G3697): almeno tre voli sotto 15 u/s e gi134 (il pallone tornava sulla testa dell'eroe) all'indietro di oltre 1,2 u.
    Una scena non giudicata si rifa' una volta su una pagina nuova, poi e' rossa. CPM_BRACCIO=verde|rosso · CPM_GI=33,45 · CPM_DUMP=1 */
 import { startServer, launchBrowser, installCdnRoutes, openMatch, sleep } from './lib/harness.mjs';
@@ -24,7 +24,9 @@ async function scena(page, gi) { const st = () => page.evaluate(() => window.__C
   /* se prima del calcio l'avversario portava il pallone verso la porta, il calcio e' il primo passo oltre 8,5 u/s dopo l'ultimo passo lento */
   for (let i = fine; i > k; i--) if (v[i] < 8.5 && R[i][1] > -47 && v[fine - 1] > 20) { k = i; break; }
   const volo = v.slice(k + 1, fine).filter((_, i) => R[k + 1 + i][0] - R[k][0] >= 0.15 && R[k + 1 + i][1] > -48); if (volo.length < 2) return { gi, perche: 'volo troppo corto' };
-  let ind = 0; for (let i = 1; i <= k; i++) { if (R[k][0] - R[i][0] > 0.35) continue; ind = Math.max(ind, R[k][1] - Math.min(...R.filter((r, j) => j < i && R[i][0] - r[0] <= 0.2).map(r => r[1]))); }
+  /* [giro 3699] all'indietro = quanto il calcio parte piu' dietro del punto piu' avanzato toccato negli 0,6 s prima. Prima contava ogni ritorno negli 0,35 s: sul runner lento prendeva anche
+     l'avversario che si tira il pallone sul piede (1,07 u) prima di portarlo avanti e calciare, che non e' il difetto */
+  const ind = Math.max(0, R[k][1] - Math.min(...R.slice(1, k + 1).filter(r => R[k][0] - r[0] <= 0.6).map(r => r[1])));
   return { gi, v: +med(volo).toFixed(1), ind: +ind.toFixed(2), l: +Math.hypot(R[k][1] + 48.6, R[k][3]).toFixed(1) }; }
 async function braccio(rosso) { const O = {}, coda = [...CASI], rifare = []; const giro = async (lista, n) => Promise.all(Array.from({ length: PAR }, async () => { while (lista.length) { const lotto = lista.splice(0, n); let p; try { p = await apri(rosso); for (const gi of lotto) { const r = await scena(p, gi).catch(e => ({ gi, perche: String(e).slice(0, 90) })); O[gi] = r; if (r.v == null) rifare.push(gi); } } catch (e) { for (const gi of lotto) if (!O[gi]) { O[gi] = { gi, perche: String(e).slice(0, 90) }; rifare.push(gi); } } finally { await p?.close().catch(() => {}); } } }));
   await giro(coda, 4); await giro(rifare.splice(0), 1); return CASI.map(g => O[g]); }
