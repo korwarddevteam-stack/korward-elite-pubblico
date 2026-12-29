@@ -7018,7 +7018,7 @@ const _DIETRO3559=new Set(['zona','riunione','presidente','festa','firma','fasci
    4,7-5,9 s. Ora, se la piazza era gia' pronta, il campo continua; altrimenti torna in fila e riparte sotto la piazza, appena si vede. Rosso window.__CPM_NO_G3656, guardiano pronta-3498 */
 const _SEGUITO3656={ritiro:'partenza'};/* [giro 3659 · PO-3886] con poca memoria il trasferimento restava freddo dopo la firma: visite 4,2 s, arrivo allo stadio 5,3 (robot, 2 GB dichiarati). Qui il seguito si monta sotto la scena che si guarda, uno solo:
    visite sotto la firma, stadio sotto le visite. Due scene insieme restano molto sotto la partita. Rosso window.__CPM_NO_G3659 */
-const _SEGUITO3659={infermeria:'firma',arrivoclub:'infermeria'};
+const _SEGUITO3659={infermeria:'firma',arrivoclub:'infermeria',...(typeof window!=='undefined'&&window.__CPM_NO_G3676?{}:{parata:'gala'})};/* [giro 3676 · PO-3903] la parata si monta sotto il gala che si guarda: con 2-3 GB restava in fila fino alla fine della serata (12 s sul banco). Rosso window.__CPM_NO_G3676 */
 function _segue3656(q,k){if(typeof window!=='undefined'&&(window.__CPM_NO_G3656||_poca3658()&&window.__CPM_NO_G3659))return false;const p=_SEGUITO3656[q]||(_poca3658()?_SEGUITO3659[q]:null),w=p&&(window.__CPM_W3441||{})[p];if(!w)return false;if(k)return p===k&&!!w.pronta;const P=_PR3441.get(p);return !!(P&&P.preso&&(w.viva||w.pronta));}
 function _g3559(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G3559);}catch(_e){return true;}}
 /* [giro 3658 · PO-3885, Antonio 28/12 «le prestazioni del gioco devono essere davvero importanti»] ANCHE CON POCA MEMORIA LA SCENA E' PRONTA. Sotto i 4 GB non si preparava niente (prudenza del 3441, mai misurata): i telefoni
@@ -7029,7 +7029,11 @@ function _poca3658(){const m=_ram3658();return m>=2&&m<4&&!(typeof window!=='und
 function _niente3658(){const m=_ram3658();return m>0&&m<4&&(!_poca3658()||typeof window!=='undefined'&&!!window.__CPM_IN_PARTITA923);}
 function _libera3658(){if(_poca3658())for(const [q,P] of [..._PR3441])if(!P.preso)_cedi3559(q);}
 try{if(typeof document!=='undefined')document.addEventListener('visibilitychange',()=>{if(document.hidden)_libera3658();});}catch(_e){}
-function _pari3559(){return typeof navigator!=='undefined'&&navigator.deviceMemory>0&&navigator.deviceMemory<6?1:2;}
+/* [giro 3678 · PO-3905, Antonio 28/12 «il caricamento è molto lento, a volte diversi secondi»] DUE SCENE PRONTE ANCHE DA 4 GB. Il telefono dichiara la memoria per scatti (2, 4, 8): «da 6 GB in su» voleva dire 8, e chi ne ha 4 o 6
+   teneva una scena sola: a fine stagione il gala occupava il posto e la cena del presidente si apriva fredda. In Home con due scene pronte si resta sotto il picco della partita; in cambio qui la partita butta le scene in attesa.
+   Rosso window.__CPM_NO_G3678 */
+function _media3678(){const m=_ram3658();return m>=4&&m<6&&!(typeof window!=='undefined'&&window.__CPM_NO_G3678);}
+function _pari3559(){const m=_ram3658();return m>0&&m<6&&!_media3678()?1:2;}
 /* [giro 3578 · PO-3805, Antonio 28/12 «il caricamento è molto lento, a volte diversi secondi»] LA SCENA SCELTA NON PERDE IL POSTO. Fra il tocco e l'apertura passa almeno un quarto di secondo: se in
    quell'attimo cominciava a prepararsi da sola un'altra scena (il ritiro dopo il pullman), quella scelta, pronta, tornava in fila e nessuno la rimontava: si apriva dopo 25 s. Chi e' stato toccato si
    segna qui e finche' non si apre le altre aspettano. Rosso window.__CPM_NO_G3578 */
