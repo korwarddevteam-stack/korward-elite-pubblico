@@ -72,7 +72,7 @@ const G = {
 };
 const st = []; for (const [n, f] of Object.entries(G)) { let a = false, c = true; try { a = f(v); } catch (e) { a = false; } try { c = f(r); } catch (_e) { c = false; } st.push([n + ' · verde', a]); st.push([n + ' · il rosso si vede', !c]); }
 const reg = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/audio/LICENZE.json'), 'utf8')).altri, cred = fs.readFileSync(path.join(ROOT, 'src/17-menu-creazione-pannelli.jsx'), 'utf8'), guai = [];
-const DIRA = path.join(ROOT, 'assets/audio/sfx/ambiente'); for (const f of [...fs.readdirSync(DIRA).map(f => 'sfx/ambiente/' + f), ...['vigilia-b', 'vigilia-c', 'vittoria-b', 'vita-b', 'riscatto'].flatMap(k => ['ogg', 'mp3'].map(e => `music/temi/2696-${k}.${e}`))]) {
+const DIRA = path.join(ROOT, 'assets/audio/sfx/ambiente'); for (const f of [...fs.readdirSync(DIRA).map(f => 'sfx/ambiente/' + f), ...['vigilia-b', 'vigilia-c', 'vittoria-b', 'vita-b'].flatMap(k => ['ogg', 'mp3'].map(e => `music/temi/2696-${k}.${e}`))]) {
   const q = reg[f], s = q && q.sorgente; if (!q || q.cc0 !== true || !(s ? s.licenza && s.autore : q.licenza && q.generatore) || fs.statSync(path.join(ROOT, 'assets/audio', f)).size !== q.byte[f.slice(-3)]) guai.push(f); else if (/temi/.test(f) && !cred.includes(`«${q.titolo}»`)) guai.push(f + ' crediti'); }
 st.push(['registro e crediti ' + guai.join(), !guai.length]); st.push(['pagine senza errori ' + [...v.errs, ...r.errs].join(), ![...v.errs, ...r.errs].length]);
 console.log('MISURE dopo  ' + JSON.stringify(v)); console.log('MISURE prima ' + JSON.stringify(r));

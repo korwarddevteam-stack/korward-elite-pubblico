@@ -148,7 +148,7 @@ const AudioMgr=(function(){
      di carriera era forte quanto la musica del menu. Rosso window.__CPM_NO_G3517. Guardiano volumi-3517. */
   const _g3517=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3517);
   const CORPO3517={'vigilia-b':1.2,'vigilia-c':0.2,sfida:0.4,'music/career/avventura-loop':0.4};
-  const APRE3517={vigilia:3,riscatto:3,presidente:2,tenera:4,sfida:4,'music/ceremony/cacciatori-di-tempeste':6,'music/ceremony/il-mondo-e-nostro':5};
+  const APRE3517={vigilia:3,presidente:2,tenera:4,sfida:4,'music/ceremony/cacciatori-di-tempeste':6,'music/ceremony/il-mondo-e-nostro':5};
   let _curva3517=null;
   function _corpo3517(src,g,F){const q=_g3517()&&CORPO3517[F];if(!q)return;try{const l=ctx.createBiquadFilter(),w=ctx.createWaveShaper(),h=ctx.createBiquadFilter(),t=ctx.createBiquadFilter(),k=ctx.createGain();
     if(!_curva3517){const n=1024;_curva3517=new Float32Array(n);for(let i=0;i<n;i++)_curva3517[i]=Math.tanh(9*(i/(n-1)*2-1)+0.35)-Math.tanh(0.35);}
@@ -764,13 +764,15 @@ const AudioMgr=(function(){
   const _p96=(k)=>(_g3493On()?{vigilia:0.55,vittoria:0.62,sconfitta:0.52,vita:0.47,presidente:0.44,tenera:0.48,addio:0.5,sfida:0.42}[k]:0)||T96[k].g;/* [giro 3493] i temi stavano da 3 a 7 dB sotto menu e cerimonie */
   /* [giro 3496 · PO-3723] SECONDE TRACCE · [giro 3497 · PO-3724, Antonio 28/12 sui tamburi «I primi 9 seconda della musica sono fighissimi»] tamburi alla vigilia e alla
      riunione tecnica, «The Ancient Legend» la notte prima della finale. [giro 3518 · PO-3745, Antonio 28/12 «Nessuna canzone / musica triste»] tolti dal gioco i tre brani
-     tristi: dopo una sconfitta o una retrocessione c'e' il brano grintoso «Generic trailer music» (dell'autrice della musica del menu), a turno coi tamburi; all'addio
+     tristi: dopo una sconfitta o una retrocessione i tamburi; all'addio
      «Hero's Reprise». Un brano triste non entra in questa tabella (guardiano momenti-3519).
      [giro 3519 · PO-3746, Antonio 28/12 «usali nei momenti giusti!»] ogni tema sceglie fra i suoi brani quello che non si sente da piu' tempo, contando TUTTE le scene:
      prima riunione e prepartita della stessa gara avevano gli stessi tamburi. Rosso window.__CPM_NO_G3519: sempre il primo della lista. */
   const _g3497On=()=>!(typeof window!=='undefined'&&(window.__CPM_NO_G3497||window.__CPM_NO_G3496));
-  const BRANI96={vigilia:['vigilia-b','vigilia-c'],riunione:['vigilia-b','vigilia-c'],notte:['vigilia'],vittoria:['vittoria','vittoria-b'],sconfitta:['riscatto','vigilia-c'],vita:['vita','vita-b'],presidente:['presidente'],tenera:['tenera'],
-    sfida:['sfida','riscatto'],addio:['vittoria-b']};let _ult96={},_nult96=0;
+  /* [giro 3520 · PO-3747] Antonio 28/12 su «Generic trailer music» dopo una sconfitta: «più grintoso». MISURATO: 3 secondi di silenzio in testa e 2,2 colpi al
+     secondo, il meno ritmato di tutti (gli altri 3,3-5,2). Tolto. Dopo una sconfitta «Tamburi di battaglia» (nostro, tools/audio-3520; Antonio 28/12 «Scegli tu» fra tre campioni), a turno coi tamburi; una stagione senza traguardi non ha piu' il brano da salotto. */
+  const BRANI96={vigilia:['vigilia-b','vigilia-c'],riunione:['vigilia-b','vigilia-c'],notte:['vigilia'],vittoria:['vittoria','vittoria-b'],sconfitta:['riscossa','vigilia-c'],vita:['vita','vita-b'],presidente:['presidente'],tenera:['tenera'],
+    sfida:['sfida','vigilia-c'],addio:['vittoria-b']};let _ult96={},_nult96=0;
   const _file96=k=>{const W=typeof window!=='undefined'?window:{},L=BRANI96[k];if(W.__CPM_NO_G3496)return k==='riunione'?'vigilia-b':k==='notte'?'vigilia':k==='vigilia'?k:L[0];if(W.__CPM_NO_G3497&&k==='vigilia')return k;
     const g=/^(vittoria|vita)$/.test(k)?Math.floor(Date.now()/864e5):0,O=L.map((_,i)=>L[(i+g)%L.length]);let m=O[0];/* la prima volta: da un giorno all'altro si parte da un brano diverso */
     if(!W.__CPM_NO_G3519)O.forEach(f=>{if((_ult96[f]||0)<(_ult96[m]||0))m=f;});_ult96[m]=++_nult96;return m;};
@@ -962,7 +964,7 @@ const AudioMgr=(function(){
     _punta3495();
     if(q==='compagno'){_t95('compagno');play('ball.kick');_strato95('cuoio',0.8);return;}
     const c=cm95.colpo;if(c){cm95.colpo=null;_colpo95(c);}
-    if(q==='contatto')return;const e=cm95.esito;_svuota95();if(e){_t95('esito:'+(e.outKind||''));_esito95(e);}}catch(_e){}}
+    if(q==='contatto')return;const e=cm95.esito;_svuota95();if(e){_t95('esito:'+(e.outKind||''));_esito95(e);}if(q==='esito'&&_g3521On())_esito21(false);}catch(_e){}}
   function _esito95(e){const k=e.outKind;
     if(k==='post'){play('ball.post');if(!_ohh94())crowdSwell(0.6,0.55,2000);}
     else if(k==='saved'){play('gk.save');_strato95('guanto',1);_strato95('tonfo',1,0.32);if(_st94()&&cx94.eroeCasa)_ohh94(0.75);else if(!_play149('crowd.applause',_st94()?0.7*[0.55,0.8,1][cx94.sz]:0.55))crowdSwell(0.5,0.45,2200);}
@@ -998,7 +1000,25 @@ const AudioMgr=(function(){
       else s=0;}catch(_e){}
     if(s){cr15.t=t;if(cr15.log.length<400)cr15.log.push(kind+(c?'+'+c:''));}}
   if(typeof window!=='undefined')window.__CPM_CRONACA3515=()=>({on:_g3515On(),log:cr15.log.slice(),varia:_nv3515});
+  /* [giro 3521 · PO-3748] I SUONI DEL PREMIO. Antonio 28/12: «i suoni e le musiche devono essere "droga" buona per il cervello». Un motivo solo di quattro note
+     (tools/audio-3520/genera.py): ogni giocata riuscita di fila ne aggiunge una, la quarta lo chiude e si ricomincia; un errore lo azzera, in silenzio. Il gol
+     nato dalla giocata lo suona intero sotto il boato, un traguardo di carriera con le campane. Parte con l'esito (campo('esito')), mai alla scelta: non anticipa
+     niente. Scaricati alla prima partita, mai all'avvio. Testimone __CPM_PREMIO3521. Rosso window.__CPM_NO_G3521. */
+  const FILE21=['riuscita-1','riuscita-2','riuscita-3','riuscita-4','gol','traguardo'],G21={gol:0.5,traguardo:0.5};
+  const pr21={buf:{},chiesti:{},serie:0,ok:null,gol:false,timer:null,log:[]};
+  const _g3521On=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3521);
+  function _carica21(n,poi){if(pr21.buf[n]){if(poi)poi();return;}if(pr21.chiesti[n]&&!poi)return;pr21.chiesti[n]=1;_tryFetchDecode(['ogg','mp3'].map(e=>A149+'sfx/premio/'+n+'.'+e),0,b=>{pr21.buf[n]=b;if(poi)poi();},()=>{pr21.chiesti[n]=0;});}
+  function _suona21(n,bus,dopo){const b=pr21.buf[n];if(!b||SILENT()||!ready||_muto3493())return false;const s=ctx.createBufferSource(),a=ctx.createGain();s.buffer=b;a.gain.value=G21[n]||0.30;s.connect(a);a.connect(dest(bus));s.start(now()+(dopo||0));
+    s.onended=()=>{try{s.disconnect();a.disconnect();}catch(_e){}};if(pr21.log.length<200)pr21.log.push([n,+performance.now().toFixed(0)]);return true;}
+  function _esito21(gol,fine){if(pr21.gol&&!gol&&!fine){if(pr21.timer)clearTimeout(pr21.timer);pr21.timer=setTimeout(()=>_esito21(false,true),2500);return;}/* il gol suona col gol, non col riquadro; se il gol non arriva la giocata resta riuscita */const k=pr21.ok;pr21.gol=false;pr21.ok=null;if(pr21.timer)clearTimeout(pr21.timer);pr21.timer=null;if(k===null&&!gol)return;if(!k&&!gol){pr21.serie=0;return;}pr21.serie++;if(gol)_suona21('gol','match',0.12);else _suona21('riuscita-'+((pr21.serie-1)%4+1),'match',0.10);}
+  function _premio21(e){if(!_g3521On()||!ready||!e)return;const t=e.type;
+    if(t==='MatchStart'){pr21.serie=0;pr21.ok=null;pr21.gol=false;FILE21.forEach((n,i)=>{if(i<5)_carica21(n);});}
+    else if(t==='ActionResolved'){FILE21.forEach((n,i)=>{if(i<5)_carica21(n);});pr21.ok=!!e.ok;pr21.gol=!!e.ok&&/^(goal|assist)/.test(e.key||'');if(pr21.timer)clearTimeout(pr21.timer);pr21.timer=setTimeout(()=>_esito21(false,true),12500);}
+    else if(t==='GoalHero'||(t==='GoalTeam'&&pr21.ok))_esito21(true);
+    else if(t==='GoalAgainst'){pr21.serie=0;pr21.ok=null;}}
+  if(typeof window!=='undefined')window.__CPM_PREMIO3521=()=>({on:_g3521On(),serie:pr21.serie,attesa:pr21.ok,file:Object.keys(pr21.buf),log:pr21.log.slice()});
   function event(e){
+    try{_premio21(e);}catch(_e){}
     try{_tifoEv93(e);}catch(_e){}/* [giro 2693] */
     if(SILENT()||!ready)return;if(_muto3493()){_svuota95();return;}
     try{
@@ -1028,7 +1048,7 @@ const AudioMgr=(function(){
      sigle non si accavallano. Testimone __CPM_MOMENTI3514. Rosso window.__CPM_NO_G3514. */
   const mo14={t:-1e9,log:[]};const _g3514On=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3514);
   function momento(k){if(!_g3514On()||SILENT()||!ready||!F149[k])return;const t=performance.now();if(t-mo14.t<1800)return;mo14.t=t;const b=(_buf149[k]||[])[0];_ui172=Date.now()+900;/* l'avviso scritto insieme al momento resta zitto */
-    _sopra3493(b?Math.min(4,b.duration*0.8):1.5);if(!_play149(k,0.8))play(k);if(mo14.log.length<100)mo14.log.push(k);}
+    _sopra3493(b?Math.min(4,b.duration*0.8):1.5);if(k==='career.milestone'&&_g3521On())_carica21('traguardo',()=>_suona21('traguardo','sfx'));else if(!_play149(k,0.8))play(k);if(mo14.log.length<100)mo14.log.push(k);}
   if(typeof window!=='undefined')window.__CPM_MOMENTI3514=()=>({on:_g3514On(),log:mo14.log.slice()});
   /* [giro 3519 · PO-3746] IL SUONO DELL'AVVISO SEGUE LA NOTIZIA. MISURATO sui 186 avvisi del gioco: la fanfara del trofeo partiva a ogni 🏆 o parola «campion…», quindi anche
      per un turno passato o una semifinale; un rientro dall'infortunio suonava come una brutta notizia; «respinta», «eliminato» con la coppa davanti come una buona.

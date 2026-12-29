@@ -32,6 +32,6 @@ ok('A', (R.v - R.a) / 1000 <= TETTO, `pagina aperta senza campo per ${((R.v - R.
 ok('B', S && S.pronta && (S.corpi == null || S.corpi >= 8), `prima pagina «${R.modo}», corpi ${S && S.corpi}`);
 ok('C', lungo <= MASSIMO, `fermo piu' lungo in Home ${lungo} ms (tetto ${MASSIMO})`);
 for (let k = 0; k < 14 && await clicca(page, '^(Vai al finale|Avanti)'); k++) await sleep(500); await page.evaluate(() => { const D = [...document.querySelectorAll('button')].filter(x => x.offsetParent && !/Salta|Vai|Avanti/.test(x.textContent)); D.length && D[D.length > 1 ? 0 : 0].click(); }); await sleep(2500);
-const D = await page.evaluate(() => ({ el: document.querySelectorAll('[data-pronta3441]').length, rit: !!document.querySelector('[data-cpm="ritiro489"]') })); ok('D', !D.el && !D.rit, `alla fine ${JSON.stringify(D)}`);
+const D = await page.evaluate(() => ({ el: document.querySelectorAll('[data-k3441="ritiro"],[data-k3441="partenza"]').length, altre: [...document.querySelectorAll('[data-pronta3441]')].map(e => e.dataset.k3441 + ' ' + e.dataset.pronta3441).join()/* [giro 3559] a ritiro chiuso un'altra scena in fila puo' ripartire */, rit: !!document.querySelector('[data-cpm="ritiro489"]') })); ok('D', !D.el && !D.rit, `alla fine ${JSON.stringify(D)}`);
 ok('E', !err.length, `errori ${err.length ? err[0] : 0}`);
 await b.close(); srv.close(); const atteso = ROSSO ? ko.has('A') && !['B', 'E'].some(x => ko.has(x)) : !ko.size; console.log(`${atteso ? 'PASS' : 'FAIL'} [${ROSSO ? 'rosso' : 'verde'}] il ritiro si apre gia' pronto`); process.exit(atteso ? 0 : 1);

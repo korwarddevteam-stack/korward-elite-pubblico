@@ -78,5 +78,4 @@ Righe prese da `docs/sviluppo/RAPPORTO-giro3513.md`: licenza letta sulla pagina 
 - Musica «Pirates Incoming» — giro 3497 (`music/temi/2696-vigilia-c`) · Eldritch Grim · CC0 · opengameart.org/content/pirates-incoming, letta il 28/12
 - Musica «Happy moments (piano 1.4)» — giro 3513 (`music/temi/2696-tenera`) · Centurion_of_war · CC0 · opengameart.org/content/happy-moments, letta il 28/12
 - Musica «Epic Trial» — giro 3513 (`music/temi/2696-sfida`) · Eldritch Grim · CC0 · opengameart.org/content/epic-trial, letta il 28/12
-- Musica «Generic trailer music» — giro 3518 · Emma_MA · CC0 · opengameart.org/content/generic-trailer-music, letta il 28/12
 - Suoni di tamburi, cori, campo e ambienti — giri 2693-2695, 3494, 3513 · generati per Korward Elite · nostri: nessun campione di terzi (la sala parte dal letto CC0 `sfx/crowd/letto-2`) · tools/audio-2693/, tools/audio-3494/genera.py

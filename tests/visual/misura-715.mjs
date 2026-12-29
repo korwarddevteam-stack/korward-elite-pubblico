@@ -43,7 +43,7 @@ for (const sc of SCENE) {
     const vis = (qc.vz != null && qc.vy != null) ? +Math.hypot(qc.bz - qc.vz, qc.by - qc.vy).toFixed(2) : null;
     const dt = qh ? +((qc.t - qh.t) / 1000).toFixed(2) : null;
     const ragg = +Math.abs(Math.max(-2.5, Math.min(2.5, qa.bz * 0.55)) - qx.pz).toFixed(2);
-    const r = { gi: sc.gi, ai: sc.ai, pzCross: qx.pz, ragg, pzTesta: qa.pz, bzTesta: qa.bz, guadagno: +(gap0 - gap1).toFixed(2), gap0, opp: qc.opp, ct: qc.ct, vy: qc.vy, hy: qc.hy, bz: qc.bz, by: qc.by, vz: qc.vz, vis, dtParete: dt, G };
+    const r = { gi: sc.gi, ai: sc.ai, pzCross: qx.pz, ragg, pzTesta: qa.pz, bzTesta: qa.bz, guadagno: +(gap0 - gap1).toFixed(2), gap0, opp: qc.opp, ct: qc.ct, pzc: qc.pz, vy: qc.vy, hy: qc.hy, bz: qc.bz, by: qc.by, vz: qc.vz, vis, dtParete: dt, G };
     out.push(r); console.log(`gi${sc.gi}:${sc.ai} ` + JSON.stringify(r));
     if (process.env.CPM_TRACCIA) console.log(JSON.stringify(T.map(q => [q.t, q.opp, q.oppT, q.pz, q.bx, q.bz, q.by, q.gx, q.cur, q.ct, q.vy])));
     if (process.env.CPM_FOTO) { /* rigioca non serve: foto al contatto richiede congelamento; vedi foto-715 */ }
