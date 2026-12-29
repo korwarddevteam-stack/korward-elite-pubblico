@@ -31,7 +31,7 @@ function giudica(r, rosso) {
     const nome = `${rosso ? 'rosso' : 'verde'} · ${c[0]} ${c[1]}${c[2] === 'eroe' ? ' (eroe)' : ''}`, T = c[0] === 'rigore' ? 0.85 : 1.1, pr = S.filter(s => s.u >= 0 && s.u < T);
     if (process.env.CPM_TRACCIA) S.forEach(s => console.log(JSON.stringify(s)));
     if (pr.length < 10 || S.length < 25) { console.log(`❌ ${nome}: NON GIUDICATO (${S.length} campioni)`); ok = false; continue; }
-    const p0 = pr[0].b, y = Math.max(...pr.map(s => s.b[1])), om = Math.max(...pr.filter(s => s.o).map(s => Math.hypot(s.o[0] - s.b[0], s.o[1] - s.b[2]))), rin = Math.hypot(pr[0].k[0] - pr.at(-1).k[0], pr[0].k[1] - pr.at(-1).k[1]);
+    const p0 = pr[0].b, y = Math.max(...pr.map(s => s.b[1])), om = Math.max(...pr.filter(s => s.o).map(s => Math.hypot(s.o[0] - s.b[0], s.o[1] - s.b[2]))), p1 = c[0] === 'rigore' ? S.find(s => s.u >= -0.85) : pr[0], rin = Math.hypot(p1.k[0] - pr.at(-1).k[0], p1.k[1] - pr.at(-1).k[1])/* [giro 3593] la rincorsa vera parte 1,70 s prima del tocco: si conta tutta */;
     let best = null; for (const s of S) { if (Math.abs(s.u - T) > 0.45 || !s.g) continue; for (const l of ['fl', 'fr']) { const f = s[l], q = S[S.indexOf(s) - 2]; if (!f || !q || !q[l]) continue; const d = Math.hypot(f[0] - p0[0], f[2] - p0[2]), v = Math.hypot(f[0] - q[l][0], f[2] - q[l][2]) / Math.max(0.01, s.u - q.u); if (v >= 5 && (!best || d < best.d)) best = { v, d, u: s.u, l }; } }
     const calci = S.filter((s, i) => i && s.g && s.c && (S[i - 1].c !== s.c || S[i - 1].t > s.t + 0.1)).length;
     const ko = []; if (y > 0.24) ko.push(`pallone a quota ${y.toFixed(2)}`); if (!(om <= 0.1)) ko.push(`ombra a ${om.toFixed(2)} dal pallone`); if (c[0] === 'rigore' && rin < 2.5) ko.push(`rincorsa di ${rin.toFixed(1)}`);
