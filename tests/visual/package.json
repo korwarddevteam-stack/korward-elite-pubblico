@@ -251,6 +251,7 @@
     "capelli-leggeri-3399": "node capelli-leggeri-3399.mjs",
     "pullman-pulizia-3660": "node pullman-pulizia-3660.mjs",
     "pullman-pulizia-3660:rosso": "CPM_ROSSO=1 node pullman-pulizia-3660.mjs",
+    "fila-chiusa-3663": "node fila-chiusa-3663.mjs",
     "memoria-scene-3398": "node memoria-scene-3398.mjs",
     "memoria-2560": "node memoria-2560.mjs && CPM_ROSSO=1 node memoria-2560.mjs",
     "musica-menu-429": "node musica-menu-429.mjs",
