@@ -226,6 +226,9 @@ const DUR2995=12.93,APE2995='./assets/apertura/';
 const _fo2995=n=>APE2995+'foto-'+n+'.jpg';
 const TAPPE2995=[{t:0,marchio:1,foto:_fo2995(1)},{t:2.73,a:"Il primo contratto",foto:_fo2995(2)},{t:5.2,a:"La giocata la scegli tu",foto:_fo2995(6)},{t:6.5,a:"E lo stadio esplode",foto:_fo2995(3)},{t:7.87,a:"Una città ai tuoi piedi",foto:_fo2995(4)},{t:10.8,fine:1,foto:_fo2995(5)}];
 const SUONI2995=[[0.4,"ball.kick"],[1.15,"ball.net"],[1.3,"crowd.roar"],[5.22,"ref.whistle"],[5.62,"ball.kick"],[6.05,"ball.net"],[6.2,"crowd.roar"],[7.9,"crowd.applause"],[10.8,"crowd.applause"]];
+/* [giro 2997 · PO-3224 · Antonio 29/12 18:18 «nell'intro lascerei solo la musica di sottofondo»] cori, fischio, calci, rete e applausi del filmato
+   non partono piu', ne' al primo avvio ne' da «Rivedi intro»: resta la musica (AudioMgr.intro, giro 430). Rosso __CPM_NO_G2997 = i suoni di prima. */
+const _suoni2997=()=>{try{return !!(typeof window!=='undefined'&&window.__CPM_NO_G2997);}catch(_e){return false;}};
 const _g2995=()=>{try{return !(typeof window!=='undefined'&&window.__CPM_NO_G2995);}catch(_e){return true;}};
 const _film2995={url:null,p:null,stop:null};
 function _lenta2995(){try{const c=navigator.connection;return !!(c&&(c.saveData||/2g/.test(c.effectiveType||"")));}catch(_e){return false;}}
@@ -259,7 +262,7 @@ function Apertura2995({onDone,nome,riascolto}){
       if(S.foto)S.t+=dt;
       else if(v){if(v.ended)S.t=Math.max(S.t+dt,v.currentTime);else{S.t=v.currentTime;if(v.currentTime!==vt){vt=v.currentTime;fermoDa=o;}else{if(v.paused&&v.currentSrc)v.play().catch(()=>{});if(o-fermoDa>(attesa.current&&vt<=0?2000:3500))passa();}}}
       let n=0;for(let i=0;i<TAPPE2995.length;i++)if(S.t>=TAPPE2995[i].t)n=i;setK(n);
-      while(S.s<SUONI2995.length&&S.t>=SUONI2995[S.s][0]){if(S.t-SUONI2995[S.s][0]<0.6)try{AudioMgr.play(SUONI2995[S.s][1]);}catch(_e){}S.s++;}
+      while(_suoni2997()&&S.s<SUONI2995.length&&S.t>=SUONI2995[S.s][0]){if(S.t-SUONI2995[S.s][0]<0.6)try{AudioMgr.play(SUONI2995[S.s][1]);}catch(_e){}S.s++;}
       try{if(typeof window!=='undefined')window.__CPM_G2995={t:Math.round(S.t*100)/100,k:n,foto:S.foto,anticipo:/^blob:/.test((vid.current&&vid.current.currentSrc)||""),file};}catch(_e){}
       if(S.t>DUR2995+(riascolto?3.5:8))chiudi();
     },80);
