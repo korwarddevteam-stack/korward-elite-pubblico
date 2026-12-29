@@ -3393,12 +3393,15 @@ function recuperaGiornateMancate(p,isStale,soloVerifica){
    codice, stesso ordine, stessi semi: stesso salvataggio. Rosso __CPM_NO_G1418 = tutto in un compito come al giro 1335. */
 function _recupera1335(p,isStale,sv){const g=_recupera1418g(p,isStale,sv);let x=g.next();while(!x.done)x=g.next();return x.value;}
 function recuperaAPezzi1418(p,isStale,cb){/* [giro 1418] una partita per pezzo; cb(risultato) quando ha finito, mai per un oggetto diverso */
-  let g;try{g=_recupera1418g(p,isStale,false);}catch(_e){return null;}let fermo=false;
-  const passo=()=>{if(fermo)return;let x;try{x=g.next();}catch(_e){x={done:true,value:null};}
+  /* [giro 3621 · PO-3848] anche UNA partita per pezzo fermava la pagina 0,15-0,4 s a CPU x4, nove volte di fila all'apertura. Ora la partita stessa
+     va a fette (aFette3621, src/14) e ogni pezzo sta sotto i 25 ms. Stessi semi, stesso salvataggio. Rosso __CPM_NO_G3621 = una partita per pezzo. */
+  const _f3621=!(typeof window!=='undefined'&&window.__CPM_NO_G3621)&&typeof aFette3621==='function';
+  let g;try{g=_recupera1418g(p,isStale,false,_f3621);}catch(_e){return null;}let fermo=false;
+  const passo=()=>{if(fermo)return;let x;const t0=performance.now();try{do{x=g.next();}while(_f3621&&!x.done&&performance.now()-t0<25);}catch(_e){x={done:true,value:null};}
     if(!x.done){setTimeout(passo,0);return;}
     try{if(p&&typeof p==='object')_rec1335.set(p,{f:isStale,r:x.value});}catch(_e){}cb(x.value);};
   setTimeout(passo,0);return()=>{fermo=true;};}
-function* _recupera1418g(p,isStale,sv){try{
+function* _recupera1418g(p,isStale,sv,fette){try{
   if(!p||!p.club||!(p.standings||[]).length)return null;
   const myId=p.club.id||p.club.n;const sn=p.season||1;const wk=p.week||1;
   if(!(p.standings||[]).some(r=>r&&(r.id===myId||r.n===p.club.n)))return null;
@@ -3424,7 +3427,9 @@ function* _recupera1418g(p,isStale,sv){try{
     const opp=(typeof CLUBS!=='undefined'&&CLUBS.find(c=>c.id===m.opponentId))||(p.standings||[]).find(r=>r&&r.id===m.opponentId)||(typeof CLUBS!=='undefined'&&CLUBS.find(c=>c.n===m.opponentName));
     if(!opp)continue;
     const sd=standingsSeed(myId,sn,m.week);
-    const sim=simulateMatch(p.club,opp,p.ovr||65,m.isHome,(sd+(m.matchday||0)*31+1)>>>0,sh,{motore:true,stileEroe:(typeof stileMotore==='function'?stileMotore(p):null),stile:(p.coach&&p.coach.style)||null});
+    const _sim3621=()=>simulateMatch(p.club,opp,p.ovr||65,m.isHome,(sd+(m.matchday||0)*31+1)>>>0,sh,{motore:true,stileEroe:(typeof stileMotore==='function'?stileMotore(p):null),stile:(p.coach&&p.coach.style)||null});
+    if(fette)yield* aFette3621(_sim3621);
+    const sim=_sim3621();
     const r={homeScore:sim.homeScore,awayScore:sim.awayScore,won:sim.won,drew:sim.drew};
     st=updateStandings(st,myId,r,sh,{opponentId:m.opponentId||opp.id,seed:sd});
     ris[m.matchday]=r;voci.push({matchday:m.matchday,week:m.week,opp:m.opponentName,r});yield voci.length;}
