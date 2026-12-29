@@ -7581,6 +7581,10 @@ function _diario3707(caso){try{_W3707.n++;const v=Object.assign({t:Date.now(),v:
   const L=JSON.parse(localStorage.getItem('cpm-rete3707')||'[]');L.push(v);localStorage.setItem('cpm-rete3707',JSON.stringify(L.slice(-8)));try{if(typeof cpmEv==='function')cpmEv('rete3707',v);}catch(_e){}}catch(_e){}}
 function _persa3707(r){try{const gl=r.getContext&&r.getContext();return !!(gl&&gl.isContextLost&&gl.isContextLost());}catch(_e){return false;}}
 function _segna3707(r){try{const R=r.render;r.__ult3707=0;r.__nato3707=performance.now();r.render=function(){{const F=typeof window!=='undefined'&&window.__CPM_FINTO3707;if(F&&(F==='fermo'&&!this.__partita3707||F==='partita'&&this.__partita3707))throw new Error('finto3707');}const z=R.apply(this,arguments);r.__ult3707=performance.now();r.__n3707=(r.__n3707|0)+1;return z;};
+  /* [seguito del giro 3707, trovato ripassando le reti su tutte le scene] LA SCENA DOPO NON PAGA IL SILENZIO DI QUELLA PRIMA. La tela passa da una scena all'altra (giro 3033): aperta una scena
+     entro 5 s dalla chiusura di un'altra, il disegnatore vecchio risultava ancora «a schermo» sulla stessa tela e fermo, e dopo 8 s la rete toccava «Salta» sulla scena nuova (spogliatoio dopo il
+     pullman, 3 volte su 3, anche a velocita' piena). Ora chi nasce su una tela ne toglie i disegnatori di prima. Rosso window.__CPM_NO_G3707B, guardiano rete-tela-3707. */
+  if(!window.__CPM_NO_G3707B)for(const x of [..._R3707])if(x!==r&&x.domElement===r.domElement){_R3707.delete(x);if(window.__CPM_R3707===x&&!window.__CPM_NO_G3623B)window.__CPM_R3707=null;}
   _R3707.add(r);if(!_giro3707)_giro3707=setInterval(_guarda3707,1000);}catch(_e){}}
 let _giro3707=0;
 function _tasto3707(cv){/* solo dentro lo strato a tutto schermo della scena (il primo antenato fisso): mai un tasto della Home o del menu */let x=cv.parentElement;for(let k=0;x&&x!==document.body&&k<20;k++,x=x.parentElement){if(getComputedStyle(x).position==='fixed')break;}if(!x||x===document.body||getComputedStyle(x).position!=='fixed')return null;

@@ -5,7 +5,7 @@
    ROSSO CPM_ROSSO=1 (__CPM_NO_G3741, la rete com'era): almeno un rimontaggio durante la preparazione. */
 if (!process.env.CPM_CHROME) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 const { startServer, launchBrowser, sleep } = await import('./lib/harness.mjs'); const { apriBancoV2 } = await import('./lib/banco-v2.mjs');
-const ROSSO = process.env.CPM_ROSSO === '1', CPU = +(process.env.CPM_CPU || 6), srv = await startServer(), b = await launchBrowser(), errs = []; let ec = 1;
+const ROSSO = process.env.CPM_ROSSO === '1', CPU = +(process.env.CPM_CPU || (ROSSO ? 16 : 6)) /* dalla 812 l'ingresso e' piu' svelto: a x6 il silenzio piu' lungo e' 5,5 s, sotto i 12 della rete, e il rosso non aveva niente da tagliare; a x16 sono 29-32 s */, srv = await startServer(), b = await launchBrowser(), errs = []; let ec = 1;
 try { const { ctx, page } = await apriBancoV2(b, srv.address().port, { k: 't412', w: 412, h: 915, touch: true }, { errs });
   await page.evaluate(r => { Object.assign(window, { __CPM_GLB: true, __CPM_COMEVERO703: 1, __CPM_WALKTEST74: 1, __CPM_RETE3707: 1 }); if (r) window.__CPM_NO_G3741 = 1; try { localStorage.removeItem('cpm-rete3707'); } catch (e) {}
     const D = window.__D41 = { inizio: null, fine: null, passo: '', avviso: 0, sd: 0, sp: 0, blocco: 0 }; let u = performance.now(); setInterval(() => { const o = performance.now(); if (D.inizio != null && D.fine == null) D.blocco = Math.max(D.blocco, o - u); u = o; if (document.querySelector('[data-cpm="avviso3d209"]')) D.avviso++; const a = document.querySelector('[data-cpm="attesa703"]');
