@@ -3535,9 +3535,12 @@ const getThisWeekMatchday=()=>{
     /* [giro 3595 · PO-3822] con una gara della Nazionale da giocare l'intervista arriva sempre (intervista183), anche col «Simula», che non passa da preparaDopo3506: la sala era montata solo
        al momento di aprirla. Stessa regola del tasto Simula per scegliere la gara, stessi dati dell'intervista (la gara simulata non ha chi ospita). Rosso __CPM_NO_G3595 */
     const nz=nazionale3595();if(nz)return ()=>preparaStampa3505({...player,club:clubIntervista94(player,nz)||player.club},{ctx:"win",casa:undefined,comp:compIntervista1360(player,nz)});
+    /* [giro 3685 · PO-3912] la presentazione al club nuovo non dipende dalla partita: nella settimana senza gara (o da squalificato) la sala non si preparava e si montava davanti a te. Rosso __CPM_NO_G3685 */
+    const pres3685=()=>!(typeof window!=='undefined'&&window.__CPM_NO_PRES214)&&presentazioneView(player)?()=>preparaStampa3505(player,{ctx:"presentazione",casa:undefined,comp:null}):null;
+    if(!(typeof window!=='undefined'&&window.__CPM_NO_G3685)){const v=pres3685();if(v)return v;}
     if(player.isSuspended)return null;const md=getThisWeekMatchday();if(!md||md.type==="national")return null;
     const opp=/^euro/.test(md.type||"")?(md.opponentData||CLUBS.find(c=>c.id===md.opponentId)||CLUBS.find(c=>c.n===md.opponentName)):avversarioDiGiornata(getLeagueClubs(player),md,player);if(!opp)return null;
-    if(!(typeof window!=='undefined'&&window.__CPM_NO_PRES214)&&presentazioneView(player))return ()=>preparaStampa3505(player,{ctx:"presentazione",casa:undefined,comp:null});
+    {const v=pres3685();if(v)return v;}
     if(player.tutorialDone!==true||!_g3235()||calcMatchWeight(player,opp.id||md.opponentId,player.standings||[],player.week||1)<7)return null;
     return ()=>preparaStampa3505(player,{ctx:"prematch",casa:casa3235(player,md,opp),comp:compIntervista1360(player,md.type==="cup"?"cup":md.type==="euro"?"euro_ko":md.type==="euro_group"?"euro_group":"career")});}catch(_e){return null;}};
   useEffect(()=>{if(screen!=="dashboard"||typeof preparaStampa3505!=='function'||!_g3505())return;let v0=()=>{};let vuoti=0;const vai=()=>{v0();if(sta3505Ref.current()){vuoti=0;v0=dopoVelo3441(()=>{const f=sta3505Ref.current();if(f)f();});}else if(!ivRef3506.current&&!ap3655Ref.current&&++vuoti===3)buttaScena3441('stampa');/* preparata per un'intervista che non c'e' stata: non occupa il posto */};
