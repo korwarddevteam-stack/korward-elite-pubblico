@@ -1551,6 +1551,7 @@
     "attesa-3481": "node attesa-3481.mjs",
     "montaggio-3587": "node montaggio-3587.mjs",
     "stadio-3588": "node stadio-3588.mjs",
+    "yield-sicuri-3609": "node yield-sicuri-3609.mjs",
     "ingresso-3075": "node ingresso-3075.mjs && CPM_PROVA_ROSSO=1 node ingresso-3075.mjs",
     "icona-3026": "node icona-3026.mjs",
     "coppa-3223": "node coppa-3223.mjs",
