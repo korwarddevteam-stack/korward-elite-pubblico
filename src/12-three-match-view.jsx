@@ -15391,9 +15391,11 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
             /* [giro 3404 PO-3631, rosso __CPM_NO_G3404, guardiano pallone-piede-3404] IL LANCIO GIA' ARRIVATO NON SI RIGIOCA. «Conclusione di prima» (partite vere, semi 489 e 490 hl 7): il pallone e'
                gia' fra i piedi dell'eroe, ma il primo tratto e' il lancio del compagno verso un punto 2,6 u piu' avanti (oltre la soglia dei tratti gia' avvenuti, 2,4 u): il pallone faceva un saltello di
                0,6 u da solo, prima che l'eroe si muovesse. Ora quel tratto e' una conduzione dell'eroe: stessa corsa, stessa durata, pallone ai piedi. */
-            if(tlBuildN>1&&tlSeg[0].kind==='through'&&tlSeg[0].fromId!=='HERO'&&tlSeg[1].toId==='HERO'&&hero&&!P.hlDef&&!(typeof window!=='undefined'&&window.__CPM_NO_G3404)&&ball.position.y<0.6&&Math.hypot(ball.position.x-hero.position.x,ball.position.z-hero.position.z)<1.2){
+            if(tlBuildN>1&&tlSeg[0].kind==='through'&&tlSeg[0].fromId!=='HERO'&&tlSeg[1].toId==='HERO'&&hero&&!P.hlDef&&!(typeof window!=='undefined'&&window.__CPM_NO_G3404)&&((ball.position.y<0.6&&Math.hypot(ball.position.x-hero.position.x,ball.position.z-hero.position.z)<1.2)||(sr.current._thr2112&&sr.current._thr2112.k===P.hlSitKey&&sr.current._thr2112.f!=='fine'&&!window.__CPM_NO_G3634/* [giro 3634] il pallone glielo da' la rimessa */))){
               const g=tlSeg[0],_pr=[hero.position.x+50,hero.position.z/0.68+50],_ar=(g.after&&g.after.HERO)||g.to;
               tlSeg=[{...g,g3404:1,kind:'carry',fromId:'HERO',toId:'HERO',from:_pr,to:_ar},{...tlSeg[1],fromId:'HERO',from:_ar},...tlSeg.slice(2)];}
+            /* [giro 3634] il primo passaggio del racconto (compagno -> eroe) e' la rimessa stessa: con la rimessa in volo si toglie, o il pallone tornava indietro e lo si riceveva due volte */
+            if(tlBuildN>1&&tlSeg[0].kind==='pass'&&tlSeg[0].fromId!=='HERO'&&tlSeg[0].toId==='HERO'&&!P.hlDef&&sr.current._thr2112&&sr.current._thr2112.k===P.hlSitKey&&sr.current._thr2112.f!=='fine'&&!(typeof window!=='undefined'&&window.__CPM_NO_G3634)){tlSeg=tlSeg.slice(1);tlBuildN--;}
             /* [giro 2542 PO-2769, rosso __CPM_NO_G2542, guardiano tiro-diretto-2542] CHI HA IL PALLONE E SCEGLIE IL TIRO, TIRA. La costruzione del tiro passa da un
                compagno (appoggio e ritorno), ma l'uomo vero puo' essere a 20-30 u alle spalle, fuori quadro. MISURATO su «Ricevi fra le linee» → «Tiro da fuori»: il pallone
                tornava indietro di 17-28 u verso nessuno e poi rientrava, prima di un tiro da x 37 invece che da dove si era scelto. Se l'uomo dello scambio e' oltre
@@ -15513,6 +15515,9 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                 if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){try{(window.__CPM_DAIVAI229=window.__CPM_DAIVAI229||[]).push({k:P.hlSitKey,i:_i,da:_S,a:_S2});}catch(_e){}}
                 break;}
             }catch(_e229){}}
+            /* [giro 3634 PO-3861, rosso __CPM_NO_G3634, guardiano rimessa-attende-3634] scelta fatta col pallone della rimessa ancora in volo: una giocata senza costruzione prende un tratto d'attesa (tag thr34), poi il calcio */
+            if(!tlOn&&sr.current._thr2112&&sr.current._thr2112.k===P.hlSitKey&&sr.current._thr2112.f!=='fine'&&!(typeof window!=='undefined'&&window.__CPM_NO_G3634)){const _h34=[P.playerX||50,P.playerY||50];
+              tlSeg=[{tag:"thr34",kind:"carry",fromId:'HERO',toId:'HERO',dur:0.06,from:_h34,to:_h34,before:{},after:{}}];tlBuildN=1;tlMap=null;tlOn=true;tlT=0;}
             if(!tlOn)fireConclusion();
           } else if(!_cineTest&&P.hlDef&&P.hlDefTraj&&P.hlDefTraj.inbound){
             /* [7.239.0 #55] IL PALLONE AVVERSARIO ARRIVA DAVVERO: pre-fase difensiva via executor con un
@@ -17862,6 +17867,8 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
         //   Guardato da dt>0 (frame congelati del gate intatti) + isResult. A build-up finito → fireConclusion().
         if(tlOn&&dt>0&&isResult&&tlSeg){
           tlT+=aDt;
+          /* [giro 3634 PO-3861] finche' la rimessa del compagno non e' arrivata ai piedi dell'eroe la giocata non comincia (tetto 3 s). Misurato, seme 559 hl 4: calcio a 0,65 s col pallone a 14 u, poi salto di 8 u */
+          {const _t34=sr.current._thr2112;if(_t34&&_t34.k===P.hlSitKey&&_t34.f!=='fine'&&(_t34.w34||0)<3&&!(typeof window!=='undefined'&&window.__CPM_NO_G3634)){if(!_t34.w34&&_CPM_TEST&&window.__CPM_G3634)window.__CPM_G3634.push(tlSeg.map(g=>[g.tag,g.kind,g.fromId,g.toId,g.from,g.to,g.dur]));/* solo banco */_t34.w34=(_t34.w34||0)+aDt;tlT=Math.max(0,tlT-aDt);const _x4=ball.position.x-hero.position.x,_z4=ball.position.z-hero.position.z;if(Math.hypot(_x4,_z4)>1)_t34.y34=Math.atan2(_x4,_z4);}else if(_t34)_t34.y34=null;}
           /* [7.222.0 revisione PO «la palla sbatte a terra e poi sale» · «cade a terra e poi tenta il colpo di
              testa»] La quota di contatto aerea (7.214/7.220) valeva fuori dal build-up, ma la COSTRUZIONE
              dell azione — che gira prima della conclusione — muoveva il pallone con la propria parabola da terra
@@ -19190,7 +19197,9 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
            pallone con la bandierina giu' lungo il fianco. Ora, nell'esito di fuorigioco, il guardalinee che la camera inquadra (a parita' il piu'
            lontano, che non copre la scena) va sulla linea del fuorigioco (la x del pallone), si ferma e alza la bandierina sopra la testa. */
         {const _on98=P.matchPhase==='hl_result'&&P.hlOutcomeKind==='offside'&&!(typeof window!=='undefined'&&window.__CPM_NO_G1998);
-          if(!_on98)sr.current._lin1998=null;
+          /* [giro 3634] la bandierina si alza dopo il passaggio, non prima: si aspetta che il pallone sia partito (tetto 3,5 s) */
+          let _asp34=false;if(_on98&&!window.__CPM_NO_G3634&&!_cineTest){let Q=sr.current._of34;if(!Q||Q.k!==P.hlSitKey)Q=sr.current._of34={k:P.hlSitKey,t:0,v:false};Q.t+=aDt;if(!Q.v&&((ballArcActive&&ballArcT>0.2)||Q.t>3.5))Q.v=true;_asp34=!Q.v;}else if(!_on98)sr.current._of34=null;
+          if(!_on98||_asp34)sr.current._lin1998=null;
           else{let L=sr.current._lin1998;if(!L){const _sc=m=>{const q=m.position.clone();q.y=1.5;const d=q.distanceTo(camera.position);q.project(camera);return {m,d,ok:Math.abs(q.x)<=1&&Math.abs(q.y)<=1&&q.z<1};};
               const A=_sc(linRef1),B=_sc(linRef2);const W=(A.ok!==B.ok)?(A.ok?A:B):(A.d>=B.d?A:B);if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST))try{window.__CPM_LIN1998S={a:[A.ok,+A.d.toFixed(1),+linRef1.position.x.toFixed(1),+linRef1.position.z.toFixed(1)],b:[B.ok,+B.d.toFixed(1),+linRef2.position.x.toFixed(1),+linRef2.position.z.toFixed(1)],cam:[+camera.position.x.toFixed(1),+camera.position.z.toFixed(1)],scelto:W===A?1:2};}catch(_e){}L=sr.current._lin1998={m:W.m,t:0,tx:Math.max(-45,Math.min(45,(passTargetMesh?passTargetMesh.position.x:ball.position.x)))};}/* la linea e' dove sta chi riceve, fissata all'esito */
             L.t+=aDt;}}
@@ -24637,6 +24646,7 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
           else if(_p._mur1760&&_p._mu65&&!_a._gName&&!_no2365()&&(_a._f65!==_p._mu65.k||_gsp<=0.03)){/* [giro 2365] l'uomo di barriera sta di fronte al pallone (fermo non si girava mai); in aria non gira; a terra si volta a seguirlo */
             const _b65=ball.position,_y65=Math.atan2(_b65.x-_p.position.x,_b65.z-_p.position.z),_d65=((_y65-_a.root.rotation.y+Math.PI*3)%(Math.PI*2))-Math.PI;
             if(_a._f65!==_p._mu65.k){_a._f65=_p._mu65.k;_a.root.rotation.y=_y65;_a._v65=0;}else if(_p._t65==null||_p._giu65){const _w65=clamp(_d65*4,-3.6,3.6),_v65=_a._v65||0;_a._v65=_v65+clamp(_w65-_v65,-dt*14,dt*14);_a.root.rotation.y+=Math.abs(_d65)<Math.abs(_a._v65*dt)?_d65:_a._v65*dt;}else _a._v65=0;}
+          else if(_ai===0&&tlOn&&sr.current._thr2112&&sr.current._thr2112.y34!=null){let _d34=((sr.current._thr2112.y34-_a.root.rotation.y)%(Math.PI*2)+Math.PI*3)%(Math.PI*2)-Math.PI;_a.root.rotation.y+=clamp(_d34*Math.min(dt*9,1),-7*dt,7*dt);}/* [giro 3634] chi aspetta la rimessa guarda il pallone */
           else if(_ai===0&&tlOn&&sr.current._p86&&sr.current._p86.bi===sr.current._tlBi387&&sr.current._p86.k===(propsRef.current&&propsRef.current.hlSitKey)){let _d86=((sr.current._p86.y-_a.root.rotation.y)%(Math.PI*2)+Math.PI*3)%(Math.PI*2)-Math.PI;_a.root.rotation.y+=clamp(_d86*Math.min(dt*9,1),-7*dt,7*dt);}/* [giro 3486] */
           else if(_gsp>0.03&&!_a._isGk&&!_fin415){const _ta=Math.atan2(_gdx,_gdz);let _da=((_ta-_a.root.rotation.y+Math.PI*3)%(Math.PI*2))-Math.PI;_a.root.rotation.y+=_da*Math.min(dt*5.5,1);}
           else if(_fermo2366(_a,_p,_gsp,dt)){/* [giro 2366] */}
@@ -26294,11 +26304,11 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
              if(S.w<1){_PB.hl.getWorldPosition(_V[2]);_PB.hr.getWorldPosition(_V[3]);ball.position.set((_V[2].x+_V[3].x)/2,(_V[2].y+_V[3].y)/2+0.08,(_V[2].z+_V[3].z)/2);}}
            else if(S.f==='volo'){
              S.t+=_dtt;const _tx=hero.position.x-_nx*0.35,_tz=hero.position.z-_nz*0.35,_ty=1.25;
-             const _D=Math.hypot(_tx-S.o.x,_tz-S.o.z),_T=Math.max(0.55,_D/13),u=Math.min(1,S.t/_T);
+             const _D=Math.hypot(_tx-S.o.x,_tz-S.o.z),_T=Math.max(0.55,_D/(S.w34?19:13)),u=Math.min(1,S.t/_T);/* [giro 3634] scelta gia' fatta: rimessa piu' tesa */
              ball.position.set(S.o.x+(_tx-S.o.x)*u,S.o.y+(_ty-S.o.y)*u+1.6*4*u*(1-u),S.o.z+(_tz-S.o.z)*u);
              if(u>=1){S.f='petto';S.t=0;}}
            else if(S.f==='petto'){S.t+=_dtt;const u=Math.min(1,S.t/0.35);const _tx=hero.position.x-_nx*0.35,_tz=hero.position.z-_nz*0.35;
-             ball.position.x+=(_tx-ball.position.x)*Math.min(1,_dtt*6);ball.position.z+=(_tz-ball.position.z)*Math.min(1,_dtt*6);ball.position.y=1.25+(0.22-1.25)*u*u;
+             const _k34=S.w34?1:Math.min(1,_dtt*6);ball.position.x+=(_tx-ball.position.x)*_k34;ball.position.z+=(_tz-ball.position.z)*_k34;ball.position.y=1.25+(0.22-1.25)*u*u;
              if(u>=1)S.f='fine';}
            if(S.f!=='fine'){if((_R._ws524=36)&&_R._bj0){_R._bj0.src='rimessa2112';if(_R._bj0.srcs)_R._bj0.srcs.push('rimessa2112');}}
            if(typeof window!=='undefined'&&(window.__CPM_REC||_CPM_TEST)){try{const A=window.__CPM_R2112||(window.__CPM_R2112=[]);if(A.length<4000){_PB.hl.getWorldPosition(_V[2]);_PB.hr.getWorldPosition(_V[3]);
