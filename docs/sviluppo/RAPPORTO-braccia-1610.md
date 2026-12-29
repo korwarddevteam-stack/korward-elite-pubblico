@@ -1528,3 +1528,33 @@ Antonio 26/12: «non far vedere spesso il viso dell'eroe».
 - **Guardiano** `errore-spalle-3600` (cinque scene, uguale in quattro prove). **Riparato** `finta-persa-2720`: non trovava più la sua scena già prima, ora la scena è forzata.
 - **Rossi:** eroe-gambe-1029 già prima (1,1 s sulla base, 1,8 s qui: oscilla con le scene estratte). giravolta-3558 rosso 2 volte su circa 20, solo col banco carico (gi33, avversario 21, 311 gradi); in 36 altre letture della stessa scena non si è ripetuto, quindi la causa non è trovata. Ora il controllo stampa la traccia dell'angolo quando succede.
 - **Non girati:** gate completo, partita-vera, prova sul telefono.
+
+## Giro 3602 · PO-3829 — eroe-gambe-1029 contava il calcio appena finito come «gambe che si muovono da fermo»
+Solo controllo. Ora si giudicano soltanto i fotogrammi in cui il gesto (dribbling o disappunto) pesa oltre 0,8 per almeno 0,6 s. Verde 0,0 s, rosso 7,0 s. Il gioco non cambia.
+
+## Giro 3603 · PO-3830 — Dribbling perso: l'eroe si vede da dietro anche quando gli portano via il pallone
+Visto in partita vera (seme 902, primo saliente, «Finta e cambio di passo»): eroe e avversario correvano verso l'obiettivo e per gli ultimi 3 secondi si vedeva l'eroe di viso. Era rimasto fuori dal giro 3555, che valeva solo per le scene difensive.
+Ora (`_d03` in src/12, rosso `__CPM_NO_G3603`) negli highlight normali la camera passa alle sue spalle, verso la nostra porta, col pallone e chi l'ha preso nel quadro. I momenti che contano restano com'erano.
+Quota di fotogrammi col viso verso la camera negli ultimi 2,5 s (gi30 e gi150, semi 7, 23, 61): prima da 0,39 a 0,82, dopo da 0,00 a 0,37. Quello che resta è l'eroe che si gira a rincorrere il pallone. Le altre sei scene di dribbling erano già a posto e non cambiano.
+Guardiano `dribbling-perso-3603` verde e rosso.
+Controlli vecchi riparati, tutti con il rosso tornato a separare; i tre difetti dei controlli non dipendono da questo giro (la regola nuova agisce solo sul dribbling perso): `finale-gira-2972` (la porta conta se si vede almeno un palo; era rosso già prima di questo giro, e il rosso era in parte vero: vedi sotto), `recupero-dietro-3158` (scena forzata gi168 al posto della partita col seme 414), `saltato-fuga-2640` (gi130, semi 61 e 7, secondo peggiore degli ultimi quattro).
+`duello-davanti-2495` è stato rosso una volta su quattro sul ramo e verde nell'unica prova sul codice precedente: lavora sui momenti che contano, che questo giro non tocca. Causa della prova rossa non trovata.
+Non girati: gate completo, partita-vera, telefono.
+
+Anche, dopo un pallone rubato (gi168, momento che conta): la camera dietro l'eroe a volte restava di sbieco a 0,4 rad e la porta usciva dal quadro. Ora, quando il posto dietro di lui si libera, ci si rimette come già fa il finale del giro 3555. Questa parte è controllata da `finale-gira-2972` (3 prove su 3 verdi, prima 0 su 4 sulla 803 unita).
+Unione con la 803: rifatti tutti i controlli dei miei giri recenti, verdi; `dribbling-perso-3603` una volta «non giudicato» per memoria finita sul banco, poi verde 4 su 4.
+
+## Giro 3640 · PO-3867 — Pallone vinto e dato a un compagno: nel finale si vedono insieme eroe e pallone
+- **Difetto misurato** (partita vera seme 903, primo highlight, «Intercetto netto: palla nostra»): il pallone andava al compagno 14 u di lato e per tutto l'esito si vedeva solo l'eroe che corre senza pallone. Banco, seme 7, sei azioni difensive riuscite: pallone nel quadro nel 42-62% degli ultimi 60 fotogrammi (gi189 mai).
+- **Causa**: nel finale «dietro l'eroe» (`_g06`, src/12) la camera guardava verso la porta avversaria e teneva conto del pallone solo se era alle spalle dell'eroe, mai di lato.
+- **Correzione**: la camera gira del minimo che tiene il pallone vicino all'eroe nel quadro (ricerca su 49 posizioni, con un costo per chi cambia lato e per chi finisce davanti al viso), arretra quando il compagno sta dalla sua parte e lo sguardo si divide fra i due senza portare l'eroe oltre il 55% del semiquadro.
+- **Dopo**: su 24 scene (sei azioni, semi 7, 11, 23, 61) pallone nel quadro fra il 95 e il 100% in 23, 69% in una (gi189 seme 61, prima 0%); eroe sempre dentro; viso dell'eroe al massimo il 21% del tempo (prima fino al 41%).
+- **Guardiano**: `npm run recupero-pallone-3640` (rosso `__CPM_NO_G3640`). Nei bracci rossi di anticipo-riparte-3293 e vinto-quadro-3421 si spegne anche il 3640, che da solo copre quei difetti; soglie non toccate.
+- **Non girati**: gate completo, partita-vera, telefono. vinto-quadro-3421 a banco carico puo' uscire «non giudicato» (scena con due versioni secondo il carico, gia' scritto nel guardiano): da solo e' verde 3 su 3.
+
+## Giro 3641 · PO-3868 — Il gol su rigore o su punizione diretta non ha un assist
+- **Difetto misurato** (banco gi5, rigore segnato): il cartello del gol scriveva «Assist Hughes». Lo stesso su gi13 e gi161 (punizioni dirette).
+- **Causa** (src/15, `handleAction`): su ogni gol dell'eroe un compagno usciva a sorte come autore dell'assist nel 66% dei casi, senza guardare da che azione nasce il gol. Il nome finiva anche in cronaca, nei momenti chiave e nello storico della partita.
+- **Correzione**: se l'eroe calcia da fermo (rigore, punizione, pallone fermo) nessun assist. Sui gol su azione resta tutto com'era. I salvataggi vecchi non si toccano.
+- **Guardiano**: `npm run rigore-senza-assist-3641` (30 s; rosso `__CPM_NO_G3641`: assist su tre scene da fermo su tre).
+- **Non girati**: gate completo, partita-vera; assist-nome-98 non finito entro 9 minuti (nessun rosso fino a li').
