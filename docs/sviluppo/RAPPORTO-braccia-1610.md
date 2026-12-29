@@ -1705,3 +1705,4 @@ Misura dopo: porta intera in tutte le scene di tiro del guardiano, pallone dentr
 - **Controllo vecchio:** in `guardia-finita-3530` il braccio rosso spegne anche il 3748, che rialza gli stessi avversari per un'altra via; soglie invariate.
 - **Rosso già prima:** `volano-366`, braccio rosso cieco (0,129 u; sulla base senza il giro 0,115; attesi 0,15); il verde è a posto.
 - **Non girati:** gate completo, partita-vera, telefono.
+- **Dopo l'unione con la 812:** circa 50 controlli rigirati, verdi. `finta-persa-2720` non giudicava più (col seme 61 l'eroe ora resta di fianco a chi scappa): spostato sul seme 63 con partenza fissa, soglie invariate. `gambe-festa-3471`, `sopra-i-corpi-2204` e `dribbling-suo-3294` rossi una volta a banco carico (memoria finita nel primo), verdi da soli.
