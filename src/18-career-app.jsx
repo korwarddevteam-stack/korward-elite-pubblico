@@ -3491,6 +3491,11 @@ const getThisWeekMatchday=()=>{
   /* [giro 3246] la fase finale si conosce settimane prima: i volti del CT e del papa' si preparano adesso, sulla Home */
   const em3246=player.euroMondiale,torneo3246=!!(em3246&&em3246.active&&!em3246.done&&em3246.phase==="group");
   useEffect(()=>{if(!torneo3246||screen!=="dashboard"||typeof scaldaSala3246!=='function')return;const t=setTimeout(()=>{try{scaldaSala3246(player);}catch(_e){}},(+window.__CPM_MS2356)||5000);return()=>clearTimeout(t);},[torneo3246,screen,player.week,player.season]);// eslint-disable-line
+  /* [giro 3669 · PO-3896] quando la prima gara della fase finale e' quella da giocare, il salotto della convocazione si monta dietro la Home (src/16). Aperto o non piu' in arrivo, la copia si smonta */
+  const menu3669=screen==="dashboard"||screen===tab;/* «Simula» sta nella scheda della Nazionale: girare fra le schede non smonta la scena */const sal3669=React.useMemo(()=>{try{const em=player.euroMondiale;if(!torneo3246||!menu3669||festa848||typeof preparaSalotto3669!=='function'||!_g848()||_emInAttesa(em,player)||assente1482(player))return null;
+    const r=convocazione848(player,{tipo:"euroMondiale",opp:(em.groupOpponents||[])[em.groupMatchIdx||0]||"Avversario"});return r&&r.grande&&sala3246(player,r.dati)?r.dati:null;}catch(_e){return null;}},[player,menu3669,festa848,torneo3246]),ks3669=React.useMemo(()=>{try{return sal3669?JSON.stringify(sal3669.scena2461):"";}catch(_e){return "";}},[sal3669]),fe3669=useRef(null);fe3669.current=festa848;
+  useEffect(()=>{if(!ks3669)return;const via=dopoVelo3441(()=>preparaSalotto3669(player,sal3669));return()=>{via();if(!fe3669.current)buttaSalotto3669();};},[ks3669]);// eslint-disable-line
+  useEffect(()=>{if(!menu3669&&!festa848&&typeof buttaSalotto3669==='function')buttaSalotto3669();},[menu3669,festa848]);
   /* [giro 3441 · PO-3668] la parata si monta dietro il gala dei premi, fra una busta e l'altra: finito il gala si apre subito. Se si va altrove si smonta */
   useEffect(()=>{if(typeof preparaParata3441!=='function')return;if(screen==="seasonAwards"&&seasonEndData)return dopoVelo3441(()=>preparaParata3441(seasonEndData,player),presto3625);/* [giro 3625 · PO-3852] 0,9 s dopo l'apertura del gala invece di 3,6: chi salta in fretta la serata trovava la parata ancora da montare */
     if(screen!=="seasonEnd")buttaScena3441('parata');},[screen,seasonEndData]);// eslint-disable-line
@@ -8877,9 +8882,10 @@ const getThisWeekMatchday=()=>{
   };
   /* [giro 3247 · PO-3474] LA LISTA SENZA IL TUO NOME: in estate, sulla Home, una volta per edizione (fuoriLista3247 decide, src/17). La
      scena dal divano, oppure, dove il 3D non parte, solo la riga nel diario. Nessuna regola di convocazione cambia. */
+  const [giro3669,setGiro3669]=useState(0);
   useEffect(()=>{if(screen!=="dashboard"||festa848||(player.week||1)<=38)return;const r=fuoriLista3247(player);if(!r)return;
-    const t=setTimeout(()=>{try{if(typeof sala3246==='function'&&sala3246(player,r.dati)){setFesta848({dati:r.dati,chiavi:r.chiavi,fuori3247:r});setScreen("convocazione848");}else setPlayer(p=>segnaFuori3247(p,r));}catch(_e){}},700);return()=>clearTimeout(t);
-  },[player,screen,festa848]);// eslint-disable-line
+    const t=setTimeout(()=>{try{if(typeof aspettaSalotto3669==='function'&&aspettaSalotto3669(player,r)){setGiro3669(x=>x+1);return;}/* [giro 3669] si apre quando e' pronta */if(typeof sala3246==='function'&&sala3246(player,r.dati)){setFesta848({dati:r.dati,chiavi:r.chiavi,fuori3247:r});setScreen("convocazione848");}else setPlayer(p=>segnaFuori3247(p,r));}catch(_e){}},700);return()=>clearTimeout(t);
+  },[player,screen,festa848,giro3669]);// eslint-disable-line
   /* [giro 3246 · PO-3473, Antonio 27/12 «le convocazioni in nazionale delle fasi finali devono essere epiche»] chi SIMULA la prima gara
      della fase finale non vedeva mai la convocazione: la scena stava solo sulla strada di «Gioca». Ora arriva anche con «Simula» (Home e
      scheda del torneo; «Vai al prossimo momento» si ferma gia' li'), una volta per edizione, poi la gara si simula. Da infortunato no: non sei convocato. */
