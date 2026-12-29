@@ -13,3 +13,8 @@ Home, Classifica, Club, Home e subito «Gioca»: sala della riunione in 0,13 s, 
 
 ## Controllo
 `npm run pronta-3692` (R riunione · I intervista · P in partita non resta niente), `:rosso` boccia R e I. Telefono vero non misurato.
+
+## Prove vicine corrette
+- `pronta-3525` R pretendeva che la festa si smontasse cambiando scheda: era il difetto corretto qui. Ora chiede che resti pronta fra le schede e sparisca quando la festa non è più dovuta.
+- `pronta-3444` contava un velo con `visibility:hidden` e aspettava per sempre: scartato come nelle altre sonde (verde 0,81 s, rosso 9,13 s).
+- Bocciate con due sonde insieme e passate da sole: `pronta-3489`, `pronta-3626`.
