@@ -21,4 +21,19 @@ Prova sulla 806 (pagina di banco, partita della Nazionale), lasciando apposta un
 
 ## Prove
 Guardiano `npm run attesa-persa-3623`: verde, spogliatoio finito a 14,59 s e attesa tolta dal conto; rosso, fermo a 1,7 s dopo 160 fotogrammi.
-Catena: vedi in fondo.
+
+## Seconda correzione: la partita finita restava in memoria (dal 3707, online con la 808)
+`window.__CPM_R3707` teneva il disegnatore della partita, e con lui tutta la sua scena. Ora, 5 s dopo che la tela è uscita dalla pagina, il riferimento va a null (`_guarda3707`, rosso `__CPM_NO_G3623B`).
+
+memoria-2483 parte B, Home dopo la prima partita, una corsa per versione:
+
+| versione | memoria | scene vive |
+|---|---|---|
+| main 807, senza 3707 | 167 MB | 0 |
+| con 3707, senza questa correzione | 262 MB | 1 |
+| con 3707 e questa correzione | 170 MB | 0 |
+
+Dopo la seconda partita il controllo resta rosso (198 MB, 1 scena viva; 807: 179 MB e 0). Istantanea della memoria: la scena rimasta NON è una partita, è una scena preparata in anticipo dietro la Home (tela 360x470 in pagina, `at41` e `ferma3441` veri). Il guardiano non distingue le scene preparate da quelle dimenticate.
+
+## Catena
+Il commit è consegnato PRIMA della catena, su richiesta del treno: verdi solo `attesa-persa-3623` e `rete-3707`, girati prima della seconda correzione. Le 17 sentinelle non sono girate alla consegna.
