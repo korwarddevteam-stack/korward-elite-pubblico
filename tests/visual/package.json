@@ -2861,6 +2861,7 @@
     "parata-tiratore-3571": "node parata-tiratore-3571.mjs",
     "risultato-attesa-3572": "node risultato-attesa-3572.mjs",
     "pillola-linguette-3573": "node pillola-linguette-3573.mjs",
+    "marcatore-nominato-3599": "node marcatore-nominato-3599.mjs",
     "autografi-1877": "node autografi-1877.mjs",
     "sfarfallio-1974": "node sfarfallio-1974.mjs",
     "barra-1985": "node barra-1985.mjs && FL=__CPM_NO_G1985 node barra-1985.mjs",
