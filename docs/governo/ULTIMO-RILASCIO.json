@@ -1,10 +1,10 @@
 {
-  "versione": "7.999.805",
-  "precedente": "7.999.804",
+  "versione": "7.999.806",
+  "precedente": "7.999.805",
   "quando": "2026-12-29T01:20:00Z",
   "tag": null,
   "modo": "manuale-PO",
   "corsa_treno": "gate completo verde sul ramo",
-  "nota": "Le scene fuori partita si preparano prima e dietro la Home: la festa dopo la partita, l'intervista dopo lo spogliatoio, la conferenza stampa d'inizio stagione, il campo del ritiro durante il viaggio in pullman e «Vai al prossimo momento» arrivano già pronte (giri 3604-3608, 3629, 3655-3657, 3660-3662); dopo un aggiornamento il telefono richiede solo i file 3D davvero cambiati, e maniche e teste rifinite restano salvate (giri 3638-3639); una scivolata o un contrasto vinto fanno ripartire l'eroe e il compagno va a prendere il pallone (giri 3645-3646); la camera tiene insieme eroe e pallone dopo un pallone vinto o perso in dribbling, e il gol su rigore o punizione non riceve più un assist a sorte (giri 3602-3603, 3640-3641)",
+  "nota": "I bambini hanno finalmente un aspetto da bambini: corpo, testa e posa più piccoli e proporzionati (giri 3460-3461, approvati da Antonio); la fascia di statistiche e pagelle della partita 2D ha il fondo pieno, i colori delle squadre e tasti disegnati (giro 3330); i telefoni da 2-4 GB preparano le scene dietro la Home una alla volta e dopo la firma visite e arrivo allo stadio arrivano pronti (giri 3658-3659); le scene nascoste non muovono i corpi a ogni pezzo (giro 3665); nello scambio col compagno il pallone resta sullo schermo e nel cross col dribbling c'è un solo stacco nero (giri 3642-3643); in «Rientra e tira» il compagno non finisce più addosso all'eroe (giro 3647); dopo un tiro sbagliato la gamba non scatta più quando riprendi a correre (giro 3650)",
   "data": "2026-12-21T12:10:00Z"
 }
