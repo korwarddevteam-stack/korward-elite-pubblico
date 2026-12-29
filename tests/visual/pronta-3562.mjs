@@ -4,14 +4,14 @@
      A · la firma è pronta o in preparazione prima della scelta, e si vede al massimo TETTO secondi dopo il tocco sull'offerta
      B · mentre la firma si carica dietro non si monta la scelta
      C · la scelta non è persa: a firma pronta torna a montarsi, o resta in fila; nessun errore
-   Uso: npm run pronta-3562 · CPM_ROSSO=1 (__CPM_NO_G3562) deve bocciare A. */
+   Uso: npm run pronta-3562 · CPM_ROSSO=1 (__CPM_NO_G3562) deve bocciare A · CPM_ROSSO=1 CPM_GIRO=3628 (la copia pronta si butta al tocco) deve bocciare A. */
 if (!process.env.CPM_CHROME) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 import fs from 'node:fs';
 const { startServer, launchBrowser, installCdnRoutes, sleep } = await import('./lib/harness.mjs');
 const ROSSO = process.env.CPM_ROSSO === '1', CPU = +(process.env.CPM_CPU || 2), LEGGE = +(process.env.CPM_LEGGE || 9), TETTO = +(process.env.CPM_TETTO || 2.5);
 const ko = [], ok = (l, c, t) => { if (!c) ko.push(l); console.log((c ? '  ✓ ' : '  ✗ ') + l + ' · ' + t); }; let ec = 1; const srv = await startServer(), b = await launchBrowser();
 try { const pg = await (await b.newContext({ viewport: { width: 384, height: 758 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' })).newPage(), pe = []; await installCdnRoutes(pg); pg.on('pageerror', e => pe.push(String(e.message).slice(0, 160)));
-  await pg.addInitScript(([s, r]) => { Object.assign(window, { __CPM_GLB: true, __CPM_FIRMA1019: 1, __CPM_INFERMERIA1018: 1, __CPM_G1253: 1, __CPM_POP224: 1 }, r ? { __CPM_NO_G3562: 1 } : {}); if (!sessionStorage.getItem('g')) { localStorage.setItem('cpm-v3', JSON.stringify(s)); sessionStorage.setItem('g', '1'); } }, [JSON.parse(fs.readFileSync(new URL('./fixtures/save-1537-offerta.json', import.meta.url))), ROSSO]);
+  await pg.addInitScript(([s, r]) => { Object.assign(window, { __CPM_GLB: true, __CPM_FIRMA1019: 1, __CPM_INFERMERIA1018: 1, __CPM_G1253: 1, __CPM_POP224: 1 }, r ? { ['__CPM_NO_G' + r]: 1 } : {}); if (!sessionStorage.getItem('g')) { localStorage.setItem('cpm-v3', JSON.stringify(s)); sessionStorage.setItem('g', '1'); } }, [JSON.parse(fs.readFileSync(new URL('./fixtures/save-1537-offerta.json', import.meta.url))), ROSSO && (process.env.CPM_GIRO || '3562')]);
   await pg.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 });
   const tasto = async (re, ms = 60000) => { const l = pg.locator('button').filter({ hasText: re }).last(); await l.waitFor({ state: 'visible', timeout: ms }); return l; };
   await (await tasto(/Continua/i, 90000)).tap(); const acc = await tasto(/^\s*accetta\b/i);
