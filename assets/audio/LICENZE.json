@@ -2243,7 +2243,7 @@
    "nota": "brusio in loop della partita, invariato dal giro 149"
   },
   "music/menu/429-a-orchestra.ogg": {
-   "evento": "music.home: home, menu e video intro (scelta PO 27/11, giro 430)",
+   "evento": "music.home fino al giro 3584; ora suona solo col rosso __CPM_NO_G3584",
    "cc0": true,
    "candidato": "A",
    "titolo": "Determined Pursuit (Epic Orchestra Loop)",
@@ -2276,7 +2276,7 @@
    }
   },
   "music/menu/429-a-orchestra.mp3": {
-   "evento": "music.home: home, menu e video intro (scelta PO 27/11, giro 430)",
+   "evento": "music.home fino al giro 3584; ora suona solo col rosso __CPM_NO_G3584",
    "cc0": true,
    "candidato": "A",
    "titolo": "Determined Pursuit (Epic Orchestra Loop)",
@@ -4390,6 +4390,66 @@
    "byte": {
     "ogg": 473019,
     "mp3": 558164
+   }
+  },
+  "music/menu/3584-tutti-in-campo.ogg": {
+   "evento": "music.home: home, menu e video intro (scelta di Antonio 29/12, giro 3584)",
+   "cc0": true,
+   "titolo": "Tutti in campo",
+   "generatore": "tools/audio-3584/genera.py",
+   "formati": [
+    "ogg",
+    "mp3"
+   ],
+   "durata_s": 51.613,
+   "canali": 2,
+   "lufs": -19.0,
+   "picco_dbfs": -10.3,
+   "loop": true,
+   "giunto": {
+    "salto": 0.01122,
+    "p99_passi": 0.06513
+   },
+   "byte": {
+    "ogg": 577587,
+    "mp3": 826797
+   },
+   "sorgente": {
+    "pagina": "https://github.com/sfzinstruments/karoryfer.black-and-blue-basses",
+    "file": "npm @kition/resource-instruments-electric-bass 1.0.0, @kition/resource-instruments-acoustic-drums 1.0.0 (https://github.com/sfzinstruments/virtuosity_drums), supersonic-scsynth-samples 0.107.2",
+    "autore": "Korward Elite (composizione nostra, fatta con l'IA) su registrazioni di Karoryfer Samples e Versilian Studios",
+    "licenza": "CC0 1.0 (LICENSE dei tre pacchetti)",
+    "letta": "2026-12-29"
+   }
+  },
+  "music/menu/3584-tutti-in-campo.mp3": {
+   "evento": "music.home: home, menu e video intro (scelta di Antonio 29/12, giro 3584)",
+   "cc0": true,
+   "titolo": "Tutti in campo",
+   "generatore": "tools/audio-3584/genera.py",
+   "formati": [
+    "ogg",
+    "mp3"
+   ],
+   "durata_s": 51.613,
+   "canali": 2,
+   "lufs": -19.0,
+   "picco_dbfs": -10.3,
+   "loop": true,
+   "giunto": {
+    "salto": 0.01122,
+    "p99_passi": 0.06513
+   },
+   "byte": {
+    "ogg": 577587,
+    "mp3": 826797
+   },
+   "sorgente": {
+    "pagina": "https://github.com/sfzinstruments/karoryfer.black-and-blue-basses",
+    "file": "npm @kition/resource-instruments-electric-bass 1.0.0, @kition/resource-instruments-acoustic-drums 1.0.0 (https://github.com/sfzinstruments/virtuosity_drums), supersonic-scsynth-samples 0.107.2",
+    "autore": "Korward Elite (composizione nostra, fatta con l'IA) su registrazioni di Karoryfer Samples e Versilian Studios",
+    "licenza": "CC0 1.0 (LICENSE dei tre pacchetti)",
+    "letta": "2026-12-29"
    }
   }
  }

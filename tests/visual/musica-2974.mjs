@@ -24,7 +24,7 @@ async function braccio(rosso) {
   await sleep(500); const D = await vivo(); await ctx.close(); return { pronti, A, B, n, D, err };
 }
 const [V, R] = await Promise.all([braccio(0), braccio(1)]); await b.close(); srv.close();
-const F = { home: 'music/menu/429-a-orchestra', premiazioni: 'music/awards/trionfo', presentazione: 'music/ceremony/cacciatori-di-tempeste', finestagione: 'music/ceremony/il-mondo-e-nostro' };
+const F = { home: 'music/menu/3584-tutti-in-campo', premiazioni: 'music/awards/trionfo', presentazione: 'music/ceremony/cacciatori-di-tempeste', finestagione: 'music/ceremony/il-mondo-e-nostro' };
 const suonano = r => Object.keys(F).every(k => r.B[k] && r.B[k].ms <= 6000 && Math.abs(r.B[k].d - dur(F[k])) <= 0.2);
 const okV = V.pronti && V.A <= 30 && suonano(V) && V.n.nuove === 0 && V.n.musica == null && V.D <= 30 && !V.err.length, okR = R.pronti && R.A >= 90 && suonano(R) && !R.err.length;
 console.log((okV ? '✓' : '✗') + ' verde ' + JSON.stringify(V) + '\n' + (okR ? '✓' : '✗') + ' rosso ' + JSON.stringify(R) + '\n' + (okV && okR ? '✅ musica-2974 verde' : '❌ musica-2974 ROSSO')); process.exit(okV && okR ? 0 : 1);

@@ -7,7 +7,7 @@
 import { spawn } from 'node:child_process'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
 const SCENE = [['29', '0', '40,50'], ['29', '0', '45,50']];/* scena, azione, punto del campo */
 const gira = ([gi, az, pos], flag) => new Promise(fine => { const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tl2966-'));
-  const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: 'ignore', env: { ...process.env, CPM_OUT: dir, CPM_GI: gi, CPM_AZ: az, CPM_POS: pos, CPM_ESITO: 'success', CPM_SEC: '8', CPM_OGNI: '0', CPM_W: '256', CPM_H: '505', CPM_ARRAY: '__CPM_G1892', CPM_FLAGS: ['__CPM_FORCE_KIND=chance', flag].filter(Boolean).join(',') } });
+  const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: 'ignore', env: { ...process.env, CPM_OUT: dir, CPM_GI: gi, CPM_AZ: az, CPM_POS: pos, CPM_ESITO: 'success', CPM_SEC: '8', CPM_OGNI: '0', CPM_W: '256', CPM_H: '505', CPM_ARRAY: '__CPM_G1892', CPM_FLAGS: ['__CPM_FORCE_KIND=chance', '__CPM_NO_G3653'/* [giro 3653] adesso avanza e tira chi riceve: qui si prova la strada del terzo uomo, che resta sui cambi di gioco */, flag].filter(Boolean).join(',') } });
   const t = setTimeout(() => p.kill(), 300000);
   p.on('exit', () => { clearTimeout(t); let A = []; try { A = JSON.parse(fs.readFileSync(dir + '/array.json')) || []; } catch (e) {} fs.rmSync(dir, { recursive: true, force: true }); fine(A.length ? (A.find(r => r.tiro) || A[0]) : null); }); });
 const una = async br => { const R = []; for (const s of SCENE) R.push(await gira(s, br === 'rosso' ? '__CPM_NO_G2966' : ''));

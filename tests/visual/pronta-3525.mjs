@@ -4,7 +4,7 @@
    COME MISURA, carriera vera, processore CPU volte piu' lento, tocco vero, orologio della pagina.
      F · dal tocco alla scena senza velo al massimo TETTO secondi · la festa comincia dall'inizio · muta finche' si prepara, musica al tocco · le scritte e la foto del diario arrivano ·
          a festa finita non resta nessuna tela · la Home mentre si prepara resta ferma al massimo MASSIMO ms
-     R · cambiata pagina senza festeggiare: la scena preparata si smonta
+     R · girare fra le schede non la smonta (giro 3692); quando la festa non e' piu' dovuta si smonta
    Uso: npm run pronta-3525 [-- --solo=F|R] · CPM_ROSSO=1 (__CPM_NO_G3525) deve bocciare il tempo, e solo quello. */
 import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
@@ -50,7 +50,9 @@ async function festa() {
 }
 async function rimandata() {
   const { ctx, page, err } = await apri(); await page.waitForFunction(() => document.querySelector('[data-pronta3441="attesa"] canvas'), null, { timeout: 60000 });
-  await page.evaluate(() => window.__CPM_CAREER.goTab('profile')); await sleep(2500); const D = await tele(page); ok('R smontata', D.el === 0 && D.tele === 0, `pagina cambiata senza festeggiare: ${JSON.stringify(D)}`); if (err.length) ok('R errori', false, err.slice(0, 3).join(' | ')); await ctx.close();
+  const ch = () => page.evaluate(() => _PR3441.has('festa')); await page.waitForFunction(() => _PR3441.has('festa'), null, { timeout: 60000 });
+  await page.evaluate(() => window.__CPM_CAREER.goTab('profile')); await sleep(2500); const resta = await ch(); ok('R scheda', resta, `[giro 3692] guardando il Profilo la festa resta pronta: ${resta}`);
+  await page.evaluate(() => { const C = window.__CPM_CAREER; C.patch({ titleCelebSeason: C.snapshot().season }); }); await sleep(2500); const via = !(await ch()); ok('R smontata', via, `festa non piu' dovuta, smontata: ${via}`); if (err.length) ok('R errori', false, err.slice(0, 3).join(' | ')); await ctx.close();
 }
 try { for (const [k, f] of [['F', festa], ['R', rimandata]]) if ((!SOLO || SOLO === k) && !(ROSSO && k === 'R')) await f();
   if (ROSSO) { ec = ko.join() === 'F tempo' ? 0 : 1; console.log(ec ? `FAIL [rosso] atteso F tempo, falliti: ${ko.join() || 'nessuno'}` : 'PASS [rosso] senza il giro 3525 si aspetta a festa aperta'); }
