@@ -3521,6 +3521,7 @@ const getThisWeekMatchday=()=>{
   const _dati3534=(md,opp)=>dati2789(player,md,opp,motivo2789(player,md)||{tipo:'big',etichetta:"Big match"},player.compito876);
   const com3534=(()=>{try{if(!_daLeggere876||screen!=="dashboard"||riun2789||!_on876()||!_g2789())return null;const md=getThisWeekMatchday(),opp=md&&CLUBS.find(c=>c.id===md.opponentId);return opp?{md,opp,k:chiave2789(player,md)}:null;}catch(_e){return null;}})();
   const[ok3534,setOk3534]=useState('');const com3534Ref=useRef(null);com3534Ref.current=com3534&&{q:()=>_dati3534(com3534.md,com3534.opp),p:player};const comK3534=com3534?com3534.k:'';
+  useEffect(()=>{if(riuK3504||com3534||riun2789||typeof viaRiu3715!=='function')return;const t=setInterval(viaRiu3715,1500);return()=>clearInterval(t);},[riuK3504,!!com3534,!!riun2789,player.week]);// eslint-disable-line /* [giro 3715] la riunione di una gara gia' giocata lascia il posto */
   useEffect(()=>{if(!comK3534)return;if(typeof _g3534!=='function'||!_g3534()){setOk3534(comK3534);return;}
     const t0=performance.now();let v0=null,iv=0;const apri=()=>{clearInterval(iv);if(v0)v0();setOk3534(comK3534);};
     iv=setInterval(()=>{const C=com3534Ref.current;if(!C)return;try{const q=C.q();if(performance.now()-t0>45000||prontaRiu3534(C.p,q))return apri();
@@ -3598,6 +3599,7 @@ const getThisWeekMatchday=()=>{
   useEffect(()=>{if(!vis3548.current||kf3489||firma1019||infScena1018||sc3692!=="dashboard")return;vis3548.current=false;buttaScena3441('infermeria');},[kf3489,!!firma1019,!!infScena1018,sc3692]);// eslint-disable-line
   const dp3489=React.useMemo(()=>{try{if(!dash3692||pres2588||salta163||typeof THREE==="undefined"||(_CPM_TEST&&!window.__CPM_G2588_ON))return null;const m=momento2588(player),d=m&&dati2588(player,m);return d&&(!d.f2588||!window.__CPM_NO_G3526)?d:null;}catch(_e){return null;}},[player,dash3692,pres2588,salta163]),d3525=React.useMemo(()=>dash3692&&!festa387&&!salta163?festa3525(player):null,[player,dash3692,festa387,salta163]),k3525=d3525&&!kf3489?firmaFesta3525(d3525,player):""/* [giro 3525] la festa col suo riquadro sulla Home: prima del discorso */,kp3489=dp3489&&!kf3489&&!k3525?chiavePres3489(dp3489,player):"";
   useEffect(()=>{if(k3525)return preparaPoi3489('festa',()=>stageFesta3525(d3525,player,null),k3525);},[k3525]);// eslint-disable-line
+  if(typeof cena3715==='function')cena3715(kp3489);/* [giro 3715] durante il disegno: il gala lo legge quando parte */
   useEffect(()=>{if(kp3489)return preparaPoi3489('presidente',()=>stagePres3526(dp3489,player,rosaClub434(player).filter(x=>x&&x.name&&x.name!==player.name).map(x=>({...x,num:x.jerseyNum})),null),kp3489);},[kp3489]);// eslint-disable-line
   /* [giro 3498 · PO-3725] il campo del ritiro si monta dietro la Home di inizio stagione, sulla sua prima pagina: toccato «Parti per il ritiro» il racconto si apre col campo gia' vivo.
      Aspetta le scelte d'estate (hanno una scena loro) e ogni velo aperto; partito il pullman non si comincia piu'. Rosso __CPM_NO_G3498 */

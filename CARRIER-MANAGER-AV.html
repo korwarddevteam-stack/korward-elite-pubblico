@@ -79703,7 +79703,15 @@ function _cediScelta3562(){if(!_g3562())return;const P=_PR3441.get('scelta');if(
 let _fermo3686=false;function fermaScelta3686(si){_fermo3686=si;if(!si)return;_SCELTI3578.delete('scelta');const P=_PR3441.get('scelta'),W=(window.__CPM_W3441||{}).scelta;if(P&&!P.preso&&!(W&&W.pronta&&_pari3559()>1))_cedi3559('scelta');}
 /* il pullman aperto senza preparazione: 0 = non c'e', 1 = si sta montando, 2 = si vede. Il campo del ritiro comincia sotto di lui solo quando si vede */
 function _piazza3686(){try{if(window.__CPM_NO_G3686||!davanti3576('[data-cpm="pullman1020"]'))return 0;const G=window.__CPM_G1020;return G&&G.pronta?2:1;}catch(_e){return 0;}}
-function _aspetta3562(k,A){return k==='scelta'&&_fermo3686||k==='ritiro'&&_piazza3686()===1||k==='scelta'&&_g3562()&&(_g3712()&&_CODA3559.has('presentazione')||A.monta.some(q=>_PRIMA3562.includes(q))||A.pronte.length>=_pari3559()&&A.pronte.some(q=>_PRIMA3562.includes(q)));}
+/* [giro 3715 · PO-3942, Antonio 28/12 «il caricamento è molto lento, a volte diversi secondi»] LA CENA DEL PRESIDENTE E' PRONTA A CAMPIONATO FINITO. La riunione tecnica di una partita gia' giocata restava pronta e teneva uno dei due posti,
+   l'altro lo prendeva il gala: «Vai alla cena» si apriva fredda (robot, 5,3 s). Ora la riunione che non serve piu' se ne va, e con almeno due posti si monta prima la cena, che ha il tasto sulla Home, poi il gala (o la parata),
+   che viene dopo «Chiudi la stagione». Al massimo 20 s, poi il gala va avanti lo stesso. Rosso window.__CPM_NO_G3715 */
+const _CENA3715={k:'',t:0};
+function _g3715(){return !(typeof window!=='undefined'&&window.__CPM_NO_G3715);}
+function cena3715(k){if(k!==_CENA3715.k){_CENA3715.k=k||'';_CENA3715.t=performance.now();}}
+function _prima3715(){if(!_CENA3715.k||!_g3715()||!_g3559()||_pari3559()<2||performance.now()-_CENA3715.t>20000)return false;const P=_PR3441.get('presidente');return !(P&&(P.preso||((window.__CPM_W3441||{}).presidente||{}).pronta));}
+function viaRiu3715(){const P=_PR3441.get('riunione');if(P&&!P.preso&&_g3715())buttaRiu3504();}
+function _aspetta3562(k,A){return (k==='gala'||k==='parata')&&_prima3715()||k==='scelta'&&_fermo3686||k==='ritiro'&&_piazza3686()===1||k==='scelta'&&_g3562()&&(_g3712()&&_CODA3559.has('presentazione')||A.monta.some(q=>_PRIMA3562.includes(q))||A.pronte.length>=_pari3559()&&A.pronte.some(q=>_PRIMA3562.includes(q)));}
 /* [giro 3668 · PO-3895, Antonio 28/12 «il caricamento e' molto lento, a volte diversi secondi»] LA CONFERENZA QUASI PRONTA NON SI BUTTA. Con «Vai al prossimo momento» l'ufficio e poi la scelta si prendevano il posto mentre la
    sala stampa si stava montando (5,8 e 5,2 s gia' spesi, robot sul cambio di club): l'intervista si apriva fredda, 5,4 s. Chi ha gia' i corpi, o si monta da 3 s, finisce (ne servono 1-3); l'altra aspetta in fila e parte
    subito dopo. Mai oltre 12 s. Rosso window.__CPM_NO_G3668 */
@@ -105371,6 +105379,7 @@ const getThisWeekMatchday=()=>{
   const _dati3534=(md,opp)=>dati2789(player,md,opp,motivo2789(player,md)||{tipo:'big',etichetta:"Big match"},player.compito876);
   const com3534=(()=>{try{if(!_daLeggere876||screen!=="dashboard"||riun2789||!_on876()||!_g2789())return null;const md=getThisWeekMatchday(),opp=md&&CLUBS.find(c=>c.id===md.opponentId);return opp?{md,opp,k:chiave2789(player,md)}:null;}catch(_e){return null;}})();
   const[ok3534,setOk3534]=useState('');const com3534Ref=useRef(null);com3534Ref.current=com3534&&{q:()=>_dati3534(com3534.md,com3534.opp),p:player};const comK3534=com3534?com3534.k:'';
+  useEffect(()=>{if(riuK3504||com3534||riun2789||typeof viaRiu3715!=='function')return;const t=setInterval(viaRiu3715,1500);return()=>clearInterval(t);},[riuK3504,!!com3534,!!riun2789,player.week]);// eslint-disable-line /* [giro 3715] la riunione di una gara gia' giocata lascia il posto */
   useEffect(()=>{if(!comK3534)return;if(typeof _g3534!=='function'||!_g3534()){setOk3534(comK3534);return;}
     const t0=performance.now();let v0=null,iv=0;const apri=()=>{clearInterval(iv);if(v0)v0();setOk3534(comK3534);};
     iv=setInterval(()=>{const C=com3534Ref.current;if(!C)return;try{const q=C.q();if(performance.now()-t0>45000||prontaRiu3534(C.p,q))return apri();
@@ -105448,6 +105457,7 @@ const getThisWeekMatchday=()=>{
   useEffect(()=>{if(!vis3548.current||kf3489||firma1019||infScena1018||sc3692!=="dashboard")return;vis3548.current=false;buttaScena3441('infermeria');},[kf3489,!!firma1019,!!infScena1018,sc3692]);// eslint-disable-line
   const dp3489=React.useMemo(()=>{try{if(!dash3692||pres2588||salta163||typeof THREE==="undefined"||(_CPM_TEST&&!window.__CPM_G2588_ON))return null;const m=momento2588(player),d=m&&dati2588(player,m);return d&&(!d.f2588||!window.__CPM_NO_G3526)?d:null;}catch(_e){return null;}},[player,dash3692,pres2588,salta163]),d3525=React.useMemo(()=>dash3692&&!festa387&&!salta163?festa3525(player):null,[player,dash3692,festa387,salta163]),k3525=d3525&&!kf3489?firmaFesta3525(d3525,player):""/* [giro 3525] la festa col suo riquadro sulla Home: prima del discorso */,kp3489=dp3489&&!kf3489&&!k3525?chiavePres3489(dp3489,player):"";
   useEffect(()=>{if(k3525)return preparaPoi3489('festa',()=>stageFesta3525(d3525,player,null),k3525);},[k3525]);// eslint-disable-line
+  if(typeof cena3715==='function')cena3715(kp3489);/* [giro 3715] durante il disegno: il gala lo legge quando parte */
   useEffect(()=>{if(kp3489)return preparaPoi3489('presidente',()=>stagePres3526(dp3489,player,rosaClub434(player).filter(x=>x&&x.name&&x.name!==player.name).map(x=>({...x,num:x.jerseyNum})),null),kp3489);},[kp3489]);// eslint-disable-line
   /* [giro 3498 · PO-3725] il campo del ritiro si monta dietro la Home di inizio stagione, sulla sua prima pagina: toccato «Parti per il ritiro» il racconto si apre col campo gia' vivo.
      Aspetta le scelte d'estate (hanno una scena loro) e ogni velo aperto; partito il pullman non si comincia piu'. Rosso __CPM_NO_G3498 */

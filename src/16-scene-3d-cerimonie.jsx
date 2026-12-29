@@ -7111,7 +7111,15 @@ function _cediScelta3562(){if(!_g3562())return;const P=_PR3441.get('scelta');if(
 let _fermo3686=false;function fermaScelta3686(si){_fermo3686=si;if(!si)return;_SCELTI3578.delete('scelta');const P=_PR3441.get('scelta'),W=(window.__CPM_W3441||{}).scelta;if(P&&!P.preso&&!(W&&W.pronta&&_pari3559()>1))_cedi3559('scelta');}
 /* il pullman aperto senza preparazione: 0 = non c'e', 1 = si sta montando, 2 = si vede. Il campo del ritiro comincia sotto di lui solo quando si vede */
 function _piazza3686(){try{if(window.__CPM_NO_G3686||!davanti3576('[data-cpm="pullman1020"]'))return 0;const G=window.__CPM_G1020;return G&&G.pronta?2:1;}catch(_e){return 0;}}
-function _aspetta3562(k,A){return k==='scelta'&&_fermo3686||k==='ritiro'&&_piazza3686()===1||k==='scelta'&&_g3562()&&(_g3712()&&_CODA3559.has('presentazione')||A.monta.some(q=>_PRIMA3562.includes(q))||A.pronte.length>=_pari3559()&&A.pronte.some(q=>_PRIMA3562.includes(q)));}
+/* [giro 3715 · PO-3942, Antonio 28/12 «il caricamento è molto lento, a volte diversi secondi»] LA CENA DEL PRESIDENTE E' PRONTA A CAMPIONATO FINITO. La riunione tecnica di una partita gia' giocata restava pronta e teneva uno dei due posti,
+   l'altro lo prendeva il gala: «Vai alla cena» si apriva fredda (robot, 5,3 s). Ora la riunione che non serve piu' se ne va, e con almeno due posti si monta prima la cena, che ha il tasto sulla Home, poi il gala (o la parata),
+   che viene dopo «Chiudi la stagione». Al massimo 20 s, poi il gala va avanti lo stesso. Rosso window.__CPM_NO_G3715 */
+const _CENA3715={k:'',t:0};
+function _g3715(){return !(typeof window!=='undefined'&&window.__CPM_NO_G3715);}
+function cena3715(k){if(k!==_CENA3715.k){_CENA3715.k=k||'';_CENA3715.t=performance.now();}}
+function _prima3715(){if(!_CENA3715.k||!_g3715()||!_g3559()||_pari3559()<2||performance.now()-_CENA3715.t>20000)return false;const P=_PR3441.get('presidente');return !(P&&(P.preso||((window.__CPM_W3441||{}).presidente||{}).pronta));}
+function viaRiu3715(){const P=_PR3441.get('riunione');if(P&&!P.preso&&_g3715())buttaRiu3504();}
+function _aspetta3562(k,A){return (k==='gala'||k==='parata')&&_prima3715()||k==='scelta'&&_fermo3686||k==='ritiro'&&_piazza3686()===1||k==='scelta'&&_g3562()&&(_g3712()&&_CODA3559.has('presentazione')||A.monta.some(q=>_PRIMA3562.includes(q))||A.pronte.length>=_pari3559()&&A.pronte.some(q=>_PRIMA3562.includes(q)));}
 /* [giro 3668 · PO-3895, Antonio 28/12 «il caricamento e' molto lento, a volte diversi secondi»] LA CONFERENZA QUASI PRONTA NON SI BUTTA. Con «Vai al prossimo momento» l'ufficio e poi la scelta si prendevano il posto mentre la
    sala stampa si stava montando (5,8 e 5,2 s gia' spesi, robot sul cambio di club): l'intervista si apriva fredda, 5,4 s. Chi ha gia' i corpi, o si monta da 3 s, finisce (ne servono 1-3); l'altra aspetta in fila e parte
    subito dopo. Mai oltre 12 s. Rosso window.__CPM_NO_G3668 */

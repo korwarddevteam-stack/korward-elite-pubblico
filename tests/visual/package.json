@@ -29,6 +29,7 @@
     "tocco-davanti-3687": "node pullman-3675.mjs && CPM_ROSSO=3687 node pullman-3675.mjs",
     "pullman-3686": "CPM_CASO=estate node pullman-3675.mjs && CPM_CASO=estate CPM_ROSSO=3686 node pullman-3675.mjs && CPM_CASO=estate CPM_GB=2 node pullman-3675.mjs",
     "cena-gala-3689": "CPM_GB=2 node due-scene-3678.mjs && CPM_GB=2 CPM_ROSSO=3689 node due-scene-3678.mjs",
+    "cena-prima-3715": "CPM_CASO=cena node due-scene-3678.mjs && CPM_CASO=cena CPM_ROSSO=3715 node due-scene-3678.mjs",
     "due-scene-3678": "node due-scene-3678.mjs && CPM_ROSSO=1 node due-scene-3678.mjs",
     "pronta-3677": "CPM_GB=2 CPM_ROSSO=3677 node pronta-3627.mjs && CPM_GB=2 node pronta-3627.mjs",
     "pronta-3676": "CPM_CASO=poca CPM_ROSSO=3676 node pronta-3545.mjs && CPM_CASO=poca node pronta-3545.mjs",
