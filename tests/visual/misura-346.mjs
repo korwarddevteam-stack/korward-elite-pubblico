@@ -41,9 +41,9 @@ export async function caso(b, port, c, rosso, glb = GLB) {
     if (!await page.evaluate(([g, ch, p]) => window.__CPM_FORCE_SIT(g, ch, p || undefined), [sc.idx, !c.passi, c.cat == null && c.x != null ? { x: c.x, y: c.y } : null])) { o.err = 'force fallito'; await page.close(); return o; }
     await sleep(1500);
     /* [25/12] a macchina lenta 1,5 s finivano prima che il pallone fosse messo in scena: partiva dal posto della scena prima (x 32 da qualunque punto) e il suo
-       spostamento contava come «torna indietro» (20 u). Si aspetta il pallone vicino all'eroe, tetto 20 s. */
+       spostamento contava come «torna indietro» (20 u). Si aspetta il pallone vicino all'eroe, tetto 120 s ([giro 3699] 20 non bastavano sul runner: x 32 e 18 u). */
     await page.evaluate(() => { window.__CPM_FROZEN = false; });
-    o.messo = await page.waitForFunction(() => { const p = window.__CPM_PROBE && window.__CPM_PROBE(); if (!p || !p.hero || !p.ball) return false; return Math.hypot(p.hero.world.x - p.ball.world.x, p.hero.world.z - p.ball.world.z) < 6 && !(window.__CPM_CUTLIVE && window.__CPM_CUTLIVE()); }, null, { timeout: 20000, polling: 200 }).then(() => 1).catch(() => 0);
+    o.messo = await page.waitForFunction(() => { const p = window.__CPM_PROBE && window.__CPM_PROBE(); if (!p || !p.hero || !p.ball) return false; return Math.hypot(p.hero.world.x - p.ball.world.x, p.hero.world.z - p.ball.world.z) < 6 && !(window.__CPM_CUTLIVE && window.__CPM_CUTLIVE()); }, null, { timeout: 120000, polling: 200 }).then(() => 1).catch(() => 0);
     if (c.passi) { o.passi = 0; await page.evaluate(() => { window.__CPM_FROZEN = false; });/* i passi veri, dai tasti (stesso ingresso del pad: _moveGain317 + _passo346) */
       for (let i = 0; i < c.passi; i++) { const m0 = await page.evaluate(() => window.__CPM_MOVES); await page.keyboard.down(c.dir || 'ArrowUp');/* il tasto resta giu' finche' il gioco non ha contato il passo (evento, non tempo fisso: il ciclo dei tasti gira a fotogrammi, e sul banco un fotogramma puo' durare piu' del tocco) */
         let m1 = m0; for (let q = 0; q < 80 && !(m1 < m0); q++) { await sleep(100); m1 = await page.evaluate(() => window.__CPM_MOVES); }
