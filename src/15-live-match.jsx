@@ -4534,16 +4534,16 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
   const _on854=()=>{try{if(typeof window==='undefined'||window.__CPM_NO_G854)return false;if(_CPM_TEST&&!window.__CPM_SPOG854)return false;return typeof contaSpogliatoio854==='function';}catch(_e){return false;}};
   const [rit2812,setRit2812]=useState(false);/* [giro 2812 · PO-3039] il ritorno dopo l'infortunio lungo: prima dell'ingresso, al posto dello spogliatoio */
   const dest2812Ref=useRef("walkout");/* [giro 2814 · PO-3041] momenti unici: si vedono in ogni modo di giocare, anche con «Salta l'ingresso» e «Salta formazioni e ingresso»; finita la scena si va dove il giocatore aveva scelto. Rosso __CPM_NO_G2814 */
-  const _avvia703=(dest)=>{if(dest==="walkout"&&spog854){setSpog854(null);}/* Invio durante lo spogliatoio = salta */
+  const _avvia703=(dest)=>{let _s18=false;/* [giro 3718] si salta l'ingresso */if(dest==="walkout"&&spog854){setSpog854(null);}/* Invio durante lo spogliatoio = salta */
     if(rit2812){setRit2812(false);dest=dest2812Ref.current;}/* Invio durante la scena = salta */
     const _ap2814=dest==="walkout"||(dest==="playing"&&!(typeof window!=='undefined'&&window.__CPM_NO_G2814));
     if(_ap2814&&!visto854Ref.current&&rientro2812(player,{context,casa:isMatchHome!==false,neutro:_isNeutralFinal})){visto854Ref.current=true;nota2593('rientro2812');dest2812Ref.current=dest;setRit2812('ritorno');return;}
     if(_ap2814&&!visto854Ref.current&&addio2813(player,{context,casa:isMatchHome!==false})){visto854Ref.current=true;nota2593('addio2813');dest2812Ref.current=dest;setRit2812('addio');return;}/* [giro 2813 · PO-3040] l'ultima in casa */
     if(dest==="walkout"&&!visto854Ref.current&&_on854()){visto854Ref.current=true;let tp=null;try{tp=contaSpogliatoio854({context,ingresso:ing854Ref.current,player});}catch(_e){}if(tp){nota2593('spogliatoio.'+tp);setSpog854(tp);return;}}
     if(avv714Ref.current&&_on714())return;avv714Ref.current=true;/* [giro 714 PO-937] Invio arriva da due ascoltatori: un solo avvio */
-    if(pre714Ref.current&&dest==="playing"){try{window.__CPM_SKIPWALK277=true;}catch(_e){}dest="walkout";}/* [giro 714] scena gia' montata per l'ingresso: «Salta l'ingresso» passa dal salto dell'ingresso (giro 54), che porta tutti al loro posto nello stesso fotogramma */
+    if(pre714Ref.current&&dest==="playing"){try{window.__CPM_SKIPWALK277=true;}catch(_e){}dest="walkout";_s18=true;}/* [giro 714] scena gia' montata per l'ingresso: «Salta l'ingresso» passa dal salto dell'ingresso (giro 54), che porta tutti al loro posto nello stesso fotogramma */
     if(!_on703()){setPhase(dest);return;}let L=[];try{L=curiosita703(player,opponent,context,isMatchHome);}catch(_e){}let i0=0;try{i0=(+localStorage.getItem('cpm-curio703')|0);localStorage.setItem('cpm-curio703',String(i0+1));}catch(_e){}
-    setAtt703({t0:Date.now(),L,i0,dest});setAtt703T(0);try{av3024Ref.current={max:0};}catch(_e){}/* [giro 3025] ogni attesa riparte da zero */try{window.__CPM_ATT703V={clic:performance.now(),dest};}catch(_e){}
+    setAtt703({t0:Date.now(),L,i0,dest});setAtt703T(0);try{av3024Ref.current={max:0};}catch(_e){}/* [giro 3025] ogni attesa riparte da zero */try{window.__CPM_ATT703V={clic:performance.now(),dest,salta3718:_s18};}catch(_e){}
     /* due fotogrammi: l'attesa deve essere DISEGNATA prima che il montaggio della scena occupi il filo principale */
     requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>{try{const v=window.__CPM_ATT703V;if(v)v.disegnata=performance.now();}catch(_e){}setPhase(dest);},0)));};
   /* [giro 3024 · PO-3251, rosso __CPM_NO_G3024] L'ATTESA «SI ENTRA IN CAMPO» DICE COSA STA FACENDO. Chi ha provato la partita al buio (7.999.746, primo provino,
@@ -7050,6 +7050,10 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
          suoi 22 passi SENZA fermare l'orologio — vuole un budget di passi con recupero al battito del
          minuto, e va misurato contro `ball-alive` e `trama` prima di essere creduto: e' il prossimo taglio
          di A14. */
+      /* [giro 3718 · PO-3945] chi ha saltato l'ingresso gioca mentre il 3D finisce di prepararsi dietro il campo: dal 3' il battito del
+         minuto (e' li' che si apre una scena 3D: la prima misurata al 4') aspetta la fine, al massimo 12 s. Di solito ha gia' finito.
+         Battito non giocato = minuto identico, solo piu' tardi. */
+      try{const _p18=typeof window!=='undefined'&&window.__CPM_P3718;if(_p18&&_p18.salta&&k898Ref.current===_SUB898-1&&phaseRef.current==="playing"&&(ck|0)>=3){const _t18=performance.now();if(!_p18.da){_p18.da=_t18;}_p18.tenuta=Math.round(_t18-_p18.da);if(_t18-_p18.da<12000)return;}}catch(_e){}
       k898Ref.current=(k898Ref.current+1)%_SUB898;
       if(k898Ref.current!==0){/* [7.898] sotto-tick: solo la fisica del motore e i suoi specchi, nessuna riga, nessun minuto */
         /* [7.962 A14 · TERZA META' — IL BATTITO DELLA FISICA NON DIPENDE DALLA FASE DELL'INTERFACCIA. Rosso __CPM_NO966]
