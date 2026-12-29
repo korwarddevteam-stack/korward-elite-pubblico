@@ -218,21 +218,64 @@ function useGuida2655(pronte,scena,dati){
       <div style={{...(_filo2940()?{background:TINTE.testo,color:TINTE.bg}:{background:TH.success,color:"#06210f"}),fontSize:FS.bodyLg,fontWeight:FW.black,borderRadius:RAD.pill,padding:"9px 18px",boxShadow:TH.shadow,textAlign:"center"}}>{bene}</div></div>}</>;
   return {k,visti,viva,mostrata:k&&su===k?k:null,fatta,nodo};
 }
+/* [giro 3772 · PO-3999, Antonio 29/12 «spiega appena ha una squadra, con i due caronte» · «devi spiegare menù pulsanti ecc»] LA GUIDA DEI TASTI. Prima, arrivati alla
+   prima Home, i cronisti dicevano solo il saluto (e nemmeno quello a chi aveva saltato la guida della partita). Ora Corrado e Nadia mostrano uno per uno
+   i tasti di Adesso, e le altre tre schede la prima volta che si aprono: stesso motore della guida alla partita (foro, anello, fumetto), sceneggiatura sua.
+   Memoria nella CARRIERA (player.casa3772 = passo per scheda), scritta solo all'arrivo nel club: una volta per carriera, mai in quelle gia' avviate, vale anche
+   se la guida della partita e' stata saltata. Si salta subito; si rivede dalle Opzioni (riv). Un elemento che non c'e' (classifica prima di
+   giocare) si passa oltre. Rosso __CPM_NO_G3772 = solo il saluto di prima. */
+const _g3772=()=>_g2655()&&_corta3004()&&_g3000(3018)&&_F2794()&&!window.__CPM_NO_G3772;
+const CASA3772={
+  dashboard:[
+    {id:"gioca",chi:0,rit:900,sel:'[data-cpm="gioca2794"]',t:"Eccoti a casa! Questo tasto è la tua prossima mossa: prima vivi la settimana, poi giochi la partita."},
+    {id:"salta",chi:1,sel:'[data-cpm="freccia2794"]',t:"Questo invece corre: scegli quante settimane saltare e il gioco le fa da solo. Si ferma quando tocca a te decidere."},
+    {id:"settimane",chi:0,sel:'.f2794-filo',t:"La tua stagione: ogni casella è una settimana, con la sigla dell'avversario. Toccane una per i dettagli."},
+    {id:"gara",chi:1,sel:'.f2794-gara > *',t:"Il prossimo avversario: quanto è forte (il prestigio) e chi parte favorito."},
+    {id:"opzioni",chi:1,sel:'[data-cpm="filo2794"] [aria-label="Opzioni"]',t:"L'ingranaggio apre le opzioni: audio, testo più grande, salvataggi. Da lì rivedi anche questa guida."},
+    {id:"notizie",chi:0,sel:'[data-cpm="altre2794"]',t:"Qui dentro ci sono le notizie e le voci della settimana. Aprilo quando vuoi sapere che aria tira."},
+    {id:"menu",chi:1,sel:'.cpm-nav-tabs',t:"Il menù ha quattro voci.\nAdesso: la settimana e le scelte da fare.\nTu: attributi, storia e trofei.\nSquadra: classifica, calendario, compagni.\nAffari: contratto, procuratore, offerte."},
+    {id:"saluto",sel:'[data-cpm="gioca2794"]',t:"Se non sai cosa fare, premi sempre questo. Da qui cammini da solo: noi ci ritroviamo in telecronaca. Buona carriera!"}],
+  tu:[
+    {id:"tu-valore",chi:0,rit:700,sel:'[data-eroe2797]',t:"Questo sei tu. Il numero grande è quanto vali oggi: cresce con gli allenamenti e con le partite."},
+    {id:"tu-fiducia",chi:1,sel:'[data-cpm="gradini235-home"] > *:first-child',t:"Questa è la fiducia del mister. Più è alta, più spesso giochi dall'inizio."},
+    {id:"tu-porte",chi:0,sel:'[data-cpm="porte2794"]',t:"Da qui apri i tuoi attributi, la tua storia coi trofei e la Nazionale."}],
+  squadra:[
+    {id:"sq-calendario",chi:1,rit:700,sel:'[data-porta="calendario"]',t:"Nel calendario ci sono tutte le tue partite. Accanto trovi le coppe."},
+    {id:"sq-club",chi:0,sel:'[data-porta="club"]',t:"Qui il mister e lo stadio. In «Rosa» conosci i compagni."},
+    {id:"sq-classifica",chi:1,rit:700,sel:'[data-cpm="classifica2794"]',se:p=>(p.standings||[]).some(x=>(x.played||0)>0),t:"La classifica: la tua squadra è quella in oro. Toccala per vederla tutta."}],/* in fondo: compare solo dopo la prima giornata */
+  affari:[
+    {id:"af-porte",chi:1,rit:700,sel:'[data-cpm="porte2794"]',t:"Il tuo contratto e il procuratore, cioè chi tratta con i club al posto tuo."},
+    {id:"af-chiuso",chi:0,sel:'[data-cpm="chiuso2796"]',t:"Offerte, soldi e proprietà si aprono col primo contratto da professionista. È il tuo primo traguardo!"}]};
+const arrivo3772=p=>p.tutorialDone===true||!_g3772()?p.casa3772:{};/* solo chi arriva adesso nel suo primo club */
+const casaViva3772=p=>{const c=p&&p.casa3772;return _g3772()&&!!c&&typeof c==="object"&&!c.basta&&(!!c.riv||((p.season||1)===1&&(p.week||1)<=8));};
+function useCasa3772(player,setPlayer,tab,libera,onFine){
+  const [bene,setBene]=React.useState(null);React.useEffect(()=>{if(!bene)return;const t=setTimeout(()=>setBene(null),1800);return()=>clearTimeout(t);},[bene]);
+  const viva=casaViva3772(player),L=(CASA3772[tab]||[]).filter(x=>!x.se||x.se(player)),i=viva?(player.casa3772[tab]|0):0,l=viva&&libera?L[i]:null;
+  const torna=()=>{const s=document.querySelector('.cpm-scroll');if(s)s.scrollTo({top:0,behavior:"smooth"});};
+  const vai=()=>{setPlayer(p=>({...p,casa3772:{...(p.casa3772||{}),[tab]:i+1}}));if(i+1>=L.length)torna();if(l.id==="saluto"){setBene("Buona carriera!");onFine();}};
+  const basta=()=>{setPlayer(p=>({...p,casa3772:{basta:1}}));torna();setBene("Guida saltata. La ritrovi nelle Opzioni.");onFine();};
+  return {k:l?l.id:null,nodo:<>{l&&<Guida2655 key={"casa"+l.id} l={{...l,casa:1,porta:true,attende:true,testo:()=>l.t}} n={i+1} tot={L.length} dati={{}} onMostrata={()=>{}} onAssente={vai} onAvanti={vai} onSalta={basta}/>}
+    {bene&&<div data-cpm="bene3772" role="status" style={{position:"fixed",top:"calc(14px + env(safe-area-inset-top,0px))",left:0,right:0,zIndex:99991,display:"flex",justifyContent:"center",pointerEvents:"none",padding:"0 16px"}}>
+      <div style={{background:TINTE.testo,color:TINTE.bg,fontSize:FS.bodyLg,fontWeight:FW.black,borderRadius:RAD.pill,padding:"9px 18px",boxShadow:TH.shadow,textAlign:"center"}}>{bene}</div></div>}</>};
+}
 const Guida2655=({l,n,tot,dati,onMostrata,onAssente,onAvanti,onSalta})=>{
-  const radice=React.useRef(null),nuvola=React.useRef(null),t0=React.useRef(Date.now()),mostrata=React.useRef(false),portata=React.useRef(false),torna=React.useRef(null);
+  const radice=React.useRef(null),nuvola=React.useRef(null),t0=React.useRef(Date.now()),mostrata=React.useRef(false),portata=React.useRef(false),manca=React.useRef(0),alza=React.useRef(0),torna=React.useRef(null);
   const [b,setB]=React.useState(null);const [scossa,setScossa]=React.useState(0);const testo=React.useRef(null);
   React.useEffect(()=>{let vivo=true;
     const giro=()=>{if(!vivo)return;const R=radice.current;if(!R)return;
       /* il puntino dell'eroe sul campo 2D: la tela dice dov'e' (src/15) */
       const punto=e=>{const q=e.__eroe2655;if(!q||performance.now()-q.t>1500&&!mostrata.current)return null;const r=e.getBoundingClientRect(),s=r.width/(e.clientWidth||r.width);return new DOMRect(r.left+(q.x-q.r)*s,r.top+(q.y-q.r)*s,q.r*2*s,q.r*2*s);};
-      const rett=e=>e.dataset.cpm==="campo2d"?punto(e):e.getBoundingClientRect();
+      const rett=e=>e.dataset.cpm==="campo2d"?punto(e):l.id==="menu"&&e.lastElementChild?(r=>new DOMRect(r.left,r.top,r.width,Math.min(r.height,Math.max(...[...e.querySelectorAll("button")].map(x=>x.getBoundingClientRect().bottom))-r.top+4)))(e.getBoundingClientRect())/* da PC la colonna del menu' e' lunga e vuota */:e.getBoundingClientRect();
       const vis=e=>{if(!rett(e))return false;const r=e.getBoundingClientRect();return r.width>2&&r.height>1&&r.bottom>0&&r.top<innerHeight&&getComputedStyle(e).visibility!=="hidden";};
       const e=[...document.querySelectorAll(l.sel)].find(vis);const eta=Date.now()-t0.current;
       if(!e&&l.porta&&!portata.current){const f=document.querySelector(l.sel);const sc=f&&f.closest(".cpm-scroll"),h=document.elementFromPoint(innerWidth/2,innerHeight*0.6);/* mai spostare la pagina sotto una finestra aperta */
         if(f&&(!sc||(sc.contains(h)&&![...document.querySelectorAll('[role="dialog"]')].some(x=>x.offsetWidth)))){portata.current=true;if(l.id==="fiducia"&&sc)torna.current=[sc,sc.scrollTop];f.scrollIntoView({block:"center"});t0.current=Date.now();return;}}
+      if(l.casa&&!e){const a=document.querySelector('[data-cpm="barra2794"]'),r=a&&a.getBoundingClientRect(),h=r&&document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);/* la schermata e' libera e l'elemento non c'e': si passa oltre */
+        if(mostrata.current||h&&a.contains(h)){if(++manca.current>12){vivo=false;onAssente();return;}}}else manca.current=0;
       if(!mostrata.current){
         let libero=false;if(e&&eta>=(l.rit||250)){const r=rett(e),y=Math.min(Math.max((Math.max(0,r.top)+Math.min(innerHeight,r.bottom))/2,1),innerHeight-2);
           const h=document.elementFromPoint(r.left+r.width/2,y);libero=!!h&&(h===e||e.contains(h)||h.contains(e)||(getComputedStyle(e).pointerEvents==="none"&&!!e.parentElement&&e.parentElement.contains(h)));}
+        if(!libero&&l.casa&&e&&!portata.current&&eta>900&&e.closest('.cpm-scroll')){portata.current=true;e.scrollIntoView({block:"center"});return;}/* mezza sotto la barra: la si porta in vista */
         if(!libero){if((!l.attende||(e&&e.dataset.cpm==="solo-166-velo"))/* le altre non fermano il tempo: si aspetta */&&eta>(l.rit||0)+(e?6000:1500)){vivo=false;onAssente();}return;}
         mostrata.current=true;testo.current=l.testo(dati);onMostrata();try{(window.__CPM_G2655=window.__CPM_G2655||[]).push({id:l.id,testo:testo.current,t:Date.now()});}catch(_e){}
       }
@@ -241,8 +284,10 @@ const Guida2655=({l,n,tot,dati,onMostrata,onAssente,onAvanti,onSalta})=>{
       const W=R.offsetWidth,H=R.offsetHeight,x1=Math.max(0,(r.left-o.left)/z-m),y1=Math.max(0,(r.top-o.top)/z-m),x2=Math.min(W,(r.right-o.left)/z+m),y2=Math.min(H,(r.bottom-o.top)/z+m);
       const h=nuvola.current?nuvola.current.offsetHeight:170;
       const sopra=y1,sotto=H-y2;const g=v=>Math.min(14,(v-h)/2),y=sopra>=h+4&&(sopra>=sotto||sotto<h+4)?y1-h-g(sopra):sotto>=h+4?y2+g(sotto):Math.max(4,H-h-8);
+      if(l.casa&&alza.current<3&&nuvola.current&&y<y2&&y+h>y1){const sc=e.closest('.cpm-scroll');alza.current++;if(sc)sc.scrollTop+=(y2+h+18-H)*z;}/* schermo basso: la scheda sale quanto serve al fumetto per starle sotto */
+      let lx=null,ly=y;if(l.casa&&W>=900)lx=Math.min(Math.max(8,(x1+x2)/2-200),W-408);if(l.casa&&W>=900&&x2<W*0.4){lx=x2+16;ly=Math.min(Math.max(8,y1),H-h-8);}/* PC: il menu' sta a sinistra, il fumetto gli sta accanto */
       const ax=Math.max(0,(a.left-o.left)/z-5),ay=Math.max(0,(a.top-o.top)/z-4),aw=Math.min(W-ax,a.width/z+10),ah=Math.min(H-ay,a.height/z+8);
-      setB(q=>q&&Math.abs(q.ax-ax)+Math.abs(q.ay-ay)+Math.abs(q.aw-aw)+Math.abs(q.ah-ah)+Math.abs(q.x1-x1)+Math.abs(q.y1-y1)+Math.abs(q.x2-x2)+Math.abs(q.y2-y2)+Math.abs(q.y-y)<2?q:{x1,y1,x2,y2,y,ax,ay,aw,ah});
+      setB(q=>q&&Math.abs(q.ax-ax)+Math.abs(q.ay-ay)+Math.abs(q.aw-aw)+Math.abs(q.ah-ah)+Math.abs(q.x1-x1)+Math.abs(q.y1-y1)+Math.abs(q.x2-x2)+Math.abs(q.y2-y2)+Math.abs(q.y-ly)<2?q:{x1,y1,x2,y2,y:ly,lx,ax,ay,aw,ah});
     };
     giro();const iv=setInterval(giro,120);window.addEventListener("resize",giro);
     return()=>{vivo=false;clearInterval(iv);window.removeEventListener("resize",giro);if(torna.current)torna.current[0].scrollTo({top:torna.current[1],behavior:"smooth"});};},[]);// eslint-disable-line
@@ -255,8 +300,8 @@ const Guida2655=({l,n,tot,dati,onMostrata,onAssente,onAvanti,onSalta})=>{
     {ombra({left:0,right:0,top:0,height:b.y1})}{ombra({left:0,right:0,top:b.y2,bottom:0})}{ombra({left:0,width:b.x1,top:b.y1,height:b.y2-b.y1})}{ombra({left:b.x2,right:0,top:b.y1,height:b.y2-b.y1})}
     {!l.fai&&<div onClick={()=>setScossa(x=>x+1)} style={{position:"absolute",left:b.x1,top:b.y1,width:b.x2-b.x1,height:b.y2-b.y1,pointerEvents:"auto"}}/>}
     <div data-g2655="anello" style={{position:"absolute",left:b.ax,top:b.ay,width:b.aw,height:b.ah,boxSizing:"border-box",border:"2px solid "+TINTE.oro,borderRadius:RAD.md,pointerEvents:"none",animation:"cpmAnello2655 1.6s ease-in-out infinite"}}/>
-    <div ref={nuvola} key={"n"+scossa} data-g2655="nuvola" role="dialog" aria-label={"Guida, passo "+n+" di "+tot} style={{position:"absolute",left:16,right:16,top:b.y,margin:"0 auto",maxWidth:400,boxSizing:"border-box",pointerEvents:"auto",background:TH.card,color:TH.text,border:"1px solid "+TH.cardBorder,borderRadius:RAD.lg,boxShadow:TH.shadow,padding:l.id==="saluto"?"14px 16px 14px":"14px 16px 8px",animation:scossa?"cpmScossa2655 .22s ease-in-out 2":undefined}}>
-      {_g3000(3018)?<div style={{display:"flex",gap:10,alignItems:"flex-start"}}>{l.id==="saluto"?<span style={{display:"flex",flexDirection:"column",gap:4}}><Tondo3018 chi={0} d={46}/><Tondo3018 chi={1} d={46}/></span>:<Tondo3018 chi={_CHI3018[l.id]||0} d={46}/>}<div style={{flex:1,minWidth:0}}>{l.id==="saluto"?<div style={{fontSize:FS.small,fontWeight:FW.bold,color:TINTE.oro,lineHeight:1.3}}>{_coppia3018().map(x=>x.split(" ")[0]).join(" e ")}</div>:<Nome3018 chi={_CHI3018[l.id]||0}/>}<div data-g2655="testo" aria-live="polite" style={{fontSize:FS.subhead,fontWeight:FW.bold,lineHeight:1.3}}>{testo.current}</div></div></div>
+    <div ref={nuvola} key={"n"+scossa} data-g2655="nuvola" role="dialog" aria-label={"Guida, passo "+n+" di "+tot} style={{position:"absolute",left:16,right:16,top:b.y,margin:"0 auto",...(b.lx!=null?{left:b.lx,right:"auto",margin:0,width:400}:{}),maxWidth:400,boxSizing:"border-box",pointerEvents:"auto",background:TH.card,color:TH.text,border:"1px solid "+TH.cardBorder,borderRadius:RAD.lg,boxShadow:TH.shadow,padding:l.id==="saluto"?"14px 16px 14px":"14px 16px 8px",animation:scossa?"cpmScossa2655 .22s ease-in-out 2":undefined}}>
+      {_g3000(3018)?<div style={{display:"flex",gap:10,alignItems:"flex-start"}}>{l.id==="saluto"?<span style={{display:"flex",flexDirection:"column",gap:4}}><Tondo3018 chi={0} d={46}/><Tondo3018 chi={1} d={46}/></span>:<Tondo3018 chi={l.casa?l.chi:_CHI3018[l.id]||0} d={46}/>}<div style={{flex:1,minWidth:0}}>{l.id==="saluto"?<div style={{fontSize:FS.small,fontWeight:FW.bold,color:TINTE.oro,lineHeight:1.3}}>{_coppia3018().map(x=>x.split(" ")[0]).join(" e ")}</div>:<Nome3018 chi={l.casa?l.chi:_CHI3018[l.id]||0}/>}<div data-g2655="testo" aria-live="polite" style={{fontSize:FS.subhead,fontWeight:FW.bold,lineHeight:1.3,whiteSpace:"pre-line"}}>{testo.current}</div></div></div>
       :<div data-g2655="testo" aria-live="polite" style={{fontSize:FS.subhead,fontWeight:FW.bold,lineHeight:1.35}}>{testo.current}</div>}
       {!l.fai&&<button type="button" data-g2655="capito" className="cpm-focus" onClick={onAvanti} style={{display:"block",width:"100%",minHeight:48,marginTop:SP.md,border:"none",borderRadius:RAD.sm,background:TINTE.testo,color:TINTE.bg,fontFamily:"inherit",fontSize:FS.bodyLg,fontWeight:FW.black,cursor:"pointer"}}>{l.id==="saluto"?"Grazie, vado":"Ho capito"}</button>}
       <div style={{display:l.id==="saluto"?"none":"flex",alignItems:"center",justifyContent:"space-between",marginTop:4,color:TH.muted,fontSize:FS.small}}><span data-g2655="conto">{n} di {tot}</span>

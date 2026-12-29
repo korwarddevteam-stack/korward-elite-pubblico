@@ -6106,7 +6106,7 @@ function Arrivo3003({player,onParti,onPassi}){const c=player.club||{},ob=(player
 const PRIMA3004={get tu(){return _g3000(3018)?"Qui ci sei tu. Più è alta la fiducia del mister, più spesso giochi dall'inizio.":"Qui ci sei tu: forma, attributi e storia.";},squadra:"Qui trovi classifica, calendario, coppe e compagni.",affari:"Qui ci sono contratto, offerte e soldi."};
 function PrimaVisita3004({k,player}){const ch="cpm-prima3004-"+k,[su,setSu]=useState(()=>{try{return _g3000(3004)&&(player.season||1)===1&&(player.week||1)<=8&&player.tutorialDone===true&&localStorage.getItem(ch)!=="1";}catch(_e){return false;}});
   useEffect(()=>{if(su)try{localStorage.setItem(ch,"1");}catch(_e){}},[]);// eslint-disable-line
-  if(!su||!PRIMA3004[k])return null;
+  if(!su||!PRIMA3004[k]||(_g3772()&&player.casa3772))return null;/* [giro 3772] le schede le spiegano i cronisti */
   return(<div data-cpm="prima3004" style={{display:"flex",alignItems:"center",gap:SP.md,padding:"4px 4px 4px 14px",marginBottom:_sb(SP.sm),borderRadius:RAD.md,border:"1px solid "+TINTE.oro,background:TINTE.sup,color:TINTE.testo,fontSize:FS.body,lineHeight:1.35}}><span style={{flex:1}}>{PRIMA3004[k]}</span><button type="button" aria-label="Chiudi il suggerimento" onClick={()=>setSu(false)} className="cpm-press cpm-focus" style={{minWidth:44,minHeight:44,border:0,background:"none",color:TINTE.testo,fontFamily:"inherit",fontSize:FS.title,cursor:"pointer"}}>×</button></div>);}
 /* [giro 3019 · PO-3246 — Antonio 27/12 «La home dei provini è ancora questa??», «è proprio la grafica che è scadente rispetto al gioco»]
    IL TITOLO DI CHI NON HA ANCORA UNA CARRIERA: una scena vera del gioco a tutto schermo (le foto dell'apertura, gia' nel pacchetto e gia' in

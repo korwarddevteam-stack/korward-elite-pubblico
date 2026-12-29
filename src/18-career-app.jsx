@@ -928,7 +928,7 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
      scrive simulaPronto929Ref nel disegno, la guardia delle finestre la scrive guardia929Ref), dopo il disegno compare la nuvoletta. Mai sopra
      la guida del primo giorno, il wizard d'apertura, la fila delle finestre (_fila23), le Opzioni o una festa. */
   /* [giro 2655 · PO-2882] ultima lezione della guida: la fiducia del mister, in Home dopo la prima partita ufficiale, a finestre chiuse */
-  const _g55c=useGuida2655(_fil&&_g3000(3018)?(tab==="dashboard"&&screen==="dashboard"&&player.tutorialDone===true&&((player.matches||0)===0||(leggi2655()||{}).riv)?["saluto"]:[]):screen===(_fil?"tu":"dashboard")&&tab===(_fil?"tu":"dashboard")&&(player.matches||0)>0&&!player.contractExpired&&_g235()?["fiducia"]:[],"home|"+(player.week||1)+"|"+(player.matches||0));
+  const _g55c=useGuida2655(_fil&&_g3000(3018)?(tab==="dashboard"&&screen==="dashboard"&&player.tutorialDone===true&&(((player.matches||0)===0&&!(_g3772()&&player.casa3772))||(leggi2655()||{}).riv&&!casaViva3772(player))?["saluto"]:[]):screen===(_fil?"tu":"dashboard")&&tab===(_fil?"tu":"dashboard")&&(player.matches||0)>0&&!player.contractExpired&&_g235()?["fiducia"]:[],"home|"+(player.week||1)+"|"+(player.matches||0));
   const _sett2655=React.useRef(null);if(_g55c.k)_sett2655.current=player.season+"|"+player.week;/* un avviso per volta: «Hai poco tempo?» aspetta la settimana dopo la lezione */
   const[simula929,setSimula929]=useState(false);const simulaPronto929Ref=useRef(false);const guardia929Ref=useRef(false);simulaPronto929Ref.current=false;
   useEffect(()=>{if(simula929||!_g929())return;const _s=player&&player.suggerimenti929;if(!_s||_s.veloce)return;
@@ -1289,6 +1289,8 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
     const _sn=p.season||1, _fresco=!!p.loan||((p.history||[]).some(h=>h&&(h.season||0)>=_sn));
     return _fresco?{...p,presentedClub:"__nuovo__"}:{...p,presentedClub:(p.club.id||p.club.n||"")}; }); }catch(_e){} },[]);
   const[showSettings,setShowSettings]=useState(false);/* [7.92.0] menu Impostazioni dedicato */
+  const _casa3772=useCasa3772(player,setPlayer,tab,_fil&&screen===tab&&player.tutorialDone===true&&!guida922&&!showSettings,()=>_g55c.fatta("saluto"));/* [giro 3772] Corrado e Nadia mostrano tasti e menu' */
+  if(_casa3772.k)_sett2655.current=player.season+"|"+player.week;
   const[,setRiv471]=useState(0);useEffect(()=>{const f=()=>setRiv471(x=>x+1);try{window.addEventListener("cpm-strumenti471",f);}catch(_e){}return()=>{try{window.removeEventListener("cpm-strumenti471",f);}catch(_e){}};},[]);/* [giro 471] sblocco/blocco degli strumenti dal gesto in Opzioni: ridisegna la card 🐞 */
   useEffect(()=>{document.body.style.background=TH.bg;},[]);/* [PO-302 tappa 4] un tema solo (src/01): niente piu' Object.assign del tema a ogni render */
   const[notif,setNotif]=useState(null);
@@ -2445,7 +2447,7 @@ const getThisWeekMatchday=()=>{
     if(pend.includes("stampa"))doOpeningPledge("equilibrato");
     setPlayer(p=>{const sn=p.season||1;const q={...p};if(pend.includes("presidente"))q.presidentModalSeason=sn;if(pend.includes("mercato"))q.mercatoSeen=sn;if(pend.includes("maglia"))q.jerseyNumSeason=sn;if(pend.includes("presentazione"))q.presentSeason=sn;return q;});
     /* [giro 2654] chiuse tutte le voci non serve un'altra finestra che dica «Tutto pronto»: si torna alla Home, dove il tasto dice la prossima mossa */
-    if(_g2654()&&pend.every(x=>VEL425.includes(x))){setOpeningWiz(false);_arma2391(0);setOpeningWizTot(0);if(!((leggi2655()||{}).attiva&&_g3000(3018)))/* [giro 3018] col saluto dei cronisti l'avviso copriva la riga delle notizie */notify("✅ Tutto pronto: la stagione può cominciare!",TH.success);return;}
+    if(_g2654()&&pend.every(x=>VEL425.includes(x))){setOpeningWiz(false);_arma2391(0);setOpeningWizTot(0);if(!((leggi2655()||{}).attiva&&_g3000(3018))&&!(_g3772()&&(player.season||1)===1))/* [giro 3018] col saluto dei cronisti l'avviso copriva la riga delle notizie */notify("✅ Tutto pronto: la stagione può cominciare!",TH.success);return;}
     notify("⚡ Apertura veloce: tutto a posto.",TH.success);};
   const openingGate=()=>{const pend=openingPending();if(!pend.length)return false;
     setScreen("dashboard");setTab("dashboard");
@@ -10279,6 +10281,7 @@ const getThisWeekMatchday=()=>{
   const _o3005=_g3005();/* [giro 3005 · PO-3233] Opzioni per gruppi */
   const _copiaRie=()=>{const txt=buildCareerCard(player);if(navigator.clipboard){navigator.clipboard.writeText(txt).then(()=>notify("📋 Riepilogo copiato!",TH.success)).catch(()=>notify("Clipboard non disponibile",TH.warning));}else{notify("Clipboard non disponibile",TH.warning);}};
   const _rivGiorno=()=>{setTutStep(0);setGuida922(true);setShowSettings(false);setScreen("dashboard");setTab("dashboard");};
+  const _rivCasa=()=>{setPlayer(p=>({...p,casa3772:{riv:1}}));setShowSettings(false);setScreen("dashboard");setTab("dashboard");};
   const _rivPartita=()=>{rivedi2655(true);setShowSettings(false);notify("📘 La guida riparte alla prossima partita.",TH.success);};
   const _rivIntro=()=>{try{window.dispatchEvent(new CustomEvent('cpm-replay-intro'));}catch(_e){}};
   const _opz2797={width:"100%",minHeight:44,padding:"10px 14px",borderRadius:RAD.md,border:0,background:TINTE.tasto,color:TINTE.testo,cursor:"pointer",fontFamily:"inherit",fontSize:FS.body,fontWeight:FW.medium,marginBottom:8};/* un solo disegno per i tasti delle Opzioni */
@@ -10308,7 +10311,7 @@ const getThisWeekMatchday=()=>{
       <Notif msg={vedi3244?null/* [giro 3243 grafica] niente avvisi sopra l'arrivo */:((interviewModal&&!(typeof window!=='undefined'&&window.__CPM_NO_IV247))||(modaliN256>0&&modaleAperto256())||(!(typeof window!=='undefined'&&window.__CPM_NO_G1307)&&(impScena863||scelta2569||infScena1018||autScena883))||(!(typeof window!=='undefined'&&window.__CPM_NO_G1645)&&simula929&&guardia929Ref.current)||(_fil&&saltaFine163&&/^\W*(vittoria|pareggio|sconfitta)\b/i.test((notif&&notif.msg)||"")))?null/* [giro 2794] il risultato e' gia' nel filo e nel racconto del salto */:notif?.msg} color={notif?.color} alto={!!interviewModal||(!_fil&&!!(notif&&notif.alto))}/>{/* [giro 1645 · PO-1872, percorso del tester nuovo 24/12] ne' sopra il suggerimento «Hai poco tempo?» (giro 929): a 384x758 «⚡ Apertura veloce:
          tutto a posto» copriva due righe del suo testo. Rosso __CPM_NO_G1645 */}{/* [giro 1307 · PO-1534] e mai sopra una scena a tutto schermo (impegno, infermeria, autografi): «⚡ Apertura veloce: tutto a posto» copriva il titolo degli autografi. Rosso __CPM_NO_G1307 */}{/* [giro 19 PO-247] il toast non copre le risposte dell'intervista · [giro 23] e con l'intervista aperta non c'e' proprio · [giro 26 PO-256] mai sopra un Modal aperto */}
       {/* [7.92.0] menu IMPOSTAZIONI dedicato (overlay full-screen), apribile dal Profilo */}
-      {showSettings&&<SettingsScreen gruppi={_o3005?{carriera:[{k:"salva",ico:"salva",t:"Salva la carriera",s:lastSaved?"Ultimo salvataggio alle "+new Date(lastSaved).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"}):"Si salva anche da sola",f:doSave},{k:"file",ico:"copiaFile",t:"Salva una copia su file",s:"Per tenerla al sicuro o portarla su un altro telefono",f:exportSave},{k:"riepilogo",ico:"riepilogo",t:"Copia il riepilogo",s:"Numeri e trofei, da incollare in un messaggio",f:_copiaRie}],guida:[_g922()&&{k:"giorno",ico:"guida",cpm:"guida922-rivedi",t:"Il primo giorno",s:"Rivedi come funziona la settimana",f:_rivGiorno},_g2655()&&{k:"partita",ico:"partita",cpm:"guida2655-rivedi",t:"La partita",s:"Le spiegazioni ripartono alla prossima gara",f:_rivPartita},{k:"intro",ico:"filmato",t:"Il filmato iniziale",s:"Rivedi l'inizio della storia",f:_rivIntro}]}:null} strumenti={_o3005&&!collaudoAperto471()&&!devToolsOn()?null:<>
+      {showSettings&&<SettingsScreen gruppi={_o3005?{carriera:[{k:"salva",ico:"salva",t:"Salva la carriera",s:lastSaved?"Ultimo salvataggio alle "+new Date(lastSaved).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"}):"Si salva anche da sola",f:doSave},{k:"file",ico:"copiaFile",t:"Salva una copia su file",s:"Per tenerla al sicuro o portarla su un altro telefono",f:exportSave},{k:"riepilogo",ico:"riepilogo",t:"Copia il riepilogo",s:"Numeri e trofei, da incollare in un messaggio",f:_copiaRie}],guida:[_g3772()&&{k:"casa",ico:"guida",cpm:"guida3772-rivedi",t:"I tasti e il menù",s:"Corrado e Nadia te li mostrano di nuovo",f:_rivCasa},_g922()&&{k:"giorno",ico:"guida",cpm:"guida922-rivedi",t:"Il primo giorno",s:"Rivedi come funziona la settimana",f:_rivGiorno},_g2655()&&{k:"partita",ico:"partita",cpm:"guida2655-rivedi",t:"La partita",s:"Le spiegazioni ripartono alla prossima gara",f:_rivPartita},{k:"intro",ico:"filmato",t:"Il filmato iniziale",s:"Rivedi l'inizio della storia",f:_rivIntro}]}:null} strumenti={_o3005&&!collaudoAperto471()&&!devToolsOn()?null:<>
           {_fil&&!_o3005&&<div data-cpm="servizi2794" style={{display:"flex",flexDirection:"column",gap:8}}>{/* [giro 2794] salvataggio, sostegno e segnalazioni stavano in ogni schermata */}
             <Btn v="secondary" fw style={{fontSize:FS.body}} onClick={doSave}>{"Salva la carriera"+(lastSaved?" · ultimo "+new Date(lastSaved).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"}):"")}</Btn>
             <Btn v="secondary" fw style={{fontSize:FS.body}} onClick={apriSegnala1573}>Problemi e idee</Btn>
@@ -10428,16 +10431,16 @@ const getThisWeekMatchday=()=>{
           name={player.name}
           step={tutStep}
           rivista={guida922&&player.tutorialDone===true}
-          player={player} onParti={openingPending().length&&openingPending().every(x=>VEL425.includes(x))?()=>{setPlayer(p=>({...p,tutorialDone:true}));doVeloce425();}:null}
-          onPassi={()=>{setPlayer(p=>({...p,tutorialDone:true}));setOpModo425({s:player.season||1,m:"completa"});openingGate();}}/* [giro 3003] */
+          player={player} onParti={openingPending().length&&openingPending().every(x=>VEL425.includes(x))?()=>{setPlayer(p=>({...p,tutorialDone:true,casa3772:arrivo3772(p)}));doVeloce425();}:null}
+          onPassi={()=>{setPlayer(p=>({...p,tutorialDone:true,casa3772:arrivo3772(p)}));setOpModo425({s:player.season||1,m:"completa"});openingGate();}}/* [giro 3003] */
           onNext={()=>{
             if(tutStep<_passi2794().length-1&&!(_g2654()&&_g922()&&!(guida922&&player.tutorialDone===true))){setTutStep(t=>t+1);}
-            else{setGuida922(false);setPlayer(p=>({...p,tutorialDone:true}));}
+            else{setGuida922(false);setPlayer(p=>({...p,tutorialDone:true,casa3772:arrivo3772(p)}));}
           }}
-          onSkip={()=>{setGuida922(false);setPlayer(p=>({...p,tutorialDone:true}));}}
+          onSkip={()=>{setGuida922(false);setPlayer(p=>({...p,tutorialDone:true,casa3772:arrivo3772(p)}));}}
         />
       )}
-      {_g55c.nodo}{/* [giro 2655] */}
+      {_g55c.nodo}{_casa3772.nodo}{/* [giro 2655] */}
       {simula929&&_sett2655.current!==player.season+"|"+player.week&&guardia929Ref.current&&<Suggerimento929 k="veloce" onChiudi={()=>{setSimula929(false);setPlayer(p=>({...p,suggerimenti929:{...(p.suggerimenti929||{}),veloce:true}}));if(typeof window!=='undefined'){try{(window.__CPM_SUGG929=window.__CPM_SUGG929||[]).push({k:"veloce",chiuso:1});}catch(_e){}}}}/>/* [giro 929 · PO-714] */}
       {/* Week event toast */}
       {weekEvent&&<div style={{position:"fixed",top:70,left:"50%",transform:"translateX(-50%)",background:TH.card,border:"1px solid "+TH.cardBorder,color:TH.text,padding:"12px 20px",borderRadius:RAD.md,fontSize:FS.small,fontWeight:600,zIndex:9998,boxShadow:TH.shadow,maxWidth:340,textAlign:"center"}}>{weekEvent.txt}</div>}
