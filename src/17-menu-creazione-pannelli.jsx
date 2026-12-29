@@ -5424,6 +5424,13 @@ const _g3095=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3095);
    Sopra il foglio, al posto del disegno coi microfoni, la sala stampa 3D delle altre interviste (giro 1187); sotto resta il disegno finche' non e'
    pronta o se il 3D non c'e'. Solo in verticale: sul PC il quadro e' il fondo della finestra. Antonio 28/12: tutte e due le scene. Rosso window.__CPM_NO_G3341 (il disegno di prima). */
 function _g3341(){try{return !window.__CPM_NO_G3341;}catch(_e){return false;}}
+/* [giro 3655 · PO-3882, Antonio 28/12 «il caricamento e' molto lento, a volte diversi secondi»] LA CONFERENZA D'APERTURA GIA' PRONTA. Un robot su tre carriere: era l'attesa piu' lunga rimasta
+   (3,4-3,5 s di «La conferenza stampa» a ogni inizio stagione), perche' la sala si montava solo al suo passo. Ora si prepara mentre si leggono i passi prima (presidente, mercato), con la chiave
+   'stampa' delle altre interviste. Chi prepara (src/18) e chi apre danno gli stessi dati. Rosso window.__CPM_NO_G3655, guardiano apertura-stampa-3655 */
+function _g3655(){try{return !window.__CPM_NO_G3655&&typeof ScenaPronta3441==="function"&&_g3341();}catch(_e){return false;}}
+function dati3655(p,club){return{avatarId:p.avatarId||0,eroe:p.name||"",club,trofei:p.trophies||null,testate:testate3505(p)};}
+function firma3655(p,club){return "apertura "+firmaStampa3505(dati3655(p,club));}
+function prepara3655(p){const q=document.querySelector('[data-cpm="quadro2797"]'),h=q&&+q.dataset.alto,club=p.club||club2940();return preparaScena3441('stampa',<SalaStampa1187 scala416={1} ctx="apertura" {...dati3655(p,club)}/>,firma3655(p,club),'width:100%;height:'+(h>=150?h+24+'px':'46vh')+';');}
 function Quadro2797({q,testa2797}){const[basso,setBasso]=useState(false),rif=useRef(null),[h,setH]=useState(null),[par,setPar]=useState(""),p=DI2797.player,club=(p&&p.club)||club2940(),q0=q||{},chi0=q0.chi===undefined?(testa2797&&testa2797.chiave?{tipo:testa2797.tipo||"giocatore",chiave:testa2797.chiave,tinta:testa2797.tinta||((testa2797.tipo||"giocatore")==="giocatore"?club.c:"#27303f")}:p?chi2797("",p):null):q0.chi;
   /* [giro 3093] il volto dell'eroe solo dove si parla di lui (quadro.eroe): altrove chi parla nella finestra o la cosa di cui si parla */
   const via=_g3093()&&!q0.eroe&&!q0.cosa&&(_eroe3093(chi0,p)||(!chi0&&q0.chi===undefined)),dett=q0.testo||par,parl=via?chi3093(dett,p):null,tm=via&&!parl?cosa3093(dett,p):null,chi=via?parl:chi0,v=via?{...q0,luogo:tm&&tm.certo?tm.luogo:q0.luogo||(parl?"ufficio":"stadio"),cosa:tm?tm.cosa:null}:q0;
@@ -5435,7 +5442,7 @@ function Quadro2797({q,testa2797}){const[basso,setBasso]=useState(false),rif=use
     <span style={{position:"absolute",inset:0,background:largo?"rgba(8,11,17,.72)":"linear-gradient(180deg,rgba(8,11,17,.30) 0,transparent 30%,transparent 62%,rgba(8,11,17,.55) 100%)"}}/>
     {busto&&<span className="cpm-rise" style={{position:"absolute",left:"50%",bottom:23,width:mis,height:mis,marginLeft:-mis/2}}><Volto2797 tipo={chi.tipo} chiave={chi.chiave} tinta={chi.tinta} h={mis}/></span>}
     {v.cosa&&!largo&&h>=(basso?52:90)&&<span className="cpm-rise" key={v.cosa.che} style={{position:"absolute",left:"50%",bottom:26,width:Math.round(mis*.92),height:Math.round(mis*.92),marginLeft:-mis*.46}}><Cosa2797 c={v.cosa} club={club} h={Math.round(mis*.92)}/></span>}
-    {v.sala3341&&!largo&&h>=150&&<SalaStampa1187 scala416={1} ctx="apertura" avatarId={v.sala3341.avatarId||0} eroe={v.sala3341.name||""} club={club} trofei={v.sala3341.trophies||null} testate={(v.sala3341.journalists||[]).map(j=>({c:j.color||"#475569",s:String(j.paper||j.name||"").split(/\s+/).map(w=>w[0]).join("").slice(0,3).toUpperCase()}))}/>}
+    {v.sala3341&&!largo&&h>=150&&(s=>_g3655()?<ScenaPronta3441 k="stampa" firma={firma3655(v.sala3341,club)}>{s}</ScenaPronta3441>:s)(<SalaStampa1187 scala416={1} ctx="apertura" {...dati3655(v.sala3341,club)}/>)}
     {v.parte3342&&!largo&&h>=150&&<ScenaPronta3441 k="partenza" firma={firmaPar3499(club,v.parte3342)}><Pullman1020 club={club} opp={club} stadio={v.parte3342.stadio} tod="day" parte={v.parte3342} onFine={v.parte3342.onFine}/></ScenaPronta3441>}</div>);}
 /* chi ti parla in questo momento */
 function chi2797(k,player){k=String(k||"");const p=player||{},c=p.club||{},ab="#27303f";

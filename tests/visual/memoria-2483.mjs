@@ -86,6 +86,7 @@ if (PARTE.includes('B')) {
     const el = h.asElement(); if (!el) return false; await el.scrollIntoViewIfNeeded().catch(() => {}); await sleep(120); const bb = await el.boundingBox(); if (!bb) return false;
     const cx = bb.x + bb.width / 2, cy = bb.y + bb.height / 2; const cop = await page.evaluate(([x, y, e]) => { const q = document.elementFromPoint(x, y); return !(q && (q === e || e.contains(q) || q.contains(e))); }, [cx, cy, el]).catch(() => true);
     if (cop) return false; await page.mouse.click(cx, cy); return true; };
+  page.on('popup', p => p.close().catch(() => {}));/* [giro 3608] il robot puo' toccare un link esterno (sostieni): la finestra nuova metteva il gioco in pausa e la seconda partita non finiva mai */
   const PRIO = [/Tocca per chiudere/i, /RISULTATI PROVINO|Torna alla Home/i, /^CONTINUA →/, /GIOCA VS|^VIVI LA SETTIMANA|Vivi la settimana|AVANZA SETTIMANA|AVANZA \(INFORTUNATO\)/i, /Rischio|Sicura|Poco rischio/i, /^(inizia|continua|avanti|conferma|ok|ho capito|capito|vai|salta|chiudi|firma|accetta)/i,
     /gioca la partita|vedi le formazioni|ingresso in campo|calcio d.inizio|fischio/i, /vai al prossimo momento|prossimo momento/i, /continua|prosegui|avanti|fine|torna|chiudi|ok|capito|saltare|salta/i];
   const cnt = {}; let settW = '', last = '', same = 0, partite = 0, ff = false, home = false, misure = [];
