@@ -22,6 +22,7 @@
     "fila-3559": "node fila-3559.mjs",
     "firma-cessione-3679": "node firma-cessione-3679.mjs && CPM_ROSSO=1 node firma-cessione-3679.mjs",
     "presentazione-sala-3685": "node presentazione-sala-3685.mjs && CPM_ROSSO=1 node presentazione-sala-3685.mjs",
+    "serata-scelta-3712": "CPM_CASO=scelta node pronta-3442.mjs --solo=P && CPM_CASO=scelta CPM_ROSSO=3712 node pronta-3442.mjs --solo=P",
     "sala-fila-3711": "node sala-fila-3711.mjs && CPM_ROSSO=1 node sala-fila-3711.mjs",
     "tocco-davanti-3687": "node pullman-3675.mjs && CPM_ROSSO=3687 node pullman-3675.mjs",
     "pullman-3686": "CPM_CASO=estate node pullman-3675.mjs && CPM_CASO=estate CPM_ROSSO=3686 node pullman-3675.mjs && CPM_CASO=estate CPM_GB=2 node pullman-3675.mjs",
