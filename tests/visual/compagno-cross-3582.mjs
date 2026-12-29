@@ -7,7 +7,7 @@ const LETTORE = `(()=>{window.__CC82=[];let sc=0,pf='',t0=0;const T=window.reque
 if(ph==='hl_result'){const L=window.__CPM_AV1029().filter(q=>q&&q.proc&&q.root),h=L.find(q=>q.proc._isHero).root.position,b=window.__CPM_G96().bw,A=window.__CC82;
 if(!A.length||A[A.length-1].n!==n)A.push({n,sc,t:(n-t0)/1000,h:[h.x,h.z],b:[b[0],b[2]],c:L.filter(q=>!q.proc._isHero&&q.root.visible&&q._team==='home').map(q=>[q.root.position.x,q.root.position.z])});}}catch(e){}return r;});})();`;
 const gira = rosso => new Promise(fine => { const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cc3582-'));
-  const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: 'ignore', env: { ...process.env, CPM_INIT: LETTORE, CPM_OUT: dir, CPM_SEME: '536', CPM_HL: '5', CPM_POLITICA: '7', CPM_OGNI: '0', CPM_W: '200', CPM_H: '390', CPM_TETTO: '200000', CPM_ARRAY: '__CC82', CPM_FLAGS: rosso ? '__CPM_NO_G3582' : '' } });
+  const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: 'ignore', env: { ...process.env, CPM_INIT: LETTORE, CPM_OUT: dir, CPM_SEME: '536', CPM_HL: '5', CPM_POLITICA: '7', CPM_OGNI: '0', CPM_W: '200', CPM_H: '390', CPM_TETTO: '200000', CPM_ARRAY: '__CC82', CPM_FLAGS: rosso ? '__CPM_NO_G3582,__CPM_NO_G3583' : '' } });
   p.on('exit', () => { let A = []; try { A = JSON.parse(fs.readFileSync(dir + '/array.json')); } catch (e) {} fs.rmSync(dir, { recursive: true, force: true });
     const S = A.filter(a => a.sc === 5); if (!S.length) return fine(null);
     const dist = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]), F = S.filter(a => a.t <= 2.6 && a.c.length); if (F.length < 50) return fine(null);
