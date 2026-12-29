@@ -3556,7 +3556,11 @@ const getThisWeekMatchday=()=>{
     if(screen!=="seasonAwards"&&screen!=="seasonEnd")buttaScena3441('gala');},[gala3466,!!par3545,screen,player.season,player.avatarId]);// eslint-disable-line
   /* [giro 3489 · PO-3716] la firma del contratto si prepara mentre si legge la proposta, il discorso del presidente mentre la sua card sta sulla Home (src/16) */
   const chiavePres3489=(d,p)=>JSON.stringify([d.ids,d.tipo,d.luogo,d.vr,p.club&&p.club.id,p.name,p.avatarId|0,p.jerseyNum||10,(p.trophies||[]).length]);
-  const firma3489=screen==="dashboard"&&!firma1019&&typeof firma1019On==="function"&&firma1019On()?(transferOffer&&transferOffer.club&&!transferOffer.isRenewal?{club:transferOffer.club,tipo:"trasferimento"}:(negoModal&&negoModal.step!=="refused")||(transferOffer&&transferOffer.isRenewal)?{club:player.club,tipo:"rinnovo"}:null):null,kf3489=firma3489?chiave3489(firma3489.club,firma3489.tipo,player):"";
+  /* [giro 3628 · PO-3855] TOCCATO «FIRMA» LA COPIA PRONTA RESTA. Dal 3598 la firma aspetta il suo turno un disegno dopo la finestra dell'offerta: in quel disegno non risultava piu' chiesta e la copia gia' pronta si
+     buttava, 4-5,5 s di caricamento (banco, CPU x2). Finche' la firma e' in corso vale la richiesta di prima. Rosso window.__CPM_NO_G3628 */
+  const ferma3628=useRef(null),tiene3628=!!firma1019&&!(typeof window!=='undefined'&&window.__CPM_NO_G3628);
+  const ora3628=screen==="dashboard"&&!firma1019&&typeof firma1019On==="function"&&firma1019On()?(transferOffer&&transferOffer.club&&!transferOffer.isRenewal?{club:transferOffer.club,tipo:"trasferimento"}:(negoModal&&negoModal.step!=="refused")||(transferOffer&&transferOffer.isRenewal)?{club:player.club,tipo:"rinnovo"}:null):null;if(!tiene3628)ferma3628.current=ora3628&&{f:ora3628,k:chiave3489(ora3628.club,ora3628.tipo,player)};
+  const firma3489=ferma3628.current&&ferma3628.current.f,kf3489=ferma3628.current?ferma3628.current.k:"";
   useEffect(()=>{if(kf3489)return preparaPoi3489('firma',()=>stageFirma3489(firma3489.club,firma3489.tipo,player,null,null),kf3489);},[kf3489]);// eslint-disable-line
   /* [giro 3548 · PO-3775] con la firma pronta, mentre si legge l'offerta di trasferimento si preparano anche le visite (src/16); offerta rifiutata = smontate */
   const vis3548=useRef(false);
