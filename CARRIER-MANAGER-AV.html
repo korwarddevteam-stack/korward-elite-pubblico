@@ -47796,6 +47796,26 @@ sr.current._c1272v=true;
            sfarfalla, e qui si esprime in un numero solo.
            MISURA: non la frequenza (3 inversioni al secondo contro 7fps headless sono invisibili) ma le
            COMMUTAZIONI della rete, che sono un conteggio e non una frequenza — `__CPM_BIS584`. */
+        /* [giro 3746 PO-3973, rosso __CPM_NO_G3746] PRIMA DELLA SCELTA, PALLONE LARGO: «Il cross arriva alto in area!» mostrava per 3-4 s un prato vuoto con l'eroe alto il
+           3,5% dello schermo. Il pallone sta 10-11 u di lato e la rete qui sotto, che sa solo arretrare, portava la camera a 48-62 u da lui. Ora lo sguardo va a meta' fra i
+           due e la camera gira un po' attorno all'eroe: si arretra solo di quello che manca. La scelta si fa una volta per scena. */
+        if(!isResult&&!_subjBall50&&hero&&hero.visible&&!(typeof window!=='undefined'&&window.__CPM_NO_G3746)){
+          const _hx=hero.position.x,_hz=hero.position.z,_ex=tPx-_hx,_ez=tPz-_hz,_hl=Math.hypot(tLx-tPx,tLz-tPz)||1,_el=(tLy-tPy)/_hl;
+          let _q=sr.current._q3746;const _mos=_q&&(Math.hypot(_q.bx-_bx6,_q.bz-_bz6)>1.5||Math.hypot(_q.hx-_hx,_q.hz-_hz)>1.5);
+          if(_q&&(_q.k!==P.hlSitKey||_mos))_q=null;
+          const _pos=(a,d)=>{const c=Math.cos(a),s=Math.sin(a),r=Math.hypot(_ex,_ez)||1,k=1+d/r;const x=_hx+(_ex*c-_ez*s)*k,z=_hz+(_ex*s+_ez*c)*k;
+            const ah=Math.atan2(_hz-z,_hx-x);let db=Math.atan2(_bz6-z,_bx6-x)-ah;while(db>Math.PI)db-=2*Math.PI;while(db<-Math.PI)db+=2*Math.PI;return{x,z,az:ah+db/2,m:Math.abs(db)/2};};
+          const _tira=()=>{const ux=tPx-tLx,uz=tPz-tLz,ul=Math.hypot(ux,uz)||1;return Math.hypot(_bx6-_hx,_bz6-_hz)>5&&_out6(tPx+ux/ul*6,tPy,tPz+uz/ul*6,1);};/* vale solo se la rete arretrerebbe di oltre 6 u */
+          if(!_q&&_tira()){let bc=1e9,ba=0,bd=0,_f=hero.rotation.y;
+            for(let i=-7;i<=7;i++)for(let d=0;d<=20;d+=1){const a=i*5*Math.PI/180,p=_pos(a,d);if(p.m>_aM6*0.80||p.x<-46)continue;
+              const cx=p.x-_hx,cz=p.z-_hz,cl=Math.hypot(cx,cz)||1,vf=(Math.sin(_f)*cx+Math.cos(_f)*cz)/cl;
+              let gp=Math.atan2(-p.z,48.6-p.x)-p.az;while(gp>Math.PI)gp-=2*Math.PI;while(gp<-Math.PI)gp+=2*Math.PI;/* la porta nel quadro, se si puo' */
+              const c=d+Math.abs(i)*0.8+(vf>0.2?4*(vf-0.2):0)+Math.min(14,Math.max(0,(Math.abs(gp)-_aM6*0.9)*57.3)*0.6);if(c<bc){bc=c;ba=a;bd=d;}}
+            _q={k:P.hlSitKey,a:ba,d:bd,ok:bc<1e9,bx:_bx6,bz:_bz6,hx:_hx,hz:_hz};
+            if(typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC))window.__CPM_Q3746={a:Math.round(ba*57.3),d:bd,ok:_q.ok,n:((window.__CPM_Q3746||{}).n|0)+1};}
+          sr.current._q3746=_q;
+          if(_q&&_q.ok){const p=_pos(_q.a,_q.d);tPx=clamp(p.x,-112,44);tPz=clamp(p.z,-74,74);tLx=tPx+Math.cos(p.az)*_hl;tLz=tPz+Math.sin(p.az)*_hl;tLy=tPy+_el*_hl;}
+        }else if(isResult)sr.current._q3746=null;
         const _lat584=(sr.current._bis584K===sr.current._actSitKey403)&&(sr.current._bis584===true);
         const _mf584=(typeof window!=='undefined'&&window.__CPM_NO584)?1:(_lat584?0.82:1);
         const _eng584=_out6(tPx,tPy,tPz,_mf584);

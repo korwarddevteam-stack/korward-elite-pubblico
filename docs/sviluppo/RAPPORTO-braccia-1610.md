@@ -1674,3 +1674,13 @@ Misura dopo: porta intera in tutte le scene di tiro del guardiano, pallone dentr
 - festa-libera-3472: i 1-4 fotogrammi rossi erano la camera in arrivo a 40 u/s che incrocia un avversario fermo per 0,03-0,07 s. Il criterio e' CAMBIATO: ora servono tre fotogrammi di fila per «coperto» e due per «addosso»; il rosso resta a 7-37 e 3-12.
 - Provata e scartata: scostare prima gli avversari durante l'arrivo della camera (non migliorava).
 - NON GIRATI: gate completo, partita-vera, telefono.
+
+## Giro 3746 · PO-3973 — Prima della scelta l'eroe non è più minuscolo quando il pallone è largo
+
+- **Difetto.** In partita vera, su «Il cross di … arriva alto in area!», per 3-4 secondi prima della scelta si vedeva un prato quasi vuoto con l'eroe alto il 3,5% dello schermo (semi 421, 423, 433; altre 5 scene su 51 nelle partite già registrate).
+- **Causa misurata.** Il pallone sta 10-11 u di lato. La rete che tiene il pallone nel quadro sa solo arretrare lungo l'asse della camera, e la portava a 48-62 u dall'eroe.
+- **Correzione** (src/12, prima di quella rete; rosso `__CPM_NO_G3746`). Solo prima della scelta, e solo quando la rete arretrerebbe di oltre 6 u: lo sguardo va a metà fra eroe e pallone e la camera gira al massimo di 35 gradi attorno all'eroe, scegliendo la posizione che arretra meno e che, se si può, tiene anche la porta. La scelta si fa una volta e si rifà solo se eroe o pallone si spostano di oltre 1,5 u.
+- **Misure.** Partite vere: 0,033 → 0,056 (seme 423) e 0,041 → 0,056 (seme 433), pallone sempre dentro. Le 191 scene forzate (127 giudicabili nei due bracci): nessuna perde il pallone o l'eroe; due sono più piccole di 0,004-0,006 (gi39, gi42), una ventina più grandi.
+- **Guardiano** `npm run lettura-vicina-3746` (due partite vere intere, verde e rosso, ~2 min), riga di src/12.
+- **Non finiti in 280 s:** ricevente-424, inquadra-273, linee-61, fasce-364 (braccio verde a posto, rosso interrotto). **Rosso a tratti già prima:** testa-insegue-3631 (media 2,8-3,1 u contro 2,4), uguale con la correzione spenta e sulla base senza il giro.
+- **Non girati:** gate completo, partita-vera, telefono.

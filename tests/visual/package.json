@@ -2975,6 +2975,7 @@
     "avvicino-3732": "node avvicino-3732.mjs",
     "duello-giro-3733": "node duello-giro-3733.mjs",
     "intercetto-quadro-3734": "node intercetto-quadro-3734.mjs",
+    "lettura-vicina-3746": "node lettura-vicina-3746.mjs",
     "autografi-1877": "node autografi-1877.mjs",
     "sfarfallio-1974": "node sfarfallio-1974.mjs",
     "barra-1985": "node barra-1985.mjs && FL=__CPM_NO_G1985 node barra-1985.mjs",
