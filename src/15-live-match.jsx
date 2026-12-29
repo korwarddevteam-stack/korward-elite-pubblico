@@ -4415,12 +4415,15 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
      l'ingresso e i momenti salienti, a pagina davanti e partita non in pausa, se la tela 3D non finisce un disegno da 8 s (12 s nell'ingresso), o ha la grafica persa da 3 s,
      o la schermata d'attesa resta sopra da 30 s (60 s nell'ingresso), il 3D si rimonta da capo (stessa strada di «Riprova», glbTry); se si ferma di nuovo nella stessa
      partita si gioca nel campo 2D (_vai2D196). Traccia window.__CPM_G3707.log / localStorage cpm-rete3707 (src/16). Rosso window.__CPM_NO_G3707. */
+  /* [giro 3741 · PO-3968, collaudo automatico 29/12] LENTO NON E' FERMO. Sotto l'attesa «Si entra in campo» la partita non disegna apposta (giro 1237): coi telefoni lenti la preparazione dura piu' di 12 s, la rete la
+     prendeva per un disegno fermo, rimontava il 3D due volte e finiva su «La partita in 3D non si carica» con la prova al 93%. Ora ogni pezzo di preparazione finito vale come un disegno, il tempo in cui la pagina
+     e' stata occupata non si conta, e l'attesa lunga conta solo se non finisce piu' niente. Rosso window.__CPM_NO_G3741 */
   const rete3707Ref=useRef({n:0,da:0,va:0,pp:0});const paused3707Ref=useRef(false);paused3707Ref.current=!!paused;
-  useEffect(()=>{const S=rete3707Ref.current;const iv=setInterval(()=>{try{if(typeof _on3707!=='function'||!_on3707())return;const f=phaseRef.current,ora=performance.now(),ing=f==='walkout';
+  useEffect(()=>{const S=rete3707Ref.current;const iv=setInterval(()=>{try{if(typeof _on3707!=='function'||!_on3707())return;const f=phaseRef.current,ora=performance.now(),ing=f==='walkout',g41=!window.__CPM_NO_G3741,salto=S.ora?ora-S.ora-1000:0;S.ora=ora;if(g41&&salto>2000){if(S.da)S.da=ora;if(S.pp)S.pp=ora;if(S.va)S.va+=salto;}
       if(!(ing||/^hl_/.test(f))||document.hidden||paused3707Ref.current||modo2D196Ref.current||avviso209Ref.current){S.da=S.va=S.pp=0;return;}
       const r=window.__CPM_R3707,cv=r&&r.domElement;if(!cv||!cv.isConnected){S.da=S.va=S.pp=0;return;}if(!S.da)S.da=ora;
       const persa=_persa3707(r);S.pp=persa?(S.pp||ora):0;const att=cv.parentElement&&cv.parentElement.querySelector('[data-att2756]');S.va=att?(S.va||ora):0;
-      const ult=Math.max(r.__ult3707||0,S.da),perche=ora-ult>(ing?12000:8000)?'disegno fermo':(S.pp&&ora-S.pp>3000)?'grafica persa':(S.va&&ora-S.va>(ing?60000:30000))?'attesa infinita':'';
+      const vivo=g41&&typeof _vivo3741!=='undefined'?_vivo3741:0,ult=Math.max(r.__ult3707||0,S.da,vivo),perche=ora-ult>(ing?12000:8000)?'disegno fermo':(S.pp&&ora-S.pp>3000)?'grafica persa':(S.va&&ora-S.va>(ing?60000:30000)&&ora-vivo>12000)?'attesa infinita':'';
       if(!perche)return;S.n++;S.da=S.va=S.pp=0;_diario3707({dove:'partita',fase:f,perche,volta:S.n,min:clockRef.current|0});
       if(S.n===1)setGlbTry(t=>t+1);else _vai2D196('rete3707');}catch(_e){}},1000);return()=>clearInterval(iv);},[]);// eslint-disable-line
   useEffect(()=>{/* [giro 196] l'ingresso in campo aspetta i corpi giusti */
