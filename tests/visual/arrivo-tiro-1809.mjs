@@ -4,11 +4,12 @@
 // [giro 3269] le regole di camera venute dopo tengono da sole il pallone nel quadro in quasi tutti i tiri: provate 110 azioni riuscite col rosso, il difetto si vede
 // ancora solo su gi104 (6 fotogrammi) e gi76 azione 2 (6). Per il rosso contano quelle, le altre scene restano per il verde.
 // [giro 3650] gi104 non mostra piu' il difetto (0 fotogrammi): provate altre 31 azioni, lo mostra gi64 azione 2 (3 contro 0).
+// [giro 3762] gi64 azione 2 e' scesa a 2 fotogrammi: provate altre 56 azioni, lo mostrano gi17 azione 2 (5 contro 0) e gi101 azione 2 (4 contro 0).
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-const FILM = [['76,77,86,88,104', 0], ['76,64', 2]], SCENE = FILM.flatMap(([l, a]) => l.split(',').map(g => g + ':' + a));
+const FILM = [['76,77,86,88,104', 0], ['76,64', 2], ['17,101', 2]], SCENE = FILM.flatMap(([l, a]) => l.split(',').map(g => g + ':' + a));
 const uno = (gis, az, rosso) => new Promise(ok => {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), 'at1809-'));
   const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: ['ignore', 'inherit', 'inherit'], env: { ...process.env, CPM_OUT: d, CPM_GI: gis, CPM_AZ: az, CPM_DSF: '0.3',
