@@ -1657,3 +1657,11 @@ Misura dopo: porta intera in tutte le scene di tiro del guardiano, pallone dentr
 - **Corretto** in `src/12` (finale 1800, ramo `_g55`): parte un decimo prima, appena il pallone e' dell'altro, e gira al piu' a 2,7 rad/s invece di 3,6. Stesse partite: 167-207 gradi/s, pallone fuori quadro da 13 a 7 fotogrammi. Rosso `__CPM_NO_G3733`.
 - **Guardiano** `duello-giro-3733` (cinque scene): verde 156-209 gradi/s, rosso 216-276; pallone fuori 11 fotogrammi contro 32.
 - **Limite**: in gi155 il pallone resta fuori 0,3 s contro 0,1 di prima. Sul gol subito la camera gira ancora in fretta: e' voluto (giro 1708), deve arrivare prima del pallone.
+
+## Giro 3734 · PO-3961 — passaggio intercettato, si vede chi porta via il pallone
+- VISTO in partita vera (seme 428 hl 2, filtrante): l'avversario usciva a sinistra col pallone, la camera girava a destra e per circa 2 s restava l'eroe nel prato vuoto. Banco (gi60, 26, 57, 24): pallone fuori dal quadro in tutto l'ultimo secondo.
+- FATTO (src/12, `_i34`, rosso `__CPM_NO_G3734`): su passaggio e cross intercettati la camera cerca la rotazione piu' piccola che tiene eroe e pallone insieme (ricerca del giro 3640), guardando dove sara' il pallone fra 0,6 s; arretra fino a 5 u se i due si allargano e non mette il pallone proprio dietro l'eroe.
+- Conseguenza: in queste scene la porta puo' uscire dal quadro. intercetto-porta-2970 e finale-gira-2972 misurano la loro regola con la 3734 spenta in tutti e due i bracci; il quadro nuovo lo giudica intercetto-quadro-3734.
+- Guardiano intercetto-quadro-3734: verde 0,96-1,00, rosso 0,08-0,40.
+- Ritocco al 3733 (duello perso, stesso interruttore): lo sguardo segue prima e di piu' il pallone durante il giro; duello-giro-3733 usciva rosso a tratti (38-40 fotogrammi col pallone fuori), ora 3 su 3 verde (26-32). Resta circa un terzo di secondo col pallone oltre il bordo in due scene.
+- NON GIRATI: gate completo, partita-vera, telefono; cross-area-1281 oltre il tempo (290 s).
