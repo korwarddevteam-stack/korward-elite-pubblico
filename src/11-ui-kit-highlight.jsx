@@ -1064,8 +1064,9 @@ function TestaFinestra1266({vis,occhiello,titolo,sotto,sottoColore,id}){
 /* z = livello dello scrim (le finestre-impulso stanno a 9997, sotto i dialoghi bloccanti); cpm/pannelloCpm = data-cpm di scrim e pannello. */
 function Modal({open=true,onClose,children,testa,title,footer,width=440,dismissable=true,style={},z=9998,cpm,pannelloCpm,foglio=false,quadro}){
   const[_chi,_setChi]=useState(null);if(!open)return null;const _q=_filo2940()&&!(typeof window!=="undefined"&&window.__CPM_NO_G2797Q);/* [giro 2797] nel filo ogni finestra e' un foglio in basso, e sopra c'e' un quadro: mai mezza schermata vuota */
-  return(<div data-cpm={cpm} onClick={dismissable?onClose:undefined} className={"cpm-fade cpm-velo150"+((foglio||_q)&&_g114()?" cpm-foglio114":"")/* [giro 114 G184-06] sul telefono la finestra e' un foglio ancorato in basso (azioni sotto il pollice), centrata da 900 px */} style={{position:"fixed",inset:0,background:TH.scrim,zIndex:z,display:"flex",alignItems:"center",justifyContent:"center",padding:SP.lg}}>
-    {_q&&<Quadro2797 q={quadro} testa2797={_chi}/>}
+  const _cq=_q&&!window.__CPM_NO_CINEMA&&!(quadro&&quadro.cinema===0);/* su PC ogni finestra e' a due meta': il luogo a sinistra, domande e risposte a destra (il CSS e _cinema guardano le misure). quadro={{cinema:0}} per le finestre di servizio */
+  return(<div data-cpm={cpm} onClick={dismissable?onClose:undefined} className={"cpm-fade cpm-velo150"+((foglio||_q)&&_g114()?" cpm-foglio114":"")+(_cq?" cpm-cinema"+(quadro&&quadro.cinema?"":" cin-gen"):"")/* [giro 114 G184-06] sul telefono la finestra e' un foglio ancorato in basso (azioni sotto il pollice), centrata da 900 px */} style={{position:"fixed",inset:0,background:TH.scrim,zIndex:z,display:"flex",alignItems:"center",justifyContent:"center",padding:SP.lg,"--cin":_cq?club2940().c:undefined}}>
+    {_q&&<Quadro2797 q={_cq?{...(quadro||{}),cinema:1}:quadro} testa2797={_chi}/>}
     <Chi2797.Provider value={_q?_setChi:null}><ModalPannello testa={testa} title={title} footer={footer} onClose={onClose} dismissable={dismissable} width={width} style={style} cpm={pannelloCpm}>{children}</ModalPannello></Chi2797.Provider>
   </div>);
 }
@@ -2059,6 +2060,7 @@ function buildFolla129(scene,planes,o){
     }
   }
   try{if(_E860&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&typeof window!=='undefined')window.__CPM_G860=Object.assign(window.__CPM_G860||{},{liberi:_n860});}catch(_e){}
+  if(o.prato3773&&L.length){/* [giro 3773 · PO-4000] i tifosi in piedi alle transenne, accanto al palco della presentazione: le stesse persone degli spalti, stessi disegni */const Q=L.filter(e=>!e.st.vip&&!e.st.umb&&!e.st.fam);let h=3773;const rr=()=>{h=(Math.imul(h,1664525)+1013904223)>>>0;return h/4294967296;};if(Q.length)for(const [x,z,yaw] of o.prato3773){const s=Q[(rr()*Q.length)|0];L.push({p73:x<0?1:2,x,y:0.04,z,yaw,st:Object.assign({},s.st,{seated:false,flag:false,depth:1}),ob:s.ob,kC:1,r1:rr(),r2:rr(),r3:rr()});}}
   /* [giro 1735 · PO-1962 — rosso __CPM_NO_G1735] IL SETTORE OSPITI SI RICONOSCE. In tribuna lo spicchio ospite toccava i tifosi di casa, posto
      accanto a posto. Ora fra i due c'e' una striscia di seggiolini vuoti con gli steward (uno ogni tre file, giubbotto giallo, voltati verso gli ospiti)
      e una rete sulla pendenza; altri steward in prima fila davanti alla curva ospite; chi viaggia veste quasi sempre i colori della squadra.
@@ -2349,8 +2351,8 @@ function buildFolla129(scene,planes,o){
        fino all'orizzonte e il quadro ne disegnava 3 da 350-540 tifosi (120 mila triangoli). Con o.binZ la folla si divide a tratti di via per
        lato (x<0 / x>=0): three scarta i tratti fuori dal quadro. Senza o.binZ: i 24 spicchi d'angolo di prima. */
     const _bz=o.binZ>0?+o.binZ:0;let _z0=0,_nz=0;if(_bz){let a=1e9,b=-1e9;for(let k=0;k<n;k++){const z=L[k].z;if(z<a)a=z;if(z>b)b=z;}_z0=a;_nz=Math.max(1,Math.ceil((b-a+1e-6)/_bz));}
-    const NB=_bz?2*_nz:24,bins=[];for(let b=0;b<NB;b++)bins.push([]);
-    for(let k=0;k<n;k++){const e=L[k];if(_bz){bins[(e.x<0?0:_nz)+Math.min(_nz-1,Math.max(0,((e.z-_z0)/_bz)|0))].push(k);continue;}const a=Math.atan2(e.z,e.x)/(Math.PI*2)+0.5;bins[Math.min(NB-1,Math.max(0,(a*NB)|0))].push(k);}
+    const NB=_bz?2*_nz:24,bins=[];for(let b=0;b<NB+(o.prato3773?2:0);b++)bins.push([]);/* [giro 3773] chi sta alle transenne ha i suoi due gruppi: negli spicchi degli spalti li allargava fino al centro del campo e nessuno spicchio usciva piu' dal quadro */
+    for(let k=0;k<n;k++){const e=L[k];if(e.p73){bins[NB+e.p73-1].push(k);continue;}if(_bz){bins[(e.x<0?0:_nz)+Math.min(_nz-1,Math.max(0,((e.z-_z0)/_bz)|0))].push(k);continue;}const a=Math.atan2(e.z,e.x)/(Math.PI*2)+0.5;bins[Math.min(NB-1,Math.max(0,(a*NB)|0))].push(k);}
     pezzi2538.length=0;const G=new THREE.Group();G.name="folla499";G.userData.forma499="3d";
     const sub=(arr,st,ids,T)=>{const o2=new T(ids.length*st);for(let i=0;i<ids.length;i++)for(let c=0;c<st;c++)o2[i*st+c]=arr[ids[i]*st+c];return o2;};
     const mkSub=(bg,ids,nome)=>{const m=ids.length,geo=bg.clone();
@@ -4563,7 +4565,7 @@ function* buildStadiumG3588(scene,homeHex,awayHex,stadCfg={prestige:65,style:0})
     let nM=0,tri=0,nT=0;scene.traverse(o=>{if(o.isMesh&&o.geometry){nM++;if(o.userData&&o.userData.t1048)nT++;const g=o.geometry,c=((g.index?g.index.count:(g.attributes.position?g.attributes.position.count:0))/3);tri+=o.isInstancedMesh?c*o.count:c;}});
     const w=(window.__CPM_STADI246=window.__CPM_STADI246||{});w.kind=K46;w.tpl=(T&&T.template)||null;w.cap=_capB;w.crown=_crown46;w.meshes=nM;w.tun1086=nT;w.tri=Math.round(tri);w.light=lightColor;}}catch(_e){}
   yield;/*3588*/let _folla129=null;
-  yield;/*3588*/if(_F129&&_f129Planes.length){try{_folla129=buildFolla129(scene,_f129Planes,{lontani2559:(typeof stadCfg==='object'&&stadCfg&&stadCfg.lontani2559)||0,raccolta2560:(typeof stadCfg==='object'&&stadCfg&&stadCfg.raccolta2560)||0,escludi860:(typeof stadCfg==='object'&&stadCfg.padre860&&_vip860)?_vip860:null,/* [giro 860] i posti davanti al padre restano liberi */dens:_F129.dens,forma:_F129.forma,isMobile:isMob,meteo:crowd.meteo23||"",capacity:_capB||null,tifi2704:_tifi2704,fill:crowd.fill,awayFill:crowd.awayFill,tamburi:quanti2675(crowd),sciarpate:11/* [giro 1731] gruppi per curva a piena intensita' */});}
+  yield;/*3588*/if(_F129&&_f129Planes.length){try{_folla129=buildFolla129(scene,_f129Planes,{prato3773:(typeof stadCfg==='object'&&stadCfg&&stadCfg.prato3773)||null,lontani2559:(typeof stadCfg==='object'&&stadCfg&&stadCfg.lontani2559)||0,raccolta2560:(typeof stadCfg==='object'&&stadCfg&&stadCfg.raccolta2560)||0,escludi860:(typeof stadCfg==='object'&&stadCfg.padre860&&_vip860)?_vip860:null,/* [giro 860] i posti davanti al padre restano liberi */dens:_F129.dens,forma:_F129.forma,isMobile:isMob,meteo:crowd.meteo23||"",capacity:_capB||null,tifi2704:_tifi2704,fill:crowd.fill,awayFill:crowd.awayFill,tamburi:quanti2675(crowd),sciarpate:11/* [giro 1731] gruppi per curva a piena intensita' */});}
     catch(e){try{if(typeof window!=='undefined')window.__CPM_FOLLA129_ERR=String(e&&e.message||e);}catch(_e){}}}
   return {sud458:(_sudStand&&_sudStand.g)||null,/* [giro 458] la Curva Sud costruita: il maxischermo si misura sulla sua sagoma vera */stands127:[_ovStand.g,_esStand.g,_sudStand.g,_nordStand.g].filter(Boolean),folla129:_folla129,homeMats,awayMats,goalNet:awayGoalNet,reti1701:_reti1701,crowdAnims,frontRows,idleMs,burstMs,curve:_curveGeo,endH,lvl:_lvl437,kind:K46,tunnel:_tun46info,vip860:_vip860};// materiali per il goal pulse · redraw animati · prime file 3D (LOD1) · geometria curve per il tifo · [7.455.0] +endH/lvl: l'altezza REALE della tribuna di fondo e il livello architettonico, perche' il maxischermo si appoggi a cio' che c'e' davvero dietro invece che a una quota fissa
 }

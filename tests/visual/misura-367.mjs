@@ -64,9 +64,9 @@ export async function tiro(b, port, sc, { rosso = false, kind = 'wide', foto = n
       sc680 = await page.evaluate(() => { const C = window.__CPM_SC680; return { s: +C.s.toFixed(2), fps: +(C.fr / Math.max(0.001, (performance.now() - C.w0) / 1000)).toFixed(1) }; });
       await page.evaluate(a => window.__CPM_RESOLVE(a), +sc.ai);
     }
-    /* attesa in TEMPO DI SCENA: arco finito + 3,2 s di scena (il post-arco dura 2,5), tetto di parete 120 s */
+    /* attesa in TEMPO DI SCENA: arco finito + 3,2 s di scena (il post-arco dura 2,5), tetto di parete 240 s (giro 3761: con 120 s la prima pagina sul runner si fermava appena preso il pallone) */
     const t0 = Date.now(); let fotoFatta = null;
-    while (Date.now() - t0 < 120000) {
+    while (Date.now() - t0 < 240000) {
       await sleep(300);
       const st = await page.evaluate(() => { const R = window.__CPM_GK229 || []; const L = R[R.length - 1]; let iE = -1, armed = false;
         for (let i = 0; i < R.length; i++) { if (R[i].at && R[i].aT >= 0) armed = true; if (armed && !R[i].at) { iE = i; break; } }
@@ -121,7 +121,9 @@ export function misura(o) {
   /* L'ESITO NON CAMBIA: tipo dichiarato dal motore in ogni fotogramma, post-arco mai di rete o di legno, pallone mai dentro la porta */
   const tipi = [...new Set(T.map(r => r.ok))], post = [...new Set(T.map(r => r.pa).filter(Boolean))];
   const inRete = T.some(r => r.bx > GLX && Math.abs(r.bz) < HW && r.by < H);
-  const out = { tipi, post, inRete, GLX, HW, H, fondo: P.fondo, kx: k0.bx, kz: k0.bz, dist: +Math.hypot(GLX - k0.bx, k0.bz).toFixed(1), atx: k0.atx, atz: k0.atz, xMax, zMax, yMax, fx: L.bx, fz: L.bz, fy: L.by, n: T.length, ax: A ? A.bx : null, az: A ? A.bz : null, ay: A ? A.by : null, durArco: A ? +(A.ck - k0.ck).toFixed(2) : null, riposoLato: +Math.max(0, Math.abs(L.bz) - HW).toFixed(2), dopoLato: zMax == null ? null : +Math.max(0, zMax - HW).toFixed(2) };
+  /* [giro 3761] i fotogrammi dentro la porta e quello prima, da stampare: visto una volta su GitHub (gi17), mai rifatto qui in 40 tiri */
+  const iR = T.findIndex(r => r.bx > GLX && Math.abs(r.bz) < HW && r.by < H), dentro = iR < 0 ? null : T.slice(Math.max(0, iR - 2), iR + 3).map(r => [+(r.ck - k0.ck).toFixed(2), r.ph, r.at ? 'arco' : r.pa || '-', +r.bx.toFixed(2), +r.by.toFixed(2), +r.bz.toFixed(2)]);
+  const out = { dentro, tipi, post, inRete, GLX, HW, H, fondo: P.fondo, kx: k0.bx, kz: k0.bz, dist: +Math.hypot(GLX - k0.bx, k0.bz).toFixed(1), atx: k0.atx, atz: k0.atz, xMax, zMax, yMax, fx: L.bx, fz: L.bz, fy: L.by, n: T.length, ax: A ? A.bx : null, az: A ? A.bz : null, ay: A ? A.by : null, durArco: A ? +(A.ck - k0.ck).toFixed(2) : null, riposoLato: +Math.max(0, Math.abs(L.bz) - HW).toFixed(2), dopoLato: zMax == null ? null : +Math.max(0, zMax - HW).toFixed(2) };
   /* [giro 1621] dal giro 1165 il pallone di un tiro fuori NON si ferma sul fondo: prosegue sulla sua linea fino al cartellone (x ~49,95) e rimbalza di
      un passo indietro. Su un tiro obliquo quella strada ha una parte di lato che non e' una spinta: `linea` = pendenza del volo × strada in x fatta
      dopo l'uscita (andata + ritorno). Pendenza dalla corda calcio → bersaglio, la stessa del testimone. */

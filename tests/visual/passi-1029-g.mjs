@@ -5,7 +5,7 @@
    Grandezza: secondi-corpo «sul posto» (bacino fermo entro 0,15 in 1,5 s, un piede che fa piu' di 0,25 o si alza due volte, corpo sullo
    schermo) diviso secondi-corpo misurati, nella fase di SCELTA (hl_choose), dove tutti aspettano fermi.
    VERDE: quota <= 5% con almeno 60 secondi-corpo misurati (meno = non giudicato = rosso), nessun errore di pagina, clip calmata almeno
-   una volta. ROSSO: quota >= 12% (il difetto torna). Misurato alla nascita: verde 1,4-1,5%, rosso 21%. */
+   una volta, piedi di chi aspetta <= 0,02 in 1,5 s. ROSSO: quei piedi fanno almeno 0,06 (il difetto torna). */
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 const T = process.env.CPM_T1029 || '150';
@@ -26,7 +26,12 @@ const qv = q(V), qr = q(R), qa = q(RA);
 const arb = X => X && X.tot && X.tot.hl_choose ? +((((X.flagArb && X.flagArb.hl_choose) || 0) / X.tot.hl_choose).toFixed(3)) : null;
 const av = arb(V), aa = arb(RA); const esc = X => X && X.arbY && X.arbY.n >= 20 ? +(X.arbY.max - X.arbY.min).toFixed(3) : null, ev = esc(V), ea = esc(RA);/* [25/12] escursione della quota dell'arbitro in scelta, letta alla fonte: il corpo spesso non e' disegnato */
 const ok = { misurato: qv.mis >= 60, quota: qv.quota != null && qv.quota <= 0.05, errori: !!V && V.pageerror.length === 0, calmata: !!(V && V.idle1029 && V.idle1029.some(n => n > 0)) };
-const rossoOk = qr.mis >= 60 && qr.quota >= 0.12;
+/* [giro 3761] strada media dei piedi in 1,5 s di chi sta fermo nella clip d'attesa. La quota sui corpi tutti non separava piu' (rosso 5-10%, atteso 12%): oggi molti
+   avversari aspettano in guardia, dove la regola 1029 non agisce, e l'eroe respira a meta' velocita'. Misurato: verde 0,001 · rosso 0,123. */
+const piedi = X => { const a = (X && X.strI && X.strI.hl_choose) || []; return a.length >= 60 ? +(a.reduce((x, y) => x + y, 0) / a.length).toFixed(3) : null; };
+const pv = piedi(V), pr = piedi(R); ok.piedi = pv != null && pv <= 0.02;
+const rossoOk = qr.mis >= 60 && pr != null && pr >= 0.06;
+console.log(`piedi di chi aspetta in scelta (strada in 1,5 s): verde ${pv} · rosso ${pr}`);
 ok.arbitro = av != null && av <= 0.005 && ev != null && ev <= 0.01; const arbOk = ea != null && ea >= 0.05;
 console.log(`arbitro sul posto in scelta: verde ${av}, escursione ${ev} · rosso arbitro ${aa}, escursione ${ea} (${arbOk ? 'rosso come atteso' : 'NON ROSSO'})`);
 console.log(JSON.stringify({ verde: { ...qv, idle1029: V && V.idle1029, esito: V && V.flag, pageerror: V && V.pageerror }, rosso: { ...qr, esito: R && R.flag }, uscite: [v.c, r.c] }));
