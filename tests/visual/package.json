@@ -283,6 +283,7 @@
     "corpi-3491": "node pronta-3489.mjs --solo=N && CPM_ROSSO=3491 node pronta-3489.mjs --solo=N",
     "pezzi-3490": "CPM_LEGGE=45 node pronta-3441.mjs && CPM_ROSSO=3490 CPM_LEGGE=45 node pronta-3441.mjs && CPM_ROSSO=3703 CPM_LEGGE=45 node pronta-3441.mjs",
     "pronta-3492": "node pronta-3492.mjs",
+    "avanza-intervista-3752": "node avanza-intervista-3752.mjs && CPM_ROSSO=1 node avanza-intervista-3752.mjs",
     "pronta-3524": "node pronta-3524.mjs",
     "pronta-3525": "node pronta-3525.mjs && CPM_ROSSO=1 node pronta-3525.mjs",
     "pronta-3489": "node pronta-3489.mjs && CPM_ROSSO=1 node pronta-3489.mjs && CPM_ROSSO=3526 node pronta-3489.mjs --solo=K",
