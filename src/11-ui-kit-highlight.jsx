@@ -882,11 +882,12 @@ const Dentro2940=React.createContext(false);
 const club2940=()=>({c:_TP235.c||"#8e1f33"});
 /* chi sta nella testata di una finestra e' chi si vede grande nel quadro sopra (il volto piccolo allora si toglie: due volte la stessa faccia) */
 const Chi2797=React.createContext(null);
-function Testa2940({occhiello,titolo,sotto,vis,ico,onClose,id,piena=true,club,cpm}){
+function Testa2940({occhiello,titolo,sotto,vis,ico,onClose,onBack,id,piena=true,club,cpm}){
   const _di=React.useContext(Chi2797),_p=_di&&React.isValidElement(vis)?vis.props:{},_vc=_p.coachName||_p.chiave||null,_vt=_p.coachName?"mister":_p.tipo||"giocatore";
   useEffect(()=>{if(_di&&_vc)_di({tipo:_vt,chiave:_vc,tinta:_p.tinta});},[_vc,_vt,_di]);
   const v=vis||(ico&&ICO2797[ico]?<Ico2797 k={ico} d={34}/>:null);
   return(<div data-cpm={cpm||"testa2940"} style={{position:"relative",overflow:"hidden",display:"flex",alignItems:"center",gap:SP.md,minHeight:76,padding:"12px 14px 12px 16px",color:TINTE.testo,background:scena2797(club||club2940()),textAlign:"left",flexShrink:0,...(piena?{borderBottom:"1px solid "+TINTE.bordo}:{borderRadius:RAD.lg,border:"1px solid "+TINTE.bordo})}}>
+    {onBack&&<button type="button" onClick={onBack} aria-label="Indietro" className="cpm-press cpm-focus" style={{flexShrink:0,minWidth:44,minHeight:44,padding:0,borderRadius:RAD.md,border:"1px solid rgba(255,255,255,0.18)",background:"rgba(0,0,0,0.28)",color:TINTE.testo,fontFamily:"inherit",fontSize:FS.h,lineHeight:1,cursor:"pointer"}}>‹</button>}{/* [giro 3757] prima del titolo: e' anche il tasto che preme l'Indietro del telefono */}
     <span style={{flex:"1 1 0",minWidth:0,display:"block"}}>
       {occhiello&&<span data-cpm="testa2940-occhiello" style={{display:"block",...fsTV(FS.caption,FW.bold),letterSpacing:"0.08em",textTransform:"uppercase",color:TINTE.oro,lineHeight:1.3}}>{occhiello}</span>}
       <span data-cpm="finestra-titolo" id={id} role="heading" aria-level={2} style={{display:"block",...fsTV(FS.title,FW.bold),lineHeight:1.15,color:TINTE.testo,overflowWrap:"anywhere"}}>{titolo}</span>
