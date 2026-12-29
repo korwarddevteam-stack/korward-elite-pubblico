@@ -2787,6 +2787,8 @@ const getThisWeekMatchday=()=>{
     const q=player.nationsCupQueue;if(q&&q.active&&!q.done)return;
     _tryNatCallup(W,true);
   }catch(_e){}},[player.season,player.week]);// eslint-disable-line
+  /* [giro 3477 · PO-3704] club della tua stessa lega: le giornate passate del calendario nuovo si preparano a pezzi mentre leggi l'offerta */
+  useEffect(()=>{try{if(!transferOffer||transferOffer.isRenewal||!transferOffer.club)return;return preparaOfferta3477(player,transferOffer.club,player.leagueOverrides||{})||undefined;}catch(_e){}},[transferOffer]);// eslint-disable-line
   /* [giro 323] l'offerta di gennaio resta aperta finche' il giocatore non decide (anche dopo un ricarico), fino alla chiusura della finestra (W23) */
   useEffect(()=>{try{const x=player.salto323;if(!_g323()||!x||!x.aperta||x.accettato||transferOffer)return;
     if((player.proStatus||"u18")!=="u18"||x.s!==(player.season||1)||(player.week||1)>23||_offAtt201(player))return;
