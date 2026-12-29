@@ -2427,6 +2427,7 @@
     "volumi-3517": "node volumi-3517.mjs",
     "momenti-3519": "node momenti-3519.mjs",
     "premio-3521": "node premio-3521.mjs",
+    "guida-3585": "node guida-3585.mjs",
     "sigla-3584": "node sigla-3584.mjs",
     "tribale-3522": "node tribale-3522.mjs",
     "tamburi-2693": "node tamburi-2693.mjs && ! CPM_ROSSO=1 node tamburi-2693.mjs",
