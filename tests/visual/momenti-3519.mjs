@@ -9,7 +9,7 @@
       Rosso __CPM_NO_G3519: riunione e prepartita con gli stessi tamburi. */
 import fs from 'node:fs'; import path from 'node:path';
 import { sito, apriSito, sleep, ROOT } from './lib/audio-172.mjs';
-const UMORE = { vigilia: 'solenne', 'vigilia-b': 'tamburi', 'vigilia-c': 'tamburi', vittoria: 'festa', 'vittoria-b': 'festa', riscossa: 'grinta', sfida: 'grinta', vita: 'sereno', 'vita-b': 'sereno', presidente: 'neutro', tenera: 'sereno' };
+const UMORE = { vigilia: 'solenne', 'vigilia-b': 'tamburi', 'vigilia-c': 'tamburi', vittoria: 'festa', 'vittoria-b': 'festa', riscossa: 'grinta', terrazza: 'sereno', bonghi: 'festa', sfida: 'grinta', vita: 'sereno', 'vita-b': 'sereno', presidente: 'neutro', tenera: 'sereno' };
 const VIA = ['Sad Orchestral Theme', 'A New Start', 'positive melancholy', 'Generic trailer music'/* giro 3520: «più grintoso» */], leggi = f => fs.readFileSync(path.join(ROOT, f), 'utf8'), st = [], ok = (n, c, i = '') => st.push([n, !!c, i]);
 const src = fs.readdirSync(path.join(ROOT, 'src')).filter(f => /\.jsx$/.test(f)).map(f => leggi('src/' + f)), tutto = src.join('\n'), reg = leggi('assets/audio/LICENZE.json');
 const file = [...new Set(fs.readdirSync(path.join(ROOT, 'assets/audio/music/temi')).map(f => f.replace(/^2696-|\.(ogg|mp3)$/g, '')))];
@@ -17,7 +17,7 @@ const tristi = (F, T) => [...F.filter(k => !UMORE[k]), ...VIA.filter(v => T.incl
 ok('A nessun brano triste nei file, nel registro e nei crediti', !tristi(file, tutto + reg).length, tristi(file, tutto + reg).join()); ok('A · il rosso si vede', tristi([...file, 'ricordo'], tutto + reg).length === 1 && tristi(file, reg + '"titolo": "Sad Orchestral Theme"').length === 1);
 const tab = /const BRANI96=(\{[\s\S]*?\});/.exec(tutto), BR = tab ? (0, eval)('(' + tab[1] + ')') : {}, usa = new Set();
 for (const m of tutto.matchAll(/(?:useTema2696|useScena3513|setTema96)\(([^;]*?)\);/g)) for (const q of m[1].matchAll(/[?:,(]\s*["']([a-z]+)["']|^["']([a-z]+)["']/g)) usa.add(q[1] || q[2]);
-const LUOGHI = new Set(['ufficio', 'infermeria', 'palestra', 'casa', 'strada', 'gente', 'campo', 'cortile', 'contesta', 'stadio', 'sala', 'matrimonio', 'nascita', 'pallone', 'murale', 'inv', 'mental', 'natale', 'rinnovo', 'dashboard', 'giu', 'cosi']);
+const LUOGHI = new Set(['ufficio', 'infermeria', 'palestra', 'casa', 'strada', 'gente', 'campo', 'cortile', 'contesta', 'stadio', 'sala', 'matrimonio', 'nascita', 'pallone', 'murale', 'inv', 'mental', 'natale', 'rinnovo', 'dashboard', 'giu', 'cosi', 'casamare']);
 const ignoti = [...usa].filter(k => !BR[k] && !LUOGHI.has(k)); ok('B ogni scena chiede un tema che esiste', Object.keys(BR).length >= 9 && usa.has('presidente') && usa.has('sfida') && !ignoti.length && Object.values(BR).flat().every(f => file.includes(f)), ignoti.join());
 const inf = src.find(s => s.includes('function InfermeriaScena1018')) || '', pi = inf.indexOf('function InfermeriaScena1018'); ok('B infortunio: solo i suoni del posto', pi > 0 && /useScena3513\(inf\?'infermeria':null,inf&&inf\.tipo==='visita'\?'vita':null\)/.test(inf.slice(pi, pi + 6000)) && !/useTema2696\(inf/.test(inf));
 ok('B nessuna sigla di retrocessione', !/(useMomento3514|AudioMgr\.(play|momento))\([^)]*season\.relegation/.test(tutto));

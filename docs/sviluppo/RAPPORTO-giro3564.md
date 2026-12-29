@@ -36,3 +36,20 @@ Ora si ferma ad almeno 0,95 u, dalla sua parte: 0,97 e 0,96. Il tuffo vero si ri
 | portiere-lato-2867 | idem | sequenza provocata gi46, 3, 46, 97 |
 | portiere-702 | idem: il braccio rosso non mostrava piu' il difetto | zona di partenza di prima nei due bracci |
 | tiro-portiere-1621 | idem, piu' il difetto vero del 3566 | zona di prima, niente deviazione del difensore (il portiere spostato dalla prova finiva su di lui) |
+
+## Giro 3567 (PO-3794): due prove che su GitHub non riuscivano a misurare (solo prove)
+- `gesture-window` («sonda cieca»): aspettava secondi veri, e quattro delle otto scene di passaggio oggi sono tiri (triangoli, combinazioni).
+  Ora aspetta secondi di scena, usa otto passaggi veri e confronta la durata di ognuno con la sua distanza (verde 3 corse su 3; rosso `__CPM_NO512`, giocato insieme).
+- `tiri-367` (due tiri «non giudicati»): la rete d'attesa all'avvio era di 60 s veri, sul runner coi corpi in caricamento non bastava: 180 s.
+
+## Giro 3568 (PO-3795): quattro prove dei portieri che non vedevano piu' il difetto (solo prove, un gancio di banco nel gioco)
+Il gioco era sano nelle quattro: il braccio verde passava, il rosso non mostrava piu' il difetto perche' la partita o la scena oggi prende un'altra strada.
+| prova | prima | adesso |
+|---|---|---|
+| tuffo-salto-2001 | partita vera, 0,147 nei due bracci, 572 s | scena gi55 col gancio `__CPM_ARR2001` (l'arco finisce a meta' distesa, uguale nei due bracci): verde 0,117, rosso 0,634 s di clip per fotogramma, 62 s |
+| tuffo-braccio-2000 | gi55 senza piu' salti | in piu' il peso delle mani provocato sul braccio vero: verde 11 gradi per fotogramma, rosso 106 |
+| portiere-fluido-2268 | rosso C su gi70 a 16 gradi (parte da piu' lontano dal 3512) | C del rosso su gi1 e gi6 |
+| tuffo-740 | il rosso si fermava a 6 tiri, col difetto visto una volta | il rosso continua finche' il difetto si e' visto |
+
+Rifatte e verdi senza cambiare niente: terra-2407, calcio-serie-1767, parata-cross-2658, rigore-camera-1244, mira-rigori-1768, presa-1597, tuffo-719, punizione-926, punizione-1129.
+- `tiri-367`: su GitHub due pagine ferme per 180 s («non giudicato»); una pagina ferma ora si rifa' una volta, dichiarandolo, poi e' rossa.

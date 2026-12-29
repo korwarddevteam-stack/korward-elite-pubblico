@@ -1436,3 +1436,39 @@ dribbling-226: gi18 riuscito (dribbling + assist) ha uno scatto di camera fuori 
 - Vicini verdi: vinto-quadro-3421, giro-eroe-3401, duello-quadro-3119, coperto-2743, saltato-spalle-3555, contrasto-perso-2761, porta-palla-3556, contrasto-camera-1280, fuori-quadro-3256, contrasto-terra-3202, difesa-persa-1975, gol-subito-spalle-3554, saltato-subito-2722, dribbling-spalle-3531, mappa-unica, test:logic 81/0.
 - Non girati: gate completo, partita-vera, telefono.
 - Prima (sopra) e dopo (sotto): `/mnt/project-files/giri/braccia-1610/camera-difesa-3557-prima-dopo.jpg`.
+
+## Giro 3558 · PO-3785 — Nessuno fa un giro su se stesso per voltarsi di poco
+- Partenza: «falli, camera sul viso». Rivisti gi31, 137, 168: viso piccolo e di profilo, arbitro e avversario nel quadro; chi attraversa resta 0,3-0,7 s e non copre il duello. Nessuna modifica.
+- Difetto (film gi138 fallita seme 61, gi30 riuscita seme 7): tre giocatori facevano 309-370 gradi quasi fermi sul posto per voltarsi di 10-35 gradi.
+- Causa: l'angolo del corpo si somma a ogni voltata e non torna mai dentro un giro (letti fino a 24 radianti). La formula del verso più breve `((t-y+3π)%2π)-π`, usata in 46 punti, con y oltre circa due giri dà il verso lungo.
+- Correzione (src/12, rosso `__CPM_NO_G3558`): l'angolo del corpo disegnato e quello del corpo guidato tornano dentro un giro. Il disegno è identico, cambia solo il numero. A gesto in corso solo oltre 6 rad.
+- Dopo, stesse 12 scene: tre giravolte su tre sparite, angolo massimo 4,7 (prima 24,4). Restano voltate vere fino a 241 gradi (l'eroe che segue il pallone).
+- Testimone: `__CPM_G96().corpi` porta anche il verso del corpo. Banco: `__CPM_OST3558` somma due giri a inizio esito.
+- Guardiano `giravolta-3558` (~35 s), verde 0 e rosso 11-14 giravolte.
+- Vicini verdi: camera-difesa-3557, dribbling-spalle-3531, fermi-guardano-2366, fiato-2121, finta-pallone-3486, gol-subito-spalle-3554, guardia-1683, spalle-2615, spazzato-riparte-3400, portiere-fluido-2268, braccia-portiere-2323, porta-palla-3556, saltato-spalle-3555, finisher-facing, scivolata-1996, aim-latch, squad-react, loco-directional, laterale-2613, mappa-unica, test:logic 81/0.
+- Rosso non di questo giro: `inchiodati-2616`, seme 61, un compagno passa da 9,3 a 0 u/s in un fotogramma. Verde sulla 795; resta rosso spegnendo una a una 3529, 3530, 3531, 3532, 3554, 3556, 3557, 3558: arrivato con la 796. Si cura nel giro 3533.
+- Non giudicato: `portiere-265` (tempo scaduto sul banco a metà del braccio rosso; il verde era a posto). Non girati: gate completo, partita-vera, telefono.
+
+## Giro 3533 · PO-3760 — dopo il gol nessuno viene spostato di colpo
+- **Difetto:** partita vera, seme 61, primo gol: un compagno fermo passava da 0 a 9,3 u/s e di nuovo a 0 in un fotogramma (31 cm). Non era una frenata, come sembrava dal controllo.
+- **Causa:** il corridoio libero davanti alla camera della festa (giro 3472) spostava chi lo occupava fino a 14 u/s senza partenza né frenata.
+- **Correzione** (`src/12`): velocità per corpo, sale di 140 u/s al secondo, cala di 90, e segue chi sta entrando nel corridoio da solo. Rosso `__CPM_NO_G3533`.
+- **Misura:** inchiodati-2616 verde 0, rosso 3. Festa: camera libera su 994 fotogrammi, eroe coperto 16 su 1.686 (27 con la prima stesura senza il secondo termine, 14 con la spinta secca di prima).
+- **Controllo:** inchiodati-2616, il braccio rosso spegne anche il 3533 e deve trovarne almeno 2.
+- **Controlli riallineati alla 797:** giravolta-3558 (escluso l'eroe, che si gira davvero verso il pallone), saltato-spalle-3555 (braccio rosso giudicato su gi155).
+- **Non girati:** gate completo, partita-vera, telefono.
+
+## Giro 3569 · PO-3796 — dopo il gol subito nessuno resta in guardia
+- **Difetto:** gi33 e gi44, seme 1: col pallone in rete i compagni restano accovacciati con le braccia avanti fino a fine scena.
+- **Causa:** la fine dell'azione era riconosciuta dopo il gol (3471) e dopo l'occasione sprecata (3530), non dopo il gol subito.
+- **Correzione** (`src/12`, `_attesa32`): da quando il pallone entra nella nostra porta (`_og3569`) si rialzano. Rosso `__CPM_NO_G3569`.
+- **Misura** (guardiano `subito-guardia-3569`, 1.089 letture): in guardia 66 % prima, 0 % dopo.
+
+## Giro 3570 · PO-3797 — gol subito: porta ed eroe al centro del quadro
+- **Difetto:** gi44: traversa a 0,67 di quadro (visibile fino a 0,61, sotto il tabellino) e piedi dell'eroe a -0,12: sotto, solo prato.
+- **Causa:** il limite sugli spalti del giro 1703, nato per i rigori, inclinava la camera in giu'.
+- **Correzione** (`src/12`, blocco 1703): per il solo gol subito il riquadro {eroe, pallone, porta} si centra nella parte che resta visibile. Rosso `__CPM_NO_G3570`, guardiano `subito-quadro-3570`.
+- **Misura:** gi44 traversa 0,67 → 0,26, piedi -0,12 → -0,51; gi33 traversa 0,42 → 0,19, piedi -0,25 → -0,49.
+- **Controlli vicini verdi:** gol-subito-1708, gol-subito-spalle-3554, guardia-finita-3530, volo-1703, saltato-subito-2722, gambe-festa-3471, camera-difesa-3557, testa-prato-2493, squad-react, guardia-1683, mappa-unica, test:logic 81/0.
+- **Non girati:** gate completo, partita-vera, telefono.
+- **Segnalato:** quadro-tiro-1804 verde sul gioco, ma il suo braccio rosso (gi77 palo) da 8 fotogrammi contro 10 anche sulla 797 pulita: da ritarare a parte.
