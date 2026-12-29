@@ -1,5 +1,12 @@
 # Giro 3718 · PO-3945 · Chi salta l'ingresso gioca subito
 
+> **ESITO: RITIRATO, il codice e' stato tolto dal ramo.** Il guadagno (da 10,5 a 5,9 s; CPU x2 da 13,7 a 9,8 s) si pagava con pause del campo dall'alto a partita iniziata, che oggi non ci sono. La regola e' zero regressioni.
+> - **Causa delle pause:** una quindicina di disegni di calciatori (maglia, pantaloncini, gambe, capelli) che occupano la scheda grafica 0,2-0,5 s ciascuno e non si possono spezzare, piu' il carico delle geometrie (fino a 0,7 s per gruppo).
+> - **Uno alla volta invece di due:** nei primi 20 s, CPU x2, pausa massima 175-239 ms contro 127 di prima; senza rallentamento 445-767 ms contro nessuna sopra 120. Non basta.
+> - **Preparare i calciatori appena montati, sotto l'attesa (nessun rinvio, nessuna pausa):** 13 prove alternate, attesa 13,6·10,4·10,4 s contro 11,2·11,4·10,3·9,9 s; CPU x2 20,1·16,2·13,3 contro 18,4·16,0·12,3 s. Nessun guadagno: tolto.
+> - **Da non riprovare** senza un modo per disegnare i corpi con meno combinazioni di materiali.
+> Il resto del documento descrive la versione ritirata.
+
 Antonio, 29/12: «ora spingi sul gioco!». 28/12: «Mi raccomando, all'ottimizzazione 3D, altrimenti i player si annoiano».
 
 **Dove andavano i secondi** (banco, save-1541, prima partita, tocco subito su «Salta formazioni e ingresso», sopra 3706 e 3716):
