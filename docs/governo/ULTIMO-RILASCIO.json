@@ -1,10 +1,10 @@
 {
-  "versione": "7.999.802",
-  "precedente": "7.999.801",
+  "versione": "7.999.803",
+  "precedente": "7.999.802",
   "quando": "2026-12-29T01:20:00Z",
   "tag": null,
   "modo": "manuale-PO",
   "corsa_treno": "gate completo verde sul ramo",
-  "nota": "L'ingresso in campo non resta più fermo al tunnel col montaggio a pezzi (giro 3624); un compagno non viene più disegnato dentro l'eroe sul cross e il tiro al volo carica la gamba mentre il pallone arriva (giri 3581-3583); sul cross e sulla rincorsa lunga l'eroe va incontro al pallone (giri 3580-3581); accettare subito un'offerta non blocca più il gioco e la settimana avanza senza fermarsi (giri 3619-3620); la serata dei premi è pronta dopo 3 s di Home invece di 7 (giro 3625); nello spogliatoio i compagni guardano chi parla e le teste basse restano alla sconfitta (giro 3601); sotto tuta e camice non si dipinge più la divisa (giro 3577) e una scena toccata nell'attimo in cui un'altra si prepara non perde più il posto (giro 3578)",
+  "nota": "Nei rigori la rincorsa parte da fermo, i piedi non scivolano e il pallone parte quando il piede lo tocca, per eroe, compagni e avversari (giro 3593); la partita non resta più ferma al tunnel e, se un'attesa non si chiude, l'ingresso riparte da solo dopo 45 s (giro 3624); il montaggio a pezzi dopo «Gioca vs» è di nuovo acceso e lo stadio si costruisce a pezzi (giri 3587-3588); toccato «Firma» la scena pronta non si butta più (giro 3628); da infortunato l'infermeria è pronta nella Home e corpi e primi volti si caricano già dal menu (giri 3626-3627); aprire una carriera con giornate da recuperare non va più a scatti (giro 3621)",
   "data": "2026-12-21T12:10:00Z"
 }
