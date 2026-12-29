@@ -1558,3 +1558,24 @@ Unione con la 803: rifatti tutti i controlli dei miei giri recenti, verdi; `drib
 - **Correzione**: se l'eroe calcia da fermo (rigore, punizione, pallone fermo) nessun assist. Sui gol su azione resta tutto com'era. I salvataggi vecchi non si toccano.
 - **Guardiano**: `npm run rigore-senza-assist-3641` (30 s; rosso `__CPM_NO_G3641`: assist su tre scene da fermo su tre).
 - **Non girati**: gate completo, partita-vera; assist-nome-98 non finito entro 9 minuti (nessun rosso fino a li').
+
+## Giro 3642 · PO-3869 — Un nero solo nel cross col dribbling
+- Difetto (partita vera seme 904 hl 1, «Cross a rientrare»): schermo nero sull'esito e un altro 1,2 s dopo, a metà del dribbling. Su 167 azioni riuscite (seme 7) succede in 8.
+- Causa: il dribbling lì è il secondo tratto del copione; l'uomo del duello si sceglieva solo in quel momento, a 8-17 u, e il giro 1491 chiedeva uno stacco per spostarlo.
+- Correzione (src/12, prima della scelta del duello 226): se il nero dell'esito è ancora vivo, l'uomo si sceglie subito e si mette dove l'eroe porterà palla. Senza un nero vivo tutto resta com'era. Rosso `__CPM_NO_G3642`.
+- Guardiano `un-nero-3642`: verde 0 neri in più, uomo a 3,1-4,6 u all'inizio e poi sotto 1 u; rosso 6 neri. ~35 s.
+- Verdi: finta-resta-3298, saltato-1288, dribbling-spalle-3531, cross-camera-1261, cross-lungo-3028, cross-incontro-3581, velo-nero-2372, cross-vuoto-2782, partenze-2209, scatti-2212, cross-finale-1802, mappa-unica, test:logic 81/0. dribbling-suo-3294 verde da solo tre volte, braccio rosso cieco con quattro browser insieme.
+- Rosso anche senza la modifica: cross-corsa-3203 (gi165, seconda azione).
+- Resta voluto lo stacco quando il cross arriva al compagno che conclude. Non girati: gate completo, partita-vera, dribbling-226, telefono.
+
+## Giro 3643 · PO-3870 — Nello scambio col compagno il pallone resta sullo schermo
+- **Difetto:** nelle azioni riuscite con lo scambio (appoggio e ritorno) il pallone usciva dallo schermo anche per più di un secondo. Censimento: 167 azioni riuscite, circa dieci colpite.
+- **Causa misurata:** il compagno che deve toccare il pallone era 20-30 u dietro il punto previsto dal copione (gi37: copione x 36, corpo x 9,5), quindi il pallone andava dietro la camera.
+- **Correzione (src/12):** mentre lo stacco è tutto nero (`_nero43`) i compagni che toccano il pallone, se lontani più di 4 u, vanno al loro punto di partenza, senza entrare in altri corpi. Anche lo spostamento dell'avversario del 3642 ora avviene solo a nero pieno. Esclusi: azioni fallite, difensive, cross da fascia (364).
+- **Misura (12 scene):** pallone fuori dallo schermo 0,85 → 0,14 negli scambi col tiro, 0,27 → 0,18 nei filtranti; il resto cade quasi tutto dentro lo stacco nero.
+- **Guardiano:** `npm run scambio-quadro-3643`, verde 0,01 · rosso (`__CPM_NO_G3643`) 0,30-0,33 su cinque scene. La soglia del rosso è stata fissata a 0,20 dopo la misura (la prima ipotesi, 0,45, veniva da un altro ordine delle scene).
+- **Riparato:** scambio-indietro-2742 (giudica la camera col pallone lontano: ora spegne il 3643 nei due bracci).
+- **Rossi già prima di questo giro (rifatti sulla base bd8542f44):** ricevente-2532 e frenata-2210 (braccio rosso cieco), passaggio-1893 (gi120, gi22 senza gesto), area-1894 (gi29). compagno-cede-3402: rosso una volta, verde rifatto.
+- **Giri recenti:** 23 controlli verdi. finta-resta-3298 e partenze-2209 rossi due volte su due qui e rossi anche sulla base (finta-resta-3298 era verde al giro 3642: instabile). cross-corsa-3203 (gi165) ancora rosso: il braccio rosso non separa, come prima.
+- **Non girati:** gate completo, partita-vera, prova sul telefono.
+- **Foto:** `scambio-3643-prima-dopo.jpg`.
