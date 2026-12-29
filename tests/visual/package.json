@@ -25,6 +25,7 @@
     "serata-scelta-3712": "CPM_CASO=scelta node pronta-3442.mjs --solo=P && CPM_CASO=scelta CPM_ROSSO=3712 node pronta-3442.mjs --solo=P",
     "zona-ufficio-3714": "node zona-ufficio-3714.mjs && CPM_ROSSO=1 node zona-ufficio-3714.mjs",
     "sala-zona-3713": "CPM_CASO=zona node presentazione-sala-3685.mjs && CPM_CASO=zona CPM_ROSSO=1 node presentazione-sala-3685.mjs",
+    "sala-chiave-3742": "node sala-chiave-3742.mjs && CPM_ROSSO=1 node sala-chiave-3742.mjs",
     "sala-fila-3711": "node sala-fila-3711.mjs && CPM_ROSSO=1 node sala-fila-3711.mjs",
     "tocco-davanti-3687": "node pullman-3675.mjs && CPM_ROSSO=3687 node pullman-3675.mjs",
     "pullman-3686": "CPM_CASO=estate node pullman-3675.mjs && CPM_CASO=estate CPM_ROSSO=3686 node pullman-3675.mjs && CPM_CASO=estate CPM_GB=2 node pullman-3675.mjs",

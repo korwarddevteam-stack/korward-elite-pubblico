@@ -3545,7 +3545,11 @@ const getThisWeekMatchday=()=>{
   const ivRef3506=useRef(null);ivRef3506.current=interviewModal;const ap3655Ref=useRef('');/* [giro 3655] c'e' da fare la conferenza d'apertura: la sala e' sua */const sta3505Ref=useRef(null);/* si calcola dopo il disegno, mai a ogni disegno: usa funzioni scritte piu' sotto */
   const nazionale3595=()=>{if((typeof window!=='undefined'&&(window.__CPM_NO_G3595||window.__CPM_NO_IV231||window.__CPM_NO_IV243))||!_g183()||assente1482(player))return null;const nq=player.nationsCupQueue,em=player.euroMondiale;
     if(nq&&nq.active&&!nq.done&&!_ncqInAttesa(nq,player))return "nationsCup";if(em&&em.active&&!em.done&&!_emInAttesa(em,player))return em.phase==="qualificazioni"?"euroMondiale_qualif":em.phase==="group"?"euroMondiale_group":"euroMondiale_ko";return null;};
-  sta3505Ref.current=()=>{try{if(ap3655Ref.current||riu3504||(com3534&&ok3534!==comK3534)||interviewModal||player.injured)return null;
+  sta3505Ref.current=()=>{try{
+    /* [giro 3742 · PO-3969, Antonio 28/12 «il caricamento è molto lento, a volte diversi secondi»] «Vai in sala stampa» resta un tasto della Home anche nella settimana della partita chiave: con la riunione da preparare la sala gia' pronta
+       veniva buttata dopo 18 s, l'ufficio del mister ne prendeva il posto e la presentazione si apriva fredda (robot, 4,6 s). Se la riunione ha gia' il suo posto e ce n'e' un secondo, la sala resta (o si mette in fila). Rosso window.__CPM_NO_G3742 */
+    if(riu3504&&!ap3655Ref.current&&!interviewModal&&!player.injured&&!window.__CPM_NO_G3742&&!window.__CPM_NO_PRES214&&_g3559()&&_pari3559()>1&&_PR3441.has('riunione')&&!nazionale3595()&&presentazioneView(player))return ()=>preparaStampa3505(player,{ctx:"presentazione",casa:undefined,comp:null});
+    if(ap3655Ref.current||riu3504||(com3534&&ok3534!==comK3534)||interviewModal||player.injured)return null;
     /* [giro 3595 · PO-3822] con una gara della Nazionale da giocare l'intervista arriva sempre (intervista183), anche col «Simula», che non passa da preparaDopo3506: la sala era montata solo
        al momento di aprirla. Stessa regola del tasto Simula per scegliere la gara, stessi dati dell'intervista (la gara simulata non ha chi ospita). Rosso __CPM_NO_G3595 */
     const nz=nazionale3595();if(nz)return ()=>preparaStampa3505({...player,club:clubIntervista94(player,nz)||player.club},{ctx:"win",casa:undefined,comp:compIntervista1360(player,nz)});
