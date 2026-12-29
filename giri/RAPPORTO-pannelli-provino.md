@@ -8,5 +8,5 @@ Voce nuova: numero di giro e PO da assegnare dal treno.
 - **Dove altro.** Lo stadio di riserva (`stadiumConfigFor(null)`) in partita arriva solo dai provini; club, nazionali e finali non hanno il campo e restano uguali.
 - **Costo.** +5 mesh, +10 triangoli, una trama 512x128, un materiale.
 - **Guardiano.** `npm run pannelli-provino` (verde e rosso), nella MAPPA riga src/11 e src/17. Interruttore `__CPM_NO_PANNPROV`. Foto: `pannelli-provino-foto.mjs`.
-- **Girati.** pannelli-provino, stadio-3588, cartelloni-1674, mappa-unica verdi. tunnel-245 interrotto dal tetto di tempo (dettaglio nel messaggio al treno). Non girati: sentinelle e gate completo, li gira il treno.
-- NON passare al treno prima dell'ok di Antonio sull'aspetto.
+- **Girati.** pannelli-provino, stadio-3588, cartelloni-1674, mappa-unica verdi. tunnel-245: braccio verde 20 stadi 0 guasti e braccio rosso visto, poi interrotto dal tetto di 560 s prima della fine del comando. Non girati: sentinelle e gate completo, li gira il treno.
+- Aspetto approvato da Antonio il 29/12 alle 19:37: «Va bene».
