@@ -11,7 +11,7 @@
 import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 const { startServer, launchBrowser, apriPartita780, sleep } = await import('./lib/harness.mjs');
-const CASI = (process.env.CPM_CASI || '0:0:Par00,0:0:Par01,97:0:Par970,97:0:Par971,7:0:Par70').split(',').map(s => { const [g, a, nome] = s.split(':'); return [+g, +(a || 0), nome || 'Par' + g]; });
+const CASI = (process.env.CPM_CASI || '0:0:Par00,0:0:Par01,97:0:Par970,97:0:Par971,97:0:Par972,97:0:Par973,7:0:Par70').split(',').map(s => { const [g, a, nome] = s.split(':'); return [+g, +(a || 0), nome || 'Par' + g]; });
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
 
 async function scena(gi, az, nome, flag) {

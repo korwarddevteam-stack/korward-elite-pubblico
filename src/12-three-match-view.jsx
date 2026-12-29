@@ -24454,10 +24454,11 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
             const O=g._oss25;if(!O.h||!O.l||!O.q)continue;O.a.setFromMatrixPosition(O.h.matrixWorld);O.b.setFromMatrixPosition(O.l.matrixWorld);O.c.setFromMatrixPosition(O.q.matrixWorld);O.b.add(O.c).multiplyScalar(0.5);
             const ex=O.b.x-O.a.x,ez=O.b.z-O.a.z,eq=ex*ex+ez*ez;
             /* [giro 3652 PO-3879, rosso __CPM_NO_G3652, guardiano intorno-portiere-2725] ANCHE QUANDO E' PIEGATO. Il corpo era il tratto dritto testa-piedi, ma mentre si rialza dalla presa il bacino ne sta fuori di 0,4 u: MISURATO (gi43), un compagno
-               gli passava a 0,61 u dal bacino, dentro la schiena. Ora il tratto passa dal bacino (testa-bacino-piedi). */
+               gli passava a 0,61 u dal bacino, dentro la schiena. Ora il tratto passa dal bacino (testa-bacino-piedi), e col pallone
+               in mano al portiere la regola vale per tutti (prima chi era a 1,3 u dal pallone passava). */
             const _p52=!!O.p&&!(typeof window!=='undefined'&&window.__CPM_NO_G3652);if(_p52)O.d.setFromMatrixPosition(O.p.matrixWorld);
             for(const a of glbAvatars){if(!a||a===g||a._isGk||a._isRef||!a.proc||a.proc===hero||(a._gName&&!(_n04&&/^(pressing|chiamata)$/.test(a._gName)))||a.lx==null||a.proc._carry526!=null||(sr.current._pkCol415&&sr.current._pkCol415.m===a.proc))continue;const m=a.proc.position,sx=m.x-a.lx,sz=m.z-a.lz,s=Math.hypot(sx,sz);
-              if(s<0.004||s>1||(ball&&Math.hypot(ball.position.x-m.x,ball.position.z-m.z)<1.3))continue;
+              if(s<0.004||s>1||(ball&&!(_p52&&/^catch/.test(g._gName||''))/* il pallone e' nelle sue mani: nessuno ci sta andando */&&Math.hypot(ball.position.x-m.x,ball.position.z-m.z)<1.3))continue;
               const f=eq>1e-4?clamp(((a.lx-O.a.x)*ex+(a.lz-O.a.z)*ez)/eq,0,1):0;let nx=a.lx-(O.a.x+ex*f),nz=a.lz-(O.a.z+ez*f);
               if(_p52){nx=1e6;nz=0;for(let _k=0;_k<2;_k++){const A=_k?O.d:O.a,B=_k?O.b:O.d,ux=B.x-A.x,uz=B.z-A.z,uq=ux*ux+uz*uz,h=uq>1e-4?clamp(((a.lx-A.x)*ux+(a.lz-A.z)*uz)/uq,0,1):0,qx=a.lx-(A.x+ux*h),qz=a.lz-(A.z+uz*h);if(qx*qx+qz*qz<nx*nx+nz*nz){nx=qx;nz=qz;}}}
               const d=Math.hypot(nx,nz);if(d>2.4||d<1e-3)continue;nx/=d;nz/=d;

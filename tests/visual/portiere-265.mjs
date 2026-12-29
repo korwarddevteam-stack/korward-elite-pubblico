@@ -112,7 +112,7 @@ async function braccio(rosso) {
 }
 const SOLO = process.env.CPM_SOLO || '';
 let ok = true; const fine = [];
-if (!SOLO) { const o = await tiro({ gi: 86, ai: 0, k: 'wide' }, false, '__CPM_NO_G3434'), z = o.zB; if (Math.abs(z) > PALI) fine.push(`braccio ROSSO 3434: senza la regola il portiere va a z ${z}, fuori dai pali`); else { ok = false; fine.push(`braccio ROSSO 3434 non separa (z ${z}${o.nonGiud ? ', non giudicato: ' + o.nonGiud : ''})`); } }
+if (!SOLO) { const o = await tiro({ gi: 86, ai: 0, k: 'wide' }, false, '__CPM_NO_G3434,__CPM_NO_G3651'), z = o.zB; if (Math.abs(z) > PALI) fine.push(`braccio ROSSO 3434: senza la regola il portiere va a z ${z}, fuori dai pali`); else { ok = false; fine.push(`braccio ROSSO 3434 non separa (z ${z}${o.nonGiud ? ', non giudicato: ' + o.nonGiud : ''})`); } }
 if (SOLO !== 'rosso') { const d = await braccio(false); if (d.length) { ok = false; fine.push(`braccio VERDE: ${d.length} difetti su ${SCENE.length} casi — ${d.join(' | ')}`); } else fine.push(`braccio VERDE: 0 difetti su ${SCENE.length} casi`); }
 if (SOLO !== 'verde') { const d = await braccio(true); const np = SCENE.filter(q => q.p).length; if ((d.prov | 0) < np || !np) { ok = false; fine.push(`braccio ROSSO: ${d.prov | 0} rientri provocati con un difetto su ${np} (attesi tutti): il guardiano non separa`); } else fine.push(`braccio ROSSO: ${d.prov} rientri provocati su ${np} con un difetto (${d.length} casi su ${SCENE.length} in tutto)`); }
 await b.close(); srv.close();
