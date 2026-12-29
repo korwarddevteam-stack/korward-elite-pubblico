@@ -1469,6 +1469,7 @@
     "anteprima-212": "node anteprima-212.mjs",
     "offerta-633": "node offerta-633.mjs",
     "offerta-3477": "node offerta-3477.mjs",
+    "attesa-3619": "node attesa-3619.mjs",
     "mister-215": "node mister-215.mjs",
     "presentazione-214": "node presentazione-214.mjs",
     "possesso-209": "node possesso-209.mjs",
