@@ -46,7 +46,7 @@ export async function tiro(b, port, sc, { rosso = false, kind = 'wide', foto = n
     if (tempoScena) { /* [giro 680] la scelta parte dopo `prima` secondi di SCENA dalla forzatura, non dopo un tempo di parete: sotto carico la scena
          scorre piu' lenta e il portiere (da cui dipende il lato del tiro fuori) era ancora in viaggio. La scelta la fa la pagina stessa, nel primo
          fotogramma che raggiunge i suoi secondi di scena (una sonda che interroga da fuori scivola di uno o piu' fotogrammi sotto carico). Se le
-         etichette sono arrivate dopo, la scelta parte subito e la scena passata si dichiara (chi giudica la confronta). Rete di 60 s di parete. */
+         etichette sono arrivate dopo, la scelta parte subito e la scena passata si dichiara (chi giudica la confronta). Rete di 180 s di parete (giro 3567: sul runner i corpi che si caricano fermavano la scena oltre 60 s). */
       await page.evaluate(([p, a, ng]) => { const C = window.__CPM_SC680; const giri = () => Object.values(window.__CPM_PRESS959 || {}).reduce((x, y) => x + (y | 0), 0);
         const fai = () => { C.sRes = C.s; C.fpsRes = C.fr / Math.max(0.001, (performance.now() - C.w0) / 1000); C.gRes = giri(); window.__CPM_RESOLVE(a); };
         /* `giri`: la scelta parte al giro `giri` del ciclo del pressing di scena (src/15, «Continuous AI pressing during all HL phases»: gira a orologio da
@@ -57,8 +57,8 @@ export async function tiro(b, port, sc, { rosso = false, kind = 'wide', foto = n
            secondi di scena. */
         let gV = -1, fV = 0; const pronto = () => { if (C.s < p) return false; if (!ng) return true; const g = giri(); if (g < ng) return false; if (g !== gV) { gV = g; fV = 0; return false; } return ++fV >= 1; };
         if (pronto()) fai(); else { const L = () => { if (pronto()) fai(); else requestAnimationFrame(L); }; requestAnimationFrame(L); } }, [prima, +sc.ai, giri]);
-      const ok680 = await page.waitForFunction(() => window.__CPM_SC680.sRes != null, null, { timeout: 60000, polling: 100 }).then(() => true).catch(() => false);
-      if (!ok680) { await ctx.close(); if (mio) await b.close(); return { sc, skip: `tetto: ${prima} s di scena non raggiunti in 60 s di parete` }; }
+      const ok680 = await page.waitForFunction(() => window.__CPM_SC680.sRes != null, null, { timeout: 180000, polling: 100 }).then(() => true).catch(() => false);
+      if (!ok680) { await ctx.close(); if (mio) await b.close(); return { sc, skip: `tetto: ${prima} s di scena non raggiunti in 180 s di parete` }; }
       sc680 = await page.evaluate(() => ({ s: +window.__CPM_SC680.sRes.toFixed(2), fps: +window.__CPM_SC680.fpsRes.toFixed(1), giri: window.__CPM_SC680.gRes, gk: (window.__CPM_GKT705 || {}).away || null }));
     } else {
       sc680 = await page.evaluate(() => { const C = window.__CPM_SC680; return { s: +C.s.toFixed(2), fps: +(C.fr / Math.max(0.001, (performance.now() - C.w0) / 1000)).toFixed(1) }; });

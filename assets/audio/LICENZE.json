@@ -4327,6 +4327,70 @@
     "ogg": 316851,
     "mp3": 452276
    }
+  },
+  "music/temi/2696-terrazza.ogg": {
+   "evento": "tema.estate: vacanza, preparazione estiva e casa al mare (a turno col brano sereno)",
+   "licenza": "brano nostro (tools/audio-3522/genera.py, seme fisso); colpi registrati CC0-1.0 dai pacchetti npm supersonic-scsynth-samples 0.107.2 e @minicut/music-samples-1/2 1.0.0",
+   "cc0": true,
+   "titolo": "Terrazza",
+   "generatore": "tools/audio-3522/genera.py",
+   "durata_s": 47.603,
+   "canali": 2,
+   "lufs": -20.0,
+   "picco_dbfs": -11.7,
+   "loop": true,
+   "byte": {
+    "ogg": 487861,
+    "mp3": 571988
+   }
+  },
+  "music/temi/2696-terrazza.mp3": {
+   "evento": "tema.estate: vacanza, preparazione estiva e casa al mare (a turno col brano sereno)",
+   "licenza": "brano nostro (tools/audio-3522/genera.py, seme fisso); colpi registrati CC0-1.0 dai pacchetti npm supersonic-scsynth-samples 0.107.2 e @minicut/music-samples-1/2 1.0.0",
+   "cc0": true,
+   "titolo": "Terrazza",
+   "generatore": "tools/audio-3522/genera.py",
+   "durata_s": 47.603,
+   "canali": 2,
+   "lufs": -20.0,
+   "picco_dbfs": -11.7,
+   "loop": true,
+   "byte": {
+    "ogg": 487861,
+    "mp3": 571988
+   }
+  },
+  "music/temi/2696-bonghi.ogg": {
+   "evento": "tema.bonghi: palestra e pullman scoperto; festa nello spogliatoio (a turno con Virtual Rush)",
+   "licenza": "brano nostro (tools/audio-3522/genera.py, seme fisso); colpi registrati CC0-1.0 dai pacchetti npm supersonic-scsynth-samples 0.107.2 e @minicut/music-samples-1/2 1.0.0",
+   "cc0": true,
+   "titolo": "Notte",
+   "generatore": "tools/audio-3522/genera.py",
+   "durata_s": 46.452,
+   "canali": 2,
+   "lufs": -20.0,
+   "picco_dbfs": -11.5,
+   "loop": true,
+   "byte": {
+    "ogg": 473019,
+    "mp3": 558164
+   }
+  },
+  "music/temi/2696-bonghi.mp3": {
+   "evento": "tema.bonghi: palestra e pullman scoperto; festa nello spogliatoio (a turno con Virtual Rush)",
+   "licenza": "brano nostro (tools/audio-3522/genera.py, seme fisso); colpi registrati CC0-1.0 dai pacchetti npm supersonic-scsynth-samples 0.107.2 e @minicut/music-samples-1/2 1.0.0",
+   "cc0": true,
+   "titolo": "Notte",
+   "generatore": "tools/audio-3522/genera.py",
+   "durata_s": 46.452,
+   "canali": 2,
+   "lufs": -20.0,
+   "picco_dbfs": -11.5,
+   "loop": true,
+   "byte": {
+    "ogg": 473019,
+    "mp3": 558164
+   }
   }
  }
 }
