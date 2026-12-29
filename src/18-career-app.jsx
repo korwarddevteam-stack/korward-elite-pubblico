@@ -3549,7 +3549,10 @@ const getThisWeekMatchday=()=>{
     /* [giro 3742 · PO-3969, Antonio 28/12 «il caricamento è molto lento, a volte diversi secondi»] «Vai in sala stampa» resta un tasto della Home anche nella settimana della partita chiave: con la riunione da preparare la sala gia' pronta
        veniva buttata dopo 18 s, l'ufficio del mister ne prendeva il posto e la presentazione si apriva fredda (robot, 4,6 s). Se la riunione ha gia' il suo posto e ce n'e' un secondo, la sala resta (o si mette in fila). Rosso window.__CPM_NO_G3742 */
     if(riu3504&&!ap3655Ref.current&&!interviewModal&&!player.injured&&!window.__CPM_NO_G3742&&!window.__CPM_NO_PRES214&&_g3559()&&_pari3559()>1&&_PR3441.has('riunione')&&!nazionale3595()&&presentazioneView(player))return ()=>preparaStampa3505(player,{ctx:"presentazione",casa:undefined,comp:null});
-    if(ap3655Ref.current||riu3504||(com3534&&ok3534!==comK3534)||interviewModal||player.injured)return null;
+    if(ap3655Ref.current||riu3504||(com3534&&ok3534!==comK3534)||interviewModal)return null;
+    /* [giro 3754 · PO-3981, Antonio 28/12 «il caricamento è molto lento, a volte diversi secondi»] infortunato appena arrivato nel club nuovo: il tasto «Vai in sala stampa» resta sulla Home, ma da infortunato la sala non si preparava e
+       quella gia' pronta si buttava (robot, 3,9 s). Rosso window.__CPM_NO_G3754 */
+    if(player.injured)return !(typeof window!=='undefined'&&(window.__CPM_NO_G3754||window.__CPM_NO_PRES214))&&presentazioneView(player)?()=>preparaStampa3505(player,{ctx:"presentazione",casa:undefined,comp:null}):null;
     /* [giro 3595 · PO-3822] con una gara della Nazionale da giocare l'intervista arriva sempre (intervista183), anche col «Simula», che non passa da preparaDopo3506: la sala era montata solo
        al momento di aprirla. Stessa regola del tasto Simula per scegliere la gara, stessi dati dell'intervista (la gara simulata non ha chi ospita). Rosso __CPM_NO_G3595 */
     const nz=nazionale3595();if(nz)return ()=>preparaStampa3505({...player,club:clubIntervista94(player,nz)||player.club},{ctx:"win",casa:undefined,comp:compIntervista1360(player,nz)});
