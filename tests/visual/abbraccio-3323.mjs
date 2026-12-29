@@ -13,11 +13,12 @@
    Verde: tutto rispettato. Rosso `CPM_ROSSO=1` (bandiera __CPM_NO_G3323 = abbraccio del giro 1580): deve fallire S o A. */
 import { startServer, launchBrowser } from './lib/harness.mjs';
 import { misuraScambio } from './misura-1025.mjs';
-const ROSSO = !!process.env.CPM_ROSSO, R3324 = process.env.CPM_ROSSO === '3324', R3325 = process.env.CPM_ROSSO === '3325', T0 = 7.4, T1 = 7.9;
+const ROSSO = !!process.env.CPM_ROSSO, R3324 = process.env.CPM_ROSSO === '3324', R3325 = process.env.CPM_ROSSO === '3325', R3691 = process.env.CPM_ROSSO === '3691', SP = !(R3691 || R3325 || (ROSSO && !R3324));/* [giro 3691] nel gioco c'e' la stretta: S A B (mani sulla schiena) valgono per l'abbraccio, che resta solo nei rossi */
+const T0 = 7.4, T1 = 7.9;
 const srv = await startServer(); const b = await launchBrowser();
 let esito = 1;
 try {
-  const R = await misuraScambio(b, srv.address().port, { raw: true, flag: ['__CPM_PEN3325', ...(R3325 ? ['__CPM_NO_G3325'] : R3324 ? ['__CPM_NO_G3324'] : ROSSO ? ['__CPM_NO_G3323'] : [])], extra: p => p.evaluate(() => ({ ...(window.__CPM_RIV3324 || { via: [], veste: [] }), pen: window.__CPM_P3325 || [] })) });
+  const R = await misuraScambio(b, srv.address().port, { raw: true, flag: ['__CPM_PEN3325', ...(R3691 ? ['__CPM_NO_G3691'] : R3325 ? ['__CPM_NO_G3325','__CPM_NO_G3691'] : R3324 ? ['__CPM_NO_G3324'] : ROSSO ? ['__CPM_NO_G3323','__CPM_NO_G3691'] : [])], extra: p => p.evaluate(() => ({ ...(window.__CPM_RIV3324 || { via: [], veste: [] }), pen: window.__CPM_P3325 || [] })) });
   const W = R.raw.filter(r => r[0] >= T0 && r[0] <= T1 && r[2] === 'abbraccio' && r[3] && r[4]);
   const d3 = (a, c) => Math.hypot(a[0] - c[0], a[1] - c[1], a[2] - c[2]);
   let sMin = 9, aMin = 9, bMin = 9, fMin = 9;
@@ -42,12 +43,14 @@ try {
      (misurato sulla pelle attorno allo scheletro; una mano appoggiata sulla schiena legge 3-4 cm). Versione del 29/12 mattina: 13 cm */
   let dMax = -9, nD = 0, dDove = ''; for (const [t, a, o] of (X.pen || [])) { if (t < 6.8 || t > 8.6) continue; for (const [chi, L] of [['eroe', a], ['avv', o]]) if (Array.isArray(L)) { nD++; for (const [l, d] of L) if (d > dMax) { dMax = d; dDove = `${chi}-${l} a ${t}`; } } }
   const V = R.saltoScena ?? 99;
-  const c = { S: sMin >= 0.02, A: aMin >= 0.14, B: bMin >= 0.08, F: fMin >= 0.22, V: V <= 4, P: pMin >= 0.05 && pMax <= 0.25 && sx <= 0.0015, M: mVia >= 8 && mVeste >= 8, C: nC >= 20 && cMin >= 0.25, D: nD >= 100 && dMax <= 0.09 };
+  const c = { S: sMin >= 0.02, A: aMin >= 0.14, B: bMin >= 0.08, F: fMin >= 0.22, V: V <= 4, P: pMin >= 0.05 && pMax <= 0.25 && sx <= 0.0015, M: mVia >= 8 && mVeste >= 8, C: nC >= 20 && cMin >= 0.25, D: nD >= 100 && dMax <= (SP ? 0.05 : 0.09) };
+  if (SP) { c.S = true; c.A = true; c.B = true; }
   const f = x => x.toFixed(3);
   console.log(`campioni ${W.length} (t ${T0}-${T1}) · S mani oltre il petto min ${f(sMin)} · A sotto la testa min ${f(aMin)} · B dislivello min ${f(bMin)} · F faccia min ${f(fMin)} · V ${V} · P passo ${f(pMin)}-${f(pMax)} sinistro ${(sx*1000).toFixed(2)} mm · M quote via ${mVia} veste ${mVeste} · C corsie min ${f(cMin)} (${nC}) · D braccio dentro max ${f(dMax)} (${dDove}, ${nD})`);
   const ok = W.length >= 20 && Object.values(c).every(Boolean);
   if (!(W.length >= 20)) console.log('NON GIUDICATO: troppo pochi campioni nell\'abbraccio');
-  if (R3325) { esito = (W.length >= 20 && nD >= 100 && !c.D) ? 0 : 1; console.log(`braccio ROSSO 3325 (__CPM_NO_G3325): ${esito ? 'NON cade (male)' : 'cade come deve'} · ${JSON.stringify(c)}`); }
+  if (R3691) { esito = (W.length >= 20 && nD >= 100 && dMax > 0.05) ? 0 : 1; console.log(`braccio ROSSO 3691 (__CPM_NO_G3691 = abbraccio): ${esito ? 'NON cade (male)' : 'cade come deve'} · braccio dentro ${f(dMax)} (tetto della stretta 0.05)`); }
+  else if (R3325) { esito = (W.length >= 20 && nD >= 100 && !c.D) ? 0 : 1; console.log(`braccio ROSSO 3325 (__CPM_NO_G3325): ${esito ? 'NON cade (male)' : 'cade come deve'} · ${JSON.stringify(c)}`); }
   else if (R3324) { esito = (W.length >= 20 && !c.M && !c.C) ? 0 : 1; console.log(`braccio ROSSO 3324 (__CPM_NO_G3324): ${esito ? 'NON cade (male)' : 'cade come deve'} · ${JSON.stringify(c)}`); }
   else if (ROSSO) { esito = (W.length >= 20 && (!c.S || !c.A)) ? 0 : 1; console.log(`braccio ROSSO (__CPM_NO_G3323): ${esito ? 'NON cade (male)' : 'cade come deve'} · ${JSON.stringify(c)}`); }
   else { esito = ok ? 0 : 1; console.log(`braccio VERDE: ${ok ? 'verde' : 'ROSSO'} · ${JSON.stringify(c)}`); }

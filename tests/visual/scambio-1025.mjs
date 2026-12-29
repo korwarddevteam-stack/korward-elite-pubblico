@@ -57,11 +57,28 @@ function giudica(R, rosso) {
       const dp = Math.hypot(e.pe[0] - o.pe[0], e.pe[1] - o.pe[1], e.pe[2] - o.pe[2]); pMin = Math.min(pMin, dp); pMax = Math.max(pMax, dp);
       tMin = Math.min(tMin, Math.hypot(e.te[0] - o.te[0], e.te[1] - o.te[1], e.te[2] - o.te[2])); ik = Math.min(ik, r[5].ik | 0); }
     R.abbraccio = { fotogrammi: pieni.length, schiena: +sMin.toFixed(3), petti: [+pMin.toFixed(3), +pMax.toFixed(3)], teste: +tMin.toFixed(3), ik };
+    if (!rosso) {/* [giro 3691, Antonio 29/12 11:35 «Stretta e mano sulla spalla»] niente abbraccio: le due destre si stringono, la sinistra sta sulla
+       spalla destra dell'altro (sopra il suo petto, lontana dal viso), petti a un passo, teste lontane */
+      let mMax = 0, sMin2 = 9, fMin2 = 9;
+      for (const r of pieni) { const e = r[3], o = r[4]; mMax = Math.max(mMax, Math.hypot(e.hr[0] - o.hr[0], e.hr[1] - o.hr[1], e.hr[2] - o.hr[2]));
+        for (const [A, B] of [[e, o], [o, e]]) { sMin2 = Math.min(sMin2, A.hl[1] - B.pe[1]); fMin2 = Math.min(fMin2, Math.hypot(A.hl[0] - B.te[0], A.hl[1] - B.te[1], A.hl[2] - B.te[2])); } }
+      R.stretta = { mani: +mMax.toFixed(3), spalla: +sMin2.toFixed(3), viso: +fMin2.toFixed(3) };
+      if (!(mMax <= 0.12)) ko.push(`A: le due destre non si stringono (${mMax.toFixed(3)} > 0.12)`);
+      if (!(sMin2 >= 0)) ko.push(`A: la sinistra non sta sulla spalla dell'altro (${sMin2.toFixed(3)} sopra il petto, min 0)`);
+      if (!(fMin2 >= 0.15)) ko.push(`A: la sinistra e' sul viso dell'altro (${fMin2.toFixed(3)} < 0.15)`);
+      if (!(pMin >= 0.35 && pMax <= 0.65)) ko.push(`A: petti a ${pMin.toFixed(3)}-${pMax.toFixed(3)} (fra 0.35 e 0.65)`);
+      if (!(tMin >= 0.3)) ko.push(`A: teste a ${tMin.toFixed(3)} (< 0.3)`);
+      if (ik < 2) ko.push(`A: IK su ${ik} braccia su 2`);
+      return ko.concat(giudicaMT(R, L));
+    }
     if (!(sMin >= SCHIENA_MIN)) ko.push(`A: una mano non arriva sulla schiena dell'altro (${sMin.toFixed(3)} < ${SCHIENA_MIN})`);
     if (!(pMin >= PETTI_MIN && pMax <= PETTI_MAX)) ko.push(`A: petti a ${pMin.toFixed(3)}-${pMax.toFixed(3)} (fra ${PETTI_MIN} e ${PETTI_MAX})`);
     if (!(tMin >= TESTE_MIN)) ko.push(`A: teste a ${tMin.toFixed(3)} (< ${TESTE_MIN})`);
     if (!rosso && ik < 4) ko.push(`A: IK su ${ik} braccia su 4`);
   }
+  return ko.concat(giudicaMT(R, L));
+}
+function giudicaMT(R, L) { const ko = [];
   /* M */
   const tee = L.filter(r => r[5] && Array.isArray(r[5].tee) && r[0] >= 4.55 && r[0] <= 4.75);
   const dy = tee.length ? Math.max(...tee.map(r => Math.abs(r[5].tee[0][1] - r[5].tee[1][1]))) : null; R.maglieDy = dy == null ? null : +dy.toFixed(3);
@@ -82,7 +99,7 @@ try {
     if (R.err) { console.log(`  ✗ ${braccio}: ${R.err}`); esito = false; continue; }
     R.terra = calore(path.join(OUT, `${braccio}-2-412.png`));
     const ko = giudica(R, rosso); const raw = R.raw; delete R.raw;
-    console.log(braccio.toUpperCase(), JSON.stringify({ salto: R.saltoScena, peggiori: R.peggiori, abbraccio: R.abbraccio, maglieDy: R.maglieDy, terra: R.terra }));
+    console.log(braccio.toUpperCase(), JSON.stringify({ salto: R.saltoScena, peggiori: R.peggiori, abbraccio: R.abbraccio, stretta: R.stretta, maglieDy: R.maglieDy, terra: R.terra }));
     void raw;
     if (!rosso) { if (ko.length) { esito = false; ko.forEach(k => console.log('  ✗ verde: ' + k)); } else console.log('  ✓ verde: fluido, abbraccio vero, maglie che si incrociano, fango color terra'); }
     else {
