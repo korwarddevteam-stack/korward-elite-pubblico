@@ -1489,3 +1489,10 @@ dribbling-226: gi18 riuscito (dribbling + assist) ha uno scatto di camera fuori 
 - **Correzione** (`src/15`): in trasferta i numeri si scambiano; il possesso si legge dal tabellino del motore. Rosso `__CPM_NO_G3572`.
 - **Guardiano** `risultato-attesa-3572` (40 s): verde 0-1 e 54% come sullo schermo, rosso 1-0 e 80%.
 - **Non girati:** gate completo, partita-vera, telefono.
+
+## Giro 3573 · PO-3800 — «Si riparte dal centro» copriva Statistiche e Pagelle
+
+- **Sintomo.** Dopo un gol, alla ripresa, la scritta partiva sopra le due linguette (rettangolo 140-173 contro 143-189 a 412x915) e saliva di 60 px sui numeri della partita.
+- **Correzione** (`src/15`, `sotto3573`): in gioco fluido la scritta parte 68 px sotto le linguette, misurate sul posto (aperte sono piu' alte). Negli highlight non cambia nulla. Rosso `__CPM_NO_G3573`.
+- **Guardiano** `pillola-linguette-3573`: verde 68 px sotto, rosso 49 px sopra il bordo. Foto `riparte-3573-prima-dopo.jpg`.
+- **Non girati:** gate completo, partita-vera, telefono.
