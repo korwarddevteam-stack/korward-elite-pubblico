@@ -60840,7 +60840,16 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
   const [spog854,setSpog854]=useState(null);const visto854Ref=useRef(false);const ing854Ref=useRef(null);
   /* [giro 3506 · PO-3733] a partita finita, mentre si legge il riepilogo, chi gestisce la carriera prepara la sala dell'intervista che verra' (src/18) */
   const fine3506Ref=useRef(null);fine3506Ref.current=()=>{if(onFine3506)onFine3506(_buildEndResult());};
-  useEffect(()=>{if(phase!=="ended"||!onFine3506||typeof dopoVelo3441!=='function')return;return dopoVelo3441(()=>{try{fine3506Ref.current();}catch(_e){}},(typeof window!=='undefined'&&window.__CPM_NO_G3596)?0:3/* [giro 3596 · PO-3823] 0,9 s di quiete invece di 3,6: il campo 3D e' gia' smontato e chi chiude presto il riepilogo trova la sala. Rosso __CPM_NO_G3596 */);},[phase]);// eslint-disable-line
+  /* [giro 3604 · PO-3831] il robot che gioca una carriera vera chiude il riepilogo in 3-5 s: i 3,6 s di quiete non passavano mai e intervista e spogliatoio del dopo partita si aprivano freddi (2,7-4,8 s).
+     Si comincia dopo 0,3 s; prima lo spogliatoio (festa in coppa o nel derby, sconfitta pesante), che si apre per primo, poi l'intervista. Rosso __CPM_NO_G3604 */
+  const _velo3608=()=>[...document.querySelectorAll('[data-att2756]')].some(x=>!x.closest('[data-pronta3441="attesa"]')&&getComputedStyle(x).display!=='none'&&+getComputedStyle(x).opacity>.05);
+  const dopo3604Ref=useRef(null),_g3604=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3604);
+  useEffect(()=>{if(phase!=="ended"||typeof dopoVelo3441!=='function')return;let iv=0;const sala=()=>{try{if(onFine3506)fine3506Ref.current();}catch(_e){}};
+    const via=dopoVelo3441(()=>{let c=false;try{c=_g3604()&&!!dopo3604Ref.current&&dopo3604Ref.current();}catch(_e){}if(!c){sala();return;}const t0=performance.now();/* una alla volta: la sala aspetta che lo spogliatoio sia pronto */
+      iv=setInterval(()=>{const w=typeof window!=='undefined'&&window.__CPM_W3441&&window.__CPM_W3441.dopopartita;if(w&&w.presa){/* [giro 3608 · PO-3835] lo spogliatoio e' gia' davanti: appena si vede, dietro si prepara l'intervista che lo segue (si apriva fredda, 2,9 s). Rosso __CPM_NO_G3608 */
+        if(window.__CPM_NO_G3608){clearInterval(iv);return;}const G=window.__CPM_G854;if(performance.now()-w.presa<1500||!(G&&G.pronta)||_velo3608())return;clearInterval(iv);sala();return;}
+        if(!(w&&w.pronta)&&performance.now()-t0<30000)return;clearInterval(iv);sala();},300);},window.__CPM_NO_G3596?0:_g3604()?1:3/* [giro 3596 · PO-3823] 0,9 s di quiete invece di 3,6: il campo 3D e' gia' smontato e chi chiude presto il riepilogo trova la sala. Rosso __CPM_NO_G3596; col 3604 bastano 0,3 */);
+    return()=>{via();clearInterval(iv);try{const P=_PR3441.get('dopopartita');if(P&&!P.preso)buttaScena3441('dopopartita');}catch(_e){}};},[phase]);// eslint-disable-line
   /* [giro 3444] prep3444Ref e' riempito piu' sotto, a ogni disegno, coi dati della partita */
   const prep3444Ref=useRef(null),fatto3444Ref=useRef('');
   useEffect(()=>{if(typeof preparaScena3441!=='function')return;const P=prep3444Ref.current;if(!P)return;if(!P.pre){fatto3444Ref.current='';buttaScena3441('spogliatoio');return;}
@@ -69241,12 +69250,18 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
      window.__CPM_FESTA882. Rosso __CPM_NO_G882. */
   const [sc882,setSc882]=useState(null);const sc882Ref=useRef(null);sc882Ref.current=sc882;const fatto882Ref=useRef(false);
   const _on882=()=>{try{if(typeof window==='undefined'||window.__CPM_NO_G882)return false;if(_CPM_TEST&&!window.__CPM_FESTA882)return false;return typeof contaFesta882==='function';}catch(_e){return false;}};
+  /* [giro 3604] chi prepara e chi apre leggono gli stessi dati */
+  const dati879=()=>{const r0=_buildEndResult(),r=(_CPM_TEST&&window.__CPM_SC879F)?{...r0,...window.__CPM_SC879F}:r0/* solo banco: il punteggio che decide la scena (il risultato registrato resta quello vero) */,d=contaSconfitta879({context,player,result:r});if(!d)return null;
+    const rosa=isMatchHome===false?awayRoster:homeRoster;return{d,sc:{dopo:datiSconfitta879(player,rosa,d,r.rating,player.season,player.week),rosa}};};
+  /* [giro 3607 · PO-3834] la festa cambia a ogni lettura (scenaVaria segna quella mostrata): chi prepara e chi apre ne leggevano due diverse, la scena pronta si buttava e se ne saltava una.
+     Si sceglie una volta per partita. Rosso __CPM_NO_G3607 */
+  const festa3607Ref=useRef(null),_g3607=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3607);
+  const dati882=()=>{const r0=_buildEndResult(),r=(_CPM_TEST&&window.__CPM_SC882F)?{...r0,...window.__CPM_SC882F}:r0/* solo banco: il punteggio che decide la scena */,d=contaFesta882({context:(_CPM_TEST&&window.__CPM_SC882F&&window.__CPM_SC882F.context)||context/* solo banco: la competizione che decide la scena (quella registrata resta vera) */,player,result:r,oppId:opponent&&opponent.id,rigori:(_CPM_TEST&&window.__CPM_SC882R)||(_drawShootout&&_shootoutWon)/* [giro 980 · PO-1095] coppa vinta ai rigori */});if(!d)return null;
+    const rosa=isMatchHome===false?awayRoster:homeRoster;const ev=(_CPM_TEST&&window.__CPM_EV882F)||matchEvents;let mi=null;try{mi=misterInPartita(player,context);}catch(_e){}
+    const f=datiFesta882(player,rosa,d,ev,(mi&&mi.name)||(player.coach&&player.coach.name)||null,player.season,player.week,opponent?.name||opponent?.n||"",(d.rig&&soState&&Array.isArray(soState.seq))?(()=>{const k=soState.seq.filter(x=>x&&x.side==="H"&&x.scored).pop();return k?{hero:!!k.hero,name:k.kicker||null}:null;})()/* [giro 982 · PO-1188] chi ha segnato l'ultimo rigore */:null,_g3607()?festa3607Ref.current:null);festa3607Ref.current=f.scena;return{d,sc:{festa:f,rosa,mister:mi||player.coach||null}};};
   const handleEnd=()=>{if(sc879Ref.current||sc882Ref.current)return;/* scena in corso: l'uscita la decide la scena */
-    if(!fatto879Ref.current&&_on879()){fatto879Ref.current=true;try{const r0=_buildEndResult(),r=(_CPM_TEST&&window.__CPM_SC879F)?{...r0,...window.__CPM_SC879F}:r0/* solo banco: il punteggio che decide la scena (il risultato registrato resta quello vero) */,d=contaSconfitta879({context,player,result:r});
-      if(d){const rosa=isMatchHome===false?awayRoster:homeRoster;setSc879({dopo:datiSconfitta879(player,rosa,d,r.rating,player.season,player.week),rosa});try{window.__CPM_SC879={io:d.io,lo:d.lo};}catch(_e){}return;}}catch(_e){}}
-    if(!fatto882Ref.current&&_on882()){fatto882Ref.current=true;try{const r0=_buildEndResult(),r=(_CPM_TEST&&window.__CPM_SC882F)?{...r0,...window.__CPM_SC882F}:r0/* solo banco: il punteggio che decide la scena */,d=contaFesta882({context:(_CPM_TEST&&window.__CPM_SC882F&&window.__CPM_SC882F.context)||context/* solo banco: la competizione che decide la scena (quella registrata resta vera) */,player,result:r,oppId:opponent&&opponent.id,rigori:(_CPM_TEST&&window.__CPM_SC882R)||(_drawShootout&&_shootoutWon)/* [giro 980 · PO-1095] coppa vinta ai rigori */});
-      if(d){const rosa=isMatchHome===false?awayRoster:homeRoster;const ev=(_CPM_TEST&&window.__CPM_EV882F)||matchEvents;let mi=null;try{mi=misterInPartita(player,context);}catch(_e){}
-        const f=datiFesta882(player,rosa,d,ev,(mi&&mi.name)||(player.coach&&player.coach.name)||null,player.season,player.week,opponent?.name||opponent?.n||"",(d.rig&&soState&&Array.isArray(soState.seq))?(()=>{const k=soState.seq.filter(x=>x&&x.side==="H"&&x.scored).pop();return k?{hero:!!k.hero,name:k.kicker||null}:null;})()/* [giro 982 · PO-1188] chi ha segnato l'ultimo rigore */:null);setSc882({festa:f,rosa,mister:mi||player.coach||null});try{window.__CPM_SC882={io:d.io,lo:d.lo,tipo:d.tipo,marc:f.marcNome,eroe:f.marcEroe,min:f.minuto};}catch(_e){}return;}}catch(_e){}}
+    if(!fatto879Ref.current&&_on879()){fatto879Ref.current=true;try{const o=dati879();if(o){setSc879(o.sc);try{window.__CPM_SC879={io:o.d.io,lo:o.d.lo};}catch(_e){}return;}}catch(_e){}}
+    if(!fatto882Ref.current&&_on882()){fatto882Ref.current=true;try{const o=dati882();if(o){const f=o.sc.festa;setSc882(o.sc);try{window.__CPM_SC882={io:o.d.io,lo:o.d.lo,tipo:o.d.tipo,marc:f.marcNome,eroe:f.marcEroe,min:f.minuto};}catch(_e){}return;}}catch(_e){}}
     onMatchEnd(_buildEndResult());};
   try{if(typeof window!=='undefined')window.__CPM_ENDRESULT20=()=>{try{return _buildEndResult();}catch(_e){return null;}};}catch(_e20e){}/* [7.999.21] solo lettura: nei provini il risultato si costruisce al tap d'uscita, la sonda del voto lo chiede qui */
 
@@ -69802,6 +69817,10 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
   /* [giro 3444 · PO-3671, Antonio 28/12 «Spingi tanto sull'ottimizzazione delle scene 3D perché il caricamento è molto lento»] lo spogliatoio si prepara mentre si leggono pre-partita e
      formazioni, e si butta se la partita comincia senza passarci. Rosso __CPM_NO_G3444 */
   const stage3444=tp=>(<Spogliatoio854 trofei={isMatchHome===false?null:(player.trophies||null)} tipo={tp} memo2397={spogliatoio2397(player,tp)}/* [giro 2397] */ club={isMatchHome===false?awayTeamObj:homeTeamObj} avatarId={player.avatarId|0} heroNum={player.jerseyNum||10} heroName={player.name||""} compagni={isMatchHome===false?awayRoster:homeRoster} mister={(typeof misterInPartita==='function'&&misterInPartita(player,context))||player.coach||null} onFine={()=>{setSpog854(null);_avvia703("walkout");}} cap854={(()=>{try{const f=(typeof fascia299==='function')?fascia299(player,isMatchHome===false?awayRoster:homeRoster):null;return f?(f.cap===player.name?f.vice:f.cap):null;}catch(_e){return null;}})()}/>);
+  /* [giro 3604] festa o sconfitta pesante nello spogliatoio, a partita finita */
+  const stage3604=(o,fine)=>(<Spogliatoio854 trofei={isMatchHome===false?null:(player.trophies||null)} tipo={o.festa?"festa":"sconfitta"} festa={o.festa||null} dopo={o.dopo||null} club={_heroSideClub} avatarId={player.avatarId|0} heroNum={player.jerseyNum||10} heroName={player.name||""} compagni={o.rosa} mister={o.mister||null} onFine={fine}/>);
+  const firma3604=o=>{try{return JSON.stringify([o.festa||o.dopo,(_heroSideClub||{}).id,player.jerseyNum||10,player.avatarId|0,player.name,(o.rosa||[]).map(c=>c&&c.name)]);}catch(_e){return '';}};
+  dopo3604Ref.current=()=>{let o=_on879()?dati879():null;if(!o&&_on882())o=dati882();return !!o&&preparaScena3441('dopopartita',stage3604(o.sc,null),firma3604(o.sc));};
   const firma3444=tp=>{try{const m=(typeof misterInPartita==='function'&&misterInPartita(player,context))||player.coach;return JSON.stringify([tp,(isMatchHome===false?awayTeamObj:homeTeamObj||{}).id,player.jerseyNum||10,player.avatarId|0,player.name,m&&m.name,(isMatchHome===false?awayRoster:homeRoster||[]).map(c=>c&&c.name)]);}catch(_e){return '';}};
   /* [giro 3503 · PO-3730] il ritorno dopo l'infortunio lungo e l'ultima in casa prendono il posto dello spogliatoio, anche nella preparazione: stessa chiave, una sola delle tre. Rosso __CPM_NO_G3503 */
   const _mister3503=()=>(typeof misterInPartita==='function'&&misterInPartita(player,context))||player.coach||null,_fine3503=()=>{setRit2812(false);_avvia703(dest2812Ref.current);};
@@ -70135,8 +70154,8 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
       })()}
       {phase==="matchday"&&!showScout&&_on929&&!_g2654()&&!visti929.partita&&(_g243&&!soloHL&&(!benchStart||_g253)&&(_g246||player.proStatus==="pro")&&!player.injured&&!(typeof window!=="undefined"&&window.__CPM_NO_G166))/* [giro 929] stessa condizione del tasto dei salienti (onSolo243) */&&<Suggerimento929 k="partita" sopra onChiudi={()=>_chiudi929("partita")}/>}
       {phase==="matchday"&&showScout&&<ScoutReportScreen report={scoutReport} opponent={opponent?{...opponent,lg:(((player.leagueOverrides||{})[opponent.id])||opponent.lg)}:opponent}/* [7.170.0] lega avversaria override-aware (neopromosse/retrocesse) anche nell'analisi prematch */ loading={scoutLoading} onClose={()=>setShowScout(false)} mister={(()=>{try{return misterInPartita(player,context);}catch(_e){return null;}})()/* [PO-217] la voce del consiglio: il mister di QUESTA partita (CT in Nazionale) */} mine={(homeTeamObj&&opponent&&homeTeamObj.id===opponent.id)?awayTeamObj:homeTeamObj/* lo stemma che NON e' l'avversario (in Nazionale home e' sempre la tua) */}/>}
-      {sc882&&<Spogliatoio854 trofei={isMatchHome===false?null:(player.trophies||null)} tipo="festa" festa={sc882.festa} club={_heroSideClub} avatarId={player.avatarId|0} heroNum={player.jerseyNum||10} heroName={player.name||""} compagni={sc882.rosa} mister={sc882.mister} onFine={(come,_k,foto)=>{const f=sc882.festa;setSc882(null);try{window.__CPM_FINE882={come,foto:!!foto};}catch(_e){}onMatchEnd({..._buildEndResult(),festa882:{...f,foto:foto||null,come}});}}/>}{/* [giro 882 · PO-1009] */}
-      {sc879&&<Spogliatoio854 trofei={isMatchHome===false?null:(player.trophies||null)} tipo="sconfitta" dopo={sc879.dopo} club={_heroSideClub} avatarId={player.avatarId|0} heroNum={player.jerseyNum||10} heroName={player.name||""} compagni={sc879.rosa} onFine={(come,k)=>{const d=sc879.dopo;setSc879(null);let es='taci';try{es=esito879(k,d);}catch(_e){}try{window.__CPM_FINE879={come,k,es};}catch(_e){}onMatchEnd({..._buildEndResult(),spog879:{k:es,scelta:k,come}});}}/>}{/* [giro 879 · PO-1008] */}
+      {sc882&&<ScenaPronta3441 k="dopopartita" firma={firma3604(sc882)}>{stage3604(sc882,(come,_k,foto)=>{const f=sc882.festa;setSc882(null);try{window.__CPM_FINE882={come,foto:!!foto};}catch(_e){}onMatchEnd({..._buildEndResult(),festa882:{...f,foto:foto||null,come}});})}</ScenaPronta3441>}{/* [giro 882 · PO-1009] */}
+      {sc879&&<ScenaPronta3441 k="dopopartita" firma={firma3604(sc879)}>{stage3604(sc879,(come,k)=>{const d=sc879.dopo;setSc879(null);let es='taci';try{es=esito879(k,d);}catch(_e){}try{window.__CPM_FINE879={come,k,es};}catch(_e){}onMatchEnd({..._buildEndResult(),spog879:{k:es,scelta:k,come}});})}</ScenaPronta3441>}{/* [giro 879 · PO-1008] */}
       {bus1020&&(phase==="formations"||phase==="matchday")&&<ScenaPronta3441 key={bus1020.aereo?'aereo':'pullman'} k="arrivo" firma={_firma3464(bus1020)}>{_arrivo1020(bus1020,()=>setBus1020(null))}</ScenaPronta3441>}
       {(phase==="formations"||phase==="matchday")&&rit2812&&<ScenaPronta3441 k="spogliatoio" firma={firma3503(rit2812)}>{stage3503(rit2812)}</ScenaPronta3441>}{/* [giri 2812-2813 · PO-3039/3040, preparate dal giro 3503] */}
       {phase==="formations"&&spog854&&<ScenaPronta3441 k="spogliatoio" firma={firma3444(spog854)}>{stage3444(spog854)}</ScenaPronta3441>}{/* [giro 854 · PO-975] */}
@@ -79343,7 +79362,8 @@ function posto3559(k){if(!_g3559())return ![..._PR3441].some(([q,P])=>!P.preso&&
 /* [giro 3562 · PO-3789, Antonio 28/12 «il caricamento e' molto lento, a volte diversi secondi»] CHI STAI PER TOCCARE PASSA DAVANTI ALLA SCELTA. Con un'offerta aperta la scena della scelta non puo' aprirsi (aspetta che le finestre
    si chiudano), ma occupava il posto: firma aperta fredda in 10 s, visite in 5,9 (robot, processore a un quarto). Ora scelta aspetta in fila finche' firma e visite non sono montate, e non si monta sotto di loro.
    Rosso window.__CPM_NO_G3562 */
-const _PRIMA3562=['firma','infermeria'];function _g3562(){return _g3559()&&!(typeof window!=='undefined'&&window.__CPM_NO_G3562);}
+/* [giro 3662 · PO-3889] anche l'arrivo al club nuovo: la scena di una scelta lo buttava a meta' proprio mentre si stava per aprire (2,5 s di attesa invece di niente). Rosso __CPM_NO_G3662 */
+const _PRIMA3562=['firma','infermeria'];try{if(typeof window==='undefined'||!window.__CPM_NO_G3662)_PRIMA3562.push('arrivoclub');}catch(_e){}function _g3562(){return _g3559()&&!(typeof window!=='undefined'&&window.__CPM_NO_G3562);}
 function _cediScelta3562(){if(!_g3562())return;const P=_PR3441.get('scelta');if(!P||P.preso)return;const A=_altre3559('');if(A.monta.includes('scelta')||A.pronte.length>=_pari3559())_cedi3559('scelta');}
 function _aspetta3562(k,A){return k==='scelta'&&_g3562()&&(A.monta.some(q=>_PRIMA3562.includes(q))||A.pronte.length>=_pari3559()&&A.pronte.some(q=>_PRIMA3562.includes(q)));}
 function _inFila3559(k,o){_CODA3559.delete(k);_CODA3559.set(k,{...o,t:performance.now()});if(_giro3559)return;
@@ -79383,7 +79403,9 @@ function aspettaAut3443(g,p){try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&!
 function parataDa3441(data,player){const club=data&&data.club,euro=data&&data.euro,pp=club?{...player,club,season:(data&&data.season)||(player&&player.season)}:player;
   return {club,euroWin:!!(euro&&euro.champion),avatarId:(player&&player.avatarId)||0,heroNum:(player&&player.jerseyNum)||10,coachName:(player&&player.coach&&player.coach.name)||null,rosa:rosaParata2452(pp),nome:(player&&player.name)||null};}
 /* prepara appena la scena che si vede ha alzato il velo da un secondo e mezzo: mai due caricamenti insieme. Torna la funzione che annulla */
-function dopoVelo3441(f,passi,quiete){let calmo=0,vista=false;const iv=setInterval(()=>{if(_VELATI1029>0){vista=true;calmo=0;return;}if(++calmo>=(passi||(vista?5:(quiete||12)))){clearInterval(iv);try{f();}catch(_e){}}},300);return()=>clearInterval(iv);}
+/* [giro 3661 · PO-3888, Antonio 28/12 «il caricamento è molto lento, a volte diversi secondi»] senza un velo davanti bastano 1,2 s di schermata ferma, non 3,6: chi rientra nel gioco e tocca
+   subito «Gioca» trovava la riunione tecnica (e conferenza, fascia, presentazione) ancora da cominciare. Rosso __CPM_NO_G3661 */
+function dopoVelo3441(f,passi,quiete){let calmo=0,vista=false;const q61=typeof window!=='undefined'&&window.__CPM_NO_G3661?12:4;const iv=setInterval(()=>{if(_VELATI1029>0){vista=true;calmo=0;return;}if(++calmo>=(passi||(vista?5:(quiete||q61)))){clearInterval(iv);try{f();}catch(_e){}}},300);return()=>clearInterval(iv);}
 function preparaParata3441(data,player){try{if(!data||!(data.isChampion||(data.euro&&data.euro.champion))||(typeof window!=='undefined'&&(window.__CPM_NO_PARATA198||window.__CPM_NO_G2716)))return false;return preparaScena3441('parata',React.createElement(ParataBus3D,parataDa3441(data,player)));}catch(_e){return false;}}
 function ParataCompleta198({club,euroWin=false,avatarId=0,heroNum=10,coachName=null,rosa=null,nome=null}){
   const rosso=!!(typeof window!=='undefined'&&window.__CPM_NO_PARATA198);
@@ -79724,12 +79746,15 @@ function _g3397(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G339
    (parata: circa 8900 oggetti 3D). Quando il disegnatore si chiude, ogni riferimento a un oggetto che sta dentro una SUA scena si toglie dai testimoni; numeri e testi
    restano, le altre scene non si toccano.  Al banco (?cpmtest=1) i testimoni servono ai controlli e restano. Rosso __CPM_NO_G3398, guardiano memoria-scene-3398. */
 const FUN3398={__CPM_G1020:1,__CPM_AUT2450:1};/* testimoni con dentro una funzione della scena (che si porta dietro tutto): si toglie anche quella. Solo questi: altri __CPM_* hanno funzioni che il gioco chiama */
+/* [giro 3660 · PO-3887] il testimone del pullman VIVO non e' roba della scena che si chiude: l'intervista buttata mentre si apriva il pullman del ritiro gli toglieva le funzioni
+   («P.passo is not a function»: la fila dei compagni e l'autista restavano fermi). Finche' un pullman e' aperto le sue funzioni restano: se le porta via quando si chiude lui. Rosso __CPM_NO_G3660 */
+const _BUS3660=new Set();function _busVivo3660(){try{return _BUS3660.size>0&&!window.__CPM_NO_G3660;}catch(_e){return false;}}
 function _lascia3398(S){if(!S||!S.size)return 0;let tolti=0,nodi=0;const visti=new Set();const suo=o=>{let q=o;while(q.parent)q=q.parent;return S.has(q);};
   const ospita=v=>{const P=Object.getPrototypeOf(v);if(P===Object.prototype||P===null||Array.isArray(v)||ArrayBuffer.isView(v))return false;const b=v.isSkeleton?v.bones[0]:v._root;return !!(b&&b.isObject3D&&suo(b));};/* mixer e scheletri: tengono un corpo senza esserlo */
   const gira=(o,d,nuovo)=>{if(visti.has(o)||nodi++>20000)return;visti.add(o);const arr=Array.isArray(o);if(!arr&&Object.getPrototypeOf(o)!==Object.prototype)return;
     for(const k of Object.keys(o)){let v;try{const p=Object.getOwnPropertyDescriptor(o,k);if(!p||!('value' in p))continue;v=p.value;}catch(_e){continue;}if(nuovo&&typeof v==='function'){try{o[k]=null;tolti++;}catch(_e){}continue;}if(!v||typeof v!=='object')continue;
       if(v.isObject3D){if(suo(v)){try{o[k]=null;tolti++;}catch(_e){}}}else if(ospita(v)){try{o[k]=null;tolti++;}catch(_e){}}else if(d<5)gira(v,d+1,nuovo);}};
-  for(const k of Object.keys(window)){if(!k.startsWith('__CPM_'))continue;try{const v=window[k];if(!v||typeof v!=='object')continue;if(v.isObject3D){if(suo(v)){window[k]=null;tolti++;}}else gira(v,0,!!FUN3398[k]);}catch(_e){}}
+  for(const k of Object.keys(window)){if(!k.startsWith('__CPM_'))continue;try{const v=window[k];if(!v||typeof v!=='object')continue;if(v.isObject3D){if(suo(v)){window[k]=null;tolti++;}}else gira(v,0,!!FUN3398[k]&&!_busVivo3660());}catch(_e){}}
   return tolti;}
 function _g3398(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G3398);}catch(_e){return true;}}
 let _N3397=0;
@@ -85043,14 +85068,14 @@ function golDecisivo882(ev,io,lo){try{const n=(ev||[]).filter(e=>e&&(e.type==="p
   return {eroe:e.type==="player_goal",nome,min:e.min|0,quanti:n.length,coerente:n.length===(io|0)};}catch(_e){return null;}}
 /* [giro 982 · PO-1188] rigM = chi ha segnato l'ultimo rigore della serie vinta ({hero,name}): la festa lo nomina (l'eroe se e' lui). Rosso __CPM_NO_G982. */
 const _g982=()=>{try{return !(typeof window!=='undefined'&&window.__CPM_NO_G982);}catch(_e){return true;}};
-function datiFesta882(player,rosa,d,ev,misterNome,season,week,avv,rigM){const io=String((player&&player.name)||"");const g=(d.rig?((rigM&&_g982()&&(rigM.hero||rigM.name))?{eroe:!!rigM.hero,nome:rigM.hero?null:String(rigM.name),min:0}:null):golDecisivo882(ev,d.io,d.lo))||{eroe:false,nome:null,min:0};/* ai rigori non c'è un gol decisivo di partita */
+function datiFesta882(player,rosa,d,ev,misterNome,season,week,avv,rigM,scena0/* giro 3607: la festa gia' scelta per questa partita */){const io=String((player&&player.name)||"");const g=(d.rig?((rigM&&_g982()&&(rigM.hero||rigM.name))?{eroe:!!rigM.hero,nome:rigM.hero?null:String(rigM.name),min:0}:null):golDecisivo882(ev,d.io,d.lo))||{eroe:false,nome:null,min:0};/* ai rigori non c'è un gol decisivo di partita */
   const R=(rosa||[]).filter(x=>x&&x.name&&x.name!==io);const low=s=>String(s||"").toLowerCase().trim();
   let marc=null;if(!g.eroe&&g.nome){const k=low(g.nome);marc=R.find(x=>low(x.name)===k)||R.find(x=>low(x.name).endsWith(" "+k))||null;}
   const marcEroe=!!g.eroe;/* un compagno che la rosa non riconosce (la cronaca dice «un compagno»): il secchio va a un compagno senza nome, mai a te */
   const h=Math.abs(hashStr(io+"|882|"+(season||1)+"|"+(week||1)+"|"+d.io+"-"+d.lo));
   let et=d.tipo==="coppa"?(d.derby?d.coppa+" · "+d.derby:d.coppa):d.derby;if(d.rig&&et)et+=" · ai rigori";
   return {io:d.io,lo:d.lo,rig:!!d.rig,tipo:d.tipo,etichetta:et||"Vittoria",marcEroe,marcNome:marcEroe?io:(marc?marc.name:(d.rig&&g.nome?g.nome:null)),marcNum:marcEroe?null:(marc&&marc.num!=null?marc.num:null),marcInRosa:marcEroe||!!marc,
-    minuto:g.min||null,misterNome:misterNome||"Il mister",risata:RISATE882[h%RISATE882.length],avv:avv||"",seme:h,scena:scenaVaria('festa',SCENE_FESTA,h)};}/* [Voce nuova · scene che cambiano] */
+    minuto:g.min||null,misterNome:misterNome||"Il mister",risata:RISATE882[h%RISATE882.length],avv:avv||"",seme:h,scena:scena0||scenaVaria('festa',SCENE_FESTA,h)};}/* [Voce nuova · scene che cambiano] */
 function vocefesta882(p,f){const chi=f.marcEroe?"a te":f.marcNome?"a "+f.marcNome:"al marcatore";
   return {season:(p&&p.season)||1,week:(p&&p.week)||1,type:"festa882",e:"🎉",headline:"Festa nello spogliatoio",
     body:f.rig?`${f.etichetta}: dopo il ${f.io}-${f.lo} si passa dai rigori${f.avv?" contro "+f.avv:""}. ${(VOCE_FESTA[f.scena]||VOCE_FESTA.gavettone)(f.marcEroe?"a te":f.marcNome?"a "+f.marcNome:"al gruppo")}${f.marcEroe||f.marcNome?" per l'ultimo rigore":""}, e ${f.misterNome} rideva.`:`${f.etichetta}: vittoria ${f.io}-${f.lo}${f.avv?" contro "+f.avv:""}. ${(VOCE_FESTA[f.scena]||VOCE_FESTA.gavettone)(chi)} per il gol decisivo${f.minuto?" al "+f.minuto+"'":""}, e ${f.misterNome} rideva.`,...(f.foto?{foto:f.foto}:{})};}
@@ -86952,7 +86977,10 @@ function _g2601(){return !(typeof window!=='undefined'&&(window.__CPM_NO_G2601||
 const _ALTRUI3498=new WeakSet();
 function _testimoni3341(){const P=new WeakSet(),giro=f=>{for(const k of Object.keys(window))if(k.startsWith('__CPM_')){const o=window[k];if(o&&typeof o==='object')f(o);}};try{giro(o=>P.add(o));}catch(_e){}
   const grafico=x=>!!x&&typeof x==='object'&&!!(x.isObject3D||x.isMaterial||x.isBufferGeometry||x.isTexture||x.isWebGLRenderer||(x.domElement&&x.capabilities)),tiene=(o,d)=>{for(const k of Object.keys(o)){const v=o[k];if(!v||typeof v!=='object'||ArrayBuffer.isView(v))continue;if(grafico(v)||d<2&&(Array.isArray(v)||Object.getPrototypeOf(v)===Object.prototype)&&tiene(v,d+1))return true;}return false;};
-  return()=>{try{giro(o=>{if(!P.has(o)&&!_ALTRUI3498.has(o)&&!grafico(o)&&tiene(o,0))_spoglia2482(o);});}catch(_e){}};}
+  /* [giro 3605 · PO-3832] due pullman vivi insieme (quello preparato dietro la Home che si chiude, quello del «Salta il racconto» che si apre): chi si chiudeva svuotava i testimoni dell'altro, e la fila
+     dei compagni restava senza il suo passo («P.passo is not a function»: nessuno saliva). Ora svuota solo l'ultimo rimasto. Rosso window.__CPM_NO_G3605 */
+  const V=_VIVI3605,g05=!window.__CPM_NO_G3605,io={};if(!V.size)_PRIMA3605=P;const P0=g05?_PRIMA3605:P;V.add(io);return()=>{V.delete(io);try{if(V.size&&g05)return;/* contro la fotografia del primo: anche i testimoni di chi si e' chiuso intanto */giro(o=>{if(!P0.has(o)&&!_ALTRUI3498.has(o)&&!grafico(o)&&tiene(o,0))_spoglia2482(o);});}catch(_e){}};}
+const _VIVI3605=new Set();let _PRIMA3605=null;
 function _g3342(){try{return !window.__CPM_NO_G3342;}catch(_e){return false;}}
 function imbarco3342({T,scene,bus,tela,HL,Z,ZB,club,noi,noi2,nomi,ora,vivo,scocca}){
   const P={pronti:false,errore:null,n:0,sali:false,dentro:0,porta:1,chiusa:false},PX=HL-1.02,U=[],Y=0.02;
@@ -87009,7 +87037,7 @@ function Pullman1020({club=null,opp=null,stadio="",onFine=null,neutro=false,comp
   const finisci=React.useCallback((come)=>{if(fineRef.current)return;fineRef.current=true;try{const w=window.__CPM_G1020;if(w)w.fine={come,t:+((performance.now()-(w.t0||performance.now()))/1000).toFixed(2),pn:performance.now()};}catch(_e){}
     try{if(cbRef.current)cbRef.current(come);}catch(_e){}},[]);
   _useScena3474(ref,()=>{
-    const lascia3341=PAR?_testimoni3341():null;const host=ref.current;const G={pronta:false,t0:performance.now(),tScena:0,bus:[],quadro:[],stadio:nomeStadio,club:nomeClub,tifosi:0,frecce:0,errore:null,fine:null,fineS:null};
+    const bus3660={};_BUS3660.add(bus3660);const lascia3341=PAR?_testimoni3341():null;const host=ref.current;const G={pronta:false,t0:performance.now(),tScena:0,bus:[],quadro:[],stadio:nomeStadio,club:nomeClub,tifosi:0,frecce:0,errore:null,fine:null,fineS:null};
     try{window.__CPM_G1020=G;}catch(_e){}
     let alive=true,raf=0,tPronta=-1,tAvvio=performance.now();const st3464={};
     const ritmo=()=>{if(PAR)return ritmo3342();const now=performance.now();if(tPronta<0&&(G.pronta||now-tAvvio>5000))tPronta=now-_prima2051('pullman');let s=tPronta<0?-1:(now-tPronta)/1000;
@@ -87416,7 +87444,7 @@ function Pullman1020({club=null,opp=null,stadio="",onFine=null,neutro=false,comp
       G.fot=fot;};
     tick();
     window.addEventListener('resize',onR);
-    return()=>{alive=false;cancelAnimationFrame(raf);window.removeEventListener('resize',onR);
+    return()=>{alive=false;_BUS3660.delete(bus3660);cancelAnimationFrame(raf);window.removeEventListener('resize',onR);
       try{scene.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){const m=Array.isArray(o.material)?o.material:[o.material];m.forEach(x=>{if(x.map)x.map.dispose();if(x.emissiveMap&&x.emissiveMap!==x.map)x.emissiveMap.dispose();x.dispose&&x.dispose();});}});}catch(_e){}
       try{renderer.dispose();if(renderer.forceContextLoss)renderer.forceContextLoss();}catch(_e){}try{if(renderer.domElement&&renderer.domElement.parentNode)renderer.domElement.parentNode.removeChild(renderer.domElement);}catch(_e){}if(lascia3341){imb=null;G.imbarco3342=null;lascia3341();}};
   },[],PAR);
@@ -92698,9 +92726,9 @@ function StaffStage2576({tipo="prep",liv=1,club=null,avatarId=0,nome="",heroNum=
           if(mas2773&&tap)try{/* [giro 2773] l'analizzatore del respiro sul montante, il tubo ci arriva dall'alto */tap.updateMatrixWorld(true);const x=LA2773/2-0.02,y=ALT+1.09,z=LU2773/2+0.05,f=tap.localToWorld(V(x,y+0.075,z-0.03)),d=V(0,1,-0.55).normalize().applyQuaternion(tap.quaternion),lt=V(1,0,0).applyQuaternion(tap.quaternion),t=_tubo2773(T,f,d,lt);scene.add(t.m);tubo2773=t;}catch(e){stato.errTubo=String(e&&e.message||e);}
           G.push({av,eroe:1});}}
       }catch(e){stato.errEroe=String(e&&e.message||e);}};
-      const pezzi3575=!P&&!amb.staff3504&&!(typeof window!=='undefined'&&window.__CPM_NO_G3575);const t3575=performance.now();if(!pezzi3575)_scorri3575(eroeG());
+      const pezzi3575=!P&&!amb.staff3504&&!(typeof window!=='undefined'&&window.__CPM_NO_G3575);const t3575=performance.now(),g3606=!P&&!!amb.staff3504&&_dietro3441()&&!(typeof window!=='undefined'&&window.__CPM_NO_G3606);/* [giro 3606 · PO-3833] la riunione tecnica (staff3504) vestiva ancora l'eroe in un colpo: Home ferma 1,6 s col processore a un quarto. Rosso __CPM_NO_G3606 */if(!pezzi3575&&!g3606)_scorri3575(eroeG());
       const chiudi3504=()=>{for(const g of G){if(!g.eroe&&!g.mx&&!g.base)g.base=salva(g.av);g.av.traverse(o=>{if(o.isMesh)o.frustumCulled=false;});}stato.pronta=true;stato.tPronta=performance.now();};
-      if(!P&&amb.staff3504){const A=aiuti(pkg,clip),passi=(function*(){try{for(const _p of amb.staff3504(A,cid)){for(const g of G)if(!g.eroe&&!g.mx&&!g.base)g.base=salva(g.av);/* se la scena si apre a meta', chi c'e' gia' sta nella sua posa */yield 1;}}catch(e){stato.errStaff=String(e&&e.stack||e).slice(0,300);}})();
+      if(!P&&amb.staff3504){const A=aiuti(pkg,clip),passi=(function*(){if(g3606){yield* eroeG();yield 1;}try{for(const _p of amb.staff3504(A,cid)){for(const g of G)if(!g.eroe&&!g.mx&&!g.base)g.base=salva(g.av);/* se la scena si apre a meta', chi c'e' gia' sta nella sua posa */yield 1;}}catch(e){stato.errStaff=String(e&&e.stack||e).slice(0,300);}})();
         if(_dietro3441()){_pezzi1521(passi,()=>alive,'staff3504').then(ok=>{if(ok)chiudi3504();});return;}
         while(!passi.next().done);chiudi3504();return;}
       if(pezzi3575){const w=corpi3549(renderer.domElement,(function*(){yield* eroeG();yield 1;try{const g=amb.staff(aiuti(pkg,clip),cid);if(g&&g.next)yield* g;}catch(e){stato.errStaff=String(e&&e.stack||e).slice(0,300);}})(),()=>alive,'staff3575',stato);if(w)w.then(()=>{if(alive)chiudi3504();});else chiudi3504();return;}
@@ -94538,8 +94566,8 @@ AMB2576.riunione=(c)=>{const scena=c.renderer,{T,V,scene,X,bx,cl,F,tela,piano,ca
     /* [giro 3504] un corpo per pezzo: preparata dietro la Home, nove corpi montati in un compito solo la fermavano 2 s */
     staff3504:function*(A){facce2791(D.chiavi,D.mister,nome2791);const sf=(typeof staff553==='function')?staff553(D.mister,null):null,kitM=(typeof buildKit==='function')?buildKit(casa):{shirt:casa,shorts:due,socks:casa};kitM.stemma=club;
       const chi=[{chiave:D.mister,fig:'mister',ruolo:'mister',kit:kitM,alt:(sf&&sf.casaM&&sf.casaM.h)||1.78,girth:sf&&sf.casaM&&sf.casaM.ap&&sf.casaM.ap.girth}].concat(D.chiavi.map((q,i)=>({chiave:q.chiave,fig:q.fig,ruolo:'medico',alt:i?1.75:1.80,ab:i?{stile:'polo',shirt:'#eef1f4',c2:casa,pantaloni:'#26334a',scarpe:'#e9ecef'}:{stile:'felpa',shirt:'#2b3646',c2:casa,camicia:'#e8edf3',pantaloni:'#1f2937',scarpe:'#dcdcda'}})));
-      for(const [i,q] of chi.entries()){yield 1;const [x,z]=pos[i],ab=q.kit?{kit:q.kit,fig:q.fig,ruolo:q.ruolo,girth:q.girth}:{...q.ab,fig:q.fig,ruolo:q.ruolo};const a=A.persona(q.chiave,ab,q.alt,x,z,x*0.25,2.2);if(!a)continue;const g={av:a,B:A.ossa(a),mira:'punto',punto:V(0,1.3,1),peso:0.8,ind:x<0?'l':'r',i};if(i===2&&x>0){A.reggi(a,true);g.occupato=1;}A.G.push(g);ist[i]=g;}
-      for(const [i,n] of D.compagni.entries()){yield 1;const f=file[[0,2,3,4,5][i]];const m=A.persona(n,{...tutaCo,ruolo:'medico'},1.76+0.03*(i%3),f[0],f[1],f[0],-9,'seduto');if(!m)continue;m.rotation.y=Math.PI;const k=A.clip('sit-to-stand');if(k)A.posaDi(m,k,0.02);A.siedi(m,f[0],SE+0.085,f[1]);suole2791(m);A.G.push({av:m,seduto:1,mira:'punto',punto:bersaglio,peso:0.75});}},
+      for(const [i,q] of chi.entries()){yield 1;const [x,z]=pos[i],ab=q.kit?{kit:q.kit,fig:q.fig,ruolo:q.ruolo,girth:q.girth}:{...q.ab,fig:q.fig,ruolo:q.ruolo};const a=yield* A.personaG(q.chiave,ab,q.alt,x,z,x*0.25,2.2);if(!a)continue;const g={av:a,B:A.ossa(a),mira:'punto',punto:V(0,1.3,1),peso:0.8,ind:x<0?'l':'r',i};if(i===2&&x>0){A.reggi(a,true);g.occupato=1;}A.G.push(g);ist[i]=g;}
+      for(const [i,n] of D.compagni.entries()){yield 1;const f=file[[0,2,3,4,5][i]];const m=yield* A.personaG(n,{...tutaCo,ruolo:'medico'},1.76+0.03*(i%3),f[0],f[1],f[0],-9,'seduto');if(!m)continue;m.rotation.y=Math.PI;const k=A.clip('sit-to-stand');if(k)A.posaDi(m,k,0.02);A.siedi(m,f[0],SE+0.085,f[1]);suole2791(m);A.G.push({av:m,seduto:1,mira:'punto',punto:bersaglio,peso:0.75});}},
     agg:(t,dt)=>{if(D.passo!==passo){passo=D.passo;tp=0;uP=-1;}else tp+=dt;if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_R2789_T!=null)tp=+window.__CPM_R2789_T;stato.passo2789=[passo,+tp.toFixed(2)];if(window.__CPM_S2576_T!=null&&ist[0]){const h=testaDi(ist[0],TE);stato.testaM2789=[h.x,h.y,h.z,ist[0].av.rotation.y];}/* solo banco: dov'e' il viso del mister */
       if(tp<3.4?tp-uP>0.045||uP<0:tp-uP>0.12){uP=tp;quadro2789(g2,1024,590,D,tp,FONT);tx.needsUpdate=true;}
       const c=D.passi[passo].chi,p=ist[c==='mister'?0:c+1];for(const g of ist)if(g)g.parla=g===p;
