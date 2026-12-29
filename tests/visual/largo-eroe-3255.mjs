@@ -8,8 +8,9 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 const film = (seme, hl, pol, rosso) => new Promise(ok => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'le3255-'));
-  const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: ['ignore', 'ignore', 'inherit'], env: { ...process.env, CPM_OUT: d, CPM_SEME: seme, CPM_HL: hl, CPM_POLITICA: pol, CPM_OGNI: '9999', CPM_W: '384', CPM_H: '758', CPM_TETTO: '200000', CPM_ARRAY: '__CPM_D3255', CPM_FLAGS: '__CPM_CONTA2178=1' + (rosso ? ',__CPM_NO_G3255,__CPM_NO_G3582' : '') } });
+  const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: ['ignore', 'ignore', 'inherit'], env: { ...process.env, CPM_OUT: d, CPM_SEME: seme, CPM_HL: hl, CPM_POLITICA: pol, CPM_OGNI: '9999', CPM_W: '384', CPM_H: '758', CPM_TETTO: '200000', CPM_ARRAY: '__CPM_D3255', CPM_FLAGS: '__CPM_CONTA2178=1' + (rosso ? ',__CPM_NO_G3255,__CPM_NO_G3582,__CPM_NO_G3647,__CPM_NO_G3402' : '') } });
   p.on('exit', () => { let A = []; try { A = JSON.parse(fs.readFileSync(d + '/array.json')) || []; } catch (e) {} fs.rmSync(d, { recursive: true, force: true }); ok({ n: A.length, min: A.length ? Math.min(...A) : null, prima: A.length ? Math.min(...A.slice(0, 170)) : null }); }); });
+/* [giro 3681] il rosso spegne anche 3647 e 3402: dopo il 3647 da sole tenevano i compagni a 0,88 u e il rosso non provava piu' niente */
 let ko = 0, rossi = 0; for (const [s, h, p] of [['428', '2', 'seeded'], ['429', '3', 'last']]) { const [V, R] = await Promise.all([film(s, h, p, 0), film(s, h, p, 1)]);
   const g = x => x.n >= 20 && x.min != null && x.min < 3, okV = g(V) && V.prima >= 1.1 && V.min >= 0.9, okR = g(R) && R.min < 0.8; if (!okV || !g(R)) ko++; if (okR) rossi++;
   console.log(`${okV ? '✓' : '✗'} seme ${s} verde ${JSON.stringify(V)}\n${okR ? '✓' : '✗'} seme ${s} rosso ${JSON.stringify(R)}`); }

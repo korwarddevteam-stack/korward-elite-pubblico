@@ -47,7 +47,12 @@ export async function misura410(b, port, sc, dz, flag, foto) {
     const iS = G.findIndex((f, i) => i >= iA - 30 && f.cur === 'dive' && f.ct != null && f.ct >= 0.8);
     const iL = G.findIndex((f, i) => i >= iA - 30 && f.cur === 'dive' && f.ct != null && f.ct >= 1.25);
     const tOf = i => (i < 0 ? null : (i < iA ? -(iA - i) * 0.03 : G[i].arcT));/* prima dell'armo: stima a 0,03 s per fotogramma (solo per segno) */
-    o.tS = tOf(iS); o.tL = tOf(iL); o.anticipo = o.tS == null ? null : +(o.tC - o.tS).toFixed(2);
+    o.tS = tOf(iS); o.tL = tOf(iL);
+    /* [giro 3654 PO-3881] i due istanti cadono FRA due fotogrammi: lo stacco si interpola fra il fotogramma sotto 0,8 s di clip e il primo sopra; quando il contatto e' la fine
+       dell'arco (mani) il registro si ferma al fotogramma prima, ma il pallone arriva a arcD (volo di 0,43 s, gi90: letto 0,40). */
+    if (iS > iA) { const p = G[iS - 1], q = G[iS]; if (p.cur === 'dive' && p.ct != null && p.ct < 0.8 && q.ct > p.ct) o.tS = +(p.arcT + (q.arcT - p.arcT) * (0.8 - p.ct) / (q.ct - p.ct)).toFixed(3); }
+    const tC2 = o.cMani ? Math.max(o.tC, o.arcD || 0) : o.tC;
+    o.anticipo = o.tS == null ? null : +(tC2 - o.tS).toFixed(2);
     o.ctC = C.cur || null; o.ctT = C.ct; o.terra = !!(C.cur === 'dive' && C.ct != null && C.ct >= 1.25);
     o.bzgz = +Math.abs(C.bz - C.pz).toFixed(2); o.pz0 = G[iA].pz; o.spost = +Math.abs(C.pz - G[iA].pz).toFixed(2);
     o.vis = C.vz != null ? +Math.abs(C.bz - C.vz).toFixed(2) : null; o.rm = C.vz != null ? +(C.vz - C.pz).toFixed(2) : null; o.vy = C.vy; o.cn = C.cn; o.by = C.by;

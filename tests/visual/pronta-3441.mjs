@@ -6,12 +6,13 @@
      B · dietro il gala non si vede e non si tocca niente: la scena in attesa ha opacita' quasi zero e nessun evento; il gala non si ferma mai piu' di MASSIMO ms
      C · quando si vede ci sono tutti: corpi montati, nessun volto riconoscibile (14 punti o piu' nel quadro d'apertura) ancora provvisorio
      E · [giro 3490 · PO-3717] mentre si prepara, ogni pezzo disegnato ha al massimo 6 oggetti: chi entra in scena dopo (volti, tifosi) fa la fila con gli altri, non passa tutto insieme
+     F · [giro 3703 · PO-3930] nei GUARDA secondi dopo l'apertura non nasce nessun programma grafico: chi entra dopo (bambini, fumo) e' gia' preparato (era 0,9 s fermi a 7 s)
      D · dopo «Continua» la scena e' smontata: nessuna tela rimasta, nessuna radice
-   Uso: npm run pronta-3441 · CPM_ROSSO=1 (__CPM_NO_G3441) deve fallire A e passare C e D · CPM_ROSSO=3490 (__CPM_NO_G3490) deve fallire E (B puo' cadere con lui). */
+   Uso: npm run pronta-3441 · CPM_ROSSO=1 (__CPM_NO_G3441) deve fallire A e passare C e D · CPM_ROSSO=3490 (__CPM_NO_G3490) deve fallire E (B puo' cadere con lui) · CPM_ROSSO=3703 (__CPM_NO_G3703) deve fallire F. */
 import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 const { startServer, launchBrowser, installCdnRoutes, sleep } = await import('./lib/harness.mjs');
-const ROSSO = process.env.CPM_ROSSO === '1', R90 = process.env.CPM_ROSSO === '3490', CPU = +(process.env.CPM_CPU || 2), LEGGE = +(process.env.CPM_LEGGE || 60), MASSIMO = +(process.env.CPM_MASSIMO || 1500), TETTO = +(process.env.CPM_TETTO || 2.5), FOTO = process.env.CPM_FOTO || '';
+const ROSSO = process.env.CPM_ROSSO === '1', R90 = process.env.CPM_ROSSO === '3490', R37 = process.env.CPM_ROSSO === '3703', GUARDA = +(process.env.CPM_GUARDA || 16), CPU = +(process.env.CPM_CPU || 2), LEGGE = +(process.env.CPM_LEGGE || 60), MASSIMO = +(process.env.CPM_MASSIMO || 1500), TETTO = +(process.env.CPM_TETTO || 2.5), FOTO = process.env.CPM_FOTO || '';
 const srv = await startServer(), b = await launchBrowser(), ko = []; let ec = 1;
 const ok = (l, c, m) => { if (!c) ko.push(l); console.log((c ? '  ✓ ' : '  ✗ ') + l + ' · ' + m); };
 const SAVE = JSON.parse(fs.readFileSync(new URL('./fixtures/save-1533-fine-st3.json', import.meta.url)));
@@ -19,8 +20,8 @@ const SAVE = JSON.parse(fs.readFileSync(new URL('./fixtures/save-1533-fine-st3.j
 try {
   const ctx = await b.newContext({ viewport: { width: 384, height: 758 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' }); await installCdnRoutes(ctx);
   const page = await ctx.newPage(), err = []; page.on('pageerror', e => err.push(String(e.message).slice(0, 160)));
-  await page.addInitScript(([s, r]) => { Object.assign(window, { __CPM_GLB: true, __CPM_TOD: 'night', __CPM_DISCO502: 1, __CPM_DISCO3034: 1 }, r === 1 ? { __CPM_NO_G3441: 1 } : r === 2 ? { __CPM_NO_G3490: 1 } : {}); try { if (!localStorage.getItem('cpm-v3')) localStorage.setItem('cpm-v3', s); } catch (e) {}
-    window.__L41 = []; try { new PerformanceObserver(l => l.getEntries().forEach(e => window.__L41.push([Math.round(e.startTime), Math.round(e.duration)]))).observe({ entryTypes: ['longtask'] }); } catch (e) {} }, [JSON.stringify(SAVE), ROSSO ? 1 : R90 ? 2 : 0]);
+  await page.addInitScript(([s, r]) => { Object.assign(window, { __CPM_GLB: true, __CPM_TOD: 'night', __CPM_DISCO502: 1, __CPM_DISCO3034: 1 }, r === 1 ? { __CPM_NO_G3441: 1 } : r === 2 ? { __CPM_NO_G3490: 1 } : r === 3 ? { __CPM_NO_G3703: 1 } : {}); { const g = WebGL2RenderingContext.prototype, o = g.linkProgram; window.__P37 = []; g.linkProgram = function () { window.__P37.push(performance.now()); return o.apply(this, arguments); }; } try { if (!localStorage.getItem('cpm-v3')) localStorage.setItem('cpm-v3', s); } catch (e) {}
+    window.__L41 = []; try { new PerformanceObserver(l => l.getEntries().forEach(e => window.__L41.push([Math.round(e.startTime), Math.round(e.duration)]))).observe({ entryTypes: ['longtask'] }); } catch (e) {} }, [JSON.stringify(SAVE), ROSSO ? 1 : R90 ? 2 : R37 ? 3 : 0]);
   await page.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => document.getElementById('root').children.length > 0, null, { timeout: 90000 }); await sleep(1500);
   await page.locator('button,[role=button]').filter({ hasText: /Continua/ }).first().click({ timeout: 20000 });
@@ -46,12 +47,15 @@ try {
   if (!ROSSO) ok('B', dietro.c && dietro.op < 0.01 && dietro.pe === 'none' && !dietro.sopra && (lunghi[0] || 0) <= MASSIMO, `dietro il gala ${JSON.stringify(dietro)} · fermo piu' lungo ${lunghi[0] || 0} ms (tetto ${MASSIMO})`);
   ok('C', R.corpi > 100 && R.teste >= 15 && !R.arr && (R.visti > 0 || R.prov === 0)/* [giro 3490] coi volti gia' pronti del 3396 nessuno aspetta: allora devono essere pronti tutti */, `maglie ${R.corpi}, uomini sul pullman ${R.teste}, volti riconoscibili ancora in arrivo ${R.arr} (piccoli o fuori quadro ${R.prov})`);
   const E90 = await page.evaluate(() => window.__E90); if (!ROSSO) ok('E', E90.pezzi > 50 && E90.max <= 6, `pezzi ${E90.pezzi}, oggetti nel pezzo piu' pieno ${E90.max} (tetto 6), pezzi oltre il tetto ${E90.molti}`);
+  if (!ROSSO && !R90) { await sleep(GUARDA * 1000); const F = await page.evaluate(() => ({ s: +((performance.now() - window.__V41) / 1000).toFixed(1), dopo: window.__P37.filter(x => x > window.__V41).map(x => +((x - window.__V41) / 1000).toFixed(1)), prima: window.__P37.filter(x => x <= window.__V41).length, bimbi: (window.__CPM_PARATA || {}).bimbi1163 || 0, lungo: Math.max(0, ...window.__L41.filter(x => x[0] > window.__V41 + 500).map(x => x[1])) }));
+    ok('F', F.s >= 12 && F.prima > 20 && F.bimbi > 0 && !F.dopo.length, `in ${F.s} s di parata programmi nati dopo l'apertura ${JSON.stringify(F.dopo)} (prima ${F.prima}) · bambini ${F.bimbi} · fermo piu' lungo ${F.lungo} ms`); }
   await page.locator('button').filter({ hasText: /^Continua/ }).first().click({ timeout: 20000 }); await sleep(2500);
   const D = await page.evaluate(() => ({ el: document.querySelectorAll('[data-pronta3441]').length, tele: [...document.querySelectorAll('canvas')].filter(c => c.getBoundingClientRect().height > 300).length }));
   ok('D', D.el === 0 && D.tele === 0, `dopo Continua ${JSON.stringify(D)}`);
   if (err.length) ok('errori', false, err.slice(0, 3).join(' | '));
   if (ROSSO) { ec = ko.join() === 'A' ? 0 : 1; console.log(ec ? `FAIL [rosso] atteso A, falliti: ${ko.join() || 'nessuno'}` : 'PASS [rosso] senza 3441 la parata si prepara solo al tocco'); }
   else if (R90) { const v = ko.filter(x => x !== 'B').join(); ec = v === 'E' ? 0 : 1; console.log(ec ? `FAIL [rosso 3490] atteso E, falliti: ${ko.join() || 'nessuno'}` : 'PASS [rosso 3490] senza il giro chi arriva dopo passa tutto insieme'); }
+  else if (R37) { ec = ko.join() === 'F' ? 0 : 1; console.log(ec ? `FAIL [rosso 3703] atteso F, falliti: ${ko.join() || 'nessuno'}` : 'PASS [rosso 3703] senza 3703 bambini e fumo si preparano a scena aperta'); }
   else { ec = ko.length ? 1 : 0; console.log(ec ? `FAIL [verde] ${ko.join()}` : 'PASS [verde] la parata e\' pronta quando si apre'); }
 } catch (e) { console.log(`FAIL [${ROSSO ? 'rosso' : 'verde'}] errore della sonda: ${String(e && e.message || e).slice(0, 300)}`); }
 await b.close(); srv.close(); process.exit(ec);
