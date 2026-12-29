@@ -28,3 +28,13 @@ Il controllo ha trovato anche un corpo che arrivato all'ombra girava di 28 gradi
 
 Applauso: e' quello gia' studiato del giro 1712 (`_spalle146` col petto); non si ritocca prima, verrebbe riscritto.
 Nota per le sonde: `apri` prende l'orologio dopo l'inizio della scena; i fotogrammi a tempo fermo non si confrontano. Due corpi possono avere lo stesso numero (il 10): chiave con l'indice.
+
+## Confronto con la versione online (stesso banco, 29/12)
+| guardiano | con la 3751 | su main | motivo |
+|---|---|---|---|
+| passo-ritiro-2343 | rosso | rosso | scatti: salto 0,33 m, uguale; partitella: il rosso non cade |
+| ritiro-viso-3073 | rosso | rosso | tramonto: 30 scuri / 15 chiari qui, 20 / 14 su main, varia fra i giri |
+| corsa-ritiro-1824 | rosso | rosso | uno stacco di camera di 883 gradi/s, uguale; i corridori restano in quadro |
+| ritiro-foto-3338, ritiro-pose-3337 | rossi sul banco | rossi sul banco | scene non raggiunte in tempo; su GitHub `ritiro-pose-3337` e' verde |
+| ritiro-489 | rosso | rosso (26/12) | il ramo rosso973 trova 11 teste su 12 |
+`passo-ritiro-2834`: il suo ramo rosso ora spegne anche la 3751 (il passo corto aiutava anche lui).
