@@ -1095,6 +1095,7 @@ function _spoglia868(av,S,cache){let n=0;try{_vis868(av).forEach(r=>r.traverse(o
    piano sale dall'orlo oltre la testa (si arrotola verso l'alto), dopo lo scambio scende dalle braccia alzate all'orlo (si infila).
    Rosso __CPM_NO_G3324: maglia che sparisce e compare. */
 const _g3324=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3324);
+const _g3325=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3325);/* [giro 3325] tre pacche che si vedono */
 const _sm3324=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);};let _v3324=null;
 function _bianca3324(m){const c=m.clone();c.map=null;if(c.color)c.color.set(0xeceff1);if(c.emissive)c.emissive.set(0x1a1c1e);return c;}
 function _arma3324(av){const T=THREE,R={pk:new T.Plane(new T.Vector3(0,1,0),0),pw:new T.Plane(new T.Vector3(0,-1,0),0),ori:[],ov:[],b:null};
@@ -1399,11 +1400,11 @@ function _abbraccio1025(rA,rB,w,t,ry,basso,mix,sc){try{const T=THREE,PB=_ossa102
      fianco) e si posa a meta' schiena vicino alla colonna. Le pacche staccano la mano DALLA SCHIENA (indietro), non in alto. */
   let M3323=null;if(sc&&_g3323()){const SL=_braccio1025(rB,'l'),SR=_braccio1025(rB,'r');const sl=SL&&SL.U.getWorldPosition(new T.Vector3()),srr=SR&&SR.U.getWorldPosition(new T.Vector3());
     const BAr=_braccio1025(rA,'r'),BAl=_braccio1025(rA,'l');const ar=BAr&&BAr.U.getWorldPosition(new T.Vector3()),al=BAl&&BAl.U.getWorldPosition(new T.Vector3());
-    if(sl&&srr&&ar&&al){const su=new T.Vector3(0,1,0),p2=(t>7.45&&t<8.05)?0.025*Math.max(0,Math.sin((t-7.45)/0.3*Math.PI*2)):0;
+    if(sl&&srr&&ar&&al){const su=new T.Vector3(0,1,0),p2=_g3325()?((t>7.3&&t<7.9)?0.06*Math.max(0,Math.sin((t-7.3)/0.6*Math.PI*3)):0):(t>7.45&&t<8.05)?0.025*Math.max(0,Math.sin((t-7.45)/0.3*Math.PI*2)):0;/* [giro 3325 · PO-3552, rosso __CPM_NO_G3325] due giudizi ciechi: «nessuna pacca visibile». Erano due colpi da 2,5 cm: ora tre da 6 cm, un quinto di secondo l'uno, prima che le mani scivolino via */
       /* la mano e' un palmo, non un polso: si sceglie dove posare il PALMO (sulla schiena dell'altro) e da che parte puntano le dita, il polso sta 8 cm prima */
       const DR=new T.Vector3().addScaledVector(dx,-0.7).addScaledVector(su,-0.6).normalize(),DL=new T.Vector3().addScaledVector(dx,0.8).addScaledVector(su,0.45).normalize();
       const PR=b.clone().lerp(sl,0.4).addScaledVector(n,_g3324()?0.125:0.105);PR.y=sl.y-0.11;/* giudizio cieco: la mano sopra la spalla «galleggia oltre la schiena» e il braccio e' troppo orizzontale: piu' bassa e appoggiata */const PL=b.clone().lerp(srr,0.15).addScaledVector(n,_g3324()?0.155:0.13);/* [giro 3324] spostati di lato, le mani vanno un po' piu' dietro per restare sulla schiena */PL.y=b.y-(_g3324()?0.16:0.13);
-      tR.copy(PR).addScaledVector(DR,-0.08).addScaledVector(n,0.02+p2);tL.copy(PL).addScaledVector(DL,-0.08).addScaledVector(n,0.02);
+      tR.copy(PR).addScaledVector(DR,-0.08).addScaledVector(n,0.02+p2);if(_g3325())tR.y+=0.5*p2;tL.copy(PL).addScaledVector(DL,-0.08).addScaledVector(n,0.02);
       /* sciogliersi: prima di lasciare le mani scivolano sui fianchi dell'altro verso di se' (non gli passano dentro), poi il peso cala */
       {const x=Math.max(0,Math.min(1,(t-7.9)/0.3)),r=x*x*(3-2*x);if(r>0){tR.addScaledVector(dx,0.10*r).addScaledVector(n,-0.16*r);tR.y-=0.10*r;tL.addScaledVector(dx,-0.10*r).addScaledVector(n,-0.16*r);tL.y-=0.02*r;}}
       const eR=sl.clone().addScaledVector(dx,0.07).addScaledVector(n,-0.02);eR.y+=0.03;pR=eR.sub(ar);
