@@ -760,12 +760,19 @@ function _aPassi3236(host,g,S,via){let att=null;const segna=document.createEleme
    attesa (la stessa del giro 2756, che pulsa anche a processore occupato) e la scena si costruisce subito dopo quel disegno. La scena e' la stessa, comincia un fotogramma dopo.
    Se si chiude prima, la costruzione non parte. diretto = le scene preparate di nascosto (il pullman a parti), dove non c'e' un tocco che aspetta.
    Rosso window.__CPM_NO_G3474, guardiano tocco-scena-3474, testimone __CPM_S3474 {dopo,subito,annullate}. */
+/* [giro 3739 · PO-3966, Antonio 29/12 «ora spingi sul gioco!»] IL MONTAGGIO DI UNA SCENA PUO' ESSERE UN GENERATORE. Preparata dietro un'altra schermata si costruisce a pezzi e la schermata davanti risponde; aperta subito
+   si costruisce d'un fiato, come prima. Il gala di fine stagione era un colpo solo da 1,5-1,9 s (CPU x4) con la Home davanti. Chi chiude la scena a meta' la finisce e la smonta intera: niente contesti grafici persi.
+   Rosso window.__CPM_NO_G3739. */
+function _monta3739(g,host,togli){let val=null,finita=false,chiusa=false;const G={next(){const r=g.next();if(r.done){finita=true;val=r.value;}return r;}};
+  if((typeof window!=='undefined'&&window.__CPM_NO_G3739)||!_g1521()||!_attesa3441(host)){_drena720(G);return {att:false,fine:val};}
+  _pezzi1521(G,()=>!chiusa,'monta-scena').then(()=>setTimeout(togli,0));
+  return {att:true,fine:()=>{chiusa=true;if(!finita)try{_drena720(G);}catch(_e){}if(typeof val==='function')val();}};}
 function _useScena3474(ref,monta,deps,diretto){React.useEffect(()=>{const W=window.__CPM_S3474||(window.__CPM_S3474={dopo:0,subito:0,annullate:0});
-  if(diretto||window.__CPM_NO_G3474){W.subito++;return monta();}
+  if(diretto||window.__CPM_NO_G3474){W.subito++;const r=monta();return r&&typeof r.next==='function'?_drena720(r):r;}
   let fine=null,fatto=false,via=null,a=0,b=0,c=0;const host=ref.current;
   try{if(host){const s=document.createElement('div');s.style.cssText='position:absolute;inset:0';host.appendChild(s);via=_schermo2756(s);host.removeChild(s);}}catch(_e){}
   const togli=()=>{_viaSchermo2756(via,true);via=null;};
-  const va=()=>{if(fatto)return;fatto=true;clearTimeout(b);clearTimeout(c);W.dopo++;try{fine=monta();}finally{setTimeout(togli,0);}};/* l'attesa della tela (giro 2756) e' gia' al suo posto quando questa va via */
+  const va=()=>{if(fatto)return;fatto=true;clearTimeout(b);clearTimeout(c);W.dopo++;let att=false;try{const r=monta();if(r&&typeof r.next==='function'){const P=_monta3739(r,host,togli);fine=P.fine;att=P.att;}else fine=r;}finally{if(!att)setTimeout(togli,0);}};/* l'attesa della tela (giro 2756) e' gia' al suo posto quando questa va via */
   a=requestAnimationFrame(()=>{b=setTimeout(va,0);});c=setTimeout(va,400);/* a schermo spento i fotogrammi non arrivano */
   return()=>{cancelAnimationFrame(a);clearTimeout(b);clearTimeout(c);togli();if(!fatto){fatto=true;W.annullate++;}if(typeof fine==='function')fine();};},deps);}
 /* [giro 3505 · PO-3732, Antonio 28/12 «Spingi tanto sull'ottimizzazione delle scene 3D perché il caricamento è molto lento»] la sala della conferenza prima della partita si monta di
@@ -9666,7 +9673,8 @@ function _g1175(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G117
    sotto i gradini, colonnina con base e capitello d'oro, due composizioni di fiori bianchi in vasi d'oro, pavimento a lastre lucide con le
    fughe, cornice della parete in metallo spazzolato. Costo: i pezzi nuovi a tinta unita sono UNA maglia coi colori nei vertici (Lambert) e
    le luci accese un'altra (Basic): tre chiamate in piu' in tutto (targa compresa). Rosso __CPM_NO_G1175. Testimone window.__CPM_GALA1175. */
-function _gala1175(o){const {T,scene,warm,floor,cor}=o;const W={pezzi:0,proiettori:0,fiori:0};
+function _gala1175(o){return _drena720(_gala1175g(o));}
+function* _gala1175g(o){const {T,scene,warm,floor,cor}=o;const W={pezzi:0,proiettori:0,fiori:0};
   let q=1174;const rn=()=>{q=(Math.imul(q,1664525)+1013904223)>>>0;return q/4294967296;};
   const tela=(w,h,f)=>{const c=document.createElement("canvas");c.width=w;c.height=h;f(c.getContext("2d"),w,h);const t=new T.CanvasTexture(c);t.anisotropy=1;return t;};
   const opachi=[],accesi=[];const C=new T.Color();
@@ -9682,6 +9690,7 @@ function _gala1175(o){const {T,scene,warm,floor,cor}=o;const W={pezzi:0,proietto
       const Mh=M4(x,yy,z0,0,ry,0).multiply(new T.Matrix4().makeRotationX(tilt));
       pz(new T.CylinderGeometry(0.1,0.13,0.34,10),0x16171b,null,Mh.clone());
       pz(new T.CircleGeometry(0.115,12),luce,accesi,Mh.clone().multiply(new T.Matrix4().makeTranslation(0,-0.172,0)).multiply(new T.Matrix4().makeRotationX(Math.PI/2)));W.proiettori++;}}
+  yield 1;
   /* il podio: strisce LED sotto i bordi e la targa della serata sul gradino basso */
   {const led=warm?0xffc860:0xcfe2ff;
     pz(new T.BoxGeometry(2.56,0.022,0.02),led,accesi,M4(0,0.315,-0.345));pz(new T.BoxGeometry(1.76,0.022,0.02),led,accesi,M4(0,0.665,-0.545));
@@ -9693,22 +9702,25 @@ function _gala1175(o){const {T,scene,warm,floor,cor}=o;const W={pezzi:0,proietto
     /* la colonnina: base e capitello d'oro, scanalature scure */
     pz(new T.CylinderGeometry(0.27,0.29,0.07,18),oro,null,M4(0,0.73,-1.2));pz(new T.CylinderGeometry(0.24,0.2,0.06,18),oro,null,M4(0,1.6,-1.2));
     for(let i=0;i<12;i++){const a=i/12*Math.PI*2;pz(new T.BoxGeometry(0.018,0.8,0.02),0x1b1f2c,null,M4(Math.cos(a)*0.178,1.15,-1.2+Math.sin(a)*0.178,0,-a,0));}}
+  yield 1;
   /* i fiori: due vasi d'oro ai lati del podio, con un mazzo di fiori bianchi e crema tra le foglie */
   for(const sx of [-1,1]){const x=sx*1.12,z=-0.14;
     const v=new T.LatheGeometry([[0.0,0],[0.1,0],[0.12,0.04],[0.085,0.2],[0.1,0.36],[0.13,0.42],[0.0,0.42]].map(([r,y])=>new T.Vector2(r,y)),16);if(!_g1757())pz(v,warm?0x6b531a:0x7a8698,null,M4(x,0,z));
     /* foglie allungate che escono dal vaso, poi rose: una corolla (sfera morbida) con un giro di petali aperti */
     for(let i=0;i<14;i++){const a=rn()*Math.PI*2,g=new T.SphereGeometry(0.05,6,4);g.scale(0.45,1.7,0.18);
       pz(g,rn()<0.5?0x24461f:0x33602c,null,M4(x+Math.cos(a)*0.09,0.5+rn()*0.12,z+Math.sin(a)*0.07,Math.sin(a)*0.9,a,Math.cos(a)*0.9));}
-    for(let i=0;i<13;i++){const a=rn()*Math.PI*2,r=Math.sqrt(rn())*0.17,y=0.56+(0.17-r)*0.9+rn()*0.04,cx=x+Math.cos(a)*r,cz=z+Math.sin(a)*r*0.85,c=rn()<0.65?0xf4f0e8:0xead2c4,s=0.03+rn()*0.012;
+    yield 1;for(let i=0;i<13;i++){const a=rn()*Math.PI*2,r=Math.sqrt(rn())*0.17,y=0.56+(0.17-r)*0.9+rn()*0.04,cx=x+Math.cos(a)*r,cz=z+Math.sin(a)*r*0.85,c=rn()<0.65?0xf4f0e8:0xead2c4,s=0.03+rn()*0.012;
       const tl=Math.atan2(r,0.25);const Mf=M4(cx,y,cz,0,-a,0).multiply(new T.Matrix4().makeRotationZ(-tl));
       pz(new T.SphereGeometry(s,8,6),c,null,Mf.clone().multiply(new T.Matrix4().makeTranslation(0,s*0.3,0)));
       for(let k=0;k<5;k++){const pg=new T.SphereGeometry(s*0.9,6,4);pg.scale(1,0.35,0.7);pz(pg,c,null,Mf.clone().multiply(new T.Matrix4().makeRotationY(k*1.2566)).multiply(new T.Matrix4().makeTranslation(s*0.8,0,0)).multiply(new T.Matrix4().makeRotationZ(0.45)));}
       W.fiori++;}}
+  yield 1;
   /* il pavimento del palco: lastre lucide con le fughe */
   if(floor){const t=tela(512,512,(g,w,h)=>{g.fillStyle='#1b1d27';g.fillRect(0,0,w,h);for(let i=0;i<16;i++)for(let j=0;j<16;j++){const v=Math.floor(rn()*10);g.fillStyle='rgba('+(255)+','+(255)+','+(255)+','+(0.01+v*0.004)+')';g.fillRect(i*32,j*32,32,32);}
       g.fillStyle='rgba(0,0,0,0.38)';for(let i=0;i<=16;i++){g.fillRect(i*32-1,0,2,h);g.fillRect(0,i*32-1,w,2);}
       for(let i=0;i<2500;i++){g.fillStyle='rgba(255,255,255,'+(rn()*0.04)+')';g.fillRect(rn()*w,rn()*h,1,1);}});
     const m=floor.material;if(m&&!Array.isArray(m)){m.color.set(0xffffff);m.map=t;m.needsUpdate=true;}}
+  yield 1;
   /* la cornice della parete LED: metallo spazzolato invece della lastra color sabbia */
   if(cor){const t=tela(64,256,(g,w,h)=>{const s=g.createLinearGradient(0,0,w,0);s.addColorStop(0,warm?'#4a3608':'#2a3448');s.addColorStop(0.5,warm?'#8c6a1c':'#5a6a86');s.addColorStop(1,warm?'#4a3608':'#2a3448');g.fillStyle=s;g.fillRect(0,0,w,h);
       for(let i=0;i<400;i++){g.fillStyle='rgba(255,255,255,'+(rn()*0.06)+')';g.fillRect(0,rn()*h,w,1);}});cor.material.color.set(0xffffff);cor.material.map=t;cor.material.needsUpdate=true;}
@@ -9717,7 +9729,7 @@ function _gala1175(o){const {T,scene,warm,floor,cor}=o;const W={pezzi:0,proietto
       for(let i=0;i<p.count;i++){P.push(p.getX(i),p.getY(i),p.getZ(i));N.push(n.getX(i),n.getY(i),n.getZ(i));Cc.push(C.r,C.g,C.b);}if(g!==g0)g.dispose();g0.dispose();});
     const G=new T.BufferGeometry();G.setAttribute('position',new T.Float32BufferAttribute(P,3));G.setAttribute('normal',new T.Float32BufferAttribute(N,3));G.setAttribute('color',new T.Float32BufferAttribute(Cc,3));
     const m=new T.Mesh(G,basic?new T.MeshBasicMaterial({vertexColors:true,toneMapped:false,side:T.DoubleSide}):new T.MeshLambertMaterial({vertexColors:true}));m.frustumCulled=false;scene.add(m);};
-  unisci(opachi,false);unisci(accesi,true);
+  yield 1;unisci(opachi,false);yield 1;unisci(accesi,true);
   try{window.__CPM_GALA1175=W;}catch(_e){}
   return W;}
 function _g1757(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1757);}catch(_e){return true;}}
@@ -9725,12 +9737,14 @@ function _g1757(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G175
    sfarfallava, coni di luce col bordo netto, moquette a puntini in fila, vasi color oliva, busta bianca vuota. Ora: sipario di velluto a pieghe con mantovana,
    fondale con alloro e scritta senza righe, fasci sfumati ai bordi con la pozza di luce a terra, moquette damascata col bordo d'oro, vasi e anello di metallo che
    riflette, lampadine alla ribalta, busta con lembo e ceralacca, coriandoli di carta. Rosso __CPM_NO_G1757, testimone __CPM_GALA1757, guardiano gala-1757. */
-function _gala1757(o){const {T,scene,warm,cones,colMs,carpet,wall,ring,floor,conf,busta}=o;const W={};
+function _gala1757(o){return _drena720(_gala1757g(o));}
+function* _gala1757g(o){const {T,scene,warm,cones,colMs,carpet,wall,ring,floor,conf,busta}=o;const W={};
   let q=1757;const rn=()=>{q=(Math.imul(q,1664525)+1013904223)>>>0;return q/4294967296;};
   const tela=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=2;return t;};
   const via=m=>{if(m.map){m.map.dispose();m.map=null;}};
   const oroC=warm?'#e9bd55':'#dfe8fb',oroS=warm?'#8f661a':'#7c8caa';
   const env=riflessi1750('sala',true),oroM=metallo1750({env,colore:warm?0xe0a63a:0xc9d2e2,forza:0.9});
+  yield 1;
   /* fondale: notte viola, raggi morbidi, corona d'alloro attorno al trofeo, scritta in alto */
   if(wall){via(wall.material);wall.material.map=tela(768,692,(g,w,h)=>{const bg=g.createLinearGradient(0,0,0,h);bg.addColorStop(0,'#0a0f2a');bg.addColorStop(0.55,warm?'#2b1c52':'#17295c');bg.addColorStop(1,'#120b22');g.fillStyle=bg;g.fillRect(0,0,w,h);const cx=w/2,cy=h*0.70;
       g.globalCompositeOperation='lighter';for(let i=0;i<26;i++){const a=i/26*Math.PI*2+0.06,la=0.045+rn()*0.05;const gr=g.createRadialGradient(cx,cy,30,cx,cy,520);gr.addColorStop(0,warm?'rgba(255,196,92,0.30)':'rgba(180,205,255,0.28)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;
@@ -9743,39 +9757,48 @@ function _gala1757(o){const {T,scene,warm,cones,colMs,carpet,wall,ring,floor,con
       g.textAlign='center';g.textBaseline='middle';g.font="700 62px Georgia, 'Times New Roman', serif";const tx='NOTTE DEI PREMI',tg=g.createLinearGradient(0,64,0,124);tg.addColorStop(0,'#fff6df');tg.addColorStop(0.5,oroC);tg.addColorStop(1,oroS);g.shadowColor='rgba(255,190,80,0.55)';g.shadowBlur=18;g.fillStyle=tg;g.fillText(tx,w/2,96);g.shadowBlur=0;
       g.fillRect(w/2-215,146,150,2);g.fillRect(w/2+65,146,150,2);for(let i=-1;i<2;i++){g.beginPath();for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,R=(k%2?4.6:11)*(i?0.8:1);g.lineTo(w/2+i*30+Math.cos(a)*R,147+Math.sin(a)*R);}g.fill();}});
     wall.material.needsUpdate=true;W.fondale=1;}
+  yield 1;
   /* sipario: due teli a pieghe ai lati e la mantovana a festoni in alto; la luce scende dall'alto e si perde in basso */
   {const P=[],C=[],I=[],a=new T.Color(),scuro=new T.Color(warm?0x2a040c:0x0c1330),chiaro=new T.Color(warm?0xb8263c:0x3a56a8);
     const telo=(x0,x1,z,nx,ny,fy,fase)=>{const b=P.length/3;for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++){const u=i/nx,v=j/ny,x=x0+(x1-x0)*u,f=x*7.2+Math.sin(x*1.7+fase)*1.3,[yy,k]=fy(u,v);const pz=Math.sin(f)+0.35*Math.sin(f*2.3+1);
           P.push(x+Math.cos(f)*0.05,yy,z+pz*0.16*k);const lu=Math.max(0,Math.min(1,0.16+0.5*(pz*0.5+0.5)*(0.55+0.45*Math.cos(f+0.8))+0.1*(rn()-0.5)))*(0.42+0.58*v);a.copy(scuro).lerp(chiaro,lu*1.25);C.push(a.r,a.g,a.b);}
         for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const n=b+j*(nx+1)+i;I.push(n,n+1,n+nx+2,n,n+nx+2,n+nx+1);}};
-    telo(-10,-3.32,-6.55,150,8,(u,v)=>[-0.05+v*10.6,1],0);telo(3.32,10,-6.55,150,8,(u,v)=>[-0.05+v*10.6,1],2);
+    telo(-10,-3.32,-6.55,150,8,(u,v)=>[-0.05+v*10.6,1],0);telo(3.32,10,-6.55,150,8,(u,v)=>[-0.05+v*10.6,1],2);yield 1;
     telo(-3.5,3.5,-6.45,120,5,(u,v)=>{const s=Math.abs(Math.sin(u*Math.PI*4));return [10.6-(1-v)*(4.95+0.42*s),0.75];},1);
     const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('color',new T.Float32BufferAttribute(C,3));g.setIndex(I);const m=new T.Mesh(g,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,fog:false}));m.name='sipario1757';scene.add(m);
     const fr=[];for(let i=0;i<=96;i++){const u=i/96;fr.push(new T.Vector3(-3.5+7*u,10.6-(4.95+0.42*Math.abs(Math.sin(u*Math.PI*4))),-6.3));}const f=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(fr),120,0.045,5),oroM);scene.add(f);W.sipario=1;W.spenti=0;scene.children.forEach(c=>{if(c.name==='lastra1757'||(c.isPoints&&c.geometry.attributes.position.count===90)){c.visible=false;W.spenti++;}});/* coperti dal sipario: disegnarli costava senza vedersi */}
+  yield 1;
   /* colonne di luce: barre a LED al posto del legno chiaro */
   {const t=tela(16,256,(g,w,h)=>{g.fillStyle='#050508';g.fillRect(0,0,w,h);const s=g.createLinearGradient(0,0,w,0);s.addColorStop(0.2,'#000');s.addColorStop(0.42,'#fff');s.addColorStop(0.58,'#fff');s.addColorStop(0.8,'#000');g.fillStyle=s;g.fillRect(0,0,w,h);g.fillStyle='#050508';for(let y=30;y<h;y+=32)g.fillRect(0,y,w,3);});colMs.forEach(m=>{m.color.set(0x07080c);m.metalness=0;m.roughness=0.9;m.emissiveMap=t;m.emissive.multiplyScalar(2.2);m.needsUpdate=true;});}
+  yield 1;
   /* moquette damascata col bordo d'oro (prima: grana con un sorteggio che si ripeteva = puntini in fila) */
-  if(carpet){via(carpet.material);carpet.material.map=tela(768,768,g=>{const w=1024;g.scale(0.75,0.75);const c=w/2;const bg=g.createRadialGradient(c,c,40,c,c,c);bg.addColorStop(0,warm?'#74152a':'#1c2f66');bg.addColorStop(0.75,warm?'#560e1f':'#142350');bg.addColorStop(1,warm?'#3a0813':'#0c1636');g.fillStyle=bg;g.fillRect(0,0,w,w);
+  if(carpet){via(carpet.material);let g;const tm=tela(768,768,x=>{g=x;});/* [giro 3739] la stessa pittura, a pezzi */{const w=1024;g.scale(0.75,0.75);const c=w/2;const bg=g.createRadialGradient(c,c,40,c,c,c);bg.addColorStop(0,warm?'#74152a':'#1c2f66');bg.addColorStop(0.75,warm?'#560e1f':'#142350');bg.addColorStop(1,warm?'#3a0813':'#0c1636');g.fillStyle=bg;g.fillRect(0,0,w,w);
       const pet=(x,y,s,al)=>{g.save();g.translate(x,y);g.strokeStyle=g.fillStyle=warm?`rgba(255,150,140,${al})`:`rgba(170,195,255,${al})`;g.lineWidth=2;for(let k=0;k<8;k++){g.rotate(Math.PI/4);g.beginPath();g.moveTo(0,-s*0.14);g.bezierCurveTo(s*0.24,-s*0.42,s*0.12,-s*0.72,0,-s*0.92);g.bezierCurveTo(-s*0.12,-s*0.72,-s*0.24,-s*0.42,0,-s*0.14);k%2?g.stroke():g.fill();}g.beginPath();g.arc(0,0,s*0.1,0,7);g.fill();g.restore();};
-      for(let j=0;j<=16;j++)for(let i=0;i<=16;i++)pet(i*64+(j%2?32:0),j*64,30,0.10);
+      for(let j=0;j<=16;j++){for(let i=0;i<=16;i++)pet(i*64+(j%2?32:0),j*64,30,0.10);if(j%4===3)yield 1;}
       const an=(r,l,col)=>{g.strokeStyle=col;g.lineWidth=l;g.beginPath();g.arc(c,c,r,0,7);g.stroke();};an(c-34,46,'rgba(18,3,8,0.55)');an(c-60,5,oroS);an(c-10,7,oroS);for(let i=0;i<72;i++){const a=i/72*Math.PI*2;g.save();g.translate(c+Math.cos(a)*(c-35),c+Math.sin(a)*(c-35));g.rotate(a);g.fillStyle=oroS;g.beginPath();g.moveTo(-13,0);g.quadraticCurveTo(0,-9,13,0);g.quadraticCurveTo(0,9,-13,0);g.fill();g.restore();}
-      const im=g.getImageData(0,0,768,768),d=im.data;for(let i=0;i<d.length;i+=4){const k=0.88+Math.random()*0.24;d[i]*=k;d[i+1]*=k;d[i+2]*=k;}g.putImageData(im,0,0);});carpet.material.color.setRGB(0.78,0.45,0.48);carpet.material.needsUpdate=true;W.moquette=1;}
+      yield 1;const im=g.getImageData(0,0,768,768),d=im.data;yield 1;for(let i=0;i<d.length;i+=4){const k=0.88+Math.random()*0.24;d[i]*=k;d[i+1]*=k;d[i+2]*=k;}g.putImageData(im,0,0);}yield 1;tm.needsUpdate=true;carpet.material.map=tm;carpet.material.color.setRGB(0.78,0.45,0.48);carpet.material.needsUpdate=true;W.moquette=1;}
+  yield 1;
   /* anello di metallo e lampadine alla ribalta */
   if(ring){ring.material.dispose();ring.material=oroM;}
   {const N=44,m=new T.InstancedMesh(new T.SphereGeometry(0.035,8,6),new T.MeshBasicMaterial({color:new T.Color(warm?0xffdf9c:0xe6eeff).multiplyScalar(1.6)}),N),M=new T.Matrix4();for(let i=0;i<N;i++){const a=i/N*Math.PI*2;M.makeTranslation(Math.cos(a)*4.82,0.05,Math.sin(a)*4.82);m.setMatrixAt(i,M);}m.frustumCulled=false;scene.add(m);W.lampadine=N;}
+  yield 1;
   /* il pavimento oltre l'anello: lacca nera a doghe con la luce che vi si specchia, al posto delle mattonelle da un metro sfocate */
   if(floor&&floor.material&&!Array.isArray(floor.material)){const m=floor.material;via(m);m.map=tela(768,768,g=>{const w=1024,h=1024;g.scale(0.75,0.75);g.fillStyle='#15161d';g.fillRect(0,0,w,h);for(let i=0;i<64;i++){const y=i*16;let x=-rn()*180;while(x<w){const l=150+rn()*120,v=18+rn()*13;g.fillStyle=`rgb(${v|0},${(v*1.02)|0},${(v*1.22)|0})`;g.fillRect(x,y,l-1.5,14.5);x+=l;}}
       const c=w/2;for(let i=0;i<60;i++){const a=rn()*6.283,x=c+Math.cos(a)*400,y=c+Math.sin(a)*400,rr=40+rn()*50,b=g.createRadialGradient(x,y,0,x,y,rr);b.addColorStop(0,warm?'rgba(255,205,130,0.13)':'rgba(190,210,255,0.13)');b.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=b;g.fillRect(x-rr,y-rr,rr*2,rr*2);}});m.map.anisotropy=1;m.color.set(0xffffff);m.needsUpdate=true;}
+  yield 1;
   /* vasi: tornitura vera in metallo */
   {const g=new T.LatheGeometry([[0,0],[0.115,0],[0.125,0.02],[0.105,0.045],[0.06,0.075],[0.055,0.095],[0.09,0.13],[0.132,0.2],[0.14,0.26],[0.122,0.32],[0.078,0.37],[0.07,0.39],[0.095,0.41],[0.125,0.43],[0.125,0.44],[0.09,0.425],[0,0.4]].map(([r,y])=>new T.Vector2(r,y)),28);for(const sx of [-1,1]){const m=new T.Mesh(g,oroM);m.position.set(sx*1.12,0,-0.14);scene.add(m);}W.vasi=2;}
+  yield 1;
   /* fasci: sfumati verso i bordi e verso terra; a terra la pozza di luce che li segue */
   {const pt=tela(128,128,(g,w)=>{const b=g.createRadialGradient(64,64,2,64,64,64);b.addColorStop(0,'rgba(255,255,255,0.95)');b.addColorStop(0.55,'rgba(255,255,255,0.45)');b.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=b;g.fillRect(0,0,w,w);});
     cones.forEach(c=>{const v=c.material,col=v.color.clone();const m=new T.ShaderMaterial({uniforms:{c:{value:col},o:{value:0.1}},transparent:true,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide,vertexShader:'varying vec3 vN,vV;varying float vH;void main(){vH=uv.y;vec4 p=modelViewMatrix*vec4(position,1.);vN=normalMatrix*normal;vV=-p.xyz;gl_Position=projectionMatrix*p;}',
         fragmentShader:'uniform vec3 c;uniform float o;varying vec3 vN,vV;varying float vH;void main(){float f=abs(dot(normalize(vN),normalize(vV)));gl_FragColor=vec4(c,o*1.9*pow(f,2.2)*smoothstep(0.,.45,vH)*(.5+vH));}'});m.opacity=v.opacity;c.material=m;v.dispose();
       const pz=new T.Mesh(new T.CircleGeometry(1.5,24),new T.MeshBasicMaterial({map:pt,color:col,transparent:true,opacity:0.2,depthWrite:false,blending:T.AdditiveBlending}));pz.rotation.x=-Math.PI/2;pz.position.set(c.position.x,0.02,c.position.z);scene.add(pz);
       c.onBeforeRender=()=>{m.uniforms.o.value=m.opacity;pz.position.x=c.position.x+3.75*Math.sin(c.rotation.z);pz.material.opacity=m.opacity*1.7;};});W.fasci=cones.length;}
+  yield 1;
   /* coriandoli: rettangolini di carta girati, non quadrati */
   if(conf){conf.forEach((ps,i)=>{ps.material.map=tela(32,32,g=>{g.translate(16,16);g.rotate(0.5+i*0.9);g.fillStyle='#fff';g.fillRect(-13,-6,26,12);g.fillStyle='rgba(0,0,0,0.22)';g.fillRect(-13,1,26,5);});ps.material.alphaTest=0.3;ps.material.size=0.15;ps.material.needsUpdate=true;});}
+  yield 1;
   /* busta: carta avorio, filo d'oro, lembo a punta con la ceralacca */
   if(busta){const {corpo,lembo}=busta;const m=corpo.material.clone();m.map=tela(256,166,(g,w,h)=>{g.fillStyle='#fbf6e8';g.fillRect(0,0,w,h);g.strokeStyle='#b98a2e';g.lineWidth=5;g.strokeRect(8,8,w-16,h-16);g.strokeStyle='rgba(120,100,60,0.45)';g.lineWidth=2;g.beginPath();g.moveTo(0,h);g.lineTo(w*0.46,h*0.52);g.moveTo(w,h);g.lineTo(w*0.54,h*0.52);g.stroke();});m.color.set(0xffffff);corpo.material=m;
     const s=new T.Shape();s.moveTo(-0.1,0);s.lineTo(0.1,0);s.lineTo(0.008,-0.082);s.quadraticCurveTo(0,-0.088,-0.008,-0.082);s.closePath();lembo.geometry.dispose();lembo.geometry=new T.ShapeGeometry(s);
@@ -9789,7 +9812,7 @@ const _g3102=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3102);
 function GalaStage3D({beat,heroWins,avatarId=0,seed=7,act=0,senzaCorpi=false}){
   const ref=React.useRef(null);const st=React.useRef({beat:0,heroWins:false,act:0});
   st.current.beat=beat;st.current.heroWins=!!heroWins;st.current.act=act|0;/* [7.144.0] atto corrente → alternanza presentatori */
-  _useScena3474(ref,()=>{
+  _useScena3474(ref,function*(){/* [giro 3739] cede fra un pezzo e l'altro del palco */
     const host=ref.current;if(!host)return;
     if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     let renderer;try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(_e){return;}
@@ -9834,7 +9857,7 @@ function GalaStage3D({beat,heroWins,avatarId=0,seed=7,act=0,senzaCorpi=false}){
       else for(let i=0;i<420;i++){ns=(ns*1664525+1013904223)>>>0;const xx=ns%128;ns=(ns*1664525+1013904223)>>>0;const yy=ns%128;cx2.fillStyle='rgba(0,0,0,0.18)';cx2.fillRect(xx,yy,2,2);}
       const ct=new THREE.CanvasTexture(cc);ct.wrapS=ct.wrapT=THREE.RepeatWrapping;ct.repeat.set(_v1029?1:3,_v1029?1:3);
       const carpet=new THREE.Mesh(new THREE.CircleGeometry(4.6,40),new THREE.MeshStandardMaterial({map:ct,roughness:0.95}));carpet.rotation.x=-Math.PI/2;carpet.position.y=0.005;scene.add(carpet);scene.userData._moq1757=carpet;}
-    const ring=new THREE.Mesh(new THREE.TorusGeometry(4.62,0.04,10,72),new THREE.MeshBasicMaterial({color:warmTheme?0xd4a017:0xbcd2ff}));ring.rotation.x=Math.PI/2;ring.position.y=0.03;scene.add(ring);
+    yield 1;const ring=new THREE.Mesh(new THREE.TorusGeometry(4.62,0.04,10,72),new THREE.MeshBasicMaterial({color:warmTheme?0xd4a017:0xbcd2ff}));ring.rotation.x=Math.PI/2;ring.position.y=0.03;scene.add(ring);
     const back=new THREE.Mesh(new THREE.PlaneGeometry(34,15),new THREE.MeshBasicMaterial({color:0x0a0d16}));back.position.set(0,6,-8);scene.add(back);
     for(let i=0;i<5;i++){const pn=new THREE.Mesh(new THREE.PlaneGeometry(3.3,9),new THREE.MeshStandardMaterial({color:0x111524,roughness:0.4,metalness:0.4}));pn.position.set(-6.6+i*3.3,4.6,-7.4+((i%2)?0.5:0));pn.name='lastra1757';scene.add(pn);}
     {const g=new THREE.BufferGeometry();const n=90;const arr=new Float32Array(n*3);for(let i=0;i<n;i++){arr[i*3]=((i*97)%320)/10-16;arr[i*3+1]=1.5+((i*61)%120)/10;arr[i*3+2]=-7.3;}g.setAttribute('position',new THREE.BufferAttribute(arr,3));scene.add(new THREE.Points(g,new THREE.PointsMaterial({color:warmTheme?0xd4a017:0xbcd2ff,size:0.05,transparent:true,opacity:0.7})));}
@@ -9852,7 +9875,7 @@ function GalaStage3D({beat,heroWins,avatarId=0,seed=7,act=0,senzaCorpi=false}){
     const p1=new THREE.Mesh(new THREE.BoxGeometry(2.6,0.35,1.7),podMat);p1.position.set(0,0.175,-1.2);scene.add(p1);
     const p2=new THREE.Mesh(new THREE.BoxGeometry(1.8,0.35,1.3),podMat);p2.position.set(0,0.52,-1.2);scene.add(p2);
     const _ombG=_ombre1029(scene,[floor,p1,p2]);/* [giro 1029 PO-1219] ombre di contatto dei corpi */
-    if(_g1029g()){/* [giro 1029 PO-1219] palco del gala piu' curato: filo d'oro sugli spigoli del podio e parete LED dietro al trofeo (rosso __CPM_NO_G1029G) */
+    yield 1;if(_g1029g()){/* [giro 1029 PO-1219] palco del gala piu' curato: filo d'oro sugli spigoli del podio e parete LED dietro al trofeo (rosso __CPM_NO_G1029G) */
       const fil=new THREE.MeshBasicMaterial({color:warmTheme?0xe8b428:0xcfe0ff});
       [[2.6,0.35,1.7,0.175],[1.8,0.35,1.3,0.52]].forEach(([w,h,d,y])=>{const yt=y+h/2;
         [[w,0.025,0.025,0,yt,d/2],[w,0.025,0.025,0,yt,-d/2],[0.025,0.025,d,w/2,yt,0],[0.025,0.025,d,-w/2,yt,0]].forEach(q=>{const m=new THREE.Mesh(new THREE.BoxGeometry(q[0],q[1],q[2]),fil);m.position.set(q[3],q[4],-1.2+q[5]);scene.add(m);});});
@@ -9864,7 +9887,7 @@ function GalaStage3D({beat,heroWins,avatarId=0,seed=7,act=0,senzaCorpi=false}){
       lg.globalCompositeOperation='source-over';lg.fillStyle='rgba(0,0,0,0.22)';for(let x=0;x<512;x+=4)lg.fillRect(x,0,1,256);for(let y=0;y<256;y+=4)lg.fillRect(0,y,512,1);
       const wt=new THREE.CanvasTexture(lw);const wall=new THREE.Mesh(new THREE.PlaneGeometry(6.0,5.4),new THREE.MeshBasicMaterial({map:wt,toneMapped:false,fog:false}));wall.position.set(0,3.0,-6.8);scene.add(wall);scene.userData._wall1757=wall;try{window.__CPM_GALA1029={parete:1,fili:8};}catch(_e){}
       const cor=new THREE.Mesh(new THREE.PlaneGeometry(6.2,5.6),new THREE.MeshBasicMaterial({color:warmTheme?0x6a5010:0x34405a}));cor.position.set(0,3.0,-6.82);scene.add(cor);scene.userData._cor1175=cor;}
-    const col=new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.2,0.9,14),new THREE.MeshStandardMaterial({color:0x2e3448,roughness:0.28,metalness:0.55}));col.position.set(0,1.15,-1.2);scene.add(col);
+    yield 1;const col=new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.2,0.9,14),new THREE.MeshStandardMaterial({color:0x2e3448,roughness:0.28,metalness:0.55}));col.position.set(0,1.15,-1.2);scene.add(col);
     const gold=new THREE.MeshStandardMaterial({color:0xe8b428,emissive:0x6a4d0a,emissiveIntensity:0.35,roughness:0.16,metalness:1.0});
     const trophy=new THREE.Group();
     const tb=new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.2,0.09,14),gold);trophy.add(tb);
@@ -9872,10 +9895,10 @@ function GalaStage3D({beat,heroWins,avatarId=0,seed=7,act=0,senzaCorpi=false}){
     const ts=new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.07,0.3,10),gold);ts.position.y=0.19;trophy.add(ts);
     const tc=new THREE.Mesh(new THREE.SphereGeometry(0.19,16,12,0,Math.PI*2,0,Math.PI*0.62),gold);tc.scale.y=1.25;tc.position.y=0.46;trophy.add(tc);
     [[-1],[1]].forEach(sx=>{const h=new THREE.Mesh(new THREE.TorusGeometry(0.1,0.022,8,18,Math.PI*1.25),gold);h.position.set(sx[0]*0.2,0.5,0);h.rotation.z=sx[0]*-0.5;trophy.add(h);});
-    try{const _e1750=riflessi1750('sala',true);if(_e1750){const vecchi=trophy.children.slice();const c=coppa1750({tipo:'cup',mat:metallo1750({env:_e1750,colore:warmTheme?0xf2b233:0xf0b840,forza:FORZA1750.gala}),env:_e1750,srgb:true});c.scale.setScalar(0.68);c.position.y=-0.153;trophy.add(c);sagoma1750(vecchi);
+    yield 1;try{const _e1750=riflessi1750('sala',true);yield 1;if(_e1750){const vecchi=trophy.children.slice();const c=coppa1750({tipo:'cup',mat:metallo1750({env:_e1750,colore:warmTheme?0xf2b233:0xf0b840,forza:FORZA1750.gala}),env:_e1750,srgb:true});c.scale.setScalar(0.68);c.position.y=-0.153;trophy.add(c);sagoma1750(vecchi);
       gold.envMap=_e1750;gold.envMapIntensity=0.8;}}catch(_e){try{console.warn('[CPM-1750]',_e&&_e.message);}catch(_ee){}}/* [giro 1750] */
-    trophy.position.set(0,1.62,-1.2);scene.add(trophy);
-    if(_g1175()){try{_gala1175({T:THREE,scene,warm:warmTheme,floor,cor:scene.userData._cor1175||null});}catch(_e){try{console.warn('[CPM-1175]',_e&&_e.message);}catch(_ee){}}}
+    trophy.position.set(0,1.62,-1.2);scene.add(trophy);yield 1;
+    if(_g1175()){try{yield* _gala1175g({T:THREE,scene,warm:warmTheme,floor,cor:scene.userData._cor1175||null});}catch(_e){try{console.warn('[CPM-1175]',_e&&_e.message);}catch(_ee){}}}
     // ── PUBBLICO in silhouette (3 file oltre il bordo palco) + fotografi con flash ──
     /* [24/09 POC — commento PO sull'anteprima «togli gli spettatori 3D, migliora la scena»] le 27 sagome del pubblico davanti
        al palco non si costruiscono piu' (restano i flash dei fotografi). Rosso __CPM_NO_GALA23. */
@@ -9890,7 +9913,7 @@ function GalaStage3D({beat,heroWins,avatarId=0,seed=7,act=0,senzaCorpi=false}){
     let _flTx137=null;if(!(typeof window!=='undefined'&&window.__CPM_NO_FLASH137)){try{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');
       const r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(0.25,'rgba(255,250,235,0.85)');r.addColorStop(1,'rgba(255,240,210,0)');g.fillStyle=r;g.fillRect(0,0,64,64);_flTx137=new THREE.CanvasTexture(c);}catch(_e){}}
     if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST){try{window.__CPM_FLASH137={tondo:!!_flTx137};}catch(_e){}}
-    const flashes=[];for(let i=0;i<7;i++){const sp=new THREE.Sprite(new THREE.SpriteMaterial(_flTx137?{map:_flTx137,color:0xffffff,transparent:true,opacity:0,depthWrite:false}:{color:0xffffff,transparent:true,opacity:0}));
+    yield 1;const flashes=[];for(let i=0;i<7;i++){const sp=new THREE.Sprite(new THREE.SpriteMaterial(_flTx137?{map:_flTx137,color:0xffffff,transparent:true,opacity:0,depthWrite:false}:{color:0xffffff,transparent:true,opacity:0}));
       sp.position.set(-4.6+i*1.5,1.35+((i*37)%3)*0.35,4.5+((i*53)%2)*0.8);sp.scale.setScalar(0.38);scene.add(sp);flashes.push({sp,t:-1});}
     const flashLight=new THREE.PointLight(0xffffff,0,12);flashLight.position.set(0,2.6,3.4);scene.add(flashLight);
     // ── fallback PROCEDURALE elegante (mai scena vuota, mai tenuta sportiva) ──
@@ -9925,7 +9948,7 @@ function GalaStage3D({beat,heroWins,avatarId=0,seed=7,act=0,senzaCorpi=false}){
     envFlap.position.set(0,0.065,0.008);envFlap.geometry.translate(0,-0.0425,0);env.add(envFlap);
     const envCard=new THREE.Mesh(new THREE.PlaneGeometry(0.165,0.105),new THREE.MeshStandardMaterial({color:warmTheme?0xd4a017:0xbcd2ff,emissive:warmTheme?0x8a6a10:0x5a70a0,emissiveIntensity:0.4,side:THREE.DoubleSide}));
     envCard.position.set(0,0.01,-0.012);env.add(envCard);
-    env.position.set(0.78,1.28,-0.72);env.rotation.y=-0.5;scene.add(env);env.visible=false;if(_g1757()){try{_gala1757({T:THREE,scene,warm:warmTheme,cones,colMs,carpet:scene.userData._moq1757,wall:scene.userData._wall1757,ring,floor,conf:confSys,busta:{corpo:envBody,lembo:envFlap}});}catch(_e){try{console.warn('gala1757',_e);}catch(_e2){}}}/* [7.85.0 opzione 2] busta nascosta: era pensata in mano al presentatore → senza persone floaterebbe orfana; la cerimonia resta trofeo + podio + faretti + coriandoli + pubblico in silhouette */
+    env.position.set(0.78,1.28,-0.72);env.rotation.y=-0.5;scene.add(env);env.visible=false;if(_g1757()){try{yield 1;yield* _gala1757g({T:THREE,scene,warm:warmTheme,cones,colMs,carpet:scene.userData._moq1757,wall:scene.userData._wall1757,ring,floor,conf:confSys,busta:{corpo:envBody,lembo:envFlap}});}catch(_e){try{console.warn('gala1757',_e);}catch(_e2){}}}/* [7.85.0 opzione 2] busta nascosta: era pensata in mano al presentatore → senza persone floaterebbe orfana; la cerimonia resta trofeo + podio + faretti + coriandoli + pubblico in silhouette */
     // ── avatar CH38: PRESENTATORE elegante + (al reveal) VINCITORE = avatar carriera ──
     const _glbRootsG=[];const _mixersG=[];const _tint948=[],_vivoG={morto:false};let luce3102=null,coda3226=Promise.resolve();/* [giro 3102] i presentatori che entrano in luce */let presM=null,presF=null,heroAv=null,_heroLift=null,_heroLiftOn=false;
     const _gv=new THREE.Vector3(),_gv2=new THREE.Vector3();
@@ -10186,7 +10209,7 @@ function GalaStage3D({beat,heroWins,avatarId=0,seed=7,act=0,senzaCorpi=false}){
       if(_ombG)_ombG.agg(_glbRootsG);
       _antiZ1241(scene,'gala',renderer);if(n3464){_prepara3464(renderer,scene,cam,st3464,W3466.pronti);return;}renderer.render(scene,cam);W3466.fot++;misuraCorpi212('gala',scene,cam);if(typeof window!=='undefined'&&window.__CPM_G240W)misuraPelle240('gala',renderer,scene,cam);/* [giro 212] testimone dei corpi, solo con __CPM_G212W */
     };
-    loop();
+    yield 1;loop();/* il primo disegno compila i programmi: da solo */
     const onRs=()=>{try{renderer.setSize(W(),H());cam.aspect=W()/H();cam.updateProjectionMatrix();_fov137();}catch(_e){}};
     window.addEventListener('resize',onRs);
     return ()=>{cancelAnimationFrame(raf);window.removeEventListener('resize',onRs);_vivoG.morto=true;_tint948.forEach(x=>{try{x.dispose();}catch(_e){}});

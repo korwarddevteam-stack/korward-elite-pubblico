@@ -2,7 +2,7 @@
 /* [giro 3736 · PO-3963, Antonio 29/12 «ora spingi sul gioco!»] LO SPOGLIATOIO DELLA FESTA SI PREPARA DIETRO LA HOME A PEZZI CORTI, E LA SCENA RESTA LA STESSA.
    Carriera vera, processore CPU volte piu' lento, scudetto vinto: la festa si prepara da sola dietro la Home. I due bracci uno dopo l'altro nella stessa corsa:
      P · il pezzo di conto piu' lungo (stanza, divise; l'abito del mister e' un altro lavoro e non si conta) al massimo QUOTA del braccio rosso __CPM_NO_G3736, che monta stanza e divise in un colpo
-     A · [giro 3737 · PO-3964] la tinta di pantaloni e maniche del mister: il pezzo piu' lungo al massimo QUOTA_A del braccio rosso __CPM_NO_G3737 (la cucitura delle maniche, una volta sola e poi sul telefono, non si conta)
+     A · [giro 3737 · PO-3964] pantaloni e maniche: la ricetta della trama e la tinta mai nello stesso passo (rosso __CPM_NO_G3737: insieme). Provocato nella pagina, senza orologio; i ms della festa vera si stampano e basta (instabili: 18-485 ms nel rosso)
      C · [giro 3737] due persone vestite INSIEME, un passo per uno, con lo stesso abito: ogni trama si dipinge una volta (rosso __CPM_NO_G3737B: due volte). Provocato nella pagina, senza orologio
      S · la stanza e' identica: stessi pezzi, stessi punti, stessi colori (impronta delle geometrie ferme e dei materiali)
      D · le divise sono identiche: stesse trame di maglia, pantaloncini, calzettoni, maniche e pantaloni
@@ -11,7 +11,7 @@
 import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 const { startServer, launchBrowser, installCdnRoutes, sleep } = await import('./lib/harness.mjs');
-const CPU = +(process.env.CPM_CPU || 2), QUOTA = 0.6, QUOTA_A = 0.75;
+const CPU = +(process.env.CPM_CPU || 2), QUOTA = 0.6;
 const srv = await startServer(), b = await launchBrowser(), ko = [], testo = fs.readFileSync(new URL('./fixtures/carriera-2483.json', import.meta.url), 'utf8');
 const ok = (l, c, m) => { if (!c) ko.push(l); console.log((c ? '  ✓ ' : '  ✗ ') + l + ' · ' + m); };
 async function festa(rosso) {
@@ -36,13 +36,19 @@ async function festa(rosso) {
   const coppia = rosso ? null : await page.evaluate(async () => { const pkg = await loadGLB('./assets/cgtrader-review-lod1-kit-adapter.glb'), R = {};
     for (const [n, no, col] of [['una', 0, '#13507a'], ['due', 0, '#7a1350'], ['rosso', 1, '#507a13']]) { window.__CPM_NO_G3737B = no; const K = kitCG489(new Map()), kit = { shirt: col, shorts: col, socks: col, shoes: '#24262b', pattern: 'solid' }, G = [];
       for (let i = 0; i < (n === 'una' ? 1 : 2); i++) { const av = corpoCG23(pkg, { shirt: col, shorts: col, socks: col, altezza: 1.8 }); K._sotto3577(av, kit); G.push(K._vesti573g(av, 'tuta', { shirt: col, c2: '#f2f2f2' })); }
-      let d0 = 0; const rr = _ric3635; _ric3635 = (...a) => { d0++; return rr(...a); }; let vivi = G.slice(), giri = 0; const T = performance.now(); while (vivi.length && performance.now() - T < 60000) { vivi = vivi.filter(g => !g.next().done); if (++giri % 200 === 0) await new Promise(k => setTimeout(k, 0)); } _ric3635 = rr; R[n] = vivi.length ? -1 : d0; } window.__CPM_NO_G3737B = 0; return R; }).catch(e => ({ err: String(e.message).slice(0, 160) }));
+      let d0 = 0; const rr = _ric3635; _ric3635 = (...a) => { d0++; return rr(...a); }; let vivi = G.slice(), giri = 0; const T = performance.now(); while (vivi.length && performance.now() - T < 60000) { vivi = vivi.filter(g => !g.next().done); if (++giri % 200 === 0) await new Promise(k => setTimeout(k, 0)); } _ric3635 = rr; R[n] = vivi.length ? -1 : d0; } window.__CPM_NO_G3737B = 0;
+    /* A provocato, senza orologio: in quanti passi si fanno INSIEME la ricetta della trama e la tinta. La maschera di mani e scarpe si dimentica prima (resta in memoria: la ricetta non si rifarebbe) */
+    const r0 = _ric3635, s0 = _stendi3635; let ric = 0, tin = 0; _ric3635 = (...a) => { ric++; return r0(...a); }; _stendi3635 = (...a) => { tin++; return s0(...a); };
+    for (const [n, no, col] of [['ins', 0, '#204060'], ['insR', 1, '#365386']]) { const kit = { shirt: col, shorts: col, socks: col, shoes: '#24262b', pattern: 'solid' }, K = kitCG489(new Map()), av = corpoCG23(pkg, { ...kit, altezza: 1.8 }); window.__CPM_NO_G3737 = no; K._sotto3577(av, kit);
+      av.traverse(o => { if (o.isMesh) for (const g of [o.geometry, o.userData.geo581]) if (g) _PELLE2908.delete(g); });
+      const g = K._vesti573g(av, 'tuta', { shirt: col, c2: '#f2f2f2' }); let fine = false, tot = 0; R[n] = 0; while (!fine) { ric = tin = 0; fine = g.next().done; tot += ric; if (ric && tin) R[n]++; } R[n + 'T'] = tot; }
+    _ric3635 = r0; _stendi3635 = s0; window.__CPM_NO_G3737 = 0; return R; }).catch(e => ({ err: String(e.message).slice(0, 160) }));
   await ctx.close(); return { ...r, pronta, err, coppia, dopo };
 }
 try { const v = await festa(false), r = await festa(true), err = [...v.err, ...r.err], solo = (A, B) => A.filter(x => !B.includes(x)).length;
   ok('pronte', v.pronta && r.pronta && v.corpi > 0 && v.corpi === r.corpi && !err.length, `festa pronta dietro la Home ${v.pronta}/${r.pronta} (dopo ${v.dopo} e ${r.dopo} s, non giudicato) · corpi ${v.corpi}/${r.corpi}${err.length ? ' · ' + err[0] : ''}`);
   ok('P', v.ms > 0 && v.stanza > 5 && !r.stanza && v.ms <= QUOTA * r.ms, `pezzo piu' lungo ${v.ms} ms, senza il giro ${r.ms} ms (quota ${(v.ms / r.ms).toFixed(2)}, massimo ${QUOTA}) · stanza in ${v.stanza} pezzi`);
-  ok('A', v.ab > 0 && v.ab <= QUOTA_A * r.ab, `pantaloni e maniche del mister, pezzo piu' lungo ${v.ab} ms, senza il giro ${r.ab} ms (quota ${(v.ab / r.ab).toFixed(2)}, massimo ${QUOTA_A})`);
+  { const c = v.coppia || {}; ok('A', c.insT > 0 && c.insT === c.insRT && c.ins === 0 && c.insR > 0, `pantaloni e maniche: ricetta e tinta nello stesso passo ${c.ins} volte, senza il giro ${c.insR} (trame ${c.insT}/${c.insRT}) · pezzo piu' lungo nella festa vera ${v.ab} e ${r.ab} ms, non giudicato: a volte li dipinge prima un'altra scena`); }
   { const c = v.coppia || {}; ok('C', c.una > 0 && c.due === c.una && c.rosso > c.una, `trame dipinte: una persona ${c.una}, due insieme ${c.due}, senza l'attesa ${c.rosso}${c.err ? ' · ' + c.err : ''}`); }
   ok('S', v.S.length > 20 && v.S.join() === r.S.join(), `stanza: ${v.S.length}/${r.S.length} pezzi, diversi ${solo(v.S, r.S)}+${solo(r.S, v.S)}`);
   ok('D', v.D.length > 2 && v.D.join() === r.D.join(), `divise: ${v.D.length}/${r.D.length} trame, diverse ${solo(v.D, r.D)}+${solo(r.D, v.D)}`);
