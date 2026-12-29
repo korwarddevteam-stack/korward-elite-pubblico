@@ -1558,3 +1558,12 @@ Unione con la 803: rifatti tutti i controlli dei miei giri recenti, verdi; `drib
 - **Correzione**: se l'eroe calcia da fermo (rigore, punizione, pallone fermo) nessun assist. Sui gol su azione resta tutto com'era. I salvataggi vecchi non si toccano.
 - **Guardiano**: `npm run rigore-senza-assist-3641` (30 s; rosso `__CPM_NO_G3641`: assist su tre scene da fermo su tre).
 - **Non girati**: gate completo, partita-vera; assist-nome-98 non finito entro 9 minuti (nessun rosso fino a li').
+
+## Giro 3642 · PO-3869 — Un nero solo nel cross col dribbling
+- Difetto (partita vera seme 904 hl 1, «Cross a rientrare»): schermo nero sull'esito e un altro 1,2 s dopo, a metà del dribbling. Su 167 azioni riuscite (seme 7) succede in 8.
+- Causa: il dribbling lì è il secondo tratto del copione; l'uomo del duello si sceglieva solo in quel momento, a 8-17 u, e il giro 1491 chiedeva uno stacco per spostarlo.
+- Correzione (src/12, prima della scelta del duello 226): se il nero dell'esito è ancora vivo, l'uomo si sceglie subito e si mette dove l'eroe porterà palla. Senza un nero vivo tutto resta com'era. Rosso `__CPM_NO_G3642`.
+- Guardiano `un-nero-3642`: verde 0 neri in più, uomo a 3,1-4,6 u all'inizio e poi sotto 1 u; rosso 6 neri. ~35 s.
+- Verdi: finta-resta-3298, saltato-1288, dribbling-spalle-3531, cross-camera-1261, cross-lungo-3028, cross-incontro-3581, velo-nero-2372, cross-vuoto-2782, partenze-2209, scatti-2212, cross-finale-1802, mappa-unica, test:logic 81/0. dribbling-suo-3294 verde da solo tre volte, braccio rosso cieco con quattro browser insieme.
+- Rosso anche senza la modifica: cross-corsa-3203 (gi165, seconda azione).
+- Resta voluto lo stacco quando il cross arriva al compagno che conclude. Non girati: gate completo, partita-vera, dribbling-226, telefono.

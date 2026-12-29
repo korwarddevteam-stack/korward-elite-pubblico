@@ -43268,6 +43268,23 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                dalla linea di corsa. Si muove solo il difensore (posizioni fuori palla: firma golden intatta), col suo modello di corsa. */
             let _du226=null;
             const _tn585d=!(typeof window!=='undefined'&&window.__CPM_NO_G585)&&!!(tlSeg&&tlSeg.some(_s=>_s&&_s.kind==='tunnel'));/* [giro 585] scena del tunnel: il difensore del duello sta DRITTO davanti all'eroe e non abbocca di lato */
+            /* [giro 3642 PO-3869, rosso __CPM_NO_G3642] UN NERO SOLO. MISURATO (167 azioni riuscite, seme 7; partita vera seme 904 hl 1): in 8 azioni il dribbling e' il
+               SECONDO tratto del copione; l'uomo del duello si sceglieva solo li', quando il nero dell'esito era gia' passato, stava a 8-17 u e il giro 1491 chiedeva un
+               altro nero 1,2 s dopo il primo. Ora, se il nero e' ancora vivo nel tratto che precede il dribbling, l'uomo si sceglie subito e si mette dove l'eroe portera'
+               palla (un passo piu' avanti); fino al dribbling aspetta li'. Senza un nero vivo resta tutto com'era. */
+            const _d42=(tlMap&&hero&&!P.hlDef&&isResult&&!(typeof window!=='undefined'&&(window.__CPM_NO_G3642||window.__CPM_NO_G226||window.__CPM_NO_G1491)))?sr.current:null;
+            const _eD42=_s=>!!_s&&(_s.fromId==='HERO'||_s.toId==='HERO')&&(_s.kind==='dribble'||_s.tag==='slow');
+            if(_d42&&!_tn585d&&!_eD42(sg)){const S6=_d42;
+              if((!S6._du226||S6._du226.k!==P.hlSitKey)&&(performance.now()-_CUT471.at)<Math.max(300,_CUT471.dur||0)){
+                let _j=bi+1;while(_j<tlBuildN&&!_eD42(tlSeg[_j]))_j++;const _sj=_j<tlBuildN?tlSeg[_j]:null,_h42=_sj&&_sj.before&&_sj.before.HERO;
+                if(_h42){const _X=G2X(_h42[0]),_Z=G2Z(_h42[1]);let _bm=null,_bd=1e9;
+                  for(let _i=0;_i<players.length;_i++){const _pp=players[_i];if(!_pp||_pp.team!=="away"||!_pp.mesh||_pp.mesh===awayGkMesh||_pp.mesh.visible===false)continue;const _d=Math.hypot(_pp.mesh.position.x-_X-2,_pp.mesh.position.z-_Z);if(_d<_bd){_bd=_d;_bm=_pp.mesh;}}
+                  if(_bm){let _ai6=1;['DEF1','DEF2','DEF3'].forEach(_id=>{if(tlMap[_id]===_bm&&_sj.before[_id])_ai6=0;});
+                    let _sd=0;const _fb=tlSeg.find(_s=>_s&&_s.tag==='feint'&&_s.before&&_s.before.HERO&&_s.after&&_s.after.HERO),_lt=_fb?_fb.after.HERO[1]-_fb.before.HERO[1]:0;if(Math.abs(_lt)>0.5)_sd=_lt>0?1:-1;
+                    if(!_sd)_sd=_bm.position.z<_Z?-1:1;
+                    const _x6=clamp(_X+3.3,-47,47),_z6=clamp(_Z+_sd*0.6*0.68,-29,29);_bm.position.x=_x6;_bm.position.z=_z6;_bm._px=_x6;_bm._pz=_z6;_bm._hvx=0;_bm._hvz=0;_bm._ctx=_x6;_bm._ctz=_z6;_bm.rotation.y=Math.atan2(hero.position.x-_x6,hero.position.z-_z6);
+                    S6._du226={k:P.hlSitKey,m:_bm,sd:_sd,bx:null,by:0,bi:_j,ai:_ai6,cx:_x6,cz:_z6,p42:_j,gx:_x6+50,gy:_z6/0.68+50};}}}
+              const _D=S6._du226;if(_D&&_D.k===P.hlSitKey&&_D.p42>bi&&_D.m){_du226=_D;_D.fr=(S6._fr226|0);}}
             if(tlMap&&hero&&!P.hlDef&&(sg.fromId==='HERO'||sg.toId==='HERO')&&(sg.kind==='dribble'||sg.tag==='slow'||(_tn585d&&sg.kind==='tunnel'))&&!(typeof window!=='undefined'&&window.__CPM_NO_G226)){const S6=sr.current;
               if(!S6._du226||S6._du226.k!==P.hlSitKey){let _bm=null,_bd=1e9,_ai6=0;
                 ['DEF1','DEF2','DEF3'].forEach(_id=>{const _mm=tlMap[_id];if(!_mm||_mm===hero||_mm===awayGkMesh||!sg.before[_id])return;const _d=Math.hypot(_mm.position.x-hero.position.x-2,_mm.position.z-hero.position.z);if(_d<_bd){_bd=_d;_bm=_mm;}});
@@ -43294,7 +43311,8 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                   _m1.position.x=_x1;_m1.position.z=_z1;_m1._px=_x1;_m1._pz=_z1;_m1._hvx=0;_m1._hvz=0;_m1._ctx=_x1;_m1._ctz=_z1;_q1.cx=_x1;_q1.cz=_z1;_q1.bx=null;_q1.pc1491=null;
                   if(typeof window!=='undefined'&&_CPM_TEST)window.__CPM_G1491=(window.__CPM_G1491|0)+1;}
                 else if(_n1-_q1.pc1491.t0>2500)_q1.pc1491=null;
-                else if((!_a1||_ag1+1.5*_fd1>0.52*_dd1)&&_n1-_q1.pc1491.rq>Math.max(400,4*_fd1)){if(_q1.pc1491.r<2){_q1.pc1491.r++;_q1.pc1491.rq=_n1;try{if(P.onCutNeeded)P.onCutNeeded(Math.round(Math.min(1200,Math.max(340,8*_fd1))));}catch(_e){}}else _q1.pc1491=null;}}}
+                else if((!_a1||_ag1+1.5*_fd1>0.52*_dd1)&&_n1-_q1.pc1491.rq>Math.max(400,4*_fd1)){if(_q1.pc1491.r<2){_q1.pc1491.r++;_q1.pc1491.rq=_n1;if(_CPM_TEST&&typeof window!=='undefined'&&Array.isArray(window.__CPM_G3642))window.__CPM_G3642.push(['nero',P.hlSitKey,+((_n1-_CUT471.at)/1000).toFixed(2)]);try{if(P.onCutNeeded)P.onCutNeeded(Math.round(Math.min(1200,Math.max(340,8*_fd1))));}catch(_e){}}else _q1.pc1491=null;}}}
+              if(_CPM_TEST&&typeof window!=='undefined'&&Array.isArray(window.__CPM_G3642)&&S6._du226.m&&sg.tag!=='burst')window.__CPM_G3642.push(['uomo',P.hlSitKey,+Math.hypot(S6._du226.m.position.x-hero.position.x-2.3,S6._du226.m.position.z-hero.position.z).toFixed(2),S6._du226.p42?1:0,sg.tag||sg.kind]);
               if(S6._du226.m){_du226=S6._du226;const _hb=sg.before.HERO,_ha=sg.after.HERO;_du226.fermo=!(_hb&&_ha)||Math.hypot(_ha[0]-_hb[0],_ha[1]-_hb[1])<0.5;
                 const m=_du226.m,_hx6=hero.position.x+50,_hy6=hero.position.z/0.68+50;
                 const _morde=(sg.tag==='burst')||(sg.tag==='feint'&&_du226.fermo&&p>=0.55)||(sg.tag!=='slow'&&sg.tag!=='feint'&&sg.tag!=='burst'&&p>=0.5);
