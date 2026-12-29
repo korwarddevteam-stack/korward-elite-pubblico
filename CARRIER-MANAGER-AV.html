@@ -84766,7 +84766,7 @@ function RitiroStage481({club=null,avatarId=0,plan=null,idea="tiri",modo="vivo",
         sc.upd=()=>{if(mi){mi.av.rotation.y=_g701()?0:Math.sin(el*0.45)*0.65;/* [giro 701] il mister non ruota sui piedi fermi (i piedi scivolavano): parla col gesto */
             if(_g701()&&clipDi(_forza1822())){const n=Math.floor((el-sc.t0)/4.2);if(n!==sc.g701){sc.g701=n;const bt=_g3751()?n%4===3:n%2;mi._c518=null;cl518(mi,bt?_forza1822():'idle',{vel:bt?0.8:0.5,sfuma:0.35});}}}};
         /* [giro 3751] il mister parla coi gesti guardando i suoi uno alla volta; loro guardano lui, ogni tanto il compagno accanto */
-        sc.mira51=(u,t)=>{if(u===mi){const n=Math.floor(t/1.9);return {a:gr[Math.floor(caso2221(8900+n)*gr.length)],parla:sc.g701%4===3?0:0.9};}if(u===sf)return {a:t%7<4.5?gr[Math.floor(t/7*3)%gr.length]:mi};
+        sc.mira51=(u,t)=>{if(u===mi){const n=Math.floor(t/1.9);return {a:gr[Math.floor(caso2221(8900+n)*gr.length)],parla:sc.g701%4===3?0:0.9};}if(u===sf)return {a:gr[Math.floor(t/3.3)%gr.length]};
           const i=gr.indexOf(u),P=7+R(8920+i)*5,f=(t+R(8940+i)*P)%P;return f<P*0.12&&gr.length>1?{a:gr[(i+1)%gr.length]}:{a:mi};};
         sc.cam=_g2227()?{pos:[mx+2.4,2.1,mz-8.2],look:[mx-1.1,1.1,mz+1.5]}/* [giro 2227 · PO-2454] nel quadro stretto del telefono il mister era tagliato a meta' dal bordo: ora intero a sinistra, il gruppo davanti a lui, il vice a destra */:{pos:[mx-1.3,2.05,mz-5.4],look:[mx,1.25,mz+3.6]};}
       else if(id==="coni"){/* slalom fra i coni su due corsie, ritorno all'esterno */
