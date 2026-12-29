@@ -1436,3 +1436,73 @@ dribbling-226: gi18 riuscito (dribbling + assist) ha uno scatto di camera fuori 
 - Vicini verdi: vinto-quadro-3421, giro-eroe-3401, duello-quadro-3119, coperto-2743, saltato-spalle-3555, contrasto-perso-2761, porta-palla-3556, contrasto-camera-1280, fuori-quadro-3256, contrasto-terra-3202, difesa-persa-1975, gol-subito-spalle-3554, saltato-subito-2722, dribbling-spalle-3531, mappa-unica, test:logic 81/0.
 - Non girati: gate completo, partita-vera, telefono.
 - Prima (sopra) e dopo (sotto): `/mnt/project-files/giri/braccia-1610/camera-difesa-3557-prima-dopo.jpg`.
+
+## Giro 3558 · PO-3785 — Nessuno fa un giro su se stesso per voltarsi di poco
+- Partenza: «falli, camera sul viso». Rivisti gi31, 137, 168: viso piccolo e di profilo, arbitro e avversario nel quadro; chi attraversa resta 0,3-0,7 s e non copre il duello. Nessuna modifica.
+- Difetto (film gi138 fallita seme 61, gi30 riuscita seme 7): tre giocatori facevano 309-370 gradi quasi fermi sul posto per voltarsi di 10-35 gradi.
+- Causa: l'angolo del corpo si somma a ogni voltata e non torna mai dentro un giro (letti fino a 24 radianti). La formula del verso più breve `((t-y+3π)%2π)-π`, usata in 46 punti, con y oltre circa due giri dà il verso lungo.
+- Correzione (src/12, rosso `__CPM_NO_G3558`): l'angolo del corpo disegnato e quello del corpo guidato tornano dentro un giro. Il disegno è identico, cambia solo il numero. A gesto in corso solo oltre 6 rad.
+- Dopo, stesse 12 scene: tre giravolte su tre sparite, angolo massimo 4,7 (prima 24,4). Restano voltate vere fino a 241 gradi (l'eroe che segue il pallone).
+- Testimone: `__CPM_G96().corpi` porta anche il verso del corpo. Banco: `__CPM_OST3558` somma due giri a inizio esito.
+- Guardiano `giravolta-3558` (~35 s), verde 0 e rosso 11-14 giravolte.
+- Vicini verdi: camera-difesa-3557, dribbling-spalle-3531, fermi-guardano-2366, fiato-2121, finta-pallone-3486, gol-subito-spalle-3554, guardia-1683, spalle-2615, spazzato-riparte-3400, portiere-fluido-2268, braccia-portiere-2323, porta-palla-3556, saltato-spalle-3555, finisher-facing, scivolata-1996, aim-latch, squad-react, loco-directional, laterale-2613, mappa-unica, test:logic 81/0.
+- Rosso non di questo giro: `inchiodati-2616`, seme 61, un compagno passa da 9,3 a 0 u/s in un fotogramma. Verde sulla 795; resta rosso spegnendo una a una 3529, 3530, 3531, 3532, 3554, 3556, 3557, 3558: arrivato con la 796. Si cura nel giro 3533.
+- Non giudicato: `portiere-265` (tempo scaduto sul banco a metà del braccio rosso; il verde era a posto). Non girati: gate completo, partita-vera, telefono.
+
+## Giro 3533 · PO-3760 — dopo il gol nessuno viene spostato di colpo
+- **Difetto:** partita vera, seme 61, primo gol: un compagno fermo passava da 0 a 9,3 u/s e di nuovo a 0 in un fotogramma (31 cm). Non era una frenata, come sembrava dal controllo.
+- **Causa:** il corridoio libero davanti alla camera della festa (giro 3472) spostava chi lo occupava fino a 14 u/s senza partenza né frenata.
+- **Correzione** (`src/12`): velocità per corpo, sale di 140 u/s al secondo, cala di 90, e segue chi sta entrando nel corridoio da solo. Rosso `__CPM_NO_G3533`.
+- **Misura:** inchiodati-2616 verde 0, rosso 3. Festa: camera libera su 994 fotogrammi, eroe coperto 16 su 1.686 (27 con la prima stesura senza il secondo termine, 14 con la spinta secca di prima).
+- **Controllo:** inchiodati-2616, il braccio rosso spegne anche il 3533 e deve trovarne almeno 2.
+- **Controlli riallineati alla 797:** giravolta-3558 (escluso l'eroe, che si gira davvero verso il pallone), saltato-spalle-3555 (braccio rosso giudicato su gi155).
+- **Non girati:** gate completo, partita-vera, telefono.
+
+## Giro 3569 · PO-3796 — dopo il gol subito nessuno resta in guardia
+- **Difetto:** gi33 e gi44, seme 1: col pallone in rete i compagni restano accovacciati con le braccia avanti fino a fine scena.
+- **Causa:** la fine dell'azione era riconosciuta dopo il gol (3471) e dopo l'occasione sprecata (3530), non dopo il gol subito.
+- **Correzione** (`src/12`, `_attesa32`): da quando il pallone entra nella nostra porta (`_og3569`) si rialzano. Rosso `__CPM_NO_G3569`.
+- **Misura** (guardiano `subito-guardia-3569`, 1.089 letture): in guardia 66 % prima, 0 % dopo.
+
+## Giro 3570 · PO-3797 — gol subito: porta ed eroe al centro del quadro
+- **Difetto:** gi44: traversa a 0,67 di quadro (visibile fino a 0,61, sotto il tabellino) e piedi dell'eroe a -0,12: sotto, solo prato.
+- **Causa:** il limite sugli spalti del giro 1703, nato per i rigori, inclinava la camera in giu'.
+- **Correzione** (`src/12`, blocco 1703): per il solo gol subito il riquadro {eroe, pallone, porta} si centra nella parte che resta visibile. Rosso `__CPM_NO_G3570`, guardiano `subito-quadro-3570`.
+- **Misura:** gi44 traversa 0,67 → 0,26, piedi -0,12 → -0,51; gi33 traversa 0,42 → 0,19, piedi -0,25 → -0,49.
+- **Controlli vicini verdi:** gol-subito-1708, gol-subito-spalle-3554, guardia-finita-3530, volo-1703, saltato-subito-2722, gambe-festa-3471, camera-difesa-3557, testa-prato-2493, squad-react, guardia-1683, mappa-unica, test:logic 81/0.
+- **Non girati:** gate completo, partita-vera, telefono.
+- **Segnalato:** quadro-tiro-1804 verde sul gioco, ma il suo braccio rosso (gi77 palo) da 8 fotogrammi contro 10 anche sulla 797 pulita: da ritarare a parte.
+
+## Giro 3571 · PO-3798 — assist parato: vista la parata si torna su chi ha tirato
+- **Difetto:** partita vera, seme 704, primo saliente (uno-due con HOWARD, parato): il tiratore esce dal quadro e la scena finisce su un altro compagno fermo, piccolo, col pallone sul bordo.
+- **Causa:** dopo la parata lo sguardo sta a metà fra portiere e pallone fino a fine scena; il pallone lo porta via un difensore e la camera gli va dietro. (Prima ipotesi, soggetto cambiato, provata e scartata: il soggetto non cambiava.)
+- **Correzione** (`src/12`, blocco 1807): 1,1 s dopo la respinta l'ottica si riapre su tiratore e porta. Solo negli highlight normali; nei momenti che contano resta la regola 3159. Rosso `__CPM_NO_G3571`.
+- **Misura** (guardiano `parata-tiratore-3571`, ultimi 30 fotogrammi): tiratore nel quadro 0 % prima, 100 % dopo; parata visibile al 100 % in tutti e due.
+- **Vicini verdi:** parato-porta-3159, compagno-1807, palo-compagno-2273, pallone-vista-2084, tiro-compagno-2721, cross-area-1281, gol-compagno-2779, gol-compagno-fermo-3532, assist-fuori-2179 (gli ultimi tre sulla stesura prima dell'ultimo ritocco, che restringe la regola), mappa-unica, test:logic 81/0.
+- **Provato e ritirato:** centrare il quadro anche nel secondo dopo il tiro fallito: l'eroe scendeva e risaliva di 0,2 di quadro in mezzo secondo.
+- **Non girati:** gate completo, partita-vera, telefono.
+
+## Giro 3572 · PO-3799 — in trasferta il riquadro dopo l'azione rovesciava il risultato
+
+- **Sintomo.** Finita l'azione, mentre la partita riprende, compare un riquadro coi dati della gara. Fuori casa, dopo un gol nostro, diceva «FC Tyneside 1 - 0 FC Merseyside» col tabellone a 0-1.
+- **Causa.** `score.home` e `possession` sono della squadra del protagonista, non di chi gioca in casa; `schedeAttesa241` li abbinava ai nomi casa/ospiti. Inoltre il possesso era quello interno che guida il ritmo (80%), non quello delle statistiche (54%).
+- **Correzione** (`src/15`): in trasferta i numeri si scambiano; il possesso si legge dal tabellino del motore. Rosso `__CPM_NO_G3572`.
+- **Guardiano** `risultato-attesa-3572` (40 s): verde 0-1 e 54% come sullo schermo, rosso 1-0 e 80%.
+- **Non girati:** gate completo, partita-vera, telefono.
+
+## Giro 3573 · PO-3800 — «Si riparte dal centro» copriva Statistiche e Pagelle
+
+- **Sintomo.** Dopo un gol, alla ripresa, la scritta partiva sopra le due linguette (rettangolo 140-173 contro 143-189 a 412x915) e saliva di 60 px sui numeri della partita.
+- **Correzione** (`src/15`, `sotto3573`): in gioco fluido la scritta parte 68 px sotto le linguette, misurate sul posto (aperte sono piu' alte). Negli highlight non cambia nulla. Rosso `__CPM_NO_G3573`.
+- **Guardiano** `pillola-linguette-3573`: verde 68 px sotto, rosso 49 px sopra il bordo. Foto `riparte-3573-prima-dopo.jpg`.
+- **Non girati:** gate completo, partita-vera, telefono.
+
+## Giro 3599 · PO-3826 — davanti all'eroe sta il difensore che la scritta nomina
+
+- **Sintomo** (partita intera, seme 731, 52'): la scritta dice «Duello sulla fascia con PEARCE!», davanti all'eroe c'e' ROSS e Pearce sta a 12 m.
+- **Causa misurata**: `_sw219` (due avversari che si scambiano il posto) dice «il corpo i usa il bersaglio di j»; la marcatura (`marca143`) si applicava al bersaglio e finiva quindi sull'altro corpo della coppia.
+- **Correzione** (`src/12`, `_i143`): la marcatura si applica al corpo del difensore nominato. Rosso `__CPM_NO_G3599`.
+- **Misura** (6 partite, 31 scene col difensore nominato): scene in cui un altro avversario e' piu' vicino del nominato 8 → 6; i casi netti nati dallo scambio (es. 11,1 m contro 1,2 m) sono spariti.
+- **Resta**: 736 al 61' (nominato a 6,5 m, un altro a 2,6) e altri scarti di 0,1-3 m, quasi tutti senza scambio; non indagati.
+- **Controllo**: `marcatore-nominato-3599` (verde 5 scene con lo scambio, nessuna lontana; rosso 2 su 4). Vicini verdi: marcatore-2747, duello-quadro-3119, saltato-spalle-3555, dribbling-spalle-3531, giravolta-3558, portatore-286 (solo braccio verde, 9 casi), mappa-unica, test:logic 81/0. `pressing-143`: un rosso alla prima corsa (5,08 m), poi verde 6 volte su 6 con gli stessi numeri della 797.
+- Non girati: gate completo, partita-vera, telefono.

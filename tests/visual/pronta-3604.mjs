@@ -5,7 +5,7 @@
      F · festa nello spogliatoio (__CPM_SC882F, solo banco) letta almeno 10 s, fino a scena pronta (entro 20 s dal fischio): dal tocco alla scena che si vede al massimo TETTO secondi; la scena comincia dall'inizio e «Salta» porta fuori
      S · sconfitta pesante (__CPM_SC879F): come F
      I · nessuna delle due, riepilogo letto 5 s: l'intervista comincia a prepararsi entro 2 s dal fischio
-   Uso: npm run pronta-3604 [-- --solo=F|S|I] · CPM_ROSSO=1 (__CPM_NO_G3604) deve bocciare tutti i casi provati. */
+   Uso: npm run pronta-3604 [-- --solo=F|S|I] · CPM_ROSSO=1 (__CPM_NO_G3604, con __CPM_NO_G3596: la quiete del 3596 da sola porta gia' l'intervista a circa un secondo) deve bocciare tutti i casi provati. */
 import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 const { startServer, launchBrowser, installCdnRoutes, sleep } = await import('./lib/harness.mjs'), { aspettaFischio270 } = await import('./lib/fischio-270.mjs');
@@ -15,7 +15,7 @@ const ko = new Set(), srv = await startServer(), b = await launchBrowser(), casi
 const ok = (k, c, m) => { if (!c) ko.add(k); console.log((c ? '  ✓ ' : '  ✗ ') + k + ' · ' + m); };
 async function caso(k) {
   const ctx = await b.newContext({ viewport: { width: 384, height: 758 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' }), page = await ctx.newPage(), err = []; await installCdnRoutes(page); page.on('pageerror', e => err.push(String(e.message).slice(0, 160)));
-  await page.addInitScript(([s, r, k]) => { Object.assign(window, { __CPM_GLB: true, __CPM_DISCO502: 1, __CPM_DISCO3034: 1 }, r ? { __CPM_NO_G3604: 1 } : {}, k === 'F' ? { __CPM_FESTA882: 1, __CPM_SC882F: { homeScore: 2, awayScore: 1, isHome: true, context: 'cup' } } : k === 'S' ? { __CPM_SPOG879: 1, __CPM_SC879F: { homeScore: 0, awayScore: 4, isHome: true } } : {}); try { if (!localStorage.getItem('cpm-v3')) localStorage.setItem('cpm-v3', s); } catch (e) {} }, [JSON.stringify(save), ROSSO, k]);
+  await page.addInitScript(([s, r, k]) => { Object.assign(window, { __CPM_GLB: true, __CPM_DISCO502: 1, __CPM_DISCO3034: 1 }, r ? { __CPM_NO_G3604: 1, __CPM_NO_G3596: 1 } : {}, k === 'F' ? { __CPM_FESTA882: 1, __CPM_SC882F: { homeScore: 2, awayScore: 1, isHome: true, context: 'cup' } } : k === 'S' ? { __CPM_SPOG879: 1, __CPM_SC879F: { homeScore: 0, awayScore: 4, isHome: true } } : {}); try { if (!localStorage.getItem('cpm-v3')) localStorage.setItem('cpm-v3', s); } catch (e) {} }, [JSON.stringify(save), ROSSO, k]);
   await page.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => document.getElementById('root').children.length > 0, null, { timeout: 90000 }); await sleep(1500);
   await page.locator('button,[role=button]').filter({ hasText: /Continua/ }).first().click({ timeout: 20000 }); await page.waitForFunction(() => window.__CPM_CAREER, null, { timeout: 60000 }); await sleep(1500);

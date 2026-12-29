@@ -4,6 +4,7 @@
    arrivati) non li muoveva nessuno: chi correva a 5,4-7,5 u/s si fermava in un fotogramma e dopo 0,17 s ripartiva di colpo alla stessa
    velocita'. Misura: film-1700 (passo fisso 30 fps, corpi accesi), nell'esito, corpi di movimento non eroe: fotogrammi in cui la velocita'
    cade da oltre 5 u/s a meno di 1,2 u/s, misurata sul corpo guidato (proc): la radice disegnata che recupera un ritardo e' un'altra cosa. Due bracci sulle stesse partite: verde e rosso (window.__CPM_NO_G2616).
+   [giro 3533] Il braccio rosso spegne anche il 3533: chi si scosta dalla vista sulla festa (3472) veniva spostato di 31 cm in un fotogramma (seme 61, sempre).
    GIUDICA: verde 0 · rosso almeno 2. Meno di 60 fotogrammi di corsa in un braccio = 2.
    USO: node inchiodati-2616.mjs  USCITA 0 verde · 1 rosso · 2 non giudicato. */
 import fs from 'node:fs';
@@ -41,7 +42,7 @@ function misura(A) {
   return { n, f, ex };
 }
 console.log("[inchiodati-2616] nell'esultanza nessun compagno si inchioda, partita vera");
-const LAVORI = SEMI.flatMap(s => [() => film(s, '__CPM_J469'), () => film(s, '__CPM_J469,__CPM_NO_G2616')]);
+const LAVORI = SEMI.flatMap(s => [() => film(s, '__CPM_J469'), () => film(s, '__CPM_J469,__CPM_NO_G2616,__CPM_NO_G3533')]);
 const bracci = new Array(LAVORI.length); { let q = 0; const corri = async () => { while (q < LAVORI.length) { const j = q++; bracci[j] = await LAVORI[j](); } };
   await Promise.all([corri(), corri(), corri()]); }/* tre film alla volta: sei insieme finiscono la memoria */
 if (bracci.some(x => !x)) { console.log('NON GIUDICATO: un film non e\' partito'); process.exit(2); }
@@ -49,6 +50,6 @@ let nV = 0, nR = 0, fV = 0, fR = 0;
 SEMI.forEach((s, j) => { const v = misura(bracci[2 * j]), r = misura(bracci[2 * j + 1]); nV += v.n; nR += r.n; fV += v.f; fR += r.f;
   console.log(`  seme ${s}: verde ${v.f}/${v.n} inchiodati ${v.ex.join(' · ')} | rosso ${r.f}/${r.n} ${r.ex.slice(0, 2).join(' · ')}`); });
 if (nV < 60 || nR < 60) { console.log(`NON GIUDICATO: troppo pochi fotogrammi di corsa (verde ${nV}, rosso ${nR})`); process.exit(2); }
-const okV = fV === 0, okR = fR >= 1; // il difetto e' raro: seme 68 f278 c9, 3 corse su 3
-console.log(`  inchiodati verde ${fV} (0) · rosso ${fR} (>= 1) · rosso vede il difetto: ${okR ? 'si' : 'NO'} · verde pulito: ${okV ? 'si' : 'NO'}`);
+const okV = fV === 0, okR = fR >= 2; // il difetto e' raro: seme 68 f278 c9, 3 corse su 3
+console.log(`  inchiodati verde ${fV} (0) · rosso ${fR} (>= 2) · rosso vede il difetto: ${okR ? 'si' : 'NO'} · verde pulito: ${okV ? 'si' : 'NO'}`);
 console.log(okV && okR ? 'VERDE' : 'ROSSO'); process.exit(okV && okR ? 0 : 1);

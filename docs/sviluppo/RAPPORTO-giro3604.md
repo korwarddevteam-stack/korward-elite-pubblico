@@ -28,3 +28,6 @@ Al thread gemello: visite mediche, firma, zona al primo avvio.
 
 ## Catena
 `giro pronta-3604` sulla 798, build 757a1f4c: 17 sentinelle su 17 verdi, `pronta-3604` rosso per la sonda (puntini invisibili). Corretta la sonda, il gioco non è cambiato: `pronta-3604` verde, rosso confermato su F, S e I.
+
+## Unione con la 801
+La 801 porta il 3575 (le scene delle scelte si vestono a pezzi) e il 3596 (quiete di 0,9 s per l'intervista), nati in parallelo. Tenuto il meccanismo del 3575: il 3606 resta solo per la riunione tecnica, che ne era esclusa. Dopo l'unione: festa 0,48 s contro 8,16; sconfitta 0,50 contro 4,01; riunione, blocco più lungo 455 ms contro 1675. Verdi anche `corpi-3575` e `pronta-3596`.

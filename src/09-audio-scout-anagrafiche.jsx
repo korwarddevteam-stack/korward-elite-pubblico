@@ -701,7 +701,7 @@ const AudioMgr=(function(){
   /* [giro 430] il video intro suona A sopra qualunque schermata (riascolto dalla home o dalle Opzioni); alla chiusura torna la scena di prima */
   function intro(on){on=!!on;if(!_g430On()||on===_intro430)return;_intro430=on;if(SILENT()||!ready||inMatch)return;if(on){_mus23('intro');ambienceStop();}else scene(_curPhase);}
   if(typeof window!=='undefined')window.__CPM_FINE3516=()=>({cer:_cer161,mus:musScene});/* [giro 3516] testimone */
-  function _cerStart161(){if(!ready||SILENT()||!_g161On()||inMatch||!_cer161)return;musicStart('cer:'+_cer161);}
+  function _cerStart161(){if(_cor22||!ready||SILENT()||!_g161On()||inMatch||!_cer161)return;musicStart('cer:'+_cer161);}
   // [giro 161] la cerimonia accende il suo brano all'ingresso e lo spegne in dissolvenza all'uscita (CareerApp, un solo effetto)
   function ceremony(k,brano){const v=(k&&CER161[k])?k:null;if(v===_cer161)return;_cer161=v;_br2562=v?(brano||null):null;
     _scegli96();if(SILENT()||!_g161On()||!ready)return;
@@ -710,7 +710,10 @@ const AudioMgr=(function(){
      esultanze (file gia' nel gioco, CC0). Bus 'crowd': valgono cursore Pubblico, muto e pausa. I file si caricano all'ingresso e si liberano all'uscita.
      L'ordine dipende dal club, nessun Math.random. Testimone __CPM_CORTEO2757. Rosso window.__CPM_NO_G2757. */
   const cor57={on:false,gen:0,g:null,vivi:[],t:null,log:[]},FILE57={letto:['sfx/crowd/letto-1',0.14],coro0:['sfx/tifo/coro-1',0.20],coro1:['sfx/tifo/coro-2',0.20],coro2:['sfx/tifo/coro-3',0.20],mani:['sfx/crowd/applausi-1',0.17],urlo:['sfx/crowd/esulta-1',0.17]};
-  function corteo2757(on,id){if(!on){if(!cor57.on)return;cor57.on=false;cor57.gen++;if(cor57.t)clearInterval(cor57.t);cor57.t=null;const g=cor57.g,V=cor57.vivi;cor57.g=null;cor57.vivi=[];
+  /* [giro 3522 · PO-3749] SUL PULLMAN SCOPERTO SI BALLA: finche' c'e' la parata il brano delle premiazioni lascia il posto a «Notte», e torna quando si scende.
+     Rosso window.__CPM_NO_G3522 (anche festa nello spogliatoio, palestra ed estate tornano alle musiche di prima). */
+  let _cor22=false;function _corteo22(on){on=!!on&&_g3522On()&&_g3513On();if(on===_cor22)return;_cor22=on;if(on&&mus&&String(musScene).indexOf('cer:')===0)musicStop(true);tema('corteo',on);if(!on)_cerStart161();}
+  function corteo2757(on,id){_corteo22(on);if(!on){if(!cor57.on)return;cor57.on=false;cor57.gen++;if(cor57.t)clearInterval(cor57.t);cor57.t=null;const g=cor57.g,V=cor57.vivi;cor57.g=null;cor57.vivi=[];
       if(g)try{g.gain.cancelScheduledValues(now());g.gain.setTargetAtTime(0.0001,now(),0.25);setTimeout(()=>{V.forEach(s=>{try{s.stop();s.disconnect();}catch(_e){}});try{g.disconnect();}catch(_e){}},1300);}catch(_e){}return;}
     if(cor57.on||(typeof window!=='undefined'&&window.__CPM_NO_G2757)||SILENT())return;const G=++cor57.gen,B={};let prox=0,n=0;Object.assign(cor57,{on:true,log:[],vivi:[]});const seme=hashStr('corteo2757|'+id)>>>0;
     const parti=(k,t,ciclo)=>{const b=B[k];if(!b||!cor57.g)return 0;const s=ctx.createBufferSource(),a=ctx.createGain();s.buffer=b;s.loop=!!ciclo;a.gain.value=FILE57[k][1];s.connect(a);a.connect(cor57.g);s.start(t);cor57.vivi.push(s);cor57.log.push([k,+t.toFixed(2)]);
@@ -737,12 +740,12 @@ const AudioMgr=(function(){
   //   «altri», mai usato) in loop sul bus della musica, caricato SOLO alla prima festa (800 KB: non entra nel precaricamento di _load149).
   //   Indipendente dalla musica di scena (mus/musScene): la festa si apre col fischio gia' dato, dentro la partita, e si spegne in
   //   dissolvenza alla fine della scena. Rispetta muto, cursore Musica e SILENT. Testimone __CPM_FES882A. Rosso window.__CPM_NO_G882: muta.
-  const FES882='music/menu/429-b-elettronica';const _fes882={on:false,buf:null,src:null,g:null,n:0,chieste:0};
+  const FES882='music/menu/429-b-elettronica',FES22='music/temi/2696-bonghi';/* [giro 3522] «Notte», a turno con «Virtual Rush»: la prima festa e' sua; si libera a fine scena */const _fes882={on:false,buf:null,src:null,g:null,n:0,chieste:0};
   function festa882(on){try{const W=(typeof window!=='undefined')?window:{};W.__CPM_FES882A=_fes882;if(W.__CPM_NO_G882)return;
-    if(on){_fes882.chieste++;_fes882.on=true;if(SILENT()||!ready||!ctx||!cfg.on.music)return;
-      const go=(buf)=>{if(!_fes882.on||_fes882.src||!buf)return;const g=ctx.createGain();g.gain.value=0.0001;g.connect(dest('music'));g.gain.setTargetAtTime(0.5,now(),0.25);
+    if(on){_fes882.chieste++;_fes882.on=true;if(!_fes882.src)_fes882.f=_g3522On()&&_fes882.n%2===0?FES22:FES882;if(SILENT()||!ready||!ctx||!cfg.on.music)return;
+      const go=(buf)=>{if(!_fes882.on||_fes882.src||!buf)return;const g=ctx.createGain();g.gain.value=0.0001;g.connect(dest('music'));g.gain.setTargetAtTime(_fes882.f===FES22?0.57:0.5,now(),0.25);
         const s=ctx.createBufferSource();s.buffer=buf;s.loop=true;s.connect(g);s.start();_fes882.src=s;_fes882.g=g;_fes882.n++;};
-      if(_fes882.buf)go(_fes882.buf);else _tryFetchDecode([A149+FES882+'.ogg',A149+FES882+'.mp3'],0,b=>{_fes882.buf=b;go(b);});}
+      const F=_fes882.f;if(F===FES882&&_fes882.buf)go(_fes882.buf);else _tryFetchDecode([A149+F+'.ogg',A149+F+'.mp3'],0,b=>{if(F===FES882)_fes882.buf=b;if(F===_fes882.f)go(b);});}
     else{_fes882.on=false;const s=_fes882.src,g=_fes882.g;_fes882.src=null;_fes882.g=null;if(g)try{g.gain.setTargetAtTime(0.0001,now(),0.3);}catch(_e){}if(s)try{s.stop(now()+1.4);}catch(_e){}}_scegli96();}catch(_e){}}
   // [giro 1010 — PO-476] L'INNO A CENTROCAMPO ha la sua musica: «Aeitian National Anthem» (Spring, CC0, opengameart.org), tagliato ai primi 9 s
   //   con dissolvenza (tools: ffmpeg, riga in LICENZE.json «altri» e in docs/governo/CREDITI-fonti.md). Parte quando la scena 3D alza
@@ -772,16 +775,16 @@ const AudioMgr=(function(){
   /* [giro 3520 · PO-3747] Antonio 28/12 su «Generic trailer music» dopo una sconfitta: «più grintoso». MISURATO: 3 secondi di silenzio in testa e 2,2 colpi al
      secondo, il meno ritmato di tutti (gli altri 3,3-5,2). Tolto. Dopo una sconfitta «Tamburi di battaglia» (nostro, tools/audio-3520; Antonio 28/12 «Scegli tu» fra tre campioni), a turno coi tamburi; una stagione senza traguardi non ha piu' il brano da salotto. */
   const BRANI96={vigilia:['vigilia-b','vigilia-c'],riunione:['vigilia-b','vigilia-c'],notte:['vigilia'],vittoria:['vittoria','vittoria-b'],sconfitta:['riscossa','vigilia-c'],vita:['vita','vita-b'],presidente:['presidente'],tenera:['tenera'],
-    sfida:['sfida','vigilia-c'],addio:['vittoria-b']};let _ult96={},_nult96=0;
+    sfida:['sfida','vigilia-c'],addio:['vittoria-b'],/* [giro 3522 · PO-3749] tribal house nostra: «Terrazza» d'estate, «Notte» in palestra e sul pullman */estate:['terrazza','vita-b'],bonghi:['bonghi','vigilia-c'],corteo:['bonghi']};let _ult96={},_nult96=0;
   const _file96=k=>{const W=typeof window!=='undefined'?window:{},L=BRANI96[k];if(W.__CPM_NO_G3496)return k==='riunione'?'vigilia-b':k==='notte'?'vigilia':k==='vigilia'?k:L[0];if(W.__CPM_NO_G3497&&k==='vigilia')return k;
     const g=/^(vittoria|vita)$/.test(k)?Math.floor(Date.now()/864e5):0,O=L.map((_,i)=>L[(i+g)%L.length]);let m=O[0];/* la prima volta: da un giorno all'altro si parte da un brano diverso */
     if(!W.__CPM_NO_G3519)O.forEach(f=>{if((_ult96[f]||0)<(_ult96[m]||0))m=f;});_ult96[m]=++_nult96;return m;};
-  const T96={vigilia:{g:0.42,loop:true},riunione:{g:0.34,loop:true,solo97:1},notte:{g:0.3,loop:true,solo97:1},vittoria:{g:0.5,loop:false,dopo:1.2},sconfitta:{g:0.42,loop:false,dopo:1.2},vita:{g:0.34,loop:true},presidente:{g:0.3,loop:true},/* [giro 3513] nozze e nascita · addio · arrivo, rientro e contestazione */tenera:{g:0.34,loop:true,n:1},addio:{g:0.34,loop:true,n:1},sfida:{g:0.32,loop:true,n:1}};
+  const T96={vigilia:{g:0.42,loop:true},riunione:{g:0.34,loop:true,solo97:1},notte:{g:0.3,loop:true,solo97:1},vittoria:{g:0.5,loop:false,dopo:1.2},sconfitta:{g:0.42,loop:false,dopo:1.2},vita:{g:0.34,loop:true},presidente:{g:0.3,loop:true},/* [giro 3513] nozze e nascita · addio · arrivo, rientro e contestazione */tenera:{g:0.34,loop:true,n:1},addio:{g:0.34,loop:true,n:1},sfida:{g:0.32,loop:true,n:1},estate:{g:0.38,loop:true,n:1},bonghi:{g:0.38,loop:true,n:1},corteo:{g:0.55,loop:true,n:1}};
   const _t96={pila:[],ora:null,src:null,g:null,gen:0,finito:{},n:{},log:[]};
   function _spegni96(){const s=_t96.src,g=_t96.g;_t96.gen++;_t96.ora=null;_t96.src=null;_t96.g=null;if(!s)return;
     try{g.gain.cancelScheduledValues(now());g.gain.setTargetAtTime(0.0001,now(),0.35);s.onended=()=>{try{s.disconnect();g.disconnect();s.buffer=null;}catch(_e){}};s.stop(now()+1.8);}catch(_e){}}
   function _scegli96(){try{let k=_t96.pila.length?_t96.pila[_t96.pila.length-1]:null;
-    if(_fes882.on||_cer161||_inno1010.on||(typeof window!=='undefined'&&window.__CPM_NO_G2696))k=null;
+    if(_fes882.on||(_cer161&&!_cor22)||_inno1010.on||(typeof window!=='undefined'&&window.__CPM_NO_G2696))k=null;
     if(k===_t96.ora)return;_spegni96();if(!k||_t96.finito[k]||SILENT()||!ready||!ctx||!cfg.on.music)return;
     const D=T96[k],gen=_t96.gen,F=_file96(k);_t96.ora=k;_t96.file=F;
     _tryFetchDecode(['ogg','mp3'].map(e=>A149+'music/temi/2696-'+F+'.'+e),0,buf=>{if(gen!==_t96.gen)return;const g=ctx.createGain(),s=ctx.createBufferSource(),t=now()+(D.dopo||0);
@@ -1126,6 +1129,7 @@ const AudioMgr=(function(){
     setOn,setVol,setMaster,toggleMute,getCfg,preview,debug,catalog:()=>Object.keys(SFX),cats:CATS};
 })();
 /* [giro 2696] il tema di una scena: parte quando la scena si apre, si spegne quando si chiude */
+const _g3522On=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3522);/* [giro 3522] */
 function useTema2696(k){React.useEffect(()=>{if(!k)return;try{AudioMgr.tema(k,true);}catch(_e){}return()=>{try{AudioMgr.tema(k,false);}catch(_e){}};},[k]);}
 /* [giro 3494] l'ambiente di una scena: comincia quando la scena si apre, finisce quando si chiude */
 function useAmbiente3494(k){React.useEffect(()=>{if(!k)return;try{AudioMgr.ambiente(k,true);}catch(_e){}return()=>{try{AudioMgr.ambiente(k,false);}catch(_e){}};},[k]);}
@@ -3204,7 +3208,7 @@ function partiteConvocato919(p,club,cal,wk){try{
     const hs=m.hs|0,as=m.as|0;R[e.matchday]={won:hs>as,drew:hs===as,homeScore:hs,awayScore:as,convocato919:true};}
   return R;
 }catch(_e){return{};}}
-function legaDopoTrasferimento212(p,club,ov){
+function legaDopoTrasferimento212(p,club,ov,solo3477){
   const _lgEffAT=((ov||{})[club.id])||club.lg;
   const newClub={...club,lg:_lgEffAT,isU18:false};
   const lc=CLUBS.filter(c=>!c.isU18&&((((ov||{})[c.id])||c.lg)===_lgEffAT));
@@ -3222,22 +3226,31 @@ function legaDopoTrasferimento212(p,club,ov){
      nessun bonus OVR), con homeScore = gol del club come ovunque; la classifica usa quei risultati e il seme di lega del gioco.
      L'anteprima dell'offerta (PO-212) chiama questa stessa funzione: per non rigiocare 17 partite a ogni disegno il risultato si
      tiene in una piccola memoria per (club, lega, stagione, settimana, spostamenti di prestigio). Rosso __CPM_NO_G310A = lo stampo. */
+  let _gio3477=null,_R3477=null;
   const _g310A=!(typeof window!=='undefined'&&window.__CPM_NO_G310A);
   if(_g310A){
     const _sh=p.clubPrestigeShifts||{};const _ck310=[newClub.id||newClub.n,_lgEffAT,p.season||1,currentWeek,JSON.stringify(_sh)].join("|");
     const _M=(legaDopoTrasferimento212._m310=legaDopoTrasferimento212._m310||new Map());
+    /* [giro 3477 · PO-3704] SI GIOCANO SOLO LE GIORNATE CHE SERVONO. Le 17 e piu' giornate passate si giocavano tutte col motore a ogni
+       offerta, dentro il disegno, anche quando la lega e' un'altra e la classifica viene dal mondo (giro 633/927): li' il risultato del
+       motore serve solo se il club nel mondo riposava, e veniva buttato. Ora ogni giornata si gioca la prima volta che qualcuno la legge
+       (_gio3477) e resta nella stessa memoria: stesso seme, stesso risultato. Quando servono tutte (club della tua stessa lega) le prepara
+       a pezzi preparaOfferta3477 mentre leggi l'offerta. Rosso __CPM_NO_G3477 = tutte subito. */
     let _hit=_M.get(_ck310);
-    if(!_hit){const _t0=(typeof performance!=='undefined')?performance.now():0;const _R={};
-      newCalendarFull.forEach(e=>{if(e.week<currentWeek&&!e.type){
+    if(!_hit){_hit={R:{},ms:0};_M.set(_ck310,_hit);if(_M.size>12)_M.delete(_M.keys().next().value);}
+    _gio3477=(e)=>{if(_hit.R[e.matchday])return;const _t0=(typeof performance!=='undefined')?performance.now():0;
         const _opp=lcs.find(c=>c.id===e.opponentId)||{id:e.opponentId,n:e.opponentName,p:65};
         const _sd=(standingsSeed(newClub.id||newClub.n,p.season,e.week)+(e.matchday||0)*31+1)>>>0;
         const _sm=simulateMatch(newClub,_opp,65,e.isHome!==false,_sd,_sh,{motore:true});
-        _R[e.matchday]={won:_sm.won,drew:_sm.drew,homeScore:_sm.homeScore,awayScore:_sm.awayScore};}});
-      _hit={R:_R,ms:Math.round(((typeof performance!=='undefined')?performance.now():0)-_t0)};_M.set(_ck310,_hit);if(_M.size>12)_M.delete(_M.keys().next().value);
-      if(typeof window!=='undefined'){try{window.__CPM_G310A_MS=_hit.ms;}catch(_e){}}}
-    Object.assign(_pastR74,_hit.R);
+        _hit.R[e.matchday]={won:_sm.won,drew:_sm.drew,homeScore:_sm.homeScore,awayScore:_sm.awayScore};
+        _hit.ms+=((typeof performance!=='undefined')?performance.now():0)-_t0;
+        if(typeof window!=='undefined'){try{window.__CPM_G310A_MS=Math.round(_hit.ms);window.__CPM_N3477=(window.__CPM_N3477||0)+1;}catch(_e){}}};
+    _R3477=_hit.R;
   }
   const _conv919=partiteConvocato919(p,newClub,newCalendarFull,currentWeek);/* [giro 919] */
+  const _passate3477=newCalendarFull.filter(e=>e.week<currentWeek&&!e.type);
+  const _tutte3477=()=>{if(!_gio3477)return;_passate3477.forEach(_gio3477);Object.assign(_pastR74,_R3477,_conv919);};
+  if(solo3477)return{mancanti:_gio3477?_passate3477.filter(e=>!_R3477[e.matchday]):[],gioca:_gio3477};
   if(!_g310A)newCalendarFull.forEach(e=>{if(e.week<currentWeek&&!e.type){
     const _pOpp=lcs.find(c=>c.id===e.opponentId)||{p:65};
     const _diff=(newClub.p||70)-(_pOpp.p||65);
@@ -3246,7 +3259,8 @@ function legaDopoTrasferimento212(p,club,ov){
     _pastR74[e.matchday]=_hr<_wp?{won:true,drew:false,homeScore:2,awayScore:0}:_hr<_wp+0.27?{won:false,drew:true,homeScore:1,awayScore:1}:{won:false,drew:false,homeScore:0,awayScore:1};
   }});
   Object.assign(_pastR74,_conv919);/* [giro 919] la giornata giocata da convocato porta il suo risultato (anche nel ramo del motore) */
-  const newCalendar=newCalendarFull.map(e=>{
+  if(typeof window!=='undefined'&&window.__CPM_NO_G3477)_tutte3477();
+  const _calMotore3477=()=>newCalendarFull.map(e=>{
     if(e.week>=currentWeek)return e;
     const _r=_pastR74[e.matchday]||{won:false,drew:true,homeScore:0,awayScore:0};
     const _disp=(e.isHome||_g310A)?_r:{..._r,homeScore:_r.awayScore,awayScore:_r.homeScore};/* [giro 310] col motore homeScore e' gia' il club: mai rovesciato */
@@ -3284,7 +3298,7 @@ function legaDopoTrasferimento212(p,club,ov){
       const sw=_tr633.sett925[e.matchday];const B=e.opponentId;
       const cm=sw.find(m=>m.h===C||m.a===C)||null;const bm=sw.find(m=>m.h===B||m.a===B)||null;
       const r=cm?(cm.h===C?{f:cm.hG,s:cm.aG,W:cm.a}:{f:cm.aG,s:cm.hG,W:cm.h}):null;
-      const v=_conv919[e.matchday]||(r?{won:r.f>r.s,drew:r.f===r.s,homeScore:r.f,awayScore:r.s}:(_pastR74[e.matchday]||{won:false,drew:true,homeScore:0,awayScore:0}));
+      const v=_conv919[e.matchday]||(r?{won:r.f>r.s,drew:r.f===r.s,homeScore:r.f,awayScore:r.s}:((_gio3477&&(_gio3477(e),_R3477[e.matchday]))||_pastR74[e.matchday]||{won:false,drew:true,homeScore:0,awayScore:0}));
       if(_conv919[e.matchday])_t927.convocato++;
       _R633[e.matchday]=v;const f1=v.homeScore|0,s1=v.awayScore|0;
       _gioca927(C,f1,s1);_gioca927(B,s1,f1);
@@ -3328,6 +3342,7 @@ function legaDopoTrasferimento212(p,club,ov){
     try{if(typeof window!=='undefined')window.__CPM_G633={lega:_lgEffAT,giornate:_pass633.length,fonte:'mondo'};}catch(_e){}
     return{lgEff:_lgEffAT,newClub,lcs,seed,newCalendarFull,newCalendar:_cal633,newStandings:ordinaClassifica259(_st633,(a,b)=>b.pts-a.pts||b.gd-a.gd||b.gf-a.gf),pastR:_R633,mondo633:true};
   }
+  _tutte3477();const newCalendar=_calMotore3477();/* [giro 3477] da qui servono tutte */
   if(currentWeek>1){
     const _pastMds=newCalendarFull.filter(e=>!e.type&&e.week<currentWeek);
     for(const _pmd of _pastMds){
