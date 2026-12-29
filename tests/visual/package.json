@@ -247,6 +247,8 @@
     "posa-svelta-3451": "node posa-svelta-3451.mjs",
     "scorta-3450": "node scorta-3450.mjs && node scorta-3450.mjs --rosso",
     "capelli-leggeri-3399": "node capelli-leggeri-3399.mjs",
+    "pullman-pulizia-3660": "node pullman-pulizia-3660.mjs",
+    "pullman-pulizia-3660:rosso": "CPM_ROSSO=1 node pullman-pulizia-3660.mjs",
     "memoria-scene-3398": "node memoria-scene-3398.mjs",
     "memoria-2560": "node memoria-2560.mjs && CPM_ROSSO=1 node memoria-2560.mjs",
     "musica-menu-429": "node musica-menu-429.mjs",
