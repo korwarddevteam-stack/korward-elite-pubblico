@@ -2268,6 +2268,7 @@
     "cessione-870": "node cessione-870.mjs",
     "offerte-351": "node offerte-351.mjs",
     "offerte-448": "node offerte-448.mjs",
+    "torneo-provini-3770": "node torneo-provini-3770.mjs && CPM_VP=360x640 node torneo-provini-3770.mjs && CPM_ROSSO=1 node torneo-provini-3770.mjs",
     "provini-201": "node provini-201.mjs",
     "figlio-850": "node figlio-850.mjs",
     "figlio-852": "node figlio-852.mjs",
