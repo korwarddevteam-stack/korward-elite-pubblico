@@ -57,7 +57,7 @@ async function caso1() { /* A + B + C */
   await p.context().close(); }
 async function caso2() { /* D */
     let p = await apri([R(2, 0, 7.5, 4, 0), R(1, 1, 7.2, 5, 0)]); await c_e(p, c('vigilia3001'), 90000); await misura(p, 'vigilia-3', 'vigilia3001'); await gioca(p, 3, 0); const e3 = await esito(p, 'vinto'); ok(e3.cer, 'D girone vinto: la coppa si alza in campo');
-    ok(await c_e(p, c('finale3770') + '[data-pos="1"]') && /il torneo è vostro/i.test(await testo(p, c('finale3770'))), 'D il finale dice che il torneo e\' vinto'); await misura(p, 'finale-vinto', 'finale3770'); ok(H < 700 || await p.$(c('finale3770') + ' [data-cosa="coppa"]'), 'D la coppa si vede sul finale'); await tocca(p, c('finale3770-avanti'));
+    ok(await c_e(p, c('finale3770') + '[data-pos="1"]') && /il torneo è vostro/i.test(await testo(p, c('finale3770'))), 'D il finale dice che il torneo e\' vinto'); await misura(p, 'finale-vinto', 'finale3770'); ok(H < 700 || await p.$(c('finale3770') + ' [data-cosa="coppetta"]'), 'D la coppa si vede sul finale'); await tocca(p, c('finale3770-avanti'));
     ok(await c_e(p, c('provini-riepilogo')), 'D poi il riepilogo di sempre'); await misura(p, 'riepilogo', 'provino-post'); await tocca(p, c('provini-offerte')); ok(await c_e(p, c('offerte3002')), 'D e le offerte'); await p.context().close();
 }
 async function caso3() { /* E */

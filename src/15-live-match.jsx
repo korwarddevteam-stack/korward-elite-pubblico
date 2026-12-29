@@ -3360,7 +3360,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
   const CEREMONY_DUR=14000;// durata cerimonia 3D prima della card di uscita (skippabile con tap/Enter)
   useEffect(()=>{
     if(phase==="ceremony"){
-      if(titleStakes&&!ceremony)setCeremony({name:titleStakes.name||"TITOLO",kind:titleStakes.kind||"cup"});
+      if(titleStakes&&!ceremony)setCeremony({name:titleStakes.name||"TITOLO",kind:titleStakes.kind||"cup",...(titleStakes.vince3770?{giovane3770:true}:{})/* [giro 3770] coppetta semplice */});
       if(ceremonyEndRef.current)clearTimeout(ceremonyEndRef.current);
       /* [giro 296 PO-534] TESTIMONE della cerimonia (nessun effetto sul gioco): quando comincia, quanto deve durare, quando finisce e CHI
          la chiude («timer» = la sua durata, «salta» = tasto Salta / Invio / Spazio). Misurato al giro 296 su 196 e 198, PC in trasferta,
@@ -4846,7 +4846,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
     // [7.2.0] hook di collaudo della PREMIAZIONE 3D: salta direttamente alla fase ceremony (test-only). Il runner
     //   ceremony-visual.mjs monta LiveMatch (?sit=) e chiama questo per catturare i 4 beat senza dover vincere un titolo.
     window.__CPM_PUSH_MEV202=(min,type,txt)=>{try{pushMatchEvent(min|0,String(type||"sub"),String(txt||"Evento di prova"));return true;}catch(e){return false;}};/* [giro 202, SOLO COLLAUDO] la partita con MOLTI eventi (12 momenti chiave, il tetto della lista) che il pilota seedato non produce: la sonda la provoca */
-    window.__CPM_FORCE_CEREMONY=(o)=>{try{setCeremony({name:(o&&o.name)||"CAMPIONI D'ITALIA",kind:(o&&o.kind)||"league",...((o&&o.light)?{light:true}:{}),...((o&&o.festa)?{festa:o.festa}:{}),...((o&&o.curva)?{curva:o.curva}:{})});setPhase("ceremony");return true;}catch(e){return false;}};/* [7.999.47] anche la cerimonia leggera con i numeri della festa */
+    window.__CPM_FORCE_CEREMONY=(o)=>{try{setCeremony({name:(o&&o.name)||"CAMPIONI D'ITALIA",kind:(o&&o.kind)||"league",...((o&&o.giovane3770)?{giovane3770:true}:{}),...((o&&o.light)?{light:true}:{}),...((o&&o.festa)?{festa:o.festa}:{}),...((o&&o.curva)?{curva:o.curva}:{})});setPhase("ceremony");return true;}catch(e){return false;}};/* [7.999.47] anche la cerimonia leggera con i numeri della festa */
     window.__CPM_PHASE=()=>{try{return phaseRef.current;}catch(e){return null;}};// [7.2.0] fase corrente per il collaudo cerimonia
     /* [7.911.1 — C11] LA CERIMONIA D'INGRESSO NON ERA RAGGIUNGIBILE DA UNA SONDA. Il percorso del provino entra
        dritto in `playing` (misurato: unica fase attraversata, `playing@12393`), quindi tutto cio' che vive nei

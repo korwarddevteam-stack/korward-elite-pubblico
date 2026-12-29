@@ -13,13 +13,16 @@ Tre partite slegate, sempre con la Selezione Granata, contro tre avversarie sort
 - **Le offerte non cambiano**: contano gol e voto come prima, il piazzamento no.
 - Provini cominciati prima (risultati senza punteggio della squadra): finiscono come erano cominciati, senza torneo.
 
+## La coppetta (Antonio 29/12: «una coppa molto semplice, non figa come le altre», scelta «Semplice, da torneo giovanile»)
+Argento liscio su base di legno, piu' piccola, senza cesello né nastri; stessi manici, quindi stessa presa. In campo: `giovane3770` nella cerimonia (src/12, src/15). Sulla schermata finale: disegno `coppetta` in src/17. Gli altri trofei non cambiano. Guardiano `coppa-in-mano-1711`, caso `giovane`: dita sulla coppa per capitano ed eroe, viso libero, passaggio 22 campioni su 23.
+
 ## Codice
 `torneo3770`, `Girone3770`, `Classifica3770`, `Finale3770` in src/17; `EsitoProvino3001`, `Vigilia3001`, `TrialFlow` in src/17; prop `torneo3770` in src/13 e src/15; `titleStakes.vince3770` in src/15. I risultati salvati hanno in più `gf` e `gs`. Interruttore: `__CPM_NO_G3770`.
 
 ## Prove
 - Guardiano `torneo-provini-3770` (384x758, 360x640, 1280x720, testo grande): verde; rosso confermato. Su 400 tornei simulati: 0 errori nei conti, 2,63 gol per gara simulata.
 - Verdi: mappa-unica, test:logic, design-system, provini-201, primi-passi-3000, provini-915, save-compat, career-critical.
-- Non giudicati nella sessione (oltre 7 minuti sulla mia macchina): partita-vera, festa-537. Vanno girati su GitHub Actions.
+- Verdi su GitHub (corsa 52582255715, commit f39228a4, prima della coppetta): partita-vera, festa-537, save-compat, torneo-provini-3770.
 - ⚠️ `__CPM_FINE868` chiamato mentre la scena si carica lascia la premiazione nera: è la sonda, a partita avviata la scena c'è.
 
 ## Unione col giro 3758
