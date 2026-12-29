@@ -1724,3 +1724,12 @@ Misura dopo: porta intera in tutte le scene di tiro del guardiano, pallone dentr
 - **Guardiano** `npm run volano-366` riscritto a passo fisso: 42 s invece di circa 235; verde, rosso 366 (0,188) e rosso 3750 tutti riconosciuti. La tolleranza passa da 0,06 (sei letture a orologio per scena) a 0,10 u, ma ora vale a ogni fotogramma e anche verso il basso.
 - **Vicini verdi:** 20 su gambe, piedi e difensori (`guardia-1683` dura 192 s).
 - **Non girati:** gate completo, partita-vera, telefono.
+
+## Giro 3783 · PO-4010 — festa sul pullman: niente braccio solo teso, teste dritte
+- **Difetto:** sul pullman scoperto un compagno di spalle teneva un braccio solo dritto in alto, fermo (si può fraintendere), un altro aveva la testa rovesciata all'indietro. Venivano da due clip del pacchetto rohr.
+- **Misura:** `rohr-pointing-up-cheering` braccio solo teso nel 35% dei passi; `rohr-hands-up-looking-up` testa a 108 gradi (le altre feste 32-43). Censite 25 esultanze a mano e le clip di tutti i pacchetti: nessun altro caso di festa. Resta il pugno chiuso che pompa (`rohr-fist-up-cheering`), voluto; i cartellini dell'arbitro non sono feste.
+- **Correzione:** `_festa3783` (src/11) al caricamento: la prima clip diventa due pugni al cielo alternati, la seconda raddrizza collo e testa di 64 gradi (ora 44). Vale in ogni scena. Rosso `__CPM_NO_G3783`.
+- **Guardiano:** `festa-pose-3783` (verde e rosso, 18 s).
+- **Controlli toccati:** `indice-2151` e `polsi-festa-2980` misurano la clip di prima, quindi girano con la 3783 spenta. `pugno-2021` era cieco dalla 812 (la scena si apre a pugno già alzato, lui scartava i primi 60 disegni): ora guarda da subito, soglie uguali.
+- **Verdi:** clip-180, gavettone-887, tifosi-parata-2830, parata-705/838/1029/1755, parata-gente-2534, braccia-festa-3268, festa-ferma-3267, festa-composta, festa-braccia-3114, autografi-883/1877/tutti-3222, volti-parata-2716; mappa-unica, test:logic 81/0.
+- **Non giudicato:** mani-parata-1680 supera 280 s. Non girati: gate completo, partita-vera, telefono.
