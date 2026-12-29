@@ -4709,10 +4709,15 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
     const iv=setInterval(()=>{if(_c())clearInterval(iv);},250);
     return()=>clearInterval(iv);
   },[phase,glbTry]);
+  const [nati3706,setNati3706]=useState(0);/* [giro 3706c] */
   useEffect(()=>{/* [7.999.162 PO-232] attesa dei corpi prima di aprire una scena dell'eroe */
     const _set=v=>{corpiHold232Ref.current=v;setCorpiHold232(v);};
     if(phase!=="playing"||kickoffHold){_set(false);return;}
     const _glbExp=(typeof window!=='undefined')&&window.__CPM_GLB!==false&&(function(){try{return localStorage.getItem('cpm-glb')!=='0';}catch(e){return true;}})();
+    /* [giro 3706c] chi comincia dalla panchina puo' arrivare al gioco prima che il montaggio a pezzi (giro 3587) abbia creato i due testimoni dei corpi: l'effetto usciva e,
+       senza una scena dell'eroe che lo rifacesse partire, nessuno guardava piu' i corpi per tutta la gara (stessa trappola del giro 3624). Ora li aspetta. Rosso __CPM_NO_G3706C */
+    if(_glbExp&&!window.__CPM_NO_GLB232&&!window.__CPM_NO_G3706C&&!corpiCap232Ref.current.fatto&&(typeof window.__CPM_CORPI232!=='function'||typeof window.__CPM_PRONTI196!=='function')){
+      _set(false);const iv=setInterval(()=>{if(typeof window.__CPM_CORPI232==='function'&&typeof window.__CPM_PRONTI196==='function'){clearInterval(iv);setNati3706(n=>n+1);}},250);return()=>clearInterval(iv);}
     if(!_glbExp||window.__CPM_NO_GLB232||typeof window.__CPM_CORPI232!=='function'||corpiCap232Ref.current.fatto){_set(false);return;}
     if(_g196On()&&typeof window.__CPM_PRONTI196==='function'){/* [giro 196] stessa trattenuta del cronometro, ma sulla prontezza «nessun corpo sbagliato» e senza il tetto di 8 s: oltre il tetto lungo si gioca in 2D */
       if(modo2D196Ref.current){_set(false);return;}
@@ -4732,7 +4737,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
     if(_chk())return;
     const iv=setInterval(()=>{if(_chk())clearInterval(iv);},250);
     return()=>clearInterval(iv);
-  },[phase,kickoffHold,glbTry]);
+  },[phase,kickoffHold,glbTry,nati3706]);
   const [att241,setAtt241]=useState(0);/* [giro 20 PO-241] rotazione delle schede nel riquadro d'attesa dei corpi */
   useEffect(()=>{if(!corpiHold232)return;const iv=setInterval(()=>setAtt241(n=>n+1),3200);return()=>clearInterval(iv);},[corpiHold232]);
   // VISUAL-TEST (4.82.0): force-situation per validare TUTTE le SITUATIONS in 3D.
