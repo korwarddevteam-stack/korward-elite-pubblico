@@ -1064,8 +1064,9 @@ function TestaFinestra1266({vis,occhiello,titolo,sotto,sottoColore,id}){
 /* z = livello dello scrim (le finestre-impulso stanno a 9997, sotto i dialoghi bloccanti); cpm/pannelloCpm = data-cpm di scrim e pannello. */
 function Modal({open=true,onClose,children,testa,title,footer,width=440,dismissable=true,style={},z=9998,cpm,pannelloCpm,foglio=false,quadro}){
   const[_chi,_setChi]=useState(null);if(!open)return null;const _q=_filo2940()&&!(typeof window!=="undefined"&&window.__CPM_NO_G2797Q);/* [giro 2797] nel filo ogni finestra e' un foglio in basso, e sopra c'e' un quadro: mai mezza schermata vuota */
-  return(<div data-cpm={cpm} onClick={dismissable?onClose:undefined} className={"cpm-fade cpm-velo150"+((foglio||_q)&&_g114()?" cpm-foglio114":"")/* [giro 114 G184-06] sul telefono la finestra e' un foglio ancorato in basso (azioni sotto il pollice), centrata da 900 px */} style={{position:"fixed",inset:0,background:TH.scrim,zIndex:z,display:"flex",alignItems:"center",justifyContent:"center",padding:SP.lg}}>
-    {_q&&<Quadro2797 q={quadro} testa2797={_chi}/>}
+  const _cq=_q&&!window.__CPM_NO_CINEMA&&!(quadro&&quadro.cinema===0);/* su PC ogni finestra e' a due meta': il luogo a sinistra, domande e risposte a destra (il CSS e _cinema guardano le misure). quadro={{cinema:0}} per le finestre di servizio */
+  return(<div data-cpm={cpm} onClick={dismissable?onClose:undefined} className={"cpm-fade cpm-velo150"+((foglio||_q)&&_g114()?" cpm-foglio114":"")+(_cq?" cpm-cinema"+(quadro&&quadro.cinema?"":" cin-gen"):"")/* [giro 114 G184-06] sul telefono la finestra e' un foglio ancorato in basso (azioni sotto il pollice), centrata da 900 px */} style={{position:"fixed",inset:0,background:TH.scrim,zIndex:z,display:"flex",alignItems:"center",justifyContent:"center",padding:SP.lg,"--cin":_cq?club2940().c:undefined}}>
+    {_q&&<Quadro2797 q={_cq?{...(quadro||{}),cinema:1}:quadro} testa2797={_chi}/>}
     <Chi2797.Provider value={_q?_setChi:null}><ModalPannello testa={testa} title={title} footer={footer} onClose={onClose} dismissable={dismissable} width={width} style={style} cpm={pannelloCpm}>{children}</ModalPannello></Chi2797.Provider>
   </div>);
 }
