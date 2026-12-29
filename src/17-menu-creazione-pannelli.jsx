@@ -2647,18 +2647,31 @@ pAwards.youngYears.map(s=><div key={"yy"+s} style={{display:"flex",alignItems:"c
 /* ========================================
    SPRINT 19-20 — Challenges, Locale, Career Export
 ======================================== */
+/* [giro 3775 · PO-4002] Le regole fanno quello che dice il testo. Prima: «La Scalata» non aveva limite di stagione (un titolo della stagione 6
+   valeva ancora) e contava la Primavera; «Scalata Rapida» contava anche i trofei da Primavera e, col primo trofeo alla 4ª stagione da pro,
+   restava sospesa fino al ritiro; «Fedele» scattava una stagione tardi (le stagioni del club si contano al passaggio, dopo il controllo).
+   Ora: titolo e trofeo valgono solo se da PRO (stagione dopo le Primavera: season > u18Seasons) e dentro la finestra; scaduta la finestra la sfida
+   e' fallita nel controllo di quella stessa fine stagione; Fedele conta anche la stagione che si chiude. Le sfide gia' completate o fallite
+   nei salvataggi non si toccano (si valutano solo quelle ancora aperte). Rosso __CPM_NO_G3775 = regole di prima. Guardiano sfide-3775. */
+const _no3775=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G3775;
+const _pro3775=p=>(p.proStatus||"u18")==="pro";
+const _titoloPro3775=(p,max)=>(p.trophies||[]).some(t=>t&&!t.type&&!t.isNational&&(t.season||0)>(p.u18Seasons||0)&&(t.season||0)<=max);
+const _fedele3775=p=>(p.fanLegend||[]).some(f=>f&&(f.seasons||0)>=5)||(_pro3775(p)&&(p.fanLegend||[]).some(f=>f&&f.clubId===(p.club&&(p.club.id||p.club.n))&&(f.seasons||0)+1>=5));
+const _rapida3775=p=>(p.trophies||[]).some(t=>t&&(t.season||0)>(p.u18Seasons||0)&&(t.season||0)<=(p.u18Seasons||0)+3);
 const CHALLENGES=[
   {id:"scalata",icon:"🏔️",name:"La Scalata",desc:"Vinci il campionato entro la stagione 5.",
    /* [7.999.50 PO «la regola»] contava QUALUNQUE trofeo (coppa, Europa, Nazionale): ora solo il campionato, che e' il trofeo
       senza `type` e non della Nazionale (src/18 r.~4117). Rosso __CPM_NO_SCALATA50 = regola di prima. */
-   check:p=>(p.trophies||[]).some(t=>(typeof window!=='undefined'&&window.__CPM_NO_SCALATA50)||(!t.type&&!t.isNational)),fail:p=>(p.season||1)>5&&!(p.trophies||[]).some(t=>(typeof window!=='undefined'&&window.__CPM_NO_SCALATA50)||(!t.type&&!t.isNational)),reward:"🏆 Scalatore Nato"},
+   check:p=>(typeof window!=='undefined'&&window.__CPM_NO_SCALATA50)||_no3775()?(p.trophies||[]).some(t=>(typeof window!=='undefined'&&window.__CPM_NO_SCALATA50)||(!t.type&&!t.isNational)):(_pro3775(p)&&_titoloPro3775(p,5)),
+   fail:p=>_no3775()?((p.season||1)>5&&!(p.trophies||[]).some(t=>(typeof window!=='undefined'&&window.__CPM_NO_SCALATA50)||(!t.type&&!t.isNational))):((p.season||1)>=5&&!_titoloPro3775(p,5)),
+   perche:"Il titolo non e' arrivato entro la stagione 5.",reward:"🏆 Scalatore Nato"},
   {id:"bomber",icon:"🔥",name:"Bomber Puro",desc:"Segna 50 gol in una singola stagione.",
    check:p=>(p.goals||0)>=50,fail:()=>false,reward:"⚽ Macchina da Gol"},
   {id:"talento",icon:"💎",name:"Talento Puro",desc:"Raggiungi OVR 90 prima dei 26 anni.",
-   check:p=>(p.ovr||60)>=90&&(p.age||17)<26,fail:p=>(p.age||17)>=26&&(p.ovr||60)<90,reward:"🌟 Predestinato"},
+   check:p=>(p.ovr||60)>=90&&(p.age||17)<26,fail:p=>(p.age||17)>=26&&(p.ovr||60)<90,perche:"A 26 anni l'OVR non era arrivato a 90.",reward:"🌟 Predestinato"},
   // Sprint 61 — nuove sfide
   {id:"fedele",icon:"❤️",name:"Fedele per Sempre",desc:"Gioca almeno 5 stagioni nello stesso club.",
-   check:p=>(p.fanLegend||[]).some(f=>f.seasons>=5),fail:()=>false,reward:"🏟️ Bandiera del Club"},
+   check:p=>_no3775()?(p.fanLegend||[]).some(f=>f.seasons>=5):_fedele3775(p),fail:()=>false,reward:"🏟️ Bandiera del Club"},
   {id:"nazionale_star",icon:"🌍",name:"Centurione",desc:"Raggiungi 20 presenze in Nazionale.",
    check:p=>(p.nationalCaps||0)>=20,fail:()=>false,reward:"🌟 Capitano Azzurro"},
   {id:"sempreverde",icon:"🎂",name:"Sempreverde",desc:"Gioca ancora a 34 anni o oltre.",
@@ -2666,8 +2679,8 @@ const CHALLENGES=[
   {id:"assist_machine",icon:"🎯",name:"Assist Machine",desc:"Totalizza 75 assist in carriera.",
    check:p=>(p.totalAssists||0)>=75,fail:()=>false,reward:"🎯 Playmaker Leggendario"},
   {id:"scalata_rapida",icon:"🚀",name:"Scalata Rapida",desc:"Vinci un trofeo nelle prime 3 stagioni da pro.",
-   check:p=>{const proStart=(p.u18Seasons||0)+1;return(p.trophies||[]).some(t=>(t.season||0)<=proStart+2);},
-   fail:p=>((p.season||1)-(p.u18Seasons||0))>3&&(p.trophies||[]).length===0,reward:"⚡ Meteora d'Oro"},
+   check:p=>_no3775()?(()=>{const proStart=(p.u18Seasons||0)+1;return(p.trophies||[]).some(t=>(t.season||0)<=proStart+2);})():(_pro3775(p)&&_rapida3775(p)),
+   fail:p=>_no3775()?(((p.season||1)-(p.u18Seasons||0))>3&&(p.trophies||[]).length===0):(_pro3775(p)&&((p.season||1)-(p.u18Seasons||0))>=3&&!_rapida3775(p)),perche:"Nessun trofeo nelle prime 3 stagioni da pro.",reward:"⚡ Meteora d'Oro"},
 ];
 const LOCALE={
   IT:{

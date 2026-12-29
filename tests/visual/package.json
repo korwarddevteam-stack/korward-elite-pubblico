@@ -3062,7 +3062,9 @@
     "segno-2459": "node segno-2459.mjs && node segno-2459.mjs --rosso",
     "estate-2950": "node estate-2950.mjs && CPM_ROSSO=1 node estate-2950.mjs",
     "estate-2951": "node estate-2951.mjs && CPM_ROSSO=1 node estate-2951.mjs",
-    "campetto-2816": "node campetto-2816.mjs && CPM_ROSSO=1 node campetto-2816.mjs"
+    "campetto-2816": "node campetto-2816.mjs && CPM_ROSSO=1 node campetto-2816.mjs",
+    "sfide-3775": "node sfide-3775.mjs",
+    "sfide-3775:rosso": "CPM_ROSSO3775=1 node sfide-3775.mjs"
   },
   "dependencies": {
     "playwright": "^1.48.0",
