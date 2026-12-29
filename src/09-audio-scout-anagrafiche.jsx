@@ -1132,9 +1132,13 @@ const AudioMgr=(function(){
 })();
 /* [giro 2696] il tema di una scena: parte quando la scena si apre, si spegne quando si chiude */
 const _g3522On=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3522);/* [giro 3522] */
-function useTema2696(k){React.useEffect(()=>{if(!k)return;try{AudioMgr.tema(k,true);}catch(_e){}return()=>{try{AudioMgr.tema(k,false);}catch(_e){}};},[k]);}
+/* [giro 3745 · PO-3972] UNA SCENA PREPARATA DIETRO LA HOME E' MUTA. Le scene montate in anticipo accendevano il loro suono d'ambiente e il loro tema mentre eri ancora sulla Home (brusio dello spogliatoio, motore del pullman), e il
+   sottofondo della carriera si spegneva. Ora chi e' montato dietro (preparaScena3441, src/16) non suona: comincia quando la scena si apre. Rosso window.__CPM_NO_G3745 */
+const Nascosta3745=React.createContext(false);
+function _suona3745(k){return React.useContext(Nascosta3745)&&!window.__CPM_NO_G3745?null:k;}
+function useTema2696(k0){const k=_suona3745(k0);React.useEffect(()=>{if(!k)return;try{AudioMgr.tema(k,true);}catch(_e){}return()=>{try{AudioMgr.tema(k,false);}catch(_e){}};},[k]);}
 /* [giro 3494] l'ambiente di una scena: comincia quando la scena si apre, finisce quando si chiude */
-function useAmbiente3494(k){React.useEffect(()=>{if(!k)return;try{AudioMgr.ambiente(k,true);}catch(_e){}return()=>{try{AudioMgr.ambiente(k,false);}catch(_e){}};},[k]);}
+function useAmbiente3494(k0){const k=_suona3745(k0);React.useEffect(()=>{if(!k)return;try{AudioMgr.ambiente(k,true);}catch(_e){}return()=>{try{AudioMgr.ambiente(k,false);}catch(_e){}};},[k]);}
 /* [giro 3514] la sigla di un momento di carriera: parte quando k prende un valore */
 function useMomento3514(k){React.useEffect(()=>{if(k)try{AudioMgr.momento(k);}catch(_e){}},[k]);}
 const _g3514=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3514);

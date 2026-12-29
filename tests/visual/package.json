@@ -28,6 +28,7 @@
     "sala-chiave-3742": "node sala-chiave-3742.mjs && CPM_ROSSO=1 node sala-chiave-3742.mjs",
     "mister-cerca-3743": "node mister-cerca-3743.mjs && CPM_ROSSO=1 node mister-cerca-3743.mjs",
     "sorteggio-pronto-3744": "node sorteggio-pronto-3744.mjs && CPM_ROSSO=1 node sorteggio-pronto-3744.mjs",
+    "muta-dietro-3745": "node muta-dietro-3745.mjs && CPM_ROSSO=1 node muta-dietro-3745.mjs",
     "sala-fila-3711": "node sala-fila-3711.mjs && CPM_ROSSO=1 node sala-fila-3711.mjs",
     "tocco-davanti-3687": "node pullman-3675.mjs && CPM_ROSSO=3687 node pullman-3675.mjs",
     "pullman-3686": "CPM_CASO=estate node pullman-3675.mjs && CPM_CASO=estate CPM_ROSSO=3686 node pullman-3675.mjs && CPM_CASO=estate CPM_GB=2 node pullman-3675.mjs",
