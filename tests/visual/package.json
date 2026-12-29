@@ -770,6 +770,7 @@
     "compagno-cross-3582": "node compagno-cross-3582.mjs",
     "volee-incontro-3583": "node volee-incontro-3583.mjs",
     "murato-pallone-3630": "node murato-pallone-3630.mjs",
+    "murato-guarda-3646": "node murato-guarda-3646.mjs",
     "compagno-prende-3645": "node compagno-prende-3645.mjs",
     "rimessa-attende-3634": "node rimessa-attende-3634.mjs",
     "sterzata-pallone-3633": "node sterzata-pallone-3633.mjs",
