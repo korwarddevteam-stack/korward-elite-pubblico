@@ -1608,3 +1608,15 @@ Censimenti fatti per arrivarci: 119 assist riusciti sul banco; 12 partite vere i
 Falso allarme, da non inseguire di nuovo: sul banco con l'esito forzato su «riuscito» un assist che il motore ha deciso non riuscito diventa «occasione» (testo «mischia» o «il compagno non conclude», eroe fuori quadro nel «dai e vai»). In partita quell'esito non esiste: o è gol, o è «assist servito, parato».
 Limite: area-1894 dipende dalle scene giocate prima (14 e 15 aprono la lista); a scena fredda si conclude da 21-26 u.
 Aperto (giro 3681): festa-libera-3472 rosso circa una volta su quattro. È un difetto vero e raro: un compagno passa a 1,8 u dalla camera per 7 fotogrammi durante l'esultanza.
+
+## Giro 3681 · PO-3908 — Dopo il gol nessuno passa davanti alla camera fino alla fine della scena
+
+Trovato ripetendo festa-libera-3472, rosso circa una volta su tre: un compagno in corsa a 10 u/s tagliava l'immagine a 1,7-2,9 u dall'obiettivo (gi64, seme 52).
+
+Cause misurate: 1) la regola che tiene libera la camera (3472) si spegneva col salto dell'eroe (8,7 s), ma l'esito dura fino a 12 s; 2) per i compagni valeva solo fino a 3 u dall'eroe, cioè nell'ultimo metro quando la camera è vicina; 3) finita l'esultanza ripartiva il largo-eroe (3255, ramo 3648 dei colpi di testa), che spingeva via a 6 u/s i compagni appena abbracciati.
+
+Correzione (src/12, rosso `__CPM_NO_G3681`): la regola vale fino alla fine dell'esito e fino a 0,3 u dall'eroe quando il salto è finito; chi corre verso il quadro si scosta prima di entrarci (0,14 s di anticipo); finita l'esultanza (`_coda3681`) i compagni tornano al loro posto a 3,2 u/s e il largo-eroe non riparte.
+
+Misura: con la forma finale 25 passate su 26 a zero, una con un solo fotogramma; prima fino a 8 fotogrammi. Il controllo ora non conta chi sta sotto il quadro (camera a 4,6 u d'altezza) e stampa chi passa. Prima e dopo: festa-3681-prima-dopo.jpg.
+Riparato anche largo-eroe-3255 (il rosso spegne 3647 e 3402, che da soli tenevano i compagni a 0,88 u).
+Aperti: abbraccio-raccordo-2688 ha il braccio rosso cieco anche col 3681 spento (il verde è a zero); festa-882 supera 280 s e non è giudicata.
