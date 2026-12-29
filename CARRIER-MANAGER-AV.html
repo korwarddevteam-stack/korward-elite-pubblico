@@ -997,7 +997,8 @@ const VOLTI_BIMBI1095=[35,357,920,969,871,819,174,515,153,813,390,999,782,562,63
 /* [giro 3759 · PO-3986, Antonio 29/12 «la Nadia Fracassi la fai diventare più figa»] LA VOCE CHE TI ACCOMPAGNA HA UN RITRATTO SUO, lo stesso ovunque compare: personaggio
    inventato, nato dal volto 8 del catalogo (tools/ritratti/nadia-3759.py). Il volto 8 non lo prende piu' nessun'altra giornalista. Rosso __CPM_NO_G3759. */
 const VOCE3759={chi:"nadia-fracassi",n:1001,f:"voci/nadia-fracassi.webp",da:8};
-const _g3759=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3759);
+const ACCESO3759=false;/* il ritratto nuovo aspetta la scelta di Antonio: con true lo vedono tutti. Il banco lo accende con __CPM_G3759 */
+const _g3759=()=>typeof window!=='undefined'&&!window.__CPM_NO_G3759&&(ACCESO3759||!!window.__CPM_G3759);
 function voltoId23(tipo,chiave,salto){
   const I=VOLTI23.idx;if(!I)return null;
   const sl=_slugVolto(chiave);const t=tipo||"giocatore";
