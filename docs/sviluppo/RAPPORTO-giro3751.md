@@ -17,4 +17,14 @@ Angolo del viso sotto l'orizzonte (`sguardo564`), tutte le scene del ritiro:
 Foto di squadra e viso (`S.f3338`) non toccate.
 
 ## Controllo
-`npm run ritiro-vivi-3751` (quattro scene, verde e rosso). ESITI
+`npm run ritiro-vivi-3751` (quattro scene, verde e rosso):
+| misura | prima | dopo | soglia |
+|---|---|---|---|
+| discorso: errore fra lo sguardo dei giocatori e la testa del mister (mediana) | 24-34 gradi | 0,5 | 14 |
+| viso piu' alto di chi sta fermo (gradi sopra l'orizzonte) | 19 | 4-12 | 13 |
+| chi passeggia, viso sotto l'orizzonte (mediana) | 15 | 5 | 11 |
+| scatto massimo della testa in un fotogramma | - | 6,8-9,8 | 10 |
+Il controllo ha trovato anche un corpo che arrivato all'ombra girava di 28 gradi in un fotogramma: ora 5.
+
+Applauso: e' quello gia' studiato del giro 1712 (`_spalle146` col petto); non si ritocca prima, verrebbe riscritto.
+Nota per le sonde: `apri` prende l'orologio dopo l'inizio della scena; i fotogrammi a tempo fermo non si confrontano. Due corpi possono avere lo stesso numero (il 10): chiave con l'indice.
