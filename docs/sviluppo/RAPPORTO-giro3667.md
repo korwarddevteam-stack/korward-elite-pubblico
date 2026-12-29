@@ -15,8 +15,7 @@ e la stessa firma della carriera. Lo stesso per la verifica trimestrale e il col
 |---|---|---|
 | zona mista, 12 s nel menu | 6,2 s | 0,3 s |
 | sala stampa, 12 s nel menu | 6,8 s | subito |
+| ufficio del mister, 12 s nel menu | 6,1 s | 0,3 s |
 | zona mista, 3 s nel menu | 6,1 s | 3,4 s |
-
-L'ufficio del mister, 12 s nel menu: 0,3 s dopo (il rosso è nella prova).
 
 Controllo `pronta-3667` (verde e rosso). Telefono vero non misurato.
