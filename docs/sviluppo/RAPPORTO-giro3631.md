@@ -14,6 +14,8 @@
 
 **Verdi.** murato-pallone-3630, testa-murata-2933, finta-reagisce-3420, muro-tocca-1863, ladro-scappa-3483, tiro-perso-3122, murato-corpo-1855, barriera-respinge-2955, volee-incontro-3583, mappa-unica, test:logic.
 
+**Adeguato.** compagno-cross-3582: il braccio rosso si giudica sulla distanza minima (0,51-0,76 u contro 3,1-3,4 del verde) e non sulla durata, che ballava fra due giri uguali; tolta la ripetizione del 3630. Il limite del verde è invariato, più uno sulla distanza.
+
 **Rosso già prima.** muro-1596 (vedi giro 3630).
 
 **Non girati.** Gate completo, partita-vera, career-critical.
