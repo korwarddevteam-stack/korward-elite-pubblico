@@ -22,7 +22,7 @@ import { launchBrowser, startServer, installCdnRoutes, sleep } from './lib/harne
 if (!process.env.CPM_CHROME) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 if (!process.env.PLAYWRIGHT_BROWSERS_PATH) process.env.PLAYWRIGHT_BROWSERS_PATH = '/opt/pw-browsers';
 const QUI = path.dirname(fileURLToPath(import.meta.url));
-const A = 'music/menu/429-a-orchestra';
+const A = 'music/menu/3584-tutti-in-campo'; /* [giro 3584] la sigla ha preso il posto del brano d'orchestra: stesse regole */
 
 const AGGANCIO = () => {
   if (window.__A430) return; const L = window.__A430 = { t0: performance.now(), src: [], osc: 0, media: [] };
@@ -95,7 +95,7 @@ async function braccio(rosso) {
     await sleep(22000); // l'intro si chiude da sola
     // 5. uscita
     const esci = async (fn) => { const r0 = vivaMusica(await R(p)).filter(e => e.file === A); await p.evaluate(fn).catch(() => {}); await sleep(250); const r1 = await R(p); const m = r0[0] && r1.src.find(e => e.id === r0[0].id);
-      await sleep(1600); const r2 = await R(p); const m2 = r0[0] && r2.src.find(e => e.id === r0[0].id); return { prima: r0[0] && r0[0].g, mezzo: m && m.g, finito: m2 && m2.finito, file: r0[0] && r0[0].file }; };
+      /* [giro 3584] dal giro 3517 la musica si spegne in 2,2 s (prima 0,9): si aspetta che finisca, al massimo 4 s, non 1,6 s fissi */ await aspetta(p, r => !r0[0] || r.src.some(e => e.id === r0[0].id && e.finito), 4000); const r2 = await R(p); const m2 = r0[0] && r2.src.find(e => e.id === r0[0].id); return { prima: r0[0] && r0[0].g, mezzo: m && m.g, finito: m2 && m2.finito, file: r0[0] && r0[0].file }; };
     const c = await esci(() => AudioMgr.scene('career'));
     /* [giro 435] prima di misurare la dissolvenza d'uscita verso la partita si aspetta che A, ripartito in home, sia ARRIVATO al suo
        volume (>= 90% del guadagno finale del controllo 1): prima bastava che fosse partito, cioe' la sonda misurava la partita nel
