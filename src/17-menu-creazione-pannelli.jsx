@@ -5381,6 +5381,8 @@ const _lum2797=h=>{let v=String(h||"").replace("#","");if(v.length===3)v=v.repla
 function contrasto2797(a,b){const l=_lum2797(a);return b&&Math.abs(_lum2797(b)-l)>.35?b:l>.55?"#14181f":"#ffffff";}
 /* che cosa si vede a ogni passo dell'apertura. extra = {num, acquisto}. Rosso window.__CPM_NO_G3088 = stadio e volto dell'eroe a ogni passo. */
 const _g3088=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3088);
+/* [giro 3499] il pullman del ritiro montato prima del tocco: stessi dati, stessa scena */
+function firmaPar3499(club,q){try{return JSON.stringify([club&&club.id,q.luogo,q.giorni,q.nomi,q.stadio]);}catch(_e){return '';}}
 function quadro3088(k,p,extra){if(!_g3088())return k==="presidente"&&_g3087()?{luogo:"ufficio",chi:chi2797("presidente",p)}:undefined;
   const x=extra||{},cosa=(luogo,che,altro)=>({luogo,chi:null,cosa:{che,...altro}}),c=(p&&p.club)||{};
   if(k==="estate")return cosa("mare","ombrellone");if(k==="ritiro"){let q="monti";try{if(/mare/.test(ritiroPlan(p).loc.clima))q="mare";}catch(_e){}const r=cosa(q,"pullman");if(x.parte3342&&_g3342())r.parte3342=x.parte3342;return r;}
@@ -5411,7 +5413,7 @@ function Quadro2797({q,testa2797}){const[basso,setBasso]=useState(false),rif=use
     {busto&&<span className="cpm-rise" style={{position:"absolute",left:"50%",bottom:23,width:mis,height:mis,marginLeft:-mis/2}}><Volto2797 tipo={chi.tipo} chiave={chi.chiave} tinta={chi.tinta} h={mis}/></span>}
     {v.cosa&&!largo&&h>=(basso?52:90)&&<span className="cpm-rise" key={v.cosa.che} style={{position:"absolute",left:"50%",bottom:26,width:Math.round(mis*.92),height:Math.round(mis*.92),marginLeft:-mis*.46}}><Cosa2797 c={v.cosa} club={club} h={Math.round(mis*.92)}/></span>}
     {v.sala3341&&!largo&&h>=150&&<SalaStampa1187 scala416={1} ctx="apertura" avatarId={v.sala3341.avatarId||0} eroe={v.sala3341.name||""} club={club} trofei={v.sala3341.trophies||null} testate={(v.sala3341.journalists||[]).map(j=>({c:j.color||"#475569",s:String(j.paper||j.name||"").split(/\s+/).map(w=>w[0]).join("").slice(0,3).toUpperCase()}))}/>}
-    {v.parte3342&&!largo&&h>=150&&<Pullman1020 club={club} opp={club} stadio={v.parte3342.stadio} tod="day" parte={v.parte3342} onFine={v.parte3342.onFine}/>}</div>);}
+    {v.parte3342&&!largo&&h>=150&&<ScenaPronta3441 k="partenza" firma={firmaPar3499(club,v.parte3342)}><Pullman1020 club={club} opp={club} stadio={v.parte3342.stadio} tod="day" parte={v.parte3342} onFine={v.parte3342.onFine}/></ScenaPronta3441>}</div>);}
 /* chi ti parla in questo momento */
 function chi2797(k,player){k=String(k||"");const p=player||{},c=p.club||{},ab="#27303f";
   if(/^(procuratore|rinnovo|offert)/.test(k)&&p.agent&&p.agent.name)return{tipo:"procuratore",chiave:p.agent.name,tinta:ab};
