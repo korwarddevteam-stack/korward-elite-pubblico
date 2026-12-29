@@ -18,6 +18,8 @@ const src=await (await fetch('../../src/16-scene-3d-cerimonie.jsx')).text();cons
 /* [giro 1214] il giro 1073 ha messo in testa470 la segnalazione dei volti in arrivo (_arrivo1073), definita fuori dal pezzo TESTE470: senza, testa470 cadeva nel suo catch e la testa non era mai pronta (teste-470/488/496/568/597 «non giudicato» dal 21/12). Fuori dalla scena non serve: la si rimpiazza con un nulla. CPM_NO1214 nel laboratorio = prima. */
 if(typeof window._arrivo1073!=='function'&&!window.__CPM_NO1214)window._arrivo1073=()=>0;
 if(typeof window._veloAttivo1029!=='function')window._veloAttivo1029=()=>false;if(typeof window._g1029w!=='function')window._g1029w=()=>true;
+/* [giro 3639] il giro 3450 fa passare le teste dalla copia compressa (_carica1552, src/11): qui, senza, la testa non arrivava mai e i controlli restavano appesi. Si carica il .glb intero. */
+if(typeof window._carica1552!=='function')window._carica1552=(u,f,q,e)=>new T.GLTFLoader().load(u,f,q,e);
 if(a>=0&&b>a){(0,eval)(src.slice(a,b)+'\n;window.testa470=testa470;window.TESTE470=TESTE470;window.via470=via470;');}
 const corpi={};const grigio=new T.MeshStandardMaterial({color:0xb9a79a,roughness:0.75,metalness:0,skinning:true});
 window.LAB={T,renderer,scene,cam,amb,sun,corpi,

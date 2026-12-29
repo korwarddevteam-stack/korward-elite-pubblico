@@ -1,0 +1,29 @@
+#!/usr/bin/env node
+/* [giro 3655 · PO-3882, Antonio 28/12 «il caricamento è molto lento, a volte diversi secondi»] LA CONFERENZA D'APERTURA SI APRE GIÀ PRONTA.
+   Percorso vero di inizio stagione (Continua · Avvia Stagione · presidente · mercato · conferenza), 384x758, processore CPU volte più lento, LEGGE ms su ogni passo:
+     A · dal passo della conferenza alla sala che si vede (nessuna attesa davanti): al massimo TETTO secondi;
+     B · la sala è quella giusta: l'eroe è seduto, col suo volto, e la scena è una sola;
+     C · fatta la promessa non resta nessuna sala in attesa, e la serata di presentazione si prepara lo stesso;
+     D · nessun errore di pagina.
+   Uso: npm run apertura-stampa-3655 · CPM_ROSSO=1 (__CPM_NO_G3655) deve fallire A. */
+import fs from 'node:fs';
+if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
+const { startServer, launchBrowser, installCdnRoutes, sleep } = await import('./lib/harness.mjs');
+const ROSSO = process.env.CPM_ROSSO === '1', CPU = +(process.env.CPM_CPU || 2), TETTO = +(process.env.CPM_TETTO || 1.2), LEGGE = +(process.env.CPM_LEGGE || 6000), FOTO = process.env.CPM_FOTO || '';
+const S = JSON.parse(fs.readFileSync(new URL('./fixtures/save-1531-inizio-stagione.json', import.meta.url), 'utf8')); Object.assign(S.player, { campDone: true, estateSeason955: S.player.season, tutorialDone: true });
+const srv = await startServer(), b = await launchBrowser(), err = [], ctx = await b.newContext({ viewport: { width: 384, height: 758 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' }); await installCdnRoutes(ctx); const page = await ctx.newPage(); page.on('pageerror', e => err.push(String(e.message).slice(0, 160)));
+await page.addInitScript(([s, r]) => { Object.assign(window, { __CPM_GLB: true, __CPM_TOD: 'night', __CPM_G2794: 1, __CPM_DISCO502: 1, __CPM_DISCO3034: 1, __CPM_SORTE3524: false }, r ? { __CPM_NO_G3655: 1 } : {}); try { localStorage.setItem('cpm-v3', s); localStorage.setItem('cpm-intro-seen', '1'); } catch (e) {}
+  const R = window.__R55 = { a: null, v: null, max: 0 }, g = () => { const passo = [...document.querySelectorAll('button')].some(x => /Puntiamo in alto/.test(x.textContent)); if (passo && R.a == null) R.a = performance.now();
+    if (passo && R.v == null) { const C = document.querySelector('[data-cpm-scena="intervista1187"]:not([data-pronta3441="attesa"] *)'); if (C) { const cv = [...C.querySelectorAll('canvas')].filter(c => c.width > 50 && !/brightness\(0\)/.test(c.style.filter || '')), veli = [...C.querySelectorAll('[data-att2756],[data-att1175a],.a1029v')].filter(e => +getComputedStyle(e).opacity > .5); if (cv.length && !veli.length) R.v = performance.now(); } }
+    requestAnimationFrame(g); }; requestAnimationFrame(g); }, [JSON.stringify(S), ROSSO]);
+await page.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 }); await page.waitForFunction(() => document.getElementById('root').children.length > 0, null, { timeout: 90000 }); await sleep(1500);
+const tocca = async (re, ms = 15000) => { const L = page.locator('button').filter({ hasText: re }).last(); await L.waitFor({ state: 'visible', timeout: ms }); await L.click({ timeout: ms }); };
+await tocca(/Continua/); await page.waitForFunction(() => window.__CPM_CAREER, null, { timeout: 60000 }); await sleep(2500);
+const cdp = await ctx.newCDPSession(page); await cdp.send('Emulation.setCPUThrottlingRate', { rate: CPU });
+await tocca(/Avvia Stagione/i); await sleep(LEGGE / 2); if (FOTO) await page.screenshot({ path: `${FOTO}/passo-1-${+ROSSO}.png` }); for (const re of [/mi dà la carica/, /Ha la mia parola/, /Che mi difenda/, /Grazie, Presidente/]) { await tocca(re); await sleep(re.source.startsWith('Gr') ? LEGGE : 1200); } await tocca(/Benvenuti ai nuovi|Avanti tutta/);
+await page.waitForFunction(() => window.__R55.v, null, { timeout: 60000, polling: 100 }).catch(() => {}); const w = await page.evaluate(() => ({ ...window.__R55, W: (window.__CPM_W3441 || {}).stampa || null })); await sleep(2500); if (FOTO) await page.screenshot({ path: `${FOTO}/sala-${+ROSSO}.png` });
+const q = await page.evaluate(() => { const L = [...document.querySelectorAll('[data-cpm-scena="intervista1187"]')], x = window.__CPM_SALA1187 || {}; return { n: L.length, attesa: document.querySelectorAll('[data-k3441="stampa"][data-pronta3441="attesa"]').length, corpi: x.corpi, figurina: x.figurina, errore: x.errore, chiavi: Object.keys(window).filter(k => /1187/.test(k)).join() }; });
+await tocca(/Puntiamo in alto/); let d = null; const t0 = Date.now(); while (Date.now() - t0 < 25000) { await sleep(700); d = await page.evaluate(() => ({ stampa: document.querySelectorAll('[data-k3441="stampa"]').length, pres: !!document.querySelector('[data-k3441="presentazione"]') })); if (!d.stampa && d.pres) break; }
+await b.close(); srv.close(); const s = w.v ? (w.v - w.a) / 1000 : null;
+const E = [['A', s != null && s <= TETTO, `passo → sala visibile ${s == null ? 'mai' : s.toFixed(2) + ' s'} (tetto ${TETTO}) · preparata ${w.W && w.W.pronta ? ((w.W.pronta - w.W.t0) / 1000).toFixed(1) + ' s prima di essere pronta' : 'no'}`], ['B', q.n === 1 && q.corpi === 1 && q.figurina === true && !q.errore, `sale ${q.n}, corpi ${q.corpi}, col suo volto ${q.figurina}${q.errore ? ', errore ' + q.errore : ''}${q.corpi == null ? ' [' + q.chiavi + ']' : ''}`], ['C', !d.stampa && d.pres, `sale rimaste ${d.stampa}, serata in preparazione ${d.pres}`], ['D', !err.length, `errori ${err.length} ${err[0] || ''}`]];
+for (const [n, ok, t] of E) console.log(`  ${ok ? '✓' : '✗'} ${n} · ${t}`); const v = E.every(e => e[1]); console.log(`${v ? '✅' : '❌'} apertura-stampa-3655 [${ROSSO ? 'rosso' : 'verde'}]`); process.exit(v ? 0 : 1);
