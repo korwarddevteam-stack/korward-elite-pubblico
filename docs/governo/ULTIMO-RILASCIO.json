@@ -1,10 +1,10 @@
 {
-  "versione": "7.999.812",
-  "precedente": "7.999.811",
-  "quando": "2026-12-29T19:30:00Z",
+  "versione": "7.999.813",
+  "precedente": "7.999.812",
+  "quando": "2026-12-29T20:10:00Z",
   "tag": null,
   "modo": "manuale-PO",
   "corsa_treno": "gate completo sul ramo",
-  "nota": "Tante scene si aprono già pronte: ufficio del mister, sala stampa, sorteggio di coppa, intervista dopo «Avanza», cena del presidente, pullman del ritiro (giri 3711-3717, 3736-3737, 3742-3745, 3752-3756); nel ritiro estivo i compagni si guardano e si parlano (3751); in partita il contrasto vinto e la finta persa non fanno attraversare i compagni (3722-3724), la camera tiene insieme eroe e avversario sugli intercetti (3734-3735); Opzioni più semplici (3757); Provini: finestra intera su PC (3771) e pannelli granata (3782); primi passi e guida a ogni schermata (3758, 3772, 3781); sfide iniziali corrette (3775); nell'intro solo la musica e nelle schermate iniziali solo musica (2997, 3585).",
+  "nota": "I provini diventano un mini torneo a quattro squadre, sempre tre partite, con una coppetta semplice da torneo giovanile (giro 3770).",
   "data": "2026-12-21T12:10:00Z"
 }
