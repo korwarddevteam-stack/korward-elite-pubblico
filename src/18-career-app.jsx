@@ -3586,7 +3586,7 @@ const getThisWeekMatchday=()=>{
     return tiro3524Ref.current={s:s3524,si:sorte3524(player),pJ:J.length>0&&Math.random()<0.55?pick(J):null,paper:pick(NEWSPAPERS)};};
   const [via3524,setVia3524]=useState("");useEffect(()=>{if(!player.weekLived)return;const t=setTimeout(()=>setVia3524(s3524),6000);return()=>clearTimeout(t);},[player.weekLived,s3524]);
   const t3524=screen==="dashboard"&&!salta163&&via3524!==s3524?tiro3524():null;
-  const z3524=t3524&&t3524.si?{avatarId:player.avatarId||0,club:player.club||null,eroe:player.name||"",testate:testate3524(player),jName:(t3524.pJ||t3524.paper||{}).name||null,trofei:player.trophies||null}:null,kz3524=z3524?firma3524(z3524):"";
+  const z3524=t3524&&t3524.si?{avatarId:player.avatarId||0,club:player.club||null,eroe:player.name||"",testate:testate3524(player),jName:(t3524.pJ||t3524.paper||{}).name||null,trofei:player.trophies||null}:null,kz3524=z3524&&!(rit3498&&!window.__CPM_NO_G3502)/* [giro 3502 · PO-3729] col ritiro ancora da fare il tasto e' «Avvia Stagione»: il posto e' della piazza, l'intervista viene dopo */?firma3524(z3524):"";
   useEffect(()=>{if(!kz3524)return;return preparaPoi3489('zona',()=><ZonaMista2048 {...z3524}/>,kz3524);},[kz3524]);// eslint-disable-line
   const inv3257=!!weekLiveModal&&weekLiveModal.impId==='wi_murale';/* [giro 3257] mentre si legge l'invito al murale i volti dei tifosi si preparano */
   useEffect(()=>{if(inv3257&&typeof scaldaMurale3257==='function')scaldaMurale3257(player);},[inv3257]);// eslint-disable-line

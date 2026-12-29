@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "ombre-sole-3500": "node ombre-sole-3500.mjs && CPM_ROSSO=1 node ombre-sole-3500.mjs",
-    "pronta-3501": "node pronta-3501.mjs && CPM_ROSSO=1 node pronta-3501.mjs",
+    "pronta-3501": "node pronta-3501.mjs && CPM_ROSSO=1 node pronta-3501.mjs && CPM_ROSSO=3502 node pronta-3501.mjs",
     "pronta-3499": "node pronta-3499.mjs && CPM_ROSSO=1 node pronta-3499.mjs",
     "pronta-3498": "node pronta-3498.mjs && CPM_ROSSO=1 node pronta-3498.mjs",
     "pronta-3437": "node pronta-3437.mjs && CPM_ROSSO=1 node pronta-3437.mjs",
