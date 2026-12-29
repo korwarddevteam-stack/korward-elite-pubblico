@@ -226,6 +226,9 @@ const DUR2995=12.93,APE2995='./assets/apertura/';
 const _fo2995=n=>APE2995+'foto-'+n+'.jpg';
 const TAPPE2995=[{t:0,marchio:1,foto:_fo2995(1)},{t:2.73,a:"Il primo contratto",foto:_fo2995(2)},{t:5.2,a:"La giocata la scegli tu",foto:_fo2995(6)},{t:6.5,a:"E lo stadio esplode",foto:_fo2995(3)},{t:7.87,a:"Una città ai tuoi piedi",foto:_fo2995(4)},{t:10.8,fine:1,foto:_fo2995(5)}];
 const SUONI2995=[[0.4,"ball.kick"],[1.15,"ball.net"],[1.3,"crowd.roar"],[5.22,"ref.whistle"],[5.62,"ball.kick"],[6.05,"ball.net"],[6.2,"crowd.roar"],[7.9,"crowd.applause"],[10.8,"crowd.applause"]];
+/* [giro 2997 · PO-3224 · Antonio 29/12 18:18 «nell'intro lascerei solo la musica di sottofondo»] cori, fischio, calci, rete e applausi del filmato
+   non partono piu', ne' al primo avvio ne' da «Rivedi intro»: resta la musica (AudioMgr.intro, giro 430). Rosso __CPM_NO_G2997 = i suoni di prima. */
+const _suoni2997=()=>{try{return !!(typeof window!=='undefined'&&window.__CPM_NO_G2997);}catch(_e){return false;}};
 const _g2995=()=>{try{return !(typeof window!=='undefined'&&window.__CPM_NO_G2995);}catch(_e){return true;}};
 const _film2995={url:null,p:null,stop:null};
 function _lenta2995(){try{const c=navigator.connection;return !!(c&&(c.saveData||/2g/.test(c.effectiveType||"")));}catch(_e){return false;}}
@@ -259,7 +262,7 @@ function Apertura2995({onDone,nome,riascolto}){
       if(S.foto)S.t+=dt;
       else if(v){if(v.ended)S.t=Math.max(S.t+dt,v.currentTime);else{S.t=v.currentTime;if(v.currentTime!==vt){vt=v.currentTime;fermoDa=o;}else{if(v.paused&&v.currentSrc)v.play().catch(()=>{});if(o-fermoDa>(attesa.current&&vt<=0?2000:3500))passa();}}}
       let n=0;for(let i=0;i<TAPPE2995.length;i++)if(S.t>=TAPPE2995[i].t)n=i;setK(n);
-      while(S.s<SUONI2995.length&&S.t>=SUONI2995[S.s][0]){if(S.t-SUONI2995[S.s][0]<0.6)try{AudioMgr.play(SUONI2995[S.s][1]);}catch(_e){}S.s++;}
+      while(_suoni2997()&&S.s<SUONI2995.length&&S.t>=SUONI2995[S.s][0]){if(S.t-SUONI2995[S.s][0]<0.6)try{AudioMgr.play(SUONI2995[S.s][1]);}catch(_e){}S.s++;}
       try{if(typeof window!=='undefined')window.__CPM_G2995={t:Math.round(S.t*100)/100,k:n,foto:S.foto,anticipo:/^blob:/.test((vid.current&&vid.current.currentSrc)||""),file};}catch(_e){}
       if(S.t>DUR2995+(riascolto?3.5:8))chiudi();
     },80);
@@ -868,34 +871,96 @@ function Privacy134({onClose}){
   </Modal>);
 }
 /* [giro 3410 · PO-3637] la lingua: due tasti, si riparte da dove si era (il salvataggio e' lo stesso nelle due lingue) */
+const vaiLingua3410=v=>{if(v===(window.__CPM_LANG||"it"))return;try{localStorage.setItem("cpm-lingua",v);}catch(_e){}const u=new URL(location.href);u.searchParams.delete("lang");location.replace(u.href);};
 function Lingua3410(){
-  const l=window.__CPM_LANG||"it",vai=v=>{if(v===l)return;try{localStorage.setItem("cpm-lingua",v);}catch(_e){}const u=new URL(location.href);u.searchParams.delete("lang");location.replace(u.href);};
+  const l=window.__CPM_LANG||"it",vai=vaiLingua3410;
   const c=<div role="radiogroup" aria-label="Lingua" data-cpm="lingua3410" style={{display:"flex",gap:6}}>
     {[["it","Italiano"],["en","English"]].map(([v,t])=><button key={v} role="radio" aria-checked={l===v} data-senza-lingua="1" onClick={()=>vai(v)} className="cpm-press cpm-t40"
       style={{flex:"1 1 0",minWidth:0,minHeight:44,borderRadius:RAD.md,cursor:"pointer",fontFamily:"inherit",fontSize:FS.small,fontWeight:FW.bold,background:l===v?TINTE.testo:TINTE.tasto,color:l===v?TINTE.bg:TINTE.testo,border:"1px solid "+(l===v?TINTE.testo:TINTE.bordo)}}>{t}</button>)}
   </div>;
   return _g3005()?<Gruppo3005 t="Lingua"><Card style={{padding:"12px 14px"}}>{c}</Card></Gruppo3005>:<Card style={{padding:"12px 14px"}}>{c}</Card>;
 }
+/* [giro 3757 · PO-3984 · Antonio 29/12 «il menù opzioni miglioralo, rendilo più semplice ed intuitivo»] nel filo Opzioni era una pagina sola lunga quasi tre
+   schermi: 7 righe, 4 comandi di lettura, 5 cursori con altrettanti interruttori, misura e privacy, tutto aperto. Ora la prima pagina sta in uno schermo: in cima
+   le tre cose che si cercano (suono, grandezza del testo, salvare), usabili li'; sotto quattro voci che dicono cosa c'e' dentro e com'e' impostato, ognuna con la
+   sua pagina. ‹ e l'Indietro del telefono tornano alla prima pagina, × chiude. I comandi salvano nelle stesse chiavi di prima. Una voce nuova va nella pagina del
+   suo argomento, mai nella prima. Rosso window.__CPM_NO_G3757 = la pagina unica del giro 3005. Guardiano opzioni-3005. */
+const _g3757=()=>_g3005()&&_g234()&&!(typeof window!=='undefined'&&window.__CPM_NO_G3757);
+Object.assign(ICO2797,{cursori:"M4 7h9M17 7h3M15 5v4M4 12h3M11 12h9M9 10v4M4 17h10M18 17h2M16 15v4",lettere:"M3 18l5-12 5 12M4.700 14h6.600M15.500 18l2.800-6.500 2.700 6.500M16.400 16h3.800"});
+const _riga3757=prima=>({display:"flex",alignItems:"center",gap:SP.md,width:"100%",minHeight:56,padding:"8px 14px",boxSizing:"border-box",border:0,borderTop:prima?0:"1px solid "+TINTE.bordo,background:"transparent",color:TINTE.testo,fontFamily:"inherit",textAlign:"left"});
+const Testi3757=({t,s})=><span style={{flex:"1 1 0",minWidth:0}}><span style={{display:"block",fontSize:FS.body,fontWeight:FW.bold,lineHeight:1.25}}>{t}</span>{s&&<span className="cpm-num" style={{display:"block",fontSize:FS.caption,color:TINTE.sec,lineHeight:1.35}}>{s}</span>}</span>;
+const Lista3757=({children,...r})=><div {...r} style={{flexShrink:0,borderRadius:RAD.lg,border:"1px solid "+TINTE.bordo,background:TINTE.sup,overflow:"hidden"}}>{children}</div>;
+/* un interruttore: si tocca tutta la riga, non solo il pallino */
+function Leva3757({ico,t,s,on,f,prima,cpm}){return(<button type="button" role="switch" aria-checked={!!on} aria-label={t} data-cpm={cpm} onClick={f} className="cpm-press cpm-focus" style={{..._riga3757(prima),cursor:"pointer"}}>
+  {ico&&<Ico2797 k={ico} d={22} col={TINTE.sec}/>}<Testi3757 t={t} s={s}/>
+  <span aria-hidden="true" style={{position:"relative",flexShrink:0,width:46,height:26,borderRadius:RAD.pill,background:on?TH.success:"#4b5364",transition:"background .2s"}}><span style={{position:"absolute",top:3,left:on?23:3,width:20,height:20,borderRadius:"50%",background:"#fff",transition:"left .2s"}}/></span></button>);}
+/* due o tre scelte affiancate, quella attiva e' chiara */
+function Scelte3757({nome,cpm,v,voci,f}){return(<span role="radiogroup" aria-label={nome} data-cpm={cpm} style={{display:"flex",gap:6}}>{voci.map(([k,t,d])=><button key={k} type="button" role="radio" aria-checked={v===k} data-senza-lingua={cpm==="lingua3410"?"1":undefined} onClick={()=>f(k)} className="cpm-press cpm-focus"
+  style={{flex:"1 1 0",minWidth:0,minHeight:44,padding:"0 4px",borderRadius:RAD.md,cursor:"pointer",fontFamily:"inherit",fontSize:d||FS.small,fontWeight:FW.bold,background:v===k?TINTE.testo:TINTE.tasto,color:v===k?TINTE.bg:TINTE.testo,border:"1px solid "+(v===k?TINTE.testo:TINTE.bordo)}}>{t}</button>)}</span>);}
+function Audio3757({cfg,rinfresca}){/* un cursore per voce; a zero la voce e' spenta, muoverlo la riaccende: niente interruttore accanto */
+  const muovi=(k,p)=>{try{if(p>0){AudioMgr.setVol(k,posVol921(p));if(!cfg.on[k])AudioMgr.setOn(k,true);if(cfg.mute)AudioMgr.toggleMute();}else if(cfg.on[k])AudioMgr.setOn(k,false);}catch(_e){}rinfresca();};
+  return(<><Lista3757>
+    <Leva3757 prima ico={cfg.mute?"silenzio":"immagine"} t="Suono" s={cfg.mute?"Tutto spento":"Acceso"} on={!cfg.mute} f={()=>{try{if(!AudioMgr.toggleMute())AudioMgr.preview("sfx");}catch(_e){}rinfresca();}}/>
+    <Leva3757 ico="fulmine" t="Vibrazione" s="Il telefono vibra nei momenti importanti" on={cfg.on.vibr} f={()=>{const v=!cfg.on.vibr;try{AudioMgr.setOn("vibr",v);if(v)AudioMgr.vibrate(40);}catch(_e){}rinfresca();}}/></Lista3757>
+    <Lista3757 data-cpm="volumi3757">{[["crowd","Pubblico"],["match","Partita"],["referee","Arbitro"],["music","Musica"],["sfx","Tasti e menu"]].map(([k,t],i)=>{const p=cfg.on[k]?volPos921(cfg.vol[k]):0,sp=cfg.mute||!p;return(
+      <label key={k} style={{..._riga3757(!i),display:"block",padding:"10px 14px 6px"}}><span style={{display:"flex",justifyContent:"space-between",alignItems:"baseline",gap:SP.sm}}><span style={{fontSize:FS.body,fontWeight:FW.bold}}>{t}</span><span className="cpm-num" style={{fontSize:FS.small,color:TINTE.sec}}>{sp?"Spento":p+"%"}</span></span>
+        <input type="range" min="0" max="100" value={p} data-cpm={"vol3757-"+k} aria-label={"Volume "+t.toLowerCase()} aria-valuetext={sp?"Spento":p+"%"} onChange={e=>muovi(k,+e.target.value)} onPointerUp={()=>{try{AudioMgr.preview(k);}catch(_e){}}} style={{display:"block",width:"100%",height:32,margin:0,accentColor:TINTE.oro,colorScheme:"dark",cursor:"pointer",opacity:sp?.55:1}}/></label>);})}</Lista3757></>);}
+function Ritmo3757(){/* le stesse tre preferenze di Lettura234, con parole piu' semplici */
+  const[,ridis]=useState(0),R=()=>ridis(n=>n+1),P=ritmo3757(),W=(k,v)=>{try{localStorage.setItem(k,v?"1":"0");}catch(_e){}};
+  return(<Lista3757 data-cpm="ritmo3757">
+    <Leva3757 prima cpm="senza-fretta2248" t="Più tempo per scegliere" s="Quattro volte il tempo quando decidi la giocata" on={P.fretta} f={()=>{W("cpm-senza-fretta",!P.fretta);R();}}/>
+    <Leva3757 cpm="riduci3757" t="Meno animazioni" s="Menu e schermate più fermi" on={P.anim} f={()=>{const v=!P.anim;W("cpm-riduci-anim",v);try{document.documentElement.classList.toggle("cpm-riduci234",v);dimenticaScossa909();}catch(_e){}R();}}/>
+    <Leva3757 cpm="scossa909" t="Niente scosse e lampi" s="In partita l'immagine non trema e non lampeggia" on={P.scossa} f={()=>{impostaScossa909(!P.scossa);R();}}/></Lista3757>);}
+function ritmo3757(){const P={fretta:false,anim:false,scossa:false};try{P.fretta=senzaFretta2248();P.anim=document.documentElement.classList.contains("cpm-riduci234");P.scossa=riduciScossa909();}catch(_e){}return P;}
+function Opzioni3757({pag,vai,gruppi,onMenu,strumenti,onPrivacy,piede}){
+  const[cfg,setCfg]=useState(()=>{try{return AudioMgr.getCfg();}catch(_e){return null;}}),rinfresca=()=>{try{setCfg(AudioMgr.getCfg());}catch(_e){}};
+  const[lv,setLv]=useState(()=>livelloTesto235());const testo=v=>{try{localStorage.setItem("cpm-testo-grande",String(v));}catch(_e){}applicaTesto234(v);setLv(v);try{window.dispatchEvent(new CustomEvent("cpm-testo234"));}catch(_e){}};
+  const C=k=>gruppi&&gruppi.carriera.find(x=>x.k===k),salva=C("salva"),L=window.__CPM_LANG||"it";
+  const info=_g1250m()||!window.__CPM_NO_G118P;
+  if(pag==="audio")return cfg?<Audio3757 cfg={cfg} rinfresca={rinfresca}/>:null;
+  if(pag==="ritmo")return <Ritmo3757/>;
+  if(pag==="copia")return <Lista3757>{[C("file"),C("riepilogo")].filter(Boolean).map((v,i)=><Riga3005 key={v.k} v={v} prima={!i}/>)}</Lista3757>;
+  if(pag==="guida")return <Lista3757>{gruppi.guida.filter(Boolean).map((v,i)=><Riga3005 key={v.k} v={v} prima={!i}/>)}</Lista3757>;
+  if(pag==="info")return <><Lista3757>{!window.__CPM_NO_G118P&&<Riga3005 prima v={{k:"privacy",ico:"privacy",cpm:"privacy118",t:"Informativa sulla privacy",s:"Quali dati usa il gioco",f:onPrivacy}}/>}{_g1250m()&&<Misura1250 riga/>}</Lista3757>{piede}</>;
+  const P=ritmo3757(),n=[P.fretta&&"Più tempo per scegliere",P.anim&&"Meno animazioni",P.scossa&&"Niente scosse e lampi"].filter(Boolean);
+  const voci=[cfg&&{k:"audio",ico:"cursori",t:"Volumi e vibrazione",s:"Pubblico, partita, arbitro, musica"},{k:"ritmo",ico:"dashboard",t:"Ritmo e animazioni",s:n.length?n.join(", "):"Tempo per scegliere, movimento"},
+    gruppi&&{k:"guida",ico:"guida",t:"Rivedi le spiegazioni",s:"Primo giorno, partita, filmato iniziale"},gruppi&&{k:"copia",ico:"copiaFile",t:"Copia la carriera",s:"Su file o come messaggio"},info&&{k:"info",ico:"privacy",t:"Privacy e prestazioni",s:"I tuoi dati e la fluidità del gioco"}].filter(Boolean);
+  return(<>
+    <Lista3757 data-cpm="rapide3757">
+      {cfg&&<Leva3757 prima cpm="suono3757" ico={cfg.mute?"silenzio":"immagine"} t="Suono" s={cfg.mute?"Tutto spento":"Acceso"} on={!cfg.mute} f={()=>{try{if(!AudioMgr.toggleMute())AudioMgr.preview("sfx");}catch(_e){}rinfresca();}}/>}
+      <div data-cpm="lettura234" style={{..._riga3757(!cfg),flexWrap:"wrap",rowGap:SP.sm,paddingBottom:12}}><Ico2797 k="lettere" d={22} col={TINTE.sec}/><Testi3757 t="Grandezza del testo"/>
+        <span style={{flex:"1 0 100%"}}><Scelte3757 nome="Grandezza del testo" cpm="gradini235" v={lv} f={testo} voci={[[0,"Normale",12],[15,"Grande",14],[30,"Massimo",16]]}/></span></div>
+      {window.__CPM_LINGUA_APERTA&&<div style={{..._riga3757(),flexWrap:"wrap",rowGap:SP.sm,paddingBottom:12}}><Ico2797 k="europa" d={22} col={TINTE.sec}/><Testi3757 t="Lingua"/><span style={{flex:"1 0 100%"}}><Scelte3757 nome="Lingua" cpm="lingua3410" v={L} f={vaiLingua3410} voci={[["it","Italiano"],["en","English"]]}/></span></div>}
+      {salva&&<div style={_riga3757()}><Ico2797 k="salva" d={22} col={TINTE.sec}/><Testi3757 t="Salva la carriera" s={salva.s}/>
+        <button type="button" data-cpm="salva3757" aria-label="Salva la carriera" onClick={salva.f} className="cpm-press cpm-focus" style={{flexShrink:0,minHeight:44,padding:"0 16px",borderRadius:RAD.md,border:0,background:TINTE.testo,color:TINTE.bg,fontFamily:"inherit",fontSize:FS.small,fontWeight:FW.bold,cursor:"pointer"}}>Salva</button></div>}
+    </Lista3757>
+    <Lista3757 data-cpm="voci3757">{voci.map((v,i)=><Riga3005 key={v.k} v={{...v,f:()=>vai(v.k,v.t)}} prima={!i}/>)}</Lista3757>
+    {onMenu&&<Lista3757><Riga3005 prima v={{k:"menu",ico:"esci",t:"Torna al menu principale",s:"Per cambiare salvataggio o iniziare da capo",f:onMenu}}/></Lista3757>}
+    <Cima3005/>
+    {strumenti&&<Lista3757><div data-cpm="strumenti23" style={{display:"flex",flexDirection:"column",gap:8,padding:"12px 14px"}}><span style={{fontSize:FS.body,fontWeight:FW.bold,color:TINTE.testo}}>Collaudo</span>{strumenti}</div></Lista3757>}
+  </>);}
 function SettingsScreen({onClose,onExitToMenu,strumenti,gruppi}){
+  const _s=_g3757(),[pag3757,setPag3757]=useState(null);/* [giro 3757] null = la prima pagina */
   const _o=_g3005()&&_g234();/* [giro 3005 · PO-3233] nel filo: due riquadri in cima, poi gruppi di righe tutte uguali */
   const[privacy134,setPrivacy134]=useState(false);/* [giro 134 PO-334] */
   /* [giro 471 · PO-701] GESTO NASCOSTO DEL PO: 7 tocchi su «Versione» entro 4 s aprono la conferma; lo sblocco vale sul dispositivo. */
   const[po471,setPo471]=useState(()=>strumentiPO471());const[chiedi471,setChiedi471]=useState(false);const tocchi471=useRef([]);
   const tocca471=()=>{if(!_g471()||po471)return;const t=Date.now();const L=tocchi471.current.filter(x=>t-x<4000);L.push(t);tocchi471.current=L;if(L.length>=7){tocchi471.current=[];setChiedi471(true);}};
   const imposta471=(on)=>{setStrumentiPO471(on);setPo471(on);setChiedi471(false);};
-  useEffect(()=>{if(!_pctab292()||!onClose)return;const f=e=>{if(e.key==="Escape"&&!(e.target&&/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName))){e.preventDefault();onClose();}};document.addEventListener("keydown",f);return()=>document.removeEventListener("keydown",f);},[onClose]);/* [giro 90 PO-292 D8] Esc chiude Opzioni. Rosso __CPM_NO_PCTAB292 */
+  useEffect(()=>{if(!_pctab292()||!onClose)return;const f=e=>{if(e.key==="Escape"&&!(e.target&&/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName))){e.preventDefault();if(pag3757&&!privacy134)setPag3757(null);else onClose();}};document.addEventListener("keydown",f);return()=>document.removeEventListener("keydown",f);},[onClose,pag3757,privacy134]);/* [giro 90 PO-292 D8] Esc chiude Opzioni. Rosso __CPM_NO_PCTAB292 */
   const rif97=useRef(null);React.useLayoutEffect(()=>{if(_F2794())spoglia2797(rif97.current);});/* [giro 2797] titoli e tasti a parole, senza emoji */
   const Seg=({active,label,onClick})=>(
     <button onClick={onClick} className="cpm-press" style={{flex:1,padding:'10px 6px',borderRadius:RAD.md,border:`1.5px solid ${active?TH.primary:TH.cardBorder}`,background:active?(TH.primaryTint||TH.track):'transparent',color:active?TH.brandText:TH.text,cursor:'pointer',fontFamily:'inherit',fontSize:FS.small,fontWeight:active?FW.bold:FW.regular}}>{label}</button>
   );
   return(
     <div {...(_g234()?{role:"dialog","aria-modal":"true","aria-labelledby":"opzioni234"}:{})} ref={rif97} style={{position:'fixed',inset:0,zIndex:9998,background:TH.bg,display:'flex',flexDirection:'column'}}>
-      {_F2794()&&_g234()?<Testa2940 id="opzioni234" titolo="Opzioni" ico={_o?null:"opzioni"} onClose={onClose}/>:<div style={{flexShrink:0,display:'flex',alignItems:'center',justifyContent:'space-between',padding:'14px 16px',borderBottom:`1px solid ${TH.divider||TH.cardBorder}`,background:TH.card}}>
+      {_F2794()&&_g234()?<Testa2940 id="opzioni234" titolo={pag3757?pag3757.t:"Opzioni"} ico={_o?null:"opzioni"} onBack={pag3757?()=>setPag3757(null):null} onClose={onClose}/>:<div style={{flexShrink:0,display:'flex',alignItems:'center',justifyContent:'space-between',padding:'14px 16px',borderBottom:`1px solid ${TH.divider||TH.cardBorder}`,background:TH.card}}>
         {_g234()?<h1 id="opzioni234" style={{margin:0,fontSize:FS.bodyLg,fontWeight:FW.black,color:TH.text}}>⚙️ Opzioni</h1>:<div style={{fontSize:FS.bodyLg,fontWeight:FW.black,color:TH.text}}>⚙️ Opzioni</div>}
         <button onClick={onClose} className="cpm-press" aria-label="Chiudi" style={{width:(_tocco292()||_g114())?44:34,height:(_tocco292()||_g114())?44:34,borderRadius:'50%',border:`1px solid ${TH.cardBorder}`,background:'transparent',color:TH.text,cursor:'pointer',fontFamily:'inherit',fontSize:FS.bodyLg}}>✕</button>
       </div>}
-      <div style={{flex:1,minHeight:0,overflowY:'auto',WebkitOverflowScrolling:'touch',padding:'14px 16px',display:'flex',flexDirection:'column',gap:_sb(14)/* [giro 97 PO-299 D18] 14 (15,7 a schermo) fra Audio, Strumenti e Sessione: lo spazio fra riquadri del giro 91. Rosso __CPM_NO_SPAZIO296 */,...((typeof window!=='undefined'&&!window.__CPM_NO_LARGO292&&window.innerWidth>=900)?{width:'100%',maxWidth:760,margin:'0 auto',boxSizing:'border-box'}:{})}}>{/* [giro 90 PO-292 D12] Opzioni a 1850 px: colonna da 760 */}
+      <div key={pag3757?pag3757.k:"prima"} data-cpm="pagina3757" style={{flex:1,minHeight:0,overflowY:'auto',WebkitOverflowScrolling:'touch',padding:'14px 16px',display:'flex',flexDirection:'column',gap:_s?SP.md:_sb(14)/* [giro 97 PO-299 D18] 14 (15,7 a schermo) fra Audio, Strumenti e Sessione: lo spazio fra riquadri del giro 91. Rosso __CPM_NO_SPAZIO296 */,...((typeof window!=='undefined'&&!window.__CPM_NO_LARGO292&&window.innerWidth>=900)?{width:'100%',maxWidth:760,margin:'0 auto',boxSizing:'border-box'}:{})}}>{/* [giro 90 PO-292 D12] Opzioni a 1850 px: colonna da 760 */}
         {/* [23/09 POC — collaudo PO] tolta la card «Grafica» rimasta vuota; tolte «Musica menu» e «Telecronaca (in arrivo)» */}
+        {_s?<Opzioni3757 pag={pag3757&&pag3757.k} vai={(k,t)=>setPag3757({k,t})} gruppi={gruppi} strumenti={strumenti} onMenu={onExitToMenu&&(()=>{onClose&&onClose();onExitToMenu();})} onPrivacy={()=>{if(privacy134On())setPrivacy134(true);else openPrivacy();}} piede={!window.__CPM_NO_G3075&&<Ingresso3075/>}/>:<>
         {_o&&<Cima3005/>}
         {_o&&gruppi&&<Gruppo3005 t="La tua carriera" ordine={-2} righe={[...gruppi.carriera,onExitToMenu&&{k:"menu",ico:"esci",t:"Torna al menu principale",s:"Per cambiare salvataggio o iniziare da capo",f:()=>{onClose&&onClose();onExitToMenu();}}]}/>}
         {_o&&gruppi&&<Gruppo3005 t="Guida" ordine={-2} righe={gruppi.guida}/>}
@@ -924,7 +989,8 @@ function SettingsScreen({onClose,onExitToMenu,strumenti,gruppi}){
             :<a data-cpm="privacy118" href={PRIVACY_URL} target="_blank" rel="noopener noreferrer" onClick={e=>{e.preventDefault();openPrivacy();}} className="cpm-press cpm-focus" style={{display:'flex',alignItems:'center',justifyContent:'center',minHeight:44,padding:'10px 12px',borderRadius:RAD.md,border:`1px solid ${TH.cardBorder}`,color:TH.brandText,fontWeight:FW.bold,fontSize:FS.body,textDecoration:'none',boxSizing:'border-box'}}>Informativa sulla privacy</a>}
           </Card>)}
         {!via2549(2649)&&<div style={{fontSize:FS.caption,color:TH.faint,textAlign:'center',padding:'2px 0 8px'}}>Le impostazioni si salvano automaticamente.</div>}
-        {_g471()&&po471&&(
+        </>}
+        {_g471()&&po471&&!pag3757&&(
           <Card style={{padding:'10px 14px'}}>
             <div data-cpm="collaudo471-on" style={{display:'flex',alignItems:'center',gap:10}}>
               <span style={{fontSize:FS.bodyLg}}>🐞</span>
@@ -933,7 +999,7 @@ function SettingsScreen({onClose,onExitToMenu,strumenti,gruppi}){
             </div>
           </Card>)}
         {_g1573()&&!_o&&<Btn data-cpm="segnala1573-opzioni" onClick={apriSegnala1573} v="secondary" fw style={{marginBottom:SP.sm}}>🛠️ Segnala un problema</Btn>}{/* [giro 1573] anche da Opzioni, accanto alla versione */}
-        {_g234()&&<div data-cpm="versione234" className="cpm-num" onClick={tocca471} style={{fontSize:FS.caption,color:TH.faint,textAlign:'center',padding:'0 0 10px',userSelect:'none',WebkitUserSelect:'none'}}>Versione {GAME_VERSION}</div>}{/* [giro 234 PO-459 · G195-15] la versione si legge anche qui, dove la cerca chi deve segnalarla */}{!(typeof window!=='undefined'&&window.__CPM_NO_G3075)&&<Ingresso3075/>}{/* [giro 3075] i tempi dell'ultimo ingresso in campo, da fotografare */}
+        {_g234()&&!pag3757&&<div data-cpm="versione234" className="cpm-num" onClick={tocca471} style={{fontSize:FS.caption,color:TH.faint,textAlign:'center',padding:'0 0 10px',userSelect:'none',WebkitUserSelect:'none'}}>Versione {GAME_VERSION}</div>}{/* [giro 234 PO-459 · G195-15] la versione si legge anche qui, dove la cerca chi deve segnalarla */}{!_s&&!(typeof window!=='undefined'&&window.__CPM_NO_G3075)&&<Ingresso3075/>}{/* [giro 3075] i tempi dell'ultimo ingresso in campo, da fotografare */}
       </div>
       {privacy134&&<Privacy134 onClose={()=>setPrivacy134(false)}/>}
       {chiedi471&&<Modal open onClose={()=>setChiedi471(false)} width={360} z={10000}>
@@ -1927,8 +1993,9 @@ function testoIngresso3075(o){try{if(!o||!(o.s>=0))return null;const n=x=>String
   return 'Ultimo ingresso in campo: '+n(o.s)+' s'+(F?' ('+F+')':'')+(o.gpu?' · scheda grafica '+o.gpu:'')+(o.v?' · v '+o.v:'');}catch(_e){return null;}}
 function Ingresso3075(){let o=null;try{o=JSON.parse(localStorage.getItem('cpm-ingresso3075')||'null');}catch(_e){}const t=testoIngresso3075(o);if(!t)return null;
   return <div data-cpm="ingresso3075" className="cpm-num" style={{fontSize:FS.caption,color:TH.faint,textAlign:'center',padding:'0 12px 12px',lineHeight:1.4,userSelect:'text',WebkitUserSelect:'text',overflowWrap:'anywhere'}}>{t}</div>;}
-function Misura1250(){const [on,setOn]=React.useState(()=>{try{return localStorage.getItem('cpm-misura1075')==='1';}catch(_e){return false;}});
+function Misura1250({riga}){const [on,setOn]=React.useState(()=>{try{return localStorage.getItem('cpm-misura1075')==='1';}catch(_e){return false;}});
   const cambia=()=>{const v=!on;try{if(v){localStorage.setItem('cpm-misura1075','1');if(window.__CPM_AVVIA1075)window.__CPM_AVVIA1075();}else{localStorage.removeItem('cpm-misura1075');const M=window.__CPM_M1075;if(M&&M.ferma)M.ferma();}}catch(_e){}setOn(v);};
+  if(riga)return <Leva3757 cpm="misura1250-tasto" ico="attributi" t="Misura prestazioni" s="Registra la fluidità: il riepilogo si apre dal tasto in basso a sinistra" on={on} f={cambia}/>;/* [giro 3757] */
   return(<Card data-cpm="misura1250" style={{padding:'12px 14px'}}>
     {!_g3005()&&<div style={{fontSize:FS.caption,color:TH.muted,textTransform:'uppercase',letterSpacing:1.2,fontWeight:700,marginBottom:10}}>📊 Misura</div>}
     <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:10}}>
