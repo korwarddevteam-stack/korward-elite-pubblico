@@ -3648,8 +3648,15 @@ const getThisWeekMatchday=()=>{
   useEffect(()=>{if(screen!=="dashboard"||typeof scaldaMister3227!=='function')return;try{const v=sackView(player);if(v&&v.st==="sack")scaldaMister3227(v.newName);}catch(_e){}},[screen,player.week,player.season]);// eslint-disable-line
   /* [giro 3492 · PO-3719] l'ufficio del mister si prepara prima del colloquio (src/16). Aperta la verifica la settimana risulta gia' fatta: la scena resta finche' il colloquio e' in coda */
   const uf3492=useRef({k:"",s:"",via:null,sub:false});
+  /* [giro 3743 · PO-3970, Antonio 28/12 «il caricamento è molto lento, a volte diversi secondi»] «IL MISTER TI CERCA» TROVA L'UFFICIO PRONTO. Il colloquio esce a caso quando avanzi la settimana e si apriva dopo 0,9 s senza che l'ufficio
+     fosse montato: circa 4 s di attesa (robot, processore a metà). Ora l'ufficio si monta dietro la Home, che resta usabile, e il colloquio si apre quando è pronto (al massimo 20 s), mai sopra una scena o una domanda aperta; con una
+     partita in mezzo arriva al ritorno. Durante «Vai al prossimo momento» si apre subito, com'era. Rosso window.__CPM_NO_G3743 */
+  const[mister3743,setMister3743]=useState(null),chiama3743=useRef(null);
+  chiama3743.current=d=>{let dietro=false;try{dietro=!window.__CPM_NO_G3743&&_g3492()&&_scena862()&&!!ufficio862('mister',{dialogue:d})&&!corsa3437.current&&!!player.club;}catch(_e){}if(dietro)setMister3743(d);else setCoachModal({dialogue:d,chosen:null,proactive:true});};
+  useEffect(()=>{if(!mister3743||sc3692!=="dashboard")return;const t0=Date.now(),iv=setInterval(()=>{const P=_PR3441.get('ufficio'),pronta=!!(P&&!P.preso&&((window.__CPM_W3441||{}).ufficio||{}).pronta);
+    if(!corsa3437.current&&(!pronta&&Date.now()-t0<20000||davanti3576(SCENE1308)||modaleAperto256()))return;clearInterval(iv);setMister3743(null);setCoachModal({dialogue:mister3743,chosen:null,proactive:true});},200);return()=>clearInterval(iv);},[mister3743,sc3692]);// eslint-disable-line
   useEffect(()=>{const R=uf3492.current,salto=!!salta163,s=(player.season||1)+"|"+(player.week||1);let k="",n="";try{if(sc3692==="dashboard"&&!coachModal&&typeof colloquio3492==="function"&&!document.querySelector('[data-cpm="ufficio862"]')){const sv=sackView(player);
-      n=colloquio3492(player,sv&&sv.st==="sack"&&_g1014()?sv.newName:"",salto);if(n)k=chiave3492(player.club,n);else if(R.k&&(player.lastMonthlyReview||0)===(player.week||1)&&(R.s===s||monthlyReviewModal))k=R.k;}}catch(_e){}
+      n=colloquio3492(player,sv&&sv.st==="sack"&&_g1014()?sv.newName:"",salto);if(!n&&mister3743)n=(player.coach&&player.coach.name)||'mister';if(n)k=chiave3492(player.club,n);else if(R.k&&(player.lastMonthlyReview||0)===(player.week||1)&&(R.s===s||monthlyReviewModal))k=R.k;}}catch(_e){}
     if(k)R.s=s;if(k===R.k&&!(k&&n&&salto&&!R.sub&&!_PR3441.has('ufficio')))return;if(R.via)R.via();R.k=k;R.sub=salto;R.via=k?preparaPoi3489('ufficio',()=><UfficioStage862 club={player.club} coachName={n} tema="fiducia"/>,k,salto):null;});
   useEffect(()=>()=>{const R=uf3492.current;if(R.via)R.via();},[]);
   /* [giro 3524 · PO-3751] l'intervista della settimana (15 su 100 da professionista, 4 in Primavera) si sorteggiava toccando «Vivi la settimana»: ora il sorteggio e' fatto
@@ -3765,6 +3772,7 @@ const getThisWeekMatchday=()=>{
       fine2464:(r)=>{try{if(r&&r.mt)matchTypeRef.current=r.mt;/* [giro 2514] collaudo delle finali di club */onMatchEnd({goals:0,assists:0,homeScore:1,awayScore:0,won:true,drew:false,rating:7,minutesPlayed:90,opponent:"Francia",context:"euroMondiale_ko",...(r||{})});return true;}catch(e){return "error:"+(e&&e.message);}},/* [giro 2464] solo collaudo: la fine VERA di una gara di Europeo/Mondiale col risultato chiesto */
       fine965:(r)=>{try{onMatchEnd({goals:0,assists:0,homeScore:1,awayScore:0,won:true,drew:false,rating:6.5,minutesPlayed:90,opponent:(player.compito876&&player.compito876.opp)||null,...(r||{}),context:"career"});return true;}catch(e){return "error:"+(e&&e.message);}},/* [giro 965] solo collaudo: la fine VERA di una gara di campionato (onMatchEnd) col risultato chiesto, per giudicare la verifica del compito */
       stato965:()=>{try{const d=(player.diary||[]).filter(x=>x&&x.e==="🎯");return {fiducia:player.coachTrust,compito:player.compito876||null,diario:d.length,ultimaDiario:d.length?d[d.length-1].headline:null,log965:(player.log||[]).slice(0,6).filter(x=>/^🎯 Compito/.test(x))};}catch(e){return "error:"+(e&&e.message);}},
+      misterCerca3743:()=>{const d=(COACH_DIALOGUES||[]).find(x=>x&&x.proactive&&x.ufficio);chiama3743.current(d);return !!d;},/* [giro 3743] solo collaudo: il mister ti cerca, come quando avanzi la settimana */
       misterUfficio862:(tema)=>{try{const d=(COACH_DIALOGUES||[]).find(x=>x&&x.proactive&&(tema?x.ufficio===tema:!x.ufficio));if(!d)return false;setCoachModal({dialogue:d,chosen:null,proactive:true});return d.q;}catch(e){return "error:"+(e&&e.message);}},/* [giro 862] solo collaudo: apre il colloquio di un tema (null = uno qualunque, fuori dall'ufficio) */
       misterCerca249:()=>{try{const d=(COACH_DIALOGUES||[]).find(x=>x&&x.proactive);if(!d)return false;setCoachModal({dialogue:d,chosen:null,proactive:true});return true;}catch(e){return "error:"+(e&&e.message);}},/* [giro 249] solo collaudo: apre «Il mister ti cerca» (nel gioco esce a caso, 4% a settimana) */
       motivo249:()=>{try{return _saltaMotivo163();}catch(e){return "error:"+(e&&e.message);}},/* [giro 249] solo collaudo: il motivo del tasto della corsa */
@@ -8084,7 +8092,7 @@ const getThisWeekMatchday=()=>{
       if(fires){
         const pool=COACH_DIALOGUES.filter(d=>d.proactive&&(d.trigger===trigger||!d.trigger));
         const d=pick(pool.length>0?pool:COACH_DIALOGUES.filter(d=>d.proactive&&d.trigger!=="scadenza"));
-        if(d)setTimeout(()=>{if(!showMatchPromptRef.current)setCoachModal({dialogue:d,chosen:null,proactive:true});},900);
+        if(d)setTimeout(()=>{if(!showMatchPromptRef.current)chiama3743.current(d);},900);
       }
     }
     // Sprint E-1: emissione promessa del mister
