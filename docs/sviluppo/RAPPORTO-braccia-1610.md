@@ -1576,5 +1576,6 @@ Unione con la 803: rifatti tutti i controlli dei miei giri recenti, verdi; `drib
 - **Guardiano:** `npm run scambio-quadro-3643`, verde 0,01 · rosso (`__CPM_NO_G3643`) 0,30-0,33 su cinque scene. La soglia del rosso è stata fissata a 0,20 dopo la misura (la prima ipotesi, 0,45, veniva da un altro ordine delle scene).
 - **Riparato:** scambio-indietro-2742 (giudica la camera col pallone lontano: ora spegne il 3643 nei due bracci).
 - **Rossi già prima di questo giro (rifatti sulla base bd8542f44):** ricevente-2532 e frenata-2210 (braccio rosso cieco), passaggio-1893 (gi120, gi22 senza gesto), area-1894 (gi29). compagno-cede-3402: rosso una volta, verde rifatto.
+- **Giri recenti:** 23 controlli verdi. finta-resta-3298 e partenze-2209 rossi due volte su due qui e rossi anche sulla base (finta-resta-3298 era verde al giro 3642: instabile). cross-corsa-3203 (gi165) ancora rosso: il braccio rosso non separa, come prima.
 - **Non girati:** gate completo, partita-vera, prova sul telefono.
 - **Foto:** `scambio-3643-prima-dopo.jpg`.
