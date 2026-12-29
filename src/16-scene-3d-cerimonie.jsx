@@ -18901,7 +18901,7 @@ function FirmaStage1019({club=null,tipo="trasferimento",nome="",avatarId=0,heroN
         const kitCasa=(typeof buildKit==='function')?buildKit(homeHex):{shirt:homeHex,shorts:awayHex,socks:homeHex,shoes:'#141418'};kitCasa.stemma=club;
         const kitPres=Object.assign({stemma:club},kitPres1902(homeHex,awayHex));
         const nuovo=(o)=>{const av=corpoCG23(pkg,{shirt:o.kit.shirt,shorts:o.kit.shorts,socks:o.kit.socks,altezza:o.alt});if(!av)return null;
-          try{if(K){if(o.num)K._applyHyperKit(av,o.kit,null,o.num||undefined,undefined,_nm3610(o.chiave));else K._sotto3577(av,o.kit);}}catch(_e){}
+          try{if(K)K._sotto3577(av,o.kit);}catch(_e){}/* [giro 3577] tutti e due in tuta: la maglia col nome non si vedrebbe */
           try{if(K&&K._vesti573)K._vesti573(av,'tuta',o.kit);}catch(_e){}/* tuta di rappresentanza (l'abito del pacchetto e' quello «terribile», sostituito il 09/12) */
           try{if(typeof cgCorporatura==='function')cgCorporatura(av,{girth:o.girth||1});}catch(_e){}
           const fg=(typeof figurina240==='function')?figurina240(av,o.chiave,'firma',o.ruolo,o.tipoF):null;if(o.ruolo==='presidente'&&_g3227())av.userData.entra3227=true;/* [giro 3227] entra piu' tardi per la foto: il velo aspetta anche il suo viso */if(fg)stato.figurine++;
