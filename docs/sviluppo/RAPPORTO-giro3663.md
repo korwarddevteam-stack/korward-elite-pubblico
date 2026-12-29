@@ -13,3 +13,6 @@ Il volto già in corso finisce. Rosso `__CPM_NO_G3663`, guardiano `npm run fila-
 **Controllo corretto.** `memoria-scene-3398` contava 0,9 s dopo la chiusura, col volto in corso ancora in mano alla fila: ora aspetta che la fila sia vuota (al massimo 15 s) e poi conta. Soglia invariata: zero scene.
 
 **Non provato:** mappa intera, telefono.
+
+**Dopo l'unione con la 805.** Rimessi `pronta-3604` e `pullman-doppio-3605` nella riga di src/16 della MAPPA. `pronta-3606` resta fuori: a un quarto di processore la riunione è pronta
+in 44-60 s (uguale prima e dopo la 805, 57,4 s su 260819db) contro un'attesa massima di 45 s, e il braccio rosso non riproduce più il blocco (745 e 385 ms contro 1450 su 260819db). Si riprende col 3664.
