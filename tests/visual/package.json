@@ -2853,6 +2853,7 @@
     "corpi-apertura-3553": "node corpi-apertura-3553.mjs",
     "maschere-uniche-3574": "node maschere-uniche-3574.mjs",
     "conti-ossa-3550": "node conti-ossa-3550.mjs",
+    "aggiornamento-3636": "node aggiornamento-3636.mjs && CPM_ROSSO=1 node aggiornamento-3636.mjs",
     "trama-colori-3635": "node trama-colori-3635.mjs && CPM_ROSSO=1 node trama-colori-3635.mjs",
     "sotto-tuta-3577": "node sotto-tuta-3577.mjs && CPM_ROSSO=1 node sotto-tuta-3577.mjs",
     "posto-scelto-3578": "node posto-scelto-3578.mjs && CPM_ROSSO=1 node posto-scelto-3578.mjs",
