@@ -1657,3 +1657,20 @@ Misura dopo: porta intera in tutte le scene di tiro del guardiano, pallone dentr
 - **Corretto** in `src/12` (finale 1800, ramo `_g55`): parte un decimo prima, appena il pallone e' dell'altro, e gira al piu' a 2,7 rad/s invece di 3,6. Stesse partite: 167-207 gradi/s, pallone fuori quadro da 13 a 7 fotogrammi. Rosso `__CPM_NO_G3733`.
 - **Guardiano** `duello-giro-3733` (cinque scene): verde 156-209 gradi/s, rosso 216-276; pallone fuori 11 fotogrammi contro 32.
 - **Limite**: in gi155 il pallone resta fuori 0,3 s contro 0,1 di prima. Sul gol subito la camera gira ancora in fretta: e' voluto (giro 1708), deve arrivare prima del pallone.
+
+## Giro 3734 · PO-3961 — passaggio intercettato, si vede chi porta via il pallone
+- VISTO in partita vera (seme 428 hl 2, filtrante): l'avversario usciva a sinistra col pallone, la camera girava a destra e per circa 2 s restava l'eroe nel prato vuoto. Banco (gi60, 26, 57, 24): pallone fuori dal quadro in tutto l'ultimo secondo.
+- FATTO (src/12, `_i34`, rosso `__CPM_NO_G3734`): su passaggio e cross intercettati la camera cerca la rotazione piu' piccola che tiene eroe e pallone insieme (ricerca del giro 3640), guardando dove sara' il pallone fra 0,6 s; arretra fino a 5 u se i due si allargano e non mette il pallone proprio dietro l'eroe.
+- Conseguenza: in queste scene la porta puo' uscire dal quadro. intercetto-porta-2970 e finale-gira-2972 misurano la loro regola con la 3734 spenta in tutti e due i bracci; il quadro nuovo lo giudica intercetto-quadro-3734.
+- Guardiano intercetto-quadro-3734: verde 0,96-1,00, rosso 0,08-0,40.
+- Ritocco al 3733 (duello perso, stesso interruttore): lo sguardo segue prima e di piu' il pallone durante il giro; duello-giro-3733 usciva rosso a tratti (38-40 fotogrammi col pallone fuori), ora 3 su 3 verde (26-32). Resta circa un terzo di secondo col pallone oltre il bordo in due scene.
+- NON GIRATI: gate completo, partita-vera, telefono; cross-area-1281 oltre il tempo (290 s).
+- Dopo l'unione con main: festa-libera-3472 (1-4 fotogrammi) e recupero-pallone-3640 (una scena a 0,63-0,68) escono rossi a tratti; rifatti sulla versione prima del 3734 fanno lo stesso (2 rossi su 3 ciascuno). Si riparano col 3735.
+
+## Giro 3735 · PO-3962 — due controlli rossi a tratti: un difetto vero e la causa comune
+- CAUSA COMUNE (banco): film-1700 guidava l'orologio partendo dall'ora vera del caricamento, quindi la stessa scena forzata cambiava da un giro all'altro. Ora `CPM_CASO=1,2,3…` fa partire l'orologio sempre dalla stessa ora (ogni numero una partenza diversa): otto prove su otto identiche. E' a richiesta, chi non lo usa resta com'era. Lo usano recupero-pallone-3640, intercetto-quadro-3734, duello-giro-3733, festa-libera-3472, dribbling-perso-3603.
+- DIFETTO VERO (src/12, rosso `__CPM_NO_G3735`): pallone vinto e dato a un compagno che cambia lato, la camera lo inseguiva in ritardo. Ora guarda anche dove sara' fra mezzo secondo e arretra mentre cambia lato. Otto partenze per sei scene, fotogrammi col pallone fuori nell'ultimo secondo e mezzo-due: 61 contro 117, caso peggiore 15 contro 22. Terzo braccio in recupero-pallone-3640 (gi35: 0,98 contro 0,68).
+- Duello perso (3733, stesso interruttore): lo sguardo parte prima della camera; verde con tre partenze diverse, resta fino a 0,2 s col pallone oltre il bordo in due scene.
+- festa-libera-3472: i 1-4 fotogrammi rossi erano la camera in arrivo a 40 u/s che incrocia un avversario fermo per 0,03-0,07 s. Il criterio e' CAMBIATO: ora servono tre fotogrammi di fila per «coperto» e due per «addosso»; il rosso resta a 7-37 e 3-12.
+- Provata e scartata: scostare prima gli avversari durante l'arrivo della camera (non migliorava).
+- NON GIRATI: gate completo, partita-vera, telefono.

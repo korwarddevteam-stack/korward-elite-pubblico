@@ -36,4 +36,4 @@ memoria-2483 parte B, Home dopo la prima partita, una corsa per versione:
 Dopo la seconda partita il controllo resta rosso (198 MB, 1 scena viva; 807: 179 MB e 0). Istantanea della memoria: la scena rimasta NON è una partita, è una scena preparata in anticipo dietro la Home (tela 360x470 in pagina, `at41` e `ferma3441` veri). Il guardiano non distingue le scene preparate da quelle dimenticate.
 
 ## Catena
-Il commit è consegnato PRIMA della catena, su richiesta del treno: verdi solo `attesa-persa-3623` e `rete-3707`, girati prima della seconda correzione. Le 17 sentinelle non sono girate alla consegna.
+Girata su f19d48cc (3623 unito alla 808): 20/20 verde. `migrazione-194` rossa alla prima prova, verde alla seconda. memoria-2483 parte B con una partita, stesso codice: 164 MB, 0 scene vive, verde. Gate da 191 scene non girato.
