@@ -1706,3 +1706,12 @@ Misura dopo: porta intera in tutte le scene di tiro del guardiano, pallone dentr
 - **Rosso già prima:** `volano-366`, braccio rosso cieco (0,129 u; sulla base senza il giro 0,115; attesi 0,15); il verde è a posto.
 - **Non girati:** gate completo, partita-vera, telefono.
 - **Dopo l'unione con la 812:** circa 50 controlli rigirati, verdi. `finta-persa-2720` non giudicava più (col seme 61 l'eroe ora resta di fianco a chi scappa): spostato sul seme 63 con partenza fissa, soglie invariate. `gambe-festa-3471`, `sopra-i-corpi-2204` e `dribbling-suo-3294` rossi una volta a banco carico (memoria finita nel primo), verdi da soli.
+
+## Giro 3749 · PO-3976 — Cross respinto, il pallone resta sullo schermo
+
+- **Difetto.** Quando un avversario ferma il cross accanto all'eroe, la camera restava ferma e il pallone ai piedi dell'avversario usciva dal quadro fino a fine scena (gi96, semi 7, 52, 61: insieme nel quadro nello 0% degli ultimi fotogrammi).
+- **Correzione** (src/12, `O9.b49`; rosso `__CPM_NO_G3749`). Vale la ricerca d'inquadratura del 3734 anche per il pallone fermato entro 14 u dall'eroe. La ricerca conosce i limiti veri del campo: la prima stesura dava il 100% ma metteva la camera dietro i cartelloni (visto in foto).
+- **Misure:** eroe e pallone insieme nel quadro 100%, 83% e 100% (semi 52, 61, 7), contro 0%.
+- **Guardiano** `npm run cross-respinto-3749` (tre semi, verde e rosso, 83 s).
+- **Vicini verdi:** intercetto-quadro-3734, recupero-pallone-3640, intercetto-porta-2970, passaggio-lungo-3168, recupero-dietro-3158, finale-gira-2972, vinto-quadro-3421.
+- **Non girati:** gate completo, partita-vera, telefono.
