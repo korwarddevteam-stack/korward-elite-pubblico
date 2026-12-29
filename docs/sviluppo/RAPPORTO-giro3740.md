@@ -21,7 +21,12 @@ Tempo totale per avere la sala pronta: invariato (25-26 s sul banco, bracci alte
 ## Guardiano
 `npm run prep-3740 [-- 1|2|3]`, verde e rosso nella stessa corsa: P il pezzo piu' lungo sta entro meta' del braccio rosso; S trame dei vestiti uguali punto per punto e posa entro 0,015 (le due letture piu' vicine su 12: lo staff respira). Capelli esclusi: arrivano dopo, col volto.
 
-## Correzione
+## Controlli riparati
+- `staff-2576`: rosso anche sulla main 812 («perdita forte: niente»). Davanti alla scena c'era un «momento che ricorderai» senza risposta: la scena aspettava, com'e' giusto. Il controllo ora risponde.
+- `migrazione-194`: instabile sotto carico (due volte il 29/12). Leggeva il salvataggio dopo un tempo fisso, a recupero delle giornate ancora in corso. Ora aspetta `__CPM_REC1418`; verde tre volte su tre con tre copie insieme.
+- `corpi-3549` parte F (festa) resta rossa: «pronte false/false» in tutti e due i bracci, gia' cosi' sulla 810. Le parti O e I sono verdi.
+
+## Correzione al primo commit
 Il messaggio del commit f8e3afa27 dice «5762 -> 1134 ms»: il 1134 NON e' di questa sala. Nella corsa del robot dopo la correzione la sala non si e' aperta e quel fermo era dell'infermeria. Vale la tabella qui sopra, misurata aprendo la stessa sala nei due bracci.
 
 ## Restano
