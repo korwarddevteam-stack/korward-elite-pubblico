@@ -10,3 +10,5 @@ Richiesta: Antonio 29/12 «ora spingi sul gioco!». Il numero 3739 era stato usa
 - Il tempo totale per avere il gala pronto non cala. Telefono vero non misurato.
 
 Visto e non toccato: in una corsa la Home preparava invece la scena di un incontro, con pezzi da 0,6-0,8 s (`_vesti573g`, `_maniSu1884`): è delle scene della settimana.
+
+Guardiano `dietro-3736`, controllo A corretto: nella catena del 3739 è uscito rosso una volta (37 contro 18 ms) e verde alla seconda. Causa: la maschera di mani e scarpe e la ricetta restano in memoria, quindi se un'altra scena le ha già usate il braccio rosso trova il lavoro già fatto. Ora è provocato e senza orologio: ricetta e tinta nello stesso passo 0 volte, col rosso 3 (due corse uguali). I millisecondi restano stampati e non giudicano più.
