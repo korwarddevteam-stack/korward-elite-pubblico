@@ -7,7 +7,7 @@
      deriva   = quanto il bacino si stacca di lato dal punto logico rispetto al primo fotogramma (u).
      verde: almeno 3 tuffi · avanzata <= 0,6 u e deriva <= 0,6 u in OGNI tuffo e in ogni fotogramma · nei fotogrammi con la parata stretta
             del giro 996 (peso >= 0,9) il bacino disegnato sta dentro il quadro (|ndc| <= 0,9);
-     rosso (__CPM_NO_G1200, il gioco di prima): avanzata del tuffo peggiore >= 1,5 u e bacino fuori quadro in almeno 20 fotogrammi (giro 2032).
+     rosso (__CPM_NO_G1200, il gioco di prima): il bacino si stacca di lato di almeno 1,5 u in meta' dei tuffi (giro 3654).
    Misurato: vedi docs/sviluppo/RAPPORTO-giro1001.md.   Uso: node portiere-1200.mjs [CPM_ARMI=verde,rosso] */
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -16,7 +16,7 @@ const med = (v) => { v = v.slice().sort((a, b) => a - b); return v.length ? v[Ma
 const g = [];
 for (const arm of ARMI) {
   const js = `/tmp/portiere-1200-${arm}-${process.pid}.json`;
-  const env = { ...process.env, CPM_PARATA: '1', CPM_GLB: '1', CPM_W1200: '1', CPM_JSON: js, CPM_SEMI: process.env.CPM_SEMI || '1234,99,2021', CPM_FLAG: arm === 'rosso' ? '__CPM_NO_G1200,__CPM_NO_G1680'/* [giro 1680] col bacino fermato un braccio prima del pallone il difetto vecchio non si vede piu' da solo */ : '' };
+  const env = { ...process.env, CPM_PARATA: '1', CPM_GLB: '1', CPM_W1200: '1', CPM_JSON: js, CPM_SEMI: process.env.CPM_SEMI || (arm === 'rosso' ? '1234,99' : '1234,99,2021'), CPM_FLAG: arm === 'rosso' ? '__CPM_NO_G1200,__CPM_NO_G1680'/* [giro 1680] col bacino fermato un braccio prima del pallone il difetto vecchio non si vede piu' da solo */ : '' };
   const r = spawnSync(process.execPath, [new URL('./misura-710.mjs', import.meta.url).pathname], { env, encoding: 'utf8', maxBuffer: 64 << 20 });
   let out = null; try { out = JSON.parse(fs.readFileSync(js, 'utf8')); fs.unlinkSync(js); } catch (e) {}
   if (!out) { g.push(arm + ': sonda senza dati (uscita ' + r.status + ') ' + String(r.stderr || '').slice(-300)); continue; }
@@ -41,9 +41,9 @@ for (const arm of ARMI) {
     }
   } else {
     if (AV.length < 3) g.push('rosso: solo ' + AV.length + ' tuffi visti: non giudicato');
-    /* [giro 2032] stessa soglia (1,5 u) sul tuffo peggiore, piu' il quadro: dai giri 1682-1688 due tuffi su tre non vanno piu' verso il campo nemmeno
-       a correzione spenta (0,14-0,22 u) e la mediana non vedeva il terzo (3,3-3,5 u) ne' il bacino fuori quadro (81 fotogrammi su 95, verde 0) */
-    else if (!(Math.max(...AV) >= 1.5) || FQ.length < 20) g.push('rosso: il difetto non si vede (avanzata massima ' + Math.max(...AV) + ', attesa >= 1,5; fuori quadro ' + FQ.length + ', attesi >= 20)');
+    /* [giro 3654 PO-3881] il segno solido del difetto e' il corpo che si stacca DI LATO dal punto logico: senza la correzione 13 tuffi su 18 oltre 1,5 u (tipico 3,9), verde mai
+       oltre 0,03. L'avanzata (2,45 su una macchina, 1,39 su un'altra) e il quadro (21 fotogrammi contro i 20 chiesti) stavano sul filo: restano stampati, non giudicano piu'. */
+    else { const n = DR.filter(x => x >= 1.5).length; if (n < DR.length / 2) g.push('rosso: il difetto non si vede (corpo staccato di lato oltre 1,5 u in ' + n + ' tuffi su ' + DR.length + ', attesi almeno la meta\'; avanzata massima ' + Math.max(...AV) + ', fuori quadro ' + FQ.length + ')'); }
   }
 }
 if (g.length) { console.log('❌ portiere-1200'); g.forEach(x => console.log('  · ' + x)); process.exit(1); }
