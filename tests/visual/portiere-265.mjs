@@ -90,7 +90,7 @@ async function tiro(sc, rosso, spento) {
     let dMax = 0, xMax = -99; for (let i = iB; i <= iK; i++) { const f = R[i]; dMax = Math.max(dMax, dd(f)); xMax = Math.max(xMax, f.gx); }
     const K = R[iK], vK = Math.hypot(K.vx || 0, K.vz || 0);
     if (process.env.CPM_TRACCIA) for (let i = 0; i <= iK + 2 && i < R.length; i += +(process.env.CPM_TRACCIA)) { const f = R[i]; console.log(`     ${f.ck.toFixed(2)} ${f.ph} arco${f.at} corpo(${f.gx};${f.gz}) bersaglio(${f.ex};${f.ez}) commesso(${f.cx};${f.cz}) v(${f.vx};${f.vz}) stacco${f.sn} pallone(${f.bx};${f.bz}) ${f.op || ''}`); }
-    return { zB: K.cz, dMax: +dMax.toFixed(2), xMax, xK: K.gx, zK: K.gz, vK: +vK.toFixed(2), bers: B.length, gesto: iA >= 0 ? R[iA].op : null };
+    return { opK: K.op || null, /* [giro 3651] se al calcio il gesto e' gia' partito il punto e' quello del gesto (il palo dove va il pallone, 3,54): basta che non superi il palo */ zB: K.cz, dMax: +dMax.toFixed(2), xMax, xK: K.gx, zK: K.gz, vK: +vK.toFixed(2), bers: B.length, gesto: iA >= 0 ? R[iA].op : null };
   } catch (e) { try { await page.close(); } catch (_e) {} return { nonGiud: 'errore: ' + String(e.message || e).slice(0, 100) }; }
 }
 
@@ -105,7 +105,7 @@ async function braccio(rosso) {
     const d = [];
     if (o.prov) { if (o.lat > GIRO) d.push(`giro largo (${o.lat} u di lato rispetto alla retta verso il suo punto)`); if (o.xMax > LINEA) d.push(`in porta (x ${o.xMax}, linea ${LINEA})`); if (o.dF > 1.0 || o.vF > 1.0) d.push(`non torna (dopo 2,5 s a ${o.dF} u dal suo punto, ${o.vF} u/s)`);
       console.log(`  ${d.length ? '✗' : '·'} ${id}: rilasciato a ${o.d0} u dal suo punto in corsa a ${o.v0} u/s · si allontana ancora di ${o.dPiu} u · scarto di lato ${o.lat} u · x massima ${o.xMax} · dopo 2,5 s a ${o.dF} u dal punto, ${o.vF} u/s${d.length ? ' → ' + d.join(', ') : ''}`); }
-    else { if (o.xMax > LINEA) d.push(`in porta prima del calcio (x ${o.xMax}, linea ${LINEA})`); if (o.vK > CORSA) d.push(`in corsa al calcio (${o.vK} u/s)`); if (!rosso && !(Math.abs(o.zB) <= PALI)) d.push(`va fuori dai pali (punto a z ${o.zB}, palo a 3,66)`);
+    else { if (o.xMax > LINEA) d.push(`in porta prima del calcio (x ${o.xMax}, linea ${LINEA})`); if (o.vK > CORSA) d.push(`in corsa al calcio (${o.vK} u/s)`); if (!rosso && !(Math.abs(o.zB) <= (o.opK ? 3.66 : PALI))) d.push(`va fuori dai pali (punto a z ${o.zB}, palo a 3,66)`);
       console.log(`  ${d.length ? '✗' : '·'} ${id}: x massima ${o.xMax} · al calcio (${o.xK}; ${o.zK}) a ${o.vK} u/s · massimo dal bersaglio del suo ciclo ${o.dMax} u (non giudicato) · gesto ${o.gesto || 'nessuno'}${d.length ? ' → ' + d.join(', ') : ''}`); }
     if (d.length) { dif.push(`${id}: ${d.join(', ')}`); if (sc.p) dif.prov = (dif.prov | 0) + 1; } }
   return dif;
