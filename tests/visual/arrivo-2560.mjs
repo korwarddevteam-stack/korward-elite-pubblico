@@ -12,7 +12,7 @@ const SOLO = (process.env.CPM_SOLO || 'A,B,C,D').split(','), FOTO = process.env.
 if (FOTO) fs.mkdirSync(FOTO, { recursive: true });
 const srv = await startServer(), url = `http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`, b = await launchBrowser(), KO = [], no = t => { KO.push(t); console.log('✗ ' + t); };
 async function pagina(rosso) {
-  const ctx = await b.newContext({ viewport: { width: 384, height: 758 }, deviceScaleFactor: +(process.env.CPM_DPR || 1) }), page = await ctx.newPage(); await installCdnRoutes(page);
+  const ctx = await b.newContext({ viewport: { width: +(process.env.CPM_W || 384), height: +(process.env.CPM_H || 758) }, deviceScaleFactor: +(process.env.CPM_DPR || 1) }), page = await ctx.newPage(); await installCdnRoutes(page);
   page.pe = []; page.on('pageerror', e => page.pe.push(String(e.message).slice(0, 200))); page.on('console', m => { if (/pres2559|pres1758|pres1179/.test(m.text())) page.pe.push(m.text().slice(0, 300)); });
   await page.addInitScript(r => { window.__CPM_GLB = true; if (r) window[r] = 1; }, rosso || ''); await page.goto(url, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => !!document.getElementById('root').children.length, null, { timeout: 90000 }); await sleep(400); return page;

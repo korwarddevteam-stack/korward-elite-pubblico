@@ -110,6 +110,9 @@ export async function scenaPresentazione(browser, port, vp, rosso, tag, nk = 3) 
     try { await page.evaluate(() => window.__CPM_CAREER.dismiss()); } catch (e) {}
     await page.evaluate(() => window.__CPM_CAREER.apriPresentazione(1));
     await page.waitForFunction(() => window.__CPM_PRES142 && window.__CPM_PRES142.men && window.__CPM_PRES142.men.length >= 2, null, { timeout: 60000 }); await sleep(2500);
+    /* [giro 3773] la squadra ora applaude alla sua presentazione: qui si misura la posa da FERMI, quindi si aspetta che l'applauso sia finito
+       (senza applauso, col rosso del 3773, la condizione e' vera subito). Durante il gesto la testa dell'omero si sposta (misurato fino a -0,021) e poi torna a +0,016-0,024: nessuna deriva. */
+    await page.waitForFunction(() => window.__CPM_PRES142.men.every(m => { const s = m.userData.st225 || {}; return !(s.w > .001) && (s.b73 !== 1 || (s.f73 === 1 && s.ts > 0)); }), null, { timeout: 60000 }); await sleep(300);
     for (let k = 0; k < nk; k++) { const r = await page.evaluate(() => { const P = window.__CPM_PRES142; return P.men.map((m, i) => ({ chi: i === P.HERO ? 'eroe' : 'm' + i, ...window.__misura146(m) })); });
       S.push(...r.map(x => ({ ...x, fase: 'pres' + k }))); if (k === 0) { await foto(page, `${tag}-presentazione`); await provino(page, 'window.__CPM_PRES142.men[window.__CPM_PRES142.HERO]', `${tag}-presentazione`); } await sleep(1200); }
   } catch (e) { S.push({ errore: 'presentazione: ' + String(e.message || e).slice(0, 140) }); }

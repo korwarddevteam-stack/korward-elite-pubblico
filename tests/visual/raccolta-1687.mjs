@@ -4,7 +4,8 @@
    da vicino (gi10). Misura sullo scheletro VISIBILE: secondi dalla respinta al pallone in mano (mano piu' lontana <= 0,40 u e pallone oltre 0,9 u da
    terra), mani al prato (quota minima della mano piu' bassa), passo piu' lungo del pallone in un fotogramma fuori dal volo (mai un salto).
    Verde: pallone in mano entro 2,6 s, mani scese sotto 0,45 u, passo <= 0,35 u. Rosso (__CPM_NO_G1687): il portiere non lo prende mai.
-   Si giudicano le scene col pallone fermo fra 0,6 e 2,3 u dal portiere; meno di 2 in un braccio = non giudicato = rosso. CPM_CASI="gi:azione:nome,...". */
+   Si giudicano le scene col pallone fermo fra 0,6 e 6 u dal portiere ([giro 3761] dal giro 2660 ci va anche oltre 2,3 u, purche' nessun attaccante ci
+   arrivi prima: oggi in gi10 il pallone muore a 2,6-3,1 u e con la vecchia fascia non si giudicava niente; dove l'attaccante e' piu' vicino la scena non conta); meno di 2 in un braccio = non giudicato = rosso. CPM_CASI="gi:azione:nome,...". */
 import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 const { startServer, launchBrowser, apriPartita780, sleep } = await import('./lib/harness.mjs');
@@ -45,14 +46,14 @@ async function scena(gi, az, nome, flag) {
     });
     const t0 = Date.now(); let fine = 0;
     while (Date.now() - t0 < 60000) { await sleep(500); const s = await page.evaluate(k => { const f = window.__CPM_PHASE(); if (f === 'hl_result') window.__R = 1; if (f !== 'hl_result' && !window.__R) window.__CPM_RESOLVE(k); return { f, n: window.__M1687.n }; }, az); if (s.f === 'hl_result') fine = 1; if (fine && (s.f !== 'hl_result' || s.n > 330)) break; }
-    const m = await page.evaluate(() => { const M = window.__M1687; return { gesto: M.gesto || null, dist: M.dist == null ? null : M.dist, attesa: M.attesa == null ? null : M.attesa, mani: M.mani == null ? null : +M.mani.toFixed(2), passo: +(M.passo || 0).toFixed(2), fotogrammi: M.n, err: M.err }; });
+    const m = await page.evaluate(() => { const M = window.__M1687; const q = window.__CPM_G2660; return { va: q ? q.si : null, gesto: M.gesto || null, dist: M.dist == null ? null : M.dist, attesa: M.attesa == null ? null : M.attesa, mani: M.mani == null ? null : +M.mani.toFixed(2), passo: +(M.passo || 0).toFixed(2), fotogrammi: M.n, err: M.err }; });
     out = { gi, az, nome, ...m };
   } catch (e) { out.err = String(e).slice(0, 160); }
   await page.close().catch(() => {});
   console.log(`  ${flag ? 'rosso' : 'verde'} gi${gi} az${az}: ${JSON.stringify(out)}`);
   return out;
 }
-const braccio = async flag => { const r = [], coda = CASI.slice(); await Promise.all([0, 1].map(async () => { while (coda.length) { const [g, a, nm] = coda.shift(); let x = await scena(g, a, nm, flag); if (x.gesto == null) { console.log('  (scena non partita: la rifaccio una volta)'); x = await scena(g, a, nm, flag); } r.push(x); } })); return r.filter(x => x.gesto === 'block' && x.dist > 0.6 && x.dist < 2.3); };
+const braccio = async flag => { const r = [], coda = CASI.slice(); await Promise.all([0, 1].map(async () => { while (coda.length) { const [g, a, nm] = coda.shift(); let x = await scena(g, a, nm, flag); if (x.gesto == null) { console.log('  (scena non partita: la rifaccio una volta)'); x = await scena(g, a, nm, flag); } r.push(x); } })); return r.filter(x => x.gesto === 'block' && x.dist > 0.6 && x.dist < 6 && (flag || x.dist < 2.3 || x.va === 1)); };
 const V = await braccio(''), R = await braccio('__CPM_NO_G1687');
 await b.close(); srv.close();
 const okV = V.length >= 2 && V.every(x => x.attesa != null && x.attesa <= 2.6 && x.mani <= 0.45 && x.passo <= 0.35), okR = R.length >= 2 && R.every(x => x.attesa == null);
