@@ -25658,6 +25658,19 @@ if(!(typeof window!=='undefined'&&(window.__CPM_NO_G1025||window.__CPM_NO_G1031|
     {u:0.62,o:Object.assign(_b3323(-10,-9,-5,13,22,10,-8,-3,-5),{upperarm_r:{R:40,F:-12},lowerarm_r:{R:40},upperarm_l:{R:30,F:12},lowerarm_l:{R:42}})},
     {u:0.67,o:Object.assign(_b3323(-7,-6,-3,9,15,6,-5,-1,-3),_br3323)},/* si scioglie: braccia gia' giu' (quelle della fine dell'infilata), il busto torna su */
     {u:1.00,o:Object.assign(_b3323(-3,-2,-1,4,6,2,-2,0,-1),_br3323)}];}
+if(!(typeof window!=='undefined'&&(window.__CPM_NO_G1025||window.__CPM_NO_G1031))){/* [giro 3691] stretta e spalla: la destra stringe la mano dell'altro fra i due petti
+   (gomito piegato, mani all'altezza della pancia), il busto gira appena perche' la spalla destra vada avanti, la testa passa a sinistra della sua;
+   la sinistra si apre verso la sua schiena (la porta a destinazione _abbraccio1025, modo spalla) */
+  const _i=JSON.parse(JSON.stringify(CHIAVI868.indossa868[CHIAVI868.indossa868.length-1].o||{}));
+  const _h=(a,b,c,sU,hU,fl)=>({upperarm_r:{R:a,F:6},lowerarm_r:{R:b},upperarm_l:{R:30,F:fl==null?12:fl},lowerarm_l:{R:c},spine_01:{R:-3},spine_02:{R:-4},spine_03:{R:-2},head:{R:-3,U:hU*0.15}});/* in piedi davanti a lui, appena chini: si guardano *//* busto chino verso l'altro, lo sguardo resta su */
+  CHIAVI868.spalla3691_868=[{u:0,o:_i},
+    {u:0.12,o:_h(32,40,50,0,4)},/* la mano va incontro alla sua */
+    {u:0.26,o:_h(36,30,60,0,6)},/* presa col pollice in su, avambracci in piedi fra i due petti: ci si tira vicini */
+    {u:0.40,o:_h(38,26,60,0,6)},
+    {u:0.55,o:_h(36,30,60,0,6)},
+    {u:0.63,o:_h(34,32,56,0,5)},
+    {u:0.74,o:{upperarm_l:{R:12,F:6},upperarm_r:{R:12,F:-6},lowerarm_l:{R:30},lowerarm_r:{R:30},spine_01:{R:-2},spine_02:{R:-3},head:{U:4}}},/* si lascia: le braccia scendono lungo i fianchi (a mezz'aria le mani salivano davanti ai visi) */
+    {u:1.00,o:{upperarm_l:{R:16,F:4},upperarm_r:{R:16,F:-4},lowerarm_l:{R:24},lowerarm_r:{R:24},spine_02:{R:-1}}}];}
 Object.assign(CHIAVI577,CHIAVI868);
 /* [giro 1406 PO-1633] LA SCIVOLATA SULLE GINOCCHIA. «knee_slide» non aveva clip: col corpo acceso l'eroe correva e poi restava in piedi
    fermo (la quota -0,35 del corpo procedurale non arriva al corpo: la sua radice non scende mai sotto zero, src/12 ~17080). Qui la posa:
@@ -25787,7 +25800,11 @@ function _spoglia868(av,S,cache){let n=0;try{_vis868(av).forEach(r=>r.traverse(o
    piano sale dall'orlo oltre la testa (si arrotola verso l'alto), dopo lo scambio scende dalle braccia alzate all'orlo (si infila).
    Rosso __CPM_NO_G3324: maglia che sparisce e compare. */
 const _g3324=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3324);
-const _g3325=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3325);/* [giro 3325] tre pacche che si vedono */
+const _g3325=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3325);
+/* [giro 3691 · PO-3918, Antonio 29/12 10:05 «il braccio dell'eroe attraversa il corpo dell'altro e trovo l'abbraccio ancora poco naturale»]
+   ALTERNATIVA ALL'ABBRACCIO: stretta di mano, spalla destra contro spalla destra e la sinistra che batte sulla schiena dell'altro.
+   Nessun braccio passa attorno al collo. Modo scelto da _m3691(): 'spalla' o 'abbraccio' (__CPM_ABB3691 per provarli, rosso __CPM_NO_G3691). */
+const _m3691=()=>{try{if(typeof window==='undefined'||window.__CPM_NO_G3691)return 'abbraccio';const v=window.__CPM_ABB3691;return v===1||v===true?'spalla':(v||'abbraccio');}catch(_e){return 'abbraccio';}};/* [giro 3325] tre pacche che si vedono */
 const _sm3324=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);};let _v3324=null;
 function _bianca3324(m){const c=m.clone();c.map=null;if(c.color)c.color.set(0xeceff1);if(c.emissive)c.emissive.set(0x1a1c1e);return c;}
 function _arma3324(av){const T=THREE,R={pk:new T.Plane(new T.Vector3(0,1,0),0),pw:new T.Plane(new T.Vector3(0,-1,0),0),ori:[],ov:[],b:null};
@@ -26132,6 +26149,14 @@ function _abbraccio1025(rA,rB,w,t,ry,basso,mix,sc){try{const T=THREE,PB=_ossa102
       if(_pp3325!=null&&pR&&pR.isVector3){/* durante l'arrivo il gomito sta di lato, in fuori: puntato sopra la spalla dell'altro finiva dentro di lui */const L0=pR.length()||1;pR=new T.Vector3(0,-0.25,0).addScaledVector(dx,1).addScaledVector(n,-0.2).normalize().lerp(pR.clone().normalize(),_pp3325).normalize().multiplyScalar(L0);}
       M3323={DR,DL,N:n.clone().negate()};}}
   if(basso>0){tR.y-=basso;tL.y-=basso*0.8;}/* [giro 1279] marcatore a braccia alzate: le mani scendono sulla schiena, sotto le sue braccia */
+  if(sc&&!mix&&_m3691()==='spalla'){/* [giro 3691] solo la sinistra: il palmo sulla scapola destra dell'altro, fuori dal suo braccio; tre pacche che la staccano dalla schiena */
+    const SR=_braccio1025(rB,'r'),srr=SR&&SR.U.getWorldPosition(new T.Vector3()),BL=_braccio1025(rA,'l'),al=BL&&BL.U.getWorldPosition(new T.Vector3());if(!srr||!al||!BL)return 0;
+    const p3=(t>7.25&&t<7.95)?Math.max(0,Math.sin((t-7.25)/0.7*Math.PI*3)):0;
+    /* il palmo sulla spalla del braccio che stringe (fuori dal deltoide destro dell'altro), dita in giu' verso il gomito; le pacche lo staccano di lato */
+    const PL=srr.clone().addScaledVector(dx,-0.06-0.035*p3).addScaledVector(n,0.01);PL.y-=0.07;const DL=new T.Vector3(0,-1,0).addScaledVector(n,0.25).normalize();
+    tL.copy(PL).addScaledVector(DL,-0.08);const eL=al.clone().addScaledVector(dx,-0.12).addScaledVector(n,0.12);eL.y-=0.28;pL=eL.sub(al);
+    {const s0=al,L=0.9*(BL.U.getWorldPosition(new T.Vector3()).distanceTo(BL.F.getWorldPosition(new T.Vector3()))+BL.F.getWorldPosition(new T.Vector3()).distanceTo(BL.H.getWorldPosition(new T.Vector3()))),D=tL.distanceTo(s0);if(D>L&&L>1e-4)tL.sub(s0).multiplyScalar(L/D).add(s0);}/* mai a braccio teso */
+    if(_n31&&_w1025)_clav1031(BL,tL,w);let k=_ik1025(BL,tL,w,pL)?1:0;_mano3323(rA,'l',BL,DL,dx.clone(),w);return k;}
   let k=0;const BR=_braccio1025(rA,'r'),BL=_braccio1025(rA,'l');if(_n31&&_w1025){_clav1031(BR,tR,w);_clav1031(BL,tL,w);}
   /* [giro 2376 PO-2603, rosso __CPM_NO_G2376, guardiano abbraccio-2376] NEL CORO IL BRACCIO ENTRA NELL'ABBRACCIO SENZA SCATTO. MISURATO (partita vera seme 605
      scena 3, compagno a 8 u dalla camera): omero destro 115 gradi in un fotogramma al primo fotogramma dell'abbraccio e 129 all'ultimo. Il peso del coro
@@ -45073,7 +45098,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
              0,14, l'abbraccio 0,39 scivolando, il congedo 0,5-0,7). Ora i due stanno a 0,62 u (la stretta si fa a braccia piegate, l'abbraccio
              col busto che si sporge) dal primo all'ultimo fotogramma, gambe sempre dalla stessa posa ferma (fermi868 fuori dai gesti): piedi
              a 0 mm. Rosso __CPM_NO_G1031: distanze di prima. */
-          if(_V&&_g1031()){const _k31=_t<T8.indossa?0:_t<T8.abbraccio?_sm((_t-T8.indossa-0.05)/0.5):1-_sm((_t-T8.abbraccio+0.1)/0.6);_d=0.31-0.14*_k31;_z1025=0.07+(_g3324()?0.03*_k31:0);}/* [giro 3324] nell'abbraccio ci si sposta di lato: la testa passa oltre la spalla dell'altro, non viso contro viso *//* [giro 1031, Antonio 16/12 18:48 «l'abbraccio mi sembra peggiorato... era meglio prima»] a 0,62 u l'abbraccio col solo busto piegato a 30° faceva scontrare le teste: ora per abbracciarsi si sporge tutto il corpo (bacino avanti 0,14 u, piedi piantati, _gambe1031) e i due sono sfalsati di 0,14 di lato (la testa passa sopra la spalla). Stretta e scambio restano a 0,62 (giro 874) */
+          if(_V&&_g1031()){const _k31=_t<T8.indossa?0:_t<T8.abbraccio?_sm((_t-T8.indossa-0.05)/0.5):1-_sm((_t-T8.abbraccio+0.1)/0.6);_d=0.31-0.14*_k31;_z1025=0.07+(_g3324()?0.03*_k31:0);if(_m3691()==='spalla'){const _k91=_t<T8.indossa?0:_t<T8.abbraccio-0.4?_sm((_t-T8.indossa-0.05)/0.5):1-_sm((_t-T8.abbraccio+0.4)/0.6);/* ci si allontana mentre si lascia la mano: la mano della clip, senza la presa, sta dentro il petto dell'altro */_d=0.31-0.05*_k91;_z1025=0.07-0.07*_k91;}/* [giro 3691] spalla destra contro spalla destra: ognuno va 17 cm alla sua sinistra */}/* [giro 3324] nell'abbraccio ci si sposta di lato: la testa passa oltre la spalla dell'altro, non viso contro viso *//* [giro 1031, Antonio 16/12 18:48 «l'abbraccio mi sembra peggiorato... era meglio prima»] a 0,62 u l'abbraccio col solo busto piegato a 30° faceva scontrare le teste: ora per abbracciarsi si sporge tutto il corpo (bacino avanti 0,14 u, piedi piantati, _gambe1031) e i due sono sfalsati di 0,14 di lato (la testa passa sopra la spalla). Stretta e scambio restano a 0,62 (giro 874) */
           const _pos=(m,x)=>{m.position.x=x;m.position.z=0;m._ctx=x;m._ctz=0;m._htx=x;m._htz=0;m._vx=0;m._vz=0;m._hvx=0;m._hvz=0;m.rotation.y=x<0?Math.PI/2:-Math.PI/2;};/* i due si guardano */
           /* [giro 874] da campione e' il giovane che viene da te: tu aspetti sul cerchio (a 0,46), lui arriva da 3,4 u */
           const _ch874=!!(_M.chiesta&&_g874()&&!(_V&&_g1031())),_dE=(_ch874&&_t<1.3)?_dM:_d,_dO=(_ch874&&_t<1.3)?(3.4-(3.4-_dM)*Math.min(1,_t/1.15)):_d;
@@ -45083,9 +45108,9 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
              procedurale non arriva alla radice del corpo 3D dell'eroe), e la sua mano della stretta finiva dietro il busto. Come nelle altre
              cerimonie (capitano, mister, palco) si gira anche la radice del corpo 3D. */
           if(_g874()){try{for(const m of [hero,_om]){if(!m)continue;const a=(glbAvatars||[]).find(x=>x&&x.proc===m);if(a&&a.root)a.root.rotation.y=m.rotation.y;}}catch(_e874r){}}
-          _S.w874=(_fase==="mano"&&_g874())?Math.min(1,Math.max(0,(_t-1.35)/0.25))*Math.min(1,Math.max(0,(2.7-_t)/0.25)):0;/* [giro 874] peso della presa: entra e esce in 0,25 s */
+          _S.w874=(_fase==="mano"&&_g874())?Math.min(1,Math.max(0,(_t-1.35)/0.25))*Math.min(1,Math.max(0,(2.7-_t)/0.25)):0;if(_V&&_fase==="abbraccio"&&_g874()&&_m3691()==='spalla')_S.w874=_sm((_t-T8.indossa-0.15)/0.35)*_sm((T8.abbraccio-_t)/0.3);/* [giro 3691] la seconda stretta di mano *//* [giro 874] peso della presa: entra e esce in 0,25 s */
           const _n1025=_V&&_g1025();/* [giro 1025] infilarsi ha la sua clip (parte da dove finisce lo scambio), l'abbraccio e' il suo */
-          const _f31=_V&&_g1031();const _gs=(_f31&&(_fase==="incontro"||_fase==="congedo"))?"fermi868":_fase==="mano"?"stretta868":_fase==="togli"?"togli868":_fase==="indossa"?(_n1025?"indossa868":"togli868"):_fase==="scambio"?"scambio868":_fase==="abbraccio"?(_n1025?"abbraccio868":"abbraccio577"):null;
+          const _f31=_V&&_g1031();const _gs=(_f31&&(_fase==="incontro"||_fase==="congedo"))?"fermi868":_fase==="mano"?"stretta868":_fase==="togli"?"togli868":_fase==="indossa"?(_n1025?"indossa868":"togli868"):_fase==="scambio"?"scambio868":_fase==="abbraccio"?(_n1025?(_m3691()==='spalla'?"spalla3691_868":"abbraccio868"):"abbraccio577"):null;
           _S.u868=_fase==="togli"?Math.min(1,(_t-T8.mano)/(T8.togli-T8.mano)):_fase==="indossa"?Math.min(1,(_t-T8.scambio)/(T8.indossa-T8.scambio)):null;/* [scambio vero] togli868 segue il tempo della scena (src/12, mixer dei gesti) */
           sr.current._g868=_gs;if(_om)_om._cel577=_gs;
           if(_V){const _ah=(glbAvatars||[]).find(a=>a&&a.proc===hero),_ao=_om?(glbAvatars||[]).find(a=>a&&a.proc===_om):null;
@@ -50176,7 +50201,7 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
               _S.p3324=(_g3324()&&_g1031()&&_sv868()&&_S.fase1025!=='abbraccio'&&hero&&_om)?_passa3324(_rh,_ro,hero.rotation.y,_om.rotation.y,t):null;/* [giro 3324] il passaggio di mano */
               if(typeof window!=='undefined'&&window.__CPM_G868&&(_CPM_TEST||_SIT_TEST)){window.__CPM_G868.ik1025=_S.ik1025||0;window.__CPM_G868.w1025=+wA.toFixed(2);window.__CPM_G868.e1025=window.__CPM_E1025||null;}}
             /* [giro 1031] la vita del corpo DOPO l'abbraccio (anche le braccia che lasciano la schiena dell'altro seguono la scia) e prima della presa */
-            if(_g1031()&&_sv868()){const _t31=_S.t||0,_dt31=(_S.t31!=null)?Math.max(0,_t31-_S.t31):0,_rs31=_S.t31==null||_t31<_S.t31;_S.t31=_t31;const _lt31=(_t31>=TEMPI868.abbraccio-0.3&&_t31<TEMPI868.abbraccio+0.9)?4:1;/* sciogliere l'abbraccio: le braccia scendono piano, non cadono */_S.vita1031=_vita1031(_rh,hero.rotation.y,_t31,_dt31,0,_rs31,_lt31)+_vita1031(_ro,_om.rotation.y,_t31,_dt31,1,_rs31,_lt31);}
+            if(_g1031()&&_sv868()){const _t31=_S.t||0,_dt31=(_S.t31!=null)?Math.max(0,_t31-_S.t31):0,_rs31=_S.t31==null||_t31<_S.t31;_S.t31=_t31;const _lt31=(_t31>=TEMPI868.abbraccio-0.3&&_t31<TEMPI868.abbraccio+0.9)?(_m3691()==='spalla'?1.5:4):1;/* [giro 3691] dalla stretta l'avambraccio e' in piedi: con la scia lunga la mano restava davanti al petto mezzo secondo *//* sciogliere l'abbraccio: le braccia scendono piano, non cadono */_S.vita1031=_vita1031(_rh,hero.rotation.y,_t31,_dt31,0,_rs31,_lt31)+_vita1031(_ro,_om.rotation.y,_t31,_dt31,1,_rs31,_lt31);}
             if(_w>0&&_g874()){_presa874(_rh,_S,'e',_sx,0);_presa874(_ro,_S,'o',-_sx,0);/* prima le due mani come le mette la posa, poi la presa: entrambe dello stesso fotogramma */_S.ik874=[_presa874(_rh,_S,'e',_sx,_w)?1:0,_presa874(_ro,_S,'o',-_sx,_w)?1:0];}
             if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST||window.__CPM_REC)){const W=window.__CPM_G868;if(W){const a=_palmo874(_rh,sr.current._p874a||(sr.current._p874a=new THREE.Vector3())),b=_palmo874(_ro,sr.current._p874b||(sr.current._p874b=new THREE.Vector3()));
               if(a&&b){const dd=+a.distanceTo(b).toFixed(3);W.palmi=dd;W.wPresa=+(+_w).toFixed(2);if(_S.t>=1.6&&_S.t<=2.45){W.palmiMax=Math.max(W.palmiMax||0,dd);W.palmiMin=Math.min(W.palmiMin==null?9:W.palmiMin,dd);}
