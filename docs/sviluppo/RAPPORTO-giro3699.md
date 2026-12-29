@@ -9,6 +9,7 @@ Solo prove. Nel gioco entra un gancio di solo banco (`__CPM_K3365`, letto sotto 
 | portiere-fluido-2268 | sul runner lento il tempo per scegliere scadeva al fotogramma 13; e gli scatti di gi6 e gi70 vanno da 0 a 9 a caso | sceglie la sonda (`__CPM_NO_ESIT2112`); B rosso si conta su gi1, gi3, gi97, soglia invariata |
 | tiro-subito-3697 | sul runner contava l'avversario che si tira il pallone sul piede (1,07 u) prima di portarlo avanti | conta quanto il calcio parte più indietro di dove il pallone era arrivato: verde 0 in otto scene, rosso 1,6 |
 | tiro-346 | 20 s non bastavano al runner per mettere il pallone in scena: partiva da x 32, il posto della scena prima | attesa fino a 120 s; senza pallone in scena il tiro è «non giudicato», cioè rosso |
+| testa-146 | braccio «rete» (una regola spenta apposta): 1,11 u contro 1, un fotogramma di cross sul runner | una scena fra 1 e 1,5 u si rifà una volta; il difetto vero sta a 3 u, soglie invariate |
 
 **Aperte, dichiarate**
 - `testa-vera-63`: sul runner in 130 s di partita non capita nessun colpo di testa. In quattro partite vere a passo fisso (semi 4, 5, 6, 7101) la quota all'impatto è 2,12-2,46 col gioco e 2,17-2,31
