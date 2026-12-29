@@ -2202,6 +2202,7 @@
     "abiti-3435": "node abiti-3435.mjs && (CPM_ROSSO=1 node abiti-3435.mjs; test $? -eq 1)",
     "ingresso-3283": "node ingresso-3283.mjs && CPM_ROSSO=1 node ingresso-3283.mjs",
     "velo-3318": "node velo-3318.mjs && CPM_ROSSO=1 node velo-3318.mjs",
+    "semina-3716": "node semina-3716.mjs && CPM_ROSSO=1 node semina-3716.mjs",
     "calze-3319": "node calze-3319.mjs && CPM_ROSSO=1 node calze-3319.mjs",
     "gesti-3320": "node gesti-3320.mjs && CPM_ROSSO=1 node gesti-3320.mjs",
     "trame-3478": "node trame-3478.mjs && CPM_ROSSO=1 node trame-3478.mjs",
