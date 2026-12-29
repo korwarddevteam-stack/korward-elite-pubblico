@@ -10378,9 +10378,12 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
        il tuffo si decide quando parte il gesto, poi il pallone portato dal piede parte 0,7 u piu' avanti e 0,4 piu' in la': il portiere, in tuffo o in blocco, si buttava addosso al pallone (0,13 e 0,65 u dal corpo) e il tiro
        fuori gli passava attraverso. Il riflesso sul posto (gk_block, giro 229) andava proprio dove passa il pallone: vedi li'.
        Ora al calcio, se dal punto vero il pallone gli passerebbe a meno di 1,3 u, il tuffo si ferma a 1,3 u, dalla sua parte. */
-    const _calcio3566=(P)=>{if(P.hlSuccess!==false||P.hlOutcomeKind!=="wide"||P.hlDef||!/^(shot|header)$/.test(P.hlType||"")||(typeof window!=='undefined'&&window.__CPM_NO_G3566))return;const G=oppMesh;if(oppActType!=="gk_dive"||!G||G!==awayGkMesh)return;
+    const _calcio3566=(P)=>{if(P.hlSuccess!==false||P.hlOutcomeKind!=="wide"||P.hlDef||!/^(shot|header)$/.test(P.hlType||"")||(typeof window!=='undefined'&&window.__CPM_NO_G3566))return;const G=oppMesh;if(!G||G!==awayGkMesh)return;const _r90=oppActType==="gk_block"&&G._blk229==null&&!!G._blk223&&G._blk223.k===sr.current._actSitKey403&&!(typeof window!=='undefined'&&window.__CPM_NO_G3590);if(oppActType!=="gk_dive"&&!_r90)return;
       const sx=_arcSrcX!=null?_arcSrcX:ball.position.x,sz=_arcSrcZ!=null?_arcSrcZ:ball.position.z;if(!(G.position.x>sx-0.3&&ballArcTgtX>sx+0.3))return;
       const zq=sz+(ballArcTgtZ-sz)*Math.max(0,G.position.x-sx)/(ballArcTgtX-sx),gz=G._divePz!=null?G._divePz:G.position.z,ge=G._diveToZ!=null?G._diveToZ:gz,sd=Math.sign(zq-gz)||1;
+      /* [giro 3590 PO-3817. Rosso __CPM_NO_G3590, guardiano tiro-portiere-1621] anche il riflesso del giro 223 (un passo di 0,3 u verso il pallone, deciso al caricamento) si ricalcola qui: il pallone al calcio passa piu' vicino
+         di come si vedeva allora (1,2 u diventano 0,85) e il passo finiva a 0,79 u. Fa il passo solo se gli restano 0,95 u. */
+      if(_r90){const p=(zq-gz)*sd-clamp(Math.abs(zq-gz),0.95,1.3);G._diveToZ=gz+sd*clamp(p,-1,0.3);return;}
       if(Math.abs(zq-ge)<1.3||Math.sign(zq-ge)!==sd){const g=zq-sd*1.3;G._diveToZ=Math.sign(g-gz)===sd?g:clamp(g,gz-1.3,gz+1.3);}
  };
     const _calcio2930=(P)=>{if(P.hlSuccess!==true||P.hlDef||P.hlOutcomeKind==="chance"||!/^(shot|header|freekick|penalty)$/.test(P.hlType||"")||P.hlReward!=="goal"||ballArcTgtX<GOAL_LINE_X-7.5)return;
