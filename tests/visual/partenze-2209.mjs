@@ -44,7 +44,9 @@ function misura(A) {
   return L;
 }
 console.log('[partenze-2209] le gambe sanno quanto corre il corpo quando parte, partita vera');
-const bracci = await Promise.all(SEMI.flatMap(s => [film(s, ''), film(s, '__CPM_NO_G2209,__CPM_NO_G2330,__CPM_NO_G2331,__CPM_NO_G2332,__CPM_NO_G2333')]));
+/* [giro 3644] due film alla volta (quattro finivano la memoria del banco). Il verde pretende anche il 3644: con __CPM_NO_G3644 la mediana verde scende a 0,63-0,73 e il guardiano e' rosso (CPM_ROSSO3644=1). */
+const V44 = process.env.CPM_ROSSO3644 ? '__CPM_NO_G3644' : '', bracci = [];
+for (const s of SEMI) bracci.push(...await Promise.all([film(s, V44), film(s, '__CPM_NO_G2209,__CPM_NO_G2330,__CPM_NO_G2331,__CPM_NO_G2332,__CPM_NO_G2333,__CPM_NO_G3644')]));
 if (bracci.some(x => !x)) { console.log('NON GIUDICATO: un film non e\' partito'); process.exit(2); }
 const V = [], R = [];
 SEMI.forEach((s, j) => { const v = misura(bracci[2 * j]), r = misura(bracci[2 * j + 1]); V.push(...v); R.push(...r);
