@@ -2956,6 +2956,7 @@
     "scena-davanti-3576": "node scena-davanti-3576.mjs && CPM_ROSSO=1 node scena-davanti-3576.mjs",
     "corpi-3575": "node corpi-3575.mjs",
     "corpi-3549": "node corpi-3549.mjs",
+    "dietro-3736": "node dietro-3736.mjs",
     "viso-prestito-3527": "node viso-prestito-3527.mjs",
     "gambe-festa-3471": "node gambe-festa-3471.mjs",
     "festa-libera-3472": "node festa-libera-3472.mjs",
