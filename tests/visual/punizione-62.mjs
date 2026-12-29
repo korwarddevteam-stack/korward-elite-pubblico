@@ -10,7 +10,7 @@ import { startServer, launchBrowser, installCdnRoutes, openMatch, sleep } from '
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
 async function braccio(rosso) {
   const page = await b.newPage({ viewport: { width: 412, height: 700 } }); await installCdnRoutes(page);
-  await page.addInitScript(r => { window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; window.__CPM_TIRO34_REC = 1; window.__CPM_GLB = true; window.__CPM_REC = 1; if (r) window.__CPM_NO_FK62 = 1; }, rosso);
+  await page.addInitScript(r => { window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; window.__CPM_TIRO34_REC = 1; window.__CPM_GLB = true; window.__CPM_REC = 1; if (r) { window.__CPM_NO_FK62 = 1; '__CPM_NO_G3615,__CPM_NO_G3614,__CPM_NO_G3211,__CPM_NO_G3301'.split(',').forEach(k => { if (k) window[k] = 1; }); } }, rosso);
   await openMatch(page, port, { skipLoadAll: true, name: 'Punizione62' + (rosso ? 'R' : 'V') }); await sleep(1500);
   await page.waitForFunction(() => (window.__CPM_MXCLIP | 0) > 0, null, { timeout: 60000 }).catch(() => {});
   let esito = null, W = null, fk = 0;
