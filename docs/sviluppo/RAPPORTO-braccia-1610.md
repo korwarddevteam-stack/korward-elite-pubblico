@@ -1551,3 +1551,10 @@ Unione con la 803: rifatti tutti i controlli dei miei giri recenti, verdi; `drib
 - **Dopo**: su 24 scene (sei azioni, semi 7, 11, 23, 61) pallone nel quadro fra il 95 e il 100% in 23, 69% in una (gi189 seme 61, prima 0%); eroe sempre dentro; viso dell'eroe al massimo il 21% del tempo (prima fino al 41%).
 - **Guardiano**: `npm run recupero-pallone-3640` (rosso `__CPM_NO_G3640`). Nei bracci rossi di anticipo-riparte-3293 e vinto-quadro-3421 si spegne anche il 3640, che da solo copre quei difetti; soglie non toccate.
 - **Non girati**: gate completo, partita-vera, telefono. vinto-quadro-3421 a banco carico puo' uscire «non giudicato» (scena con due versioni secondo il carico, gia' scritto nel guardiano): da solo e' verde 3 su 3.
+
+## Giro 3641 · PO-3868 — Il gol su rigore o su punizione diretta non ha un assist
+- **Difetto misurato** (banco gi5, rigore segnato): il cartello del gol scriveva «Assist Hughes». Lo stesso su gi13 e gi161 (punizioni dirette).
+- **Causa** (src/15, `handleAction`): su ogni gol dell'eroe un compagno usciva a sorte come autore dell'assist nel 66% dei casi, senza guardare da che azione nasce il gol. Il nome finiva anche in cronaca, nei momenti chiave e nello storico della partita.
+- **Correzione**: se l'eroe calcia da fermo (rigore, punizione, pallone fermo) nessun assist. Sui gol su azione resta tutto com'era. I salvataggi vecchi non si toccano.
+- **Guardiano**: `npm run rigore-senza-assist-3641` (30 s; rosso `__CPM_NO_G3641`: assist su tre scene da fermo su tre).
+- **Non girati**: gate completo, partita-vera; assist-nome-98 non finito entro 9 minuti (nessun rosso fino a li').
