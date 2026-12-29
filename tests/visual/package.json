@@ -13,6 +13,7 @@
     "pronta-3437": "node pronta-3437.mjs && CPM_ROSSO=1 node pronta-3437.mjs",
     "pronta-3441": "node pronta-3441.mjs",
     "pronta-3441:rosso": "CPM_ROSSO=1 CPM_LEGGE=20 node pronta-3441.mjs",
+    "parata-3703": "node pronta-3441.mjs && CPM_ROSSO=3703 node pronta-3441.mjs",
     "pronta-3442": "node pronta-3442.mjs",
     "pronta-3442:rosso": "CPM_ROSSO=1 CPM_LEGGE=5 node pronta-3442.mjs",
     "attesa-3467": "node attesa-3467.mjs",
