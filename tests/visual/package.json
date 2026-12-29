@@ -66,6 +66,7 @@
     "pronta-3562:rosso": "CPM_ROSSO=1 node pronta-3562.mjs",
     "pronta-3561": "node pronta-3561.mjs",
     "pronta-3561:rosso": "CPM_ROSSO=1 node pronta-3561.mjs",
+    "misura-3717": "node misura-3717.mjs && CPM_ROSSO=1 node misura-3717.mjs",
     "pronta-3548": "node pronta-3548.mjs",
     "seguito-meta-3688": "CPM_GB=2 CPM_META=1 node pronta-3548.mjs && CPM_GB=2 CPM_META=1 CPM_ROSSO=3688 node pronta-3548.mjs",
     "seguito-3659": "CPM_GB=2 node pronta-3548.mjs && CPM_GB=2 CPM_ROSSO=3659 node pronta-3548.mjs",
