@@ -39,6 +39,8 @@
     "pronta-3561:rosso": "CPM_ROSSO=1 node pronta-3561.mjs",
     "pronta-3548": "node pronta-3548.mjs",
     "pronta-3548:rosso": "CPM_ROSSO=1 node pronta-3548.mjs",
+    "pronta-3625": "CPM_CASO=salta node pronta-3545.mjs",
+    "pronta-3625:rosso": "CPM_CASO=salta CPM_ROSSO=1 node pronta-3545.mjs",
     "pronta-3547": "CPM_CASO=podio CPM_HOME=50 node pronta-3545.mjs",
     "pronta-3547:rosso": "CPM_CASO=podio CPM_ROSSO=1 CPM_HOME=30 node pronta-3545.mjs",
     "pronta-3545": "node pronta-3545.mjs",
