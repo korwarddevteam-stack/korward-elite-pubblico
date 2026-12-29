@@ -1496,3 +1496,13 @@ dribbling-226: gi18 riuscito (dribbling + assist) ha uno scatto di camera fuori 
 - **Correzione** (`src/15`, `sotto3573`): in gioco fluido la scritta parte 68 px sotto le linguette, misurate sul posto (aperte sono piu' alte). Negli highlight non cambia nulla. Rosso `__CPM_NO_G3573`.
 - **Guardiano** `pillola-linguette-3573`: verde 68 px sotto, rosso 49 px sopra il bordo. Foto `riparte-3573-prima-dopo.jpg`.
 - **Non girati:** gate completo, partita-vera, telefono.
+
+## Giro 3599 · PO-3826 — davanti all'eroe sta il difensore che la scritta nomina
+
+- **Sintomo** (partita intera, seme 731, 52'): la scritta dice «Duello sulla fascia con PEARCE!», davanti all'eroe c'e' ROSS e Pearce sta a 12 m.
+- **Causa misurata**: `_sw219` (due avversari che si scambiano il posto) dice «il corpo i usa il bersaglio di j»; la marcatura (`marca143`) si applicava al bersaglio e finiva quindi sull'altro corpo della coppia.
+- **Correzione** (`src/12`, `_i143`): la marcatura si applica al corpo del difensore nominato. Rosso `__CPM_NO_G3599`.
+- **Misura** (6 partite, 31 scene col difensore nominato): scene in cui un altro avversario e' piu' vicino del nominato 8 → 6; i casi netti nati dallo scambio (es. 11,1 m contro 1,2 m) sono spariti.
+- **Resta**: 736 al 61' (nominato a 6,5 m, un altro a 2,6) e altri scarti di 0,1-3 m, quasi tutti senza scambio; non indagati.
+- **Controllo**: `marcatore-nominato-3599` (verde 5 scene con lo scambio, nessuna lontana; rosso 2 su 4). Vicini verdi: marcatore-2747, duello-quadro-3119, saltato-spalle-3555, dribbling-spalle-3531, giravolta-3558, portatore-286 (solo braccio verde, 9 casi), mappa-unica, test:logic 81/0. `pressing-143`: un rosso alla prima corsa (5,08 m), poi verde 6 volte su 6 con gli stessi numeri della 797.
+- Non girati: gate completo, partita-vera, telefono.
