@@ -26,10 +26,12 @@ const runs = [];
 for (const kind of ['intercepted', 'intercepted', 'offside', 'offside']) {
   await page.waitForFunction(() => { try { const a = window.__CPM_ARC; return !a || (!a.pa && !(a.arc && a.arc.length)); } catch (e) { return true; } }, { timeout: 6000 }).catch(() => {});
   await page.evaluate(() => window.__CPM_FORCE_SIT(25, true)); await sleep(800);
+  /* [giro 3761] si sceglie a pallone fermo sulla scena: sul runner lento 0,8 s non bastavano e il pallone partiva da dove l'aveva lasciato la pagina (x 88,9 invece di 69: «arretra di 18 u») */
+  { let a = null, n = 0; for (let i = 0; i < 80 && n < 3; i++) { const c = await page.evaluate(() => { const b = window.__CPM_STATE().ball; return [b.x, b.y]; }); n = a && Math.hypot(c[0] - a[0], c[1] - a[1]) < 0.3 ? n + 1 : 0; a = c; await sleep(150); } }
   const n0 = await page.evaluate(() => (window.__CPM_INT1051 || []).length);
   const x0 = await page.evaluate(() => window.__CPM_STATE().ball.x);
   await page.evaluate(kind => { window.__CPM_FROZEN = false; window.__CPM_FORCE_OUTCOME = 'fail'; window.__CPM_FORCE_KIND = kind; window.__CPM_RESOLVE(0); }, kind);
-  const xs = [x0]; const dbg = []; for (let i = 0; i < 32; i++) { await sleep(120); const s = await page.evaluate(() => { const s = window.__CPM_STATE(); return { x: s.ball.x, y: s.ball.y, own: s.ball.owner ?? s.owner ?? null, f: window.__CPM_FILTR23 }; }); xs.push(s.x); dbg.push([+s.x.toFixed(1), s.f]); } if (process.env.DBG) console.log(JSON.stringify(dbg));
+  const xs = [x0]; const dbg = []; const t0 = await page.evaluate(() => window.__CPM_SCENET || 0); for (let i = 0; i < 250; i++) { if (i >= 32 && await page.evaluate(t => (window.__CPM_SCENET || 0) - t > 3, t0)) break; await sleep(120); const s = await page.evaluate(() => { const s = window.__CPM_STATE(); return { x: s.ball.x, y: s.ball.y, own: s.ball.owner ?? s.owner ?? null, f: window.__CPM_FILTR23 }; }); xs.push(s.x); dbg.push([+s.x.toFixed(1), s.f]); } if (process.env.DBG) console.log(JSON.stringify(dbg));
   const mx = Math.max(...xs), last = xs[xs.length - 1];
   const taglio = await page.evaluate(n0 => (window.__CPM_INT1051 || []).slice(n0).pop() || null, n0);
   runs.push({ kind, x0: +x0.toFixed(1), avanti: +(mx - x0).toFixed(1), indietro: +(mx - last).toFixed(1), u: taglio ? taglio.u : null, L: taglio ? taglio.L : null });
