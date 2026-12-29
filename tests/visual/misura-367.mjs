@@ -126,9 +126,12 @@ export function misura(o) {
      un passo indietro. Su un tiro obliquo quella strada ha una parte di lato che non e' una spinta: `linea` = pendenza del volo × strada in x fatta
      dopo l'uscita (andata + ritorno). Pendenza dalla corda calcio → bersaglio, la stessa del testimone. */
   if (iX >= 0 && k0.atx - k0.bx > 0.5) { const xs = D.map(r => r.bx); let st = 0; for (let i = 1; i < xs.length; i++) st += Math.abs(xs[i] - xs[i - 1]); out.linea = +(Math.abs((k0.atz - k0.bz) / (k0.atx - k0.bx)) * Math.min(st, 3)).toFixed(2); }
+  /* [giro 3591] l'arrivo si legge a x = piano dei pali - 0,1, ma certi tiri (gi17 a giro da largo) hanno il bersaglio mezzo metro piu' in la' (x 49): su un tiro obliquo (3,4 u di lato per ogni u avanti)
+     quel mezzo metro valeva 1,67 m di falso scarto. Il bersaglio si riporta sulla stessa x lungo la retta calcio-bersaglio. */
+  const xA = GLX - 0.1, zA = k0.atx > xA && k0.atx - k0.bx > 0.5 ? k0.atz + (k0.atz - k0.bz) / (k0.atx - k0.bx) * (xA - k0.atx) : k0.atz;
   if (!cross) return { ...out, nonLinea: true, lato: null, sopra: null, scarto: null };
   const lato = Math.max(0, Math.abs(cross.z) - HW), sopra = Math.max(0, cross.y - H);
-  return { ...out, cz: +cross.z.toFixed(2), cy: +cross.y.toFixed(2), lato: +lato.toFixed(2), sopra: +sopra.toFixed(2), scarto: +Math.hypot(lato, sopra).toFixed(2), nelloSpecchio: lato === 0 && sopra === 0, daBersaglio: +Math.abs(cross.z - k0.atz).toFixed(2) /* quanto l'arrivo sul fondo dista dal bersaglio dell'arco al calcio */, spinta: +Math.max(...D.map(r => Math.abs(r.bz - k0.atz))).toFixed(2) /* [giro 738] quanto il pallone si allontana dal bersaglio dell'arco dall'arrivo sul fondo in poi (non solo nel fotogramma d'arrivo) */ };
+  return { ...out, cz: +cross.z.toFixed(2), cy: +cross.y.toFixed(2), lato: +lato.toFixed(2), sopra: +sopra.toFixed(2), scarto: +Math.hypot(lato, sopra).toFixed(2), nelloSpecchio: lato === 0 && sopra === 0, daBersaglio: +Math.abs(cross.z - zA).toFixed(2) /* quanto l'arrivo sul fondo dista dal bersaglio dell'arco al calcio */, spinta: +Math.max(...D.map(r => Math.abs(r.bz - k0.atz))).toFixed(2) /* [giro 738] quanto il pallone si allontana dal bersaglio dell'arco dall'arrivo sul fondo in poi (non solo nel fotogramma d'arrivo) */ };
 }
 
 if (import.meta.url === 'file://' + process.argv[1]) {

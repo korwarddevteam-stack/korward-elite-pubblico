@@ -6611,6 +6611,9 @@ const _ERR389={miss_easy:"occasione sprecata",miss:"tiro fuori",intercept:"palla
    leggevano tre volte, ogni provino si apriva con due schermate di sfida di fila, l'esito di una giocata ripeteva la stessa frase nel titolo e
    sotto. Regola: una cosa da fare, un tasto, ogni spiegazione una volta sola e quando serve. Rosso __CPM_NO_G2653. */
 function _g2653(){try{return !(typeof window!=="undefined"&&window.__CPM_NO_G2653);}catch(_e){return true;}}
+/* [giro 3592 PO-3819, rosso __CPM_NO_G3592] «Legno!» SOLO SE IL PALLONE HA PRESO IL LEGNO. `woodwork` porta anche "alto" (sopra la traversa): il rigore calciato alto usciva col titolo «Legno!» sopra la riga
+   «Alta! La potenza c'era, la mira no». E la riga «Sul legno! Il portiere era battuto» (nessun legno nominato) usciva col titolo «Fallito». */
+function _legno3592(o){if(!_g2653())return false;if(typeof window!=="undefined"&&window.__CPM_NO_G3592)return !!o.woodwork;return !o.ok&&(o.woodwork==="post"||o.woodwork==="bar"||(o.outKind==="post"&&o.woodwork!=="alto"));}
 /* [giro 2654 · PO-2881] dalla scelta del club alla prima partita in Primavera: quattro schede di guida, tre nuvolette, e tre finestre per aprire
    la stagione dicevano le stesse cose dei tasti. Ora una scheda sola all'arrivo in Home, l'apertura in una schermata, «Come si gioca» al
    calcio d'inizio del primo provino (quando serve) e «Simula» quando c'e' davvero la scelta. La guida intera resta nell'ingranaggio.
