@@ -9,11 +9,11 @@ Ora al fischio si prepara lo spogliatoio che si aprirà (chiave `dopopartita`, d
 
 | CPU ×2, riepilogo letto 10 s | prima | dopo |
 |---|---|---|
-| festa | 14,83 s | 0,65 s |
-| sconfitta pesante | 14,50 s | 0,33 s |
+| festa | 8,9 s | 0,4 s |
+| sconfitta pesante | 5,1 s | 0,4-0,7 s |
 | inizio della preparazione dell'intervista | 3,5 s | subito |
 
-Se si chiude il riepilogo prima di 7-9 s la scena si apre a metà preparazione. Memoria dopo due partite: 180 MB, nessuna scena viva. Guardiano `pronta-3604`, rosso `__CPM_NO_G3604`.
+Le prime misure dicevano 14,5-14,8 s prima della correzione: la sonda contava i puntini d'attesa invisibili della sala che si prepara dietro. La scena è pronta 5-11 s dopo il fischio; se si chiude il riepilogo prima, si apre a metà preparazione. Memoria dopo due partite: 180 MB, nessuna scena viva. Guardiano `pronta-3604`, rosso `__CPM_NO_G3604`.
 `festa-882` e `spogliatoio-879` prendevano la copia nascosta per la scena aperta: ora la escludono, soglie invariate.
 
 ## 3605 · due pullman insieme
@@ -25,3 +25,6 @@ Guardiano `pronta-3606` (è `pronta-3504` a un quarto di processore), rosso `__C
 
 ## Resta
 Al thread gemello: visite mediche, firma, zona al primo avvio.
+
+## Catena
+`giro pronta-3604` sulla 798, build 757a1f4c: 17 sentinelle su 17 verdi, `pronta-3604` rosso per la sonda (puntini invisibili). Corretta la sonda, il gioco non è cambiato: `pronta-3604` verde, rosso confermato su F, S e I.
