@@ -1733,3 +1733,12 @@ Misura dopo: porta intera in tutte le scene di tiro del guardiano, pallone dentr
 - **Controlli toccati:** `indice-2151` e `polsi-festa-2980` misurano la clip di prima, quindi girano con la 3783 spenta. `pugno-2021` era cieco dalla 812 (la scena si apre a pugno già alzato, lui scartava i primi 60 disegni): ora guarda da subito, soglie uguali.
 - **Verdi:** clip-180, gavettone-887, tifosi-parata-2830, parata-705/838/1029/1755, parata-gente-2534, braccia-festa-3268, festa-ferma-3267, festa-composta, festa-braccia-3114, autografi-883/1877/tutti-3222, volti-parata-2716; mappa-unica, test:logic 81/0.
 - **Non giudicato:** mani-parata-1680 supera 280 s. Non girati: gate completo, partita-vera, telefono.
+
+## Giro 3784 · PO-4011 — scuola calcio: nessun bambino si copre il viso col braccio
+- **Segnalazione:** l'avambraccio del bambino a destra sembra entrare nella testa (video 05-01).
+- **Misura:** non ci entra (almeno 5 cm fra l'asse del braccio e la testa; guardato di fronte, dall'alto, da dietro). Alzava il pugno col braccio dal lato della camera, che gli passava davanti al viso nel 66% dei campioni e, della stessa pelle, sembrava attraversarlo.
+- **Provato e scartato:** pugno al bambino di sinistra, col braccio lontano: in basso sembrava un saluto militare.
+- **Correzione:** i quattro bambini applaudono tutti, ognuno col suo ritmo (`clipB`, src/16). Rosso `__CPM_NO_G3784`. L'ospedale non cambia.
+- **Guardiano:** `viso-bimbi-3784` (10 s): viso coperto 0 0 0 0, rosso 0 0 66 0. `gambe-bimbi-3125`: il suo braccio rosso ora spegne anche la 3784.
+- **Verdi:** gambe-bimbi-3125, posa-bimbi-3461, striscione-scuola-3381, scuola-1172, scuola-1770, viso-impegni-2663, applausi-bimbi-3408 su scuola e ospedale; mappa-unica, test:logic 81/0.
+- **Rosso già sulla base:** applausi-bimbi-3408 sulla parata (batte un bambino su due). Non girati: gate completo, partita-vera, telefono.
