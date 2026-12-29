@@ -4,9 +4,9 @@
    (triangoli disegnati). In contatto = entro 2 cm (mezzo dito piu' tolleranza). Per il capitano (momento «captain», coppa in alto), il
    passaggio (almeno uno dei due la stringe sempre) e l'eroe (lift/fest): almeno 4 dita su 5 per mano; gomiti piegati fra 80 e 172 gradi;
    fondo della coppa sopra la fronte. Applauso (1712): palmi che si toccano, avambracci in salita e mai incrociati.
-   Uso: node coppa-in-mano-1711.mjs [cup,int,league,rosso,parata-coppa,parata-piatto]   (default tutti). FOTO=<cartella> salva le foto. Rosso: __CPM_NO_G1711 + __CPM_NO_G1712. */
+   Uso: node coppa-in-mano-1711.mjs [cup,int,league,giovane (coppetta del giro 3770),rosso,parata-coppa,parata-piatto]   (default tutti). FOTO=<cartella> salva le foto. Rosso: __CPM_NO_G1711 + __CPM_NO_G1712. */
 import { startServer, launchBrowser, apriPartita780, installCdnRoutes, sleep } from './lib/harness.mjs';
-const QUALI=(process.argv[2]||'cup,int,league,rosso,parata-coppa,parata-piatto').split(','),FOTO=process.env.FOTO||'';
+const QUALI=(process.argv[2]||'cup,int,league,giovane,rosso,parata-coppa,parata-piatto').split(','),FOTO=process.env.FOTO||'';
 const srv = await startServer();
 /* gira nella pagina: distanza di ogni dito dai triangoli disegnati del trofeo (nastri e sagome non disegnate esclusi) */
 const MISURE=()=>{const T=THREE,vis=x=>{if(x.isMesh&&x.material&&x.material.visible===false||x.userData.nastro1750)return false;for(let y=x;y;y=y.parent)if(!y.visible)return false;return true;};
@@ -34,7 +34,7 @@ async function parata(q){const rosso=/rosso/.test(q),euro=!/piatto/.test(q),righ
   const dita=(m,l)=>Object.values(m.mani[l].D).filter(d=>d<=2).length;if(L.length<5)di(false,'eroe: NON GIUDICATO');else{di(L.every(m=>dita(m,'l')>=4&&dita(m,'r')>=4),'eroe dita sul trofeo '+L.map(m=>dita(m,'l')+'+'+dita(m,'r')).join(' ')+' '+JSON.stringify(L[4].mani));
     di(L.every(m=>['l','r'].every(l=>m.mani[l].gom>=80&&m.mani[l].gom<=172)),'eroe gomiti piegati');di(L.every(m=>m.sopra>=14),'eroe viso libero ('+L[4].sopra+' cm)');}
   }catch(e){di(false,'ERRORE '+e.message);}finally{await b.close();}return {q,righe,guai};}
-async function giro(q){if(/^parata/.test(q))return parata(q);const rosso=q==='rosso',kind=rosso?'cup':q,righe=[],guai=[];const di=(ok,t)=>{righe.push((ok?'  ok ':'  NO ')+q+' '+t);if(!ok)guai.push(q+' '+t);};
+async function giro(q){if(/^parata/.test(q))return parata(q);const rosso=q==='rosso',kind=rosso||q==='giovane'?'cup':q,righe=[],guai=[];const di=(ok,t)=>{righe.push((ok?'  ok ':'  NO ')+q+' '+t);if(!ok)guai.push(q+' '+t);};
   const b=await launchBrowser();try{
   const prepara=p=>p.addInitScript(f=>{window.__CPM_GLB=true;window.__CPM_CER_HOLD=1;if(f){window.__CPM_NO_G1711=1;window.__CPM_NO_G1712=1;}const iv=setInterval(()=>{const T=window.THREE;if(!T||!T.WebGLRenderer)return;clearInterval(iv);const O=T.WebGLRenderer;const N=function(o){const rr=new O(o);const r0=rr.render.bind(rr);rr.render=(sc,cam)=>{if(sc&&sc.isScene&&cam&&cam.isPerspectiveCamera)window.__SC=sc;return r0(sc,cam);};return rr;};N.prototype=O.prototype;T.WebGLRenderer=N;},5);},rosso);
   const {page}=await apriPartita780(b,srv.address().port,{skipLoadAll:true,name:'Coppa1582'},{pagina:{viewport:{width:384,height:758},deviceScaleFactor:FOTO?2:1},prepara});
@@ -43,7 +43,7 @@ async function giro(q){if(/^parata/.test(q))return parata(q);const rosso=q==='ro
   await page.waitForFunction(()=>window.__CPM_PHASE()==='playing',null,{timeout:180000});
   await page.evaluate(()=>window.__CPM_AUTOPLAY&&window.__CPM_AUTOPLAY(false));await sleep(800);
   await page.evaluate(MISURE);
-  await page.evaluate(k=>window.__CPM_FORCE_CEREMONY({kind:k,name:'COPPA NAZIONALE'}),kind);
+  await page.evaluate(([k,g])=>window.__CPM_FORCE_CEREMONY({kind:k,name:g?'TORNEO DELLE SELEZIONI':'COPPA NAZIONALE',giovane3770:g}),[kind,q==='giovane']);
   const beat=()=>page.evaluate(()=>window.__CPM_PREMIO23&&window.__CPM_PREMIO23.beat);
   const T0=Date.now(),AP=[],cap=[],pas=[],ero=[];let t1=0;
   while(Date.now()-T0<150000){const k=await beat();
