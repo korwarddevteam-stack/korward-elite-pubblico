@@ -1528,3 +1528,15 @@ Antonio 26/12: «non far vedere spesso il viso dell'eroe».
 - **Guardiano** `errore-spalle-3600` (cinque scene, uguale in quattro prove). **Riparato** `finta-persa-2720`: non trovava più la sua scena già prima, ora la scena è forzata.
 - **Rossi:** eroe-gambe-1029 già prima (1,1 s sulla base, 1,8 s qui: oscilla con le scene estratte). giravolta-3558 rosso 2 volte su circa 20, solo col banco carico (gi33, avversario 21, 311 gradi); in 36 altre letture della stessa scena non si è ripetuto, quindi la causa non è trovata. Ora il controllo stampa la traccia dell'angolo quando succede.
 - **Non girati:** gate completo, partita-vera, prova sul telefono.
+
+## Giro 3602 · PO-3829 — eroe-gambe-1029 contava il calcio appena finito come «gambe che si muovono da fermo»
+Solo controllo. Ora si giudicano soltanto i fotogrammi in cui il gesto (dribbling o disappunto) pesa oltre 0,8 per almeno 0,6 s. Verde 0,0 s, rosso 7,0 s. Il gioco non cambia.
+
+## Giro 3603 · PO-3830 — Dribbling perso: l'eroe si vede da dietro anche quando gli portano via il pallone
+Visto in partita vera (seme 902, primo saliente, «Finta e cambio di passo»): eroe e avversario correvano verso l'obiettivo e per gli ultimi 3 secondi si vedeva l'eroe di viso. Era rimasto fuori dal giro 3555, che valeva solo per le scene difensive.
+Ora (`_d03` in src/12, rosso `__CPM_NO_G3603`) negli highlight normali la camera passa alle sue spalle, verso la nostra porta, col pallone e chi l'ha preso nel quadro. I momenti che contano restano com'erano.
+Quota di fotogrammi col viso verso la camera negli ultimi 2,5 s (gi30 e gi150, semi 7, 23, 61): prima da 0,39 a 0,82, dopo da 0,00 a 0,37. Quello che resta è l'eroe che si gira a rincorrere il pallone. Le altre sei scene di dribbling erano già a posto e non cambiano.
+Guardiano `dribbling-perso-3603` verde e rosso.
+Controlli vecchi riparati, tutti con il rosso tornato a separare; i tre difetti dei controlli non dipendono da questo giro (la regola nuova agisce solo sul dribbling perso): `finale-gira-2972` (la porta conta se si vede almeno un palo: in gi168 il solo centro usciva di pochi gradi, già prima di questo giro), `recupero-dietro-3158` (scena forzata gi168 al posto della partita col seme 414), `saltato-fuga-2640` (gi130, semi 61 e 7, secondo peggiore degli ultimi quattro).
+`duello-davanti-2495` è stato rosso una volta su quattro sul ramo e verde nell'unica prova sul codice precedente: lavora sui momenti che contano, che questo giro non tocca. Causa della prova rossa non trovata.
+Non girati: gate completo, partita-vera, telefono.
