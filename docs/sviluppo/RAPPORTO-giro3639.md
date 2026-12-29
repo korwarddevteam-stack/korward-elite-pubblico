@@ -27,3 +27,7 @@ Chi fa usare una funzione nuova a `_maniche2014` o `_tondo3446g` la aggiunge all
 
 ## Guardiano
 `npm run forme-3639` (verde + rosso `CPM_ROSSO=1` = `__CPM_NO_G3639`), nella MAPPA alla riga di `src/12-13`.
+
+## Trovato e riparato: la pagina di prova delle teste
+Dal giro 3450 (28/12) `teste-470.html` non caricava più le teste (`_carica1552` sta in `src/11`, che quella pagina non ha): i controlli che la usano
+restavano appesi. Ora carica il file intero. Il gioco non era toccato.
