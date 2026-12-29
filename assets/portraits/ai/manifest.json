@@ -20009,5 +20009,613 @@
       "magliaNeutra": true,
       "possibiliDoppioni": []
     }
+  },
+  {
+    "carnagione": "scura",
+    "barba": "rasato",
+    "viso": "rotondo",
+    "tratto": "guance piene",
+    "id": "ai-1001",
+    "categoria": "staff",
+    "eta": 61,
+    "capelli": "brizzolati stempiati e corti",
+    "file": "assets/portraits/ai/presidenti/volto-1001.webp",
+    "lotto": "presidenti",
+    "daRitratto": 241,
+    "data": "2026-12-29",
+    "controlli": {
+      "fondaleBianco": true,
+      "magliaNeutra": true,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "carnagione": "chiara",
+    "barba": "pizzetto",
+    "viso": "allungato",
+    "tratto": "orecchie leggermente sporgenti",
+    "id": "ai-1002",
+    "categoria": "staff",
+    "eta": 58,
+    "capelli": "neri stempiati e corti",
+    "file": "assets/portraits/ai/presidenti/volto-1002.webp",
+    "lotto": "presidenti",
+    "daRitratto": 143,
+    "data": "2026-12-29",
+    "controlli": {
+      "fondaleBianco": true,
+      "magliaNeutra": true,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "carnagione": "chiara",
+    "barba": "barba piena curata",
+    "viso": "ovale",
+    "tratto": "naso largo",
+    "id": "ai-1003",
+    "categoria": "staff",
+    "eta": 52,
+    "capelli": "rossi ricci corti",
+    "file": "assets/portraits/ai/presidenti/volto-1003.webp",
+    "lotto": "presidenti",
+    "daRitratto": 155,
+    "data": "2026-12-29",
+    "controlli": {
+      "fondaleBianco": true,
+      "magliaNeutra": true,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "carnagione": "ambrata",
+    "barba": "barba corta",
+    "viso": "triangolare",
+    "tratto": "naso leggermente storto",
+    "id": "ai-1004",
+    "categoria": "staff",
+    "eta": 55,
+    "capelli": "brizzolati stempiati e corti",
+    "file": "assets/portraits/ai/presidenti/volto-1004.webp",
+    "lotto": "presidenti",
+    "daRitratto": 206,
+    "data": "2026-12-29",
+    "controlli": {
+      "fondaleBianco": true,
+      "magliaNeutra": true,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "carnagione": "chiara",
+    "barba": "rasato",
+    "viso": "rotondo",
+    "tratto": "fronte alta",
+    "id": "ai-1005",
+    "categoria": "staff",
+    "eta": 54,
+    "capelli": "castani corti mossi",
+    "file": "assets/portraits/ai/presidenti/volto-1005.webp",
+    "lotto": "presidenti",
+    "daRitratto": 355,
+    "data": "2026-12-29",
+    "controlli": {
+      "fondaleBianco": true,
+      "magliaNeutra": true,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "carnagione": "chiara",
+    "barba": "rasato",
+    "viso": "allungato",
+    "tratto": "labbra sottili",
+    "id": "ai-1006",
+    "categoria": "staff",
+    "eta": 66,
+    "capelli": "brizzolati rasati a zero",
+    "file": "assets/portraits/ai/presidenti/volto-1006.webp",
+    "lotto": "presidenti",
+    "daRitratto": 479,
+    "data": "2026-12-29",
+    "controlli": {
+      "fondaleBianco": true,
+      "magliaNeutra": true,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "carnagione": "scura",
+    "barba": "baffi sottili",
+    "viso": "largo",
+    "tratto": "naso aquilino",
+    "id": "ai-1007",
+    "categoria": "staff",
+    "eta": 57,
+    "capelli": "brizzolati rasati a zero",
+    "file": "assets/portraits/ai/presidenti/volto-1007.webp",
+    "lotto": "presidenti",
+    "daRitratto": 518,
+    "data": "2026-12-29",
+    "controlli": {
+      "fondaleBianco": true,
+      "magliaNeutra": true,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "carnagione": "olivastra",
+    "barba": "pizzetto",
+    "viso": "allungato",
+    "tratto": "naso leggermente storto",
+    "id": "ai-1008",
+    "categoria": "staff",
+    "eta": 52,
+    "capelli": "brizzolati corti mossi",
+    "file": "assets/portraits/ai/presidenti/volto-1008.webp",
+    "lotto": "presidenti",
+    "daRitratto": 320,
+    "data": "2026-12-29",
+    "controlli": {
+      "fondaleBianco": true,
+      "magliaNeutra": true,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "carnagione": "chiara",
+    "barba": "pizzetto",
+    "viso": "ovale",
+    "tratto": "guance piene",
+    "id": "ai-1009",
+    "categoria": "staff",
+    "eta": 63,
+    "capelli": "brizzolati stempiati e corti",
+    "file": "assets/portraits/ai/presidenti/volto-1009.webp",
+    "lotto": "presidenti",
+    "daRitratto": 311,
+    "data": "2026-12-29",
+    "controlli": {
+      "fondaleBianco": true,
+      "magliaNeutra": true,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "carnagione": "olivastra",
+    "barba": "baffi sottili",
+    "viso": "ovale",
+    "tratto": "sopracciglia folte",
+    "id": "ai-1010",
+    "categoria": "staff",
+    "eta": 56,
+    "capelli": "brizzolati corti mossi",
+    "file": "assets/portraits/ai/presidenti/volto-1010.webp",
+    "lotto": "presidenti",
+    "daRitratto": 183,
+    "data": "2026-12-29",
+    "controlli": {
+      "fondaleBianco": true,
+      "magliaNeutra": true,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "carnagione": "scura",
+    "barba": "rasato",
+    "viso": "rotondo",
+    "tratto": "arcata sopracciliare marcata",
+    "id": "ai-1011",
+    "categoria": "staff",
+    "eta": 59,
+    "capelli": "brizzolati stempiati e corti",
+    "file": "assets/portraits/ai/presidenti/volto-1011.webp",
+    "lotto": "presidenti",
+    "daRitratto": 821,
+    "data": "2026-12-29",
+    "controlli": {
+      "fondaleBianco": true,
+      "magliaNeutra": true,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "carnagione": "chiara",
+    "barba": "rasato",
+    "viso": "allungato",
+    "tratto": "arcata sopracciliare marcata",
+    "id": "ai-1012",
+    "categoria": "staff",
+    "eta": 57,
+    "capelli": "brizzolati corti lisci",
+    "file": "assets/portraits/ai/presidenti/volto-1012.webp",
+    "lotto": "presidenti",
+    "daRitratto": 892,
+    "data": "2026-12-29",
+    "controlli": {
+      "fondaleBianco": true,
+      "magliaNeutra": true,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "carnagione": "ambrata",
+    "barba": "rasato",
+    "viso": "rotondo",
+    "tratto": "orecchie leggermente sporgenti",
+    "id": "ai-1013",
+    "categoria": "staff",
+    "eta": 50,
+    "capelli": "castani scuri corti mossi",
+    "file": "assets/portraits/ai/presidenti/volto-1013.webp",
+    "lotto": "presidenti",
+    "daRitratto": 78,
+    "data": "2026-12-29",
+    "controlli": {
+      "fondaleBianco": true,
+      "magliaNeutra": true,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "carnagione": "chiara",
+    "barba": "barba corta",
+    "viso": "allungato",
+    "tratto": "naso largo",
+    "id": "ai-1014",
+    "categoria": "staff",
+    "eta": 60,
+    "capelli": "brizzolati corti mossi",
+    "file": "assets/portraits/ai/presidenti/volto-1014.webp",
+    "lotto": "presidenti",
+    "daRitratto": 974,
+    "data": "2026-12-29",
+    "controlli": {
+      "fondaleBianco": true,
+      "magliaNeutra": true,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "carnagione": "chiara",
+    "barba": "barba piena curata",
+    "viso": "triangolare",
+    "tratto": "labbra sottili",
+    "id": "ai-1015",
+    "categoria": "staff",
+    "eta": 62,
+    "capelli": "brizzolati stempiati e corti",
+    "file": "assets/portraits/ai/presidenti/volto-1015.webp",
+    "lotto": "presidenti",
+    "daRitratto": 597,
+    "data": "2026-12-29",
+    "controlli": {
+      "fondaleBianco": true,
+      "magliaNeutra": true,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "carnagione": "olivastra",
+    "barba": "pizzetto",
+    "viso": "quadrato",
+    "tratto": "labbra sottili",
+    "id": "ai-1016",
+    "categoria": "staff",
+    "eta": 55,
+    "capelli": "brizzolati corti mossi",
+    "file": "assets/portraits/ai/presidenti/volto-1016.webp",
+    "lotto": "presidenti",
+    "daRitratto": 225,
+    "data": "2026-12-29",
+    "controlli": {
+      "fondaleBianco": true,
+      "magliaNeutra": true,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "carnagione": "chiara",
+    "barba": "rasato",
+    "viso": "rotondo",
+    "tratto": "mento pronunciato",
+    "id": "ai-1017",
+    "categoria": "staff",
+    "eta": 57,
+    "capelli": "brizzolati corti mossi",
+    "file": "assets/portraits/ai/presidenti/volto-1017.webp",
+    "lotto": "presidenti",
+    "daRitratto": 477,
+    "data": "2026-12-29",
+    "controlli": {
+      "fondaleBianco": true,
+      "magliaNeutra": true,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "carnagione": "scura",
+    "barba": "baffi sottili",
+    "viso": "ovale",
+    "tratto": "occhi infossati",
+    "id": "ai-1018",
+    "categoria": "staff",
+    "eta": 64,
+    "capelli": "brizzolati stempiati e corti",
+    "file": "assets/portraits/ai/presidenti/volto-1018.webp",
+    "lotto": "presidenti",
+    "daRitratto": 812,
+    "data": "2026-12-29",
+    "controlli": {
+      "fondaleBianco": true,
+      "magliaNeutra": true,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "carnagione": "olivastra",
+    "barba": "barba corta",
+    "viso": "ovale",
+    "tratto": "lieve asimmetria del sorriso",
+    "id": "ai-1019",
+    "categoria": "staff",
+    "eta": 51,
+    "capelli": "brizzolati corti lisci",
+    "file": "assets/portraits/ai/presidenti/volto-1019.webp",
+    "lotto": "presidenti",
+    "daRitratto": 922,
+    "data": "2026-12-29",
+    "controlli": {
+      "fondaleBianco": true,
+      "magliaNeutra": true,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "carnagione": "ambrata",
+    "barba": "barba corta",
+    "viso": "ovale",
+    "tratto": "occhi infossati",
+    "id": "ai-1020",
+    "categoria": "staff",
+    "eta": 60,
+    "capelli": "brizzolati stempiati e corti",
+    "file": "assets/portraits/ai/presidenti/volto-1020.webp",
+    "lotto": "presidenti",
+    "daRitratto": 554,
+    "data": "2026-12-29",
+    "controlli": {
+      "fondaleBianco": true,
+      "magliaNeutra": true,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "carnagione": "olivastra",
+    "barba": "barba piena curata",
+    "viso": "allungato",
+    "tratto": "lentiggini leggere",
+    "id": "ai-1021",
+    "categoria": "staff",
+    "eta": 57,
+    "capelli": "brizzolati corti lisci",
+    "file": "assets/portraits/ai/presidenti/volto-1021.webp",
+    "lotto": "presidenti",
+    "daRitratto": 766,
+    "data": "2026-12-29",
+    "controlli": {
+      "fondaleBianco": true,
+      "magliaNeutra": true,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "carnagione": "chiara",
+    "barba": "baffi sottili",
+    "viso": "largo",
+    "tratto": "lentiggini leggere",
+    "id": "ai-1022",
+    "categoria": "staff",
+    "eta": 65,
+    "capelli": "brizzolati stempiati e corti",
+    "file": "assets/portraits/ai/presidenti/volto-1022.webp",
+    "lotto": "presidenti",
+    "daRitratto": 961,
+    "data": "2026-12-29",
+    "controlli": {
+      "fondaleBianco": true,
+      "magliaNeutra": true,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "carnagione": "ambrata",
+    "barba": "rasato",
+    "viso": "ovale",
+    "tratto": "naso aquilino",
+    "id": "ai-1023",
+    "categoria": "staff",
+    "eta": 54,
+    "capelli": "brizzolati stempiati e corti",
+    "file": "assets/portraits/ai/presidenti/volto-1023.webp",
+    "lotto": "presidenti",
+    "daRitratto": 650,
+    "data": "2026-12-29",
+    "controlli": {
+      "fondaleBianco": true,
+      "magliaNeutra": true,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "carnagione": "ambrata",
+    "barba": "baffi sottili",
+    "viso": "largo",
+    "tratto": "orecchie leggermente sporgenti",
+    "id": "ai-1024",
+    "categoria": "staff",
+    "eta": 58,
+    "capelli": "brizzolati corti lisci",
+    "file": "assets/portraits/ai/presidenti/volto-1024.webp",
+    "lotto": "presidenti",
+    "daRitratto": 92,
+    "data": "2026-12-29",
+    "controlli": {
+      "fondaleBianco": true,
+      "magliaNeutra": true,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "carnagione": "olivastra",
+    "barba": "barba corta",
+    "viso": "rotondo",
+    "tratto": "fronte alta",
+    "id": "ai-1025",
+    "categoria": "staff",
+    "eta": 49,
+    "capelli": "neri corti lisci",
+    "file": "assets/portraits/ai/presidenti/volto-1025.webp",
+    "lotto": "presidenti",
+    "daRitratto": 733,
+    "data": "2026-12-29",
+    "controlli": {
+      "fondaleBianco": true,
+      "magliaNeutra": true,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "carnagione": "chiara",
+    "barba": "barba corta",
+    "viso": "quadrato",
+    "tratto": "guance piene",
+    "id": "ai-1026",
+    "categoria": "staff",
+    "eta": 60,
+    "capelli": "brizzolati stempiati e corti",
+    "file": "assets/portraits/ai/presidenti/volto-1026.webp",
+    "lotto": "presidenti",
+    "daRitratto": 718,
+    "data": "2026-12-29",
+    "controlli": {
+      "fondaleBianco": true,
+      "magliaNeutra": true,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "carnagione": "ambrata",
+    "barba": "rasato",
+    "viso": "allungato",
+    "tratto": "naso leggermente storto",
+    "id": "ai-1027",
+    "categoria": "staff",
+    "eta": 55,
+    "capelli": "brizzolati ricci corti",
+    "file": "assets/portraits/ai/presidenti/volto-1027.webp",
+    "lotto": "presidenti",
+    "daRitratto": 445,
+    "data": "2026-12-29",
+    "controlli": {
+      "fondaleBianco": true,
+      "magliaNeutra": true,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "carnagione": "chiara",
+    "barba": "rasato",
+    "viso": "rotondo",
+    "tratto": "naso aquilino",
+    "id": "ai-1028",
+    "categoria": "staff",
+    "eta": 66,
+    "capelli": "brizzolati rasati a zero",
+    "file": "assets/portraits/ai/presidenti/volto-1028.webp",
+    "lotto": "presidenti",
+    "daRitratto": 238,
+    "data": "2026-12-29",
+    "controlli": {
+      "fondaleBianco": true,
+      "magliaNeutra": true,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "carnagione": "ambrata",
+    "barba": "pizzetto",
+    "viso": "triangolare",
+    "tratto": "sopracciglia folte",
+    "id": "ai-1029",
+    "categoria": "staff",
+    "eta": 50,
+    "capelli": "castani scuri stempiati e corti",
+    "file": "assets/portraits/ai/presidenti/volto-1029.webp",
+    "lotto": "presidenti",
+    "daRitratto": 58,
+    "data": "2026-12-29",
+    "controlli": {
+      "fondaleBianco": true,
+      "magliaNeutra": true,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "carnagione": "olivastra",
+    "barba": "baffi sottili",
+    "viso": "rotondo",
+    "tratto": "arcata sopracciliare marcata",
+    "id": "ai-1030",
+    "categoria": "staff",
+    "eta": 63,
+    "capelli": "brizzolati stempiati e corti",
+    "file": "assets/portraits/ai/presidenti/volto-1030.webp",
+    "lotto": "presidenti",
+    "daRitratto": 512,
+    "data": "2026-12-29",
+    "controlli": {
+      "fondaleBianco": true,
+      "magliaNeutra": true,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "carnagione": "ambrata",
+    "barba": "barba corta",
+    "viso": "largo",
+    "tratto": "lentiggini leggere",
+    "id": "ai-1031",
+    "categoria": "staff",
+    "eta": 48,
+    "capelli": "neri corti lisci",
+    "file": "assets/portraits/ai/presidenti/volto-1031.webp",
+    "lotto": "presidenti",
+    "daRitratto": 269,
+    "data": "2026-12-29",
+    "controlli": {
+      "fondaleBianco": true,
+      "magliaNeutra": true,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "carnagione": "chiara",
+    "barba": "rasato",
+    "viso": "allungato",
+    "tratto": "fronte alta",
+    "id": "ai-1032",
+    "categoria": "staff",
+    "eta": 63,
+    "capelli": "brizzolati rasati a zero",
+    "file": "assets/portraits/ai/presidenti/volto-1032.webp",
+    "lotto": "presidenti",
+    "daRitratto": 496,
+    "data": "2026-12-29",
+    "controlli": {
+      "fondaleBianco": true,
+      "magliaNeutra": true,
+      "possibiliDoppioni": []
+    }
   }
 ]

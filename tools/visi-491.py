@@ -46,10 +46,10 @@ def main():
     P = glb_pos(os.path.join(R, 'assets/teste470/testa-lod0.glb'))
     D3 = {k: larg3d(P, y) for k, y in QUOTE.items()}
     man = json.load(open(os.path.join(R, 'assets/portraits/ai/manifest.json'))); V = json.load(open(os.path.join(R, 'assets/teste470/volti-488.json')))['t']
-    out = {}; L = 500
+    out = {}; L = 500; DA = int(sys.argv[sys.argv.index('--da') + 1]) if '--da' in sys.argv else 0  # --da N: legge solo da N in su e tiene le voci gia' scritte (mille figurine vogliono minuti)
     for m in man:
         n = int(''.join(c for c in m['id'] if c.isdigit())); p = V.get(str(n))
-        if not p: continue
+        if not p or n < DA: continue
         im = Image.open(os.path.join(R, m['file'])).resize((L, L), Image.BILINEAR); bg = sagoma(im); k = L / 1000
         ox, oy, my = (p[0] + p[2]) / 2 * k, (p[1] + p[3]) / 2 * k, p[4] * k; s = (my - oy) / (EY - MY)  # pixel per metro
         r = {}
@@ -72,6 +72,7 @@ def main():
         out[str(n)] = r
     # forma compatta letta dal gioco: [zigomi, bocca, mascella, punta del naso, base del naso] (larghezze: figurina / testa 3D, sagoma intera)
     tt = {n: [(o[q][0] if o.get(q) else None) for q in QUOTE] + o['naso'] for n, o in out.items()}
+    if DA: tt = {**{n: v for n, v in json.load(open(os.path.join(R, 'assets/teste470/visi-491.json')))['t'].items() if int(n) < DA}, **tt}
     js = {'v': 1, 'naso3d': [round((EY - 1.600) / (EY - MY), 3), round((EY - 1.587) / (EY - MY), 3)], 'nota': 'per figurina: [larghezza della sagoma della figurina / larghezza della testa 3D (lod0) a zigomi, bocca, mascella · punta e base del naso in frazione di occhi-bocca] · giro 491, tools/visi-491.py', 'quote': QUOTE, 'testa3d_mm': {k: round(v[0] * 1000, 1) for k, v in D3.items()}, 't': tt}
     json.dump(js, open(os.path.join(R, 'assets/teste470/visi-491.json'), 'w'), separators=(',', ':'))
     for q in QUOTE:

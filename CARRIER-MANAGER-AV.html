@@ -977,6 +977,16 @@ const _FETTE23={mister:[0,0.30],procuratore:[0.30,0.50],giornalista:[0.50,0.70],
 const _LUCIDI1099=new Set([587]);/* [giro 1099] volti con riflesso di studio sul contorno: fuori dallo staff (vedi voltoId23) */
 const _STAFF_M23=new Set([7,59,73,87,101,159,173,187,201,259,273,287,301,359,373,387,401,459,473,487,501,559,573,587,601,659,673,687,701,759,773,787,801,859,873,887,901,955,973,991]);
 const _STAFF_F23=new Set([8,16,44,116,130,144,216,230,316,416,430,444,516,530,544,616,630,644,716,744,816,830,844,918,936]);
+/* [Antonio 29/12/2026 «Il presidente delle squadre non deve avere sempre lo stesso volto, a volte e' un po' cicciottello, a volte e' magro slanciato, un po' come nella realta'»]
+   I PRESIDENTI. Tutti i club si dividevano CINQUE ritratti, e in 3D un corpo solo. Ora 32 ritratti loro (tools/ritratti/presidenti.py, ricavati dai nostri: nessuna persona vera), ognuno col
+   suo tipo: c cicciottello, r robusto, n normale, m magro, s slanciato. Il corpo 3D segue il ritratto (corpoPres in src/16). Dipende solo dal club: niente nel salvataggio, uguale in ogni scena e
+   stagione; dentro un campionato non si ripete. Rosso window.__CPM_NO_PRES32 */
+const _g32pres=()=>!(typeof window!=='undefined'&&window.__CPM_NO_PRES32);
+const PRES_TIPI={1001:'c',1002:'s',1003:'r',1004:'n',1005:'c',1006:'m',1007:'r',1008:'s',1009:'c',1010:'n',1011:'r',1012:'m',1013:'c',1014:'s',1015:'n',1016:'r',1017:'c',1018:'m',1019:'n',1020:'c',1021:'s',1022:'r',1023:'m',1024:'c',1025:'n',1026:'r',1027:'s',1028:'c',1029:'m',1030:'n',1031:'c',1032:'s'};
+const _PRES32={m:null};
+function voltoPres(sl){try{if(!_g32pres())return null;const N=Object.keys(PRES_TIPI).map(Number),id=String(sl).replace(/^presidente-/,'');
+  if(!_PRES32.m&&typeof CLUBS!=='undefined'){const G={},M=_PRES32.m={};for(const c of CLUBS)(G[c.lg]=G[c.lg]||[]).push(_slugVolto(c.id));for(const l in G){const us=new Set();for(const k of G[l].sort()){let i=_hash23('pres/'+k)%N.length;if(us.size<N.length)while(us.has(i))i=(i+1)%N.length;us.add(i);if(!(k in M))M[k]=N[i];}}}
+  const n=(_PRES32.m&&_PRES32.m[id])||N[_hash23('pres/'+id)%N.length];return VOLTI23.idx&&VOLTI23.idx.s.some(r=>r.n===n)?n:null;}catch(_e){return null;}}
 const _hash23=(x)=>{let h=2166136261>>>0;const t=String(x);for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}return h>>>0;};
 /* candidati per il volto dell'eroe: giovani giocatori con la carnagione e il colore di capelli dell'aspetto 3D scelto */
 /* [giro 3758 · PO-3985] nella creazione «castani» e «castano chiaro» pescavano la stessa lista: due riquadri con lo stesso volto. Qui il secondo parte da un altro (782).
@@ -1018,6 +1028,7 @@ function voltoId23(tipo,chiave,salto){
   if(t==="giocatore"){const E=_eroe23();
     if(/^avatar-\d+$/.test(sl)){const c=candidatiEroe23(+sl.slice(7));return c.length?c[0]:null;}
     if(/^eroe(-|$)/.test(sl)||(E&&E.nome&&sl===_slugVolto(E.nome)))return voltoEroeId23();}
+  if(t==="dirigente"&&/^presidente-/.test(sl)){const n=voltoPres(sl);if(n!=null)return n;}
   const riservato=voltoEroeId23();
   let pool;
   /* [giro 1095 · PO-1325, Antonio 20/12 «Le scene con i bambini devono essere credibili!»] i BAMBINI pescano solo fra i volti di 18-19
@@ -77607,7 +77618,12 @@ const C2230={infermeria:{eroe:[0.50,0.86,1.26],medico:[0.52,1.05,1.65]},spogliat
   firma:{eroe:[0.66,0.99,1.41],presidente:[0.81,1.10,1.40]},'impegno-scuola':[0.68,0.86,1.27],'impegno-spot':[0.68,0.86,1.27],'impegno-ospedale':[0.83,1.43,2.37],'impegno-beneficenza':[0.80,1.35,2.25],zona2048:{eroe:[0.70,1.33,1.95]},
   'autografi-883':{eroe:[0.75,1.08,1.61],tifoso:[0.64,1.12,1.62]},bordocampo876:{mister:[1.17,2.55,2.70]}};
 function _c2230(chiave,ruolo,ca){try{if(typeof window!=='undefined'&&window.__CPM_NO_G2230)return null;const t=(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_C2230)||C2230,r=t[chiave],f=Array.isArray(r)?r:(r&&r[ruolo])||null;if(!f||!ca)return f;
-  const s=1.2-0.5*Math.min(1,Math.max(0,((ca[0]+ca[1])/2-30)/60));/* una chioma chiara rende piu' della scura con la stessa luce: misurato 0,29 contro 0,61 in infermeria */const t37=_tinta2937(ruolo,ca);return f.map((v,j)=>v*s*t37[j]);}catch(_e){return null;}}
+  const s=1.2-0.5*Math.min(1,Math.max(0,((ca[0]+ca[1])/2-30)/60));/* una chioma chiara rende piu' della scura con la stessa luce: misurato 0,29 contro 0,61 in infermeria */const t37=_tinta2937(ruolo,ca);const gp=_grigio32(chiave,ruolo,ca);return f.map((v,j)=>v*s*t37[j]*gp[j]);}catch(_e){return null;}}
+/* [Antonio 29/12/2026] i capelli GRIGI del presidente: la luce della chioma era tarata su cinque teste castane e il grigio usciva celeste (misurato blu 1,25-1,42 volte il ritratto). Conta solo quanto la chioma
+   e' senza tinta (rosso/blu della figurina): un castano resta com'era. Guardiano presidente-cena-3131 */
+const GRIGIO32={sala2588:[0.96,0.84,0.62],spogliatoio:[0.96,0.84,0.62],firma:[1.05,0.90,0.74]};
+function _grigio32(chiave,ruolo,ca){if(ruolo!=='presidente'||!GRIGIO32[chiave]||(typeof window!=='undefined'&&window.__CPM_NO_PRES32))return [1,1,1];
+  const G=(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_GRIGIO32)||GRIGIO32[chiave],w=Math.min(1,Math.max(0,(1.45-ca[0]/Math.max(4,ca[2]))/0.20));return G.map(v=>1+(v-1)*w);}
 /* [giro 2937 · PO-3164] I BIONDI RESTANO BIONDI. Lo sviluppo del colore delle scene esagera i contrasti di tinta: misurato su quattro teste e quattro scene, il rosso/blu dei capelli usciva
    0,55-0,8 volte quello della figurina su biondi e castani chiari (grigio-castani), con la stessa pendenza ovunque. Un esponente solo, sul colore dei capelli di quella testa, la
    annulla (i rossi, gia' saturi, non perdono niente); le chiome chiare prendono anche la luce dei ciuffi illuminati, non la media con le ombre (su). Vale per i giocatori; mister, medico, presidente e tifosi hanno una taratura loro. Rosso __CPM_NO_G2937. */
@@ -86590,13 +86606,13 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
          ciascun pezzo del vestito. Aperta senza preparazione il conto si percorre tutto d'un fiato, come prima. Rosso __CPM_NO_G3549. */
       const pz3549=_g3549();
       const fai=function*(o){const mi=!!o.mister;const f412=(!o.eroe&&!mi&&o.nome&&typeof corpoFigurina489==='function')?corpoFigurina489(o.nome):null;
-        const alt=o.eroe?Math.min(1.95,ce431.height||1.86):(f412?f412.h:1.8);const pres=!!(D&&D.f2588&&o.slot===66);/* [giro 2588] parla il presidente */const kit=pres?(livello2413(club)?kitPres1902((club&&club.c)||'#1d4ed8',(club&&club.c2)||'#ffffff'):Object.assign({shorts:'#1c2029',socks:'#1c2029',shoes:'#0d0d0f',pattern:'solid'},abitoTifoso1902(0,(club&&club.c)||'#1d4ed8',(club&&club.c2)||'#ffffff'))):mi?kitMi:kitCasa;
+        const pres=!!(D&&D.f2588&&o.slot===66);/* [giro 2588] parla il presidente */const cp=pres&&_g32pres()?corpoPres(club):null,alt=o.eroe?Math.min(1.95,ce431.height||1.86):cp?cp.alt:(f412?f412.h:1.8);const kit=pres?(livello2413(club)?kitPres1902((club&&club.c)||'#1d4ed8',(club&&club.c2)||'#ffffff'):Object.assign({shorts:'#1c2029',socks:'#1c2029',shoes:'#0d0d0f',pattern:'solid'},abitoTifoso1902(0,(club&&club.c)||'#1d4ed8',(club&&club.c2)||'#ffffff'))):mi?kitMi:kitCasa;
         const av=corpoCG23(pkg,{shirt:kit.shirt,shorts:kit.shorts,socks:kit.socks,altezza:alt});if(!av)return null;if(pz3549)yield;
         try{if(K&&mi)K._sotto3577(av,kit);else if(K)yield* K._divisaG3736(av,kit,null,mi?undefined:(o.num!=null?o.num:undefined),undefined,mi||o.num==null?undefined:_nm3610(o.nome));}catch(_e){}if(pz3549)yield;
         if(mi){try{const ab=(typeof abitoMister==='function')?abitoMister('giacca'):'giacca';if(pz3549&&K&&K._vesti573g)yield* K._vesti573g(av,ab,kitCasa);else if(K&&K._vesti573)K._vesti573(av,ab,kitCasa);}catch(_e){}}/* [mister in tuta 09/12] *//* il mister del giorno di partita in giacca, come in panchina (giro 573) */
         if(pres)try{if(pz3549&&K&&K._vesti573g)yield* K._vesti573g(av,'tuta',kit);else if(K&&K._vesti573)K._vesti573(av,'tuta',kit);}catch(_e){}/* l'abito lo da' il kit (giro 1902) */
         const ap=(typeof appearanceFromSeed==='function')?appearanceFromSeed(hashStr(mi?('mister/'+_slugVolto(o.nome||'mister')):('giocatore/'+_slugVolto(o.nome||('s854_'+o.slot))))):null;
-        try{cgCorporatura(av,{girth:o.eroe?ce431.girth:(f412?f412.girth:(ap&&ap.girth)||1)});}catch(_e){}
+        try{if(cp&&cp.pancia)panciaPres(av,cp.pancia);cgCorporatura(av,{girth:o.eroe?ce431.girth:cp?cp.girth:(f412?f412.girth:(ap&&ap.girth)||1)});}catch(_e){}
         if(festa)av.userData.corpo1879='festa';/* [giro 1879] */
         if(!F&&!(D&&!D.f434)&&!(typeof window!=='undefined'&&window.__CPM_NO_G3601))av.userData.su3601=true;
         const fg=(typeof figurina240==='function')?figurina240(av,o.eroe?(o.nome||'eroe'):o.nome,'spogliatoio',o.eroe?'eroe':pres?'presidente':(mi?'mister':'compagno'),pres?'dirigente':mi?'mister':undefined):null;
@@ -87408,9 +87424,9 @@ function DiscorsoStage2588({dati=null,club=null,avatarId=0,heroNum=10,heroName="
     Promise.all([pr,typeof voltiPronti225==='function'?voltiPronti225(4000):null]).then(([pkg])=>{if(!alive)return;if(!pkg){G.errore='corpi';return;}
       const clip=n=>(pkg.animations||[]).find(c=>c&&c.name===n)||null,cS=clip('sit-to-stand'),cI=clip('idle'),K=typeof kitCG489==='function'?kitCG489(new Map()):null,ce=typeof corpoEroe431==='function'?corpoEroe431(avatarId):{height:1.86,girth:1};
       const kC=typeof buildKit==='function'?buildKit(c1):{shirt:c1,shorts:c2,socks:c1,shoes:'#141418'};kC.stemma=club;const abito=Object.assign({},kitPres1902(c1,c2)),kP=lv===2?Object.assign({},abito,{shirt:'#3a3f4a',pantaloni:'#30353f'}):lv?abito:Object.assign({shorts:'#1c2029',socks:'#1c2029',shoes:'#0d0d0f',pattern:'solid'},abitoTifoso1902(0,scuro(c1,0.2),c2));/* il dirigente del piccolo club: felpa sociale */
-      /* [giro 3491 · PO-3718] i corpi si vestono uno alla volta (_pezzi1521), tutti insieme fermavano la pagina 1,4-1,6 s: chi muove la scena li vede solo quando ci sono tutti. Rosso __CPM_NO_G3491 */const U1=[],S1={};const fai=function*(o){const f4=(!o.eroe&&!o.dir&&o.nome&&typeof corpoFigurina489==='function')?corpoFigurina489(o.nome):null,alt=o.eroe?Math.min(1.95,ce.height||1.86):o.dir?1.79:f4?f4.h:1.8;
+      /* [giro 3491 · PO-3718] i corpi si vestono uno alla volta (_pezzi1521), tutti insieme fermavano la pagina 1,4-1,6 s: chi muove la scena li vede solo quando ci sono tutti. Rosso __CPM_NO_G3491 */const U1=[],S1={};const fai=function*(o){const f4=(!o.eroe&&!o.dir&&o.nome&&typeof corpoFigurina489==='function')?corpoFigurina489(o.nome):null,cp=o.dir?corpoPres(club):null,alt=o.eroe?Math.min(1.95,ce.height||1.86):cp?cp.alt:f4?f4.h:1.8;
         const kit=o.dir?kP:lv===2?abito:kC,av=corpoCG23(pkg,{shirt:kit.shirt,shorts:kit.shorts,socks:kit.socks,altezza:alt});if(!av)return null;try{if(K){K._sotto3577(av,kit);yield 1;yield* K._vesti573g(av,'tuta',kit);}}catch(_e){}yield 1;
-        const ap=typeof appearanceFromSeed==='function'?appearanceFromSeed(hashStr((o.mister?'mister/':'giocatore/')+_slugVolto(o.nome||('s2588_'+o.i)))):null;try{cgCorporatura(av,{girth:o.eroe?ce.girth:o.dir?1.04:(f4?f4.girth:(ap&&ap.girth)||1)});}catch(_e){}
+        const ap=typeof appearanceFromSeed==='function'?appearanceFromSeed(hashStr((o.mister?'mister/':'giocatore/')+_slugVolto(o.nome||('s2588_'+o.i)))):null;try{if(cp&&cp.pancia){panciaPres(av,cp.pancia);yield 1;}cgCorporatura(av,{girth:o.eroe?ce.girth:cp?cp.girth:(f4?f4.girth:(ap&&ap.girth)||1)});}catch(_e){}
         const fg=typeof figurina240==='function'?figurina240(av,o.nome||('ospite'+o.i),o.dir&&_g3131()?'sala2588':'spogliatoio',o.eroe?'eroe':o.dir?'presidente':o.mister?'mister':'compagno',o.dir?'dirigente':o.mister?'mister':undefined):null;if(!fg)try{if(ap)cgCapelli142(av,ap);}catch(_e){}
         av.position.set(o.x,0,o.z);av.rotation.y=o.ry;scene.add(av);const B={};av.traverse(b=>{if(b.isBone)B[b.name]=b;});const u={av,B,alt,o,mx:new T.AnimationMixer(av),sed:!!o.sed,ch:o.ch,suola:0.126*alt/1.8};
         const c=o.sed?cS:cI;if(c){const a=u.mx.clipAction(c);a.play();if(o.sed){a.time=0.02+R(o.i+70)*0.09;a.paused=true;}else{a.time=R(o.i+80)*5;a.timeScale=0.55+R(o.i+90)*0.2;}u.mx.update(0);}
@@ -92238,13 +92254,13 @@ function FirmaStage1019({club=null,tipo="trasferimento",nome="",avatarId=0,heroN
         const nuovo=(o)=>{const av=corpoCG23(pkg,{shirt:o.kit.shirt,shorts:o.kit.shorts,socks:o.kit.socks,altezza:o.alt});if(!av)return null;
           try{if(K)K._sotto3577(av,o.kit);}catch(_e){}/* [giro 3577] tutti e due in tuta: la maglia col nome non si vedrebbe */
           try{if(K&&K._vesti573)K._vesti573(av,'tuta',o.kit);}catch(_e){}/* tuta di rappresentanza (l'abito del pacchetto e' quello «terribile», sostituito il 09/12) */
-          try{if(typeof cgCorporatura==='function')cgCorporatura(av,{girth:o.girth||1});}catch(_e){}
+          if(o.pancia)panciaPres(av,o.pancia);try{if(typeof cgCorporatura==='function')cgCorporatura(av,{girth:o.girth||1});}catch(_e){}
           const fg=(typeof figurina240==='function')?figurina240(av,o.chiave,'firma',o.ruolo,o.tipoF):null;if(o.ruolo==='presidente'&&_g3227())av.userData.entra3227=true;/* [giro 3227] entra piu' tardi per la foto: il velo aspetta anche il suo viso */if(fg)stato.figurine++;
           else{try{const ap=(typeof appearanceFromSeed==='function')?appearanceFromSeed(hashStr(o.ruolo+'/'+o.chiave)):null;if(ap&&typeof cgCapelli142==='function')cgCapelli142(av,ap);}catch(_e){}}
           scene.add(av);const u={av,alt:o.alt,ruolo:o.ruolo};u.r0=[];av.traverse(b=>{if(b.isBone)u.r0.push([b,b.quaternion.clone(),b.position.clone()]);});return u;};
         const ce=(typeof corpoEroe431==='function')?corpoEroe431(avatarId):{height:1.86,girth:1};
         E0=nuovo({kit:kitCasa,alt:Math.min(1.95,ce.height||1.86),girth:ce.girth||1,num:heroNum,chiave:nome||'eroe',ruolo:'eroe'});
-        P0=nuovo({kit:kitPres,alt:1.79,girth:1.04,chiave:chiavePres2620(club),ruolo:'presidente',tipoF:'dirigente'});/* la stessa chiave della figurina del presidente nella carriera */
+        const cp=corpoPres(club);P0=nuovo({kit:kitPres,alt:cp.alt,girth:cp.girth,pancia:cp.pancia,chiave:chiavePres2620(club),ruolo:'presidente',tipoF:'dirigente'});/* la stessa chiave della figurina del presidente nella carriera */
         if(!E0||!P0){stato.errore='corpi';return;}
         stato.corpi=2;E0.idle=cIdle;
         /* ── tempo 1: seduti ai lati della scrivania, ognuno nella sua meta' ── */
@@ -92374,6 +92390,25 @@ function FirmaStage1019({club=null,tipo="trasferimento",nome="",avatarId=0,heroN
 /* [giro 2620 · PO-2847] OGNI CLUB HA IL SUO PRESIDENTE. Il club e' un oggetto: la chiave della figurina era sempre «presidente-[object Object]» e dovunque,
    dalla scheda alla firma, il presidente aveva lo stesso viso. Ora la chiave porta il club (gli U18 hanno quello della prima squadra). Rosso __CPM_NO_G2620. */
 function _g2620(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G2620);}catch(_e){return true;}}
+/* [Antonio 29/12/2026] IL CORPO DEL PRESIDENTE segue il suo ritratto (PRES_TIPI in src/01): statura, larghezza e pancia. La pancia e' una spinta liscia dei punti del busto, uguale per ogni
+   strato (camicia, giacca, cintura, gambe), quindi i vestiti non si bucano; ossa, mani e testa non si muovono: sedute, mani e strette restano quelle di prima. Rosso window.__CPM_NO_PRES32 */
+const CORPI_PRES={c:{h:1.73,g:1.08,p:1.4},r:{h:1.80,g:1.08,p:0.8},n:{h:1.77,g:1.02,p:0.2},m:{h:1.74,g:0.92,p:-0.12},s:{h:1.88,g:0.94,p:-0.08}};
+function corpoPres(chi){const base={alt:1.79,girth:1.04,pancia:0,tipo:null};try{if(typeof _g32pres!=='function'||!_g32pres())return base;const k=typeof chi==='string'&&/^presidente-/.test(chi)?chi:chiavePres2620(chi),sl=_slugVolto(k),C=CORPI_PRES[PRES_TIPI[voltoPres(sl)]];if(!C)return base;
+  return {alt:+(C.h+((_hash23('alt/'+sl)%5)-2)*0.008).toFixed(3),girth:C.g,pancia:C.p,tipo:PRES_TIPI[voltoPres(sl)]};}catch(_e){return base;}}
+const _PANCE=new WeakMap(),NOME32='busto-pres32';
+function panciaPres(av,forza){try{if(!av||!forza)return 0;let mossi=0;const _t0=performance.now();const torso=/^(pelvis|spine|thigh|clavicle)/i,g=(x)=>Math.exp(-x*x),L=[];av.traverse(m=>{if(m.isSkinnedMesh&&m.geometry&&m.geometry.attributes.skinIndex)L.push(m);});
+  /* spostamento in metri di un punto della posa di legame (y in alto, z avanti) */
+  const D=(x,y,z,o)=>{const cz=-0.01,dx=x,dz=z-cz,r=Math.hypot(dx,dz)||1e-6,nx=dx/r,nz=dz/r,av1=Math.max(0,nz),f=0.30+0.70*av1*av1*(3-2*av1),giu=y<1.04?0.145:0.165;
+    const k=forza*(0.105*g((y-1.04)/giu)*f+0.022*g((y-1.27)/0.09)*(0.3+0.7*av1)+0.008*g((y-0.80)/0.13))*Math.min(1,r/0.06);o[0]=nx*k*(nz>0?1:0.8);o[1]=-0.012*forza*g((y-0.98)/0.10)*av1;o[2]=nz*k;};
+  for(const m of L){const G=m.geometry;let C=_PANCE.get(G);if(!C){C={};_PANCE.set(G,C);}
+    if(C[forza]===undefined){const P=G.attributes.position,N=G.attributes.normal,I=G.attributes.skinIndex,W=G.attributes.skinWeight,ok=m.skeleton.bones.map(b=>torso.test(b.name)?1:0),p=new Float32Array(P.count*3),q=new Float32Array(P.count*3),a=[0,0,0],b=[0,0,0],e=0.004;let n=0;
+      for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i);let w=0;w+=ok[I.getX(i)]*W.getX(i);w+=ok[I.getY(i)]*W.getY(i);w+=ok[I.getZ(i)]*W.getZ(i);w+=ok[I.getW(i)]*W.getW(i);w=Math.min(1,w);D(x,y,z,a);const nx=N?N.getX(i):0,ny=N?N.getY(i):0,nz=N?N.getZ(i):1;
+        if(w<0.001||Math.abs(a[0])+Math.abs(a[1])+Math.abs(a[2])<2e-4){p[i*3]=x;p[i*3+1]=y;p[i*3+2]=z;q[i*3]=nx;q[i*3+1]=ny;q[i*3+2]=nz;continue;}
+        n++;p[i*3]=x+a[0]*w;p[i*3+1]=y+a[1]*w;p[i*3+2]=z+a[2]*w;/* la normale segue la superficie nuova: n - (gradiente dello spostamento) trasposto per n */
+        const h=[nx,ny,nz];for(let c=0;c<3;c++){D(x+(c===0?e:0),y+(c===1?e:0),z+(c===2?e:0),b);h[c]-=w*((b[0]-a[0])*nx+(b[1]-a[1])*ny+(b[2]-a[2])*nz)/e;}const l=Math.hypot(h[0],h[1],h[2])||1;q[i*3]=h[0]/l;q[i*3+1]=h[1]/l;q[i*3+2]=h[2]/l;}
+      if(!n)C[forza]=null;else{const H=new THREE.BufferGeometry();for(const k in G.attributes)H.setAttribute(k,G.attributes[k]);H.setAttribute('position',new THREE.BufferAttribute(p,3));if(N)H.setAttribute('normal',new THREE.BufferAttribute(q,3));H.setIndex(G.index);for(const r of G.groups)H.addGroup(r.start,r.count,r.materialIndex);H.userData=G.userData;H.name=NOME32;H.boundingSphere=null;C[forza]=H;}}
+    if(C[forza]){m.geometry=C[forza];mossi++;}}
+  av.userData.pancia=forza;if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&typeof window!=='undefined'){let b=0;for(const m of L)if(m.geometry.name===NOME32)b+=m.geometry.attributes.position.count*24;window.__CPM_PANCIA32W={ms:performance.now()-_t0,byte:b,mossi};}return mossi;}catch(_e){return 0;}}
 function chiavePres2620(club){if(!_g2620())return "presidente-"+(club||"");const c=club||"";return "presidente-"+(typeof c==='object'?String(c.id||c.n||c.name||""):String(c)).replace(/[-_ ]?u18$/i,"");}
 const FRASI1019={trasferimento:["Benvenuto. Da oggi questa è casa tua.","Qui si scrive la storia: firma pure.","Ti volevamo da tempo. Ora sei dei nostri."],rinnovo:["Contento che tu resti con noi.","Altri anni insieme: la città sarà felice.","Hai scelto di restare. Lo ricorderemo."]};
 /* [giro 3489 · PO-3716, Antonio 28/12 «il caricamento e' molto lento, a volte diversi secondi»] LA FIRMA E IL DISCORSO DEL PRESIDENTE SI PREPARANO MENTRE LEGGI. La proposta di contratto
