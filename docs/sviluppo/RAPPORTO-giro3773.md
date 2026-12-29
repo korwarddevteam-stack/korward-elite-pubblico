@@ -35,4 +35,21 @@ Apertura 7,4-9,5 s contro 7,8-8,8 s. I tre tagli:
 `presentazione-2559` parte A, «spettatori [[985,4172,5168],[3323,...]]»: rosso identico con `__CPM_NO_G3773`; questo giro non tocca quella formula.
 
 ## Esiti
-ESITI_QUI
+Costruzione finale (dopo la correzione del saluto). Verdi: presentazione-3773, -142, -200, -214, -1179, -1313, -1758, serata-261, -314, -492, -535, serata-vicino-2449, capelli-serata-2898,
+gambe-serata-2833, musica-2562, pronta-3442, design-system, mappa-unica. `serata-vicino-2449`, -314, -492 e -1179 girati prima della correzione del saluto.
+
+Difetto trovato dai controlli e corretto: chi veniva chiamato mentre stava applaudendo coi compagni risultava aver gia' fatto il suo saluto e restava fermo. Ora chiude l'applauso e poi fa il suo.
+
+Rossi che ci sono uguali su main 347861a0 (rifatti su una copia di main):
+- `spalle-146`: scena della premiazione, «alzata: spalle verso le orecchie».
+- `arrivo-2447`: instabile, su main 1 rosso su 2 (visita a scuola, fine 0,197 contro 0,189).
+- `arrivo-2560` parte A: gente in prestito (47).
+- `viso-serata-2835`: il verde passa (mediana 6,1-7,9), e' il braccio rosso «droni» a non staccare abbastanza (13,2, atteso oltre 14); su main lo stesso 13,2.
+- `presentazione-2559` parte A.
+
+`pronta-3442`: un rosso con altri controlli in parallelo («tela ancora presente 2,5 s dopo la chiusura»), poi due verdi da solo.
+
+Controlli adattati, senza toccare le soglie:
+- `presentazione-142`: ognuno torna al SUO posto, che ora sta su due righe.
+- `presentazione-1758`: le chiamate di disegno degli arredi si contano con l'inquadratura vecchia (100 contro 92). Con quella nuova sono 158, perche' in quadro ci sono la squadra e piu' tribuna;
+  fotogrammi al secondo 15 contro 14,3.
