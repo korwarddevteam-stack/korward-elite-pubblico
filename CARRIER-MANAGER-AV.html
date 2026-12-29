@@ -43703,6 +43703,10 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
             if(_M.length<200)_M.push({tipo:String(oppActType),att:+((sr.current._gkAtt800||0)).toFixed(2),
               t:(typeof ballArcActive!=='undefined'&&ballArcActive&&typeof ballArcT!=='undefined'&&ballArcT!=null)?+(+ballArcT).toFixed(2):null,
               dur:(typeof ballArcActive!=='undefined'&&ballArcActive&&typeof ballArcDur!=='undefined'&&ballArcDur!=null)?+(+ballArcDur).toFixed(2):null});}catch(_e800){}}
+          /* [giro 3654 PO-3881] solo banco, uguale nei due bracci di tuffo-719: il secondo tuffo dall'altra parte, che le partite non producono piu' da sole, si arma una volta per scena
+             a 0,4 s dal primo (l'identita' _id719 e il montaggio della clip qui sotto sono quelli del gioco). */
+          if(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_BIS719&&oppActType==='gk_dive'&&oppMesh&&oppActT>=0.4&&sr.current._bis719!==P.hlSitKey){sr.current._bis719=P.hlSitKey;
+            const _z3654=oppMesh.position.z;oppDiveDir=-oppDiveDir;oppActT=0;oppMesh._divePz=_z3654;oppMesh._diveToZ=_z3654+oppDiveDir*1.1;}
           /* [giro 719 PO-949] identita' del gesto del portiere: cresce a ogni armamento nuovo (oppActT riportato indietro, o primo fotogramma
              dopo un fotogramma senza gesto). La legge il montaggio della clip GLB per sapere se il tuffo e' un ALTRO tuffo. */
           if(/^gk_/.test(String(oppActType||''))){const _p719=sr.current._ot719;if(_p719==null||_p719<0||oppActT<_p719||sr.current._om719!==oppMesh)sr.current._id719=(sr.current._id719|0)+1;sr.current._ot719=oppActT;sr.current._om719=oppMesh;}else sr.current._ot719=-1;
