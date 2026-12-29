@@ -7,7 +7,7 @@ const LETTORE = `(()=>{window.__CC22=[];window.__CPM_F1978=[];let sc=0,pf='',t0=
 if(ph==='hl_result'){const e=window.__CPM_AV1029().find(q=>q&&q.proc&&q.proc._isHero),A=window.__CC22,w=window.__CPM_F1978[0];if(w&&(!A.length||A[A.length-1].n!==n))A.push({n,sc,t:(n-t0)/1000,c:w[0],k:w[2],z:e.root.position.z});
 }}catch(e){}return r;});})();`;
 const gira = rosso => new Promise(fine => { const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cd3722-'));
-  const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: 'ignore', env: { ...process.env, CPM_INIT: LETTORE, CPM_OUT: dir, CPM_SEME: '598', CPM_HL: '3', CPM_POLITICA: '7', CPM_OGNI: '0', CPM_W: '200', CPM_H: '390', CPM_TETTO: '260000', CPM_ARRAY: '__CC22', CPM_FLAGS: rosso ? '__CPM_NO_G3722' : '' } });
+  const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: 'ignore', env: { ...process.env, CPM_INIT: LETTORE, CPM_OUT: dir, CPM_SEME: '598', CPM_HL: '3', CPM_POLITICA: '7', CPM_OGNI: '0', CPM_W: '200', CPM_H: '390', CPM_TETTO: '260000', CPM_ARRAY: '__CC22', CPM_FLAGS: rosso ? '__CPM_NO_G3722,__CPM_NO_G3724' : '' /* il 3724 da solo toglie i corpi davanti all'eroe: il gioco di prima e' senza tutti e due */ } });
   p.on('exit', () => { let A = []; try { A = JSON.parse(fs.readFileSync(dir + '/array.json')); } catch (e) {} fs.rmSync(dir, { recursive: true, force: true });
     const F = A.filter(a => a.sc === 3 && a.c === 1); if (F.length < 20) return fine(null);
     const z0 = F[0].z; fine({ n: F.length, coperto: +(100 * F.filter(f => f.k > 0.2).length / F.length).toFixed(0), devia: +(z0 - Math.min(...F.map(f => f.z))).toFixed(2) }); }); });
