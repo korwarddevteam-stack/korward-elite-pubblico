@@ -3,7 +3,7 @@
    Percorso vero (Continua · WH ms di Home · Avvia Stagione), 384x758, processore CPU volte piu' lento. Dal tocco a un secondo dopo che il pullman si vede:
      A · la pagina non si ferma piu' di MASSIMO ms di fila
      B · il pullman si vede entro TETTO secondi, senza errori, con le cinque persone che salgono
-   Uso: npm run pronta-3499 · CPM_ROSSO=1 (__CPM_NO_G3499) deve fallire A · CPM_WH = ms di Home prima del tocco (1500 = in fretta: si apre come prima del giro). */
+   Uso: npm run pronta-3499 · CPM_ROSSO=1 (__CPM_NO_G3499) deve fallire A e B · CPM_WH = ms di Home prima del tocco (1500 = in fretta: si apre come prima del giro). */
 import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 const { startServer, launchBrowser, installCdnRoutes, sleep } = await import('./lib/harness.mjs'); const { SAVE489, clicca } = await import('./misura-489.mjs');
@@ -25,4 +25,4 @@ ok('A', R.L.length > 0 && lungo <= MASSIMO, `fermo piu' lungo dal tocco ${lungo}
 ok('B', !!pronto && (pronto - ta) / 1000 <= TETTO && R.n === 5 && !R.e, `pullman ${pronto ? 'arrivato' : 'mai arrivato'}, persone ${R.n}, errore ${R.e}`);
 ok('E', !err.length, `errori ${err.length ? err[0] : 0}`);
 if (R.p) console.log('  passi (ms dal montaggio) ' + JSON.stringify(R.p));
-await b.close(); srv.close(); const atteso = ROSSO ? ko.has('A') && !ko.has('E')/* dal 3627 i corpi arrivano gia' dal menu: anche senza il 3499 il pullman si vede in tempo, resta la pagina ferma */ : !ko.size; console.log(`${atteso ? 'PASS' : 'FAIL'} [${ROSSO ? 'rosso' : 'verde'}] Avvia Stagione non ferma la pagina`); process.exit(atteso ? 0 : 1);
+await b.close(); srv.close(); const atteso = ROSSO ? ko.has('A') && ko.has('B') && !ko.has('E') : !ko.size; console.log(`${atteso ? 'PASS' : 'FAIL'} [${ROSSO ? 'rosso' : 'verde'}] Avvia Stagione non ferma la pagina`); process.exit(atteso ? 0 : 1);
