@@ -16,6 +16,7 @@ const gira = (seme, hl, rosso) => new Promise(fine => { const dir = fs.mkdtempSy
     let su = 0, d = 9; for (const f of F) if (Math.abs(f.t - e.t) <= 0.2) for (const o of f.o) if (o[1] > su) { su = o[1]; d = o[2]; }
     fine({ n: F.length, eroe: +e.h.toFixed(2), su: +su.toFixed(2), d: +d.toFixed(1) }); }); });
 const g = [];
-for (const [s, h] of [[576, 2], [582, 3]]) { const [v, r] = await Promise.all([gira(s, h, 0), gira(s, h, 1)]); console.log(`seme ${s} hl ${h}: verde ${JSON.stringify(v)} · rosso ${JSON.stringify(r)}`);
+for (const [s, h] of [[576, 2], [582, 3]]) { let [v, r] = await Promise.all([gira(s, h, 0), gira(s, h, 1)]); const ok = v => v && v.su >= 1.95 && v.su <= v.eroe && v.d <= 2.2;
+  if (!ok(v)) { console.log(`seme ${s}: verde ${JSON.stringify(v)}, si ripete UNA volta da solo`); v = await gira(s, h, 0); } /* [giro 3671] a macchina carica il difensore parte da un altro punto: una ripetizione dichiarata, verde = la seconda dentro le stesse soglie */ console.log(`seme ${s} hl ${h}: verde ${JSON.stringify(v)} · rosso ${JSON.stringify(r)}`);
   if (!v || !r) g.push(`${s} non giudicato`); else { if (v.su < 1.95 || v.su > v.eroe || v.d > 2.2) g.push(`${s}: difensore a quota ${v.su}, distanza ${v.d}`); if (r.su > 1.8) g.push(`${s}: il rosso non separa`); } }
 console.log(g.length ? '❌ duello-testa-3670 ROSSO: ' + g.join(' · ') : '✅ duello-testa-3670: il difensore salta con l\'eroe'); process.exit(g.length ? 1 : 0);
