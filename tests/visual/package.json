@@ -33,6 +33,8 @@
     "una-alla-volta-3598:rosso": "CPM_ROSSO=1 node una-alla-volta-3598.mjs",
     "pronta-3597": "node pronta-3597.mjs",
     "pronta-3597:rosso": "CPM_ROSSO=1 node pronta-3597.mjs",
+    "pronta-3692": "node pronta-3692.mjs",
+    "pronta-3692:rosso": "CPM_ROSSO=1 node pronta-3692.mjs",
     "pronta-3669": "node pronta-3669.mjs",
     "pronta-3669:rosso": "CPM_ROSSO=1 node pronta-3669.mjs",
     "pronta-3668": "node pronta-3668.mjs",
