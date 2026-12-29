@@ -10322,6 +10322,8 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
     // mappa attori astratti (HERO/MATE*/DEF*/GK/OPP) → mesh reali più vicini all'eroe
     /* [giro 364 PO-650] interruttori del giro: __CPM_NO_G364 (tutto) · B = cross e ricevente · C = pallone · D = camera */
     const _no364=(k)=>{try{return typeof window!=='undefined'&&!!(window.__CPM_NO_G364||window['__CPM_NO_G364'+k]);}catch(_e){return false;}};
+    /* [giri 3642-3643] il nero dello stacco e' pieno adesso? (blackCut: opaco dal 18% al 52%): solo li' si sposta un corpo senza che si veda */
+    const _nero43=()=>{try{const e=document.querySelector('[data-cut758]'),a=e&&e.getAnimations?e.getAnimations()[0]:null,d=a&&a.effect?+a.effect.getTiming().duration:0,t=a?+a.currentTime:-1;return d>0&&t>=0.18*d&&t<=0.5*d;}catch(_e){return false;}};
     const mapCineActors=(tl)=>{
       const Pp=propsRef.current,all=Pp.allPlayers||[],pls=sr.current.players;
       const hx=hero.position.x,hz=hero.position.z,home=[],away=[];
@@ -15400,6 +15402,14 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                 if(typeof window!=='undefined'){const _w82=(window.__CPM_G1282=window.__CPM_G1282||[]);if(_w82.length<60)_w82.push({k:P.hlSitKey,bd:+_bd82.toFixed(2),via:+_via82.toFixed(1),salta:_sk82?1:0,da:(tlSeg[0]&&tlSeg[0].fromId)||null,tk:_tlKind||null,no:_no82?1:0,pat:(_tlc.meta&&_tlc.meta.pattern)||null});}
               }}catch(_e82){}
             tlMap=mapCineActors(_tlc);tlOn=tlBuildN>0;tlT=0;
+            /* [giro 3643 PO-3870, rosso __CPM_NO_G3643] CHI FA LO SCAMBIO CON L'EROE STA DOVE DICE IL COPIONE. mapCineActors sceglie i compagni piu' vicini all'eroe, ma possono stare a 20-30 u:
+               MISURATO (167 azioni riuscite, seme 7; gi37: copione a x 36, corpo a 9,5) il pallone andava dietro la camera, spariva per oltre un secondo e l'eroe aspettava. Chi tocca il pallone
+               nella costruzione e sta oltre 4 u dal suo posto ci viene messo a nero pieno (stacco dell'esito); senza nero non cambia nulla. */
+            sr.current._p43=null;
+            if(tlOn&&!P.hlDef&&P.hlSuccess===true&&!(_tlc.meta&&_tlc.meta.g364)&&!(typeof window!=='undefined'&&window.__CPM_NO_G3643)){const _L=[];
+              Object.keys(_tlc.actors||{}).forEach(id=>{const m=tlMap[id],a=_tlc.actors[id];if(id[0]!=='M'||!m||!a)return;for(let _i=0;_i<tlBuildN;_i++){const q=tlSeg[_i];if(q&&(q.fromId===id||q.toId===id)){_L.push([m,G2X(a[0]),G2Z(a[1])]);break;}}});
+              if(_L.length)sr.current._p43={k:P.hlSitKey,L:_L};}
+            if(_CPM_TEST&&typeof window!=='undefined'&&Array.isArray(window.__CPM_G3643))try{window.__CPM_G3643.push({k:P.hlSitKey,pat:_tlc.meta&&_tlc.meta.pattern,h:[+(hero.position.x+50).toFixed(1),+(hero.position.z/0.68+50).toFixed(1)],seg:tlSeg.slice(0,tlBuildN).map(q=>q.tag+':'+(q.fromId||'pt')+'>'+(q.toId||'pt')+':'+q.dur),att:Object.keys(_tlc.actors||{}).filter(i=>i[0]==='M').map(i=>[i,_tlc.actors[i],tlMap[i]?[+(tlMap[i].position.x+50).toFixed(1),+(tlMap[i].position.z/0.68+50).toFixed(1)]:null]),nero:+((performance.now()-_CUT471.at)/1000).toFixed(2)});}catch(_e){}
             /* [giro 364 PO-650 «poi interviene magicamente il compagno», rosso __CPM_NO_G364B] CHI ATTACCA IL CROSS E' CHI PUO' ARRIVARCI.
                La mappa degli attori da' MATE1/MATE2 ai due compagni piu' vicini all'EROE: sul cross dalla fascia erano loro a essere
                richiamati accanto a lui, e in area non entrava nessuno (banco del motore: nessun compagno in area in 128 aperture di
@@ -17619,12 +17629,18 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
               /* [giro 3402 PO-3629, rosso __CPM_NO_G3402, guardiano compagno-cede-3402] ANCHE QUANDO L'EROE PARTE IN CORSA VERSO IL CROSS O IL TIRO. MISURATO (partita vera, seme 486 hl 7, «Dribbling sul fondo e cross»): un
                  compagno fermo a 1,6 u di fianco gli attraversava la strada appena partiva, corpo dentro corpo. Il compagno vicino resta sul suo lato della corsa (2 u) finche' l'eroe non lo ha passato, poi va dove deve. Chi riceve lo scambio (piu' vicino al pallone) e' libero. */
               const _hl=Math.hypot(_hu,_hw),_s02=_hl>1.2?null:(tlSeg||[]).find(g=>g&&g.fromId==='HERO'&&g.toId==='HERO'&&g.from&&g.to&&Math.hypot(g.to[0]-g.from[0],g.to[1]-g.from[1])>5),_v02=_s02?[G2X(_s02.to[0])-G2X(_s02.from[0]),G2Z(_s02.to[1])-G2Z(_s02.from[1])]:[_hu,_hw],_vl=Math.hypot(_v02[0],_v02[1]),_hv=_vl>0.01?[_v02[0]/_vl,_v02[1]/_vl]:[1,0]/* fermo sulla finta: conta la corsa che sta per fare */,_p02=tlOn&&(_hl>1.2||!!_s02)&&_hl<16&&ball.position.y<1&&!(typeof window!=='undefined'&&window.__CPM_NO_G3402);
+              /* [giro 3647 PO-3874, rosso __CPM_NO_G3647, guardiano compagno-tiro-3647] FINO AL CALCIO, NON SOLO FINO ALLA FINE DELLA CORSA. MISURATO (partita vera, seme 573 hl 3, «Rientra e tira»): la regola 3402 si spegneva appena la
+                 costruzione finiva; nel mezzo secondo di caricamento un compagno attraversava l'eroe (0,9 u) proprio mentre calciava. Resta accesa finche' il pallone e' al piede, sulla direzione dell'ultima corsa. */
+              /* [giro 3648 PO-3875, rosso __CPM_NO_G3648, guardiano compagno-testa-3648] E MENTRE L'EROE ASPETTA E COLPISCE IL PALLONE ALTO. MISURATO (partita vera, seme 576 hl 2, «Testa piazzata all'angolo»): un compagno in corsa verso la porta gli
+                 passava attraverso (0,6 u) proprio nello stacco. Sul colpo di testa e sul tiro al volo i compagni girano a 1,9 u finche' il pallone non e' partito. */
+              const _c48=!_o5.on&&(P.hlType==='header'||P.hlVariant==='shot_volley')&&!(typeof window!=='undefined'&&window.__CPM_NO_G3648);
+              if(_p02&&_hl>1.2)_o5.v47=_hv;const _no47=typeof window!=='undefined'&&!!window.__CPM_NO_G3647,_c47=!_no47&&!_p02&&!_o5.on&&!tlOn&&!!_o5.v47&&ball.position.y<1&&Math.hypot(ball.position.x-hero.position.x,ball.position.z-hero.position.z)<2.2&&!(typeof window!=='undefined'&&window.__CPM_NO_G3402),_u47=_c47?_o5.v47:_hv;
               for(let i=0;i<_players.length;i++){const m=_players[i]&&_players[i].mesh;if(!m||m===hero||(all[i]&&all[i].gk))continue;let q=m._q3255;if(!q||q.k!==P.hlSitKey)q=m._q3255={k:P.hlSitKey,x:m.position.x,z:m.position.z,u:0,w:0,s:0};
                 const rx=m.position.x-hero.position.x,rz=m.position.z-hero.position.z,d=Math.hypot(rx,rz),vx=(m.position.x-q.x)/aDt-_hu,vz=(m.position.z-q.z)/aDt-_hw,w=Math.hypot(vx,vz);let tu=0,tw=0;
                 if(_o5.on&&d<_o5.min)_o5.min=d;
-                const _m79=_p79&&all[i]&&all[i].team==='home';if(_m79){if(Math.abs(rx)<4.5){if(!q.l79)q.l79=rz<0?-1:1;const manca=2.4-rz*q.l79;if(manca>0)tw=q.l79*Math.min(5,manca*6);}}else if(_p02&&all[i]&&all[i].team==='home'&&d<4.5&&Math.hypot(ball.position.x-hero.position.x,ball.position.z-hero.position.z)<Math.hypot(ball.position.x-m.position.x,ball.position.z-m.position.z)+0.3){const _la=rx*-_hv[1]+rz*_hv[0];if(rx*_hv[0]+rz*_hv[1]>-1.9){if(!q.l02)q.l02=_la<0?-1:1;const manca=2-_la*q.l02;if(manca>0){const t=Math.min(_s02?3:7,manca*9)*q.l02;tu=-_hv[1]*t;tw=_hv[0]*t;}}}else if((_o5.on||_p79)&&!_no5&&d<9&&w<25){const tc=w>1?-(rx*vx+rz*vz)/(w*w):-1;
-                  if(tc>-0.02&&tc<0.8){const ex=-vz/w,ez=vx/w,la=rx*ex+rz*ez;if(!q.s||la*q.s<-0.2)q.s=la<0?-1:1;const manca=1.3-la*q.s;if(manca>0){const t=Math.min(4,manca/Math.max(tc,0.12));tu=ex*q.s*t;tw=ez*q.s*t;}}else q.s=0;
-                  if(d<1.2&&d>0.01){const t=Math.min(4,(1.2-d)*12);tu+=rx/d*t;tw+=rz/d*t;}}
+                const _m79=_p79&&all[i]&&all[i].team==='home';if(_m79){if(Math.abs(rx)<4.5){if(!q.l79)q.l79=rz<0?-1:1;const manca=2.4-rz*q.l79;if(manca>0)tw=q.l79*Math.min(5,manca*6);}}else if((_p02||_c47)&&all[i]&&all[i].team==='home'&&d<(_no47?4.5:7)&&Math.hypot(ball.position.x-hero.position.x,ball.position.z-hero.position.z)<Math.hypot(ball.position.x-m.position.x,ball.position.z-m.position.z)+0.3){const _la=rx*-_u47[1]+rz*_u47[0];if(rx*_u47[0]+rz*_u47[1]>-1.9){if(!q.l02){const _lv=_no47||Math.abs(_la)>1.5?0:(m.position.x-q.x)/aDt*-_u47[1]+(m.position.z-q.z)/aDt*_u47[0];q.l02=_la+clamp(_lv,-4,4)*0.5<0?-1:1;}/* chi sta davanti si scosta dalla parte in cui gia' va */const manca=2-_la*q.l02;if(manca>0){const t=Math.min(_s02?3:7,manca*9)*q.l02;tu=-_u47[1]*t;tw=_u47[0]*t;}}}else if((_o5.on||_p79||(_c48&&all[i]&&all[i].team==='home'))&&!_no5&&d<9&&w<25){const _r48=_c48&&all[i]&&all[i].team==='home'?1.9:1.3,_f48=_r48>1.3?6.5:4;const tc=w>1?-(rx*vx+rz*vz)/(w*w):-1;
+                  if(tc>-0.02&&tc<0.8){const ex=-vz/w,ez=vx/w,la=rx*ex+rz*ez;if(!q.s||la*q.s<-0.2)q.s=la<0?-1:1;const manca=_r48-la*q.s;if(manca>0){const t=Math.min(_f48,manca/Math.max(tc,0.12));tu=ex*q.s*t;tw=ez*q.s*t;}}else q.s=0;
+                  if(d<_r48-0.1&&d>0.01){const t=Math.min(_f48,(_r48-0.1-d)*12);tu+=rx/d*t;tw+=rz/d*t;}}
                 const du=tu-q.u,dw=tw-q.w,dl=Math.hypot(du,dw),a=20*aDt;if(dl>a){q.u+=du/dl*a;q.w+=dw/dl*a;}else{q.u=tu;q.w=tw;}
                 m.position.x+=q.u*aDt;m.position.z+=q.w*aDt;q.x=m.position.x;q.z=m.position.z;}
               if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST))window.__CPM_G3255={k:P.hlSitKey,on:_o5.on,min:+_o5.min.toFixed(2)};}}}
@@ -18327,6 +18343,28 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                dalla linea di corsa. Si muove solo il difensore (posizioni fuori palla: firma golden intatta), col suo modello di corsa. */
             let _du226=null;
             const _tn585d=!(typeof window!=='undefined'&&window.__CPM_NO_G585)&&!!(tlSeg&&tlSeg.some(_s=>_s&&_s.kind==='tunnel'));/* [giro 585] scena del tunnel: il difensore del duello sta DRITTO davanti all'eroe e non abbocca di lato */
+            /* [giro 3642 PO-3869, rosso __CPM_NO_G3642] UN NERO SOLO. MISURATO (167 azioni riuscite, seme 7; partita vera seme 904 hl 1): in 8 azioni il dribbling e' il
+               SECONDO tratto del copione; l'uomo del duello si sceglieva solo li', quando il nero dell'esito era gia' passato, stava a 8-17 u e il giro 1491 chiedeva un
+               altro nero 1,2 s dopo il primo. Ora, se il nero e' ancora vivo nel tratto che precede il dribbling, l'uomo si sceglie subito e si mette dove l'eroe portera'
+               palla (un passo piu' avanti); fino al dribbling aspetta li'. Senza un nero vivo resta tutto com'era. */
+            {const Q=sr.current._p43;if(Q&&Q.k!==P.hlSitKey)sr.current._p43=null;else if(Q&&_nero43()){sr.current._p43=null;
+              for(const [m,x0,z0] of Q.L){if(Math.hypot(m.position.x-x0,m.position.z-z0)<4)continue;let _z=z0;
+                for(const o of [0,1.6,-1.6,3.2,-3.2]){_z=clamp(z0+o,-29,29);if(!players.some(q=>q&&q.mesh&&q.mesh!==m&&Math.hypot(q.mesh.position.x-x0,q.mesh.position.z-_z)<1.4))break;}
+                m.position.x=m._px=m._ctx=x0;m.position.z=m._pz=m._ctz=_z;m._hvx=0;m._hvz=0;m.rotation.y=Math.atan2(hero.position.x-x0,hero.position.z-_z);
+                if(_CPM_TEST&&typeof window!=='undefined'&&Array.isArray(window.__CPM_G3643))window.__CPM_G3643.push({k:P.hlSitKey,posto:1});}}}
+            const _d42=(tlMap&&hero&&!P.hlDef&&isResult&&!(typeof window!=='undefined'&&(window.__CPM_NO_G3642||window.__CPM_NO_G226||window.__CPM_NO_G1491)))?sr.current:null;
+            const _eD42=_s=>!!_s&&(_s.fromId==='HERO'||_s.toId==='HERO')&&(_s.kind==='dribble'||_s.tag==='slow');
+            if(_d42&&!_tn585d&&!_eD42(sg)){const S6=_d42;
+              if((!S6._du226||S6._du226.k!==P.hlSitKey)&&_nero43()){
+                let _j=bi+1;while(_j<tlBuildN&&!_eD42(tlSeg[_j]))_j++;const _sj=_j<tlBuildN?tlSeg[_j]:null,_h42=_sj&&_sj.before&&_sj.before.HERO;
+                if(_h42){const _X=G2X(_h42[0]),_Z=G2Z(_h42[1]);let _bm=null,_bd=1e9;
+                  for(let _i=0;_i<players.length;_i++){const _pp=players[_i];if(!_pp||_pp.team!=="away"||!_pp.mesh||_pp.mesh===awayGkMesh||_pp.mesh.visible===false)continue;const _d=Math.hypot(_pp.mesh.position.x-_X-2,_pp.mesh.position.z-_Z);if(_d<_bd){_bd=_d;_bm=_pp.mesh;}}
+                  if(_bm){let _ai6=1;['DEF1','DEF2','DEF3'].forEach(_id=>{if(tlMap[_id]===_bm&&_sj.before[_id])_ai6=0;});
+                    let _sd=0;const _fb=tlSeg.find(_s=>_s&&_s.tag==='feint'&&_s.before&&_s.before.HERO&&_s.after&&_s.after.HERO),_lt=_fb?_fb.after.HERO[1]-_fb.before.HERO[1]:0;if(Math.abs(_lt)>0.5)_sd=_lt>0?1:-1;
+                    if(!_sd)_sd=_bm.position.z<_Z?-1:1;
+                    const _x6=clamp(_X+3.3,-47,47),_z6=clamp(_Z+_sd*0.6*0.68,-29,29);_bm.position.x=_x6;_bm.position.z=_z6;_bm._px=_x6;_bm._pz=_z6;_bm._hvx=0;_bm._hvz=0;_bm._ctx=_x6;_bm._ctz=_z6;_bm.rotation.y=Math.atan2(hero.position.x-_x6,hero.position.z-_z6);
+                    S6._du226={k:P.hlSitKey,m:_bm,sd:_sd,bx:null,by:0,bi:_j,ai:_ai6,cx:_x6,cz:_z6,p42:_j,gx:_x6+50,gy:_z6/0.68+50};}}}
+              const _D=S6._du226;if(_D&&_D.k===P.hlSitKey&&_D.p42>bi&&_D.m){_du226=_D;_D.fr=(S6._fr226|0);}}
             if(tlMap&&hero&&!P.hlDef&&(sg.fromId==='HERO'||sg.toId==='HERO')&&(sg.kind==='dribble'||sg.tag==='slow'||(_tn585d&&sg.kind==='tunnel'))&&!(typeof window!=='undefined'&&window.__CPM_NO_G226)){const S6=sr.current;
               if(!S6._du226||S6._du226.k!==P.hlSitKey){let _bm=null,_bd=1e9,_ai6=0;
                 ['DEF1','DEF2','DEF3'].forEach(_id=>{const _mm=tlMap[_id];if(!_mm||_mm===hero||_mm===awayGkMesh||!sg.before[_id])return;const _d=Math.hypot(_mm.position.x-hero.position.x-2,_mm.position.z-hero.position.z);if(_d<_bd){_bd=_d;_bm=_mm;}});
@@ -18353,7 +18391,8 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                   _m1.position.x=_x1;_m1.position.z=_z1;_m1._px=_x1;_m1._pz=_z1;_m1._hvx=0;_m1._hvz=0;_m1._ctx=_x1;_m1._ctz=_z1;_q1.cx=_x1;_q1.cz=_z1;_q1.bx=null;_q1.pc1491=null;
                   if(typeof window!=='undefined'&&_CPM_TEST)window.__CPM_G1491=(window.__CPM_G1491|0)+1;}
                 else if(_n1-_q1.pc1491.t0>2500)_q1.pc1491=null;
-                else if((!_a1||_ag1+1.5*_fd1>0.52*_dd1)&&_n1-_q1.pc1491.rq>Math.max(400,4*_fd1)){if(_q1.pc1491.r<2){_q1.pc1491.r++;_q1.pc1491.rq=_n1;try{if(P.onCutNeeded)P.onCutNeeded(Math.round(Math.min(1200,Math.max(340,8*_fd1))));}catch(_e){}}else _q1.pc1491=null;}}}
+                else if((!_a1||_ag1+1.5*_fd1>0.52*_dd1)&&_n1-_q1.pc1491.rq>Math.max(400,4*_fd1)){if(_q1.pc1491.r<2){_q1.pc1491.r++;_q1.pc1491.rq=_n1;if(_CPM_TEST&&typeof window!=='undefined'&&Array.isArray(window.__CPM_G3642))window.__CPM_G3642.push(['nero',P.hlSitKey,+((_n1-_CUT471.at)/1000).toFixed(2)]);try{if(P.onCutNeeded)P.onCutNeeded(Math.round(Math.min(1200,Math.max(340,8*_fd1))));}catch(_e){}}else _q1.pc1491=null;}}}
+              if(_CPM_TEST&&typeof window!=='undefined'&&Array.isArray(window.__CPM_G3642)&&S6._du226.m&&sg.tag!=='burst')window.__CPM_G3642.push(['uomo',P.hlSitKey,+Math.hypot(S6._du226.m.position.x-hero.position.x-2.3,S6._du226.m.position.z-hero.position.z).toFixed(2),S6._du226.p42?1:0,sg.tag||sg.kind]);
               if(S6._du226.m){_du226=S6._du226;const _hb=sg.before.HERO,_ha=sg.after.HERO;_du226.fermo=!(_hb&&_ha)||Math.hypot(_ha[0]-_hb[0],_ha[1]-_hb[1])<0.5;
                 const m=_du226.m,_hx6=hero.position.x+50,_hy6=hero.position.z/0.68+50;
                 const _morde=(sg.tag==='burst')||(sg.tag==='feint'&&_du226.fermo&&p>=0.55)||(sg.tag!=='slow'&&sg.tag!=='feint'&&sg.tag!=='burst'&&p>=0.5);
