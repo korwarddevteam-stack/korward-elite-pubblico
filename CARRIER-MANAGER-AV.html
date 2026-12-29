@@ -80019,6 +80019,7 @@ function _segna3707(r){try{const R=r.render;r.__ult3707=0;r.__nato3707=performan
 let _giro3707=0;
 function _tasto3707(cv){/* solo dentro lo strato a tutto schermo della scena (il primo antenato fisso): mai un tasto della Home o del menu */let x=cv.parentElement;for(let k=0;x&&x!==document.body&&k<20;k++,x=x.parentElement){if(getComputedStyle(x).position==='fixed')break;}if(!x||x===document.body||getComputedStyle(x).position!=='fixed')return null;
   for(const b of x.querySelectorAll('button,[role=button]')){const t=(b.textContent||'').trim();if(/^(Salta|Continua|Chiudi|Avanti|Prosegui|Fine)\b/i.test(t)&&b.getClientRects().length)return b;}return null;}
+const OROLOGIO3709=30000,MIO3709=45000;function _g3709(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G3709);}catch(_e){return true;}}
 function _guarda3707(){const ora=performance.now();if(!_R3707.size){clearInterval(_giro3707);_giro3707=0;return;}const vede=typeof document!=='undefined'&&!document.hidden;
   for(const r of [..._R3707]){try{const cv=r.domElement;if(!cv||!cv.isConnected){r.__via3707=r.__via3707||ora;if(ora-r.__via3707>5000){_R3707.delete(r);if(window.__CPM_R3707===r&&!window.__CPM_NO_G3623B)window.__CPM_R3707=null;/* [giro 3623] la partita finita non resta appesa alla pagina: da qui il disegnatore teneva viva tutta la sua scena */}continue;}r.__via3707=0;
     if(!vede||r.__partita3707||!_on3707()){r.__da3707=0;continue;}
@@ -80027,7 +80028,13 @@ function _guarda3707(){const ora=performance.now();if(!_R3707.size){clearInterva
     if(!r.__da3707)r.__da3707=ora;/* da quando si vede: il conto parte da qui, non dall'ultimo disegno dietro la Home */
     const persa=_persa3707(r);if(persa){r.__pp3707=r.__pp3707||ora;}else r.__pp3707=0;
     const ult=Math.max(r.__ult3707||0,r.__da3707),fermo=(r.__n3707|0)>=30&&ora-ult>FERMO3707/* fermo = una scena che si muoveva (almeno 30 disegni) e ha smesso: una tela disegnata una volta sola non e' ferma, e' ferma per scelta */,perso=persa&&ora-r.__pp3707>PERSO3707;
-    if(!fermo&&!perso||r.__fatto3707)continue;r.__fatto3707=true;const b=_tasto3707(cv);_diario3707({dove:'scena',perche:perso?'grafica persa':'disegno fermo',ms:Math.round(ora-ult),tasto:b?(b.textContent||'').trim().slice(0,20):''});
+    /* [giro 3709 · PO-3936] OROLOGIO FERMO CON LA SCENA CHE DISEGNA. Gli orologi delle scene stanno fermi finche' un velo e' contato (_VELATI1029, giro 3623):
+       i fotogrammi continuano e «disegno fermo» non scatta. Se la scena si vede, disegna e il conto resta aperto da un altro velo per OROLOGIO3709 ms,
+       o dal suo per MIO3709 ms (la sua attesa «Ci siamo quasi» non finisce), la si chiude col suo tasto come le altre. Solo lettura del conto. Rosso __CPM_NO_G3709 */
+    const V9=r.__velo1029,on9=_g3709(),mio9=V9&&V9.conta41?1:0,altri9=on9&&(typeof _VELATI1029!=='undefined'?_VELATI1029:0)-mio9>0,vivo9=ora-(r.__ult3707||0)<5000;/* il tempo conta finche' il conto resta aperto; per agire la scena deve aver disegnato da poco (sotto carico un fotogramma ogni 2-3 s), se no e' il caso «disegno fermo» */
+    r.__oa3709=altri9?(r.__oa3709||ora):0;r.__om3709=on9&&mio9?(r.__om3709||ora):0;
+    const orologio=vivo9&&(!!(r.__oa3709&&ora-r.__oa3709>OROLOGIO3709)||!!(r.__om3709&&ora-r.__om3709>MIO3709));
+    if(!fermo&&!perso&&!orologio||r.__fatto3707)continue;r.__fatto3707=true;const b=_tasto3707(cv);_diario3707({dove:'scena',perche:perso?'grafica persa':fermo?'disegno fermo':r.__oa3709&&ora-r.__oa3709>OROLOGIO3709?'orologio fermo (attesa di altri)':'orologio fermo (sua attesa)',ms:Math.round(fermo?ora-ult:ora-(r.__oa3709||r.__om3709)),tasto:b?(b.textContent||'').trim().slice(0,20):''});
     if(b)try{b.click();}catch(_e){}}catch(_e){}}}
 
 function _g1029k(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1029K);}catch(_e){return true;}}
