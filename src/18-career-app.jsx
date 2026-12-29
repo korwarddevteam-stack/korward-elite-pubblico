@@ -8185,7 +8185,7 @@ const getThisWeekMatchday=()=>{
       if(chalDef){
         const chDone=chalDef.check(player);const chFail=chalDef.fail(player);
         if(chDone){setPlayer(p=>({...p,challenge:{...p.challenge,completed:true}}));setTimeout(()=>notify(`🏆 SFIDA COMPLETATA: ${chalDef.name}! ${chalDef.reward}`,"#7c3aed"),500);}
-        else if(chFail){setPlayer(p=>({...p,challenge:{...p.challenge,failed:true}}));setTimeout(()=>notify(`❌ Sfida fallita: ${chalDef.name}`,TH.danger),500);}
+        else if(chFail){setPlayer(p=>({...p,challenge:{...p.challenge,failed:true}}));setTimeout(()=>notify(`❌ Sfida fallita: ${chalDef.name}.${chalDef.perche?" "+chalDef.perche:""}`,TH.danger),500);}
       }
     }
     const willContractExpire=(player.contract?.duration||1)<=1;
@@ -15411,18 +15411,18 @@ const getThisWeekMatchday=()=>{
             // Sprint 61: compute progress pct for active challenges
             const getChallengeProgress=(id)=>{
               const p=player;
-              if(id==="scalata")return{cur:(p.trophies||[]).length,max:1,label:"trofeo"};
-              if(id==="bomber")return{cur:p.goals||0,max:50,label:"gol stagione"};
-              if(id==="talento")return{cur:Math.min(p.ovr||60,90),max:90,label:"OVR"};
+              if(id==="scalata")return{cur:ch.check(p)?1:0,max:1,label:"campionato"};
+              if(id==="bomber")return{cur:p.goals||0,max:SFIDE_SOGLIE3775.bomber(),label:"gol stagione"};
+              if(id==="talento"){const _t=SFIDE_SOGLIE3775.talento();return{cur:Math.min(p.ovr||60,_t),max:_t,label:"OVR",pct:Math.max(0,Math.min(100,Math.round(((p.ovr||60)-50)/(_t-50)*100))),txt:"OVR "+(p.ovr||60)+" su "+_t};}/* [giro 3775] la barra parte da 50, non da 0 */
               if(id==="fedele")return{cur:Math.max(0,...(p.fanLegend||[]).map(f=>f.seasons)),max:5,label:"stagioni stesso club"};
               if(id==="nazionale_star")return{cur:p.nationalCaps||0,max:20,label:"presenze nazionale"};
-              if(id==="sempreverde")return{cur:Math.min(p.age||17,34),max:34,label:"anni"};
-              if(id==="assist_machine")return{cur:p.totalAssists||0,max:75,label:"assist carriera"};
-              if(id==="scalata_rapida")return{cur:(p.trophies||[]).length,max:1,label:"trofeo"};
+              if(id==="sempreverde")return{cur:Math.min(p.age||17,34),max:34,label:"anni",pct:Math.max(0,Math.min(100,Math.round(((p.age||17)-17)/17*100))),txt:Math.min(p.age||17,34)+" anni su 34"};/* [giro 3775] la barra parte da 17, non da 0 */
+              if(id==="assist_machine")return{cur:p.totalAssists||0,max:SFIDE_SOGLIE3775.assist(),label:"assist carriera"};
+              if(id==="scalata_rapida")return{cur:ch.check(p)?1:0,max:1,label:"trofeo"};
               return null;
             };
-            const prog=!done&&!failed?getChallengeProgress(player.challenge.id):null;
-            const pct=prog?Math.min(100,Math.round((prog.cur/prog.max)*100)):0;
+            const prog=!done&&!failed?((_r)=>{if(_r&&typeof window!=='undefined'&&window.__CPM_NO_G3775){delete _r.pct;delete _r.txt;}return _r;})(getChallengeProgress(player.challenge.id)):null;/* [giro 3775] rosso __CPM_NO_G3775 = barre di prima (Talento/Sempreverde da meta') */
+            const pct=prog?(prog.pct!=null?prog.pct:Math.min(100,Math.round((prog.cur/prog.max)*100))):0;
             return(
               <Fisarmonica id="s24-modalita-sfida" titolo="Modalità Sfida"><Card bg={done?"#f0fdf4":failed?"#fff1f2":"#fefce8"} border={done?"#bbf7d0":failed?"#fecaca":"#fde68a"} style={{borderRadius:"0 0 "+RAD.xs+"px "+RAD.xs+"px",borderTop:"none",padding:"9px 12px"}}>
                 <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:prog?8:0}}>
@@ -15435,14 +15435,14 @@ const getThisWeekMatchday=()=>{
                 </div>
                 {prog&&<div>
                   <div style={{display:"flex",justifyContent:"space-between",fontSize:FS.caption,color:TH.muted,marginBottom:3}}>
-                    <span>Progresso</span><span style={{fontWeight:700,color:pct>=100?TH.txGreen:TH.text}}>{prog.cur}/{prog.max} {prog.label}</span>
+                    <span>Progresso</span><span style={{fontWeight:700,color:pct>=100?TH.txGreen:TH.text}}>{prog.txt||(prog.cur+"/"+prog.max+" "+prog.label)}</span>
                   </div>
                   <div style={{height:5,background:TH.track,borderRadius:RAD.pill,overflow:"hidden"}}>
                     <div style={{height:"100%",width:`${pct}%`,background:pct>=100?TH.success:"#f59e0b",borderRadius:RAD.pill,transition:"width .4s"}}/>
                   </div>
                 </div>}
                 {done&&<div style={{marginTop:8,fontSize:FS.small,color:TH.txGreen,fontWeight:700}}>{ch.reward} — SFIDA COMPLETATA!</div>}
-                {failed&&<div style={{marginTop:8,fontSize:FS.caption,color:TH.lossFg}}>Sfida fallita. Meglio la prossima!</div>}
+                {failed&&<div style={{marginTop:8,fontSize:FS.caption,color:TH.lossFg}}>{ch.perche?ch.perche+" ":""}Sfida fallita. Meglio la prossima!</div>}
               </Card></Fisarmonica>
             );
           })()}

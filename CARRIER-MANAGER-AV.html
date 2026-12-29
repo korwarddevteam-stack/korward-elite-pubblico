@@ -96780,7 +96780,7 @@ function CreateScreen({onCreate,legacyBonus,onClearLegacy,onBack}){
           <details style={{marginBottom:6}}>
             <summary style={{fontSize:FS.caption,color:TH.muted,cursor:"pointer",userSelect:"none",padding:"4px 0"}}>⚡ Modalità Sfida (facoltativa: obiettivi più difficili) <span style={{color:challengeId?TH.txAmber:"inherit"}}>{challengeId?`(attiva: ${CHALLENGES.find(c=>c.id===challengeId)?.name||""})`:""}</span></summary>
             <div style={{marginTop:8,display:"flex",flexDirection:"column",gap:6}}>
-              {CHALLENGES.map(ch=>{const sel=challengeId===ch.id;return(<button key={ch.id} onClick={()=>setChallengeId(sel?null:ch.id)} style={{textAlign:"left",padding:"8px 10px",borderRadius:RAD.sm,border:`2px solid ${sel?"#f59e0b":TH.cardBorder}`,background:sel?TH.bgAmber:TH.surface2,cursor:"pointer"}}><div style={{fontSize:FS.body,marginBottom:2}}>{ch.icon} <span style={{fontWeight:700,fontSize:FS.caption}}>{ch.name}</span></div><div style={{fontSize:FS.caption,color:TH.muted}}>{ch.desc}</div><div style={{fontSize:FS.caption,color:TH.goldText,marginTop:2}}>{ch.reward}</div></button>);})}
+              {sfideScelta3775().map(ch=>{const sel=challengeId===ch.id;return(<button key={ch.id} onClick={()=>setChallengeId(sel?null:ch.id)} style={{textAlign:"left",padding:"8px 10px",borderRadius:RAD.sm,border:`2px solid ${sel?"#f59e0b":TH.cardBorder}`,background:sel?TH.bgAmber:TH.surface2,cursor:"pointer"}}><div style={{fontSize:FS.body,marginBottom:2}}>{ch.icon} <span style={{fontWeight:700,fontSize:FS.caption}}>{ch.name}</span></div><div style={{fontSize:FS.caption,color:TH.muted}}>{ch.desc}</div><div style={{fontSize:FS.caption,color:TH.goldText,marginTop:2}}>{ch.reward}</div></button>);})}
             </div>
           </details>
           {!_g401()&&<Btn onClick={go} disabled={!name.trim()} fw data-cpm="crea-avanti-v2" style={{padding:"14px",minHeight:54,fontSize:FS.bodyLg,background:TINTE.testo,color:TINTE.bg,fontFamily:FONT_TV,fontWeight:800,textTransform:"uppercase",letterSpacing:".06em"}}>Inizia i provini</Btn>}
@@ -98618,27 +98618,49 @@ pAwards.youngYears.map(s=><div key={"yy"+s} style={{display:"flex",alignItems:"c
 /* ========================================
    SPRINT 19-20 — Challenges, Locale, Career Export
 ======================================== */
+/* [giro 3775 · PO-4002] Le regole fanno quello che dice il testo. Prima: «La Scalata» non aveva limite di stagione (un titolo della stagione 6
+   valeva ancora) e contava la Primavera; «Scalata Rapida» contava anche i trofei da Primavera e, col primo trofeo alla 4ª stagione da pro,
+   restava sospesa fino al ritiro; «Fedele» scattava una stagione tardi (le stagioni del club si contano al passaggio, dopo il controllo).
+   Ora: titolo e trofeo valgono solo se da PRO (stagione dopo le Primavera: season > u18Seasons) e dentro la finestra; scaduta la finestra la sfida
+   e' fallita nel controllo di quella stessa fine stagione; Fedele conta anche la stagione che si chiude. Le sfide gia' completate o fallite
+   nei salvataggi non si toccano (si valutano solo quelle ancora aperte). Rosso __CPM_NO_G3775 = regole di prima. Guardiano sfide-3775. */
+/* [giro 3775 · seconda parte · scelte di Antonio 29/12 «Riduci pure le sfide ma devono essere molto sensate, coerenti ed interessanti» e «Fai tu»]
+   Restano 5 sfide, una per asse: squadra (Campione in 5 anni), gol (Bomber Puro 35), crescita (Talento Puro OVR 85), Nazionale (Centurione),
+   gioco di squadra (Assist Machine 60). Tolte dalla SCELTA (`ritirata:true`) ma NON dal gioco: Fedele (4 carriere su 4 la chiudevano senza
+   fare nulla), Sempreverde (17 stagioni da pro), Scalata Rapida (stessa idea di Campione in 5 anni, nome confuso). Chi le ha gia' nel
+   salvataggio le continua con le regole di sempre. Le soglie scendono soltanto (misura su 11 carriere simulate: massimo 36 gol a stagione,
+   OVR 85 a 25 anni in 2 carriere su 11): nessuna sfida aperta peggiora. Rosso __CPM_NO_G3775B = elenco e soglie di prima. */
+const _no3775b=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G3775B;
+const SFIDE_SOGLIE3775={bomber:()=>_no3775b()?50:35,talento:()=>_no3775b()?90:85,assist:()=>_no3775b()?75:60};
+const sfideScelta3775=()=>CHALLENGES.filter(c=>_no3775b()||!c.ritirata);
+const _no3775=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G3775;
+const _pro3775=p=>(p.proStatus||"u18")==="pro";
+const _titoloPro3775=(p,max)=>(p.trophies||[]).some(t=>t&&!t.type&&!t.isNational&&(t.season||0)>(p.u18Seasons||0)&&(t.season||0)<=max);
+const _fedele3775=p=>(p.fanLegend||[]).some(f=>f&&(f.seasons||0)>=5)||(_pro3775(p)&&(p.fanLegend||[]).some(f=>f&&f.clubId===(p.club&&(p.club.id||p.club.n))&&(f.seasons||0)+1>=5));
+const _rapida3775=p=>(p.trophies||[]).some(t=>t&&(t.season||0)>(p.u18Seasons||0)&&(t.season||0)<=(p.u18Seasons||0)+3);
 const CHALLENGES=[
-  {id:"scalata",icon:"🏔️",name:"La Scalata",desc:"Vinci il campionato entro la stagione 5.",
+  {id:"scalata",icon:"🏔️",name:_no3775b()?"La Scalata":"Campione in 5 anni",desc:"Vinci il campionato entro la stagione 5.",
    /* [7.999.50 PO «la regola»] contava QUALUNQUE trofeo (coppa, Europa, Nazionale): ora solo il campionato, che e' il trofeo
       senza `type` e non della Nazionale (src/18 r.~4117). Rosso __CPM_NO_SCALATA50 = regola di prima. */
-   check:p=>(p.trophies||[]).some(t=>(typeof window!=='undefined'&&window.__CPM_NO_SCALATA50)||(!t.type&&!t.isNational)),fail:p=>(p.season||1)>5&&!(p.trophies||[]).some(t=>(typeof window!=='undefined'&&window.__CPM_NO_SCALATA50)||(!t.type&&!t.isNational)),reward:"🏆 Scalatore Nato"},
-  {id:"bomber",icon:"🔥",name:"Bomber Puro",desc:"Segna 50 gol in una singola stagione.",
-   check:p=>(p.goals||0)>=50,fail:()=>false,reward:"⚽ Macchina da Gol"},
-  {id:"talento",icon:"💎",name:"Talento Puro",desc:"Raggiungi OVR 90 prima dei 26 anni.",
-   check:p=>(p.ovr||60)>=90&&(p.age||17)<26,fail:p=>(p.age||17)>=26&&(p.ovr||60)<90,reward:"🌟 Predestinato"},
+   check:p=>(typeof window!=='undefined'&&window.__CPM_NO_SCALATA50)||_no3775()?(p.trophies||[]).some(t=>(typeof window!=='undefined'&&window.__CPM_NO_SCALATA50)||(!t.type&&!t.isNational)):(_pro3775(p)&&_titoloPro3775(p,5)),
+   fail:p=>_no3775()?((p.season||1)>5&&!(p.trophies||[]).some(t=>(typeof window!=='undefined'&&window.__CPM_NO_SCALATA50)||(!t.type&&!t.isNational))):((p.season||1)>=5&&!_titoloPro3775(p,5)),
+   perche:"Il titolo non e' arrivato entro la stagione 5.",reward:"🏆 Scalatore Nato"},
+  {id:"bomber",icon:"🔥",name:"Bomber Puro",desc:_no3775b()?"Segna 50 gol in una singola stagione.":"Segna 35 gol in una singola stagione.",
+   check:p=>(p.goals||0)>=SFIDE_SOGLIE3775.bomber(),fail:()=>false,reward:"⚽ Macchina da Gol"},
+  {id:"talento",icon:"💎",name:"Talento Puro",desc:_no3775b()?"Raggiungi OVR 90 prima dei 26 anni.":"Porta il tuo livello (OVR) a 85 prima dei 26 anni.",
+   check:p=>(p.ovr||60)>=SFIDE_SOGLIE3775.talento()&&(p.age||17)<26,fail:p=>(p.age||17)>=26&&(p.ovr||60)<SFIDE_SOGLIE3775.talento(),perche:"A 26 anni l'OVR non era arrivato a "+SFIDE_SOGLIE3775.talento()+".",reward:"🌟 Predestinato"},
   // Sprint 61 — nuove sfide
-  {id:"fedele",icon:"❤️",name:"Fedele per Sempre",desc:"Gioca almeno 5 stagioni nello stesso club.",
-   check:p=>(p.fanLegend||[]).some(f=>f.seasons>=5),fail:()=>false,reward:"🏟️ Bandiera del Club"},
+  {id:"fedele",ritirata:true,icon:"❤️",name:"Fedele per Sempre",desc:"Gioca almeno 5 stagioni nello stesso club.",
+   check:p=>_no3775()?(p.fanLegend||[]).some(f=>f.seasons>=5):_fedele3775(p),fail:()=>false,reward:"🏟️ Bandiera del Club"},
   {id:"nazionale_star",icon:"🌍",name:"Centurione",desc:"Raggiungi 20 presenze in Nazionale.",
    check:p=>(p.nationalCaps||0)>=20,fail:()=>false,reward:"🌟 Capitano Azzurro"},
-  {id:"sempreverde",icon:"🎂",name:"Sempreverde",desc:"Gioca ancora a 34 anni o oltre.",
+  {id:"sempreverde",ritirata:true,icon:"🎂",name:"Sempreverde",desc:"Gioca ancora a 34 anni o oltre.",
    check:p=>(p.age||17)>=34&&(p.matches||0)>0&&(p.proStatus||"u18")==="pro",fail:()=>false,reward:"🏅 Immortale"},
-  {id:"assist_machine",icon:"🎯",name:"Assist Machine",desc:"Totalizza 75 assist in carriera.",
-   check:p=>(p.totalAssists||0)>=75,fail:()=>false,reward:"🎯 Playmaker Leggendario"},
-  {id:"scalata_rapida",icon:"🚀",name:"Scalata Rapida",desc:"Vinci un trofeo nelle prime 3 stagioni da pro.",
-   check:p=>{const proStart=(p.u18Seasons||0)+1;return(p.trophies||[]).some(t=>(t.season||0)<=proStart+2);},
-   fail:p=>((p.season||1)-(p.u18Seasons||0))>3&&(p.trophies||[]).length===0,reward:"⚡ Meteora d'Oro"},
+  {id:"assist_machine",icon:"🎯",name:"Assist Machine",desc:_no3775b()?"Totalizza 75 assist in carriera.":"Totalizza 60 assist in carriera.",
+   check:p=>(p.totalAssists||0)>=SFIDE_SOGLIE3775.assist(),fail:()=>false,reward:"🎯 Playmaker Leggendario"},
+  {id:"scalata_rapida",ritirata:true,icon:"🚀",name:"Scalata Rapida",desc:"Vinci un trofeo nelle prime 3 stagioni da professionista.",
+   check:p=>_no3775()?(()=>{const proStart=(p.u18Seasons||0)+1;return(p.trophies||[]).some(t=>(t.season||0)<=proStart+2);})():(_pro3775(p)&&_rapida3775(p)),
+   fail:p=>_no3775()?(((p.season||1)-(p.u18Seasons||0))>3&&(p.trophies||[]).length===0):(_pro3775(p)&&((p.season||1)-(p.u18Seasons||0))>=3&&!_rapida3775(p)),perche:"Nessun trofeo nelle prime 3 stagioni da pro.",reward:"⚡ Meteora d'Oro"},
 ];
 const LOCALE={
   IT:{
@@ -102008,7 +102030,7 @@ function Crea3000({name,setName,max,cognome,padre,legacyBonus,nation,setNation,a
     <input aria-label="Cerca una squadra" value={cerca} onChange={e=>setCerca(e.target.value)} placeholder="Cerca una squadra" style={{width:"100%",boxSizing:"border-box",minHeight:46,padding:"8px 12px",borderRadius:RAD.md,border:"1px solid "+TINTE.bordo,background:TINTE.inc,color:TINTE.testo,fontFamily:"inherit",fontSize:FS.bodyLg,marginBottom:SP.sm}}/>
     <div data-cpm="sogni155" style={{height:270,overflowY:"auto",display:"flex",flexDirection:"column",gap:6}}>{CLUBS.filter(x=>!x.isU18&&(!cerca||(x.n+" "+x.a).toLowerCase().includes(cerca.toLowerCase()))).sort((a,b)=>b.p-a.p).map(x=>{const sel=dreamClub&&dreamClub.id===x.id;return(<button key={x.id} type="button" aria-pressed={!!sel} onClick={()=>setDreamClub(sel?null:x)} className="cpm-press cpm-focus" style={{flexShrink:0,minHeight:48,padding:"6px 12px",borderRadius:RAD.md,border:"2px solid "+(sel?TINTE.oro:"transparent"),background:TINTE.tasto,color:TINTE.testo,fontFamily:"inherit",cursor:"pointer",display:"flex",alignItems:"center",gap:SP.md,textAlign:"left"}}><TeamBadge team={x} size={30}/><b style={{flex:1,minWidth:0,fontSize:FS.body}}>{x.n}</b><span style={{fontSize:FS.small,color:TINTE.sec}}>{x.lg}</span></button>);})}</div></Modal>}
   {apri==="sfida"&&<Modal open cpm="sfida3000" title="Una sfida in più" onClose={()=>setApri(null)} quadro={{luogo:"campo",chi:null}} footer={<Btn fw onClick={()=>setApri(null)}>{sfida?"Fatto":"Chiudi"}</Btn>}>
-    <div style={{display:"flex",flexDirection:"column",gap:6}}>{CHALLENGES.map(x=>{const sel=challengeId===x.id;return(<button key={x.id} type="button" aria-pressed={sel} onClick={()=>setChallengeId(sel?null:x.id)} className="cpm-press cpm-focus" style={{padding:"10px 12px",borderRadius:RAD.md,border:"2px solid "+(sel?TINTE.oro:"transparent"),background:TINTE.tasto,color:TINTE.testo,fontFamily:"inherit",cursor:"pointer",textAlign:"left"}}><b style={{display:"block",fontSize:FS.body}}>{x.name}</b><span style={{display:"block",fontSize:FS.small,lineHeight:1.35}}>{x.desc}</span></button>);})}</div></Modal>}</>);
+    <div style={{display:"flex",flexDirection:"column",gap:6}}>{sfideScelta3775().map(x=>{const sel=challengeId===x.id;return(<button key={x.id} type="button" aria-pressed={sel} onClick={()=>setChallengeId(sel?null:x.id)} className="cpm-press cpm-focus" style={{padding:"10px 12px",borderRadius:RAD.md,border:"2px solid "+(sel?TINTE.oro:"transparent"),background:TINTE.tasto,color:TINTE.testo,fontFamily:"inherit",cursor:"pointer",textAlign:"left"}}><b style={{display:"block",fontSize:FS.body}}>{x.name}</b><span style={{display:"block",fontSize:FS.small,lineHeight:1.35}}>{x.desc}</span></button>);})}</div></Modal>}</>);
 }
 /* ---- 3001 · i provini: la vigilia e l'esito ---- */
 function Vigilia3001({n,casa,ospite,stadio,cielo,ora,onGioca,onSolo,testi,onStudia,guardia}){const nomi=["Primo provino","Secondo provino","Ultimo provino"];
@@ -110260,7 +110282,7 @@ const getThisWeekMatchday=()=>{
       if(chalDef){
         const chDone=chalDef.check(player);const chFail=chalDef.fail(player);
         if(chDone){setPlayer(p=>({...p,challenge:{...p.challenge,completed:true}}));setTimeout(()=>notify(`🏆 SFIDA COMPLETATA: ${chalDef.name}! ${chalDef.reward}`,"#7c3aed"),500);}
-        else if(chFail){setPlayer(p=>({...p,challenge:{...p.challenge,failed:true}}));setTimeout(()=>notify(`❌ Sfida fallita: ${chalDef.name}`,TH.danger),500);}
+        else if(chFail){setPlayer(p=>({...p,challenge:{...p.challenge,failed:true}}));setTimeout(()=>notify(`❌ Sfida fallita: ${chalDef.name}.${chalDef.perche?" "+chalDef.perche:""}`,TH.danger),500);}
       }
     }
     const willContractExpire=(player.contract?.duration||1)<=1;
@@ -117486,18 +117508,18 @@ const getThisWeekMatchday=()=>{
             // Sprint 61: compute progress pct for active challenges
             const getChallengeProgress=(id)=>{
               const p=player;
-              if(id==="scalata")return{cur:(p.trophies||[]).length,max:1,label:"trofeo"};
-              if(id==="bomber")return{cur:p.goals||0,max:50,label:"gol stagione"};
-              if(id==="talento")return{cur:Math.min(p.ovr||60,90),max:90,label:"OVR"};
+              if(id==="scalata")return{cur:ch.check(p)?1:0,max:1,label:"campionato"};
+              if(id==="bomber")return{cur:p.goals||0,max:SFIDE_SOGLIE3775.bomber(),label:"gol stagione"};
+              if(id==="talento"){const _t=SFIDE_SOGLIE3775.talento();return{cur:Math.min(p.ovr||60,_t),max:_t,label:"OVR",pct:Math.max(0,Math.min(100,Math.round(((p.ovr||60)-50)/(_t-50)*100))),txt:"OVR "+(p.ovr||60)+" su "+_t};}/* [giro 3775] la barra parte da 50, non da 0 */
               if(id==="fedele")return{cur:Math.max(0,...(p.fanLegend||[]).map(f=>f.seasons)),max:5,label:"stagioni stesso club"};
               if(id==="nazionale_star")return{cur:p.nationalCaps||0,max:20,label:"presenze nazionale"};
-              if(id==="sempreverde")return{cur:Math.min(p.age||17,34),max:34,label:"anni"};
-              if(id==="assist_machine")return{cur:p.totalAssists||0,max:75,label:"assist carriera"};
-              if(id==="scalata_rapida")return{cur:(p.trophies||[]).length,max:1,label:"trofeo"};
+              if(id==="sempreverde")return{cur:Math.min(p.age||17,34),max:34,label:"anni",pct:Math.max(0,Math.min(100,Math.round(((p.age||17)-17)/17*100))),txt:Math.min(p.age||17,34)+" anni su 34"};/* [giro 3775] la barra parte da 17, non da 0 */
+              if(id==="assist_machine")return{cur:p.totalAssists||0,max:SFIDE_SOGLIE3775.assist(),label:"assist carriera"};
+              if(id==="scalata_rapida")return{cur:ch.check(p)?1:0,max:1,label:"trofeo"};
               return null;
             };
-            const prog=!done&&!failed?getChallengeProgress(player.challenge.id):null;
-            const pct=prog?Math.min(100,Math.round((prog.cur/prog.max)*100)):0;
+            const prog=!done&&!failed?((_r)=>{if(_r&&typeof window!=='undefined'&&window.__CPM_NO_G3775){delete _r.pct;delete _r.txt;}return _r;})(getChallengeProgress(player.challenge.id)):null;/* [giro 3775] rosso __CPM_NO_G3775 = barre di prima (Talento/Sempreverde da meta') */
+            const pct=prog?(prog.pct!=null?prog.pct:Math.min(100,Math.round((prog.cur/prog.max)*100))):0;
             return(
               <Fisarmonica id="s24-modalita-sfida" titolo="Modalità Sfida"><Card bg={done?"#f0fdf4":failed?"#fff1f2":"#fefce8"} border={done?"#bbf7d0":failed?"#fecaca":"#fde68a"} style={{borderRadius:"0 0 "+RAD.xs+"px "+RAD.xs+"px",borderTop:"none",padding:"9px 12px"}}>
                 <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:prog?8:0}}>
@@ -117510,14 +117532,14 @@ const getThisWeekMatchday=()=>{
                 </div>
                 {prog&&<div>
                   <div style={{display:"flex",justifyContent:"space-between",fontSize:FS.caption,color:TH.muted,marginBottom:3}}>
-                    <span>Progresso</span><span style={{fontWeight:700,color:pct>=100?TH.txGreen:TH.text}}>{prog.cur}/{prog.max} {prog.label}</span>
+                    <span>Progresso</span><span style={{fontWeight:700,color:pct>=100?TH.txGreen:TH.text}}>{prog.txt||(prog.cur+"/"+prog.max+" "+prog.label)}</span>
                   </div>
                   <div style={{height:5,background:TH.track,borderRadius:RAD.pill,overflow:"hidden"}}>
                     <div style={{height:"100%",width:`${pct}%`,background:pct>=100?TH.success:"#f59e0b",borderRadius:RAD.pill,transition:"width .4s"}}/>
                   </div>
                 </div>}
                 {done&&<div style={{marginTop:8,fontSize:FS.small,color:TH.txGreen,fontWeight:700}}>{ch.reward} — SFIDA COMPLETATA!</div>}
-                {failed&&<div style={{marginTop:8,fontSize:FS.caption,color:TH.lossFg}}>Sfida fallita. Meglio la prossima!</div>}
+                {failed&&<div style={{marginTop:8,fontSize:FS.caption,color:TH.lossFg}}>{ch.perche?ch.perche+" ":""}Sfida fallita. Meglio la prossima!</div>}
               </Card></Fisarmonica>
             );
           })()}
