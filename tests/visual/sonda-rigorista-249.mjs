@@ -18,7 +18,9 @@ export async function misuraRigorista(page, N, K) {
         try { if (M.chiedi.origini) M.chiedi.origini(false, 15, true); } catch (e) {}
         for (let m = 1; m <= 90; m++) for (let k = 0; k < 22; k++) { const o = M.tick({ min: m, dt: 1 / 22, dec: true }) || [];
           for (const e of o) { if (e.t === 'battuta' && e.kind === 'pen' && e.chi && e.chi.team === 'home') { T.pen++; if (e.chi.eroe) T.penEroe++; const n = e.chi.eroe ? 'EROE' : e.chi.nome; T.battitori[n] = (T.battitori[n] | 0) + 1; }
-            if (e.t === 'occasione_eroe' && e.origine && e.origine.kind === 'rigore') T.occScena++; } } }
+            if (e.t === 'occasione_eroe' && e.origine && e.origine.kind === 'rigore') T.occScena++; } } 
+        /* giro 3616: il rigore offerto alla scena e ancora fermo sul dischetto al fischio finale (fermo._o27) e' un rigore della squadra come gli altri: senza contarlo le offerte erano 11 su 10 rigori */
+        const F = M._S && M._S.fermo; if (F && F.kind === 'pen' && F.lato === 'home' && F._o27) { T.pen++; T.inAttesa = (T.inAttesa | 0) + 1; } }
       return T; };
     return { senza: corri(null), con: corri({ rig: true, piaz: false }) };
   }, [N, K]);
