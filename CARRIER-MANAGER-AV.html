@@ -25801,6 +25801,27 @@ function _arma3324(av){const T=THREE,R={pk:new T.Plane(new T.Vector3(0,1,0),0),p
 function _passo3324(R,f){try{if(!R||!R.b||!R.b.pe||!R.b.ne)return;const v=_v3324||(_v3324=new THREE.Vector3());R.b.pe.getWorldPosition(v);const hem=v.y-0.16;R.b.ne.getWorldPosition(v);const top=v.y+0.18;
   const h=top-(top-hem)*f;R.pk.constant=-h;R.pw.constant=h;R.ov.forEach(([m2,o])=>{m2.visible=o.visible;});R.h=h;}catch(_e){}}
 function _togli3324(R){try{R.ori.forEach(([o,m])=>{const k=o.material;o.material=m;if(k!==m)k.dispose();});R.ov.forEach(([m2])=>{if(m2.parent)m2.parent.remove(m2);m2.material.dispose();});}catch(_e){}R.ori=[];R.ov=[];}
+/* [giro 3324] IL PASSAGGIO DI MANO. Misurato: per tutto lo scambio le mani dei due stavano a 7-12 cm l'una dall'altra al centro, e le due
+   maglie (appese alle mani) finivano nello stesso punto e si attraversavano. Ora ognuno tiene la PROPRIA maglia nella destra, raccolta
+   (i due punti d'appiglio a 10 cm), sul proprio lato; la porge e l'altro la prende con la sinistra. La mia destra e' la sinistra
+   dell'altro: le due maglie viaggiano su due corsie a 40 cm l'una dall'altra e non si incrociano. Ritorna per ogni maglia il punto di presa
+   (c), il lato (d) e quanto vale (a: 0 = mani della clip, 1 = presa nuova). */
+function _passa3324(rA,rB,ryA,ryB,t){try{const T=THREE,T8=TEMPI868,OA=_ossa1025(rA),OB=_ossa1025(rB);if(!OA||!OB)return null;
+  const pA=OA.pe.getWorldPosition(new T.Vector3()),pB=OB.pe.getWorldPosition(new T.Vector3());/* pe = petto */
+  const nA=new T.Vector3(Math.sin(ryA),0,Math.cos(ryA)),nB=new T.Vector3(Math.sin(ryB),0,Math.cos(ryB)),dA=new T.Vector3(-nA.z,0,nA.x),dB=new T.Vector3(-nB.z,0,nB.x);
+  const k=t<T8.passa0?0:t>=T8.passa1?1:(t-T8.passa0)/(T8.passa1-T8.passa0),ks=k*k*(3-2*k);
+  const su=_sm3324((t-T8.via-0.15)/0.6)/* le mani scendono piano dalla testa: la stoffa ha il tempo di cadere (scambio-1031 «pende») */,giu=1-_sm3324((t-(T8.veste-0.4))/0.3),a=su*giu;if(!(a>0))return null;
+  const P=(p0,n0,d0,p1,n1,d1,q)=>{const c0=p0.clone().addScaledVector(n0,0.27).addScaledVector(d0,0.2),c1=p1.clone().addScaledVector(n1,0.27).addScaledVector(d1,-0.2),c=c0.lerp(c1,ks);c.y=0.5*(p0.y+p1.y)-0.03+(0.07+q)*Math.sin(Math.PI*ks);return c;/* pe e' il PETTO: la presa poco sotto, cosi' la maglia appesa non arriva alle ginocchia */};
+  const cA=P(pA,nA,dA,pB,nB,dB,0.09),cB=P(pB,nB,dB,pA,nA,dA,-0.09);/* e una passa un po' sopra l'altra (scambio-1025: quote diverse) */
+  /* chi tiene: la destra di chi la da' fino a meta' passaggio, la sinistra di chi la riceve da un terzo in poi */
+  const hDa=1-_sm3324((t-T8.passa0-0.3)/0.55),hRi=_sm3324((t-T8.passa0+0.2)/0.6);/* chi riceve allunga la mano prima, chi da' lascia dopo: le mani non scattano (scambio-1031: <= 4 u/s) */
+  /* la mano libera non resta dove la mette la clip: scende lungo il fianco, appena avanti */
+  const ik=(R,lato,c,d,h)=>{const w=a;if(!(w>0))return 0;const B=_braccio1025(R,lato);if(!B)return 0;const pe=R===rA?pA:pB,nn=R===rA?nA:nB;
+    const tg=pe.clone().addScaledVector(nn,0.1).addScaledVector(d,lato==='r'?0.24:-0.24);tg.y=pe.y-0.40;const g=c.clone();g.y+=0.07;tg.lerp(g,h);const pol=new T.Vector3(0,-0.6,0).addScaledVector(d,lato==='r'?0.7:-0.7);
+    const s0=B.U.getWorldPosition(new T.Vector3()),e0=B.F.getWorldPosition(new T.Vector3()),L=(s0.distanceTo(e0)+e0.distanceTo(B.H.getWorldPosition(new T.Vector3())))*0.9,D=tg.distanceTo(s0);if(D>L&&L>1e-4)tg.sub(s0).multiplyScalar(L/D).add(s0);
+    return _ik1025(B,tg,w,pol)?1:0;};
+  const n=ik(rA,'r',cA,dA,hDa)+ik(rB,'l',cA,dB,hRi)+ik(rB,'r',cB,dB,hDa)+ik(rA,'l',cB,dA,hRi);
+  return {n,M:[{c:cA,d:dA,a},{c:cB,d:dB,a}]};}catch(_e){return null;}}
 /* centro fra le due mani del corpo disegnato (mondo) */
 function _mani868(root,out){try{if(!root)return null;const u=root.userData||(root.userData={});let B=u.m868;if(!(B&&B.vis&&B.vis.visible)){B=null;root.traverse(o=>{if(B||!o.isSkinnedMesh||!o.visible||!o.skeleton)return;let l=null,r=null;for(const b of o.skeleton.bones){if(b.name==='hand_l')l=b;else if(b.name==='hand_r')r=b;}if(l&&r)B={l,r,vis:o};});u.m868=B;}
   if(!B)return null;const T=THREE,a=u.v868a||(u.v868a=new T.Vector3());B.l.getWorldPosition(out);B.r.getWorldPosition(a);return out.add(a).multiplyScalar(0.5);}catch(_e){return null;}}
@@ -50122,6 +50143,7 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
               /* [giro 3323] non a specchio: l'avversario arriva un decimo dopo (le braccia dell'eroe gia' attorno, poi le sue) */
               const wB=_g3323()?wA*Math.min(1,Math.max(0,(t-T8.indossa-0.3)/0.4)):wA;
               if(wA>0){_S.ik1025=_abbraccio1025(_rh,_ro,wA,t,hero.rotation.y,0,0,1)+(wB>0?_abbraccio1025(_ro,_rh,wB,t,_om.rotation.y,0,0,1):0);}
+              _S.p3324=(_g3324()&&_g1031()&&_sv868()&&_S.fase1025!=='abbraccio'&&hero&&_om)?_passa3324(_rh,_ro,hero.rotation.y,_om.rotation.y,t):null;/* [giro 3324] il passaggio di mano */
               if(typeof window!=='undefined'&&window.__CPM_G868&&(_CPM_TEST||_SIT_TEST)){window.__CPM_G868.ik1025=_S.ik1025||0;window.__CPM_G868.w1025=+wA.toFixed(2);window.__CPM_G868.e1025=window.__CPM_E1025||null;}}
             /* [giro 1031] la vita del corpo DOPO l'abbraccio (anche le braccia che lasciano la schiena dell'altro seguono la scia) e prima della presa */
             if(_g1031()&&_sv868()){const _t31=_S.t||0,_dt31=(_S.t31!=null)?Math.max(0,_t31-_S.t31):0,_rs31=_S.t31==null||_t31<_S.t31;_S.t31=_t31;const _lt31=(_t31>=TEMPI868.abbraccio-0.3&&_t31<TEMPI868.abbraccio+0.9)?4:1;/* sciogliere l'abbraccio: le braccia scendono piano, non cadono */_S.vita1031=_vita1031(_rh,hero.rotation.y,_t31,_dt31,0,_rs31,_lt31)+_vita1031(_ro,_om.rotation.y,_t31,_dt31,1,_rs31,_lt31);}
@@ -50146,6 +50168,7 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
               const hR=i===0?V.p[0]:V.p[2],hL=i===0?V.p[1]:V.p[3],rL=i===0?V.p[3]:V.p[1],rR=i===0?V.p[2]:V.p[0];
               const sw=Math.sin(Math.PI*ks),dy=(i===0?0.13:-0.13)*sw,dz=(i===0?0.16:-0.16)*sw;
               V.pa.copy(hR).lerp(rL,ks);V.pb.copy(hL).lerp(rR,ks);V.pa.y+=dy;V.pb.y+=dy;V.pa.z+=dz;V.pb.z+=dz;
+              {const Q=_S.p3324&&_S.p3324.M[i];if(Q&&Q.a>0){V.c.copy(Q.c).addScaledVector(Q.d,-0.05);V.pa.lerp(V.c,Q.a);V.c.copy(Q.c).addScaledVector(Q.d,0.05);V.pb.lerp(V.c,Q.a);}}/* [giro 3324] raccolta nella mano di chi la tiene */
               if(!C.on){const _ry=(i===0?hero:_om).rotation.y;V.c.set(Math.sin(_ry),0,Math.cos(_ry));_posa1031(C,V.pa,V.pb,V.c);}
               C.acc=Math.min(C.acc+dtS,4/60);let n=0;while(C.acc>=1/60&&n<4){_passo1031(C,V.pa,V.pb,t,Math.sin(hero.rotation.y),Math.cos(hero.rotation.y));C.acc-=1/60;n++;}
               if(!n){const P=C.pos,a=3*C.pin[0],b=3*C.pin[1];P[a]=V.pa.x;P[a+1]=V.pa.y;P[a+2]=V.pa.z;P[b]=V.pb.x;P[b+1]=V.pb.y;P[b+2]=V.pb.z;}

@@ -7,6 +7,7 @@
      F  nessuna mano sulla faccia dell'altro (>= 0,22 u dalla testa);
      P  (28/12, «restano poco naturali») mezzo passo: ciascuno porta avanti il piede destro di 5-25 cm, il sinistro resta fermo (<= 1,5 mm);
      M  (giro 3324) la maglia si sfila arrotolandosi e si infila scendendo: almeno 8 quote intermedie in ciascun verso (rosso CPM_ROSSO=3324 = __CPM_NO_G3324: sparisce e compare);
+     C  (giro 3324) nel passaggio di mano le due maglie stanno ad almeno 25 cm (prima si attraversavano al centro); anche C deve cadere col rosso 3324;
      V  le mani non saltano (velocita' massima dopo la messa in scena <= 4 u/s, la soglia di scambio-1031).
    Verde: tutto rispettato. Rosso `CPM_ROSSO=1` (bandiera __CPM_NO_G3323 = abbraccio del giro 1580): deve fallire S o A. */
 import { startServer, launchBrowser } from './lib/harness.mjs';
@@ -34,13 +35,15 @@ try {
   /* M (giro 3324) la maglia si sfila e si infila a poco a poco: almeno 8 quote intermedie diverse in ciascun verso */
   const X = R.extra || { via: [], veste: [] }, mid = (L, a, z) => new Set(L.filter(v => v > a && v < z)).size;
   const mVia = mid(X.via, 0.4, 0.95), mVeste = mid(X.veste, 0.25, 0.95);
+  /* C (giro 3324) nel passaggio le due maglie viaggiano su due corsie: i loro punti di presa restano ad almeno 25 cm */
+  let cMin = 9, nC = 0; for (const r of R.raw) { if (r[0] < 4.35 || r[0] > 4.95 || !r[5] || !r[5].st || r[5].st.length < 2) continue; const m = c => [(c[0][0] + c[1][0]) / 2, (c[0][1] + c[1][1]) / 2, (c[0][2] + c[1][2]) / 2]; cMin = Math.min(cMin, d3(m(r[5].st[0]), m(r[5].st[1]))); nC++; }
   const V = R.saltoScena ?? 99;
-  const c = { S: sMin >= 0.02, A: aMin >= 0.14, B: bMin >= 0.08, F: fMin >= 0.22, V: V <= 4, P: pMin >= 0.05 && pMax <= 0.25 && sx <= 0.0015, M: mVia >= 8 && mVeste >= 8 };
+  const c = { S: sMin >= 0.02, A: aMin >= 0.14, B: bMin >= 0.08, F: fMin >= 0.22, V: V <= 4, P: pMin >= 0.05 && pMax <= 0.25 && sx <= 0.0015, M: mVia >= 8 && mVeste >= 8, C: nC >= 20 && cMin >= 0.25 };
   const f = x => x.toFixed(3);
-  console.log(`campioni ${W.length} (t ${T0}-${T1}) · S mani oltre il petto min ${f(sMin)} · A sotto la testa min ${f(aMin)} · B dislivello min ${f(bMin)} · F faccia min ${f(fMin)} · V ${V} · P passo ${f(pMin)}-${f(pMax)} sinistro ${(sx*1000).toFixed(2)} mm · M quote via ${mVia} veste ${mVeste}`);
+  console.log(`campioni ${W.length} (t ${T0}-${T1}) · S mani oltre il petto min ${f(sMin)} · A sotto la testa min ${f(aMin)} · B dislivello min ${f(bMin)} · F faccia min ${f(fMin)} · V ${V} · P passo ${f(pMin)}-${f(pMax)} sinistro ${(sx*1000).toFixed(2)} mm · M quote via ${mVia} veste ${mVeste} · C corsie min ${f(cMin)} (${nC})`);
   const ok = W.length >= 20 && Object.values(c).every(Boolean);
   if (!(W.length >= 20)) console.log('NON GIUDICATO: troppo pochi campioni nell\'abbraccio');
-  if (R3324) { esito = (W.length >= 20 && !c.M) ? 0 : 1; console.log(`braccio ROSSO 3324 (__CPM_NO_G3324): ${esito ? 'NON cade (male)' : 'cade come deve'} · ${JSON.stringify(c)}`); }
+  if (R3324) { esito = (W.length >= 20 && !c.M && !c.C) ? 0 : 1; console.log(`braccio ROSSO 3324 (__CPM_NO_G3324): ${esito ? 'NON cade (male)' : 'cade come deve'} · ${JSON.stringify(c)}`); }
   else if (ROSSO) { esito = (W.length >= 20 && (!c.S || !c.A)) ? 0 : 1; console.log(`braccio ROSSO (__CPM_NO_G3323): ${esito ? 'NON cade (male)' : 'cade come deve'} · ${JSON.stringify(c)}`); }
   else { esito = ok ? 0 : 1; console.log(`braccio VERDE: ${ok ? 'verde' : 'ROSSO'} · ${JSON.stringify(c)}`); }
 } finally { await b.close().catch(() => {}); srv.close(); }
