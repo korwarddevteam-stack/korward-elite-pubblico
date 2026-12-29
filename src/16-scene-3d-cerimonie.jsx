@@ -6532,7 +6532,7 @@ function PresentationStage3D({club,beat=0,total=6,seed=7,youth=false,avatarId=0,
           if(!av)continue;av.position.set((i-(N-1)/2)*SP,0,LZ);av.rotation.y=0;line.add(av);men.push(av);
           /* [giro 1588 · PO-1815] lo sponsor di maglia del club sul petto, nitido come in partita: la maglia della serata era a tinta unita,
              senza marchio (misurato: nessuna trama sulle 4 maglie dei primi piani). Il portiere ha la sua divisa e non lo porta. */
-          if(K2229)try{const n29=(st.current.nomi||[])[i],k29=isGk?kitP2229:kitS2229;K2229._applyHyperKit(av,(!isHero&&num2229[n29]==null)?Object.assign({},k29,{scarpa1790:scarpe2229(num2229,n29)||undefined}):k29,null,isHero?(heroNum||10):num2229[n29]);}catch(_e2229){}
+          if(K2229)try{const n29=(st.current.nomi||[])[i],k29=isGk?kitP2229:kitS2229;K2229._applyHyperKit(av,(!isHero&&num2229[n29]==null)?Object.assign({},k29,{scarpa1790:scarpe2229(num2229,n29)||undefined}):k29,null,isHero?(heroNum||10):num2229[n29],undefined,_nm3610(n29));}catch(_e2229){}
           else try{av.traverse(m=>{const b=m.material;if(m.isMesh&&b&&!Array.isArray(b)&&b.name==='HyperShirt')_stemma1838(b,club);});}catch(_e1838){}/* [giro 1838] lo stemma, portieri compresi */
           if(!isGk&&!K2229)try{const _sp88=(typeof sponsorMaglia1090==='function')?sponsorMaglia1090(club):null;const K88=_sp88&&(typeof kitCG489==='function')?(window.__K1588||(window.__K1588=kitCG489(new Map()))):null;
             if(K88&&K88._decal1588)av.traverse(m=>{const b=m.material;if(m.isSkinnedMesh&&m.visible&&b&&!Array.isArray(b)&&b.name==='HyperShirt')K88._decal1588(m,_sp88,homeHex,b);});}catch(_e88){}
@@ -9045,7 +9045,7 @@ function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false,coachN
           const _re208=(typeof window!=='undefined'&&window.__CPM_NO_G208)?/^Hyper(Shirt|Shorts|Socks)$/:/^HyperShirt$/;/* [giro 208 PO-469 — rosso __CPM_NO_G208] decisione PO 15/11: la correzione del colore vale SOLO per la maglia; pantaloncini e calzettoni tornano come prima del giro 204 (misurato pullman-204: pantaloncini bianchi luminosita' 0,890 col 204 contro 0,984 prima) */
           for(const c of L){if(!c||!_re208.test(c.name||'')||!c.color||c._k204)continue;c._k204=1;if(_g1615()&&/^HyperShirt$/.test(c.name||''))_maglia1615(c.color,_LUCE1615,c);else c.color.convertSRGBToLinear().multiplyScalar(_KIT204);if(c.emissive)c.emissive.convertSRGBToLinear().multiplyScalar(_KIT204);if('metalness' in c)c.metalness=0;c.needsUpdate=true;}});}catch(_e){}};
         const K2451=(_g2451()&&_g1615()&&!(typeof window!=='undefined'&&(window.__CPM_NO_G204||window.__CPM_NO_G208))&&typeof kitCG489==='function'&&typeof buildKit==='function')?kitCG489(new Map()):null,kit2451=K2451?kitParata2451(club,homeHex,awayHex,_LUCE1615):null;
-        let gk2452=null;/* [giro 2452] */const _veste2451=(av,i)=>{const q=i>0&&rosa&&rosa[i-1];let n=i===0?(heroNum||10):i+1;if(i>0&&n===(heroNum||10))n=NM+20;if(q&&q.num!=null)n=q.num;if(q&&q.gk&&!gk2452)gk2452=kitParata2451(club,_coloreGk2452(homeHex),awayHex,_LUCE1615,true);K2451._applyHyperKit(av,q&&q.gk?gk2452:kit2451,null,n);
+        let gk2452=null;/* [giro 2452] */const _veste2451=(av,i)=>{const q=i>0&&rosa&&rosa[i-1];let n=i===0?(heroNum||10):i+1;if(i>0&&n===(heroNum||10))n=NM+20;if(q&&q.num!=null)n=q.num;if(q&&q.gk&&!gk2452)gk2452=kitParata2451(club,_coloreGk2452(homeHex),awayHex,_LUCE1615,true);K2451._applyHyperKit(av,q&&q.gk?gk2452:kit2451,null,n,undefined,_nm3610(i===0?nome:q&&q.n));
           av.traverse(m=>{if(!m.isMesh||!m.material)return;for(const c of (Array.isArray(m.material)?m.material:[m.material])){if(!c||c._k204||!/^HyperShirt$/.test(c.name||''))continue;c._k204=1;_opaca1615(c);if('metalness' in c)c.metalness=0;c.needsUpdate=true;}});};
         const _ce431=corpoEroe431(avatarId),_alt431=i=>(i===0&&!(typeof window!=='undefined'&&window.__CPM_NO_G431))?_ce431.height:1.78+R(i*31)*0.12;/* [giro 431 PO-685] l'eroe (davanti) con la statura della figurina */
         const _G63=_g1163()&&_g705,_NC63=_G63?1+POSTI1163.length:NM;for(let i=0;i<_NC63;i++){const _P63=(_G63&&i>0)?POSTI1163[i-1]:null;/* [giro 1163] le quattro file dietro meta tetto (lontane dalle camere) col corpo leggero: misurato, il costo dei compagni in piu' e' il disegno (nascosti 5,3 -> 7,0 fps sul banco), non lo scheletro */
@@ -11847,7 +11847,7 @@ function RitiroStage481({club=null,avatarId=0,plan=null,idea="tiri",modo="vivo",
           const kit=o.ruolo==='staff'?kitSt518:(tuta?kitMi:(o.ruolo==='gk'?kitGk:kitCasa));
           const av=corpoCG23(pkg,{shirt:kit.shirt,shorts:kit.shorts,socks:kit.socks,altezza:alt});if(!av)return null;
           const s2229=(!o.eroe&&!tuta&&o.ruolo!=='staff')?scarpe2229(num2229,o.nome):null;/* [giro 2229] gli scarpini della partita anche a chi in ritiro non porta il numero */
-          try{if(K489)K489._applyHyperKit(av,s2229?Object.assign({},kit,{scarpa1790:s2229}):kit,null,o.eroe&&heroNum?heroNum:undefined);}catch(_e){}
+          try{if(K489)K489._applyHyperKit(av,s2229?Object.assign({},kit,{scarpa1790:s2229}):kit,null,o.eroe&&heroNum?heroNum:undefined,undefined,o.eroe&&heroNum?_nm3610(o.nome||NM.eroe):undefined);}catch(_e){}
           if(tuta){try{if(K489&&K489._vesti573)K489._vesti573(av,'tuta',kitCasa);}catch(_e){}}/* [giro 573 · decisione PO 04/12 «tuta in ritiro»] il mister del ritiro in tuta del club */
           av.userData.kit489={pattern:kit.pattern||'solid',shirt:kit.shirt,c2:kit.c2||null};
           const ap=o.eroe&&heroAppr?heroAppr:((typeof appearanceFromSeed==='function')?appearanceFromSeed(hashStr(tuta?('mister/'+_slugVolto(o.nome||'mister')):('giocatore/'+_slugVolto(o.nome||(key+'_'+o.slot))))):null);
@@ -12723,6 +12723,9 @@ function datiFestaSalvezza394(player,misterNome){const io=String((player&&player
     minuto:null,misterNome:misterNome||"Il mister",risata:RISATE394[h%RISATE394.length],avv:"",seme:h,scena:'cerchio'};}
 /* le foto pesano nel salvataggio: restano solo sulle 4 feste piu' recenti (la voce resta, la foto no) */
 function capFoto882(a){try{if(!Array.isArray(a))return a;let n=0;const out=a.slice();for(let i=out.length-1;i>=0;i--){const e=out[i];if(e&&e.foto){n++;if(n>4){const c={...e};delete c.foto;out[i]=c;}}}return out;}catch(_e){return a;}}
+/* [giro 3610 · PO-3837, Antonio 29/12 «manca il nome sulla maglia con la nazionale»] fuori dalla partita le scene passavano al pittore della maglia il numero e non il nome:
+   dietro restava il numero da solo (Nazionale e club). Il cognome si passa ovunque si passa il numero. Rosso __CPM_NO_G3610. */
+function _nm3610(n){return(!n||n==='eroe'||(typeof window!=='undefined'&&window.__CPM_NO_G3610))?undefined:_cognome854(n);}
 function _cognome854(n){const s=String(n||"").trim().split(/\s+/);return (s.length>1?s.slice(1).join(" "):s[0]||"").toUpperCase();}
 /* [PO-434] LA CONSEGNA DELLA FASCIA (Antonio 21/12 09:09 sul questionario: «quando diventa capitano, consegna della fascia nello
    spogliatoio con scena 3D»). Stessa stanza, stessi corpi e stessa regia della scena dopo la sconfitta (giro 879, gia' collaudata:
@@ -13305,7 +13308,7 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
       const fai=function*(o){const mi=!!o.mister;const f412=(!o.eroe&&!mi&&o.nome&&typeof corpoFigurina489==='function')?corpoFigurina489(o.nome):null;
         const alt=o.eroe?Math.min(1.95,ce431.height||1.86):(f412?f412.h:1.8);const pres=!!(D&&D.f2588&&o.slot===66);/* [giro 2588] parla il presidente */const kit=pres?(livello2413(club)?kitPres1902((club&&club.c)||'#1d4ed8',(club&&club.c2)||'#ffffff'):Object.assign({shorts:'#1c2029',socks:'#1c2029',shoes:'#0d0d0f',pattern:'solid'},abitoTifoso1902(0,(club&&club.c)||'#1d4ed8',(club&&club.c2)||'#ffffff'))):mi?kitMi:kitCasa;
         const av=corpoCG23(pkg,{shirt:kit.shirt,shorts:kit.shorts,socks:kit.socks,altezza:alt});if(!av)return null;if(pz3549)yield;
-        try{if(K)K._applyHyperKit(av,kit,null,mi?undefined:(o.num!=null?o.num:undefined));}catch(_e){}if(pz3549)yield;
+        try{if(K)K._applyHyperKit(av,kit,null,mi?undefined:(o.num!=null?o.num:undefined),undefined,mi||o.num==null?undefined:_nm3610(o.nome));}catch(_e){}if(pz3549)yield;
         if(mi){try{const ab=(typeof abitoMister==='function')?abitoMister('giacca'):'giacca';if(pz3549&&K&&K._vesti573g)yield* K._vesti573g(av,ab,kitCasa);else if(K&&K._vesti573)K._vesti573(av,ab,kitCasa);}catch(_e){}}/* [mister in tuta 09/12] *//* il mister del giorno di partita in giacca, come in panchina (giro 573) */
         if(pres)try{if(pz3549&&K&&K._vesti573g)yield* K._vesti573g(av,'tuta',kit);else if(K&&K._vesti573)K._vesti573(av,'tuta',kit);}catch(_e){}/* l'abito lo da' il kit (giro 1902) */
         const ap=(typeof appearanceFromSeed==='function')?appearanceFromSeed(hashStr(mi?('mister/'+_slugVolto(o.nome||'mister')):('giocatore/'+_slugVolto(o.nome||('s854_'+o.slot))))):null;
@@ -17467,7 +17470,7 @@ function ImpegnoStage863({tipo="spot",club=null,avatarId=0,nome="",heroNum=0,sta
          a meta' della sua statura). Qui l'eroe torna alla sua statura vera e i bambini crescono di 1,08 (dopo SCALE1234: 1,15-1,27 m).
          Rosso __CPM_NO_G1095. */
       const av=corpoCG23(pkg,{shirt:kitCasa.shirt,shorts:kitCasa.shorts,socks:kitCasa.socks,altezza:Math.min(1.95,ce.height||1.86)/(_g1095()&&!(typeof _g1096==='function'&&_g1096())?CIMA1095:1)});/* [giro 1096] la cima della testa ora la misura corpoCG23 */
-      if(av){yield;try{if(K)K._applyHyperKit(av,kitCasa,null,heroNum||undefined);}catch(_e){}yield;
+      if(av){yield;try{if(K)K._applyHyperKit(av,kitCasa,null,heroNum||undefined,undefined,heroNum?_nm3610(nome):undefined);}catch(_e){}yield;
         try{if(K&&K._vesti573g&&(tipo==="ospedale"||tipo==="beneficenza"))yield* K._vesti573g(av,(tipo==="beneficenza"&&typeof window!=='undefined'&&window.__CPM_NO_GV863)?'giacca':'tuta',kitCasa);}catch(_e){}/* [vestito eroe 14/12] sul palco della fondazione niente abito: la giacca del pacchetto (la stessa del mister, «terribile», sostituita dalla tuta il 09/12) diventa la tuta di rappresentanza del club, come in ospedale. Rosso __CPM_NO_GV863 */
         stato.abito=(av.userData&&av.userData.abito573&&av.userData.abito573.abito)||'kit';stato.calzoncini=calzoncini863(av,stato.abito==='tuta');
         try{cgCorporatura(av,{girth:ce.girth||1});}catch(_e){}
@@ -17966,7 +17969,7 @@ function InfermeriaStage1018({tipo="visita",club=null,avatarId=0,nome="",heroNum
       try{/* l'eroe, seduto sul bordo del lettino, in divisa del club */
         const ce=(typeof corpoEroe431==='function')?corpoEroe431(avatarId):{height:1.86,girth:1};const alt=Math.min(1.95,ce.height||1.86);
         const av=corpoCG23(pkg,{shirt:kitCasa.shirt,shorts:kitCasa.shorts,socks:kitCasa.socks,altezza:alt});
-        if(av){yield;try{if(K)K._applyHyperKit(av,kitCasa,null,heroNum||undefined);}catch(_e){}yield;
+        if(av){yield;try{if(K)K._applyHyperKit(av,kitCasa,null,heroNum||undefined,undefined,heroNum?_nm3610(nome):undefined);}catch(_e){}yield;
           stato.calzoncini=(typeof calzoncini863==='function')?calzoncini863(av,false):0;
           try{cgCorporatura(av,{girth:ce.girth||1});}catch(_e){}
           const fg=(typeof figurina240==='function')?figurina240(av,nome||'eroe','infermeria','eroe'):null;stato.figurina=!!fg;
@@ -18833,7 +18836,7 @@ function FirmaStage1019({club=null,tipo="trasferimento",nome="",avatarId=0,heroN
         const kitCasa=(typeof buildKit==='function')?buildKit(homeHex):{shirt:homeHex,shorts:awayHex,socks:homeHex,shoes:'#141418'};kitCasa.stemma=club;
         const kitPres=Object.assign({stemma:club},kitPres1902(homeHex,awayHex));
         const nuovo=(o)=>{const av=corpoCG23(pkg,{shirt:o.kit.shirt,shorts:o.kit.shorts,socks:o.kit.socks,altezza:o.alt});if(!av)return null;
-          try{if(K)K._applyHyperKit(av,o.kit,null,o.num||undefined);}catch(_e){}
+          try{if(K)K._applyHyperKit(av,o.kit,null,o.num||undefined,undefined,o.num?_nm3610(o.chiave):undefined);}catch(_e){}
           try{if(K&&K._vesti573)K._vesti573(av,'tuta',o.kit);}catch(_e){}/* tuta di rappresentanza (l'abito del pacchetto e' quello «terribile», sostituito il 09/12) */
           try{if(typeof cgCorporatura==='function')cgCorporatura(av,{girth:o.girth||1});}catch(_e){}
           const fg=(typeof figurina240==='function')?figurina240(av,o.chiave,'firma',o.ruolo,o.tipoF):null;if(o.ruolo==='presidente'&&_g3227())av.userData.entra3227=true;/* [giro 3227] entra piu' tardi per la foto: il velo aspetta anche il suo viso */if(fg)stato.figurine++;
@@ -19750,7 +19753,7 @@ function AutografiStage883({club=null,avatarId=0,nome="",heroNum=0,stagione=1,gr
       clipDi=(n)=>(pkg.animations||[]).find(c=>c&&c.name===n)||(rohr&&(rohr.animations||[]).find(c=>c&&c.name===n))||null;
       const ce=(typeof corpoEroe431==='function')?corpoEroe431(avatarId):{height:1.86,girth:1};
       const av=corpoCG23(pkg,{shirt:kitCasa.shirt,shorts:kitCasa.shorts,socks:kitCasa.socks,altezza:Math.min(1.95,ce.height||1.86)});
-      if(av){try{if(K)K._applyHyperKit(av,kitCasa,null,heroNum||undefined);}catch(_e){}
+      if(av){try{if(K)K._applyHyperKit(av,kitCasa,null,heroNum||undefined,undefined,heroNum?_nm3610(nome):undefined);}catch(_e){}
         try{cgCorporatura(av,{girth:ce.girth||1});}catch(_e){}
         const fg=(typeof figurina240==='function')?figurina240(av,nome||'eroe','autografi-883','eroe'):null;stato.figurina=!!fg;
         if(!fg){try{const a2=(typeof AVATARS!=='undefined')&&AVATARS[((avatarId|0)%AVATARS.length+AVATARS.length)%AVATARS.length];if(a2)cgCapelli142(av,{hair:a2.hair,skin:a2.skin});}catch(_e){}}
@@ -19774,7 +19777,7 @@ function AutografiStage883({club=null,avatarId=0,nome="",heroNum=0,stagione=1,gr
       for(let i=0;i<6;i++){const kb=N80?{shirt:MAGL[(i+(seme%3))%6],c2:'#f2f2f2',shorts:PANT[(i+(seme%5))%6],socks:'#f2f2f2',shoes:SCARPE[i],pattern:'solid'}:kitCasa;
         const b=corpoCG23(pkg,{shirt:kb.shirt,shorts:kb.shorts,socks:kb.socks,shoes:kb.shoes,altezza:N80?1.02+R(60+i)*0.2:1.16+R(60+i)*0.22});if(!b)continue;
         if(N80){try{if(K)K._applyHyperKit(b,kb,null,undefined);stato.maglie.push(null);stato.vestiti.push({maglia:kb.shirt,pant:kb.shorts});}catch(_e){}try{cgCorporatura(b,{girth:0.9});}catch(_e){}}/* [giro 991 · PO-1191] vestiti da tifosi: nessun numero, pantaloncini da passeggio */
-        else{try{if(K)K._applyHyperKit(b,kitCasa,null,heroNum||undefined);stato.maglie.push(heroNum||0);}catch(_e){}}/* la TUA maglia: colori del club e il tuo numero */
+        else{try{if(K)K._applyHyperKit(b,kitCasa,null,heroNum||undefined,undefined,heroNum?_nm3610(nome):undefined);stato.maglie.push(heroNum||0);}catch(_e){}}/* la TUA maglia: colori del club e il tuo numero */
         const fb=(typeof figurina240==='function')?figurina240(b,'bimbo883|'+seme+'|'+i,'autografi-883','bambino'):null;if(fb)stato.figBambini++;
         else{try{const ap=(typeof appearanceFromSeed==='function')?appearanceFromSeed(hashStr('autografi883/'+seme+'/'+i)):null;if(ap)cgCapelli142(b,ap);}catch(_e){}b.userData.chi240={nome:null,ruolo:'bambino'};}
         b.traverse(o=>{if(o.isBone&&o.name==='head')o.scale.setScalar(N80?1.32:1.14);});/* proporzioni da bambino: la testa conta di piu' sul corpo */
@@ -20272,7 +20275,7 @@ function StaffStage2576({tipo="prep",liv=1,club=null,avatarId=0,nome="",heroNum=
     Promise.all([pr,(typeof voltiPronti225==='function')?voltiPronti225(4000):null,...altri]).then(([pkg,_v,...ex])=>{if(!pkg||!alive)return;const clip=n=>{for(const q of [pkg,...ex]){const c=q&&(q.animations||[]).find(c=>c&&c.name===n);if(c)return c;}return null;};
       const cid=String((club&&(club.id||club.n))||'club');
       try{const ce=(typeof corpoEroe431==='function')?corpoEroe431(avatarId):{height:1.86,girth:1},alt=Math.min(1.95,ce.height||1.86);const abE=amb&&amb.abito,av=corpoCG23(pkg,{shirt:kitE.shirt,shorts:kitE.shorts,socks:kitE.socks,altezza:alt});
-        if(av){try{K._applyHyperKit(av,kitE,null,abE?undefined:(heroNum||undefined));if(abE)K._vesti573(av,'tuta',abE);}catch(_e){}if(!abE)try{calzoncini863(av,false);}catch(_e){}try{cgCorporatura(av,{girth:ce.girth||1});}catch(_e){}
+        if(av){try{K._applyHyperKit(av,kitE,null,abE?undefined:(heroNum||undefined),undefined,abE||!heroNum?undefined:_nm3610(nome));if(abE)K._vesti573(av,'tuta',abE);}catch(_e){}if(!abE)try{calzoncini863(av,false);}catch(_e){}try{cgCorporatura(av,{girth:ce.girth||1});}catch(_e){}
           if(!figurina240(av,nome||'eroe',PN,'eroe'))try{const a2=AVATARS[((avatarId|0)%AVATARS.length+AVATARS.length)%AVATARS.length];if(a2)cgCapelli142(av,{hair:a2.hair,skin:a2.skin});}catch(_e){}
           if(!abE)try{_pelle957(_gambe957(av));}catch(_e){}
           scene.add(av);const B=ossa(av);eroe=av;stato.corpi++;
@@ -20750,7 +20753,7 @@ function _g2922(){try{return _g1521()&&!(typeof window!=='undefined'&&window.__C
 function uomo2570(scene,pkg,K,o){return _drena720(uomo2570g(scene,pkg,K,o));}
 function* uomo2570g(scene,pkg,K,o){const T=THREE,ce=o.avatarId!=null&&typeof corpoEroe431==='function'?corpoEroe431(o.avatarId):{height:o.h||1.80,girth:1},k=o.abito;
   const av=corpoCG23(pkg,{shirt:k.shirt,shorts:k.pantaloni||k.shorts,socks:k.socks||k.pantaloni,shoes:k.scarpe,altezza:Math.min(1.95,ce.height||1.8)});if(!av)return null;const kk=Object.assign({shorts:k.pantaloni,socks:k.pantaloni,shoes:k.scarpe,pattern:'solid'},k);
-  try{if(K)K._applyHyperKit(av,kk,null,o.num);}catch(_e){}yield 1;try{if(K&&K._vesti573g&&(k.stile||o.vesti))yield* K._vesti573g(av,o.lungo||'tuta',kk);}catch(_e){}yield 1;if(k.estate2950)try{calzoncini863(av,false);gambeNude2950(av);}catch(_e){}try{cgCorporatura(av,{girth:ce.girth||1});}catch(_e){}
+  try{if(K)K._applyHyperKit(av,kk,null,o.num,undefined,o.num?_nm3610(o.nome):undefined);}catch(_e){}yield 1;try{if(K&&K._vesti573g&&(k.stile||o.vesti))yield* K._vesti573g(av,o.lungo||'tuta',kk);}catch(_e){}yield 1;if(k.estate2950)try{calzoncini863(av,false);gambeNude2950(av);}catch(_e){}try{cgCorporatura(av,{girth:ce.girth||1});}catch(_e){}
   const fg=o.nome?figurina240(av,o.nome,o.scena,o.ruolo||'eroe',o.tipo):null;if(!fg&&o.avatarId!=null){try{const a2=AVATARS[((o.avatarId|0)%AVATARS.length+AVATARS.length)%AVATARS.length];if(a2)cgCapelli142(av,{hair:a2.hair,skin:a2.skin});}catch(_e){}}
   av.position.set(o.x,o.y||0,o.z);av.rotation.y=o.ry||0;scene.add(av);av.traverse(m=>{if(m.isMesh)m.frustumCulled=false;});const c=(pkg.animations||[]).find(a=>a&&a.name===(o.clip||'idle')),mx=new T.AnimationMixer(av);if(c){const a=mx.clipAction(c);a.play();a.timeScale=o.vel==null?0.35:o.vel;a.time=o.t||0;}
   const u={av,mx,fig:!!fg,mani:[],sorriso:0};let sg=null,ns=0;
@@ -21706,7 +21709,7 @@ AMB2576.lite=(c)=>{const {T,V,scene,X,stato,variante,club,casa}=c,vr=(variante|0
   const giu3151=av=>{if(!(typeof window!=='undefined'&&window.__CPM_NO_G3151))try{_lungo3127(av);}catch(_e){}};
   const somma=(w,g)=>{const k=1-(w.walk?w.walk[0]:0),o={...w};for(const n in g)o[n]=[g[n][0]*k,g[n][1]];return o;};
   const giocatore=(A,q,i,pos)=>{const K=A.K,kit=(typeof buildKit==='function')?buildKit(casa):{shirt:casa,shorts:c.due,socks:casa,shoes:'#141418'};kit.stemma=club;try{_motivo2451(kit,club,c.due);}catch(_e){}const ap=appearanceFromSeed(hashStr(q.name||('lite'+i)));const alt=1.76+_r1770(hashStr(q.name||'')%997)*0.13;
-    const av=corpoCG23(A.pkg,{shirt:kit.shirt,shorts:kit.shorts,socks:kit.socks,altezza:alt});if(!av)return null;try{K._applyHyperKit(av,kit,null,q.jerseyNum||undefined);}catch(_e){}try{calzoncini863(av,false);}catch(_e){}try{cgCorporatura(av,{girth:ap.girth||1});}catch(_e){}if(!figurina240(av,q.name,'staff2576','eroe'))try{cgCapelli142(av,ap);}catch(_e){}try{_pelle957(_gambe957(av));}catch(_e){}
+    const av=corpoCG23(A.pkg,{shirt:kit.shirt,shorts:kit.shorts,socks:kit.socks,altezza:alt});if(!av)return null;try{K._applyHyperKit(av,kit,null,q.jerseyNum||undefined,undefined,q.jerseyNum&&!/^Compagno/.test(q.name||'')?_nm3610(q.name):undefined);}catch(_e){}try{calzoncini863(av,false);}catch(_e){}try{cgCorporatura(av,{girth:ap.girth||1});}catch(_e){}if(!figurina240(av,q.name,'staff2576','eroe'))try{cgCapelli142(av,ap);}catch(_e){}try{_pelle957(_gambe957(av));}catch(_e){}
     scene.add(av);const ci=A.clip('idle');if(ci)A.posaDi(av,ci,0.4);av.updateMatrixWorld(true);try{_gambeSu1821(av,0.3,1);av.userData.giu1821=null;}catch(_e){}try{braccia_SF3(av,12);}catch(_e){}stato.corpi++;giu3151(av);const vw=_passoClip1718(av,A.clip('walk'))||1.4,cam=cammina(t=>dove(i,t),vw,()=>i===1&&R.s===1&&passo(t0)>2?1:0.55);let t0=0;
     return attore2808(T,A,av,['walk','missed-chance'],t=>{t0=t;return somma(cam(t),gesti(i,t));},{punto:V(),B:A.ossa(av)});};
   /* una mano nel mondo, mescolata alla posa di sotto con peso k; le ossa si rimettono a posto al fotogramma dopo */
