@@ -6,13 +6,15 @@
    andava 2,2 u dalla parte opposta e tornava di corsa. Verde: ogni scena <= 0,55 u e mediana <= 0,46. Rosso (__CPM_NO_G1682): mediana >= 0,55.
    [giro 2031] In entrambi i bracci il portiere parte dalla posizione avanzata di prima (__CPM_NO_G2031): con quella nuova il braccio rosso scende a
    mediana 0,54 (soglia 0,55) e non separa piu'; il verde non cambia (misurato 0,25 0,31 0,32 0,42 anche con la posizione nuova). Soglie invariate.
+   [giro 3651] Le mani oggi arrivano molto meglio (0,15-0,17 u) e anche il rosso e' migliorato (0,31-0,67): soglie piu' severe, verde ogni scena <= 0,30 e
+   mediana <= 0,25, rosso mediana >= 0,30.
    Meno di 2 riflessi giudicati = non giudicato = rosso. CPM_CASI="gi:azione,..." per scene nominate. */
 import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 const { startServer, launchBrowser, apriPartita780, sleep } = await import('./lib/harness.mjs');
 const CASI = (process.env.CPM_CASI || '115:0,88:0,165:0,9:0').split(',').map(s => s.split(':').map(Number));
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
-const LIM = 0.55, MED = 0.46, MED_ROSSO = 0.55;
+const LIM = 0.3, MED = 0.25, MED_ROSSO = 0.3;
 
 async function scena(gi, az, flag) {
   const prepara = p => p.addInitScript(f => {

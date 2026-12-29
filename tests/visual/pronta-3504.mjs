@@ -7,7 +7,7 @@
      C · nove persone, primo momento, e i momenti vanno avanti: la scena segue gli stessi dati della finestra
      D · «Salta» fino in fondo: della sala non resta niente e si va avanti (conferenza o pre-partita)
    Uso: npm run pronta-3504 · CPM_ROSSO=1 (__CPM_NO_G3504) deve bocciare A.
-   [giro 3606 · PO-3833] npm run pronta-3606 = processore a un quarto (CPM_CPU=4 CPM_MASSIMO=900): eroe e staff si vestono a pezzi; CPM_ROSSO=3606 (__CPM_NO_G3606) deve bocciare solo B.
+   [giro 3606 · PO-3833] npm run pronta-3606 = processore a un quarto (CPM_CPU=4 CPM_MASSIMO=900): eroe e staff si vestono a pezzi; CPM_ROSSO=3606 (__CPM_NO_G3606) bocciava B sulla 803 (1450 ms); dalla 805 le giacche si colorano a parte (3635-3639) e il blocco non torna nemmeno spegnendo il 3606: resta il braccio verde.
    [giro 3661 · PO-3888] npm run pronta-3661 = secondo avvio, «Gioca» dopo SUBITO secondi di Home (CPM_SUBITO=7); CPM_ROSSO=3661 (__CPM_NO_G3661) deve bocciare A.
    Li' A giudica quando COMINCIA la preparazione (il tempo dopo il tocco balla fra 0,4 e 3 s sul banco e si stampa soltanto). */
 import fs from 'node:fs';
