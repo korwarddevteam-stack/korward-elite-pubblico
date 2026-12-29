@@ -8,6 +8,7 @@
    ripartono sopra 0,5 u/s. Due bracci sulle stesse scene: verde (gioco) e rosso (window.__CPM_NO_G2210; dal giro 2331 anche __CPM_NO_G2331-2333).
    [giro 3267] aggiunte 100 e 121: col codice della 777 gi120-130 non mostrano piu' il difetto nemmeno col rosso (oggi 102, 100, 121).
    [27/12] Prima erano due partite vere (semi 1 e 6): coi salienti spostati il rosso ne vedeva uno solo e i corpi non bastavano.
+   [giro 3680] dalla 804 il rosso ne vedeva 2 su 102-130: tolte 102, 125 e 130, aggiunte 27, 186, 24 e 84. Fuori di proposito gi91: li' un compagno si ferma un fotogramma mentre stacca di testa (24 cm per andare sul pallone), non e' questo difetto.
    GIUDICA: verde 0 arresti · rosso almeno 3 in tutto e in almeno 2 scene. Meno di 1500 corpi-fotogrammi in un braccio = 2. ~40 secondi.
    USO: node frenata-2210.mjs  USCITA 0 verde · 1 rosso · 2 non giudicato. */
 import fs from 'node:fs';
@@ -20,7 +21,7 @@ const INIT = `window.__FREN2210A=[];(()=>{const g=()=>{requestAnimationFrame(g);
 A.forEach((a,i)=>{if(!a||!a.root)return;for(let q=a.root;q;q=q.parent)if(q.visible===false)return;
 o.push([i,a.proc&&a.proc._isHero?1:0,a._isGk?1:0,+a.root.position.x.toFixed(3),+a.root.position.z.toFixed(3)]);});
 window.__FREN2210A.push({k:window.__CPM_G96().sk,o});}catch(e){}};requestAnimationFrame(g);})();`;
-const SCENE = process.env.CPM_SCENE || '42,102,120,125,130,100,121';
+const SCENE = process.env.CPM_SCENE || '42,100,121,27,186,24,84,120';
 const film = flags => new Promise(res => {
   const out = fs.mkdtempSync('/tmp/frenata-2210-');
   const p = spawn(process.execPath, [path.join(DIR, 'film-1700.mjs')], { cwd: DIR, stdio: ['ignore', 'ignore', 'pipe'],

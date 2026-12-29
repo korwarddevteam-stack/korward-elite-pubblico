@@ -3,18 +3,18 @@
 // massima del pallone disegnato e strada fatta. Verde: almeno 5 passaggi corti (<12 u di strada; la gobba del gioco si decide sulla lunghezza del piano, che puo' superare la strada) giudicati, nessuno sopra 0,5 u.
 // Rosso (CPM_ROSSO=1 → __CPM_NO_G1568): almeno meta' dei passaggi corti sopra 0,5 u.
 import { startServer, launchBrowser, installCdnRoutes, openMatch, sleep } from './lib/harness.mjs';
-const ROSSO = process.env.CPM_ROSSO === '1', GI = (process.env.CPM_GI || '24,27,79,4,8,43').split(',').map(Number);
+const ROSSO = process.env.CPM_ROSSO === '1', GI = (process.env.CPM_GI || '25:1,148:1,164:1,165:1').split(',').map(x => x.split(':').map(Number)); // [giro 3680] azioni RIUSCITE con appoggio o scambio (censimento di 119 azioni): su quelle di prima la costruzione non ha piu' passaggi corti e il controllo non giudicava
 const srv = await startServer(); const b = await launchBrowser();
 const p = await b.newPage({ viewport: { width: 412, height: 915 } }); await installCdnRoutes(p);
 await p.addInitScript(r => { window.__CPM_GLB = true; window.__CPM_REC = true; window.__CPM_CINE = 1; window.__CPM_PRESENT = 1; window.__CPM_FORCE_INTRO = 1; if (r) window.__CPM_NO_G1568 = 1; }, ROSSO);
 await openMatch(p, srv.address().port); await sleep(800);
 const ALT = [];
-for (const gi of GI) {
+for (const [gi, az] of GI) {
   await p.evaluate(g => window.__CPM_FORCE_SIT(g, true), gi); await p.evaluate(() => { window.__CPM_FROZEN = false; });
   let ok = false; for (let w = 0; w < 120; w++) { await sleep(100); if (await p.evaluate(() => window.__CPM_PHASE()) === 'hl_choose') { ok = true; break; } }
   if (!ok) { console.log('scena', gi, 'non arrivata alla scelta'); continue; }
   await sleep(1200); await p.evaluate(() => window.__CPM_REC_DRAIN());
-  await p.evaluate(() => window.__CPM_RESOLVE(0)); await sleep(3500);
+  await p.evaluate(a => { window.__CPM_FORCE_OUTCOME = 'success'; window.__CPM_RESOLVE(a); }, az || 0); await sleep(3500);
   const fr = (await p.evaluate(() => window.__CPM_REC_DRAIN())).filter(f => f.tl);
   let cur = null;
   for (const f of fr.concat([{ tk: '__fine', b: [0, 0, 0] }])) {
