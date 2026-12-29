@@ -2861,6 +2861,7 @@
     "corpi-apertura-3553": "node corpi-apertura-3553.mjs",
     "maschere-uniche-3574": "node maschere-uniche-3574.mjs",
     "conti-ossa-3550": "node conti-ossa-3550.mjs",
+    "forme-3639": "node forme-3639.mjs && ! CPM_ROSSO=1 node forme-3639.mjs",
     "firme-3637": "node firme-3637.mjs && CPM_ROSSO=1 node firme-3637.mjs",
     "aggiornamento-3636": "node aggiornamento-3636.mjs && CPM_ROSSO=1 node aggiornamento-3636.mjs",
     "trama-colori-3635": "node trama-colori-3635.mjs && CPM_ROSSO=1 node trama-colori-3635.mjs",
