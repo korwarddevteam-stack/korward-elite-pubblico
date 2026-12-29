@@ -1543,3 +1543,11 @@ Non girati: gate completo, partita-vera, telefono.
 
 Anche, dopo un pallone rubato (gi168, momento che conta): la camera dietro l'eroe a volte restava di sbieco a 0,4 rad e la porta usciva dal quadro. Ora, quando il posto dietro di lui si libera, ci si rimette come già fa il finale del giro 3555. Questa parte è controllata da `finale-gira-2972` (3 prove su 3 verdi, prima 0 su 4 sulla 803 unita).
 Unione con la 803: rifatti tutti i controlli dei miei giri recenti, verdi; `dribbling-perso-3603` una volta «non giudicato» per memoria finita sul banco, poi verde 4 su 4.
+
+## Giro 3640 · PO-3867 — Pallone vinto e dato a un compagno: nel finale si vedono insieme eroe e pallone
+- **Difetto misurato** (partita vera seme 903, primo highlight, «Intercetto netto: palla nostra»): il pallone andava al compagno 14 u di lato e per tutto l'esito si vedeva solo l'eroe che corre senza pallone. Banco, seme 7, sei azioni difensive riuscite: pallone nel quadro nel 42-62% degli ultimi 60 fotogrammi (gi189 mai).
+- **Causa**: nel finale «dietro l'eroe» (`_g06`, src/12) la camera guardava verso la porta avversaria e teneva conto del pallone solo se era alle spalle dell'eroe, mai di lato.
+- **Correzione**: la camera gira del minimo che tiene il pallone vicino all'eroe nel quadro (ricerca su 49 posizioni, con un costo per chi cambia lato e per chi finisce davanti al viso), arretra quando il compagno sta dalla sua parte e lo sguardo si divide fra i due senza portare l'eroe oltre il 55% del semiquadro.
+- **Dopo**: su 24 scene (sei azioni, semi 7, 11, 23, 61) pallone nel quadro fra il 95 e il 100% in 23, 69% in una (gi189 seme 61, prima 0%); eroe sempre dentro; viso dell'eroe al massimo il 21% del tempo (prima fino al 41%).
+- **Guardiano**: `npm run recupero-pallone-3640` (rosso `__CPM_NO_G3640`). Nei bracci rossi di anticipo-riparte-3293 e vinto-quadro-3421 si spegne anche il 3640, che da solo copre quei difetti; soglie non toccate.
+- **Non girati**: gate completo, partita-vera, telefono. vinto-quadro-3421 a banco carico puo' uscire «non giudicato» (scena con due versioni secondo il carico, gia' scritto nel guardiano): da solo e' verde 3 su 3.
