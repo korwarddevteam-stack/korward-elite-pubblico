@@ -87,6 +87,7 @@
     "fine-3538": "node fine-3538.mjs",
     "ingresso-lento-3706": "node ingresso-lento-3706.mjs && CPM_ROSSO=1 node ingresso-lento-3706.mjs",
     "rete-lenta-3741": "node rete-lenta-3741.mjs && CPM_ROSSO=1 node rete-lenta-3741.mjs",
+    "rete-tela-3707": "node rete-tela-3707.mjs && CPM_ROSSO=1 node rete-tela-3707.mjs",
     "rete-3707": "node rete-3707.mjs && CPM_ROSSO=1 node rete-3707.mjs",
     "capitano-3708": "node capitano-3708.mjs",
     "rete-velo-3726": "node rete-velo-3726.mjs",
