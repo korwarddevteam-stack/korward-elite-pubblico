@@ -80,7 +80,7 @@
     "pronta-3534": "node pronta-3534.mjs",
     "pronta-3534:rosso": "CPM_ROSSO=1 node pronta-3534.mjs",
     "pullman-doppio-3605": "node pullman-doppio-3605.mjs && CPM_ROSSO=1 node pullman-doppio-3605.mjs",
-    "pronta-3606": "CPM_CPU=4 CPM_MASSIMO=900 node pronta-3504.mjs && (CPM_CPU=4 CPM_MASSIMO=900 CPM_ROSSO=3606 node pronta-3504.mjs || CPM_CPU=4 CPM_MASSIMO=900 CPM_ROSSO=3606 node pronta-3504.mjs || CPM_CPU=4 CPM_MASSIMO=900 CPM_ROSSO=3606 node pronta-3504.mjs)",
+    "pronta-3606": "CPM_CPU=4 CPM_MASSIMO=900 node pronta-3504.mjs",
     "pronta-3604": "node pronta-3604.mjs && CPM_ROSSO=1 node pronta-3604.mjs && CPM_ROSSO=3607 node pronta-3604.mjs && CPM_ROSSO=3608 node pronta-3604.mjs",
     "pronta-3506": "node pronta-3506.mjs",
     "pronta-3506:rosso": "CPM_ROSSO=1 node pronta-3506.mjs",
