@@ -14936,7 +14936,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
              il pallone passa a 0,05-0,26 u dalle ossa di un avversario): chi sta sulla linea del tiro fra il pallone e la porta non viene mai guardato. Ora, dal
              caricamento del gesto, chi ha il corpo sulla traiettoria (sotto 1,9 u di quota) fa mezzo passo dal suo lato: il pallone gli passa accanto. Portiere, barriera,
              chi devia per il motore, tiri respinti, bersaglio ed esito non cambiano. */
-          sr.current._g2191=(ballArcActive&&!P.hlDef&&(t==="shot"||t==="header"||t==="freekick")&&!/blocked|intercepted/.test(P.hlOutcomeKind||"")&&!(typeof window!=='undefined'&&window.__CPM_NO_G2191))?{k:P.hlSitKey,s:{}}:null;
+          sr.current._g2191=(ballArcActive&&!P.hlDef&&(t==="shot"||t==="header"||t==="freekick"||(t==="cross"&&!(typeof window!=='undefined'&&window.__CPM_NO_G3768)))&&!/blocked|intercepted/.test(P.hlOutcomeKind||"")&&!(typeof window!=='undefined'&&window.__CPM_NO_G2191))?{k:P.hlSitKey,s:{},p68:t==="cross"?{}:null}:null;
           // 5.65.0 — TRAIETTORIA DIFENSIVA VARIA (post-guard universale): sostituisce il rinvio lungo automatico
           //   verso la porta avversaria (effetto "ping-pong"). Legge il descrittore deciso a monte (P.hlDefTraj,
           //   deterministico/seedato) e piazza la palla in modo realistico e coerente col contesto — MAI verso la
@@ -17509,10 +17509,12 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
           if(G.ex!=null){const ex=G.ex,ez=G.ez,u0=clamp(ballArcT/ballArcDur,0,0.98),D=sr.current._dev628;
             sr.current.players.forEach((pp,ii)=>{const m=pp&&pp.mesh,src=(P.allPlayers||[])[ii];if(!m||!src||src.team!=='away'||src.gk||m._mur1760||(D&&D.m===m))return;
               /* oltre il punto d'arrivo il pallone entra in rete dritto: vale quella strada (gi6: difensore sulla linea) */
-              const rete=P.hlSuccess===true&&m.position.x>ballArcTgtX-0.6;if(rete&&ballArcActive&&l>8)return;const rx=m.position.x-p0.x,rz=m.position.z-(rete?ballArcTgtZ:p0.z),av=rete?rx:rx*ex+rz*ez;if(av<-0.3||av>14||(!rete&&av>l+2))return;
-              const la=rete?rz:rz*ex-rx*ez,w=l>0.8&&!rete?clamp(av/l,0,1):1,u=u0+(1-u0)*w,y=p0.y+(ballArcTgtY-p0.y)*w+ballArcH*4*(1-u)*(u-u0);if(Math.abs(la)>=0.95||y>(_te66&&!window.__CPM_NO_G3264?2.6:2)/* [giro 3264] di testa il pallone ora parte da 2,2: chi e' davanti si scosta lo stesso */)return;
+              const rete=P.hlSuccess===true&&!G.p68/* [giro 3768] il cross non prosegue in rete */&&m.position.x>ballArcTgtX-0.6;if(rete&&ballArcActive&&l>8)return;const rx=m.position.x-p0.x,rz=m.position.z-(rete?ballArcTgtZ:p0.z),av=rete?rx:rx*ex+rz*ez;if(av<-0.3||av>14||(!rete&&av>l+2))return;
+              /* [giro 3768] sul cross si guarda dove il corpo SARA' quando il pallone gli arriva (posizione piu' la sua corsa): scelto dalla posizione di adesso, il lato era a volte contro la corsa e il difensore riattraversava la linea */
+              let an=0;if(G.p68&&!rete){const h=G.p68[ii]||(G.p68[ii]={n:0,v:0});if(h.n){const vl=((m.position.z-h.z)*ex-(m.position.x-h.x)*ez)/Math.max(aDt,0.004);h.v+=(clamp(vl,-9,9)-h.v)*0.5;}h.n++;h.x=m.position.x;h.z=m.position.z;if(h.n<4)return;an=h.v*clamp((l>0.1?av/l:1)*ballArcDur*(1-u0)-Math.min(ballArcT,0),0,0.55);}
+              const la=(rete?rz:rz*ex-rx*ez)+an,w=l>0.8&&!rete?clamp(av/l,0,1):1,u=u0+(1-u0)*w,y=p0.y+(ballArcTgtY-p0.y)*w+ballArcH*4*(1-u)*(u-u0);if(Math.abs(la)>=0.95||y>(_te66&&!window.__CPM_NO_G3264?2.6:2)/* [giro 3264] di testa il pallone ora parte da 2,2: chi e' davanti si scosta lo stesso */)return;
               const q=G.s[ii]||(G.s[ii]={g:la<0?-1:1,la:+la.toFixed(2),av:+av.toFixed(1),y:+y.toFixed(1),m:0}),d=Math.min((_te66?1.05:0.95)-q.g*la,(_te66?7:4)*aDt);if(d<=0)return;
-              if(!rete)m.position.x-=ez*q.g*d;m.position.z+=(rete?1:ex)*q.g*d;m._ctx=m.position.x;m._ctz=m.position.z;q.m+=d;});
+              if(!rete)m.position.x-=ez*q.g*d;m.position.z+=(rete?1:ex)*q.g*d;m._ctx=m.position.x;m._ctz=m.position.z;q.m+=d;if(G.p68&&G.p68[ii]){G.p68[ii].x=m.position.x;G.p68[ii].z=m.position.z;}});
             if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST))window.__CPM_G2191=G;}}catch(_e){}}}
         {const D=sr.current._dev628;if(D&&isResult&&D.k===P.hlSitKey&&!D.tocco&&ballArcActive){try{/* [giro 628] il difensore porta il PIEDE sul punto della deviazione e arriva col pallone */
           const m=D.m,f=_piede628(D.av,D.dx,D.dz,0.25);if(f){const tx=D.dx-(f[0]-D.av.root.position.x),tz=D.dz-(f[2]-D.av.root.position.z),ddx=tx-m.position.x,ddz=tz-m.position.z,dl=Math.hypot(ddx,ddz);
@@ -20117,6 +20119,14 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
           const _j1760=sr.current._jt1760,_r2190=P.hlRaso1624&&!(typeof window!=='undefined'&&window.__CPM_NO_G2190)?0.15:0/* [giro 2190] sul rasoterra la barriera e' in aria quando passa il pallone */,_h1760=_j1760!=null?Math.sin(clamp((_j1760-_r2190)/0.52,0,1)*Math.PI)*0.45:0;let _n65=0;
           sr.current.players.forEach((pp,i)=>{const m=pp&&pp.mesh;if(!m)return;const w=_w1760&&_w1760[i],si=!!(_on1760&&w&&w.k===P.hlSitKey);if(_CPM_TEST)m._squadra1861=((P.allPlayers||[])[i]||{}).team||'';if(_CPM_TEST)m._muro1760=!!(w&&w.k===P.hlSitKey&&/^hl_/.test(P.matchPhase||''));/* testimone solo-collaudo, nei due bracci */
             if(si){m._mur1760=true;m._wallJumpT=null;const j=_n65++;if(_no2365())m.position.y=_h1760;else{if(!m._mu65||m._mu65.k!==P.hlSitKey)m._mu65=_uomo2365(P.hlSitKey,i,j);m._t65=_j1760;const e=_tempi2365(m._mu65,_j1760);m.position.y=e.y;m._giu65=e.giu;}/* [giro 2365] */}else if(m._mur1760){m._mur1760=false;m._t65=null;m.position.y=0;}else if(_on1760&&m._wallJumpT!=null)m._wallJumpT=null;});
+          /* [giro 3768 PO-3995, rosso __CPM_NO_G3768, guardiano cross-libero-3768] PUNIZIONE, CROSS BASSO: LA BARRIERA NON STA SULLA STRADA DEL PALLONE. MISURATO (gi14 e gi15 azione 0): i quattro sono centrati sulla linea del
+             cross e il pallone, alto un metro, passa dentro il secondo uomo (0,16-0,27 u dalla gamba). Durante la rincorsa il muro scala di lato insieme, verso la porta che copre: il cross gli passa accanto. */
+          {let B=sr.current._b3768;const vivo=_on1760&&_w1760&&P.matchPhase==="hl_result"&&P.hlVariant==="freekick_cross_low"&&ballArcActive&&ball&&!/blocked|intercepted/.test(P.hlOutcomeKind||"")&&!(typeof window!=='undefined'&&window.__CPM_NO_G3768);
+            if(vivo&&(!B||B.k!==P.hlSitKey)&&ballArcT<0.05){const L=[];sr.current.players.forEach(pp=>{const m=pp&&pp.mesh;if(m&&m._mur1760)L.push({m,x:m.position.x,z:m.position.z});});
+              const bx=ball.position.x,bz=ball.position.z,dx=ballArcTgtX-bx,dz=ballArcTgtZ-bz,l=Math.hypot(dx,dz)||1,ux=dx/l,uz=dz/l,sg=((48.6-bx)*-uz+(0-bz)*ux)>=0?1:-1/* lato della porta */;let q=0;
+              for(const w of L)q=Math.max(q,1.05-sg*(-(w.x-bx)*uz+(w.z-bz)*ux));
+              B=sr.current._b3768={k:P.hlSitKey,L,x:-uz*sg,z:ux*sg,q:L.length?Math.min(q,4):0,o:0};}
+            if(vivo&&B&&B.k===P.hlSitKey&&B.q>0&&ballArcT<ballArcDur*0.6){B.o=Math.min(B.q,B.o+2.6*aDt);for(const w of B.L){w.m.position.x=w.x+B.x*B.o;w.m.position.z=w.z+B.z*B.o;w.m._ctx=w.m.position.x;w.m._ctz=w.m.position.z;}}}
         }
         // 3DV-4: barriera freekick — i 3 giocatori più vicini saltano
         /* [giro 3670 PO-3897, rosso __CPM_NO_G3670, guardiano duello-testa-3670] SUL COLPO DI TESTA IL DIFENSORE SALTA CON L'EROE. Misurato (partite vere, semi 580 hl 3, 582 hl 3, 576 hl 2): l'eroe staccava
