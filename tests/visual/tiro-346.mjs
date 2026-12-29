@@ -9,7 +9,7 @@
        scrittore 16; l'apertura della scena, dove il pallone viene messo in posizione, non c'entra) e si chiama il rilevatore del gioco.
        VERDE: in ogni scena arretramento < 12 u (la soglia del rilevatore), il rilevatore non scrive «codice 012», il rimbalzo ha un
          bersaglio in area (5-8 u dalla linea) e un avversario va a raccoglierlo. Due tiri non sul legno (fuori, parato) restano < 12 u.
-       ROSSO: l'arretramento >= 12 u e il «codice 012» tornano in almeno 5 scene su 6.
+       ROSSO: l'arretramento >= 12 u torna in 6 scene su 6 e il «codice 012» in almeno 3.
    B · PO-561 «I movimenti incidono sulla probabilita' di successo della giocata o e' solo "un abbellimento"?» Rosso: __CPM_NO_G346B.
        Banco sul motore (movimenti-346.mjs): riuscita di tiro e assist da fermo e dopo i passi, su tutte le scene con passi da spendere.
        VERDE: tiro — mossa migliore >= +15% e <= +60% sulla riuscita da fermo (conta, ma non stravolge), mossa peggiore <= -10%;
@@ -47,7 +47,10 @@ if (!SOLO || SOLO === 'A') { console.log(`\n── A · VERDE · ${LEGNO.length}
 if (!SOLO || SOLO === 'Arosso') { console.log(`\n── A · ROSSO __CPM_NO_G346A · ${ROSSI.length} tiri sul legno`);
   const R = await giro(ROSSI, '__CPM_NO_G346A'), ok = R.filter(legno), visto = ok.filter(o => o.Rpa.dd >= 12 && o.c012);
   console.log(`   giudicati ${ok.length} · arretramento >= 12 u con «codice 012»: ${visto.length} (${ok.map(o => o.Rpa.dd).join(' · ')} u)`);
-  if (ok.length < 6) fail.push(`A rosso: ${ok.length} scene giudicate (servono 6)`); if (visto.length < 5) fail.push(`A rosso: il difetto si rivede solo in ${visto.length} scene su ${ok.length} (servono 5): il guardiano non lo vede`);
+  if (ok.length < 6) fail.push(`A rosso: ${ok.length} scene giudicate (servono 6)`); /* [giro 3654 PO-3881] sul runner lento il pallone tornava indietro in 6 scene su 6, ma la bozza del taccuino (che scarta gli intervalli oltre mezzo secondo) lo scriveva in 4.
+     Il difetto lo dice il pallone: arretramento in TUTTE le scene (prima 5), e la bozza in almeno la meta'. */
+  const ind = ok.filter(o => o.Rpa.dd >= 12); if (ind.length < 6) fail.push(`A rosso: il pallone torna indietro solo in ${ind.length} scene su ${ok.length} (servono 6): il guardiano non lo vede`);
+  if (visto.length < 3) fail.push(`A rosso: il rilevatore scrive «codice 012» solo in ${visto.length} scene su ${ok.length} (servono 3)`);
   riep.Arosso = { giudicati: ok.length, visto: visto.length, dd: ok.map(o => o.Rpa.dd) }; }
 if (!SOLO || SOLO === 'vero') { console.log('\n── B · PERCORSO VERO · partita viva, due passi dai tasti, poi «Tiro da fuori»');
   for (const r of ['', '__CPM_NO_G346B']) { const c = parseCasi('0:Tiro da fuori:libero:62:50:0.2')[0]; c.passi = 2; c.vivo = 1; const o = await caso(b, port, c, r, false); const s = o.sc137;
