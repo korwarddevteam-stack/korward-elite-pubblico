@@ -3208,7 +3208,7 @@ function partiteConvocato919(p,club,cal,wk){try{
     const hs=m.hs|0,as=m.as|0;R[e.matchday]={won:hs>as,drew:hs===as,homeScore:hs,awayScore:as,convocato919:true};}
   return R;
 }catch(_e){return{};}}
-function legaDopoTrasferimento212(p,club,ov){
+function legaDopoTrasferimento212(p,club,ov,solo3477){
   const _lgEffAT=((ov||{})[club.id])||club.lg;
   const newClub={...club,lg:_lgEffAT,isU18:false};
   const lc=CLUBS.filter(c=>!c.isU18&&((((ov||{})[c.id])||c.lg)===_lgEffAT));
@@ -3226,22 +3226,31 @@ function legaDopoTrasferimento212(p,club,ov){
      nessun bonus OVR), con homeScore = gol del club come ovunque; la classifica usa quei risultati e il seme di lega del gioco.
      L'anteprima dell'offerta (PO-212) chiama questa stessa funzione: per non rigiocare 17 partite a ogni disegno il risultato si
      tiene in una piccola memoria per (club, lega, stagione, settimana, spostamenti di prestigio). Rosso __CPM_NO_G310A = lo stampo. */
+  let _gio3477=null,_R3477=null;
   const _g310A=!(typeof window!=='undefined'&&window.__CPM_NO_G310A);
   if(_g310A){
     const _sh=p.clubPrestigeShifts||{};const _ck310=[newClub.id||newClub.n,_lgEffAT,p.season||1,currentWeek,JSON.stringify(_sh)].join("|");
     const _M=(legaDopoTrasferimento212._m310=legaDopoTrasferimento212._m310||new Map());
+    /* [giro 3477 · PO-3704] SI GIOCANO SOLO LE GIORNATE CHE SERVONO. Le 17 e piu' giornate passate si giocavano tutte col motore a ogni
+       offerta, dentro il disegno, anche quando la lega e' un'altra e la classifica viene dal mondo (giro 633/927): li' il risultato del
+       motore serve solo se il club nel mondo riposava, e veniva buttato. Ora ogni giornata si gioca la prima volta che qualcuno la legge
+       (_gio3477) e resta nella stessa memoria: stesso seme, stesso risultato. Quando servono tutte (club della tua stessa lega) le prepara
+       a pezzi preparaOfferta3477 mentre leggi l'offerta. Rosso __CPM_NO_G3477 = tutte subito. */
     let _hit=_M.get(_ck310);
-    if(!_hit){const _t0=(typeof performance!=='undefined')?performance.now():0;const _R={};
-      newCalendarFull.forEach(e=>{if(e.week<currentWeek&&!e.type){
+    if(!_hit){_hit={R:{},ms:0};_M.set(_ck310,_hit);if(_M.size>12)_M.delete(_M.keys().next().value);}
+    _gio3477=(e)=>{if(_hit.R[e.matchday])return;const _t0=(typeof performance!=='undefined')?performance.now():0;
         const _opp=lcs.find(c=>c.id===e.opponentId)||{id:e.opponentId,n:e.opponentName,p:65};
         const _sd=(standingsSeed(newClub.id||newClub.n,p.season,e.week)+(e.matchday||0)*31+1)>>>0;
         const _sm=simulateMatch(newClub,_opp,65,e.isHome!==false,_sd,_sh,{motore:true});
-        _R[e.matchday]={won:_sm.won,drew:_sm.drew,homeScore:_sm.homeScore,awayScore:_sm.awayScore};}});
-      _hit={R:_R,ms:Math.round(((typeof performance!=='undefined')?performance.now():0)-_t0)};_M.set(_ck310,_hit);if(_M.size>12)_M.delete(_M.keys().next().value);
-      if(typeof window!=='undefined'){try{window.__CPM_G310A_MS=_hit.ms;}catch(_e){}}}
-    Object.assign(_pastR74,_hit.R);
+        _hit.R[e.matchday]={won:_sm.won,drew:_sm.drew,homeScore:_sm.homeScore,awayScore:_sm.awayScore};
+        _hit.ms+=((typeof performance!=='undefined')?performance.now():0)-_t0;
+        if(typeof window!=='undefined'){try{window.__CPM_G310A_MS=Math.round(_hit.ms);window.__CPM_N3477=(window.__CPM_N3477||0)+1;}catch(_e){}}};
+    _R3477=_hit.R;
   }
   const _conv919=partiteConvocato919(p,newClub,newCalendarFull,currentWeek);/* [giro 919] */
+  const _passate3477=newCalendarFull.filter(e=>e.week<currentWeek&&!e.type);
+  const _tutte3477=()=>{if(!_gio3477)return;_passate3477.forEach(_gio3477);Object.assign(_pastR74,_R3477,_conv919);};
+  if(solo3477)return{mancanti:_gio3477?_passate3477.filter(e=>!_R3477[e.matchday]):[],gioca:_gio3477};
   if(!_g310A)newCalendarFull.forEach(e=>{if(e.week<currentWeek&&!e.type){
     const _pOpp=lcs.find(c=>c.id===e.opponentId)||{p:65};
     const _diff=(newClub.p||70)-(_pOpp.p||65);
@@ -3250,7 +3259,8 @@ function legaDopoTrasferimento212(p,club,ov){
     _pastR74[e.matchday]=_hr<_wp?{won:true,drew:false,homeScore:2,awayScore:0}:_hr<_wp+0.27?{won:false,drew:true,homeScore:1,awayScore:1}:{won:false,drew:false,homeScore:0,awayScore:1};
   }});
   Object.assign(_pastR74,_conv919);/* [giro 919] la giornata giocata da convocato porta il suo risultato (anche nel ramo del motore) */
-  const newCalendar=newCalendarFull.map(e=>{
+  if(typeof window!=='undefined'&&window.__CPM_NO_G3477)_tutte3477();
+  const _calMotore3477=()=>newCalendarFull.map(e=>{
     if(e.week>=currentWeek)return e;
     const _r=_pastR74[e.matchday]||{won:false,drew:true,homeScore:0,awayScore:0};
     const _disp=(e.isHome||_g310A)?_r:{..._r,homeScore:_r.awayScore,awayScore:_r.homeScore};/* [giro 310] col motore homeScore e' gia' il club: mai rovesciato */
@@ -3288,7 +3298,7 @@ function legaDopoTrasferimento212(p,club,ov){
       const sw=_tr633.sett925[e.matchday];const B=e.opponentId;
       const cm=sw.find(m=>m.h===C||m.a===C)||null;const bm=sw.find(m=>m.h===B||m.a===B)||null;
       const r=cm?(cm.h===C?{f:cm.hG,s:cm.aG,W:cm.a}:{f:cm.aG,s:cm.hG,W:cm.h}):null;
-      const v=_conv919[e.matchday]||(r?{won:r.f>r.s,drew:r.f===r.s,homeScore:r.f,awayScore:r.s}:(_pastR74[e.matchday]||{won:false,drew:true,homeScore:0,awayScore:0}));
+      const v=_conv919[e.matchday]||(r?{won:r.f>r.s,drew:r.f===r.s,homeScore:r.f,awayScore:r.s}:((_gio3477&&(_gio3477(e),_R3477[e.matchday]))||_pastR74[e.matchday]||{won:false,drew:true,homeScore:0,awayScore:0}));
       if(_conv919[e.matchday])_t927.convocato++;
       _R633[e.matchday]=v;const f1=v.homeScore|0,s1=v.awayScore|0;
       _gioca927(C,f1,s1);_gioca927(B,s1,f1);
@@ -3332,6 +3342,7 @@ function legaDopoTrasferimento212(p,club,ov){
     try{if(typeof window!=='undefined')window.__CPM_G633={lega:_lgEffAT,giornate:_pass633.length,fonte:'mondo'};}catch(_e){}
     return{lgEff:_lgEffAT,newClub,lcs,seed,newCalendarFull,newCalendar:_cal633,newStandings:ordinaClassifica259(_st633,(a,b)=>b.pts-a.pts||b.gd-a.gd||b.gf-a.gf),pastR:_R633,mondo633:true};
   }
+  _tutte3477();const newCalendar=_calMotore3477();/* [giro 3477] da qui servono tutte */
   if(currentWeek>1){
     const _pastMds=newCalendarFull.filter(e=>!e.type&&e.week<currentWeek);
     for(const _pmd of _pastMds){

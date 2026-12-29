@@ -4464,7 +4464,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
   const [spog854,setSpog854]=useState(null);const visto854Ref=useRef(false);const ing854Ref=useRef(null);
   /* [giro 3506 · PO-3733] a partita finita, mentre si legge il riepilogo, chi gestisce la carriera prepara la sala dell'intervista che verra' (src/18) */
   const fine3506Ref=useRef(null);fine3506Ref.current=()=>{if(onFine3506)onFine3506(_buildEndResult());};
-  useEffect(()=>{if(phase!=="ended"||!onFine3506||typeof dopoVelo3441!=='function')return;return dopoVelo3441(()=>{try{fine3506Ref.current();}catch(_e){}});},[phase]);// eslint-disable-line
+  useEffect(()=>{if(phase!=="ended"||!onFine3506||typeof dopoVelo3441!=='function')return;return dopoVelo3441(()=>{try{fine3506Ref.current();}catch(_e){}},(typeof window!=='undefined'&&window.__CPM_NO_G3596)?0:3/* [giro 3596 · PO-3823] 0,9 s di quiete invece di 3,6: il campo 3D e' gia' smontato e chi chiude presto il riepilogo trova la sala. Rosso __CPM_NO_G3596 */);},[phase]);// eslint-disable-line
   /* [giro 3444] prep3444Ref e' riempito piu' sotto, a ogni disegno, coi dati della partita */
   const prep3444Ref=useRef(null),fatto3444Ref=useRef('');
   useEffect(()=>{if(typeof preparaScena3441!=='function')return;const P=prep3444Ref.current;if(!P)return;if(!P.pre){fatto3444Ref.current='';buttaScena3441('spogliatoio');return;}
