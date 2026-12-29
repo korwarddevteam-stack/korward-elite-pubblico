@@ -26,3 +26,8 @@ Blocco vero (grafica persa due volte): rimontata in 5 s, avviso in 12 s.
 Rossi UGUALI anche senza questa modifica (rifatti sulla 810): ingresso-277, avviso3d-209 (29/36 in tutti e due). lingua-1426: 3 errori d'italiano
 di altre schermate. Non arrivati in fondo per il tempo: ingresso-3624 (verde nel braccio verde), simula-215.
 Telefono vero: non misurato.
+
+## Seguito (3706c): chi comincia dalla panchina
+simula-215, braccio panchina, rosso: coi modelli persi al 30' l'avviso non compariva mai. Causa: la partita arriva al gioco prima che il montaggio a pezzi abbia
+creato i testimoni dei corpi; l'effetto che li controlla usciva e, senza una scena dell'eroe, non ripartiva piu'. Ora li aspetta. Rosso `__CPM_NO_G3706C`.
+Dopo: braccio panchina 11/11. Aggiornato anche avviso3d-209 alla schermata del risultato (36/36).
