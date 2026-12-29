@@ -35,6 +35,8 @@ const CSAVE = { phase: 'career', player: { name: 'Sim Spogliatoio', nation: 'Ita
   club: { id: 'b04', n: 'FC Werkstadt', a: 'WRK', p: 74, c: '#dc2626', c2: '#111111', nat: '🇩🇪', lg: 'Deutsche Liga' },
   stats: { 'velocità': 70, tecnica: 69, fisico: 68, 'mentalità': 70, tiro: 72, passaggio: 69, dribbling: 71, posizionamento: 70 },
   form: 70, morale: 62, fatigue: 10, teamChemistry: 55, contract: { duration: 3, wage: 6000, expiresAtSeason: 5 } } };
+/* [giro 3604] la scena si prepara nascosta al fischio: la copia in attesa non e' la scena aperta */
+const VISTA = '[data-cpm="spogliatoio854"]:not([data-pronta3441="attesa"] *)';
 const srv = await startServer(), port = srv.address().port, browser = await launchBrowser();
 
 async function pagina(NO, init) {
@@ -167,11 +169,11 @@ if (VERA && (!SOLO || SOLO === 'verde')) {
     const fase = () => page.evaluate(() => window.__CPM_PHASE && window.__CPM_PHASE()).catch(() => null);
     for (let k = 0; k < 30; k++) { if (await page.evaluate(() => typeof window.__CPM_PHASE === 'function')) break; await sleep(500); }
     await page.evaluate(() => window.__CPM_AUTOPLAY && window.__CPM_AUTOPLAY(true, { seed: 879, policy: 'seeded', tickMs: 300 }));
-    const tE = Date.now(); while (Date.now() - tE < 420000) { v.fase = await fase(); if (v.fase === 'ended' || await page.$('[data-cpm="spogliatoio854"]')) break; await sleep(1500); }
+    const tE = Date.now(); while (Date.now() - tE < 420000) { v.fase = await fase(); if (v.fase === 'ended' || await page.$(VISTA)) break; await sleep(1500); }
     await page.evaluate(() => window.__CPM_AUTOPLAY && window.__CPM_AUTOPLAY(false)).catch(() => {});
     v.ended = v.fase === 'ended';
-    if (!(await page.$('[data-cpm="spogliatoio854"]'))) { for (let k = 0; k < 6; k++) { await page.evaluate(() => { const b = document.querySelector('[data-cpm="post-continua-v2"]') || document.querySelector('[data-cpm="salta200"]'); if (b) b.click(); }); await sleep(800); if (await page.$('[data-cpm="spogliatoio854"]')) break; } }
-    v.scena = !!(await page.$('[data-cpm="spogliatoio854"][data-dopo879="1"]'));
+    if (!(await page.$(VISTA))) { for (let k = 0; k < 6; k++) { await page.evaluate(() => { const b = document.querySelector('[data-cpm="post-continua-v2"]') || document.querySelector('[data-cpm="salta200"]'); if (b) b.click(); }); await sleep(800); if (await page.$(VISTA)) break; } }
+    v.scena = !!(await page.$(VISTA + '[data-dopo879="1"]'));
     await page.waitForFunction(() => window.__CPM_G854 && window.__CPM_G854.beat === 2, null, { timeout: 90000 }).catch(() => {});
     v.cap = await page.evaluate(() => (document.querySelector('[data-cpm="frase879"]') || {}).textContent || '');
     await page.click('[data-cpm="parla879"]', { timeout: 5000 }).catch(() => {});

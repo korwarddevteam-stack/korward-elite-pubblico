@@ -45,6 +45,27 @@ const segna3036 = u => caches.open(CACHE).then(c => c.put(segno3036(u), new Resp
 const pronto3036 = req => (req.cache === 'reload' || req.cache === 'no-store' || req.headers.has('range')) ? Promise.resolve(null)
   : /\/copertina-[a-z]-[0-9a-f]{12}\.(avif|webp)$/.test(new URL(req.url).pathname) ? caches.open(MODELLI1417).then(c => c.match(req, { ignoreVary: true })).catch(() => null)/* [giro 2996] copertina: impronta nel nome, subito dalla memoria anche dopo un aggiornamento */
   : caches.open(CACHE).then(c => c.match(segno3036(req.url))).then(v => v ? caches.open(MODELLI1417).then(c => c.match(req, { ignoreVary: true })) : null).catch(() => null);
+// [giro 3638 · PO-3865, Antonio 28/12 «il caricamento è molto lento, a volte diversi secondi»] DOPO UN AGGIORNAMENTO SI RICHIEDONO SOLO I FILE
+//   CAMBIATI. Il 3036 dimenticava tutto a ogni versione (fino a tre al giorno): ogni file delle scene tornava in rete una volta anche se
+//   identico, fino a 3 s l'uno con la rete che tace. Il sito pubblica impronte.json (tools/build-dist.mjs --web: file -> impronta del
+//   contenuto). All'installazione si confrontano le impronte della versione di prima con le nuove: un file gia' controllato e rimasto uguale
+//   resta controllato. Senza elenco (sito vecchio, rete muta oltre 4 s) tutto come prima. Guardiano impronte-3638.
+const IMPRONTE3638 = './impronte.json';
+const porta3638 = async () => {
+  const stop = new AbortController(), t = setTimeout(() => stop.abort(), 4000);
+  try {
+    const r = await fetch(IMPRONTE3638, { cache: 'reload', signal: stop.signal }); if (!r.ok) return;
+    const testo = await r.text(), nuove = JSON.parse(testo), c = await caches.open(CACHE), base = new URL('./', self.location.href).pathname;
+    await c.put(IMPRONTE3638, new Response(testo, { headers: { 'Content-Type': 'application/json' } }));
+    for (const nome of await caches.keys()) {
+      if (nome === CACHE || nome === MODELLI1417 || !nome.startsWith('korward-')) continue;
+      const cv = await caches.open(nome), v = await cv.match(IMPRONTE3638); if (!v) continue;
+      const vecchie = await v.json(), uguali = (await cv.keys()).filter(q => { const u = new URL(q.url); if (!u.pathname.endsWith('/__visto3036')) return false;
+        const f = (u.searchParams.get('u') || '').split('?')[0]; const k = f.startsWith(base) ? f.slice(base.length) : ''; return !!k && !!nuove[k] && nuove[k] === vecchie[k]; });
+      await Promise.all(uguali.map(q => c.put(q, new Response('1'))));
+    }
+  } catch (_e) { /* si richiede tutto una volta, come prima */ } finally { clearTimeout(t); }
+};
 const isModello1417 = u => { try { const x = new URL(u); return x.origin === self.location.origin && /\/assets\//.test(x.pathname); } catch (_e) { return false; } };
 
 self.addEventListener('install', e => {
@@ -61,6 +82,7 @@ self.addEventListener('install', e => {
       //   Ritirata: rimettere la riga di prima (GUSCIO.concat(AUDIO149) nella cache della versione). Guardiano suoni-3041.
       .then(() => caches.open(MODELLI1417)).then(cm => Promise.all(AUDIO149.map(u => cm.match(u).then(h => h || caches.match(u)
         .then(o => o ? cm.put(u, o) : fetch(new Request(u, { cache: 'reload' })).then(r => { if (r.ok) return cm.put(u, r); }))).catch(() => {}))))
+      .then(porta3638, porta3638)/* [giro 3638] prima dell'attivazione, che cancella la cache della versione di prima */
       .then(() => self.skipWaiting(), () => self.skipWaiting())
   );
 });

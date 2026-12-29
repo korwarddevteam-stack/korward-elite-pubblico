@@ -1586,5 +1586,5 @@ Unione con la 803: rifatti tutti i controlli dei miei giri recenti, verdi; `drib
 - **Misura (partenze-2209, velocità delle gambe / velocità vera):** prima 0,63-0,73, ora 0,78 col primo passo e 0,83 nella versione finale (soglia 0,78). Con `__CPM_NO_G3644` torna 0,71 e il controllo è rosso (`CPM_ROSSO3644=1`). Ora gira due film alla volta: quattro finivano la memoria.
 - **Finte, difetto del controllo:** finta-resta-3298 a orologio trovava lo scambio da saltare una volta sì e una no. Ora la prova è a passo fisso: verde 31 fotogrammi di finta, rosso 0, tre volte su tre.
 - **Verdi:** scatti-2212, gambe-2208, gambe-scatto-2687, gambe-1821, gambe-festa-3471, passi-1718, piedi-a-terra-1716, giravolta-3558, un-nero-3642, scambio-quadro-3643, marcatore-nominato-3599. Partite vere semi 1 e 1015 guardate.
-- **Rossi già prima:** frenata-2210 (il braccio rosso trova 2 arresti, verde 0). passi-rasoterra-1568 «non giudicato» (meno di cinque passaggi corti), non confrontato con la base.
+- **Rossi già prima:** frenata-2210 (il braccio rosso trova 2 arresti, verde 0). passi-rasoterra-1568 «non giudicato» (meno di cinque passaggi corti), uguale sulla base.
 - **Non girati:** gate completo, partita-vera, prova sul telefono.

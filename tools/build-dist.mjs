@@ -281,6 +281,16 @@ if (WEB && !BABEL_BROWSER && !process.env.CPM_NO_GZ1552) {
   console.log(`[1552] modelli compressi: ${_gz.length} file · ${(_a / 1048576).toFixed(1)} -> ${(_b / 1048576).toFixed(1)} MB`);
 }
 
+/* [giro 3638 PO-3865] L'ELENCO DELLE IMPRONTE: impronte.json = file di assets/ -> prime 8 cifre dello sha256 del contenuto. Il service worker
+   (sw.js, porta3638) lo confronta con quello della versione di prima: dopo un aggiornamento tornano in rete solo i file cambiati. */
+if (WEB && !BABEL_BROWSER) {
+  const { createHash } = await import('node:crypto'), _im = {}, _ass = path.join(DIST, 'assets');
+  const _passa = d => { for (const f of fs.readdirSync(d).sort()) { const q = path.join(d, f); if (fs.statSync(q).isDirectory()) _passa(q); else _im[path.relative(DIST, q).split(path.sep).join('/')] = createHash('sha256').update(fs.readFileSync(q)).digest('hex').slice(0, 8); } };
+  if (fs.existsSync(_ass)) _passa(_ass);
+  fs.writeFileSync(path.join(DIST, 'impronte.json'), JSON.stringify(_im));
+  console.log(`[3638] impronte.json: ${Object.keys(_im).length} file`);
+}
+
 /* [giro 923 PO-636] AVVISO DI AGGIORNAMENTO: il sito pubblica accanto alla pagina un file minuscolo con la versione di questa build.
    La pagina gia' aperta lo rilegge (senza cache) e, se e' piu' nuova della sua, offre «Aggiorna». Solo la build WEB (lo store
    si aggiorna da Play, e li' non c'e' un sito da rileggere). La versione e' quella scritta nel sorgente: nessun secondo posto da tenere allineato. */
