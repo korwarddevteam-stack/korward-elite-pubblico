@@ -37,7 +37,10 @@ const esiti = await Promise.all(CONF.map(async ([nome, w, h, t]) => {
     R.sPrima = await page.waitForFunction(() => !!document.querySelector('[data-cpm="toast-posto"]'), null, { timeout: 3000 }).then(() => true).catch(() => false);
     const ap = await page.evaluate(p => typeof window.__CPM_APRI854 === 'function' ? window.__CPM_APRI854(p) : 'assente', PROPS);
     R.sScena = await page.waitForFunction(() => !!document.querySelector('[data-cpm="spogliatoio854"]'), null, { timeout: 8000 }).then(() => true).catch(() => false);
-    await sleep(1000); R.sDurante = await toast(page);
+    /* [giro 3577] prima si guardava 1 s dopo l'apertura: con la CPU presa dal montaggio della scena il timer da 400 ms gira dopo 1,3-2,2 s e il guardiano usciva rosso a caso.
+       Ora si aspetta che l'avviso se ne vada (al massimo 3 s) e poi nei 2,5 s dopo non deve uscirne nessuno: senza il giro 1308 la coda ne mostra un altro sopra la scena. */
+    await page.waitForFunction(() => !document.querySelector('[data-cpm="toast-posto"]'), null, { timeout: 3000, polling: 50 }).catch(() => {});
+    R.sDurante = await toast(page); for (let i = 0; i < 25 && !R.sDurante; i++) { await sleep(100); R.sDurante = await toast(page); }
     /* il banco 854 non si smonta da solo a fine scena (non c'e' CareerApp a chiuderlo): lo si smonta come fa il banco stesso */
     await page.evaluate(() => { const el = document.getElementById('banco854'); if (el) { try { el._r.unmount(); } catch (e) {} el.remove(); } });
     R.sDopo = await page.waitForFunction(() => { const x = document.querySelector('[data-cpm="toast-posto"]'); return !!x && /prima dello spogliatoio/.test(x.textContent); }, null, { timeout: 12000, polling: 100 }).then(() => true).catch(() => false);

@@ -11,6 +11,7 @@
    Braccio rosso: CPM_ROSSO=__CPM_NO_G569 arma l'interruttore e il guardiano deve vedere il difetto (almeno meta' delle scene fuori soglia).
    [25/12] Dal giro 1282 molte scene di testa non rigiocano il cross dopo la scelta (il pallone e' gia' sulla testa): l'arco era al primo fotogramma e
    il controllo diceva «non visto». Qui si giudica l'arrivo del cross: __CPM_NO_G1282 lo riaccende in entrambi i bracci. Le scene senza cross le giudica testa-consegna-1282.
+   [giro 3430] stesso controllo per il cross da lontano (gi86, 43 u): il volo non faceva in tempo e l'eroe colpiva col pallone a 6-8 u; rosso __CPM_NO_G3430 su quattro corse di gi86.
    Il braccio e il motivo si stampano per ultimi. */
 import { startServer, launchBrowser, installCdnRoutes, openMatch, sleep } from './lib/harness.mjs';
 const CASI = (process.env.CPM_CASI || '7:0,55:0,86:0,90:0,76:2,171:1').split(',').map(x => x.split(':').map(Number));
@@ -30,7 +31,8 @@ export function misura(F) {
 if (import.meta.url === `file://${process.argv[1]}`) {
   const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
   const out = [];
-  for (const [gi, ai] of CASI) {
+  const RIFATTE = new Set(), CODA = CASI.slice();
+  while (CODA.length) { const [gi, ai] = CODA.shift();
     const page = await b.newPage({ viewport: { width: 380, height: 300 } }); await installCdnRoutes(page);
     await page.addInitScript(r => { window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; window.__CPM_TESTA33_REC = 1; window.__CPM_NO_G1282 = 1; if (r) window[r] = 1; }, ROSSO);
     await openMatch(page, port, { skipLoadAll: true, name: 'Testa569' }); await sleep(1500);
@@ -39,17 +41,22 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     await page.waitForFunction(() => window.__CPM_PHASE && window.__CPM_PHASE() === 'hl_choose', { timeout: 30000 }).catch(() => {});
     await sleep(800);
     await page.evaluate(a => { window.__CPM_FORCE_OUTCOME = 'success'; window.__CPM_RESOLVE(a); }, ai);
-    let n = -1; for (let i = 0; i < 80; i++) { await sleep(600); const m = await page.evaluate(() => (window.__CPM_TESTA33 && window.__CPM_TESTA33.f.length) || 0); if (m > 20 && m === n) break; n = m; }
+    /* [giro 3430] si registra finche' il colpo si vede (arco partito e cinque fotogrammi dopo): prima bastavano due letture uguali a 0,6 s, e sul runner lento gi171 smetteva a 34 fotogrammi, prima del colpo */
+    for (let i = 0; i < 80; i++) { await sleep(600); if (await page.evaluate(() => { const f = (window.__CPM_TESTA33 && window.__CPM_TESTA33.f) || [], a = f.findIndex(x => x.arc === 1); return a >= 0 && f.length > a + 5; })) break; }
     const W = await page.evaluate(() => ({ f: (window.__CPM_TESTA33 || {}).f || [], g: window.__CPM_G569 || [] })); await page.close();
     const m = misura(W.f);
     const r = { gi, ai, fotogrammi: W.f.length, ...(m || { err: 'arco del colpo non visto (non giudicata)' }), rimedio569: W.g.length ? W.g[0] : null };
-    out.push(r); console.log(JSON.stringify(r));
+    console.log(JSON.stringify(r));
+    /* [giro 3430] RIPETIZIONE DICHIARATA: sul banco lento una volta su tre gi86 riceve il calcio un fotogramma prima che il pallone arrivi (0 u, poi 8,6, poi 0 a parita' di codice). Una scena del verde col difetto si rifa' UNA volta; due su due = rosso. */
+    if (!ROSSO && (r.err || !(r.v >= V_MIN) || r.dArco > D_MAX) && !RIFATTE.has(gi)) { RIFATTE.add(gi); CODA.push([gi, ai]); console.log(`  gi${gi}: la rifaccio una volta`); continue; }
+    out.push(r);
   }
   await b.close(); srv.close();
   const giud = out.filter(r => !r.err), fuori = giud.filter(r => !(r.v >= V_MIN) || r.dArco > D_MAX);
   const nonG = out.length - giud.length;
   let ok, motivo;
   if (!ROSSO) { ok = nonG === 0 && fuori.length === 0 && giud.length === CASI.length; motivo = `${giud.length}/${CASI.length} scene giudicate, ${fuori.length} col pallone fermo sulla testa (v < ${V_MIN} u/s o pallone a piu' di ${D_MAX} u all'arco)${nonG ? `, ${nonG} non giudicate` : ''}`; }
+  else if (/3430/.test(ROSSO)) { const lon = giud.filter(r => r.dArco > 2); ok = nonG === 0 && lon.length > 0; motivo = `rosso ${ROSSO}: ${lon.length}/${giud.length} colpi di testa col pallone ancora a piu' di 2 u (atteso almeno 1: capita due volte su tre)`; }
   else { ok = nonG === 0 && fuori.length * 2 >= giud.length && giud.length > 0; motivo = `rosso ${ROSSO}: ${fuori.length}/${giud.length} scene col pallone fermo sulla testa${nonG ? `, ${nonG} non giudicate` : ''}`; }
   console.log('sosta (s):', giud.map(r => r.sosta).join(' · '), '| v (u/s):', giud.map(r => r.v).join(' · '));
   console.log(`braccio ${ROSSO ? 'ROSSO' : 'VERDE'} — ${motivo}`);

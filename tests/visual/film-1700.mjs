@@ -65,19 +65,32 @@ if (E.CPM_GI) {
   for (const gi of E.CPM_GI.split(',').map(Number)) {
     const k = E.CPM_AZ != null ? +E.CPM_AZ : await page.evaluate(([g, f]) => window.__CPM_SITS[g].actions.findIndex(a => !f || a.fail === f), [gi, E.CPM_FALLO || '']).catch(() => -1);
     if (k < 0) continue;
-    await page.evaluate(g => window.__CPM_FORCE_SIT(g, true), gi);
-    let visto = false, att0 = 0, nI = 0; /* CPM_INTRO=n: foto della presentazione ogni n fotogrammi (giro 1976) */ for (let i = 0; i < 400; i++) { const fi = !!E.CPM_INTRO && visto && nI++ % +E.CPM_INTRO === 0; const ph = await page.evaluate(([d, z]) => window.__FILM.passo(d, z).then(() => window.__CPM_PHASE()), [DT, !fi]); if (fi) await page.screenshot({ path: OUT + `/gi${gi}-intro-${String(nI).padStart(4, '0')}.jpg`, type: 'jpeg', quality: 85, animations: 'allow' }); if (ph === 'hl_intro') visto = true; if (ph === 'hl_choose' && (visto || i > 60) && ++att0 > 45) break; }
+    await page.evaluate(([g, p]) => { if (p) { const z = { x: [p[0] - 1, p[0] + 1], y: [p[1] - 1, p[1] + 1] }; SITUATIONS[g].startZone = z; } window.__CPM_FORCE_SIT(g, true, p ? { x: p[0], y: p[1] } : undefined); }, [gi, E.CPM_POS ? E.CPM_POS.split(',').map(Number) : null]); /* [giro 3366] CPM_POS="88,46": la scena si gioca in quel punto del campo */
+    let visto = false, att0 = 0, nI = 0; /* CPM_INTRO=n: foto della presentazione ogni n fotogrammi (giro 1976) */ for (let i = 0; i < 400; i++) { const fi = !!E.CPM_INTRO && visto && nI++ % +E.CPM_INTRO === 0; const ph = await page.evaluate(([d, z]) => window.__FILM.passo(d, z).then(() => window.__CPM_PHASE()), [DT, !fi]); if (fi) await page.screenshot({ path: OUT + `/gi${gi}-intro-${String(nI).padStart(4, '0')}.jpg`, type: 'jpeg', quality: 85, animations: 'allow' }); if (ph === 'hl_intro') visto = true; if (ph === 'hl_choose' && (visto || i > 60) && ++att0 > +(E.CPM_ATTESA || 45)) break; }
     if (E.CPM_ESITO) await page.evaluate(e => { window.__CPM_FORCE_OUTCOME = e; }, E.CPM_ESITO);
-    await page.evaluate(z => window.__CPM_RESOLVE(z), k);
+    if (E.CPM_SP) { const [st, es] = E.CPM_SP.split(':'); console.log('piazzato', JSON.stringify(await page.evaluate(([a, b]) => { window.__CPM_FORCE_SP = b; return window.__CPM_SETPIECE(a); }, [st, es]))); } /* [giro 3301] CPM_SP=pen_low:goal: il pulsante vero del rigore o della punizione, con l'esito imposto */
+    else await page.evaluate(z => window.__CPM_RESOLVE(z), k);
     const fr = [];
     for (let i = 0; i < SEC * 1000 / DT; i++) { const foto = OGNI > 0 && i % OGNI === 0;
-      const q = await page.evaluate(async ([d, s]) => { await window.__FILM.passo(d, s); const g = window.__CPM_G96 ? window.__CPM_G96() : null; return g && { ph: window.__CPM_PHASE(), b: g.b, bw: g.bw, hf: g.hf, hh: g.hh, hw: g.hw, c: g.c, dir: g.dir, st: g.st, fov: g.fov, arc: g.arc, pp: g.pp, corpi: g.corpi, op: window.__CPM_G1708 ? window.__CPM_G1708() : null, rete: (window.__CPM_G1701W || []).splice(0).pop() || null }; }, [DT, !foto]);
+      const q = await page.evaluate(async ([d, s]) => { await window.__FILM.passo(d, s); const g = window.__CPM_G96 ? window.__CPM_G96() : null; return g && { ph: window.__CPM_PHASE(), tit: (document.querySelector('[data-cpm="esito"],[data-cpm="esito-pc"]') || {}).innerText || null, tab: window.__CPM_TAB3301 ? window.__CPM_TAB3301() : null, b: g.b, bw: g.bw, hf: g.hf, hh: g.hh, hw: g.hw, c: g.c, dir: g.dir, st: g.st, fov: g.fov, arc: g.arc, pp: g.pp, corpi: g.corpi, op: window.__CPM_G1708 ? window.__CPM_G1708() : null, rete: (window.__CPM_G1701W || []).splice(0).pop() || null }; }, [DT, !foto]);
       if (q) fr.push(q); if (!q || q.ph !== 'hl_result') { if (i > 30) break; }
       if (foto) await page.screenshot({ path: OUT + `/gi${gi}-${String(i).padStart(4, '0')}.jpg`, type: 'jpeg', quality: 85, animations: 'allow' }); }
     fuori[gi] = fr; console.log('gi' + gi, 'azione', k, 'fotogrammi', fr.length, 's', ((Date.now() - T00) / 1000) | 0);
   }
   await regArray();
   fs.writeFileSync(OUT + '/scene.json', JSON.stringify(fuori)); await b.close(); srv.close(); process.exit(0);
+}
+/* [giro 3593] RIGORE DI SOLA VISIONE (stesso ramo della serie finale): CPM_VIS=goal|saved|wide|post[:eroe|:avv], una scena per voce separata da virgola */
+if (E.CPM_VIS) {
+  await page.evaluate(() => { window.__CPM_AUTOPLAY(false); window.__FILM.on(); }); const fuori = {}, SEC = +(E.CPM_SEC || 5); let nv = 0;
+  for (const v of E.CPM_VIS.split(',')) { const [es, chi] = v.split(':'), fr = [], nome = 'vis' + nv++;
+    const pz = /^pun_/.test(chi || '') ? chi.split('_') : null; /* [giro 3614] goal:pun_79_58_46[_eroe] = punizione di sola visione dal punto 79,58 verso 46 */
+    if (pz) console.log(nome, v, await page.evaluate(q => window.__CPM_VIS926_FORCE(q[0], q[1], q[2], q[3], q[4]), [es, +pz[1], +pz[2], +pz[3], pz[4] === 'eroe']));
+    else console.log(nome, v, await page.evaluate(([e, h, a]) => window.__CPM_VIS204_FORCE(e, null, false, h, a ? 'A' : 'H'), [es, chi === 'eroe', chi === 'avv']));
+    for (let i = 0; i < SEC * 1000 / DT; i++) { const foto = OGNI > 0 && i % OGNI === 0; fr.push(await page.evaluate(async ([d, s]) => { await window.__FILM.passo(d, s); return { t: performance.now(), tit: document.body.innerText.includes('PROVA') }; }, [DT, !foto]));
+      if (foto) await page.screenshot({ path: OUT + `/${nome}-${String(i).padStart(4, '0')}.jpg`, type: 'jpeg', quality: 85, animations: 'allow' }); }
+    fuori[nome] = fr; for (let i = 0; i < 40; i++) await page.evaluate(() => window.__FILM.passo(100, true)); }
+  await regArray(); fs.writeFileSync(OUT + '/scene.json', JSON.stringify(fuori)); await b.close(); srv.close(); process.exit(0);
 }
 let n = 0, hl = 0, prev = ''; const idx = [], t0 = Date.now(), MAX = +(E.CPM_MAXF || 900), leggi = (E.CPM_LEGGI || '').split(',').filter(Boolean);
 await page.evaluate(() => window.__FILM.on());

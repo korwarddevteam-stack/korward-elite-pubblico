@@ -65,6 +65,11 @@ const esiti = [];
     E.fila = fila; if (!fila || fila.fase !== 'fila') E.guasti.push('D: primo tempo non «fila» ' + JSON.stringify(fila));
     /* [giro 954] la foto della fila si scatta SUBITO, prima della misura della pelle: sul banco quella misura puo' durare oltre i 4,6 s del primo tempo e la foto finiva nel secondo */
     if (FOTO && !ROSSO) await page.screenshot({ path: 'out/g883/883-fila.jpg', quality: 82, type: 'jpeg' });
+    await page.waitForFunction(() => { const s = window.__CPM_AUT883; return s && s.fase === 'foto' && document.querySelector('[data-cpm=foto883]'); }, null, { timeout: 20000 }).catch(() => {});
+    const ft = await page.evaluate(() => { const s = window.__CPM_AUT883; const d = document.querySelector('[data-cpm=foto883] img'); return s ? { fase: s.fase, clip: s.clipEroe.slice(), foto: s.foto, img: !!(d && d.src && d.src.startsWith('data:image')) } : null; });
+    E.foto = ft; if (!ft || ft.fase !== 'foto' || !ft.clip.includes('rohr-standing-clapping')/* [giro 991 · PO-1191] applaude, niente selfie storto */ || !ft.img || !(ft.foto && ft.foto.w > 50)) E.guasti.push('D: foto ' + JSON.stringify(ft));
+    if (FOTO && !ROSSO) { await sleep(600); await page.screenshot({ path: 'out/g883/883-foto.jpg', quality: 82, type: 'jpeg' }); }
+    /* [giro 3284] la pelle si misura nel tempo della foto, coi visi verso la camera: nella fila i tifosi guardano l'eroe, di profilo e in ombra, e la mediana ballava fra 8,7 e 12,2 senza che cambiasse nulla */
     await page.evaluate(() => { window.__CPM_G240W = { chiedi: true, scena: 'autografi', esiti: [], raggio: 0.18, foto: [], fotoMax: 2, tutti: true }; });
     await page.waitForFunction(() => window.__CPM_G240W.esiti.length > 0, null, { timeout: 30000 }).catch(() => {});
     const P = await page.evaluate(() => { const e = window.__CPM_G240W.esiti[0]; if (!e) return null; return e.corpi.filter(c => c.nome && c.reso).map(c => { const f = window.__CPM_FIG240 ? window.__CPM_FIG240(c.nome) : null; return { ruolo: c.ruolo, reso: c.reso, fig: f && f.p }; }); });
@@ -73,10 +78,6 @@ const esiti = [];
     const v = dl.map(c => c.de).sort((a, c) => a - c); E.pelle = { visi: dl, mediana: v.length ? v[v.length >> 1] : null };
     if (!s || !s.figurina || s.figBambini !== 8) E.guasti.push('E: figurine eroe ' + (s && s.figurina) + ' bambini ' + (s && s.figBambini));
     if (!dl.some(c => c.r === 'eroe') || !(E.pelle.mediana <= DE)) E.guasti.push('E: pelle ' + JSON.stringify(E.pelle));
-    await page.waitForFunction(() => { const s = window.__CPM_AUT883; return s && s.fase === 'foto' && document.querySelector('[data-cpm=foto883]'); }, null, { timeout: 20000 }).catch(() => {});
-    const ft = await page.evaluate(() => { const s = window.__CPM_AUT883; const d = document.querySelector('[data-cpm=foto883] img'); return s ? { fase: s.fase, clip: s.clipEroe.slice(), foto: s.foto, img: !!(d && d.src && d.src.startsWith('data:image')) } : null; });
-    E.foto = ft; if (!ft || ft.fase !== 'foto' || !ft.clip.includes('rohr-standing-clapping')/* [giro 991 · PO-1191] applaude, niente selfie storto */ || !ft.img || !(ft.foto && ft.foto.w > 50)) E.guasti.push('D: foto ' + JSON.stringify(ft));
-    if (FOTO && !ROSSO) { await sleep(600); await page.screenshot({ path: 'out/g883/883-foto.jpg', quality: 82, type: 'jpeg' }); }
     await page.waitForFunction(() => !document.querySelector('[data-cpm=autografi883]'), null, { timeout: 25000 }).catch(() => {});
     const d = await page.evaluate(() => { const s = window.__CPM_AUT883; return s && s.tFine ? { durata: Math.round(s.tFine - s.t0), fine: s.fine } : null; });
     E.durata = d; if (!d || d.fine !== 'tempo' || d.durata < 7500/* [giro 2051] 8,5 s, erano 10 */ || d.durata > 9500) E.guasti.push('F: chiusura ' + JSON.stringify(d));

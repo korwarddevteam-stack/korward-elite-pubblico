@@ -155,7 +155,7 @@ async function partita(tipo) {
   } catch (e) { out.errore = String(e.message).slice(0, 160); }
   out.episodi = [...new Set(Object.values(epis))].map(e => ({ strati: e.strati, ph: e.ph, da: +e.da.toFixed(0), s: +(e.a - e.da).toFixed(1) }));
   out.sovrapposte = out.episodi.filter(e => e.s > SOVR).sort((a, b) => b.s - a.s)[0] || null;
-  out.mb = +(tubo.byte / 1e6).toFixed(1); out.pesanti = pesanti.n; out.fuoriTubo = pesanti.fuori.length;/* [giro 2355] */ out.errori = errori.slice(0, 3); out.esterne = esterne.slice(0, 3);
+  out.mb = +(tubo.byte / 1e6).toFixed(1); out.pesanti = pesanti.n; out.fuoriTubo = pesanti.fuori.length;/* [giro 2355] */ out.rete3624 = await page.evaluate(() => { try { return window.__CPM_RETE3624 || null; } catch (e) { return null; } }).catch(() => null);/* [giro 3624b] */ out.errori = errori.slice(0, 3); out.esterne = esterne.slice(0, 3);
   await ctx.close(); return out;
 }
 
@@ -170,6 +170,8 @@ for (const r of R) {
   if (r.tipo === 'intera' && !r.fasi.some(f => f[0] === 'walkout') && r.fine !== 'velo') ko.push('intera: l\'ingresso in campo non si e\' visto');
   if (r.sovrapposte) ko.push(`${r.tipo}: due schermate sovrapposte per ${r.sovrapposte.s} s (> ${SOVR}) da ${r.sovrapposte.da} s in ${r.sovrapposte.ph}: ${r.sovrapposte.strati.join(' | ')}`);
   if (r.veloVisto && !(r.veloMax > 0)) ko.push(`${r.tipo}: velo visto a schermo ma misurato 0 s (strumento cieco: il registro in pagina non c'e')`);
+  if (r.rete3624 && r.rete3624.n > 0 && !process.env.CPM_RETE_OK) ko.push(`${r.tipo}: l'ingresso e' ripartito solo per la rete di sicurezza (giro 3624b) dopo ${r.rete3624.log.map(x => Math.round(x.ms / 1000) + ' s').join(', ')}: l'attesa al tunnel non si e' chiusa da sola`);
+  if (process.env.CPM_RETE_OK === 'serve' && !(r.rete3624 && r.rete3624.n > 0)) ko.push(`${r.tipo}: la rete di sicurezza 3624b non e' scattata`);
   if (r.fuoriTubo > 0) ko.push(`${r.tipo}: ${r.fuoriTubo} file pesanti su ${r.pesanti} passati fuori dal tubo della rete (strumento: la rete del telefono non vale per loro)`);/* [giro 2355] */
   if (G2920 && r.tipo === 'intera') { const g = r.g2920 || {}, T = g.t;/* [giro 2920] (5) la prova del primo fotogramma lascia fuori gli oggetti nascosti senza programma, e li prova dopo, nel gioco in 2D, prima del primo highlight */
     if (!g.prove || !g.prove.length) ko.push('intera: prova 2920 non giudicata (manca il registro __CPM_W720: servono __CPM_COMEVERO703 e __CPM_W720 in CPM_FLAGS)');

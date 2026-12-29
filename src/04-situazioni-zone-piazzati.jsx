@@ -965,6 +965,15 @@ function _rew95(t){return (t&&t.drb&&!(typeof window!=='undefined'&&window.__CPM
   SITUATIONS.forEach(s=>{if(!s||s._s2762||!s.startZone||!T.some(r=>r.test(String(s.text))))return;const z=s.startZone,x=(z.x[0]+z.x[1])/2;if(!(x>83.5))return;
     const nx=Math.max(80.5,Math.min(83.5,80.5+(x-84)/4.6))/* qui `clamp` (src/05) non esiste ancora */,dx=x-nx;s._s2762={dx,dy:0,z};s.startZone={...z,x:[z.x[0]-dx,z.x[1]-dx]};
     if(s.moveZone&&s.moveZone.x)s.moveZone={...s.moveZone,x:[Math.min(s.moveZone.x[0],nx-6),Math.min(s.moveZone.x[1],86)]};});}catch(_e){}})();
+/* [giro 3512 PO-3739 · seguito del 2763, rosso __CPM_NO_G3512, guardiano distanza-tiro-2762] CONTA IL BORDO DELLA ZONA, NON IL CENTRO. La regola qui sopra guardava il centro
+   della zona di partenza: una zona larga (x 78-88) passava, e l'eroe poteva nascere a 88. MISURATO nel gioco com'e' (36 scene di tiro): calcio a 9,6-10 u dalla porta in gi98 e gi145,
+   4,9 in gi97, 8 in gi160 secondo il sorteggio. Le scene col pallone gia' dell'eroe arretrano finche' il bordo vicino alla porta sta a x 84 (14,6 u). Zona di prima e spostamento
+   restano in `_s2762`: scelta della scena e probabilita' non cambiano. Deviazioni, controbalzi e cross restano sotto porta. */
+(()=>{try{if(typeof window!=='undefined'&&(window.__CPM_NO_G2763||window.__CPM_NO_G3512))return;
+  const T=[/Solo davanti al portiere!/,/Difensore di fronte — come lo superi/,/Con palla in area — un difensore/,/Sponda e rimorchio in area/,/Tiro ad incrociare sul palo lontano/,/Controllo e tiro fulmineo/,/Tiro col mancino a sorpresa/,/Spalle alla porta in area — come ti giri/,/Cucchiaio in area!/,/Finta di esterno e tiro interno/,/Tiro di potenza sul palo corto/,/Elastico in area/,/Scarta il portiere in uscita/,/Tunnel in area! Passa in mezzo/,/Dribbling in spazio ristretto/,/Davanti alla tua ex squadra/,/Stadio in delirio! Fai il gol/,/Guadagna una punizione!/,/Portiere in uscita — scartalo/,/Taglio dal lato (destro|sinistro) verso il centro/,/Slalom in area! Tre difensori/,/CI CREDIAMO! La rimonta/,/Ultima linea difensiva da superare/,/Cucchiaio a giro sul palo lontano/];
+  SITUATIONS.forEach(s=>{if(!s||!s.startZone||!T.some(r=>r.test(String(s.text))))return;const z=s.startZone,dx=z.x[1]-84;if(!(dx>0.5))return;const p=s._s2762;
+    s._s2762={dx:(p?p.dx:0)+dx,dy:p?p.dy:0,z:p?p.z:z};s.startZone={...z,x:[z.x[0]-dx,84]};
+    if(s.moveZone&&s.moveZone.x)s.moveZone={...s.moveZone,x:[Math.min(s.moveZone.x[0],z.x[0]-dx),Math.min(s.moveZone.x[1],86)]};});}catch(_e){}})();
 function indietro2762(occ){if(!occ||(typeof window!=='undefined'&&window.__CPM_NO_G2762)||!(+occ.x>84))return occ;const x=clamp(80.5+(+occ.x-84)/4.6,80.5,83.5),y=clamp(+occ.y,37,63);return {...occ,x,y,_s2762:{dx:(clamp(+occ.x-2,2,96)+clamp(+occ.x+2,4,98))/2-x,dy:(clamp(+occ.y-3,3,95)+clamp(+occ.y+3,5,97))/2-y}};}
 /* [giro 2821 PO-3048, richiesta coordinatore 26/12 «cerca le ripetizioni negli highlights»] IL TITOLO DELLA SCENA NON TORNA. Misurato su 18 partite vere di fila (117
    highlights): un titolo su tre si era gia' visto nella stessa partita (16) o in quella prima (23), perche' ogni tipo ne aveva due («Fra le linee, X esce in ritardo!»
@@ -1368,6 +1377,7 @@ function scenaDalMotoreConclusione(occ,player,seed){
     const _as=P6_CONCLUSIONE.find(t=>t.k==='assist');for(let k=scelte.length-1;k>=0;k--){if(scelte[k].rew==='goal'&&scelte.filter(t=>t.rew==='goal').length<2)continue;scelte[k]=_as;break;}}
   if(!_no2822()&&!scelte.some(t=>t.rew==='goal')&&occ.gia2822&&Object.keys(occ.gia2822).length){const _g=P6_CONCLUSIONE.filter(t=>t.rew==='goal'&&t.w(c)>0).sort((a,b)=>b.w(c)*_peso2822(occ,'conclusione',b)-a.w(c)*_peso2822(occ,'conclusione',a))[0];const _i=scelte.map(t=>t.rew!=='assist').lastIndexOf(true);if(_g&&_i>=0)scelte[_i]=_g;}/* [giro 2822] il peso ridotto non deve togliere alla scena la sua conclusione */
   if(!scelte.some(t=>t.rew==='goal'))return null;
+  if(_offri389()&&scelte.length>1&&!scelte.some(t=>t.k==='fallo')){const _f389=P6_SPALLE.find(t=>t.k==='fallo');if(_f389)scelte[scelte.length-1]=_f389;}/* [giro 3366] solo collaudo, come in _p6Costruisci: anche la conclusione offre il fallo cercato */
   const actions=scelte.map(t=>A(typeof t.l==='function'?t.l(c):t.l,t.st,t.b,t.rew,t.fail,t.n));
   const TIT=uno?['⚡ Solo davanti a '+(gk||'al portiere')+'!','⚡ Hai solo il portiere davanti!']
     :limite?['💥 Spazio per il tiro dal limite!','💥 Palla buona al limite dell\'area!']

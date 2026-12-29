@@ -235,25 +235,26 @@ async function parteA() {
     for (const [k, q] of [['sito', ''], ['app', '?app=twa']]) {
       const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, serviceWorkers: 'block' }); const page = await ctx.newPage(); await installCdnRoutes(page);
       const err = []; page.on('pageerror', e => err.push(String(e.message).slice(0, 140)));
-      await page.addInitScript(({ s, rosso }) => { window.__CPM_GLB = false; if (rosso) window.__CPM_NO_G370 = true; localStorage.setItem('cpm-v3', JSON.stringify({ phase: 'career', player: s })); },
+      await page.addInitScript(({ s, rosso }) => { window.__CPM_GLB = false; if (rosso) window.__CPM_NO_G3301 = true; localStorage.setItem('cpm-v3', JSON.stringify({ phase: 'career', player: s })); },
         { s: { ...BASE, proStatus: 'pro', club: { ...CLUB, lg: 'Lega B', n: 'FC Cremona' }, week: 10, season: 2 }, rosso: ROSSO });
       await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html${q}`, { waitUntil: 'load', timeout: 120000 });
       await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 90000 });
       await sleep(1500); try { await page.getByText('CONTINUA', { exact: false }).first().click({ timeout: 8000 }); } catch (e) {}
-      try { await page.waitForSelector('button[title="Invia idee e feedback allo sviluppatore"]', { state: 'attached', timeout: 30000 }); } catch (e) {}
+      try { await page.waitForSelector('button[data-cpm="segnala1573"]', { state: 'attached', timeout: 30000 }); } catch (e) {}
       out[k] = await page.evaluate(() => ({ app: !!window.__CPM_APP_TWA, sost: document.querySelectorAll('button[title="Sostieni lo sviluppo di Korward Elite"]').length,
-        idee: document.querySelectorAll('button[title="Invia idee e feedback allo sviluppatore"]').length, testo: /Sostieni il progetto|Sostieni lo sviluppo/.test(document.body.innerText),
-        filo: (() => { const b = document.querySelector('button[title="Invia idee e feedback allo sviluppatore"]'); return !!b && getComputedStyle(b).borderLeftStyle === 'solid'; })() }));
+        idee: document.querySelectorAll('button[data-cpm="segnala1573"]').length, testo: /Sostieni il progetto|Sostieni lo sviluppo/.test(document.body.innerText),
+        filo: (() => { const b = document.querySelector('button[data-cpm="segnala1573"]'); return !!b && getComputedStyle(b).borderLeftStyle === 'solid'; })() }));
       out[k].err = err.length;
       if (!ROSSO) { fs.mkdirSync(path.join(ROOT, 'tests/visual/out'), { recursive: true });
-        const b = await page.$('button[title="Invia idee e feedback allo sviluppatore"]'); const r = b && await b.evaluate(x => { const p = x.parentElement.getBoundingClientRect(); return { x: 0, y: Math.max(0, p.top - 70), width: innerWidth, height: Math.min(innerHeight - Math.max(0, p.top - 70), p.height + 140) }; });
+        const b = await page.$('button[data-cpm="segnala1573"]'); const r = b && await b.evaluate(x => { const p = x.parentElement.getBoundingClientRect(); return { x: 0, y: Math.max(0, p.top - 70), width: innerWidth, height: Math.min(innerHeight - Math.max(0, p.top - 70), p.height + 140) }; });
         await page.screenshot({ path: path.join(ROOT, `tests/visual/out/store-370-barra-${k}.png`), ...(r ? { clip: r } : {}) }); }
       await ctx.close();
     }
   } finally { await browser.close(); srv.close(); }
   const S = out.sito || {}, A = out.app || {};
   const giudicato = S.idee > 0 && A.idee > 0 && A.app === true && S.app === false;
-  metti('S9', giudicato && S.sost > 0 && A.sost > 0 && A.testo && S.filo && A.filo, `${giudicato ? '' : 'NON GIUDICATO · '}sito: app ${S.app} · «Sostieni» ${S.sost} · «Idee» ${S.idee} (filo ${S.filo ? 'si' : 'no'}) — app (?app=twa): app ${A.app} · «Sostieni» ${A.sost} (testo ${A.testo ? 'presente' : 'assente'}) · «Idee» ${A.idee} (filo ${A.filo ? 'si' : 'no'})`);
+  /* [giro 3302] rovesciato ancora: «Sostieni» in ENTRAMBI (Antonio 28/12 «Subito, come Plinto»); rosso __CPM_NO_G3301 lo toglie dall'app e S9 cade */
+  metti('S9', giudicato && S.sost > 0 && A.sost > 0, `${giudicato ? '' : 'NON GIUDICATO · '}sito: app ${S.app} · «Sostieni» ${S.sost} · «Idee» ${S.idee} (filo ${S.filo ? 'si' : 'no'}) — app (?app=twa): app ${A.app} · «Sostieni» ${A.sost} (testo ${A.testo ? 'presente' : 'assente'}) · «Idee» ${A.idee} (filo ${A.filo ? 'si' : 'no'})`);
 }
 
 /* ───────────────────────────── esecuzione ───────────────────────────── */

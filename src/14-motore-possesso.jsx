@@ -356,10 +356,17 @@ function _interruttori1336(cfg){
   if(!(cfg&&cfg.unaLettura1336)||window.__CPM_NO_G1336)return window;
   if(!_N1336){const m=String(creaMotorePossesso).match(/_W14\.__CPM_[A-Za-z0-9_]+/g)||[];_N1336=Array.from(new Set(m.map(x=>x.slice(5))));}
   const o={};for(const k of _N1336){const v=window[k];if(v!==undefined)o[k]=v;}return o;}/* solo gli interruttori accesi: un oggetto piccolo resta veloce (con cento chiavi vuote si perdeva tutto il guadagno, misurato) */
+function _ipo3459(a,b){if(a<0)a=-a;if(b<0)b=-b;const m=a>b?a:b;if(!(m>0&&m<Infinity))return Math.hypot(a,b);a/=m;b/=m;return Math.sqrt(a*a+b*b)*m;}
 function creaMotorePossesso(cfg){const _W14=_interruttori1336(cfg);/* [giro 1336 PO-1563] interruttori di prova: vedi sopra */
   cfg=cfg||{};
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-  const hyp=(ax,ay,bx,by)=>Math.hypot(ax-bx,ay-by);
+  /* [giro 3459 · PO-3686] LA DISTANZA SENZA Math.hypot, CIFRA PER CIFRA UGUALE. In una partita simulata le distanze erano la terza voce di
+     spesa e «e' in campo?» la seconda. Con due numeri Math.hypot di V8 fa: diviso per il maggiore, somma dei quadrati, radice, per il
+     maggiore; scritto qui non passa dagli argomenti variabili. Mai Math.sqrt(a*a+b*b): cambia l'ultima cifra in 4 casi su 10 e il
+     flusso della partita ha memoria. In muoviTutti «e' in campo» si chiede una volta per giocatore (_VA). Rosso __CPM_NO_G3459 = Math.hypot; braccio
+     rotto __CPM_ROTTO3459 = distanze dell'uno per mille piu' lunghe. Guardiano motore-3459. */
+  const _ip=_W14.__CPM_NO_G3459?Math.hypot:_W14.__CPM_ROTTO3459?(a,b)=>Math.hypot(a,b)*1.001:_ipo3459;
+  const hyp=(ax,ay,bx,by)=>_ip(ax-bx,ay-by);
   let _s=(((cfg.seed|0)>>>0)||7)>>>0;
   /* [22/09 testimone · sola lettura] QUANTI SORTEGGI CONSUMA IL MOTORE IN OGNI MINUTO. Il flusso e' CON
      STATO (LCG seedato alla costruzione): se in un giro un ramo consuma un sorteggio in piu', tutta la
@@ -481,7 +488,7 @@ function creaMotorePossesso(cfg){const _W14=_interruttori1336(cfg);/* [giro 1336
   const SLOT_A=_sl112?_sl112.a.slice(0,11).map(q=>({x:+q.x,y:+q.y})):[{x:95,y:50},{x:82,y:14},{x:82,y:38},{x:82,y:62},{x:82,y:86},{x:62,y:25},{x:62,y:50},{x:62,y:75},{x:44,y:20},{x:40,y:50},{x:44,y:80}];
   const SLOT_EROE={x:60,y:50};
   const slotDi=(p)=>p.eroe?SLOT_EROE:(p.team===HOME?SLOT_H[p.i]:SLOT_A[p.i-10]);
-  const attivo=(p)=>!!p&&(!p.eroe||eroeAttivo)&&!(V2&&S&&S.cartellini&&S.cartellini[p.i]&&S.cartellini[p.i].r);
+  const attivo=(p)=>{if(!p||(p.eroe&&!eroeAttivo))return false;if(!V2||!S)return true;const C=S.cartellini;if(!C)return true;const c=C[p.i];return !(c&&c.r);};
   const mio=(p,l)=>attivo(p)&&p.team===l;
 
   /* ---------- lo stato ---------- */
@@ -796,7 +803,7 @@ function creaMotorePossesso(cfg){const _W14=_interruttori1336(cfg);/* [giro 1336
   /* [v2] xG del tiro: logistica su angolo della porta e distanza in metri (campo 105 x 68). Coefficienti TARATI sulle bande
      (gol per tiro 11,1 % su 4.337 partite vere), non presi da una fonte. Rigore 0,76 e punizione 0,06: ipotesi dichiarate. */
   const xgV2=(P,intent,press)=>{const l=P.team;if(intent==='penalty')return 0.76;
-    const adv=advDi(P.x,l);const mx=Math.max(0.5,(100-adv)*1.05),my=Math.abs(P.y-50)*0.68;const dist=Math.hypot(mx,my);
+    const adv=advDi(P.x,l);const mx=Math.max(0.5,(100-adv)*1.05),my=Math.abs(P.y-50)*0.68;const dist=_ip(mx,my);
     const ang=Math.max(0.02,Math.atan2(7.32*mx,mx*mx+my*my-3.66*3.66<0?0.01:mx*mx+my*my-3.66*3.66));
     let x=1/(1+Math.exp(-(K2.xg0+K2.xgAng*ang-K2.xgDist*dist)));
     if(intent==='freekick')x=Math.min(x,0.06);if(intent==='header')x*=K2.testa;
@@ -894,10 +901,10 @@ function creaMotorePossesso(cfg){const _W14=_interruttori1336(cfg);/* [giro 1336
     /* [7.891 v2] IL PASSO DELLA CONDUZIONE E' UMANO ANCHE QUANDO RIENTRA: il rientro in area del 7.876 sommava
        al passo in avanti (5-8u) fino a 16u di taglio verso il centro — misurato 13,0u in un tick (test «passi
        umani», seme 11, t43, i18: da 11,3/20,2 a 3,6/30,6). Il vettore intero resta entro il passo. */
-    {const _ddx=nx-P.x,_ddy=ny-P.y,_dl=Math.hypot(_ddx,_ddy);if(_dl>passo){nx=clamp(P.x+_ddx/_dl*passo,3,97);ny=clamp(P.y+_ddy/_dl*passo,4,96);}}
+    {const _ddx=nx-P.x,_ddy=ny-P.y,_dl=_ip(_ddx,_ddy);if(_dl>passo){nx=clamp(P.x+_ddx/_dl*passo,3,97);ny=clamp(P.y+_ddy/_dl*passo,4,96);}}
     ev("conduzione",{chi:chi(P),from:{x:+P.x.toFixed(1),y:+P.y.toFixed(1)},to:{x:+nx.toFixed(1),y:+ny.toFixed(1)}});
     /* [7.898 A2 v3] il passo del minuto si compie in frazioni: qui la prima (passo·dt), il resto nei sotto-tick (avanzaCond). Con dt=1 il portatore arriva subito, come prima. */
-    {const _dt=S.dt||1;const _cx=nx-P.x,_cy=ny-P.y,_cl=Math.hypot(_cx,_cy);const _st=Math.min(_cl,passo*_dt);if(_cl>1e-9){P.x=P.x+_cx/_cl*_st;P.y=P.y+_cy/_cl*_st;}S.cond=(_st<_cl-1e-6)?{tx:nx,ty:ny,v:passo}:null;}
+    {const _dt=S.dt||1;const _cx=nx-P.x,_cy=ny-P.y,_cl=_ip(_cx,_cy);const _st=Math.min(_cl,passo*_dt);if(_cl>1e-9){P.x=P.x+_cx/_cl*_st;P.y=P.y+_cy/_cl*_st;}S.cond=(_st<_cl-1e-6)?{tx:nx,ty:ny,v:passo}:null;}
     S.palla.x=clamp(P.x+d*0.5,0,100);S.palla.y=P.y;S.conta.conduzioni++;};
   const perdi=(P,come)=>{const l=P.team;const m=piuVicino(P.x,P.y,altro(l),{noGk:true});
     if(!m||m.d>4.5){ev("palla_persa",{chi:chi(P),x:+P.x.toFixed(1),y:+P.y.toFixed(1)});
@@ -935,7 +942,15 @@ function creaMotorePossesso(cfg){const _W14=_interruttori1336(cfg);/* [giro 1336
        evento della vita del giocatore, al 2'). I sorteggi restano gli stessi in numero e ordine: il rosso diretto esce come prima
        (return, senza il secondo rnd), solo senza cartellino; il secondo giallo resta un giallo. Rosso __CPM_NO_G115_22. */
     const _calma115=(cfg.calmaRossi|0)>0&&(S.min|0)<(cfg.calmaRossi|0);
-    if(V2&&rnd()<K2.rossoDiretto){if(_calma115)return;_st.r=true;ev("espulsione",{chi:chi(W),su:chi(P),per:"rosso diretto",lato:W.team});return;}
+    /* [giro 3542 · PO-3769] NELLA PARTITA GIOCATA IL MOTORE NON ESPELLE L'EROE DI NASCOSTO. Misurato al seme 522: rosso diretto del
+       motore all'eroe al 4', che il gioco non dichiara (i cartellini dell'eroe nascono dai suoi falli negli highlight, src/15 7.137):
+       il motore lo toglie dal campo (`attivo`) e per 90 minuti nessuna azione sua, mentre la schermata lo da' in campo. Con brainLive
+       il rosso va al compagno di movimento piu' vicino non espulso: la squadra resta in dieci uguale, nessun sorteggio in piu'. Nelle
+       partite simulate (brainLive spento) resta com'era: li' il rosso dell'eroe si conta. Rosso __CPM_NO_G3542. */
+    const _suo3542=!!(W.eroe&&cfg.brainLive&&!_W14.__CPM_NO_G3542);
+    if(V2&&rnd()<K2.rossoDiretto){if(_calma115)return;
+      if(_suo3542){const T=piuVicino(W.x,W.y,W.team,{noGk:true,escl:W.i});if(!T)return;W=T.p;_st=S.cartellini[W.i]||(S.cartellini[W.i]={g:0,r:false});}
+      _st.r=true;ev("espulsione",{chi:chi(W),su:chi(P),per:"rosso diretto",lato:W.team});return;}
     if(rnd()>=_p)return;
     /* [giro 310 · decisione PO 21/11, rosso __CPM_NO_G310E] L'EROE NON E' IL PARAFULMINE DELL'ARBITRO. Misurato al giro 309: l'eroe prendeva
        0,275 gialli a partita contro ~0,15 di un giocatore medio (2,07 a squadra su ~14), perche' il motore lo cerca e lo mette spesso nel
@@ -948,6 +963,7 @@ function creaMotorePossesso(cfg){const _W14=_interruttori1336(cfg);/* [giro 1336
         if(T&&T.p){const _s2=S.cartellini[T.p.i]||(S.cartellini[T.p.i]={g:0,r:false});if(_s2.g===0&&!_s2.r){W=T.p;_st=_s2;}}}}
     _st.g++;
     if(_st.g>=2&&_calma115){_st.g=1;ev("ammonizione",{chi:chi(W),su:chi(P),lato:W.team});}
+    else if(_st.g>=2&&_suo3542)_st.g=1;/* [giro 3542] il secondo giallo dell'eroe, dal vivo, nasce solo dai suoi falli */
     else if(_st.g>=2){_st.r=true;ev("espulsione",{chi:chi(W),su:chi(P),per:"seconda ammonizione",lato:W.team});}
     else ev("ammonizione",{chi:chi(W),su:chi(P),lato:W.team});
   }catch(_e){}};
@@ -1306,9 +1322,9 @@ function creaMotorePossesso(cfg){const _W14=_interruttori1336(cfg);/* [giro 1336
     const R=p.ricevente!=null?g[p.ricevente]:null;
     if(p.tipo==="passaggio"&&R&&attivo(R)){const _k=Math.pow(0.5,_dt);p.a.x=clamp(R.x+(p.a.x-R.x)*_k,2,98);p.a.y=clamp(R.y+(p.a.y-R.y)*_k,3,97);}
     /* [24/09 POC — BRAIN] sul cross il ricevente ATTACCA il punto d'arrivo (nessun sorteggio). Rosso __CPM_NO_CROSS23. [7.984] corsa 40 -> 20 u/min: sommata al driver di formazione superava il tetto dei «passi umani» di test:logic (12,7u per battito contro 12) — difetto latente dalla 7.980, emerso quando meno falli hanno cambiato la partita di prova */
-    if(p.tipo==="cross"&&R&&attivo(R)&&!(_W14.__CPM_NO_CROSS23)){const dx=p.a.x-R.x,dy=p.a.y-R.y,dd=Math.hypot(dx,dy),st=Math.min(dd,20*_dt);if(dd>0.01){R.x+=dx/dd*st;R.y+=dy/dd*st;}
-      /* e il difensore piu' vicino al punto d'arrivo lo va a contendere, alla stessa corsa */const _Dm=piuVicino(p.a.x,p.a.y,altro(p.lato),{noGk:true});if(_Dm&&_Dm.p){const Dq=_Dm.p,ex=p.a.x-Dq.x,ey=p.a.y-Dq.y,ed=Math.hypot(ex,ey),es=Math.min(ed,20*_dt);if(ed>0.01){Dq.x+=ex/ed*es;Dq.y+=ey/ed*es;}}}
-    const dx=p.a.x-S.palla.x,dy=p.a.y-S.palla.y,dd=Math.hypot(dx,dy);
+    if(p.tipo==="cross"&&R&&attivo(R)&&!(_W14.__CPM_NO_CROSS23)){const dx=p.a.x-R.x,dy=p.a.y-R.y,dd=_ip(dx,dy),st=Math.min(dd,20*_dt);if(dd>0.01){R.x+=dx/dd*st;R.y+=dy/dd*st;}
+      /* e il difensore piu' vicino al punto d'arrivo lo va a contendere, alla stessa corsa */const _Dm=piuVicino(p.a.x,p.a.y,altro(p.lato),{noGk:true});if(_Dm&&_Dm.p){const Dq=_Dm.p,ex=p.a.x-Dq.x,ey=p.a.y-Dq.y,ed=_ip(ex,ey),es=Math.min(ed,20*_dt);if(ed>0.01){Dq.x+=ex/ed*es;Dq.y+=ey/ed*es;}}}
+    const dx=p.a.x-S.palla.x,dy=p.a.y-S.palla.y,dd=_ip(dx,dy);
     const passo=Math.min(dd,p.v*_dt);
     let arrivato=false;
     if(p.icpt!=null){const tot=hyp(p.da.x,p.da.y,p.a.x,p.a.y)||1;const fatto=hyp(p.da.x,p.da.y,S.palla.x,S.palla.y);const frazDopo=(fatto+passo)/tot;
@@ -1440,7 +1456,7 @@ function creaMotorePossesso(cfg){const _W14=_interruttori1336(cfg);/* [giro 1336
     /* [24/09 POC — BRAIN] LA PUNIZIONE DAL LIMITE NON E' SEMPRE UN TIRO. Banco 10 partite: 87 tiri su 236 (37 %) erano punizioni
        dirette, perche' ogni fallo oltre 72 di avanzamento e centrale diventava tiro al 70 %. Ora il tiro diretto si prova solo da
        vicino e centrale (>= 78 e entro 18: 45 %), altrimenti la palla va in mezzo o si gioca corta. Rosso __CPM_NO_PUNIZ23. */
-    const _p23=(_W14.__CPM_NO_PUNIZ23)?((adv>=72&&Math.abs(f.y-50)<=26)?0.7:0):((adv>=78&&Math.abs(f.y-50)<=18)?0.45:0);
+    const _p23=(_W14.__CPM_OST926&&(new URLSearchParams(window.location.search||'')).get('cpmtest')==='1')?((adv>=66&&Math.abs(f.y-50)<=26)?1:0)/* [giro 3305] solo banco: ogni punizione vicina si calcia in porta, cosi' punizione-926 trova quelle del compagno */:(_W14.__CPM_NO_PUNIZ23)?((adv>=72&&Math.abs(f.y-50)<=26)?0.7:0):((adv>=78&&Math.abs(f.y-50)<=18)?0.45:0);
     if(_p23>0&&rnd()<_p23){tira(T.p,{intent:"freekick"});return;}
     if(adv>=62&&rnd()<0.5){let R=null,bs=-1e9;for(const q of g){if(!mio(q,l)||q.i===T.p.i||q.gk)continue;const aq=advDi(q.x,l);if(aq<76&&!_bonusCross26(q,l))continue;const sc=aq+_bonusCross26(q,l)+rnd()*6;if(sc>bs){bs=sc;R=q;}}if(R){cross(T.p,R,{punizione:true});return;}}
     const R=scegliRicevente(T.p,{});if(R)passa(T.p,R,{sicuro:true});else tenuta(T.p,null);
@@ -1458,24 +1474,25 @@ function creaMotorePossesso(cfg){const _W14=_interruttori1336(cfg);/* [giro 1336
   }
 
   /* ---------- il movimento dei ventidue ---------- */
+  const _VA=new Uint8Array(g.length),_PX=new Float64Array(g.length),_PY=new Float64Array(g.length);
   function muoviTutti(){
-    const _rj=()=>S._rjScena?S._rjScena():rnd();/* [23/09 POC B3] in scena le oscillazioni usano un generatore locale: il flusso della partita non dipende dal tempo di lettura */
+    for(let i=0;i<g.length;i++)_VA[i]=attivo(g[i])?1:0;/* chi e' in campo si chiede una volta sola: nessuno entra o esce durante muoviTutti */const _rj=S._rjScena||rnd;/* [23/09 POC B3] in scena le oscillazioni usano un generatore locale: il flusso della partita non dipende dal tempo di lettura */
     const st=S.poss.stato,l=S.poss.lato,d=dirDi(l);
     const bx=S.palla.x,by=S.palla.y;
     const padrone=S.poss.padrone!=null?g[S.poss.padrone]:null;
     const ric=S.poss.ricevente!=null?g[S.poss.ricevente]:null;
     /* inseguitore: il difendente piu' vicino alla palla; copertura: il secondo */
     let ins=null,cop=null,di=1e9,dc=1e9;
-    if(st==="tenuta"||st==="volo"||st==="libero"){for(const q of g){if(!attivo(q)||q.gk)continue;if(st!=="libero"&&q.team===l)continue;if(st==="libero"&&S.richieste.turno&&q.team!==S.richieste.turno)continue;const dd=hyp(q.x,q.y,bx,by);if(dd<di){dc=di;cop=ins;di=dd;ins=q;}else if(dd<dc){dc=dd;cop=q;}}}
+    if(st==="tenuta"||st==="volo"||st==="libero"){for(const q of g){if(!_VA[q.i]||q.gk)continue;if(st!=="libero"&&q.team===l)continue;if(st==="libero"&&S.richieste.turno&&q.team!==S.richieste.turno)continue;const dd=hyp(q.x,q.y,bx,by);if(dd<di){dc=di;cop=ins;di=dd;ins=q;}else if(dd<dc){dc=dd;cop=q;}}}
     S.inseguitore=ins?ins.i:null;
     /* appoggi: i due compagni piu' vicini al padrone, davanti a lui */
     /* [7.924 M1] IL SOSTEGNO SI FORMA MENTRE LA PALLA VIAGGIA, non dopo. Misurato: il sostegno esisteva solo con qualcuno che teneva il pallone (33 per cento del tempo) e il passaggio partiva subito dopo, quindi i compagni non facevano in tempo ad avvicinarsi — a 5 unita al minuto si spostano di mezza unita per battito. Ora il riferimento e il RICEVENTE quando la palla e in volo: i compagni si mettono a posto mentre arriva. */
     const _m924=!(_W14.__CPM_NO924);
     const _rif924=padrone||((_m924&&st==="volo"&&S.poss.ricevente!=null)?g[S.poss.ricevente]:null);
-    const app=[];if(_rif924&&(st==="tenuta"||(_m924&&st==="volo"))){const c=[];for(const q of g){if(!mio(q,l)||q.gk||q.i===_rif924.i)continue;if(q.eroe&&_l423())continue;/* [giro 423] l'eroe allargato dal mister non torna dentro a fare sostegno: misurato in partita vera (misura-423), con lui nel sostegno restava a 16-20 dal centro, senza a 26-28 */c.push({q,d:hyp(q.x,q.y,_rif924.x,_rif924.y)});}c.sort((a,b)=>a.d-b.d);for(let i=0;i<Math.min(_m924?3:2,c.length);i++)app.push(c[i].q);}
+    const app=[];if(_rif924&&(st==="tenuta"||(_m924&&st==="volo"))){const c=[];for(const q of g){if(!(_VA[q.i]&&q.team===l)||q.gk||q.i===_rif924.i)continue;if(q.eroe&&_l423())continue;/* [giro 423] l'eroe allargato dal mister non torna dentro a fare sostegno: misurato in partita vera (misura-423), con lui nel sostegno restava a 16-20 dal centro, senza a 26-28 */c.push({q,d:hyp(q.x,q.y,_rif924.x,_rif924.y)});}c.sort((a,b)=>a.d-b.d);for(let i=0;i<Math.min(_m924?3:2,c.length);i++)app.push(c[i].q);}
     const advB=advDi(bx,l);
-    let marc6=null;if(_EG&&eroeAttivo&&g[HERO]&&attivo(g[HERO])){const H=g[HERO];let bd=1e9;for(const q of g){if(!attivo(q)||q.gk||q.team===H.team||(ins&&q.i===ins.i))continue;if(q.rl!=="DF"&&q.rl!=="MF")continue;const dd=hyp(q.x,q.y,H.x,H.y);if(dd<bd){bd=dd;marc6=q;}}}
-    for(const p of g){if(!attivo(p))continue;
+    let marc6=null;if(_EG&&eroeAttivo&&g[HERO]&&_VA[HERO]){const H=g[HERO];let bd=1e9;for(const q of g){if(!_VA[q.i]||q.gk||q.team===H.team||(ins&&q.i===ins.i))continue;if(q.rl!=="DF"&&q.rl!=="MF")continue;const dd=hyp(q.x,q.y,H.x,H.y);if(dd<bd){bd=dd;marc6=q;}}}
+    for(const p of g){if(!_VA[p.i])continue;
       if(p.i===S.poss.padrone&&st==="tenuta")continue;/* il padrone si muove solo con la conduzione */
       const sl=(!p.eroe&&p.rl==="AT"&&p.team===g[HERO].team&&_largo423()&&(slotDi(p).y-50)*_lato423()>=20)?SLOT_EROE:slotDi(p);/* [giro 345 PO-376] SCAMBIO DI POSIZIONE: mentre l'eroe si allarga, l'ala di quel lato taglia dentro al suo posto. Misurato senza scambio: gol della squadra -5,1 % su 1.000 partite (al centro non restava nessuno) */let tx,ty,v=4.5;
       const inPoss=(p.team===l)&&(st==="tenuta"||st==="volo"||st==="kickoff");
@@ -1561,7 +1578,7 @@ function creaMotorePossesso(cfg){const _W14=_interruttori1336(cfg);/* [giro 1336
         if(!(_W14.__CPM_NO945)&&st==="volo"&&S.poss.tipo==="cross"
                 &&p.team!==l&&!p.gk&&S.poss.a&&advDi(S.poss.a.x,p.team)<=30){
           const _bx=S.poss.a.x,_by=S.poss.a.y;
-          let _rango=0;for(const q of g){if(q.team!==p.team||q.gk||!attivo(q)||q.i===p.i)continue;
+          let _rango=0;for(const q of g){if(q.team!==p.team||q.gk||!_VA[q.i]||q.i===p.i)continue;
             if(hyp(q.x,q.y,_bx,_by)<hyp(p.x,p.y,_bx,_by))_rango++;}
           if(_rango<2){const _v945=(_W14.__CPM_NO945)?4.5:Math.min(60,12/(S.dt||1));
             tx=_bx;ty=_by;v=_v945;}
@@ -1586,7 +1603,7 @@ function creaMotorePossesso(cfg){const _W14=_interruttori1336(cfg);/* [giro 1336
            di quattro a 9,15u sulla linea palla-porta, linea difensiva davanti all'area, tre attaccanti al
            limite, i compagni del battitore dietro la palla. Deterministico (k = indice mod 11). */
         else if(f.kind==="foul"&&!p.gk&&advDi(f.x,f.lato)>=62){const atk=(p.team===f.lato);const gx=xDa(100,f.lato);
-          const ddx=gx-f.x,ddy=50-f.y,dd=Math.hypot(ddx,ddy)||1,ux=ddx/dd,uy=ddy/dd;const k=p.i%11;const advF=advDi(f.x,f.lato);
+          const ddx=gx-f.x,ddy=50-f.y,dd=_ip(ddx,ddy)||1,ux=ddx/dd,uy=ddy/dd;const k=p.i%11;const advF=advDi(f.x,f.lato);
           if(atk){if(k<=2){tx=f.x-dirDi(f.lato)*(3+k*2);ty=f.y+(k-1)*6;}
             else if(k<=6){tx=xDa(Math.min(advF+10,92),f.lato);ty=30+(k-3)*13;}
             else{tx=xDa(Math.max(advF-14,45),f.lato);ty=30+(k-7)*13;}}
@@ -1604,12 +1621,12 @@ function creaMotorePossesso(cfg){const _W14=_interruttori1336(cfg);/* [giro 1336
       else if(st==="volo"&&ins&&p.i===ins.i&&S.poss.tipo!=="tiro"){tx=S.poss.a.x;ty=S.poss.a.y;v=5;}
       else if((st==="tenuta"||st==="volo")&&cop&&p.i===cop.i){const gx=xDa(6,p.team);tx=bx+(gx-bx)*0.35;ty=by+(50-by)*0.4;v=5;}
       else if(app.indexOf(p)>=0&&_rif924){const k=app.indexOf(p);const R=_rif924;/* [7.924 M1] tre uomini a sostegno invece di due, a 7-17 unita invece di 12-24, e con le GAMBE per arrivarci: 9 unita al minuto restano sotto il tetto di 12 del guardiano, con margine: a 11 il guardiano si accendeva a volte si e a volte no (14,3u), perche il passo dipende anche dal jitter e dalla sequenza dei dadi, e un guardiano che passa a seconda del seme non e un guardiano `un pallone, un padrone`, che a 22 si e acceso: il tetto e spedito, non lo si alza per far passare una modifica. */tx=R.x+d*(_m924?(7+k*5):(12+k*6));ty=R.y+(k===0?-1:1)*((_m924?7:12)+_rj()*(_m924?4:6))*(R.y>50?1:-1)*(k===0?-1:1);v=_m924?9:5;}
-      if(st==="kickoff"){const k=S.kickoff;if(p.gk){tx=sl.x;ty=50;}else{const casa=p.team===HOME;tx=casa?Math.min(sl.x,46):Math.max(sl.x,54);ty=sl.y;if(p.team===k.lato){const c=[];for(const q of g){if(!mio(q,k.lato)||q.gk)continue;c.push({q,d:hyp(q.x,q.y,50,50)});}c.sort((a,b)=>a.d-b.d);if(c[0]&&c[0].q.i===p.i){tx=50-dp*0.8;ty=50;}else if(c[1]&&c[1].q.i===p.i){tx=50-dp*3;ty=53;}}}v=8;}
+      if(st==="kickoff"){const k=S.kickoff;if(p.gk){tx=sl.x;ty=50;}else{const casa=p.team===HOME;tx=casa?Math.min(sl.x,46):Math.max(sl.x,54);ty=sl.y;if(p.team===k.lato){const c=[];for(const q of g){if(!(_VA[q.i]&&q.team===k.lato)||q.gk)continue;c.push({q,d:hyp(q.x,q.y,50,50)});}c.sort((a,b)=>a.d-b.d);if(c[0]&&c[0].q.i===p.i){tx=50-dp*0.8;ty=50;}else if(c[1]&&c[1].q.i===p.i){tx=50-dp*3;ty=53;}}}v=8;}
       if(st==="rete"){v=1.2;}
       tx=clamp(tx,2,98);ty=clamp(ty,3,97);
       if(p.gk){tx=clamp(tx,p.team===HOME?2:88,p.team===HOME?12:98);ty=clamp(ty,30,70);}
       const _dt898=S.dt||1;v*=_dt898;/* [7.898] la corsa del minuto si compie in frazioni */
-      const dx=tx-p.x,dy=ty-p.y,dd=Math.hypot(dx,dy);
+      const dx=tx-p.x,dy=ty-p.y,dd=_ip(dx,dy);
       const jx=(_rj()-0.5)*0.3*_dt898,jy=(_rj()-0.5)*0.3*_dt898;
       if(dd<=v){p.x=clamp(tx+jx,2,98);p.y=clamp(ty+jy,3,97);}
       else{p.x=clamp(p.x+dx/dd*v+jx,2,98);p.y=clamp(p.y+dy/dd*v+jy,3,97);}
@@ -1618,14 +1635,14 @@ function creaMotorePossesso(cfg){const _W14=_interruttori1336(cfg);/* [giro 1336
 /* [giro 1336 PO-1563] la separazione guarda 231 coppie a sotto-tick (22 a minuto): chi e' in campo si chiede una volta sola per
    giocatore (nessuno entra o esce durante muoviTutti) e due compagni lontani piu' di 2,3 su un asse non arrivano mai a 2,2,
    quindi si saltano senza Math.hypot. Stesse coppie spinte, stessi numeri. Rosso __CPM_NO_G1336. */
-const _vA1336=_W14.__CPM_NO_G1336?null:g.map(attivo);
-for(let a=0;a<g.length;a++){const p=g[a];if(!(_vA1336?_vA1336[a]:attivo(p))||p.gk)continue;for(let b=a+1;b<g.length;b++){const q=g[b];if(_vA1336){if(q.team!==p.team||!_vA1336[b]||q.gk)continue;const _ex=q.x-p.x,_ey=q.y-p.y;if(_ex>2.3||_ex<-2.3||_ey>2.3||_ey<-2.3)continue;}else if(!attivo(q)||q.gk||q.team!==p.team)continue;const dd=hyp(p.x,p.y,q.x,q.y);if(dd<2.2&&dd>0.001){const push=(2.2-dd)/2;const ux=(q.x-p.x)/dd,uy=(q.y-p.y)/dd;if(q.i!==S.poss.padrone){q.x=clamp(q.x+ux*push,2,98);q.y=clamp(q.y+uy*push,3,97);}if(p.i!==S.poss.padrone){p.x=clamp(p.x-ux*push,2,98);p.y=clamp(p.y-uy*push,3,97);}}}}
+const _vA1336=_W14.__CPM_NO_G1336?null:_VA;
+for(let a=0;a<g.length;a++){const p=g[a];if(!(_vA1336?_vA1336[a]:_VA[p.i])||p.gk)continue;for(let b=a+1;b<g.length;b++){const q=g[b];if(_vA1336){if(q.team!==p.team||!_vA1336[b]||q.gk)continue;const _ex=q.x-p.x,_ey=q.y-p.y;if(_ex>2.3||_ex<-2.3||_ey>2.3||_ey<-2.3)continue;}else if(!_VA[q.i]||q.gk||q.team!==p.team)continue;const dd=hyp(p.x,p.y,q.x,q.y);if(dd<2.2&&dd>0.001){const push=(2.2-dd)/2;const ux=(q.x-p.x)/dd,uy=(q.y-p.y)/dd;if(q.i!==S.poss.padrone){q.x=clamp(q.x+ux*push,2,98);q.y=clamp(q.y+uy*push,3,97);}if(p.i!==S.poss.padrone){p.x=clamp(p.x-ux*push,2,98);p.y=clamp(p.y-uy*push,3,97);}}}}
     if(padrone&&st==="tenuta"){S.palla.x=clamp(padrone.x+d*0.5,0,100);S.palla.y=padrone.y;}
   }
 
   /* [7.898 A2 v3] il portatore compie il resto del passo di conduzione deciso al primo sotto-tick del minuto */
   function avanzaCond(){const c=S.cond;if(!c)return;const P=S.poss.padrone!=null?g[S.poss.padrone]:null;if(!P||S.poss.stato!=="tenuta"){S.cond=null;return;}
-    const dx=c.tx-P.x,dy=c.ty-P.y,dl=Math.hypot(dx,dy);const st=Math.min(dl,c.v*(S.dt||1));if(dl>1e-9){P.x=clamp(P.x+dx/dl*st,3,97);P.y=clamp(P.y+dy/dl*st,4,96);}
+    const dx=c.tx-P.x,dy=c.ty-P.y,dl=_ip(dx,dy);const st=Math.min(dl,c.v*(S.dt||1));if(dl>1e-9){P.x=clamp(P.x+dx/dl*st,3,97);P.y=clamp(P.y+dy/dl*st,4,96);}
     if(st>=dl-1e-6)S.cond=null;S.palla.x=clamp(P.x+dirDi(P.team)*0.5,0,100);S.palla.y=P.y;}
 
   /* ---------- API ---------- */
@@ -1637,8 +1654,8 @@ for(let a=0;a<g.length;a++){const p=g[a];if(!(_vA1336?_vA1336[a]:attivo(p))||p.g
        12,35u qui) perche' nello stesso battito un giocatore puo' essere mosso da piu' routine (pilota generale, corse programmate,
        posizionamenti del piazzato) e i tetti erano per routine, non per uomo. Ora, chiunque l'abbia mosso, nessuno si sposta piu' di
        11,5u per battito (1/11 di minuto; il tetto scala con dt). Rosso __CPM_NO_PASSO24. */
-    const _cap24=!(_W14.__CPM_NO_PASSO24);const _p0x=_cap24?g.map(q=>q.x):null,_p0y=_cap24?g.map(q=>q.y):null;
-    const _fine=()=>{if(_cap24){const _cap=11.5*11*_dt;for(let i=0;i<g.length;i++){const q=g[i];const ex=q.x-_p0x[i],ey=q.y-_p0y[i],ed=Math.hypot(ex,ey);if(ed>_cap){q.x=_p0x[i]+ex/ed*_cap;q.y=_p0y[i]+ey/ed*_cap;}}}
+    const _cap24=!(_W14.__CPM_NO_PASSO24);const _p0x=_PX,_p0y=_PY;if(_cap24)for(let i=0;i<g.length;i++){_PX[i]=g[i].x;_PY[i]=g[i].y;}
+    const _fine=()=>{if(_cap24){const _cap=11.5*11*_dt;for(let i=0;i<g.length;i++){const q=g[i];const ex=q.x-_p0x[i],ey=q.y-_p0y[i],ed=_ip(ex,ey);if(ed>_cap){q.x=_p0x[i]+ex/ed*_cap;q.y=_p0y[i]+ey/ed*_cap;}}}
       S.fase+=_dt;if(S.fase>=1-1e-9)S.fase=0;const out=S.eventi;S.eventi=[];return out;};
     /* [7.898 A2 v3] SOTTO-TICK (fase>0): nessuna decisione, nessun contatore; solo la fisica del minuto in corso */
     if(!_dec){if(ctx.min!=null)S.min=ctx.min|0;S.arco=null;if(S.scena)return[];
@@ -2207,7 +2224,8 @@ if(typeof window!=='undefined'){try{window.__CPM_MOTORE_CREA=creaMotorePossesso;
 const _pronti1520=new Map();let _catt1520=null;const _TOK1520={giro1520:true};const _BUD1520=40;
 function simulaPartitaMotore(o){o=o||{};
   if(_catt1520){_catt1520.o=o;throw _TOK1520;}
-  if(_pronti1520.size){let k=null;try{k=JSON.stringify(o);}catch(_e){}const r=k!=null?_pronti1520.get(k):null;if(r){_pronti1520.delete(k);return r;}}
+  if(_pronti1520.size){let k=null;try{k=JSON.stringify(o);}catch(_e){}const r=k!=null?_pronti1520.get(k):null;if(r){_pronti1520.delete(k);if(typeof window!=='undefined')window.__CPM_P1520=(window.__CPM_P1520||0)+1;return r;}}
+  if(typeof window!=='undefined'&&!_catt1520)window.__CPM_I1520=(window.__CPM_I1520||0)+1;/* [giro 3620] testimoni: partite trovate pronte / giocate intere in un colpo */
   const g=_simMotoreG1520(o);let x=g.next();while(!x.done)x=g.next();return x.value;}
 function* _simMotoreG1520(o){o=o||{};
   const P=[[8,50,1],[18,12],[18,38],[18,62],[18,88],[38,25],[38,50],[38,75],[55,22],[55,78]];
@@ -2241,4 +2259,43 @@ function preparaSimula1520(fn,fine){if(!_g1520())return false;
     if(!x.done){setTimeout(passo,0);return;}
     _pronti1520.clear();_pronti1520.set(k,x.value);try{if(typeof window!=='undefined')window.__CPM_W1520={pezzi:pz,n:(window.__CPM_W1520&&window.__CPM_W1520.n||0)+1};}catch(_e){}fine();};
   setTimeout(passo,0);return true;}
+/* [giro 3621] la partita di fn() a fette per un altro generatore: cattura l'ingresso, gioca un minuto per yield, lascia il risultato in _pronti1520.
+   fn() chiamata subito dopo lo trova pronto; se qualcosa va storto si gioca intera, come prima. */
+function* aFette3621(fn){_catt1520={o:null};try{fn();}catch(_e){}const o=_catt1520&&_catt1520.o;_catt1520=null;if(!o)return;
+  const k=JSON.stringify(o),g=_simMotoreG1520(o);let x=g.next();while(!x.done){yield 0;x=g.next();}_pronti1520.set(k,x.value);}
+/* [giro 3477 · PO-3704] L'OFFERTA DI UN CLUB DELLA TUA STESSA LEGA. Alla firma le giornate passate del club nuovo si giocano tutte col motore
+   dentro il tocco «Accetta». Qui si giocano prima, mentre leggi l'offerta: una fetta da _BUD3477 ms per volta, poi si lascia respirare la
+   pagina. Il risultato entra nella memoria di legaDopoTrasferimento212: la firma trova gia' fatto cio' che e' pronto e gioca il resto. Ritorna
+   la funzione che ferma la preparazione. Rosso __CPM_NO_G3477. */
+/* [giro 3619 · PO-3846] CHI FIRMA SUBITO NON FERMA LA PAGINA. Con «Accetta» toccato prima che le giornate fossero pronte, quelle mancanti si
+   giocavano tutte dentro il tocco (4,6 s di pagina ferma a CPU x4, misurati giocando una carriera da sola). Ora attendiOfferta3619 mette in
+   attesa la firma: il tasto mostra la rotellina, le giornate si finiscono a fette piu' grandi e la firma parte appena sono pronte. Offerta chiusa
+   nel frattempo = nessuna firma. Rosso __CPM_NO_G3619; sotto cpmtest la firma resta immediata salvo __CPM_SI3619. */
+const _BUD3477=10,_BUD3619=28;let _prep3477=null;
+function attendiOfferta3619(p,club,ov,fine){
+  if(typeof window!=='undefined'&&window.__CPM_NO_G3619)return false;
+  if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&!(typeof window!=='undefined'&&window.__CPM_SI3619))return false;
+  const id=club&&(club.id||club.n);if(!_prep3477||_prep3477.id!==id){if(!preparaOfferta3477(p,club,ov))return false;}
+  _prep3477.attesa=fine;clearTimeout(_prep3477.t);_prep3477.t=setTimeout(_prep3477.passo,0);return true;}
+function preparaOfferta3477(p,club,ov){
+  if(typeof window!=='undefined'&&window.__CPM_NO_G3477)return null;
+  const _lg=c=>c&&(((ov||{})[c.id])||c.lg);if(!p||!p.club||!club||_lg(club)!==_lg(p.club))return null;
+  const L=legaDopoTrasferimento212(p,club,ov,true);const M=L.mancanti;if(!L.gioca||!M.length)return null;
+  let k=0,g=null,ch=null,vivo=true,pz=0;
+  if(_prep3477)_prep3477.ferma();
+  const P={id:club.id||club.n,attesa:null,t:0};
+  const chiudi=()=>{vivo=false;if(_prep3477===P)_prep3477=null;const f=P.attesa;P.attesa=null;if(f)f();};
+  const poi=()=>{P.t=setTimeout(passo,P.attesa?0:8);};
+  const passo=()=>{if(!vivo)return;const t0=performance.now(),bud=P.attesa?_BUD3619:_BUD3477;
+    try{
+      if(!g){if(k>=M.length){chiudi();return;}_catt1520={o:null};let preso=false;try{L.gioca(M[k]);}catch(e){if(e!==_TOK1520)throw e;preso=true;}
+        const o=_catt1520.o;_catt1520=null;if(!preso){k++;poi();return;}
+        ch=JSON.stringify(o);g=_simMotoreG1520(o);}
+      let x;do{x=g.next();}while(!x.done&&performance.now()-t0<bud);pz++;
+      if(x.done){_pronti1520.set(ch,x.value);L.gioca(M[k]);_pronti1520.delete(ch);g=null;k++;
+        if(typeof window!=='undefined')window.__CPM_W3477={giornate:k,di:M.length,pezzi:pz};}
+    }catch(_e){_catt1520=null;chiudi();return;}
+    poi();};
+  P.passo=passo;P.ferma=()=>{vivo=false;P.attesa=null;clearTimeout(P.t);if(_prep3477===P)_prep3477=null;};
+  _prep3477=P;P.t=setTimeout(passo,400);return P.ferma;}
 /* CMAV-MOTORE-END */

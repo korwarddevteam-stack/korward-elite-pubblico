@@ -16,7 +16,7 @@ const gioca = (nome, env) => new Promise((ok) => { const f = `${OUT}/rigore-191-
   const p = spawn('node', ['sonda-rigore-139.mjs'], { env: { ...process.env, CPM_NOMI: 'r187d-11', CPM_SEMI: '12', CPM_K: '1', CPM_OUT: f, ...env }, stdio: ['ignore', 'pipe', 'pipe'] });
   let log = ''; p.stdout.on('data', d => { log += d; }); p.stderr.on('data', d => { log += d; });
   p.on('close', () => { let J = null; try { J = JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) {} ok({ nome, J, log }); }); });
-const [vp, vb, rp] = await Promise.all([gioca('verde-prod', { CPM_PROD: '1' }), gioca('verde-banco', {}), gioca('rosso-prod', { CPM_PROD: '1', CPM_ROSSO191: '1' })]);
+const [vp, vb, rp] = await Promise.all([gioca('verde-prod', { CPM_PROD: '1' }), gioca('verde-banco', {}), gioca('rosso-prod', { CPM_PROD: '1', CPM_ROSSO191: '1', CPM_PROVA204: '1', CPM_PROVA1040: '1' })]);
 const riga = (r) => { const S = r.J && r.J.S; const P = (r.J && r.J.res && r.J.res[0] && r.J.res[0].pen) || [];
   return { S, pen: P.map(e => e.min + "'" + e.t + (e.eroe ? '*' : '') + (e.fermo ? '[' + e.fermo + ']' : '')).join(' '),
     scena: P.filter(e => e.t === 'piazzato_giocato').length }; };

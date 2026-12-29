@@ -1,0 +1,16 @@
+#!/usr/bin/env node
+/* [giro 3349 · PO-3576] NEL DOPPIO PASSO IL PIEDE GIRA SOPRA IL PALLONE. Partita vera a passo fisso, corpi accesi, 384x758: seme 476 quinta azione («Doppio passo e cross»), pallone a 0,72 u davanti all'eroe.
+   Per ogni piede disegnato, nel primo secondo: quanto arriva avanti (u dal corpo) MENTRE l'altro piede e' a terra (caviglia sotto 0,21 u). Prima: gambe in corsa sul posto. Rosso: __CPM_NO_G3349. ~1 min. */
+import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { spawn } from 'node:child_process';
+const LETTORE = `(()=>{window.__RV3349=[];let sc=0,pf='',t0=0;const wrap=T=>{const O=T.WebGLRenderer;T.WebGLRenderer=function(p){const r=new O(p);const R=r.render;r.render=function(s,c){const x=R.apply(this,arguments);if(r.getRenderTarget()||!c||!c.isPerspectiveCamera||!window.__CPM_PHASE||!window.__CPM_G96)return x;let ph='';try{ph=window.__CPM_PHASE()}catch(e){}if(ph!==pf){if(ph==='hl_intro')sc++;if(ph==='hl_result')t0=performance.now();pf=ph;}if(ph!=='hl_result')return x;const t=(performance.now()-t0)/1000;if(t>1.3)return x;let g;try{g=window.__CPM_G96()}catch(e){return x}if(!g||!g.hw)return x;const h=g.hw,X=h.x!=null?h.x:h[0],Z=h.z!=null?h.z:h[2]!=null?h[2]:h[1];
+let best=9,f=null;s.traverseVisible(o=>{if(!o.isSkinnedMesh||!o.skeleton)return;const q=o.userData.__gt||(o.userData.__gt=['head','foot_l','foot_r'].map(n=>o.skeleton.bones.find(b=>b.name===n)));if(q.some(b=>!b))return;const m=q.map(b=>b.matrixWorld.elements),d=Math.hypot(m[0][12]-X,m[0][14]-Z);if(d<best){best=d;f=m.slice(1).map(e=>[e[12],e[13],e[14]]);}});
+window.__RV3349.push([sc,+t.toFixed(3),X,Z,f]);return x;};return r;};T.WebGLRenderer.prototype=O.prototype;};
+const st=window.setTimeout,p=()=>{if(window.THREE&&window.THREE.WebGLRenderer&&window.THREE.SkinnedMesh)wrap(window.THREE);else st(p,5)};p();})();`;
+const gira = rosso => new Promise(fine => { const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'dp3349-'));
+  const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: 'ignore', env: { ...process.env, CPM_INIT: LETTORE, CPM_OUT: dir, CPM_SEME: '476', CPM_HL: '5', CPM_POLITICA: '7', CPM_OGNI: '0', CPM_W: '384', CPM_H: '758', CPM_TETTO: '200000', CPM_ARRAY: '__RV3349', CPM_FLAGS: rosso ? '__CPM_NO_G3349' : '' } });
+  p.on('exit', k => { let A = null; try { A = JSON.parse(fs.readFileSync(dir + '/array.json')); } catch (e) {} fs.rmSync(dir, { recursive: true, force: true }); if (k || !A || !A.length) return fine(null);
+    const u = Math.max(...A.map(r => r[0])), F = A.filter(r => r[0] === u && r[1] <= 1 && r[4]); if (F.length < 20) return fine(null);
+    const av = i => +Math.max(0, ...F.filter(r => r[4][1 - i][1] <= 0.21).map(r => r[4][i][0] - r[2])).toFixed(2); fine({ sinistro: av(0), destro: av(1), n: F.length }); }); });
+const [v, r] = await Promise.all([gira(0), gira(1)]), g = []; console.log(`verde ${JSON.stringify(v)} · rosso ${JSON.stringify(r)}`);
+if (!v || !r) g.push('non giudicato'); else { if (Math.min(v.sinistro, v.destro) < 0.5) g.push('un piede non arriva sopra il pallone'); if (Math.min(r.sinistro, r.destro) > 0.35) g.push('il rosso non separa'); }
+console.log(g.length ? '❌ doppio-piede-3349 ROSSO: ' + g.join(' · ') : '✅ doppio-piede-3349: i due piedi girano sopra il pallone, uno alla volta'); process.exit(g.length ? 1 : 0);

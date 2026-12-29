@@ -469,7 +469,14 @@ function _hlOvlCat(outKey,ok,actionLabel){
   if(reShot.test(L))return"miss";
   return"pass";
 }
+/* [giro 3556 PO-3783, rosso __CPM_NO_G3556] CHI TIENE IL PALLONE NON L'HA INTERCETTATO. «Porta palla nell'angolo» riuscita diceva «Letta alla perfezione / Intercetto netto»: le azioni
+   d'attacco col premio recovery pescavano i testi del recupero difensivo. La riconquista vera li tiene. */
+function _tiene3556(outKey,ok,lbl){return !!ok&&outKey==="recovery"&&/conserva|porta palla|esci dal raddoppio|passaggio sicuro|smarcato|supera il pressing/i.test(String(lbl||""))&&!/riconquista/i.test(String(lbl||""))&&!(typeof window!=='undefined'&&window.__CPM_NO_G3556);}
+const _TIENE_OVL3556=["Pallone al sicuro","Possesso difeso","Pallone gestito bene","Resta palla nostra"];
+const _TIENE_TX3556=["🔒 Tiene il pallone e non lo perde.","🛡️ Pallone protetto: il possesso resta nostro.","🧠 Gestisce bene: gli avversari corrono a vuoto."];
+const _PERSO_TX3556=["😖 Il difensore lo chiude: palla persa.","❌ Prova a tenerla ma viene fermato.","😬 Contrasto perso: palla agli avversari."];
 function hlOverlay(outKey,ok,actionLabel,heroFirst,seed,outKind,wood){
+  if(_tiene3556(outKey,ok,actionLabel)){const n=_TIENE_OVL3556.length;return{text:_TIENE_OVL3556[(((seed|0)%n)+n)%n],tone:"good",cat:"recovery",fam:null,icon:_OVL_CAT_ICON.recovery||"⚽"};}
   const _c70=!(typeof window!=='undefined'&&window.__CPM_NO_COND70)&&/conduc/i.test(String(actionLabel||""))&&(outKey==="recovery"||!ok)&&((typeof window!=="undefined"&&window.__CPM_NO_C70TIRO)||!/\btir[aoi]|conclu/i.test(String(actionLabel||"")));/* [7.999.160 PO-218, collaudatrice 2 «Conduci palla al piede e tira»: tiro murato raccontato «Palla persa nel dribbling», tiro fuori «Ci prova ma viene chiuso»] una conduzione che FINISCE IN TIRO si racconta da tiro. Rosso __CPM_NO_C70TIRO *//* [7.999.70 collaudo Codex 003, gi30 «Dribbling centrale e conduci» · gi123 «Giratone e conduci». Rosso __CPM_NO_COND70] azioni d'ATTACCO col premio recovery: la sovrimpressione pescava i testi del recupero difensivo («Recupero decisivo», «Riaggressione immediata») e sul fallimento quelli del tiro murato («Conclusione murata»). Una conduzione si racconta come dribbling. */
   const _fc241=!(typeof window!=='undefined'&&(window.__CPM_NO_FALLO241||window.__CPM_NO_ESITI241))&&ok&&outKey==="chance"&&outKind==="win_freekick";/* [giro 41 PO-218] il FALLO CERCATO riuscito (motore: fallo; 3D: l'eroe cade) usciva «Palla d'oro!»/«OCCASIONE CREATA!» con la riga «il compagno non riesce a concludere» (censimento esiti-241, gi150). Rosso __CPM_NO_FALLO241 */
   if(_fc241){const _pf=_MISS_OVL.foul,_i=(((seed|0)%_pf.length)+_pf.length)%_pf.length;return {text:_pf[_i],tone:"good",cat:"foul_won",fam:"foul",icon:_OVL_FAM_ICON.foul};}

@@ -9,7 +9,7 @@ const TARGET = +(process.env.CPM_SCENES || 6), BUDGET = +(process.env.CPM_BUDGET
 const DT = process.env.CPM_DT758 === '1', CPU = +(process.env.CPM_CPU || 3), NO = process.env.CPM_NO_G758 === '1';
 const srv = await startServer(); const port = srv.address().port;
 const b = await launchBrowser();
-const page = await b.newPage({ viewport: { width: 412, height: 915 } });
+const page = await b.newPage({ viewport: { width: 412, height: 915 }, deviceScaleFactor: +(process.env.CPM_DSF || 1) });
 await installCdnRoutes(page);
 const errs = []; page.on('pageerror', e => errs.push(String(e.message).slice(0, 120)));
 if (CPU > 1) { const cdp = await page.context().newCDPSession(page); await cdp.send('Emulation.setCPUThrottlingRate', { rate: CPU }); }
@@ -46,9 +46,9 @@ await raccogli(); await b.close(); srv.close();
    tranne la prima immagine della scena (`ap`: il fotogramma prima non era a schermo). Coperto = opacita' >= 0,9. */
 const sc = righe.filter(r => !r.ap && (r.rs || (/(^|\+)scena(\+|$)/.test(r.src) && r.d >= 2)));
 let scop = 0;
-for (const r of sc) { const v = r.op != null && r.op >= 0.9; if (!v) scop++; console.log(`  p${r.p} sk ${r.pk} · ${r.rs ? 'ri-taglio corpi' : 'scatto pallone '} · ${String(r.d).padStart(5)} u · nero ${r.op} · stacco da ${String(r.cut).padStart(6)} ms (dur ${r.cd}) · ${v ? 'coperto' : 'SCOPERTO'} · dt ${r.dt}`); }
+for (const r of sc) { const v = r.d < 0.5/* [giro 3305] un ri-taglio che non sposta nessuno (0 u) non ha niente da coprire: sul runner lento il nero non c'era e la prova usciva rossa su uno spostamento di 0 u */ || r.op != null && r.op >= 0.9; if (!v) scop++; console.log(`  p${r.p} sk ${r.pk} · ${r.rs ? 'ri-taglio corpi' : 'scatto pallone '} · ${String(r.d).padStart(5)} u · nero ${r.op} · stacco da ${String(r.cut).padStart(6)} ms (dur ${r.cd}) · ${v ? 'coperto' : 'SCOPERTO'} · dt ${r.dt}`); }
 if (attese.length) console.log(`attese del ri-taglio: ${attese.length} · ${attese.map(a => a.att + ' ms/' + a.r + (a.pieno ? '' : ' FORZATO')).join(' · ')}`);
 const nRs = sc.filter(r => r.rs).length, nBall = sc.length - nRs;
 console.log(`\nri-tagli dei corpi ${nRs} · scatti del pallone ${nBall} · SCOPERTI ${scop} · fotogrammi d'apertura ${righe.length} · scene ${scene} · partite ${partita}${NO ? ' · BRACCIO ROSSO' : ''}${DT ? ' · tempo di scena reale' : ''} · errori ${errs.length}`);
 if (process.env.CPM_JSON) fs.writeFileSync(process.env.CPM_JSON, JSON.stringify(righe));
-process.exit(nRs < 2 ? 2 : (scop ? 1 : 0));
+process.exit(scop ? 1 : nRs < 2 ? 2 : 0); /* [giro 3366] un salto scoperto si e' visto anche se i ri-tagli dei corpi sono meno di 2 (braccio rosso di salto-scena-1231 su GitHub: 4 scoperti, 0 ri-tagli) */

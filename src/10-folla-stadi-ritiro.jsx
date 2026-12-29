@@ -171,7 +171,7 @@ function computeCrowdContext(a){
   if(ctx==="trial")cap=2200;
   else if(a.capacity!=null)cap=isU18?Math.min(a.capacity,3000):a.capacity;
   else cap=isU18?3000:profileCapacity(prof);
-  if(ctx!=="trial"&&!isU18)cap=Math.max(cap,CROWD_CFG.minSeniorCap||9000);// pavimento piazza pro
+  if(ctx!=="trial"&&!isU18&&!(a.capacity!=null&&stadioVero3528(club)))cap=Math.max(cap,CROWD_CFG.minSeniorCap||9000);// pavimento piazza pro
   // ---- TIER (compat: base intensità + quota ospiti; il fill vero arriva dal modello multi-fattore) ----
   const koCtx=ctx==="euro_ko"||ctx==="euroMondiale_ko";
   const tier=a.isFinal?"final":a.derby?"derby":ctx==="trial"?"trial":ctx==="friendly"?"friendly"
@@ -445,11 +445,269 @@ const STADIUM_LG_TPL={
 let EVO2567=null;
 function no2567(){try{return typeof window!=="undefined"&&!!window.__CPM_NO_G2567;}catch(_e){return false;}}
 function ricordaEvo2567(p){const e=p&&p.clubEvo,c=p&&p.club;EVO2567=(e&&c&&!c.isU18&&(p.proStatus||"u18")==="pro"&&e.stadiumTier>0&&e.clubId===(c.id||c.n)&&!no2567())?{id:e.clubId,t:e.stadiumTier}:null;return EVO2567;}
+/* [giro 3528 PO-3755 — Antonio 28/12 «È corretto lo stadio?», scheda «Tutti i 31 grandi club, adesso»] LO STADIO DEI GRANDI CLUB SEGUE QUELLO VERO.
+   MISURATO: forma e capienza uscivano dall'hash dell'id. Dei 31 club sopra i 48.000 posti, 17 avevano una curva scoperta estratta a sorte e 8 una
+   capienza lontana dal vero piu' del 20%. Qui: posti, modello, angoli, copertura (full = tutti i lati, west = solo tribuna principale, none = nessuna)
+   e tinta (tinta1239). `da` = impianto condiviso: i due club ricevono la stessa identica scheda. Fonti in docs/sviluppo/RAPPORTO-giro3528.md.
+   La capienza e' la BASE: promozioni e ampliamenti del club ci si sommano sopra come prima. Primavera e Nazionali escluse. Rosso __CPM_NO_G3528. */
+const STADI_VERI_3528={
+  juve:{cap:41507,tpl:"moderno_it",corner:"closed",roof:"full",tinta:1},
+  inter:{cap:75817,tpl:"storico_it",corner:"closed",roof:"full",tinta:2,da:"meazza"},milan:{cap:75817,tpl:"storico_it",corner:"closed",roof:"full",tinta:2,da:"meazza"},
+  napoli:{cap:54732,tpl:"storico_it",corner:"closed",roof:"full",tinta:0},
+  roma:{cap:70634,tpl:"storico_it",corner:"closed",roof:"full",tinta:1,da:"olimpico"},lazio:{cap:70634,tpl:"storico_it",corner:"closed",roof:"full",tinta:1,da:"olimpico"},
+  mcy:{cap:61470,tpl:"moderno_it",corner:"closed",roof:"full",tinta:1},liv:{cap:61276,tpl:"inglese",corner:"open",roof:"full",tinta:0},
+  ars:{cap:60704,tpl:"arena",corner:"closed",roof:"full",tinta:1},che:{cap:40173,tpl:"inglese",corner:"open",roof:"full",tinta:3},
+  mun:{cap:74244,tpl:"inglese",corner:"closed",roof:"full",tinta:4},tot:{cap:62850,tpl:"tedesco",corner:"closed",roof:"full",tinta:1},
+  new:{cap:52264,tpl:"inglese",corner:"closed",roof:"full",tinta:1,bassa:"est"},whu:{cap:62500,tpl:"olandese",corner:"closed",roof:"full",tinta:1},
+  rma:{cap:83186,tpl:"arena",corner:"closed",roof:"full",tinta:4},bar:{cap:62652,tpl:"spagnolo",corner:"closed",roof:"none",tinta:2},
+  atm:{cap:70813,tpl:"arena",corner:"closed",roof:"full",tinta:1},sev:{cap:42714,tpl:"spagnolo",corner:"closed",roof:"west",tinta:2},
+  val:{cap:49430,tpl:"spagnolo",corner:"closed",roof:"west",tinta:2},
+  bay:{cap:75024,tpl:"arena",corner:"closed",roof:"full",tinta:1,sedili:1},bvb:{cap:81365,tpl:"tedesco",corner:"closed",roof:"full",tinta:4},
+  bsc:{cap:74475,tpl:"storico_it",corner:"closed",roof:"full",tinta:2,sedili:0},
+  psg:{cap:47929,tpl:"francese",corner:"closed",roof:"full",tinta:2},marse:{cap:67394,tpl:"moderno_it",corner:"closed",roof:"full",tinta:1},
+  ben:{cap:68100,tpl:"spagnolo",corner:"closed",roof:"full",tinta:1},por:{cap:50033,tpl:"moderno_it",corner:"closed",roof:"full",tinta:1},
+  spo:{cap:50095,tpl:"olandese",corner:"closed",roof:"full",tinta:0},
+  ajax:{cap:55865,tpl:"arena",corner:"closed",roof:"full",tinta:4},feye:{cap:51117,tpl:"olandese",corner:"closed",roof:"full",tinta:4},
+  gal:{cap:52280,tpl:"moderno_it",corner:"closed",roof:"full",tinta:4},fenk:{cap:50530,tpl:"olandese",corner:"closed",roof:"full",tinta:1},
+  bes:{cap:42590,tpl:"moderno_it",corner:"closed",roof:"full",tinta:0},
+  /* [giro 3528, seguito — Antonio 28/12 «lo stadio arechi di Salerno, fallo please»] quattro tribune di cemento scoperte e staccate, senza raccordi negli angoli,
+     vicine al campo (nessuna pista), due anelli con quello alto molto piu' grande. E' l'impianto del 1990, non quello dei lavori iniziati nel 2026. */
+  sal:{cap:37180,tpl:"storico_it",corner:"open",roof:"none",tinta:2,dist:0.95,altoGrande:1},
+};
+/* [giro 3528, tutti gli altri — Antonio 28/12 «riesci a fare tutti gli stadi?»] una riga per club: id · posti · modello · angoli (c chiusi, o aperti, v curvi) ·
+   tribune coperte (tutte, nessuna, oppure le iniziali: o principale, e di fronte, s e n dietro le porte) · tinta · altri campi (anelli=1|2|3, da=impianto condiviso,
+   dist=, sedili=, fac= facciata all'arrivo del pullman). Fonti e punti non confermati, club per club: docs/sviluppo/RAPPORTO-giro3528.md. Un club nuovo vuole la sua riga anche nel guardiano. */
+`
+ata 23439 inglese o tutte 1 anelli=1
+fio 43118 storico_it v o 2 anelli=1
+tor 28177 spagnolo v tutte 1
+bol 38279 mattoni v o 2 anelli=1
+udi 25132 vela c tutte 1 anelli=1
+sas 21515 quattro o oe 4
+cag 16416 comunale o o 0
+sam 33205 mattoni c tutte 2 da=ferraris
+gen 33205 mattoni c tutte 2 da=ferraris
+ver 39211 spagnolo v tutte 2
+mon2 17102 storico_it o o 2
+lec 30354 storico_it v tutte 1
+par 22352 storico_it c oe 0 dist=0.92
+cre 15191 inglese o oes 0 anelli=1
+mod 21151 comunale v oes 2
+pal 36365 storico_it v o 2 dist=0.96
+cat 14650 comunale o o 0
+spe 12037 inglese o oes 0 anelli=1
+bar2 58270 storico_it v tutte 1
+ven 12048 comunale o o 1
+pis 12508 comunale v o 2
+fro 16227 inglese o tutte 4 anelli=1
+ces 20194 storico_it c o 0 dist=0.9
+samp 16284 comunale o o 2
+cit 7623 comunale o o 0
+sdt 5539 comunale o oe 1
+cos 20987 storico_it v oe 2
+bres 19550 comunale o o 2
+lec2 13602 comunale v o 2
+avl 43205 inglese o tutte 2
+bha 32176 olandese c tutte 1
+eve 52769 tedesco c tutte 4
+lei 32262 moderno_it c tutte 1 anelli=1
+wol 31750 inglese o tutte 3
+cry 25194 quattro o tutte 0
+ful 28107 mattoni o tutte 2
+bre 17250 moderno_it c tutte 4 anelli=1
+nfo 31212 quattro o tutte 3
+bou 12357 comunale o tutte 4
+lut 12056 comunale o tutte 2
+mid 34742 inglese c tutte 1
+cov 32609 moderno_it c tutte 1 anelli=1
+swn 21088 moderno_it c tutte 1 anelli=1
+shu 32050 inglese c tutte 3
+ips 30056 quattro o tutte 4
+lee 37633 inglese c tutte 1
+bur 21990 quattro o tutte 3
+nor 27359 inglese c tutte 4
+wba 26850 inglese c tutte 1 anelli=1
+bri 26462 quattro o tutte 4
+milw 20146 inglese o tutte 4
+bla 31367 quattro o tutte 3
+pre 23404 inglese o tutte 1 anelli=1
+car 33280 moderno_it c tutte 4
+wat 22200 quattro o tutte 2
+sto 30089 inglese c tutte 3 anelli=1
+qpr 18439 inglese c tutte 3
+vill 23008 spagnolo c tutte 3 anelli=2
+rsoc 39313 moderno_it v tutte 1
+bet 60721 spagnolo c o 1
+osa 23576 inglese c tutte 3
+cel 24870 quattro o oes 1
+ath 53331 arena c tutte 1
+ray 14708 ferro v oe 2
+gir 14624 comunale v o 0
+mall 23142 moderno_it c tutte 1
+get 16500 comunale c o 2
+las 32392 storico_it v o 2
+alm 15000 comunale v o 1
+esp 37776 moderno_it c tutte 4
+dep 32660 spagnolo c tutte 1
+real2 22308 olandese c tutte 2
+lev 26354 spagnolo c tutte 4 anelli=2
+tene 22824 storico_it c oe 2
+vld 27618 spagnolo c o 2 anelli=2
+hue 9100 comunale c oe 1
+bur2 12194 comunale c tutte 4
+zgz 20071 comunale o nessuna 4
+mir 5759 comunale o oe 0
+alb 17524 comunale c o 2
+elx 31388 spagnolo c o 2
+mal 30044 spagnolo c oe 1 anelli=2
+snd 29371 inglese c tutte 3
+ovi 30500 spagnolo c tutte 1 anelli=2
+cad 20724 storico_it c o 2
+alm2 31179 storico_it c o 1
+cor2 20989 storico_it c o 1
+fer 12042 comunale v tutte 2
+rbl 47800 moderno_it c tutte 1
+b04 30210 moderno_it c tutte 1
+fra 59500 arena c tutte 1
+fre 34700 inglese c tutte 4 anelli=1
+wob 30000 moderno_it c tutte 1
+mgb 54057 olandese c tutte 4
+stu 60058 tedesco c tutte 1
+aug 30660 inglese c tutte 0 anelli=1
+mai 33305 inglese c tutte 4
+hof 30150 moderno_it c tutte 1
+kol 49698 inglese o tutte 1
+wer 42100 olandese c tutte 3
+dsc 17650 inglese o tutte 1 anelli=1
+boc 26000 inglese c tutte 2 anelli=1
+ber 22012 inglese o tutte 0 anelli=1
+hbu 57000 olandese c tutte 1
+han 49000 olandese c tutte 1
+nub 49923 spagnolo v tutte 2 anelli=2
+kar 34302 inglese c tutte 1 anelli=1
+kil 15034 comunale o tutte 4
+kaa 49327 inglese c tutte 3
+duf 54600 arena c tutte 4
+fur 16626 comunale o tutte 0
+s04 62271 arena c tutte 1
+mag 30098 moderno_it c tutte 1 anelli=1
+pad 15000 comunale c tutte 4
+ros 29000 olandese c tutte 1
+brn 23325 storico_it v tutte 2
+sar 16003 inglese o tutte 1 anelli=1
+dre 32249 moderno_it c tutte 1 anelli=1
+stp 29546 quattro o tutte 2
+osn 15741 comunale c oen 2
+arm 27332 quattro c tutte 4
+mon 16360 storico_it v tutte 2
+lyon 59186 arena c tutte 1
+nice 36178 moderno_it c tutte 1
+lille 50186 arena c tutte 1
+ren 29778 inglese c tutte 1
+len 38223 inglese o tutte 3
+str 32000 inglese c tutte 1
+nan 35322 spagnolo v tutte 1 anelli=2
+mtp 32900 storico_it c esn 1
+rei 21029 inglese c tutte 1
+tou 33150 storico_it v tutte 2
+lor 18110 quattro o tutte 4
+bre2 15220 quattro o oen 0
+cle 11980 comunale o oe 1
+hac 25181 moderno_it c tutte 3
+metz 28786 inglese o tutte 4
+gre 20068 moderno_it c tutte 1 anelli=1
+nic2 10886 comunale o o 2
+val2 24926 moderno_it c tutte 1
+pau 4031 comunale o o 0
+cae 21500 inglese c tutte 1
+lav 18607 comunale o oe 2
+ann 15660 storico_it v o 2 anelli=1
+tro 21877 quattro c tutte 1
+ami 12999 inglese c tutte 1 anelli=1
+dun 4933 comunale o tutte 4
+gui 18378 quattro o tutte 3
+rod 5955 comunale o oe 1
+aja2 12096 comunale o oe 2
+bas2 16048 quattro v oes 0
+soch 20005 inglese c tutte 1 anelli=1
+aux 17897 inglese o tutte 1
+que 12018 comunale o oe 2
+con2 6500 comunale o o 0
+bra 30286 ferro o oe 1 fac=collina
+vsc 30029 storico_it c oe 1
+rioave 5300 comunale o o 2
+bav 28263 inglese c tutte 4
+estoril 5094 comunale o o 2
+gviz 12046 comunale c tutte 1 fac=catino
+fama 5186 comunale o o 2
+morei 6150 comunale o o 2
+vize 6000 comunale o o 0
+chav 8400 comunale o o 2
+aroca 5000 comunale o o 2
+casa 7000 comunale o o 2
+scar 12500 comunale v o 2
+aves 6230 comunale o o 0
+farense 7000 comunale o o 2
+psv 35119 inglese c tutte 4
+az 19478 moderno_it c tutte 1 anelli=1
+utr 23750 inglese c tutte 4
+twe 30205 olandese c tutte 3
+vita 25000 arena c tutte 1
+gron 22550 moderno_it c tutte 4
+heer 26100 inglese c tutte 0 anelli=1
+wil 15220 comunale c tutte 4
+nec 12650 comunale v tutte 2
+her 12080 comunale c tutte 1
+gor 10000 comunale o tutte 0
+spa 11026 mattoni o tutte 2 anelli=1
+exc 4500 comunale o tutte 0
+cam 15000 moderno_it c tutte 4 anelli=1
+volen 7384 comunale o tutte 0
+emm 8600 comunale o tutte 3
+club 29042 olandese c tutte 2 da=breydel
+krc 29042 olandese c tutte 2 da=breydel
+and 21500 inglese c tutte 3
+genk 24956 moderno_it c tutte 4
+gent 20000 moderno_it c tutte 1
+std 30023 inglese c tutte 4
+usj 9400 mattoni o o 2 anelli=1
+ant 21000 quattro o tutte 3
+ohl 10000 comunale o tutte 1
+cha 14000 inglese o tutte 4
+mec 16700 inglese c tutte 3
+kor 9399 comunale o tutte 3
+stu2 14600 inglese o tutte 1 anelli=1
+wes 8035 comunale o tutte 3
+ser 8207 comunale o oe 2
+zul 12500 comunale o tutte 1
+bch 12500 comunale o oe 2
+eup 8363 comunale o tutte 1
+tra 41061 moderno_it c tutte 1
+bas 17067 inglese c tutte 3 anelli=1
+ada 30960 moderno_it c tutte 4
+siv 27817 olandese c tutte 1
+kas 13797 comunale o oes 1
+ank 20672 moderno_it c tutte 1
+ant2 29307 spagnolo v tutte 1
+kon 41135 arena c tutte 3
+kay 31856 moderno_it c tutte 1
+hat 25000 olandese c tutte 1
+riz 14879 inglese c tutte 4
+ala 9789 comunale o tutte 1
+kag 77563 storico_it v oe 1
+pen 4105 comunale o o 2
+sam2 34346 olandese c tutte 3
+`.trim().split("\n").forEach(l=>{const t=l.trim().split(/\s+/);if(t.length<6)return;const v={cap:+t[1],tpl:t[2],corner:{c:"closed",o:"open",v:"curve"}[t[3]],roof:t[4]==="tutte"?"full":t[4]==="nessuna"?"none":"partial",tinta:+t[5]};
+  if(v.roof==="partial")v.tetti=[..."oesn"].map((k,i)=>t[4].includes(k)?["ovest","est","sud","nord"][i]:0).filter(Boolean);
+  t.slice(6).forEach(x=>{const [k,w]=x.split("=");v[k]=k==="da"||k==="fac"?w:+w;});STADI_VERI_3528[t[0]]=v;});
+function stadioVero3528(club){if(!club||club.isU18||/Primavera|Provini|Nazionale/.test(club.lg||"")||(typeof window!=='undefined'&&window.__CPM_NO_G3528))return null;
+  return Object.prototype.hasOwnProperty.call(STADI_VERI_3528,club.id)?STADI_VERI_3528[club.id]:null;}
 function stadiumConfigFor(club,evo){
   evo=evo||{};
   if(EVO2567&&evo.stadiumTier==null&&club&&!club.isU18&&!/Primavera|Provini/.test(club.lg||"")&&(club.id||club.n)===EVO2567.id)evo={...evo,stadiumTier:EVO2567.t};/* [giro 2567] */
   const isU18=!!(club&&club.isU18)||!!(club&&club.lg&&/Primavera|Provini/.test(club.lg));
-  const h=Math.abs(hashStr(String((club&&(club.id||club.n))||"club")+"|stadio"));
+  const vero=stadioVero3528(club);/* [giro 3528] */
+  const h=Math.abs(hashStr(String((vero&&vero.da)||(club&&(club.id||club.n))||"club")+"|stadio"));
   const p=clamp(((club&&(club.p||club.prestige))||60)+(evo.prestigeShift||0),30,99);
   const lg=(club&&club.lg)||"";
   let tplId=isU18?"provincia":(lg==="Nazionale"?"moderno_it":(STADIUM_LG_TPL[lg]||["comunale","storico_it"])[h%((STADIUM_LG_TPL[lg]||["comunale","storico_it"]).length)]);
@@ -459,8 +717,9 @@ function stadiumConfigFor(club,evo){
   //   affluenza (a.capacity) → coerenti. p include già evo.prestigeShift (passato a profileCapacity come override).
   const _prof=clubProfile(club);
   let capacity=Math.round(profileCapacity(_prof,p)*(0.94+((h>>>3)%13)/100)/500)*500;// jitter ±6% deterministico per club
+  if(vero)capacity=vero.cap;
   if(isU18)capacity=Math.min(capacity,3000);
-  else if(lg!=="Nazionale")capacity=Math.max(capacity,9000);// pavimento PIAZZA: nessun club professionistico sotto ~9k (coerente col floor di computeCrowdContext)
+  else if(lg!=="Nazionale"&&!vero)capacity=Math.max(capacity,9000);// pavimento PIAZZA: nessun club professionistico sotto ~9k (coerente col floor di computeCrowdContext)
   if(lg==="Nazionale")capacity=Math.max(capacity,62000);
   if(evo.promoted)capacity=Math.round(capacity*1.2/500)*500;   // promozione → ampliamento
   if(evo.relegated)capacity=Math.round(capacity*0.95/500)*500; // retrocessione → settori chiusi
@@ -475,6 +734,7 @@ function stadiumConfigFor(club,evo){
     if(capacity<12000&&(STADIUM_TEMPLATES[tplId].megaCurva||STADIUM_TEMPLATES[tplId].rings>=3))tplId="comunale";
   }
   {const _k46=stadiumKind46(h,lg,capacity,p,isU18);if(_k46&&STADIUM_TEMPLATES[_k46])tplId=_k46;}/* [giro 46 PO-071 fase 3] */
+  if(vero)tplId=vero.tpl;
   const tpl=STADIUM_TEMPLATES[tplId]||STADIUM_TEMPLATES.comunale;
   const modernity=clamp((tpl.mod||0.4)+(p-60)/160+(((h>>>7)%20)-10)/100+((evo.trophiesRecent||0)>0?0.08:0),0.05,1);
   // [5.89.0 S3] ATMOSFERA per club: fattore di intensità del tifo (0.8–1.2) da hash + template "caldi"
@@ -492,6 +752,8 @@ function stadiumConfigFor(club,evo){
     fence:tpl.fence,standH:tpl.standH*_jH,dist:tpl.dist*_jD,roofTone:_roofTone,wallTone:_wallTone,megaCurva:!!tpl.megaCurva,asym:!!tpl.asym,
     screens:p>82?2:1,ledBoards:modernity>0.55,seatCol:(club&&club.c)||"#8a8a92",seatCol2:(club&&club.c2)||"#3a3a44",seatScheme:isU18?0:((h>>>27)%4),tinta1239:isU18?0:(Math.abs(hashStr(String((club&&(club.id||club.n))||'c')+'|tinta1239'))%5),/* [giro 1239 parte 3] colori dei seggiolini */
     style:(typeof getStadiumStyle==="function")?getStadiumStyle(club):0,kind:tpl.kind||null};
+  if(vero){cfg.vero=true;cfg.corner=vero.corner;cfg.roof=vero.roof;cfg.tinta1239=vero.tinta;cfg.bassa=vero.bassa||null;cfg.fac3528=vero.fac||null;if(vero.tetti){cfg.tetti3528=vero.tetti;if(tpl.tower==="tetto")cfg.tower="angolari_alte";}if(vero.anelli)cfg.rings=vero.anelli;if(vero.dist)cfg.dist=vero.dist;if(vero.altoGrande)cfg.altoGrande=1;if(vero.sedili!=null)cfg.seatScheme=vero.sedili;
+    if(vero.da){cfg.style=getStadiumStyle({id:vero.da,n:vero.da});cfg.seatScheme=0;}/* impianto condiviso: niente che dipenda da quale dei due club ospita */}
   return (club&&club.stadium)?{...cfg,...club.stadium}:cfg;
 }
 if(typeof window!=='undefined')window.stadiumConfigFor=stadiumConfigFor;// esposto per i test analitici

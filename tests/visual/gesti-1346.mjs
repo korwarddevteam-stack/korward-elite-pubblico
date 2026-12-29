@@ -2,7 +2,8 @@
    Scena montata da sola (zfight-scene-1241), corpi accesi, 412 px, dopo 14 s si leggono per 8 s le rotazioni locali di braccia, schiena,
    testa e cosce di ogni corpo in quadro. Coppia «gemella» = nei fotogrammi in cui si muovono entrambi (>1,5 gradi da un fotogramma all'altro,
    almeno 8) la differenza media e' sotto 3 gradi. Uso: node gesti-1346.mjs scena1,scena2. Giudice: CPM_MAX=n (rosso se piu' di n coppie in
-   una scena) o CPM_MIN=n (braccio rosso: rosso se meno di n), CPM_FLAGS per gli interruttori. Misurato negli autografi: 5 prima, 0 dopo. */
+   una scena) o CPM_MIN=n (braccio rosso: rosso se meno di n), CPM_FLAGS per gli interruttori. Misurato negli autografi: 5 prima, 0 dopo.
+   [giro 3285] braccio rosso __CPM_NO_G3285B (tre tifosi con la stessa clip senza sfasamento): una coppia; il vecchio __CPM_NO_G1346 non ne fa piu'. */
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
 import { SCENE } from './zfight-scene-1241.mjs';
 const nomi = (process.argv[2] || Object.keys(SCENE).filter(k => k !== 'intro').join(',')).split(',');
@@ -11,7 +12,7 @@ const TOT = [];
 const OSSA = ['upperarm_l', 'upperarm_r', 'lowerarm_l', 'lowerarm_r', 'spine_02', 'head', 'thigh_l', 'thigh_r'];
 for (const nm of nomi) { const sc = SCENE[nm]; if (!sc) continue;
   const ctx = await b.newContext({ viewport: { width: 412, height: sc[2] || 915 } }); const page = await ctx.newPage(); await installCdnRoutes(page);
-  await page.addInitScript(([OS, f]) => { window.__CPM_GLB = true; Object.assign(window, f); window.__S = { on: false, f: [] };
+  await page.addInitScript(([OS, f]) => { window.__CPM_GLB = true; window.__CPM_TETTO1050 = 90000; window.__CPM_NO_TESTE496 = 1; Object.assign(window, f); window.__S = { on: false, f: [] };
     const ag = () => { if (!window.THREE || !THREE.WebGLRenderer || THREE.WebGLRenderer.__s) return false; const O = THREE.WebGLRenderer; const N = function (o) { const r = new O(o); const R = r.render.bind(r); const v = new THREE.Vector3();
       r.render = function (s, c) { const out = R(s, c); try { if (window.__S.on && s && s.isScene) { const fr = []; const vis = new Set(); s.traverse(o => { if (!o.isSkinnedMesh || vis.has(o.skeleton)) return; vis.add(o.skeleton); for (let p = o; p; p = p.parent) if (!p.visible) return; const B = {}; for (const bn of o.skeleton.bones) B[bn.name] = bn; if (!B.upperarm_l) return;
         B.pelvis && B.pelvis.getWorldPosition(v); const pr = v.clone().project(c); if (Math.abs(pr.x) > 1 || Math.abs(pr.y) > 1 || pr.z > 1) return;
@@ -21,7 +22,9 @@ for (const nm of nomi) { const sc = SCENE[nm]; if (!sc) continue;
   await page.goto(url, { waitUntil: 'load' }); await page.waitForFunction(() => !!document.getElementById('root').children.length); await sleep(800);
   await page.evaluate(([comp, pj]) => { document.getElementById('root').style.display = 'none'; const CLUB = { id: 'prova1029', n: 'Atletico Valdora', a: 'ATV', c: '#8a1c2b', c2: '#f2d14b', p: 70, lg: 'ita', nat: '🇮🇹' };
     const P = JSON.parse(pj.replace(/"CLUB"/g, JSON.stringify(CLUB))); const el = document.createElement('div'); el.style.cssText = 'position:fixed;inset:0'; document.body.appendChild(el); ReactDOM.createRoot(el).render(React.createElement(eval(comp), P)); }, [sc[0], JSON.stringify(sc[1], (k, v) => (v && v.id === 'prova1029') ? 'CLUB' : v)]);
-  await sleep(14000); await page.evaluate(() => { window.__S.on = true; }); await sleep(8000);
+  /* [giro 3285] agli autografi si legge la FOTO: dopo 14 s fissi la scena era ancora a meta' fra firma e foto e restavano 3 corpi su 9, col braccio rosso cieco */
+  if (nm === 'autografi') { await page.waitForFunction(() => { const a = window.__CPM_AUT883, v = window.__CPM_VELO1029; return a && a.pronta && a.fase === 'foto' && v && v.rivelate >= v.velate; }, null, { timeout: 60000 }).catch(() => {}); await sleep(800); } else await sleep(14000);
+  await page.evaluate(() => { window.__S.on = true; }); await sleep(8000);
   const F = await page.evaluate(() => window.__S.f); const CHI = await page.evaluate(() => window.__S.chi || {}); await ctx.close();
   // per coppia: differenza angolare media sulle ossa, e quanto si muovono (escursione) — copie = movimento > 10° e differenza < 3°
   const ser = new Map(); for (const fr of F) for (const [id, q] of fr) { if (!ser.has(id)) ser.set(id, []); ser.get(id).push(q); }

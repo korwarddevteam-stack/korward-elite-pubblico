@@ -4,24 +4,24 @@
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
-export async function corsa({ vp = [384, 758], testo = null, rosso = false, foto = null, fine = 90, filo = '1', vel = 1, tetto = 420000 } = {}) {
+export async function corsa({ vp = [384, 758], testo = null, scala = 0/* % del testo del telefono */, rosso = false, no3192 = false, foto = null, fine = 90, filo = '1', vel = 1, tetto = 420000 } = {}) {
   const j = JSON.parse(fs.readFileSync(new URL('./fixtures/save-1540-partita-chiave.json', import.meta.url)));
   const base = j['cpm-v3'] ? JSON.parse(j['cpm-v3']) : j.player ? j : { phase: 'career', player: j }; base.player.coachPactSeason = base.player.season; base.player.tutorialDone = true;
   const srv = await startServer(), port = srv.address().port, b = await launchBrowser(), errori = [];
   try {
     const page = await b.newPage({ viewport: { width: vp[0], height: vp[1] }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
     await installCdnRoutes(page); page.on('pageerror', e => errori.push(String(e.message).slice(0, 160)));
-    await page.addInitScript(([s, r, t, v]) => { window.__CPM_GLB = false; window.__CPM_G2794 = 1; window.__CPM_REC = true; if (r) window.__CPM_NO_G3190 = true;
+    await page.addInitScript(([s, r, t, v, sc, n92]) => { window.__CPM_GLB = false; window.__CPM_G2794 = 1; window.__CPM_REC = true; if (r) window.__CPM_NO_G3190 = true; if (n92) window.__CPM_NO_G3192 = true; if (sc) { const st = document.createElement('style'); st.textContent = `html{-webkit-text-size-adjust:${sc}%!important;text-size-adjust:${sc}%!important}`; const met = () => { if (document.head) document.head.appendChild(st); else requestAnimationFrame(met); }; met(); }
       try { localStorage.setItem('cpm-v3', JSON.stringify(s)); if (t) localStorage.setItem('cpm-testo-grande', String(t)); localStorage.setItem('cpm-match-speed', String(v)); } catch (_e) {}
       const R = window.__R3190 = { q: 0, ev: [], ini: null, ms: 0, testi: [], sopra: 0, fuori: 0 }; let P = null, u = 0; const W = window.requestAnimationFrame.bind(window);
       const giro = n => { W(giro); try { const f = window.__CPM_PHASE && window.__CPM_PHASE(), v2 = document.querySelector('[data-cpm="vista2d"]'); const att = f === 'hl_intro' && document.querySelector('[data-cpm="com661"]') && document.querySelector('[data-cpm="campo2d"]');/* il campo resta in vista mentre la scena 3D si prepara (giro 2986) */ if ((f !== 'playing' && !att) || !v2) { P = null; u = 0; return; }
         const o = {}, H = innerHeight; for (const e of document.querySelectorAll('[data-cpm]')) { const k = e.getAttribute('data-cpm'); if (o[k]) continue; const c = e.getBoundingClientRect(); if (c.height < 2 || c.width < 2 || c.bottom < 0 || c.top > H) continue; const s = getComputedStyle(e); if (s.visibility === 'hidden' || s.display === 'none') continue; o[k] = [Math.round(c.top), Math.round(c.bottom), Math.round(c.left), Math.round(c.right)]; }
         const cv = v2.querySelector('canvas'); if (cv) { const c = cv.getBoundingClientRect(), z = window.__CPM_CAMPO19 || {}; o['#tela'] = [Math.round(c.top), Math.round(c.bottom), 0, 0]; o['#porta'] = [z.porta | 0, z.b12 | 0, 0, 0]; }
-        R.q++; if (att) R.att = (R.att | 0) + 1; R.tetto = window.__CPM_T3190; if (u) R.ms += n - u; u = n; const m = window.__CPM_CLOCK ? window.__CPM_CLOCK() | 0 : 0; if (!R.ini) R.ini = o;
+        R.q++; for (const k of ['striscia', 'striscia918', 'linguette918', 'val1373', 'voto-barra', 'testa3190', 'voce23', 'com661', 'campo2d']) if (o[k]) (R.dove = R.dove || {})[k + ' ' + o[k].join()] = 1; if (att) R.att = (R.att | 0) + 1; R.tetto = window.__CPM_T3190; if (u) R.ms += n - u; u = n; const m = window.__CPM_CLOCK ? window.__CPM_CLOCK() | 0 : 0; if (!R.ini) R.ini = o;
         const tx = document.querySelector('[data-cpm="com661-testo"]'); const T = tx ? tx.innerText : ''; if (T && R.testi[R.testi.length - 1] !== T) R.testi.push(T);
         { const c = o.com661, t = o['com661-testo'], q = o.campo2d; if (c && q && c[0] < q[1] - 1) R.sopra++; if (c && t && t[1] > c[1] + 1) R.fuori++; }
         if (P) { for (const k of new Set([...Object.keys(P), ...Object.keys(o)])) { const a = P[k], c = o[k]; if (!a || !c) R.ev.push({ m, t: Math.round(n), k, c: a ? 'via' : 'nasce', r: a || c }); else if (Math.abs(a[0] - c[0]) > 1 || Math.abs(a[1] - c[1]) > 1 || Math.abs(a[2] - c[2]) > 1 && /voto-barra/.test(k)) R.ev.push({ m, t: Math.round(n), k, c: 'muove', d: [c[0] - a[0], c[1] - a[1]], r: c }); } }
-        P = o; } catch (e) { R.err = String(e.message); } }; W(giro); }, [base, rosso, testo, vel]);
+        P = o; } catch (e) { R.err = String(e.message); } }; W(giro); }, [base, rosso, testo, vel, scala, no3192]);
     const premi = r => page.evaluate(r => { const x = [...document.querySelectorAll('button')].find(q => q.offsetParent && !q.disabled && new RegExp(r, 'i').test((q.innerText || '').trim())); if (x) x.click(); return !!x; }, r);
     await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1&filo=${filo}`, { waitUntil: 'load', timeout: 120000 });
     for (let k = 0; k < 60; k++) { if (await page.evaluate(() => !!document.querySelector('[data-cpm="prepartita23"]'))) break; await premi('^Continua') || await premi('^(Chiudi|Annulla|Salta|Rimanda a dopo|Avanti)') || await page.evaluate(() => { const x = document.querySelector('[data-cpm="gioca2794"]'); if (x) x.click(); }); await sleep(600); }

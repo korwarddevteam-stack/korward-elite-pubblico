@@ -12,7 +12,7 @@
       (__CPM_GKAT119, solo ?cpmtest=1) a 10 u dal suo punto e, appena lui e' IN CORSA (oltre 4 u/s, a piu' di 2 u dal punto), lo
       riporta sul suo punto (97; 47), tenuto fisso: e' l'inversione del bersaglio a corpo lanciato, la stessa che il banco produce da
       solo a tratti. Da fermo il difetto non nasce (misurato: 0 su 3 anche col rosso). Nei 2,5 s di scena dopo l'inversione:
-        ✗ «giro largo»  si scosta piu' di 1 u di lato dalla retta verso il suo punto (misurato: verde 0,01-0,04 u, rosso 3,9-4,4 u);
+        ✗ «giro largo»  si scosta piu' di 1 u di lato dalla retta verso il suo punto (retta dalla fine della frenata, giro 3433);
         ✗ «in porta»    oltre la linea di porta (x > 48,6);
         ✗ «non torna»   alla fine a piu' di 1 u dal suo punto, o ancora in movimento a piu' di 1 u/s (misurato: verde 0,08-0,41 u
                         fermo; rosso 3,3-4,6 u a 6-7 u/s). La frenata dopo l'inversione (1,5-1,7 u ancora in avanti) si stampa e non
@@ -32,17 +32,18 @@ import { startServer, launchBrowser, installCdnRoutes, openMatch, sleep } from '
 const SCENE = (process.env.CPM_SCENE || '86:0:wide:p,86:0:wide:p,86:0:wide:p,86:0:wide,86:0:wide,86:0:post,62:1:wide').split(',').map(s => { const [gi, ai, k, p] = s.split(':'); return { gi: +gi, ai: +ai, k: k || 'wide', p: p === 'p' }; });
 const PUNTO = { x: 97, y: 47 }; /* il punto del portiere in gi86 (misurato: 97; 45,6-47,6), coordinate di gioco */
 const FUORI = { x: 87, y: 41 }; /* bersaglio provocato, coordinate di gioco: ~5 u dal punto del portiere (97; 46-47) */
+const PALI = 3.4; /* [giro 3434 PO-3661] al calcio il punto dove il portiere sta andando resta fra i pali (misurato: verde 2,9, rosso __CPM_NO_G3434 5,8) */
 const GIRO = 1.0, LINEA = 48.6, CORSA = 2.0;
 const srv = await startServer(), port = srv.address().port, b = await launchBrowser();
 
-async function tiro(sc, rosso) {
+async function tiro(sc, rosso, spento) {
   const page = await b.newPage({ viewport: { width: 412, height: 915 } }); await installCdnRoutes(page);
   /* [giro 2032 PO-2259] DUE CAUSE DEL ROSSO CHE NON SONO NEL GIOCO. 1) Tiri spontanei: senza lo stacco di scena (spento sotto ?cpmtest=1) l'arco si arma a tratti
      subito dopo la scelta, senza costruzione, e il portiere e' ancora in viaggio: 4,5-4,9 u/s al calcio. Come nel gioco (stacco attivo): 30 tiri su 30 fermo
      (massimo 1,01 u/s). Ora i tiri girano SEMPRE con lo stacco. 2) Rientri: il tempo per scegliere (9/12/16 s di orologio) scadeva sul banco lento prima dei 2,5 s
      di scena → «non giudicato». Qui il tempo per scegliere dura 90 s (il gioco arma il tempo RIMASTO, sempre un po' sotto i 9 s: percio' da 4 s in su): la frenata del portiere non dipende da lui. Soglie invariate. */
   if (sc.p) await page.addInitScript(() => { const st = window.setTimeout; window.setTimeout = (f, ms, ...a) => st(f, ms > 4000 && ms <= 16000 ? 90000 : ms, ...a); });
-  await page.addInitScript(r => { window.__CPM_REC = true; window.__CPM_CINE = 1; if (r[0]) window.__CPM_NO_G265 = 1; if (r[1]) window.__CPM_PRESENT = 1; if (r[2]) window.__CPM_NO_G2031 = 1; }, [rosso, !!process.env.CPM_PRESENT || !sc.p, sc.p]); /* [giro 2031] SOLO nei rientri provocati, nei due bracci: la sonda manda il portiere a x 87 e il tetto d'uscita del 2031 non ce lo lascia arrivare; correva parallelo alla porta e la stessa frenata (1,8 u) contava come scarto di lato (1,18 u). Soglie invariate; nelle altre scene il 2031 resta acceso */
+  await page.addInitScript(r => { window.__CPM_REC = true; window.__CPM_CINE = 1; if (r[0]) window.__CPM_NO_G265 = 1; if (r[1]) window.__CPM_PRESENT = 1; if (r[2]) window.__CPM_NO_G2031 = 1; for (const f of r[3].split(',')) if (f) window[f] = 1; }, [rosso, !!process.env.CPM_PRESENT || !sc.p, sc.p, spento || '']); /* [giro 2031] SOLO nei rientri provocati, nei due bracci: la sonda manda il portiere a x 87 e il tetto d'uscita del 2031 non ce lo lascia arrivare; correva parallelo alla porta e la stessa frenata (1,8 u) contava come scarto di lato (1,18 u). Soglie invariate; nelle altre scene il 2031 resta acceso */
   try {
     await openMatch(page, port); await sleep(800);
     if (!await page.evaluate(g => window.__CPM_FORCE_SIT(g, true), sc.gi)) { await page.close(); return { nonGiud: 'force fallito' }; }
@@ -61,10 +62,18 @@ async function tiro(sc, rosso) {
       { const q = R.slice(0, iF + 1).find(f => f.ph !== 'hl_choose'); if (q) return { nonGiud: `la fase di scelta non e' durata 2,5 s: ${q.ph} a ${(q.ck - R[0].ck).toFixed(2)} s` }; }
       let strada = 0, xMax = -99; for (let i = 0; i <= iF; i++) { if (i) strada += Math.hypot(R[i].gx - R[i - 1].gx, R[i].gz - R[i - 1].gz); xMax = Math.max(xMax, R[i].gx); }
       const px = PUNTO.x - 50, pz = (PUNTO.y - 50) * 0.68, d0p = Math.hypot(R[0].gx - px, R[0].gz - pz); let dPiu = 0, lat = 0;
-      for (let i = 0; i <= iF; i++) { const f = R[i]; dPiu = Math.max(dPiu, Math.hypot(f.gx - px, f.gz - pz) - d0p); lat = Math.max(lat, Math.abs((f.gx - px) * (R[0].gz - pz) - (f.gz - pz) * (R[0].gx - px)) / Math.max(0.01, d0p)); }
+      /* [giro 3433 PO-3660] la retta parte da dove finisce la frenata, non dal rilascio: la velocita' che il corpo aveva di traverso (dipende da dove parte il portiere) va smaltita come quella in avanti
+         (4,2 u/s con frenata 8,8 u/s2 = 1,0 u, misurato 1,18-1,31) e contava come giro largo. Fine frenata = primo fotogramma in cui la velocita' di traverso alla retta verso il punto e' azzerata, cambia verso
+         o il corpo punta al punto entro 25 gradi, al piu' tardi 0,8 s dopo il rilascio. Soglia invariata. */
+      let iV = 0; for (let i = 0; i <= iF; i++) { iV = i; if (R[i].ck - R[0].ck >= 0.8) break; const f = R[i], v = Math.hypot(f.vx || 0, f.vz || 0), d = Math.hypot(px - f.gx, pz - f.gz); if (v < 0.5 || ((f.vx || 0) * (px - f.gx) + (f.vz || 0) * (pz - f.gz)) / Math.max(0.01, v * d) > 0.906) break; }
+      const V0 = R[iV], dV = Math.hypot(V0.gx - px, V0.gz - pz);
+      for (let i = 0; i <= iF; i++) { const f = R[i]; dPiu = Math.max(dPiu, Math.hypot(f.gx - px, f.gz - pz) - d0p); if (i >= iV) lat = Math.max(lat, dV < 1 ? Math.max(0, Math.hypot(f.gx - px, f.gz - pz) - dV) : Math.abs((f.gx - px) * (V0.gz - pz) - (f.gz - pz) * (V0.gx - px)) / dV); }
       const retta = Math.hypot(F.gx - R[0].gx, F.gz - R[0].gz), dF = Math.hypot(F.gx - F.ex, F.gz - F.ez), vF = Math.hypot(F.vx || 0, F.vz || 0);
       if (process.env.CPM_TRACCIA) for (let i = 0; i <= iF; i += +(process.env.CPM_TRACCIA)) { const f = R[i]; console.log(`     ${(f.ck - R[0].ck).toFixed(2)} ${f.ph} corpo(${f.gx};${f.gz}) bersaglio(${f.ex};${f.ez}) commesso(${f.cx};${f.cz}) v(${f.vx};${f.vz})`); }
       return { prov: 1, v0: +Math.hypot(R[0].vx || 0, R[0].vz || 0).toFixed(2), dPiu: +dPiu.toFixed(2), lat: +lat.toFixed(2), d0: +Math.hypot(R[0].gx - F.ex, R[0].gz - F.ez).toFixed(2), strada: +strada.toFixed(2), retta: +retta.toFixed(2), rap: +(strada / Math.max(0.01, retta)).toFixed(2), xMax, dF: +dF.toFixed(2), vF: +vF.toFixed(2) }; }
+    /* [giro 3433 PO-3660] si sceglie dopo 1,2 s di SCENA nella fase di scelta, come un giocatore: scegliendo 0,1 s dopo lo stacco l'azione partiva senza costruzione e il portiere era ancora
+       in viaggio verso il suo punto (1,1 u, 2,4 u/s al calcio sul runner). */
+    for (const tw = Date.now(); Date.now() - tw < 40000;) { const d = await page.evaluate(() => { const R = (window.__CPM_GK229 || []).filter(f => f.ph === 'hl_choose'); return R.length > 1 ? R[R.length - 1].ck - R[0].ck : 0; }); if (d >= 1.2) break; await sleep(100); }
     await page.evaluate(a => window.__CPM_RESOLVE(a), sc.ai);
     /* si aspetta un EVENTO in tempo di scena: arco finito + 1 s di scena (tetto di parete 60 s) */
     const t0 = Date.now();
@@ -81,7 +90,7 @@ async function tiro(sc, rosso) {
     let dMax = 0, xMax = -99; for (let i = iB; i <= iK; i++) { const f = R[i]; dMax = Math.max(dMax, dd(f)); xMax = Math.max(xMax, f.gx); }
     const K = R[iK], vK = Math.hypot(K.vx || 0, K.vz || 0);
     if (process.env.CPM_TRACCIA) for (let i = 0; i <= iK + 2 && i < R.length; i += +(process.env.CPM_TRACCIA)) { const f = R[i]; console.log(`     ${f.ck.toFixed(2)} ${f.ph} arco${f.at} corpo(${f.gx};${f.gz}) bersaglio(${f.ex};${f.ez}) commesso(${f.cx};${f.cz}) v(${f.vx};${f.vz}) stacco${f.sn} pallone(${f.bx};${f.bz}) ${f.op || ''}`); }
-    return { dMax: +dMax.toFixed(2), xMax, xK: K.gx, zK: K.gz, vK: +vK.toFixed(2), bers: B.length, gesto: iA >= 0 ? R[iA].op : null };
+    return { opK: K.op || null, /* [giro 3651] se al calcio il gesto e' gia' partito il punto e' quello del gesto (il palo dove va il pallone, 3,54): basta che non superi il palo */ zB: K.cz, dMax: +dMax.toFixed(2), xMax, xK: K.gx, zK: K.gz, vK: +vK.toFixed(2), bers: B.length, gesto: iA >= 0 ? R[iA].op : null };
   } catch (e) { try { await page.close(); } catch (_e) {} return { nonGiud: 'errore: ' + String(e.message || e).slice(0, 100) }; }
 }
 
@@ -96,13 +105,14 @@ async function braccio(rosso) {
     const d = [];
     if (o.prov) { if (o.lat > GIRO) d.push(`giro largo (${o.lat} u di lato rispetto alla retta verso il suo punto)`); if (o.xMax > LINEA) d.push(`in porta (x ${o.xMax}, linea ${LINEA})`); if (o.dF > 1.0 || o.vF > 1.0) d.push(`non torna (dopo 2,5 s a ${o.dF} u dal suo punto, ${o.vF} u/s)`);
       console.log(`  ${d.length ? '✗' : '·'} ${id}: rilasciato a ${o.d0} u dal suo punto in corsa a ${o.v0} u/s · si allontana ancora di ${o.dPiu} u · scarto di lato ${o.lat} u · x massima ${o.xMax} · dopo 2,5 s a ${o.dF} u dal punto, ${o.vF} u/s${d.length ? ' → ' + d.join(', ') : ''}`); }
-    else { if (o.xMax > LINEA) d.push(`in porta prima del calcio (x ${o.xMax}, linea ${LINEA})`); if (o.vK > CORSA) d.push(`in corsa al calcio (${o.vK} u/s)`);
+    else { if (o.xMax > LINEA) d.push(`in porta prima del calcio (x ${o.xMax}, linea ${LINEA})`); if (o.vK > CORSA) d.push(`in corsa al calcio (${o.vK} u/s)`); if (!rosso && !(Math.abs(o.zB) <= (o.opK ? 3.66 : PALI))) d.push(`va fuori dai pali (punto a z ${o.zB}, palo a 3,66)`);
       console.log(`  ${d.length ? '✗' : '·'} ${id}: x massima ${o.xMax} · al calcio (${o.xK}; ${o.zK}) a ${o.vK} u/s · massimo dal bersaglio del suo ciclo ${o.dMax} u (non giudicato) · gesto ${o.gesto || 'nessuno'}${d.length ? ' → ' + d.join(', ') : ''}`); }
     if (d.length) { dif.push(`${id}: ${d.join(', ')}`); if (sc.p) dif.prov = (dif.prov | 0) + 1; } }
   return dif;
 }
 const SOLO = process.env.CPM_SOLO || '';
 let ok = true; const fine = [];
+if (!SOLO) { const o = await tiro({ gi: 86, ai: 0, k: 'wide' }, false, '__CPM_NO_G3434,__CPM_NO_G3651'), z = o.zB; if (Math.abs(z) > PALI) fine.push(`braccio ROSSO 3434: senza la regola il portiere va a z ${z}, fuori dai pali`); else { ok = false; fine.push(`braccio ROSSO 3434 non separa (z ${z}${o.nonGiud ? ', non giudicato: ' + o.nonGiud : ''})`); } }
 if (SOLO !== 'rosso') { const d = await braccio(false); if (d.length) { ok = false; fine.push(`braccio VERDE: ${d.length} difetti su ${SCENE.length} casi — ${d.join(' | ')}`); } else fine.push(`braccio VERDE: 0 difetti su ${SCENE.length} casi`); }
 if (SOLO !== 'verde') { const d = await braccio(true); const np = SCENE.filter(q => q.p).length; if ((d.prov | 0) < np || !np) { ok = false; fine.push(`braccio ROSSO: ${d.prov | 0} rientri provocati con un difetto su ${np} (attesi tutti): il guardiano non separa`); } else fine.push(`braccio ROSSO: ${d.prov} rientri provocati su ${np} con un difetto (${d.length} casi su ${SCENE.length} in tutto)`); }
 await b.close(); srv.close();

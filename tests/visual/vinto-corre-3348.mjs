@@ -1,0 +1,18 @@
+#!/usr/bin/env node
+/* [giro 3348 · PO-3575] VINTO IL CONTRASTO L'EROE CORRE, NON SCIVOLA. Partita vera a passo fisso, corpi accesi, 384x758: seme 476 seconda azione («Contrasto pulito» riuscito). Prima portava via il pallone a
+   3-8 u/s con le gambe ferme nella posa dell'intervento. Fra 1,1 e 1,6 s: `strada` = quanto si sposta; `falcata` = distanza massima fra i due piedi disegnati. Rosso: __CPM_NO_G3348. Due filmati insieme, ~1 min. */
+import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { spawn } from 'node:child_process';
+if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
+const LETTORE = `(()=>{window.__RV3348=[];let sc=0,era=false,t0=0;const vesti=T=>{const O=T.WebGLRenderer;T.WebGLRenderer=function(p){const r=new O(p),R=r.render;r.render=function(s,c){const x=R.apply(this,arguments);
+if(r.getRenderTarget()||!c||!c.isPerspectiveCamera||!window.__CPM_PHASE||!window.__CPM_G96)return x;const ris=window.__CPM_PHASE()==='hl_result';if(ris&&!era){sc++;t0=performance.now();}era=ris;const t=(performance.now()-t0)/1000;if(!ris||t>2.4||window.__RV3348.length>4000)return x;
+const g=window.__CPM_G96();if(!g||!g.hw)return x;const v=g.hw,H=v.x!=null?[v.x,v.z]:[v[0],v[v.length-1]];let h=0;try{const q=window.__CPM_TIMELINE().filter(o=>JSON.stringify(o).includes('ActionResolved')),j=JSON.stringify(q[q.length-1]||'');h=/"hlType":"tackle"/.test(j)&&/"ok":true/.test(j)?1:0}catch(_){}
+let best=9,p=0;s.traverseVisible(o=>{if(!o.isSkinnedMesh||!o.skeleton)return;const q=o.userData.__g3348||(o.userData.__g3348=['head','foot_l','foot_r'].map(n=>o.skeleton.bones.find(b=>b.name===n)));if(q.some(b=>!b))return;const [e,l,r]=q.map(b=>b.matrixWorld.elements),d=Math.hypot(e[12]-H[0],e[14]-H[1]);if(d<best){best=d;p=Math.hypot(l[12]-r[12],l[13]-r[13],l[14]-r[14]);}});
+window.__RV3348.push([sc,+t.toFixed(3),+H[0].toFixed(3),+H[1].toFixed(3),h,+p.toFixed(3)]);return x};return r};T.WebGLRenderer.prototype=O.prototype};const w=()=>window.THREE&&window.THREE.WebGLRenderer&&window.THREE.SkinnedMesh?vesti(window.THREE):setTimeout(w,5);w()})();`;
+const gira = rosso => new Promise(fine => { const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'vc3348-'));
+  const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: 'ignore', env: { ...process.env, CPM_INIT: LETTORE, CPM_OUT: dir, CPM_SEME: '476', CPM_HL: '2', CPM_POLITICA: 'success', CPM_OGNI: '0', CPM_W: '384', CPM_H: '758', CPM_TETTO: '200000', CPM_ARRAY: '__RV3348', CPM_FLAGS: rosso ? '__CPM_NO_G3348' : '' } });
+  p.on('exit', k => { let A = null; try { A = JSON.parse(fs.readFileSync(dir + '/array.json')); } catch (e) {} fs.rmSync(dir, { recursive: true, force: true }); if (k || !A) return fine(null);
+    const D = A.filter(r => r[4]), u = D.length ? D[D.length - 1][0] : -1, F = D.filter(r => r[0] === u && r[1] >= 1.1 && r[1] <= 1.6); if (F.length < 8) return fine(null);
+    const a = F[0], z = F[F.length - 1]; fine({ strada: +Math.hypot(z[2] - a[2], z[3] - a[3]).toFixed(2), falcata: +Math.max(...F.map(r => r[5])).toFixed(2), n: F.length }); }); });
+const [v, r] = await Promise.all([gira(0), gira(1)]), g = []; console.log(`verde ${JSON.stringify(v)} · rosso ${JSON.stringify(r)}`);
+if (!v || !r) g.push('non giudicato'); else { if (v.strada < 2 || r.strada < 2) g.push('l\'eroe non porta via il pallone'); if (v.falcata < 0.9) g.push('scivola a gambe ferme'); if (r.falcata > 0.75) g.push('il rosso non separa'); }
+console.log(g.length ? '❌ vinto-corre-3348 ROSSO: ' + g.join(' · ') : '✅ vinto-corre-3348: vinto il pallone, lo porta via correndo'); process.exit(g.length ? 1 : 0);

@@ -54,7 +54,7 @@ export function analizza(sc) {
   const gx = GLX - a.h[0], gz = 0 - a.h[1], gl = Math.hypot(gx, gz) || 1;
   o.tPiede = +(T[car[car.length - 1]] - T[car[0]]).toFixed(2); o.sp = +sp.toFixed(1); o.dxE = +dx.toFixed(1); o.dzE = +dz.toFixed(1);
   o.cosP = sp > 0.05 ? +((dx * gx + dz * gz) / (sp * gl)).toFixed(2) : null; o.x0 = +a.h[0].toFixed(1);
-  if (wl && wl.rot != null) { const want = Math.atan2(gx, gz); let e = ((wl.rot - want + Math.PI * 3) % (Math.PI * 2)) - Math.PI; o.rotErr = +Math.abs(e * 180 / Math.PI).toFixed(0); }
+  if (wl && wl.rot != null) { const want = Math.atan2(gx, gz); const e = Math.atan2(Math.sin(wl.rot - want), Math.cos(wl.rot - want)); o.rotErr = +Math.abs(e * 180 / Math.PI).toFixed(0); }
   o.verdetto = sp < 1.0 ? 'ferma' : (o.cosP >= 0.5 ? 'avanti' : 'sbagliata');
   return o;
 }
@@ -85,7 +85,9 @@ async function corsa(rossi, etichetta) {
     const ctx = await b.newContext({ viewport: { width: 412, height: 915 } }); const page = await ctx.newPage(); await installCdnRoutes(page);
     try { await page.addInitScript(INIT, [rossi]); await page.addInitScript(HOOK);
       await openMatch(page, port, { name: 'G291 ' + gi + '-' + k }); await page.evaluate(() => window.__CPM_LOAD_ALL && window.__CPM_LOAD_ALL()); await sleep(500);
-      await page.evaluate(([g]) => window.__CPM_FORCE_SIT(g, true), [gi]); await sleep(+(process.env.SETTLE || 2500));
+      await page.evaluate(([g]) => window.__CPM_FORCE_SIT(g, true), [gi]); const tS = await page.evaluate(() => window.__CPM_SCENET || 0); await sleep(+(process.env.SETTLE || 2500));
+      /* [giro 3267] sul runner lento 2,5 s veri sono pochi fotogrammi e la scelta arrivava con l'eroe ancora a 34 u dal pallone (gi127): si aspettano 2 s di scena */
+      await page.waitForFunction(t => (window.__CPM_SCENET || 0) - t > 2, tS, { timeout: 60000 });
       sc.lbl = S[gi] && S[gi].actions[k] && S[gi].actions[k].label; sc.titolo = S[gi] && (S[gi].title || S[gi].t || '').slice(0, 40);
       await page.evaluate(() => { window.__MY_DRAIN(); window.__CPM_G291W = []; });
       await page.evaluate(([kk]) => { window.__CPM_FORCE_OUTCOME = 'success'; window.__CPM_RESOLVE(kk); }, [k]);

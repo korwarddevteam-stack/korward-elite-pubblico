@@ -3,23 +3,27 @@
    Visto in partita vera (film-1700, seme 4, scena 1 «MITCHELL ti punta a centrocampo: fermalo!», «Chiusura immediata» fallita):
    l'avversario restava fermo in piedi e il pallone partiva da solo, 4-5 u oltre l'eroe in 0,4 s, con lui che partiva da fermo dietro.
    Ora il portatore spinge il pallone e gli corre dietro.
-   Misura: nell'esito, dal primo fotogramma in cui il pallone si muove a quando si ferma, distanza massima fra il pallone e il portatore
-   (l'avversario piu' vicino al pallone prima del tocco). Verde <= 2,2 u. Rosso CPM_ROSSO=1 (__CPM_NO_G2145): >= 3,5 u. ~1 minuto a braccio. */
-import { spawnSync } from 'node:child_process';
-import fs from 'node:fs';
+   [giro 3366 PO-3593] La partita vera del seme 4 usciva diversa a ogni corsa: sei duelli persi forzati a passo fisso, i due bracci insieme, un minuto.
+   Misura, dal primo fotogramma in cui il pallone si muove a quando si ferma: per quanto il pallone corre e la distanza massima fra il pallone e il portatore
+   (l'avversario piu' vicino al pallone prima del tocco). Verde, ogni scena: il pallone corre con lui almeno 1,2 s e non gli scappa oltre 2,7 u (misurati 2,2-2,6 s e 1,6-2,4 u).
+   Rosso (__CPM_NO_G2145): il pallone parte da solo e si ferma entro 0,6 s in ogni scena (misurati 0,4) e in almeno 4 su 6 oltre 3,2 u. */
+import { spawn } from 'node:child_process'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
-const ROSSO = !!process.env.CPM_ROSSO, OUT = process.env.CPM_OUT || 'out/portatore-2145' + (ROSSO ? '-rosso' : '');
-const INIT = `window.__R2145=()=>{try{const AV=window.__CPM_AV1029?window.__CPM_AV1029():[];const r=[];AV.forEach((a,i)=>{if(!a||!a.proc||a._isGk)return;const p=a.proc.position;r.push([i,+p.x.toFixed(2),+p.z.toFixed(2),a._team||'']);});return r;}catch(e){return null}};`;
-const r = spawnSync(process.execPath, ['film-1700.mjs'], { stdio: 'inherit', env: { ...process.env, CPM_OUT: OUT, CPM_SEME: '4', CPM_HL: '1', CPM_OGNI: '3', CPM_INIT: INIT, CPM_LEGGI: '__R2145,__CPM_BALL', CPM_FLAGS: ROSSO ? '__CPM_NO_G2145' : '' } });
-if (r.status !== 0 || !fs.existsSync(OUT + '/indice.json')) { console.log('❌ SONDA FALLITA'); process.exit(2); }
-const I = (JSON.parse(fs.readFileSync(OUT + '/indice.json', 'utf8')) || []).filter(f => f.ph === 'hl_result' && f.v && Array.isArray(f.v.__R2145) && f.v.__CPM_BALL);
-const B = f => [f.v.__CPM_BALL.x - 50, (f.v.__CPM_BALL.y - 50) * 0.68];
-let i0 = -1; for (let i = 1; i < I.length; i++) { const a = B(I[i - 1]), b = B(I[i]); if (Math.hypot(b[0] - a[0], b[1] - a[1]) > 0.15) { i0 = i; break; } }
-if (i0 < 0) { console.log('❌ NON GIUDICATO: il pallone non parte'); process.exit(2); }
-const b0 = B(I[i0 - 1]); const c = I[i0 - 1].v.__R2145.filter(a => a[3] === 'away').sort((p, q) => Math.hypot(p[1] - b0[0], p[2] - b0[1]) - Math.hypot(q[1] - b0[0], q[2] - b0[1]))[0];
-let max = 0, n = 0; for (let i = i0; i < I.length; i++) { const a = B(I[i - 1]), b = B(I[i]); if (Math.hypot(b[0] - a[0], b[1] - a[1]) < 0.05) break; const m = I[i].v.__R2145.find(x => x[0] === c[0]); if (!m) continue; n++; max = Math.max(max, Math.hypot(m[1] - b[0], m[2] - b[1])); }
-console.log((ROSSO ? '[rosso] ' : '[verde] ') + `portatore ${c[0]} · fotogrammi col pallone in corsa ${n} · distanza massima pallone-portatore ${max.toFixed(2)} u`);
-if (n < 5) { console.log('❌ NON GIUDICATO: troppo pochi fotogrammi'); process.exit(2); }
-if (ROSSO) { if (max >= 3.5) { console.log('✅ prova del rosso riuscita: senza la correzione il pallone scappa al portatore'); process.exit(0); } console.log('❌ PROVA DEL ROSSO FALLITA'); process.exit(2); }
-if (max > 2.2) { console.log('❌ il pallone scappa al portatore'); process.exit(2); }
-console.log('✅ sul contrasto perso il portatore corre col pallone');
+const FILA = (process.env.CPM_GI || '130,138,139,155,183,189').split(',').map(Number);
+const INIT = `window.__P45=[];(()=>{let u=-1;setInterval(()=>{try{if(window.__CPM_PHASE()!=="hl_result")return;const t=window.__CPM_SCENET||0;if(t===u)return;u=t;const B=window.__CPM_BALL();
+window.__P45.push([(window.__CPM_CURSIT()||{}).gi,t,B.x-50,(B.y-50)*0.6,(window.__CPM_AV1029()||[]).map((a,i)=>a&&a.proc&&!a._isGk&&a._team==="away"?[i,a.proc.position.x,a.proc.position.z]:0).filter(Boolean)]);}catch(e){}},8)})();`;
+const braccio = flag => new Promise(ok => { const out = fs.mkdtempSync(path.join(os.tmpdir(), 'p2145-'));
+  const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: 'ignore', env: { ...process.env, CPM_INIT: INIT, CPM_ARRAY: '__P45', CPM_SEME: '42', CPM_GI: FILA.join(','), CPM_AZ: '0', CPM_ESITO: 'fail', CPM_SEC: '3', CPM_OGNI: '0', CPM_W: '384', CPM_H: '600', CPM_DSF: '0.4', CPM_OUT: out, CPM_FLAGS: flag } });
+  p.on('exit', () => { let A = []; try { A = JSON.parse(fs.readFileSync(out + '/array.json')); } catch (e) {} fs.rmSync(out, { recursive: true, force: true }); ok(FILA.map(gi => ({ gi, ...misura(A.filter(q => q[0] === gi)) }))); }); });
+function misura(R) {
+  const passo = i => Math.hypot(R[i][2] - R[i - 1][2], R[i][3] - R[i - 1][3]); let i0 = 1; while (i0 < R.length && passo(i0) <= 0.05) i0++;
+  if (R.length < 60 || i0 >= R.length) return { corsa: null, max: null };
+  const b = R[i0 - 1], c = b[4].slice().sort((p, q) => Math.hypot(p[1] - b[2], p[2] - b[3]) - Math.hypot(q[1] - b[2], q[2] - b[3]))[0]; let max = 0, i = i0;
+  for (; i < R.length; i++) { if (passo(i) < 0.017 && i - i0 > 4) break; const m = R[i][4].find(x => x[0] === c[0]); if (m) max = Math.max(max, Math.hypot(m[1] - R[i][2], m[2] - R[i][3])); }
+  return { corsa: +(R[i - 1][1] - b[1]).toFixed(2), max: +max.toFixed(2) };
+}
+const [V, R] = await Promise.all([braccio(''), braccio('__CPM_NO_G2145')]); let ok = true;
+for (const q of V) { const p = q.corsa != null && q.corsa >= 1.2 && q.max <= 2.7; ok = ok && p; console.log(`${p ? '✅' : '❌'} verde gi${q.gi}: ${q.corsa == null ? 'non giudicata' : `pallone in corsa ${q.corsa} s · distanza massima dal portatore ${q.max} u`}`); }
+for (const q of R) console.log(`· rosso gi${q.gi}: ${q.corsa == null ? 'non giudicata' : `pallone in corsa ${q.corsa} s · distanza massima ${q.max} u`}`);
+const okR = R.every(q => q.corsa != null && q.corsa <= 0.6) && R.filter(q => q.max >= 3.2).length >= 4;
+console.log(ok && okR ? '✅ portatore-2145 VERDE: sul contrasto perso il portatore corre col pallone' : `❌ portatore-2145 ROSSO${okR ? '' : ' (il braccio rosso non separa)'}`); process.exit(ok && okR ? 0 : 1);

@@ -4,13 +4,15 @@
    era in area, e la conclusione partiva da 29-30 u dalla linea di porta. Ora il terzo uomo attacca l'area gia' sul passaggio dell'eroe,
    restando in gioco (mai oltre il penultimo avversario ne' il pallone), e la seconda consegna e' un filtrante che lo trova in corsa.
    Distanza dalla porta: col tiro (assist_shot) quella del pallone al tiro, senza (incornata vicina) quella del punto d'incontro.
-   Verde: ogni scena giudicata conclude entro 21 u (almeno 2 scene). Rosso CPM_ROSSO=1 (__CPM_NO_G1894 + __CPM_NO_G2138, che dal giro 2138 porta gia' un uomo in area su queste scene): almeno 2 scene oltre 25 u. ~5 minuti a braccio. */
-/* [giro 3169] nei due bracci il 3169 e' spento: col giro acceso chi riceve porta avanti il pallone e tira lui, la seconda consegna resta per lo scarico sulla fascia e per chi non arriva */
+   Verde: ogni scena giudicata conclude entro 21 u (almeno 2 scene). Rosso CPM_ROSSO=1 (__CPM_NO_G1894 + __CPM_NO_G2138, che dal giro 2138 porta gia' un uomo in area su queste scene): almeno 2 scene oltre 25 u. Meno di un minuto a braccio. */
+/* [giro 3680 PO-3907] si giudica il gioco com'e', col 3169 acceso. Prima qui era spento e la gi29 concludeva da 37 u: una situazione che in partita non esiste piu'. Censimento di 61 assist riusciti: la seconda consegna
+   resta in 10 azioni e il terzo uomo conclude a 9-11 u; senza le due correzioni, nelle stesse azioni, si conclude da 28-38 u.
+   Dove parte il terzo uomo dipende dalle scene giocate prima: 14 e 15 servono solo a mettere i corpi come a partita avviata (a scena fredda si conclude da 21-26 u). In 12 partite vere 23 gol su 24 partono da meno di 18 u, uno da 26,6. */
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 const ROSSO = !!process.env.CPM_ROSSO, OUT = process.env.CPM_OUT || 'out/area-1894' + (ROSSO ? '-rosso' : ''), GLX = 48.6;
-const r = spawnSync(process.execPath, ['misura-1887.mjs'], { stdio: 'inherit', env: { ...process.env, CPM_OUT: OUT, CPM_LISTA: process.env.CPM_LISTA || '28:1,29:0', CPM_ESITO: 'success', CPM_OGNI: '0', CPM_SEC: '9', CPM_ARRAY: '__CPM_G1892', CPM_FLAGS: ROSSO ? '__CPM_NO_G3169,__CPM_NO_G1894,__CPM_NO_G2138' : '__CPM_NO_G3169' } });
+const r = spawnSync(process.execPath, ['film-1700.mjs'], { stdio: 'inherit', env: { ...process.env, CPM_OUT: OUT, CPM_SEME: '7', CPM_GI: process.env.CPM_GI || '14,15,28,182,188', CPM_AZ: '1', CPM_W: '200', CPM_H: '390', CPM_ESITO: 'success', CPM_OGNI: '0', CPM_SEC: '6', CPM_ARRAY: '__CPM_G1892', CPM_FLAGS: '__CPM_CONTA2178=0,__CPM_NO_G2986=0' + (ROSSO ? ',__CPM_NO_G1894,__CPM_NO_G2138' : '') } });
 if (r.status !== 0 || !fs.existsSync(OUT + '/array.json')) { console.log('❌ SONDA FALLITA'); process.exit(2); }
 const W = JSON.parse(fs.readFileSync(OUT + '/array.json', 'utf8')) || [];
 const per = {};

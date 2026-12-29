@@ -4,7 +4,7 @@
    «Spazza via il pericolo» ma l'eroe teneva il pallone fra i piedi e l'avversario gli tornava addosso; e il pallone stava a 84 su 100, sulla
    trequarti avversaria, dove non c'e' niente da spazzare.
    A (banco, misura-1887, gi138:1 e gi31:0 riusciti, titolo forzato __CPM_OVL2142): l'eroe monta il calcio, il pallone parte al contatto
-   (fase della clip >= 0,4), vola almeno 15 u lontano dalla nostra porta (x crescente) e l'eroe dopo il calcio non lo insegue (< 3 u).
+   (fase della clip >= 0,4), vola almeno 15 u lontano dalla nostra porta (x crescente) e l'eroe dopo il calcio non lo raggiunge (alla fine almeno 8 u).
    B (partita vera, seme 227 h3): il titolo non dice «Spazza via il pericolo» con il pallone oltre la meta' campo.
    Rosso CPM_ROSSO=1 (__CPM_NO_G2142): A senza calcio e B col titolo vecchio. ~3 minuti a braccio. */
 import { spawnSync } from 'node:child_process';
@@ -21,10 +21,10 @@ for (const [nome, fr] of Object.entries(S)) {
   if (R.length < 40) { A.push({ nome, ok: false, nd: 1 }); continue; }
   /* partenza: primo fotogramma in cui il pallone si allontana dall'eroe di oltre 2 u in avanti */
   const i0 = R.findIndex(f => f.bw[0] - f.hw[0] > 2 && f.bw[1] > 0.5);
-  const x0 = i0 >= 0 ? R[Math.max(0, i0 - 1)].bw[0] : null, h0 = i0 >= 0 ? R[i0].hw : null;
+  const x0 = i0 >= 0 ? R[Math.max(0, i0 - 1)].bw[0] : null;
   const vola = i0 >= 0 ? Math.max(...R.slice(i0).map(f => f.bw[0])) - x0 : 0;
-  const segue = i0 >= 0 ? Math.max(...R.slice(i0).map(f => Math.hypot(f.hw[0] - h0[0], f.hw[1] - h0[1]))) : 0;
-  A.push({ nome, vola: +vola.toFixed(1), segue: +segue.toFixed(1), ok: i0 >= 0 && vola >= 15 && segue < 3 });
+  const u = R[R.length - 1], segue = i0 >= 0 ? Math.hypot(u.hw[0] - u.bw[0], u.hw[1] - u.bw[2]) : 0; /* [giro 3543] dopo il calcio l'eroe sale di una decina di u con la squadra: si misura che non raggiunga il pallone (distanza alla fine) */
+  A.push({ nome, vola: +vola.toFixed(1), segue: +segue.toFixed(1), ok: i0 >= 0 && vola >= 15 && segue >= 8 });
 }
 let L = []; try { L = JSON.parse(fs.readFileSync(BASE + '/a/array.json', 'utf8')) || []; } catch (e) {}
 const cont = L.filter(x => x && x.v === 1 && x.g === 'kick'), ct = cont.length ? Math.min(...cont.map(x => x.ct)) : 0;
@@ -34,7 +34,7 @@ const rb = spawnSync(process.execPath, ['film-1700.mjs'], { stdio: 'inherit', en
 if (rb.status !== 0 || !fs.existsSync(BASE + '/b/indice.json')) { console.log('❌ SONDA B FALLITA'); process.exit(2); }
 const I = (JSON.parse(fs.readFileSync(BASE + '/b/indice.json', 'utf8')) || []).filter(x => x.ph === 'hl_result' && x.v);
 const tit = I.filter(x => x.v.__T2142 === 1).length, bx = I.length ? (I[0].v.__CPM_BALL || {}).x : null;
-console.log((ROSSO ? '[rosso] ' : '[verde] ') + 'A: ' + A.map(e => e.nd ? `${e.nome} non giudicata` : `${e.nome}: pallone via di ${e.vola} u, eroe dopo il calcio ${e.segue} u ${e.ok ? 'ok' : 'NO'}`).join(' · ')
+console.log((ROSSO ? '[rosso] ' : '[verde] ') + 'A: ' + A.map(e => e.nd ? `${e.nome} non giudicata` : `${e.nome}: pallone via di ${e.vola} u, alla fine dista ${e.segue} u dall'eroe ${e.ok ? 'ok' : 'NO'}`).join(' · ')
   + ` · calcio montato ${cont.length ? 'si' : 'no'}, partenza alla fase ${ct.toFixed(2)} · B: seme 227 h3 pallone a ${bx}, titolo «Spazza via» in ${tit} fotogrammi su ${I.length}`);
 if (A.length < 2 || A.some(e => e.nd) || I.length < 10 || bx == null || bx < 50) { console.log('❌ NON GIUDICATO'); process.exit(2); }
 const okA = A.every(e => e.ok) && calcio, okB = tit === 0;

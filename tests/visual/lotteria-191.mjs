@@ -19,7 +19,7 @@ import fs from 'node:fs';
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
 const srv = await startServer(); const port = srv.address().port; const browser = await launchBrowser();
 const SCHERMI = { telefono: { width: 375, height: 812 }, pc: { width: 1280, height: 800 } };
-const SOGLIA_ANG = 15, RINCORSA = 0.28, FINE_TIRO = 1.4; /* [giro 1767] la rincorsa parte a 0,28 (era 0,55): il tratto «fermo» finisce li'; soglia dell'angolo invariata */
+const SOGLIA_ANG = 15, INIZIO = -1.13, RINCORSA = -0.85, FINE_TIRO = 1.4; /* [giro 1767] la rincorsa parte a 0,28 (era 0,55): il tratto «fermo» finisce li'; soglia dell'angolo invariata. [giro 3593] la rincorsa vera comincia a -0,85 e la scena a -1,13 (tocco sempre a 0,85): stesso tratto fermo di 0,28 s */
 const mkSave = () => ({ phase: 'career', player: { name: 'Lotteria Probe', nation: 'Italia', avatarId: 0, proStatus: 'pro', season: 4, week: 12, weekLived: true, age: 24, ovr: 80, tutorialDone: true, campDone: true, jerseyNumSeason: 4, presidentModalSeason: 4, seasonPledge: { season: 4, tone: 'equilibrato' }, drawSeen: 4, coachPactSeason: 4, bondEv: { s: 4, w: 11 }, sponsorDecl: { tier: 'tecnico', season: 4 }, matches: 8, goals: 5,
   cup: { active: true, round: 2, eliminated: false, champion: false, results: [{ round: 1, name: 'Sedicesimi', opponent: 'FC Rovigo', homeScore: 2, awayScore: 0, won: true }] },
   calendar: [{ matchday: 992, week: 12, opponentId: 'inter', opponentName: 'FC Internazionale', isHome: true, played: false, result: null, type: 'cup', competition: 'Coppa Nazionale', cupRound: 2, cupRoundName: 'Ottavi' }],
@@ -72,10 +72,10 @@ async function braccio(schermo, rossi, foto, cpu = +(process.env.CPM_CPU || 1), 
   const chiavi = [...new Set(C.map(c => c.key).filter(k => k != null && k >= 1))];
   const cambi = chiavi.map(k => { const S = C.filter(c => c.key === k && c.u != null);
     const stacco = S.some(c => c.st);
-    let fermo = S.filter(c => !c.st && c.u - c.sh >= 0 && c.u - c.sh < RINCORSA && c.ang != null); let primo = false;
+    let fermo = S.filter(c => !c.st && c.u - c.sh >= INIZIO - 0.001 && c.u - c.sh < RINCORSA && c.ang != null); let primo = false;
     /* in headless un fotogramma puo' durare 0,7 s e saltare tutta la finestra ferma (misurato, CPM_DUMP): allora si giudica il PRIMO
        fotogramma disegnato dopo il nero, prima del calcio (0,85 s) — e' quello che lo spettatore vede per primo */
-    if (!fermo.length) { const f0 = S.find(c => !c.st && c.u - c.sh >= 0 && c.u - c.sh < 0.85 && c.ang != null); if (f0) { fermo = [f0]; primo = true; } }
+    if (!fermo.length) { const f0 = S.find(c => !c.st && c.u - c.sh >= INIZIO - 0.001 && c.u - c.sh < 0.85 && c.ang != null); if (f0) { fermo = [f0]; primo = true; } }
     const tiro = S.filter(c => !c.st && c.u - c.sh < FINE_TIRO);
     const finito = S.some(c => c.u - c.sh >= FINE_TIRO);
     return { k, campioni: S.length, stacco, angMax: fermo.length ? Math.max(...fermo.map(c => c.ang)) : null, nFermo: fermo.length, primo,
@@ -97,6 +97,8 @@ if (process.env.CPM_FOTO) {
   await browser.close(); srv.close(); process.exit(0);
 }
 
+/* un braccio solo, per una verifica breve: CPM_BRACCIO="telefono:C,3593" */
+if (process.env.CPM_BRACCIO) { const [sc, r] = process.env.CPM_BRACCIO.split(':'); stampa(await braccio(sc, (r || '').split(',').filter(Boolean))); await browser.close(); srv.close(); process.exit(0); }
 const esiti = []; let ok = true;
 let vT = await braccio('telefono', []); stampa(vT);
 /* [giro 1165] primo braccio a cache fredda: sul runner del treno e' uscito CIECO (0 cambi di tiratore registrati, 0 errori) e verde alla
@@ -119,7 +121,8 @@ if (!process.env.CPM_NO_LENTO) {
 { const v = await braccio('pc', [], null, 1, 800), r = await braccio('pc', ['3133'], null, 1, 800); stampa(v); stampa(r); const a = giudica(v), z = giudica(r);
   const pa = v.errs === 0 && a.n >= 3 && a.stacco === a.n, pz = z.n >= 3 && z.stacco < z.n; ok = ok && pa && pz;
   esiti.push(`${pa ? '✅' : '❌'} verde ${v.schermo}: stacco ${a.stacco}/${a.n}`, `${pz ? '✅' : '❌'} rosso __CPM_NO_G3133: ${pz ? 'il difetto si vede' : 'rosso NON visto'} (stacco ${z.stacco}/${z.n})`); }
-for (const c of ['B', 'C', 'D']) { const r = await braccio('telefono', [c]); stampa(r); const g = giudica(r);
+/* [giro 3593] il braccio C spegne anche la rincorsa unica: da fermo il corpo lo gira lei, e senza di lei torna il difetto del giro 191. */
+for (const c of ['B', 'C', 'D']) { const r = await braccio('telefono', c === 'C' ? ['C', '3593'] : [c]); stampa(r); const g = giudica(r);
   const visto = g.n >= 3 && (c === 'B' ? g.stacco === 0 : c === 'C' ? g.sguardoOk < g.n && g.sguardoNG === 0 : g.portiereOk < g.n && g.portiereNG === 0);
   esiti.push(`${visto ? '✅' : '❌'} rosso __CPM_NO_G191${c}: ${visto ? 'il difetto si vede' : 'rosso NON visto'} (${JSON.stringify(g)})`); ok = ok && visto; }
 await browser.close(); srv.close();

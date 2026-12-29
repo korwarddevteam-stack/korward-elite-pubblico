@@ -53,6 +53,7 @@ export async function misura482(b, port, { gi, scelta, esito = 'success', rosso 
   /* [giro 503] fine della catena = EVENTO (fine dell'azione che si giudica, vedi sotto), non 70 s di parete: sotto carico la catena
      (risultato → tocco al picco → scena del tiro → scelta → gesto) ne durava di piu'. Tetto 300 s, dichiarato se scade. */
   let vuoti = 0, finita = false, cel0 = null, visto = false;
+  let nSc3654 = 0;
   while (Date.now() - t0 < 300000) { await sleep(200);
     const r = await page.evaluate(() => { const s = window.__CPM_VOLA366 && window.__CPM_VOLA366(); const g = window.__CPM_GST || {}; if (!s) return null; const e = s.corpi.find(c => c.eroe); if (!e) return null;
       const st = window.__CPM_STATE && window.__CPM_STATE(); return { fase: s.fase, sk: s.sk, hp: s.hp, lsk: s.lsk, su: e.su, r1: e.r[1], py: e.py, vy: e.vy, hd: e.hd && e.hd[1], g: e.g, gw: e.gw, cl: e.cl, at: g.at, aT: g.aT, ch: !!window.__CH482, cel: window.__CPM_CELN | 0, cut: !!(window.__CPM_CUTLIVE && window.__CPM_CUTLIVE()), fr: (window.__CPM3D && window.__CPM3D.renderer) ? window.__CPM3D.renderer.info.render.frame : null, out: st && st.outcome ? (st.outcome.key || st.outcome.k || '') : '', mani: e.mani || null, hdy: e.hd && e.hd[1] }; });
@@ -71,7 +72,9 @@ export async function misura482(b, port, { gi, scelta, esito = 'success', rosso 
       const r0 = await page.evaluate(() => { const bt = document.querySelector('[data-cpm="continua-hl-v2"]'); if (bt) bt.click(); else { const e = document.querySelector('[data-cpm="esito"]'); if (e) e.click(); }
         const s = window.__CPM_VOLA366 && window.__CPM_VOLA366(); const e = s && s.corpi && s.corpi.find(c => c.eroe); return e ? { fr: (window.__CPM3D && window.__CPM3D.renderer) ? window.__CPM3D.renderer.info.render.frame : null, fase: s.fase, sk: s.sk, lsk: s.lsk, py: e.py, su: e.su, hp: s.hp, cel: window.__CPM_CELN | 0, mani: e.mani || null, hdy: e.hd && e.hd[1] } : null; });
       if (r0) { frClic = r0.fr; r0.clic = true; r0.catena = r0.sk !== sk0; r0.t = Date.now() - t0; if (r0.catena && r0.sk != null && String(r0.fase || '').indexOf('hl_') === 0 && r0.lsk != r0.sk) { r0.catena = false; r0.nd = true; } righe.push(r0); } }
-    if (!risolto && r.catena && (r.fase === 'hl_choose' || r.fase === 'hl_move')) { risolto = true; await sleep(800); await page.evaluate(([e]) => { window.__CPM_FORCE_OUTCOME = e; window.__CPM_RESOLVE(0); }, [esito]); }
+    /* [giro 3651] dalla scelta il tempo di scena avanza di 1/60 per fotogramma: a tempo vero la corsa prima del tocco (0,3 s) durava 1-2 campioni sui tre chiesti e la prova usciva «non giudicata» */
+    /* [giro 3654 PO-3881] si sceglie dopo 4 campioni DISEGNATI della scelta (erano 1-2 e 800 ms fissi: la corsa prima del contatto restava sotto i 3 campioni chiesti) */
+    if (!risolto && r.catena && !r.nd && (r.fase === 'hl_choose' || r.fase === 'hl_move') && ++nSc3654 >= 4) { risolto = true; await page.evaluate(([e]) => { window.__CPM_DT60 = 1; window.__CPM_FORCE_OUTCOME = e; window.__CPM_RESOLVE(0); }, [esito]); }
     if (foto && !fotoFatta && r.catena && r.fase === 'hl_choose') { fotoFatta = true; await page.evaluate(() => { window.__CPM_FROZEN = true; }); await sleep(300); const cv = await page.$('canvas'); try { await (cv || page).screenshot({ path: foto, timeout: 60000 }); } catch (_e) {} await page.evaluate(() => { window.__CPM_FROZEN = false; }); }
     if (r.catena) { if (cel0 == null) cel0 = r.cel; if (r.at) visto = true;
       /* fine dell'azione = quello che il giudizio legge: fuori dagli highlight, oppure esultanza partita, oppure gesto visto e finito */

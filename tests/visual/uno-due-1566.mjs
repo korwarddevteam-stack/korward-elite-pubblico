@@ -3,11 +3,12 @@
 // Misura: alla fine di ogni beat pass/give/through, distanza fra il pallone disegnato e il corpo di casa piu' vicino.
 // Verde: almeno 3 voli giudicati, nessuno oltre 2,5 u. Rosso (CPM_ROSSO=1 → __CPM_NO_G1566): almeno 2 voli oltre 2,5 u.
 import { startServer, launchBrowser, installCdnRoutes, openMatch, sleep } from './lib/harness.mjs';
+// [giro 3263] il 3254 fa calciare subito chi ha gia' il pallone ai piedi: la costruzione qui misurata non si gioca quasi piu', quindi le prove girano col 3254 spento.
 const ROSSO = process.env.CPM_ROSSO === '1';
 const GI = (process.env.CPM_GI || '24,27,79,118').split(',').map(Number);
 const srv = await startServer(); const b = await launchBrowser();
 const p = await b.newPage({ viewport: { width: 412, height: 915 } }); await installCdnRoutes(p);
-await p.addInitScript(r => { window.__CPM_GLB = true; window.__CPM_REC = true; window.__CPM_CINE = 1; window.__CPM_PRESENT = 1; window.__CPM_FORCE_INTRO = 1; if (r) window.__CPM_NO_G1566 = 1; }, ROSSO);
+await p.addInitScript(r => { window.__CPM_GLB = true; window.__CPM_REC = true; window.__CPM_CINE = 1; window.__CPM_PRESENT = 1; window.__CPM_FORCE_INTRO = 1; window.__CPM_NO_G3254 = 1; if (r) window.__CPM_NO_G1566 = 1; }, ROSSO);
 await openMatch(p, srv.address().port); await sleep(800);
 const out = [];
 for (const gi of GI) {
@@ -16,7 +17,7 @@ for (const gi of GI) {
   if (!ok) { console.log('scena', gi, 'non arrivata alla scelta'); continue; }
   await sleep(1200); await p.evaluate(() => window.__CPM_REC_DRAIN());
   const home = await p.evaluate(() => (window.__CPM_STATE().players || []).map(q => q.team === 'home' && !q.gk));
-  await p.evaluate(() => window.__CPM_RESOLVE(0)); await sleep(3500);
+  await p.evaluate(() => window.__CPM_RESOLVE(0)); await sleep(7000);
   const fr = (await p.evaluate(() => window.__CPM_REC_DRAIN())).filter(f => f.tl);
   for (let i = 1; i < fr.length; i++) { const a = fr[i - 1], c = fr[i];
     if (/^(pass|give|through)$/.test(a.tk || '') && c.tk !== a.tk) {

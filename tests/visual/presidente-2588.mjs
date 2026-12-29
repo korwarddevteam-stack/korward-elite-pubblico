@@ -33,7 +33,7 @@ const srv = await startServer(), port = srv.address().port, browser = await laun
 async function apri(rosso) {
   const ctx = await browser.newContext({ viewport: { width: 384, height: 758 }, deviceScaleFactor: FOTO ? 2 : 1, hasTouch: true }), page = await ctx.newPage(), err = [];
   await installCdnRoutes(page); page.on('pageerror', e => err.push(String(e.message).slice(0, 160)));
-  await page.addInitScript(({ s, rosso }) => { window.__CPM_GLB = true; window.__CPM_G2588_ON = 1; window.__CPM_FIS_APERTE = 1; window.__CPM_NO_G912 = 1; if (rosso) window.__CPM_NO_G2588 = 1;
+  await page.addInitScript(({ s, rosso }) => { window.__CPM_GLB = true; window.__CPM_G2588_ON = 1; window.__CPM_FIS_APERTE = 1; window.__CPM_NO_G912 = 1; window.__CPM_SORTE3524 = false; window.__CPM_NO_G3466 = 1;/* [giro 3687] a campionato finito il gala si prepara dietro la Home (giro 3466): la sua tela in attesa finiva nel conto di F come un resto della cena *//* [giro 3526] niente intervista della settimana a sorte: si prepara di nascosto e il conto delle scene la vedeva */ if (rosso) window.__CPM_NO_G2588 = 1;
     localStorage.setItem('cpm-intro-seen', '1'); localStorage.setItem('cpm-v3', JSON.stringify({ phase: 'career', player: s })); }, { s: BASE, rosso });
   await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 90000 }); await sleep(1200);

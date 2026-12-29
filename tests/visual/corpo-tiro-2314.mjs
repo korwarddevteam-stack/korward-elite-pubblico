@@ -5,12 +5,15 @@
    ogni fotogramma: uno SCATTO e' un fotogramma in cui l'osso gira di almeno 20 gradi e piu' di 2,2 volte i fotogrammi vicini. Si contano braccia (omero,
    avambraccio) e, fuori dai gesti, gambe (coscia, polpaccio). Il testimone __CPM_G2313 dice chi si butta: fra pallone e porta, 1,5-8 u avanti.
    Soglie da 5 corse per braccio: braccia verde 0-2, rosso 6-10; gambe verde 2-5, rosso 10-14 (tetto a meta).
+   [giro 3301] Il gioco e' migliorato e i numeri sono scesi in tutti e due i bracci: gambe verde 0, rosso 4 · braccia verde 0, rosso 27. Tetto del verde
+   per le gambe da 7 a 1, rosso da 8 a 3: il controllo e' piu' severo e separa ancora.
+   [giro 3650] La gamba che riparte non scatta piu': gambe verde 0 (prima 1-2), rosso 2. Tetto del verde da 1 a 0, rosso da 3 a 2. __CPM_NO_G3650 da solo riporta i 2 scatti.
    Bracci: verde (tutto acceso) · rosso (__CPM_NO_G2313..2316, e 2268, 2268B, 2271B, 2272 del ramo dei portieri che coprono una parte degli stessi scatti). I due bracci girano insieme. CPM_GI per altre scene. */
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-const GI = process.env.CPM_GI || '9,49,72,65', ROSSO = ['2313', '2314', '2315', '2316', '2268', '2268B', '2271B', '2272'].map(n => '__CPM_NO_G' + n).join(',');
+const GI = process.env.CPM_GI || '9,49,72,65,1', ROSSO = ['2313', '2314', '2315', '2316', '2268', '2268B', '2271B', '2272'].map(n => '__CPM_NO_G' + n).join(',');
 const SONDA = `window.__OS=[];(()=>{const N=/^(upperarm_[lr]|lowerarm_[lr]|thigh_[lr]|calf_[lr])$/;let B=null,A=null;
 setInterval(()=>{try{if(!window.__CPM_PHASE||window.__CPM_PHASE()!=='hl_result'){B=null;return;}
 const a=(window.__CPM_AV1029()||[]).find(x=>x&&x.proc&&x.proc._isHero);if(!a)return;
@@ -30,6 +33,6 @@ const [v, r] = (await Promise.all([gira('verde', ''), gira('rosso', ROSSO)])).ma
 for (const [n, x] of [['verde', v], ['rosso', r]]) console.log(n, x ? `scene ${x.scene} · scatti delle braccia ${x.braccia} (massimo ${x.max} gradi) · delle gambe ${x.gambe} · difensori che si buttano a pallone passato ${x.tardi} su ${x.chi.length}` : 'nessuna misura');
 const n = GI.split(',').length, giud = v && r && v.scene >= n && r.scene >= n && v.chi.length > 0;
 const errori = []; if (!giud) errori.push('NON GIUDICATO: mancano scene'); else {
-  if (v.braccia > 2) errori.push(`verde: ${v.braccia} scatti delle braccia (massimo 2)`); if (v.gambe > 7) errori.push(`verde: ${v.gambe} scatti delle gambe (massimo 7)`); if (v.tardi) errori.push(`verde: ${v.tardi} difensori si buttano a pallone passato`);
-  if (r.braccia < 4 || r.gambe < 8) errori.push(`rosso: solo ${r.braccia} scatti delle braccia e ${r.gambe} delle gambe, il controllo non separa`); if (!r.tardi) errori.push('rosso: nessun difensore in ritardo, il controllo non separa'); }
+  if (v.braccia > 2) errori.push(`verde: ${v.braccia} scatti delle braccia (massimo 2)`); if (v.gambe > 0) errori.push(`verde: ${v.gambe} scatti delle gambe (massimo 0)`); if (v.tardi) errori.push(`verde: ${v.tardi} difensori si buttano a pallone passato`);
+  if (r.braccia < 4 || r.gambe < 2) errori.push(`rosso: solo ${r.braccia} scatti delle braccia e ${r.gambe} delle gambe, il controllo non separa`); if (!r.tardi) errori.push('rosso: nessun difensore in ritardo, il controllo non separa'); }
 console.log(errori.length ? 'ROSSO · ' + errori.join(' · ') : 'VERDE · corpo-tiro-2314'); process.exit(errori.length ? 1 : 0);

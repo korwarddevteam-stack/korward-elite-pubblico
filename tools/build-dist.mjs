@@ -105,6 +105,12 @@ fs.mkdirSync(DIST, { recursive: true });
    esterno a nome fisso lo serve il service worker dalla cache (sw.js, ramo 1070) e il browser ne tiene il codice gia' compilato.
    Il nome cambia quando cambia il contenuto: una versione nuova non puo' mai prendere il file vecchio. Solo il sito (--web): la build
    store resta una pagina sola. Rosso/ritirata: CPM_DIST_INLINE=1 (pagina unica come prima). */
+/* [giro 3448 · PO-3675] LA CARRIERA E' GIA' TRADOTTA QUANDO SI TOCCA «CONTINUA». Il browser traduce una funzione la prima volta che la chiama: CareerApp e' 1,4 MB di codice, e quella traduzione
+   cadeva dentro il tocco. Misurato (sito costruito, CPU x4, carriera di 12 stagioni, 3 coppie alternate): prima schermata 1008-1112 ms -> 820-864, compito piu' lungo 724-832 -> 566-653, e nessun
+   compito in piu' mentre si guarda il titolo. Una funzione fra parentesi si traduce subito, mentre il file si carica (di solito fuori dal filo principale). Solo il sito, solo CareerApp: tradurre tutto
+   costerebbe memoria per codice che magari non serve. Stesso nome globale, stesso codice. Rosso/ritirata: CPM_NO_G3448=1. */
+const _SUBITO3448 = process.env.CPM_NO_G3448 ? [] : ['CareerApp'];
+function _subito3448(st, t) { return st.type === 'FunctionDeclaration' && _SUBITO3448.includes(st.id.name) ? `var ${st.id.name}=(${t});` : t; }
 /* [giro 3039] divide il codice tradotto in app1 (Home) e app2 (src/12, 15, 16 meno cio' che app1 usa). null = un file solo. */
 function _spezza3039(jsxSrc, code) {
   try {
@@ -137,7 +143,7 @@ function _spezza3039(jsxSrc, code) {
       if (par && /Function/.test(par.type) && (par.id === q || (par.params || []).includes(q))) return; if (par && par.type === 'VariableDeclarator' && par.id === q) return; rep.push(q); });
       let t = code.slice(st.start, st.end); rep.sort((x, y) => y.start - x.start).forEach(q => { tagli.add(q.name); t = t.slice(0, q.start - st.start) + `__pz2("${q.name}")` + t.slice(q.end - st.start); }); return t; };
     const a = [], b = []; let fine = 0;
-    ast.forEach((st, i) => { const tra = code.slice(fine, st.start); fine = st.end; if (inA.has(i)) a.push(tra + riscrivi(st)); else b.push(tra + code.slice(st.start, st.end)); });
+    ast.forEach((st, i) => { const tra = code.slice(fine, st.start); fine = st.end; if (inA.has(i)) a.push(tra + riscrivi(st)); else b.push(tra + _subito3448(st, code.slice(st.start, st.end))); });
     a.push(code.slice(fine));
     const testa = "var __pz2=(function(){var C={};var vero=function(n){return window.__CPM_PEZZO2&&typeof window[n]==='function'?window[n]:null;};"
       + "return function(n){var v=vero(n);if(v)return v;if(C[n])return C[n];var W=function(p){var s=React.useState(0);React.useEffect(function(){if(vero(n))return;var f=function(){s[1](1);};window.addEventListener('cpm-pezzo2',f);return function(){window.removeEventListener('cpm-pezzo2',f);};},[]);"
@@ -195,7 +201,7 @@ if (WEB && !process.env.CPM_NO_G3040) {
   htmlOut = htmlOut.replace(/@font-face\{font-family:'([^']+)';([^}]*?)src:url\(data:font\/woff2;base64,([A-Za-z0-9+/=]+)\)/g, (m, fam, mid, b64) => {
     const buf = Buffer.from(b64, 'base64'); const nm = `font-${_cr3040.createHash('sha256').update(buf).digest('hex').slice(0, 12)}.woff2`;
     _esterni1070.push([nm, buf]); _pre3040.push(nm); _b3040 += buf.length;
-    return `@font-face{font-family:'${fam}';${mid}src:url(./${nm}) format('woff2')`;
+    return `@font-face{font-family:'${fam}';${mid}src:url(./${nm})${process.env.CPM_ROSSO_2996 ? " format('woff2')" : ''}`;/* [giro 2996] il sorgente ha gia' il suo format('woff2') dopo l'indirizzo: scriverne un secondo rendeva la regola non valida e il browser buttava via tutti e sette i caratteri (misurato sul sito 759-780: document.fonts vuoto, testi e «Elite» nel carattere di sistema). Rosso CPM_ROSSO_2996=1 */
   });
   if (_pre3040.length) {
     const _l3040 = _pre3040.map(x => `<link rel="preload" as="font" type="font/woff2" crossorigin href="./${x}">`).join('\n') + '\n';
@@ -273,6 +279,16 @@ if (WEB && !BABEL_BROWSER && !process.env.CPM_NO_GZ1552) {
   if (_at < 0) { console.error('FATAL [1552]: punto della pagina per l\'elenco non trovato'); process.exit(3); }
   _h = _h.slice(0, _at) + _tag + _h.slice(_at); fs.writeFileSync(_ip, _h);
   console.log(`[1552] modelli compressi: ${_gz.length} file · ${(_a / 1048576).toFixed(1)} -> ${(_b / 1048576).toFixed(1)} MB`);
+}
+
+/* [giro 3638 PO-3865] L'ELENCO DELLE IMPRONTE: impronte.json = file di assets/ -> prime 8 cifre dello sha256 del contenuto. Il service worker
+   (sw.js, porta3638) lo confronta con quello della versione di prima: dopo un aggiornamento tornano in rete solo i file cambiati. */
+if (WEB && !BABEL_BROWSER) {
+  const { createHash } = await import('node:crypto'), _im = {}, _ass = path.join(DIST, 'assets');
+  const _passa = d => { for (const f of fs.readdirSync(d).sort()) { const q = path.join(d, f); if (fs.statSync(q).isDirectory()) _passa(q); else _im[path.relative(DIST, q).split(path.sep).join('/')] = createHash('sha256').update(fs.readFileSync(q)).digest('hex').slice(0, 8); } };
+  if (fs.existsSync(_ass)) _passa(_ass);
+  fs.writeFileSync(path.join(DIST, 'impronte.json'), JSON.stringify(_im));
+  console.log(`[3638] impronte.json: ${Object.keys(_im).length} file`);
 }
 
 /* [giro 923 PO-636] AVVISO DI AGGIORNAMENTO: il sito pubblica accanto alla pagina un file minuscolo con la versione di questa build.

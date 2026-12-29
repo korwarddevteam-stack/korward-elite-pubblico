@@ -1405,6 +1405,107 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-3453 | 27/12 | giro 3226: Notte dei Premi senza blocchi | giro (treno 27/12) | FATTO — su main con la 7.999.774 (27/12) | — | — | — | — |
 | PO-3454 | 27/12 | giro 3227: colloquio col mister senza viso predefinito | giro (treno 27/12) | FATTO — su main con la 7.999.774 (27/12) | — | — | — | — |
 | PO-3462 | 27/12 | giro 3235: intervista prima della partita in sala stampa 3D | giro (treno 27/12) | FATTO — su main con la 7.999.774 (27/12) | — | — | — | — |
+| PO-3429 | 27/12 | giro 3202: contrasti piu naturali | giro (treno 27/12) | FATTO — su main con la 7.999.775 (27/12) | — | — | — | — |
+| PO-3430 | 27/12 | giro 3203: cross dell eroe in corsa | giro (treno 27/12) | FATTO — su main con la 7.999.775 (27/12) | — | — | — | — |
+| PO-3431 | 27/12 | giro 3204: dopo il passaggio l eroe continua l azione | giro (treno 27/12) | FATTO — su main con la 7.999.775 (27/12) | — | — | — | — |
+| PO-3439 | 27/12 | giro 3212: contrasto: arriva sul pallone coi passi | giro (treno 27/12) | FATTO — su main con la 7.999.775 (27/12) | — | — | — | — |
+| PO-3465 | 27/12 | giro 3238: le qualificazioni mondiali col nome giusto | giro (treno 27/12) | FATTO — su main con la 7.999.775 (27/12) | — | — | — | — |
+| PO-3466 | 27/12 | giro 3239: cartello dell intervallo non copre il gioco | giro (treno 27/12) | FATTO — su main con la 7.999.775 (27/12) | — | — | — | — |
+| PO-3440 | 27/12 | giro 3213: rigore con rincorsa vera | giro (treno 27/12) | FATTO — su main con la 7.999.776 (27/12) | — | — | — | — |
+| PO-3444 | 27/12 | giro 3217: misura dei tempi di comparsa delle scene 3D | giro (treno 27/12) | FATTO — su main con la 7.999.776 (27/12) | — | — | — | — |
+| PO-3445 | 27/12 | giro 3218: tagli provati sui tempi delle scene 3D | giro (treno 27/12) | FATTO — su main con la 7.999.776 (27/12) | — | — | — | — |
+| PO-3478 | 27/12 | giro 3251: dribbling perso, l'eroe parte subito e il pallone rubato resta basso | giro (treno 27/12) | FATTO — su main con la 7.999.776 (27/12) | — | — | — | — |
+| PO-3456 | 27/12 | giro 3229: polsino del guanto del portiere | giro (treno 27/12) | FATTO — su main con la 7.999.777 (27/12) | — | — | — | — |
+| PO-3457 | 27/12 | giro 3230: arbitro con il volto pronto all'ingresso | giro (treno 27/12) | FATTO — su main con la 7.999.777 (27/12) | — | — | — | — |
+| PO-3458 | 27/12 | giro 3231: parata con una copia sola dei capelli | giro (treno 27/12) | FATTO — su main con la 7.999.777 (27/12) | — | — | — | — |
+| PO-3463 | 27/12 | giro 3236: conferenza stampa subito leggibile | giro (treno 27/12) | FATTO — su main con la 7.999.777 (27/12) | — | — | — | — |
+| PO-3419 | 27/12 | giro 3192: partita 2D col testo grande | giro (treno 27/12) | FATTO — su main con la 7.999.777 (27/12) | — | — | — | — |
+| PO-3479 | 27/12 | giro 3252: porta nel quadro dopo il tiro perso | giro (treno 27/12) | FATTO — su main con la 7.999.777 (27/12) | — | — | — | — |
+| PO-3480 | 27/12 | giro 3253: pallone fra i piedi: tira o passa subito | giro (treno 27/12) | FATTO — su main con la 7.999.777 (27/12) | — | — | — | — |
+| PO-3481 | 27/12 | giro 3254: passaggio senza superare il pallone | giro (treno 27/12) | FATTO — su main con la 7.999.777 (27/12) | — | — | — | — |
+| PO-3441 | 27/12 | giro 3214: festa dopo il gol: mano sulla spalla, niente scambi di posto | giro (treno 27/12) | FATTO — su main con la 7.999.778 (27/12) | — | — | — | — |
+| PO-3446 | 27/12 | giro 3219: campo 2D resta finche la scena 3D si vede | giro (treno 27/12) | FATTO — su main con la 7.999.778 (27/12) | — | — | — | — |
+| PO-3482 | 27/12 | giro 3255: nessun avversario dentro l'eroe dopo il calcio | giro (treno 27/12) | FATTO — su main con la 7.999.778 (27/12) | — | — | — | — |
+| PO-3483 | 27/12 | giro 3256: fuori campo non si disegna chi non e inquadrato | giro (treno 27/12) | FATTO — su main con la 7.999.778 (27/12) | — | — | — | — |
+| PO-3488 | 27/12 | giro 3261: marcatore non addosso al pallone | giro (treno 27/12) | FATTO — su main con la 7.999.778 (27/12) | — | — | — | — |
+| PO-3489 | 27/12 | giro 3262: gamba ferma all'anca dopo il lancio | giro (treno 27/12) | FATTO — su main con la 7.999.778 (27/12) | — | — | — | — |
+| PO-3498 | 27/12 | giro 3271: dove va l'attesa del velo (rapporto) | giro (treno 27/12) | FATTO — su main con la 7.999.778 (27/12) | — | — | — | — |
+| PO-3484 | 27/12 | giro 3257: murale con i volti pronti | giro (treno 27/12) | FATTO — su main con la 7.999.779 (27/12) | — | — | — | — |
+| PO-3490 | 27/12 | giro 3263: pallone a terra nei passaggi corti | giro (treno 27/12) | FATTO — su main con la 7.999.779 (27/12) | — | — | — | — |
+| PO-3493 | 27/12 | giro 3266: festa: compagni di fianco, non davanti al viso | giro (treno 27/12) | FATTO — su main con la 7.999.779 (27/12) | — | — | — | — |
+| PO-3485 | 27/12 | giro 3258: cerimonia pronta senza fermarsi a costruire il mister | giro (treno 27/12) | FATTO — su main con la 7.999.780 (27/12) | — | — | — | — |
+| PO-3486 | 27/12 | giro 3259: slalom del ritiro senza scatti di lato | giro (treno 27/12) | FATTO — su main con la 7.999.780 (27/12) | — | — | — | — |
+| PO-3487 | 27/12 | giro 3260: secchio della festa fuori dai corpi | giro (treno 27/12) | FATTO — su main con la 7.999.780 (27/12) | — | — | — | — |
+| PO-3491 | 27/12 | giro 3264: colpo di testa in corsa: stacco vero | giro (treno 27/12) | FATTO — su main con la 7.999.780 (27/12) | — | — | — | — |
+| PO-3492 | 27/12 | giro 3265: scivolata vinta: l'eroe riparte | giro (treno 27/12) | FATTO — su main con la 7.999.780 (27/12) | — | — | — | — |
+| PO-3499 | 27/12 | giro 3272: scene 3D misurate sul percorso vero (rapporto) | giro (treno 27/12) | FATTO — su main con la 7.999.780 (27/12) | — | — | — | — |
+| PO-3500 | 27/12 | giro 3273: matrimonio con i volti degli invitati pronti | giro (treno 27/12) | FATTO — su main con la 7.999.780 (27/12) | — | — | — | — |
+| PO-3527 | 27/12 | giro 3300: niente donazione nell'app Play | giro (treno 27/12) | FATTO — su main con la 7.999.780 (27/12) | — | — | — | — |
+| PO-3470 | 27/12 | giro 3243: compagni ed ex compagni convocati: volti e stemmi | giro (treno 27/12) | FATTO — su main con la 7.999.781 (27/12) | — | — | — | — |
+| PO-3471 | 27/12 | giro 3244: il club compra un tuo ex compagno | giro (treno 27/12) | FATTO — su main con la 7.999.781 (27/12) | — | — | — | — |
+| PO-3501 | 27/12 | giro 3274: compagni ed ex convocati con i volti | giro (treno 27/12) | FATTO — su main con la 7.999.781 (27/12) | — | — | — | — |
+| PO-3494 | 27/12 | giro 3267: festa del gol: compagni fermi | giro (treno 27/12) | FATTO — su main con la 7.999.781 (27/12) | — | — | — | — |
+| PO-3495 | 27/12 | giro 3268: festa del gol: braccia senza scatti | giro (treno 27/12) | FATTO — su main con la 7.999.781 (27/12) | — | — | — | — |
+| PO-3496 | 27/12 | giro 3269: nessuno sparisce a fine azione | giro (treno 27/12) | FATTO — su main con la 7.999.781 (27/12) | — | — | — | — |
+| PO-3506 | 27/12 | giro 3279: scena 3D senza lampo nero | giro (treno 27/12) | FATTO — su main con la 7.999.781 (27/12) | — | — | — | — |
+| PO-3507 | 27/12 | giro 3280: misura: campo 2D prima del primo highlight (rapporto) | giro (treno 27/12) | FATTO — su main con la 7.999.781 (27/12) | — | — | — | — |
+| PO-3511 | 27/12 | giro 3284: corpi copiati senza dati inutili | giro (treno 27/12) | FATTO — su main con la 7.999.781 (27/12) | — | — | — | — |
+| PO-3516 | 27/12 | giro 3289: contrasto: pallone al tocco del piede | giro (treno 27/12) | FATTO — su main con la 7.999.781 (27/12) | — | — | — | — |
+| PO-3517 | 27/12 | giro 3290: nessuno attraversa pali e reti | giro (treno 27/12) | FATTO — su main con la 7.999.781 (27/12) | — | — | — | — |
+| PO-3518 | 27/12 | giro 3291: rovesciata credibile | giro (treno 27/12) | FATTO — su main con la 7.999.781 (27/12) | — | — | — | — |
+| PO-3519 | 27/12 | giro 3292: colpo di testa: il pallone arriva dall alto | giro (treno 27/12) | FATTO — su main con la 7.999.781 (27/12) | — | — | — | — |
+| PO-3520 | 27/12 | giro 3293: dopo un anticipo vinto l eroe riparte | giro (treno 27/12) | FATTO — su main con la 7.999.781 (27/12) | — | — | — | — |
+| PO-3424 | 27/12 | giro 3197: esultanze con le braccia nel verso giusto | giro (treno 27/12) | FATTO — su main con la 7.999.781 (27/12) | — | — | — | — |
+| PO-3425 | 27/12 | giro 3198: una regola sola per le braccia | giro (treno 27/12) | FATTO — su main con la 7.999.781 (27/12) | — | — | — | — |
+| PO-3426 | 27/12 | giro 3199: braccia sempre coerenti | giro (treno 27/12) | FATTO — su main con la 7.999.781 (27/12) | — | — | — | — |
+| PO-3223 | 27/12 | giro 2996: copertina come schermata di apertura e caratteri del sito | giro (treno 27/12) | FATTO — su main con la 7.999.782 (27/12) | — | — | — | — |
+| PO-3497 | 27/12 | giro 3270: rigore: piede d appoggio sul prato | giro (treno 27/12) | FATTO — su main con la 7.999.782 (27/12) | — | — | — | — |
+| PO-3512 | 27/12 | giro 3285: foto autografi: telefono non sembra un cappello | giro (treno 27/12) | FATTO — su main con la 7.999.782 (27/12) | — | — | — | — |
+| PO-3513 | 27/12 | giro 3286: bandierine con l asta | giro (treno 27/12) | FATTO — su main con la 7.999.782 (27/12) | — | — | — | — |
+| PO-3521 | 27/12 | giro 3294: dribbling riuscito: l eroe scappa col pallone | giro (treno 27/12) | FATTO — su main con la 7.999.782 (27/12) | — | — | — | — |
+| PO-3522 | 27/12 | giro 3295: passaggi: la gamba carica e colpisce | giro (treno 27/12) | FATTO — su main con la 7.999.783 (27/12) | — | — | — | — |
+| PO-3528 | 27/12 | giro 3301: tabellone del rigore e della punizione sincronizzato col pallone | giro (treno 27/12) | FATTO — su main con la 7.999.783 (27/12) | — | — | — | — |
+| PO-3508 | 28/12 | giro 3281: in carriera i minuti corrono veloci fino al primo highlight (Antonio 28/12, scheda «Sì, veloci fino al primo») | giro (treno 28/12) | FATTO — su main con la 7.999.789 (28/12) | —
+| PO-3568-3569 | 28/12 | giri 3341-3342: conferenza d'apertura e partenza del pullman per il ritiro in 3D (Antonio 28/12 «perfetto!») | giro (treno 28/12) | FATTO — su main con la 7.999.789 (28/12) | —
+| PO-3550 | 28/12 | giro 3323: abbraccio allo scambio di maglia, mezzo passo e gomiti piegati (Antonio 28/12 «ok!») | giro (treno 28/12) | FATTO — su main con la 7.999.789 (28/12) | —
+| PO-3616 e PO-3622 | 28/12 | giri 3389 e 3395: padre e figlio per mano nell'addio; mano del presidente sulla spalla alla firma; 18 controlli del treno grande riparati | giro (treno 28/12) | FATTO — su main con la 7.999.789 (28/12) | —
+| PO-3629 | 28/12 | giro 3402: il compagno vicino si scansa quando l'eroe fa la finta e parte | giro (treno 28/12) | FATTO — su main con la 7.999.789 (28/12) | —
+| PO-3602-3606 e PO-3627-3628 | 28/12 | giri 3375-3379 e 3400-3401: finte e velo a un piede a terra, pallone alto che scende con calma, lancio e chiusura vinta che ripartono, camera che tiene l'eroe nello schermo | giro (treno 28/12) | FATTO — su main con la 7.999.788 (28/12) | —
+| PO-3592-3593 | 28/12 | giri 3365-3366: nessuno scatto o sterzata di colpo in partita, chi va sul pallone resta largo dal portiere | giro (treno 28/12) | FATTO — su main con la 7.999.788 (28/12) | —
+| PO-3585-3586 e PO-3612-3615 | 28/12 | giri 3358-3359 e 3385-3388: mano sulla spalla, bouquet, fisioterapista che tocca la gamba, valigia, maniche chiuse, occhi e sopracciglia dei bambini | giro (treno 28/12) | FATTO — su main con la 7.999.788 (28/12) | —
+| PO-3607-3611 e PO-3617-3621 | 28/12 | giri 3380-3384 e 3390-3394: scritte dentro lo schermo, bambini biondi, maglie appese, firma del contratto, mister più leggero, controlli riparati | giro (treno 28/12) | FATTO — su main con la 7.999.788 (28/12) | —
+| PO-3811, PO-3871, PO-3875-3876, PO-3890-3896, PO-3897, PO-3902-3906, PO-3912, PO-3878-3880 | 29/12 | giri 3584, 3644, 3649, 3651-3653, 3660-3663, 3667-3668, 3670, 3675-3679, 3685: sigla della schermata iniziale, scene preparate prima su telefoni 2-4 GB, intervista pronta dal menu, gambe e compagni negli highlight | giro (treno 29/12) | FATTO — sulla 7.999.807 (29/12) | — |
+| PO-3934, PO-3935, PO-3920, PO-3896, PO-3919, PO-3898-3899, PO-3849 | 29/12 | giri 3707, 3708, 3693, 3669, 3692, 3671-3672, 3622: rete di sicurezza delle scene 3D ferme, sguardo del capitano, apertura stagione, convocazione dal divano, finta e tiro, bimbi più leggeri | giro (treno 29/12) | FATTO — sulla 7.999.808 (29/12) | — |
+| PO-3850, PO-3918, PO-3937, PO-3907-3908, PO-3929-3930, PO-3921-3922, PO-3913-3916, PO-3881 | 29/12 | giri 3623, 3691, 3710, 3680-3681, 3702-3703, 3694-3695, 3686-3689, 3654: memoria dopo la partita, scambio di maglia stretta e spalla, ondina del tocco, festa, scene preparate prima | giro (treno 29/12) | FATTO — sulla 7.999.809 (29/12) | — |
+| PO-3932, PO-3936, PO-3953 | 29/12 | giri 3705, 3709, 3726: «Ci siamo quasi» sopra la partita, rete 3D con orologio fermo | giro (treno 29/12) | FATTO — sulla 7.999.810 (29/12) | — |
+| PO-3688, PO-3557, PO-3885-3886, PO-3892, PO-3869-3870, PO-3874 e PO-3877 | 29/12 | giri 3461, 3330, 3658-3659, 3665, 3642-3643, 3647 e 3650: bimbi con aspetto da bambini, fascia statistiche 2D, telefoni da 2-4 GB, scene nascoste più leggere, scambio e cross, rientra e tira, gamba dopo il tiro | giro (treno 29/12) | FATTO — sulla 7.999.806 (29/12) | — |
+| PO-3831-3835, PO-3856, PO-3862-3866, PO-3872-3873 e PO-3827-3830/PO-3867-3868 | 29/12 | giri 3604-3608, 3629, 3638-3639, 3645-3646, 3655-3657, 3660-3662, 3602-3603 e 3640-3641: scene fuori partita preparate prima, aggiornamenti più leggeri, ripartenze dopo scivolata, camera e assist | giro (treno 29/12) | FATTO — sulla 7.999.805 (29/12) | — |
+| PO-3857-3860, PO-3862-3864, PO-3827 e PO-3473 | 29/12 | giri 3630-3633, 3635-3637, 3600 e convocazione dal salotto: highlights che ripartono sul pallone, colori e firme più rapidi, spalle dopo l'errore, salotto | giro (treno 29/12) | FATTO — sulla 7.999.804 (29/12) | — |
+| PO-3820, PO-3851, PO-3815, PO-3855, PO-3853-3854 e PO-3848 | 29/12 | giri 3593, 3624, 3588, 3628, 3626-3627 e 3621: rincorsa dei rigori, ingresso in campo con rete di sicurezza, stadio a pezzi, firma, infermeria e corpi pronti, giornate da recuperare | giro (treno 29/12) | FATTO — sulla 7.999.803 (29/12) | — |
+| PO-3851, PO-3807-3810, PO-3846-3847, PO-3852, PO-3828, PO-3804-3805 | 29/12 | giri 3624, 3580-3583, 3619-3620, 3625, 3601 e 3577-3578: ingresso in campo, volée e cross, offerte, serata dei premi, spogliatoio, sotto tuta, fila delle scene | giro (treno 29/12) | FATTO — sulla 7.999.802 (29/12) | — |
+| PO-3790, PO-3821, PO-3755, PO-3798-3800, PO-3826, PO-3806-3807 e PO-3816-3817 | 29/12 | giri 3563, 3594, 3528, 3571-3573, 3599, 3579-3580 e 3589-3590: scene che si aprono subito dopo arrivo e professionismo, 252 stadi veri, riquadro e camera dopo l'azione, contrasto perso, portiere sul tiro che esce | giro (treno 29/12) | FATTO — sulla 7.999.801 (29/12) | — |
+| PO-3814, PO-3788-3789, PO-3728, PO-3801, PO-3760, PO-3796-3797, PO-3785, PO-3749 e PO-3794-3795 | 29/12 | giri 3587, 3561-3562, 3501, 3574, 3533, 3569-3570, 3558, 3522 e 3567-3568: montaggio a pezzi dopo Gioca vs, intervista e firma subito, maschere uniche, dopo il gol, giravolta, musica tribal | giro (treno 29/12) | FATTO — sulla 7.999.799 (29/12) | — |
+| PO-3725-3727, PO-3786, PO-3787, PO-3775, PO-3776-3780, PO-3791-3793, PO-3767-3770, PO-3782-3784, PO-3755, PO-3708 e PO-3747-3748 | 28/12 | giri 3498-3500, 3559, 3548, 3549-3553, 3560, 3564-3566, 3540-3542, 3555-3557, 3528, 3481 e 3520-3521: scene preparate in fila e senza scatti, portieri, contrasto e conduzione, Arechi, attesa prima della partita, brano dopo la sconfitta | giro (treno 28/12) | FATTO — sulla 7.999.798 (28/12) | — |
+| PO-3752-3754, PO-3762-3764, PO-3771-3774, PO-3738-3739, PO-3757-3759, PO-3781, PO-3766 e PO-3747-3748 | 28/12 | giri 3525-3527, 3535-3537, 3544-3547, 3511-3512, 3530-3532, 3554, 3539 e 3520-3521: scene preparate in anticipo (festa, presidente, notte, mercato, fascia, visite, parata), tiri e camera, rincorsa, suoni dopo la sconfitta | giro (treno 28/12) | FATTO — sulla 7.999.797 (28/12), gate in corso | — |
+| PO-3725, PO-3731-3734, PO-3761, PO-3719, PO-3751, PO-3755, PO-3756, PO-3713, PO-3705, PO-3735-3737 e PO-3740-3743 | 28/12 | giri 3498, 3504-3506, 3534, 3492, 3524, 3528, 3529, 3486, 3478, 3508-3510 e 3513-3516: ritiro con campo visibile, riunione/conferenza/interviste preparate, stadi dei grandi club, colpo di testa, finta sul fondo, trama dei vestiti, suoni delle scene | giro (treno 28/12) | FATTO — su main con la 7.999.796 (28/12) | — |
+| PO-3694, PO-3664-3666, PO-3692-3693, PO-3716-3717, PO-3547, PO-3660-3661, PO-3711-3712, PO-3697-3698, PO-3730 e PO-3720-3724 | 28/12 | giri 3470-3471, 3485, 3503, 3467, 3437-3439, 3465-3466, 3489-3490, 3320, 3433-3434, 3484 e 3493-3497: «Ci siamo quasi» che restava 12 s, scene che si aprono subito, memoria a fine partita, gesti conservati, portiere sul colpo di testa, audio | giro (treno 28/12) | FATTO — su main con la 7.999.795 (28/12) | —
+| PO-3687, PO-3671-3690-3691, PO-3672-3686, PO-3677-3681, PO-3546 PO-3650-3651, PO-3710 e PO-3715 | 28/12 | giri 3460, 3444 e 3463-3464, 3445-3459, 3450-3454, 3319, 3423-3424, 3483 e 3488: bambini con aspetto da bambini, scene 3D che si aprono prima, tocco e motore più rapidi, gol del compagno sul cross | giro (treno 28/12) | FATTO — su main con la 7.999.794 (28/12) | —
+| PO-3695, PO-3659 e PO-3656 | 28/12 | giri 3468, 3430-3432 e 3429: corpi sempre disegnati in partita senza volti pronti, avversario che non scatta al via dell'esito, abbraccio dopo il gol | giro (treno 28/12) | FATTO — su main con la 7.999.793 (28/12) | —
+| PO-3668-3670, PO-3662-3663, PO-3626, PO-3625, PO-3545, PO-3649 e PO-3654 | 28/12 | giri 3441-3443, 3435-3436, 3399, 3398, 3318, 3422 e 3427: scene 3D che si aprono prima, abiti in processo a parte, memoria dopo le scene, velo di ingresso, intervento perso, gomito liscio | giro (treno 28/12) | FATTO — su main con la 7.999.792 (28/12) | —
+| PO-3623-3624, PO-3647-3648, PO-3635-3636 e PO-3652-3653 | 28/12 | giri 3396-3397, 3420-3421, 3408-3409 e 3425-3426: volti già pronti nelle scene 3D, inseguimento dopo la finta, contrasto vinto, applausi e maniche dei bambini | giro (treno 28/12) | FATTO — su main con la 7.999.791 (28/12) | —
+| PO-3630-3631, PO-3632-3634, PO-3594-3596, PO-3637, PO-3553 e PO-3555-3556 | 28/12 | giri 3403-3404, 3405-3407, 3367-3369, 3410, 3326 e 3328-3329: calcio e conclusione di prima, bimbi coperti, tredici controlli del 3D, inglese spento, grafica 2D partita | giro (treno 28/12) | FATTO — su main con la 7.999.790 (28/12) | —
+| PO-3574-3576 | 28/12 | giri 3347-3349: battuto che parte senza scivolare, contrasto vinto portando via il pallone correndo, doppio passo da fermo | giro (treno 28/12) | FATTO — su main con la 7.999.787 (28/12) | —
+| PO-3582-3584 | 28/12 | giri 3355-3357: eliche del drone, parata e corsa estiva sul cordolo, cappuccio e colletto dritti | giro (treno 28/12) | FATTO — su main con la 7.999.787 (28/12) | —
+| PO-3590-3592 | 28/12 | giri 3363-3365: polso del fisioterapista, palloni tondi, difensore che gira intorno al portiere | giro (treno 28/12) | FATTO — su main con la 7.999.787 (28/12) | —
+| PO-3597-3601 | 28/12 | giri 3370-3374: serata di beneficenza (sipario, pantaloni), targa pullman, tuta gialla, controllo scuola-1172 | giro (treno 28/12) | FATTO — su main con la 7.999.787 (28/12) | —
+| PO-3607-3608 | 28/12 | giri 3380-3381: scritta «Fondazione» dentro lo schermo, striscione della scuola calcio | giro (treno 28/12) | FATTO — su main con la 7.999.787 (28/12) | —
+| PO-3549 | 28/12 | giro 3322: «Sostieni il progetto» riacceso nell'app Android, riga piccola con «Problemi e idee» e versione in fondo ad Adesso (Antonio 28/12 01:54-01:55 UTC) | giro (treno 28/12) | FATTO — su main con la 7.999.784 (28/12) | —
+| PO-3548 | 28/12 | giro 3321: righe dei compagni convocati perse dall'unione «ours» della 779 rimesse; guardiano righe-perse-3321 (nessuna riga aggiunta da un giro sparisce senza essere tolta da un commit vero) | giro (treno 28/12) | FATTO — su main con la 7.999.783 (28/12) | —
+| PO-3514 | 27/12 | giro 3287: pantaloni delle tute chiare non strappati | giro (treno 27/12) | FATTO — su main con la 7.999.783 (27/12) | — | — | — | — |
+| PO-3515 | 27/12 | giro 3288: orlo dritto dei pigiami dei bambini | giro (treno 27/12) | FATTO — su main con la 7.999.783 (27/12) | — | — | — | — |
+| PO-3533 | 27/12 | giro 3306: fasce delle maglie dei bambini attorno alla manica | giro (treno 27/12) | FATTO — su main con la 7.999.783 (27/12) | — | — | — | — |
+| PO-3534 | 27/12 | giro 3307: manica della tuta non strozzata | giro (treno 27/12) | FATTO — su main con la 7.999.783 (27/12) | — | — | — | — |
+| PO-3538 | 27/12 | giro 3311: braccia: niente macchia scura nel gomito | giro (treno 27/12) | FATTO — su main con la 7.999.783 (27/12) | — | — | — | — |
 | PO-2218 | 24/12 | giro 1991: la porta non si disegna più sopra ai giocatori (segnalato da Antonio: «Occhio c'ha la porta in testa») | giro (treno 24/12) | FATTO — su main con la 7.999.687 (24/12) | — | — | — | RAPPORTO-giro1991.md |
 | PO-2111 | 24/12 | giro 1884: nello spogliatoio i giocatori seduti posano le mani sulle cosce | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |
 | PO-2239 | 24/12 | giro 2012: il pantaloncino da seduti segue la gamba | giro (treno 24/12) | FATTO — su main con la 7.999.688 (24/12) | — | — | — | — |

@@ -40,7 +40,7 @@ for (const v of [1, 1.5, 2]) {
   const page = await b.newPage({ viewport: { width: 900, height: 900 } });
   await installCdnRoutes(page);
   page.on('pageerror', e => errs.push(String(e.message).slice(0, 110)));
-  await page.addInitScript(o => { window.__CPM_GLB = false; window.__CPM_NO_G115_22 = true; if (o.r) window.__CPM_NO484 = 1; try { localStorage.setItem('cpm-match-speed', String(o.v)); } catch (e) {} }, { v, r: ROSSO });
+  await page.addInitScript(o => { window.__CPM_GLB = false; window.__CPM_NO_G115_22 = true; window.__CPM_NO_G3281 = true;/* [giro 3281] anche la corsa a 2x fino al primo highlight della carriera */ if (o.r) window.__CPM_NO484 = 1; try { localStorage.setItem('cpm-match-speed', String(o.v)); } catch (e) {} }, { v, r: ROSSO });
   try {
     await openMatch(page, port, { skipLoadAll: true });
     await sleep(1000);

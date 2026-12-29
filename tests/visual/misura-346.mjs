@@ -22,7 +22,7 @@ export function arretra(S) { let mx = -1e9, dd = 0, iMx = -1, iDd = -1, a = -1;
 export async function caso(b, port, c, rosso, glb = GLB) {
   let page = null;/* [giro 794] apertura con la ripresa del giro 780 (apriPartita780): la pagina nasce li' */
   const errs = [];
-  const prepara = async p => { p.on('pageerror', e => errs.push(e.message)); await p.addInitScript(([r, g]) => { window.__CPM_GLB = !!g; window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; window.__CPM_G346W = []; for (const k of String(r || '').split('+')) if (k) window[k] = 1; }, [rosso, glb]); };
+  const prepara = async p => { p.on('pageerror', e => errs.push(e.message)); await p.addInitScript(([r, g]) => { window.__CPM_GLB = !!g; window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; window.__CPM_G346W = []; window.__CPM_NO_ESIT2112 = 1;/* [giro 3650] sul runner lento scattava «Troppo tardi» e l'esito diventava un pallone intercettato al posto del legno chiesto */ for (const k of String(r || '').split('+')) if (k) window[k] = 1; }, [rosso, glb]); };
   const o = { id: c.id, k: c.k };
   try {
     if (c.vivo) { page = (await apriPartita780(b, port, { skipLoadAll: true, name: 'Giro346' }, { viewport: { width: 412, height: 915 }, prepara })).page; await sleep(1500); } else { page = (await apriPartita780(b, port, {}, { viewport: { width: 412, height: 915 }, prepara })).page; await sleep(800); }/* vivo: partita vera col motore acceso (la scena forzata la gioca giocaScena) */
@@ -38,7 +38,7 @@ export async function caso(b, port, c, rosso, glb = GLB) {
       return { idx, k, seed, text: s.text, label: a.label, acts: s.actions.map(q => q.label), ht: h.type || null, hv: h.variant || null, sz: s.startZone || s.sz || null }; }, [c]);
     if (sc.err) { o.err = sc.err; await page.close(); return o; }
     Object.assign(o, { gi: sc.idx, ai: sc.k, sit: sc.text, act: sc.label, acts: sc.acts, ht: sc.ht, hv: sc.hv });
-    if (!await page.evaluate(([g, ch]) => window.__CPM_FORCE_SIT(g, ch), [sc.idx, !c.passi])) { o.err = 'force fallito'; await page.close(); return o; }
+    if (!await page.evaluate(([g, ch, p]) => window.__CPM_FORCE_SIT(g, ch, p || undefined), [sc.idx, !c.passi, c.cat == null && c.x != null ? { x: c.x, y: c.y } : null])) { o.err = 'force fallito'; await page.close(); return o; }
     await sleep(1500);
     /* [25/12] a macchina lenta 1,5 s finivano prima che il pallone fosse messo in scena: partiva dal posto della scena prima (x 32 da qualunque punto) e il suo
        spostamento contava come «torna indietro» (20 u). Si aspetta il pallone vicino all'eroe, tetto 20 s. */

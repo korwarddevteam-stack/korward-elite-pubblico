@@ -18,6 +18,7 @@ for (const gi of [5, 13]) for (let r = 0; r < 3; r++) {
   await page.evaluate(g => { window.__CPM_FORCE_INTRO = 1; window.__CPM_FORCE_INTRO_MS = 2500; window.__CPM_FORCE_SIT(g, true);
     setTimeout(() => { const t = performance.now(); while (performance.now() - t < 600) {} }, 2300); }, gi);
   await sleep(4500);
+  await page.waitForFunction(() => window.__CPM_PHASE() !== 'hl_intro', null, { timeout: 20000 }).catch(() => {}); /* macchina carica: la prima intro puo' durare piu' di 4,5 s */
   const st = await page.evaluate(() => ({ fase: window.__CPM_PHASE(), sp: document.querySelectorAll('[data-sp292]').length }));
   let fuoco = false; if (st.sp) for (let i = 0; i < 20 && !fuoco; i++) { await page.keyboard.press('Tab'); fuoco = await page.evaluate(() => { const a = document.activeElement; return !!(a && a.getAttribute && a.getAttribute('data-sp292') != null); }); }
   esiti.push({ gi, ...st, fuoco }); console.log(`  gi${gi} giro ${r + 1}: fase ${st.fase} · tasti dei piazzati ${st.sp} · fuoco col Tab ${fuoco}`);

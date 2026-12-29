@@ -10,17 +10,19 @@ import { startServer, launchBrowser, installCdnRoutes, openMatch, sleep } from '
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
 async function braccio(rosso) {
   const page = await b.newPage({ viewport: { width: 412, height: 700 } }); await installCdnRoutes(page);
-  await page.addInitScript(r => { window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; window.__CPM_TIRO34_REC = 1; window.__CPM_GLB = true; window.__CPM_REC = 1; if (r) window.__CPM_NO_FK62 = 1; }, rosso);
+  await page.addInitScript(r => { window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; window.__CPM_TIRO34_REC = 1; window.__CPM_GLB = true; window.__CPM_REC = 1; if (r) { window.__CPM_NO_FK62 = 1; '__CPM_NO_G3615,__CPM_NO_G3614,__CPM_NO_G3211,__CPM_NO_G3301'.split(',').forEach(k => { if (k) window[k] = 1; }); } }, rosso);
   await openMatch(page, port, { skipLoadAll: true, name: 'Punizione62' + (rosso ? 'R' : 'V') }); await sleep(1500);
   await page.waitForFunction(() => (window.__CPM_MXCLIP | 0) > 0, null, { timeout: 60000 }).catch(() => {});
   let esito = null, W = null, fk = 0;
-  for (let k = 0; k < 8 && esito !== 'goal'; k++) {
-    await page.evaluate(() => { window.__CPM_TIRO34 = null; window.__CPM_SP3 = []; window.__CPM_FORCE_SIT(13, true); window.__CPM_FROZEN = false; });
+  for (let k = 0; k < 2 && esito !== 'goal'; k++) {
+    await page.evaluate(() => { window.__CPM_TIRO34 = null; window.__CPM_FORCE_SIT(13, true); window.__CPM_FROZEN = false; });
     await page.waitForFunction(() => window.__CPM_PHASE && window.__CPM_PHASE() === 'hl_choose', null, { timeout: 30000 }).catch(() => {});
     await sleep(700);
-    await page.evaluate(() => window.__CPM_SETPIECE('fk_power'));
-    await sleep(6500);
-    const r = await page.evaluate(() => ({ e: ((window.__CPM_SP3 || []).slice(-1)[0] || {}).dopo || null, W: window.__CPM_TIRO34 || null, fk: window.__CPM_FK62 | 0 }));
+    /* [giro 3304] gol imposto (__CPM_FORCE_SP) e attesa della rete: dal 3211 e dal 3301 rincorsa ed esito seguono il pallone, e i 6,5 s fissi finivano prima del gol */
+    await page.evaluate(() => { window.__CPM_FORCE_SP = 'goal'; window.__CPM_SETPIECE('fk_power'); });
+    for (let w = 0, s0 = null; w < 180; w++) { await sleep(500); const q = await page.evaluate(() => ({ g: ((window.__CPM_TIRO34 || {}).f || []).some(f => f.pb && f.pb[0] > 48.3), s: window.__CPM_SCENET, n: ((window.__CPM_TIRO34 || {}).f || []).length }));
+      if (q.g && s0 == null) s0 = q.s; if (s0 != null && q.s - s0 > 1.5) break; }
+    const r = await page.evaluate(() => ({ e: ((window.__CPM_TIRO34 || {}).f || []).some(f => f.pb && f.pb[0] > 48.3) ? 'goal' : null, W: window.__CPM_TIRO34 || null, fk: window.__CPM_FK62 | 0 }));
     esito = r.e; W = r.W; fk = r.fk;
   }
   await page.close();

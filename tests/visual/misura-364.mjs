@@ -18,8 +18,8 @@ const PUNTI = [[72, 84, 1.2], [72, 16, 1.2], [80, 80, 0.4], [66, 22, 2.0]];
 const SEMI = (process.env.CPM_SEMI || '7,19,43').split(',').map(Number);
 export const GLX = 48.6, PALO = 3.35;
 
-export async function apri(b, port, rossi, extra) {
-  const pg = await b.newPage({ viewport: { width: 412, height: 915 } }); await installCdnRoutes(pg);
+export async function apri(b, port, rossi, extra, dsf = 1) { /* [giro 3366] dsf 0.5: stessa impaginazione, 2-3 volte i fotogrammi sul banco lento */
+  const pg = await b.newPage({ viewport: { width: 412, height: 915 }, deviceScaleFactor: dsf }); await installCdnRoutes(pg);
   pg.__err364 = []; pg.on('pageerror', e => { if (pg.__err364.length < 5) pg.__err364.push(String(e && e.message).slice(0, 200)); });
   await pg.addInitScript(([r, x]) => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; window.__CPM_REC364 = 1; window.__CPM_REC241 = 1; window.__CPM_F364 = []; for (const k of r) window[k] = 1; if (x) for (const k in x) window[k] = x[k]; }, [rossi, extra || null]);
   await openMatch(pg, port, { skipLoadAll: true, name: 'Fasce364' }); await sleep(800);

@@ -17,9 +17,11 @@ async function braccio(rosso, casi) {
     for (const [caso, gol] of casi) {
       const [g, a] = caso.split(':').map(Number); let e = null;
       for (let giro = 0; giro < 2 && !e; giro++) {/* una scena che non parte si rifa' una volta, poi e' «non giudicata» */
-        await page.evaluate(q => window.__CPM_FORCE_SIT(q), g); await sleep(250);
+        await page.evaluate(q => { const s = (window.__CPM_SITUATIONS || window.__CPM_SITS)[q], z = s.startZone; window.__CPM_FORCE_SIT(q, true, z ? { x: Math.min(88, (z.x[0] + z.x[1]) / 2), y: z.y[0] + (z.y[1] - z.y[0]) * (q % 2 ? 0.2 : 0.8) } : undefined); }, g);
+        /* [giro 3590 PO-3817] sul banco lo stacco di scena e' spento: scelta dopo 0,25 s veri, il pallone era ancora in rete dal gol prima e l'arco partiva da li' (una «svolta» di 40-87 gradi che non e' del tiro). Si aspettano 0,5 s di scena e un pallone fermo. */
+        await page.evaluate(() => new Promise(fine => { const t0 = window.__CPM_SCENET || 0, v0 = performance.now(); let p = null, fermi = 0; const giro = () => { const b = window.__CPM_BALL && window.__CPM_BALL(), d = p && b ? Math.hypot(b.x - p.x, b.y - p.y) : 9; p = b; fermi = d < 0.05 ? fermi + 1 : 0; if ((window.__CPM_SCENET || 0) - t0 > 0.5 && fermi >= 5 || performance.now() - v0 > 8000) fine(); else setTimeout(giro, 60); }; giro(); }));
         await page.evaluate(([gol, a]) => { window.__CPM_GK229 = []; window.__CPM_FROZEN = false; window.__CPM_FORCE_OUTCOME = gol ? 'success' : 'fail'; window.__CPM_FORCE_KIND = gol ? null : 'saved'; window.__CPM_RESOLVE(a); }, [gol, a]);
-        await page.waitForFunction(() => { const R = window.__CPM_GK229, u = R[R.length - 1]; if (!u || u.at) return false; const v = R.filter(r => r.at && r.aT > 0).pop(); return v && u.ck - v.ck > 0.45; }, null, { timeout: 8000 }).catch(() => { });
+        await page.waitForFunction(() => { const R = window.__CPM_GK229, u = R[R.length - 1]; if (!u || u.at) return false; const v = R.filter(r => r.at && r.aT > 0).pop(); return v && u.ck - v.ck > 0.45; }, null, { timeout: 12000 }).catch(() => { });
         const R = await page.evaluate(() => window.__CPM_GK229), c = R.findIndex(q => q.at && q.aT > 0); if (c < 0) continue;
         const V = R.slice(c), oltre = V.findIndex(q => q.bx > 48.3), S = [];
         for (const q of oltre > 0 ? V.slice(0, oltre + 1) : V) if (!S.length || Math.hypot(q.bx - S[S.length - 1].bx, q.bz - S[S.length - 1].bz) > 1.2) S.push(q);

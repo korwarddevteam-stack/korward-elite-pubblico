@@ -5,7 +5,7 @@
 import { spawn } from 'node:child_process'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
 const SONDA = `window.__RP=[];(()=>{const g=()=>{requestAnimationFrame(g);try{if(!window.__CPM_PHASE||window.__CPM_PHASE()!=='hl_result')return;const B=window.__CPM_BALL();window.__RP.push([B.x-50,(B.y-50)*.68,B.worldY,window.__CPM_SCENET]);}catch(e){}};requestAnimationFrame(g);})();`;
 const film = rosso => new Promise(ok => { const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rp2932-'));
-  const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: 'ignore', env: { ...process.env, CPM_OUT: dir, CPM_GI: '13', CPM_AZ: '1', CPM_ESITO: 'fail', CPM_SEC: '5', CPM_OGNI: '0', CPM_TOD: 'day', CPM_INIT: SONDA, CPM_ARRAY: '__RP',
+  const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: 'ignore', env: { ...process.env, CPM_OUT: dir, CPM_GI: '13', CPM_AZ: '1', CPM_ESITO: 'fail', CPM_SEC: '6.1', CPM_OGNI: '0', CPM_TOD: 'day', CPM_INIT: SONDA, CPM_ARRAY: '__RP',
     CPM_FLAGS: '__CPM_NO_G628,__CPM_FORCE_KIND=post' + (rosso ? ',__CPM_NO_G2932' : '') } });
   p.on('exit', () => { let A = []; try { A = JSON.parse(fs.readFileSync(dir + '/array.json')) || []; } catch (e) {} fs.rmSync(dir, { recursive: true, force: true });
     let i0 = -1; for (let i = 1; i < A.length; i++) { const dt = A[i][3] - A[i - 1][3]; if (dt > 1e-3 && (A[i][0] - A[i - 1][0]) / dt > 12) { i0 = i; break; } }
