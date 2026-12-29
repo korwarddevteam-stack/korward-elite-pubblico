@@ -1591,18 +1591,20 @@ Unione con la 803: rifatti tutti i controlli dei miei giri recenti, verdi; `drib
 
 ## Giro 3680 · PO-3907 — I controlli che non vedevano più il loro difetto
 
-Solo prove automatiche: nessun file del gioco è cambiato. Sette controlli erano rossi, o verdi senza provare niente, perché le scene su cui guardavano erano cambiate.
+Solo prove automatiche: nessun file del gioco è cambiato. Otto controlli erano rossi, o verdi senza provare niente, perché le scene su cui guardavano erano cambiate.
 
 | Controllo | Cosa non andava | Adesso |
 |---|---|---|
 | frenata-2210 | il rosso non produceva più frenate secche | scene nuove; verde 0, rosso 4 frenate in 3 scene (tre volte su tre) |
 | passaggio-1893 | guardava passaggi falliti, dove nessun compagno passa più (0 su 96 azioni) | azioni riuscite 25, 94, 165: verde 3 su 3 col piede a 0,14 u al massimo, rosso 0 su 3 |
-| passi-rasoterra-1568 | «non giudicato», meno di 5 passaggi corti | 8 passaggi; verde massimo 0,30 u, rosso 8 su 8 a 1,2 u |
+| passi-rasoterra-1568 | «non giudicato», meno di 5 passaggi corti | 8 passaggi; girato a passo fisso (a orologio, col computer carico, ne vedeva 3 su 8); verde massimo 0,30 u, rosso 8 su 8 a 1,22 u |
 | area-1894 | spegneva il 3169 e trovava un tiro da 37 u che in partita non esiste | gioco com'è; verde 8,6 u in 3 scene, rosso 2 scene oltre 25 u |
 | ricevente-2532 | il solo 2532 spento non cambia più il ricevente (18 partite vere, nessuno diverso) | il rosso spegne anche la scelta del motore: il passaggio va a un altro |
 | cross-corsa-3203 | gi165 non separava | gi148 azione 0: 26,1 contro 14,4 u/s |
+| risultato-attesa-3572 | la striscia nuova scrive il possesso «54% – 46%», cercava «54% · 46%» | legge tutte e due le forme; verde e rosso giusti |
 | finta-resta-3298 | già riscritto col giro 3644 | verde tre volte su tre |
 
 Censimenti fatti per arrivarci: 119 assist riusciti sul banco; 12 partite vere intere con politica «assist» (24 gol: 23 partono da meno di 18 u, uno da 26,6 u).
 Falso allarme, da non inseguire di nuovo: sul banco con l'esito forzato su «riuscito» un assist che il motore ha deciso non riuscito diventa «occasione» (testo «mischia» o «il compagno non conclude», eroe fuori quadro nel «dai e vai»). In partita quell'esito non esiste: o è gol, o è «assist servito, parato».
 Limite: area-1894 dipende dalle scene giocate prima (14 e 15 aprono la lista); a scena fredda si conclude da 21-26 u.
+Aperto (giro 3681): festa-libera-3472 rosso circa una volta su quattro. È un difetto vero e raro: un compagno passa a 1,8 u dalla camera per 7 fotogrammi durante l'esultanza.
