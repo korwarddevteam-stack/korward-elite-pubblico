@@ -3074,7 +3074,21 @@
     "segno-2459": "node segno-2459.mjs && node segno-2459.mjs --rosso",
     "estate-2950": "node estate-2950.mjs && CPM_ROSSO=1 node estate-2950.mjs",
     "estate-2951": "node estate-2951.mjs && CPM_ROSSO=1 node estate-2951.mjs",
-    "campetto-2816": "node campetto-2816.mjs && CPM_ROSSO=1 node campetto-2816.mjs"
+    "campetto-2816": "node campetto-2816.mjs && CPM_ROSSO=1 node campetto-2816.mjs",
+    "sala-infortunato-3754": "CPM_CASO=infermo node presentazione-sala-3685.mjs && CPM_CASO=infermo CPM_ROSSO=1 node presentazione-sala-3685.mjs",
+    "serata-scelta-3712": "CPM_CASO=scelta node pronta-3442.mjs --solo=P && CPM_CASO=scelta CPM_ROSSO=3712 node pronta-3442.mjs --solo=P",
+    "zona-ufficio-3714": "node zona-ufficio-3714.mjs && CPM_ROSSO=1 node zona-ufficio-3714.mjs",
+    "sala-zona-3713": "CPM_CASO=zona node presentazione-sala-3685.mjs && CPM_CASO=zona CPM_ROSSO=1 node presentazione-sala-3685.mjs",
+    "sala-chiave-3742": "node sala-chiave-3742.mjs && CPM_ROSSO=1 node sala-chiave-3742.mjs",
+    "mister-cerca-3743": "node mister-cerca-3743.mjs && CPM_ROSSO=1 node mister-cerca-3743.mjs",
+    "sorteggio-pronto-3744": "node sorteggio-pronto-3744.mjs && CPM_ROSSO=1 node sorteggio-pronto-3744.mjs",
+    "muta-dietro-3745": "node muta-dietro-3745.mjs && CPM_ROSSO=1 node muta-dietro-3745.mjs",
+    "sala-fila-3711": "node sala-fila-3711.mjs && CPM_ROSSO=1 node sala-fila-3711.mjs",
+    "ritiro-sala-3753": "CPM_CASO=sala node pullman-3675.mjs && CPM_CASO=sala CPM_ROSSO=3753 node pullman-3675.mjs",
+    "cena-poca-3756": "CPM_GB=2 CPM_CASO=due node due-scene-3678.mjs && CPM_GB=2 CPM_CASO=due CPM_ROSSO=3756 node due-scene-3678.mjs",
+    "cena-prima-3715": "CPM_CASO=cena node due-scene-3678.mjs && CPM_CASO=cena CPM_ROSSO=3715 node due-scene-3678.mjs",
+    "sala-dietro-3755": "node sala-dietro-3755.mjs && CPM_ROSSO=1 node sala-dietro-3755.mjs",
+    "avanza-intervista-3752": "node avanza-intervista-3752.mjs && CPM_ROSSO=1 node avanza-intervista-3752.mjs"
   },
   "dependencies": {
     "playwright": "^1.48.0",

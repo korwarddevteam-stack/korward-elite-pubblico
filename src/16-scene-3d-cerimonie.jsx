@@ -773,8 +773,18 @@ function _useScena3474(ref,monta,deps,diretto){React.useEffect(()=>{const W=wind
 function _g3505(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G3505);}catch(_e){return true;}}
 function firmaStampa3505(q){try{const c=x=>x===undefined?'-':x===null?null:[x.id,x.n||x.name,x.c,x.c2,x.p||x.prestige];return JSON.stringify([q.avatarId|0,q.eroe,c(q.club),c(q.casa),q.comp||null,q.trofei||null,q.testate]);}catch(_e){return String(Math.random());}}
 function testate3505(p){return ((p&&p.journalists)||[]).map(j=>({c:j.color||"#475569",s:String(j.paper||j.name||"").split(/\s+/).map(w=>w[0]).join("").slice(0,3).toUpperCase()}));}
+/* [giro 3713 · PO-3940, Antonio 28/12 «il caricamento è molto lento, a volte diversi secondi»] NEL CLUB NUOVO LA SALA PASSA DAVANTI ALL'INTERVISTA DELLA SETTIMANA. «Vai in sala stampa» e' un tasto della Home, l'intervista arriva solo
+   vivendo la settimana: ma si montava prima lei e coi telefoni da 2-3 GB (un posto solo) la sala non si preparava mai (3,9 s, robot al ritmo di una persona). Vale per il primo minuto e mezzo nel club: chi lascia li' la
+   presentazione ritrova l'intervista pronta come sempre. Rosso window.__CPM_NO_G3713 */
+const _V3713={k:'',t:0};
+function _zona3713(p,x){if(x.ctx!=='presentazione'||!_g3559()||typeof window!=='undefined'&&window.__CPM_NO_G3713)return;const k=(p.club&&p.club.id||'')+'|'+(p.season||1),ora=performance.now();if(_V3713.k!==k){_V3713.k=k;_V3713.t=ora;}if(ora-_V3713.t>90000)return;
+  const z=_PR3441.get('zona'),A=_altre3559('stampa');if(z&&!z.preso&&(A.monta.includes('zona')||!A.monta.length&&A.pronte.length>=_pari3559()))buttaScena3441('zona');}
 function preparaStampa3505(p,x){if(!_g3505()||!_g1187())return false;const q={avatarId:p.avatarId||0,club:p.club||null,ctx:x.ctx,eroe:p.name||"",testate:testate3505(p),casa:x.casa,comp:x.comp||null,trofei:p.trophies||null},f=firmaStampa3505(q);
-  const Q3559=_PR3441.get('stampa');if((Q3559&&!Q3559.preso&&Q3559.firma===f)||!posto3559('stampa'))return false;/* un'altra scena sta aspettando, o e' gia' questa */
+  const Q3559=_PR3441.get('stampa');if(Q3559&&!Q3559.preso&&Q3559.firma===f)return false;/* e' gia' questa */
+  _zona3713(p,x);
+  /* [giro 3711 · PO-3938, Antonio 28/12 «il caricamento è molto lento, a volte diversi secondi»] POSTO OCCUPATO: LA SALA SI METTE IN FILA. Prima rinunciava e riprovava ogni 6 s: appena arrivati in un club nuovo l'ufficio del mister
+     occupava il posto e «Vai in sala stampa» si apriva fredda (3,4-3,7 s, robot, processore a meta'). Ora si monta appena l'ufficio ha finito. Rosso window.__CPM_NO_G3711 */
+  if(!posto3559('stampa')){if(typeof window!=='undefined'&&window.__CPM_NO_G3711||!_g3559())return false;const C=_CODA3559.get('stampa');if(!C||C.firma!==f)_inFila3559('stampa',{elemento:<SalaStampa1187 {...q}/>,firma:f,misura:'--pan1577:61%;'});return true;}
   return preparaScena3441('stampa',<SalaStampa1187 {...q}/>,f,'--pan1577:61%;');}
 function SalaStampa1187({avatarId=0,club=null,ctx="win",jName=null,partita=null,opp=null,eroe="",testate=[],scala416=null,casa,comp=null,trofei=null}){
   const ref=React.useRef(null);const [lt,setLt]=React.useState(false);
@@ -7058,7 +7068,13 @@ function _aperta3688(p,w){return p!=='partenza'&&w.presa>0&&performance.now()-w.
 function _g3695(){return !(typeof window!=='undefined'&&window.__CPM_NO_G3695)&&_g3559()&&_pari3559()>1;}
 function _cede3695(L){const i=L.indexOf('ufficio'),S=_PR3441.get('stampa'),c=S&&S.elemento&&S.elemento.props&&S.elemento.props.ctx;
   if(i>=0&&L.includes('stampa')&&c==='presentazione'&&_g3695()){L.splice(i,1);_cedi3559('ufficio');const o=_CODA3559.get('ufficio');if(o)o.t+=120000;}else _cedi3559(L.shift());}
-function _segue3656(q,k){if(typeof window!=='undefined'&&(window.__CPM_NO_G3656||_poca3658()&&window.__CPM_NO_G3659))return false;if(q==='ritiro'&&(!k||k==='partenza')&&_piazza3686()===2)return true;if(q==='gala'&&(!k||k==='presidente')&&_cena3689(k))return true;const p=_SEGUITO3656[q]||(_poca3658()?_SEGUITO3659[q]:null)||(q==='ufficio'&&_g3695()?'stampa':null),w=p&&(window.__CPM_W3441||{})[p];if(!w)return false;if(k)return p===k&&!!w.pronta;const P=_PR3441.get(p);return !!(P&&P.preso&&(w.viva||w.pronta||_aperta3688(p,w)));}
+/* [giro 3714 · PO-3941, Antonio 28/12 «il caricamento è molto lento, a volte diversi secondi»] L'INTERVISTA DELLA SETTIMANA PASSA PRIMA DELL'UFFICIO. Con due scene gia' pronte (sala stampa e ufficio del mister) la zona mista
+   non trovava mai posto e si apriva fredda (robot, club nuovo, 2,6 s); ma si vede per prima, appena si tocca «Vivi la Settimana»: l'ufficio viene dopo. Ora l'ufficio le cede il posto e si rimonta sotto l'intervista
+   mentre la si guarda. Con un posto solo resta tutto com'era. Rosso window.__CPM_NO_G3714 */
+function _g3714(){return !(typeof window!=='undefined'&&window.__CPM_NO_G3714)&&_g3559()&&_pari3559()>1;}
+function _zona3714(){const P=_g3714()&&_PR3441.get('zona');return !!(P&&!P.preso);}
+function _posto3714(A){if(!_g3714()||A.monta.length||!A.pronte.includes('ufficio')||A.pronte.length<_pari3559())return false;_cedi3559('ufficio');const o=_CODA3559.get('ufficio');if(o)o.t+=120000;return true;}
+function _segue3656(q,k){if(typeof window!=='undefined'&&(window.__CPM_NO_G3656||_poca3658()&&window.__CPM_NO_G3659))return false;if(q==='ritiro'&&(!k||k==='partenza')&&_piazza3686()===2)return true;if(q==='gala'&&(!k||k==='presidente')&&_cena3689(k))return true;const p=_SEGUITO3656[q]||(_poca3658()?_SEGUITO3659[q]:null)||(q==='ufficio'&&_g3714()&&(_PR3441.get('zona')||{}).preso?'zona':q==='ufficio'&&_g3695()?'stampa':null),w=p&&(window.__CPM_W3441||{})[p];if(!w)return false;if(k)return p===k&&!!w.pronta;const P=_PR3441.get(p);return !!(P&&P.preso&&(w.viva||w.pronta||_aperta3688(p,w)));}
 function _g3559(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G3559);}catch(_e){return true;}}
 /* [giro 3658 · PO-3885, Antonio 28/12 «le prestazioni del gioco devono essere davvero importanti»] ANCHE CON POCA MEMORIA LA SCENA E' PRONTA. Sotto i 4 GB non si preparava niente (prudenza del 3441, mai misurata): i telefoni
    piu' lenti aprivano ogni scena fredda. Misurato: una scena pronta dietro la Home occupa quanto la stessa scena guardata (853 contro 864 MB sul banco), quindi il picco non cresce se ne resta viva UNA SOLA: qui chi si apre fa
@@ -7072,7 +7088,10 @@ try{if(typeof document!=='undefined')document.addEventListener('visibilitychange
    teneva una scena sola: a fine stagione il gala occupava il posto e la cena del presidente si apriva fredda. In Home con due scene pronte si resta sotto il picco della partita; in cambio qui la partita butta le scene in attesa.
    Rosso window.__CPM_NO_G3678 */
 function _media3678(){const m=_ram3658();return m>=4&&m<6&&!(typeof window!=='undefined'&&window.__CPM_NO_G3678);}
-function _pari3559(){const m=_ram3658();return m>0&&m<6&&!_media3678()?1:2;}
+function _pari3559(k,A){const m=_ram3658();return m>0&&m<6&&!_media3678()&&!_cena3756(k,A)?1:2;}
+/* [giro 3756 · PO-3983, Antonio 28/12 «il caricamento è molto lento, a volte diversi secondi»] CON 2-3 GB, A CAMPIONATO FINITO, SONO PRONTE INSIEME LA CENA DEL PRESIDENTE E IL GALA. Il posto era uno: lo teneva il gala e «Vai alla cena» si
+   apriva fredda (robot, 6,5 s). Le due stavano gia' vive insieme a cena aperta (giro 3689): in attesa dietro la Home occupano lo stesso, il picco non cresce. Solo questa coppia; aperto il gala la cena si smonta. Rosso window.__CPM_NO_G3756 */
+function _cena3756(k,A){return !!A&&(k==='gala'||k==='presidente')&&A.pronte.length===1&&A.pronte[0]===(k==='gala'?'presidente':'gala')&&_poca3658()&&!(typeof window!=='undefined'&&window.__CPM_NO_G3756);}
 /* [giro 3578 · PO-3805, Antonio 28/12 «il caricamento è molto lento, a volte diversi secondi»] LA SCENA SCELTA NON PERDE IL POSTO. Fra il tocco e l'apertura passa almeno un quarto di secondo: se in
    quell'attimo cominciava a prepararsi da sola un'altra scena (il ritiro dopo il pullman), quella scelta, pronta, tornava in fila e nessuno la rimontava: si apriva dopo 25 s. Chi e' stato toccato si
    segna qui e finche' non si apre le altre aspettano. Rosso window.__CPM_NO_G3578 */
@@ -7080,37 +7099,52 @@ const _SCELTI3578=new Map();
 function scelta3578(k){if(!(typeof window!=='undefined'&&window.__CPM_NO_G3578))_SCELTI3578.set(k,performance.now());}
 function _scelto3578(k){const ora=performance.now();for(const [q,t] of _SCELTI3578){if(ora-t>26000){_SCELTI3578.delete(q);continue;}const P=_PR3441.get(q);if(q!==k&&P&&!P.preso)return true;}return false;}
 function _altre3559(k){const W=(typeof window!=='undefined'&&window.__CPM_W3441)||{},monta=[],pronte=[];for(const [q,P] of _PR3441)if(!P.preso&&q!==k)((W[q]&&W[q].pronta)||performance.now()-P.t>60000?pronte:monta).push(q);return {monta,pronte};}
-function posto3559(k){if(!_g3559())return ![..._PR3441].some(([q,P])=>!P.preso&&q!==k);const A=_altre3559(k);return !A.monta.length&&A.pronte.length<_pari3559();}
+function posto3559(k){if(!_g3559())return ![..._PR3441].some(([q,P])=>!P.preso&&q!==k);const A=_altre3559(k);return !A.monta.length&&A.pronte.length<_pari3559(k,A);}
 /* [giro 3562 · PO-3789, Antonio 28/12 «il caricamento e' molto lento, a volte diversi secondi»] CHI STAI PER TOCCARE PASSA DAVANTI ALLA SCELTA. Con un'offerta aperta la scena della scelta non puo' aprirsi (aspetta che le finestre
    si chiudano), ma occupava il posto: firma aperta fredda in 10 s, visite in 5,9 (robot, processore a un quarto). Ora scelta aspetta in fila finche' firma e visite non sono montate, e non si monta sotto di loro.
    Rosso window.__CPM_NO_G3562 */
 /* [giro 3662 · PO-3889] anche l'arrivo al club nuovo: la scena di una scelta lo buttava a meta' proprio mentre si stava per aprire (2,5 s di attesa invece di niente). Rosso __CPM_NO_G3662 */
-const _PRIMA3562=['firma','infermeria'];try{if(typeof window==='undefined'||!window.__CPM_NO_G3662)_PRIMA3562.push('arrivoclub');}catch(_e){}function _g3562(){return _g3559()&&!(typeof window!=='undefined'&&window.__CPM_NO_G3562);}
+const _PRIMA3562=['firma','infermeria'];try{if(typeof window==='undefined'||!window.__CPM_NO_G3662)_PRIMA3562.push('arrivoclub');}catch(_e){}
+/* [giro 3712 · PO-3939, Antonio 28/12 «il caricamento è molto lento, a volte diversi secondi»] LA SERATA DI PRESENTAZIONE PASSA DAVANTI ALLA SCELTA. A inizio stagione la scena di una scelta (l'investimento, le vacanze) si vede solo
+   quando le finestre dell'apertura sono chiuse, ma si montava prima e la serata restava in fila: «Vai allo stadio» 8,4 s (robot, processore a meta'). Ora la scelta aspetta la serata. Rosso __CPM_NO_G3712 */
+function _g3712(){return !(typeof window!=='undefined'&&window.__CPM_NO_G3712);}try{if(_g3712())_PRIMA3562.push('presentazione');}catch(_e){}function _g3562(){return _g3559()&&!(typeof window!=='undefined'&&window.__CPM_NO_G3562);}
 function _cediScelta3562(){if(!_g3562())return;const P=_PR3441.get('scelta');if(!P||P.preso)return;const A=_altre3559('');if(A.monta.includes('scelta')||A.pronte.length>=_pari3559())_cedi3559('scelta');}
 /* [giro 3686 · PO-3913, Antonio 28/12 «Spingi tanto sull'ottimizzazione delle scene 3D»] scelta l'estate e toccato subito «Avvia Stagione», la scena delle vacanze (che si vede solo dopo) si montava insieme al pullman
    e teneva fermo il campo del ritiro. Finche' si guarda il ritiro sta in fila; gia' pronta resta dov'e', se c'e' posto per due. Rosso window.__CPM_NO_G3686 */
 let _fermo3686=false;function fermaScelta3686(si){_fermo3686=si;if(!si)return;_SCELTI3578.delete('scelta');const P=_PR3441.get('scelta'),W=(window.__CPM_W3441||{}).scelta;if(P&&!P.preso&&!(W&&W.pronta&&_pari3559()>1))_cedi3559('scelta');}
 /* il pullman aperto senza preparazione: 0 = non c'e', 1 = si sta montando, 2 = si vede. Il campo del ritiro comincia sotto di lui solo quando si vede */
 function _piazza3686(){try{if(window.__CPM_NO_G3686||!davanti3576('[data-cpm="pullman1020"]'))return 0;const G=window.__CPM_G1020;return G&&G.pronta?2:1;}catch(_e){return 0;}}
-function _aspetta3562(k,A){return k==='scelta'&&_fermo3686||k==='ritiro'&&_piazza3686()===1||k==='scelta'&&_g3562()&&(A.monta.some(q=>_PRIMA3562.includes(q))||A.pronte.length>=_pari3559()&&A.pronte.some(q=>_PRIMA3562.includes(q)));}
+/* [giro 3715 · PO-3942, Antonio 28/12 «il caricamento è molto lento, a volte diversi secondi»] LA CENA DEL PRESIDENTE E' PRONTA A CAMPIONATO FINITO. La riunione tecnica di una partita gia' giocata restava pronta e teneva uno dei due posti,
+   l'altro lo prendeva il gala: «Vai alla cena» si apriva fredda (robot, 5,3 s). Ora la riunione che non serve piu' se ne va, e con almeno due posti si monta prima la cena, che ha il tasto sulla Home, poi il gala (o la parata),
+   che viene dopo «Chiudi la stagione». Al massimo 20 s, poi il gala va avanti lo stesso. Rosso window.__CPM_NO_G3715 */
+const _CENA3715={k:'',t:0};
+function _g3715(){return !(typeof window!=='undefined'&&window.__CPM_NO_G3715);}
+function cena3715(k){if(k!==_CENA3715.k){_CENA3715.k=k||'';_CENA3715.t=performance.now();}}
+function _prima3715(){if(!_CENA3715.k||!_g3715()||!_g3559()||_pari3559()<2||performance.now()-_CENA3715.t>20000)return false;const P=_PR3441.get('presidente');return !(P&&(P.preso||((window.__CPM_W3441||{}).presidente||{}).pronta));}
+function viaRiu3715(){const P=_PR3441.get('riunione');if(P&&!P.preso&&_g3715())buttaRiu3504();}
+/* [giro 3753 · PO-3980, Antonio 28/12 «il caricamento è molto lento, a volte diversi secondi»] IL RITIRO PASSA DAVANTI ALLA SALA STAMPA. Appena arrivato in un club nuovo a inizio stagione la sala della presentazione (che si vede giorni
+   dopo, alla prima partita) si montava prima del pullman e del campo del ritiro, che sono i prossimi due tocchi: pullman freddo e campo dopo 8,6 s (robot, 4 GB, dalla Primavera). Ora la sala aspetta finche' pullman o campo sono in fila.
+   Rosso window.__CPM_NO_G3753 */
+function _g3753(){return !(typeof window!=='undefined'&&window.__CPM_NO_G3753);}
+function _aspetta3562(k,A){return k==='stampa'&&_g3753()&&(_CODA3559.has('partenza')||_CODA3559.has('ritiro'))||(k==='gala'||k==='parata')&&_prima3715()||k==='scelta'&&_fermo3686||k==='ritiro'&&_piazza3686()===1||k==='scelta'&&_g3562()&&(_g3712()&&_CODA3559.has('presentazione')||A.monta.some(q=>_PRIMA3562.includes(q))||A.pronte.length>=_pari3559()&&A.pronte.some(q=>_PRIMA3562.includes(q)));}
 /* [giro 3668 · PO-3895, Antonio 28/12 «il caricamento e' molto lento, a volte diversi secondi»] LA CONFERENZA QUASI PRONTA NON SI BUTTA. Con «Vai al prossimo momento» l'ufficio e poi la scelta si prendevano il posto mentre la
    sala stampa si stava montando (5,8 e 5,2 s gia' spesi, robot sul cambio di club): l'intervista si apriva fredda, 5,4 s. Chi ha gia' i corpi, o si monta da 3 s, finisce (ne servono 1-3); l'altra aspetta in fila e parte
    subito dopo. Mai oltre 12 s. Rosso window.__CPM_NO_G3668 */
 function _quasi3668(k,A){if(typeof window==='undefined'||window.__CPM_NO_G3668||(k!=='ufficio'&&k!=='scelta')||!A.monta.includes('stampa'))return false;const P=_PR3441.get('stampa'),d=performance.now()-P.t;return d<12000&&(d>3000||!!((window.__CPM_W3441||{}).stampa||{}).corpi);}
 function _inFila3559(k,o){_CODA3559.delete(k);_CODA3559.set(k,{...o,t:performance.now()});if(_giro3559)return;
   _giro3559=setInterval(()=>{if(typeof window!=='undefined'&&window.__CPM_IN_PARTITA923)_CODA3559.clear();/* dopo la partita i dati sono altri */const ora=performance.now();for(const [q,o] of _CODA3559)if(ora-o.t>60000)_CODA3559.delete(q);
-    if(!_CODA3559.size){clearInterval(_giro3559);_giro3559=0;return;}if(_VELATI1029>0||_poca3658()&&document.hidden)return;const sotto3656=_davanti3526();if(sotto3656&&![..._CODA3559.keys()].some(q=>_segue3656(q)))return;/* mai due caricamenti insieme, mai sotto una scena che si guarda (tranne il suo seguito, giro 3656) */for(const [q,o] of _CODA3559)if((!sotto3656||_segue3656(q))&&posto3559(q)){_CODA3559.delete(q);preparaScena3441(q,o.elemento,o.firma,o.misura);return;}},500);}
+    if(!_CODA3559.size){clearInterval(_giro3559);_giro3559=0;return;}if(_VELATI1029>0||_poca3658()&&document.hidden)return;const sotto3656=_davanti3526();if(sotto3656&&![..._CODA3559.keys()].some(q=>_segue3656(q)))return;/* mai due caricamenti insieme, mai sotto una scena che si guarda (tranne il suo seguito, giro 3656) */for(const [q,o] of _CODA3559)if((!sotto3656||_segue3656(q))&&!(q==='scelta'&&_g3712()&&_CODA3559.has('presentazione'))&&posto3559(q)){_CODA3559.delete(q);preparaScena3441(q,o.elemento,o.firma,o.misura);return;}},500);}
 function _cedi3559(k){const P=_PR3441.get(k);buttaScena3441(k);if(P)_inFila3559(k,{elemento:P.elemento,firma:P.firma,misura:P.misura});}
 function buttaScena3441(k){_CODA3559.delete(k);const P=_PR3441.get(k);if(!P)return;_PR3441.delete(k);if(!P.preso&&!(typeof window!=='undefined'&&window.__CPM_NO_G3576))_VIA3576.add(P.el);setTimeout(()=>{try{P.root.unmount();}catch(_e){}try{P.el.remove();}catch(_e){}_VIA3576.delete(P.el);},0);}
 function preparaScena3441(k,elemento,firma='',misura=''){/* [giro 3504] misura = CSS del riquadro vero, se la scena non e' a tutto schermo: con un'altra forma l'inquadratura cambia */try{const Q=_PR3441.get(k);if(Q&&!Q.preso&&Q.firma!==firma)buttaScena3441(k);if(!_g3441()||typeof document==='undefined'||typeof ReactDOM==='undefined'||!ReactDOM.createRoot||_PR3441.has(k)||_niente3658()||(typeof window!=='undefined'&&window.__CPM_GLB===false))return false;
   if(_poca3658()&&(document.hidden||_davanti3526()&&!_segue3656(k))){_inFila3559(k,{elemento,firma,misura});return true;}/* [giro 3658] una sola scena viva */
-  if(_g3559()){const A=_altre3559(k);if((A.monta.length&&!_SUB3559.has(k))||_aspetta3562(k,A)||_scelto3578(k)||_quasi3668(k,A)){_inFila3559(k,{elemento,firma,misura});return true;}for(const q of A.monta)_cedi3559(q);while(A.pronte.length>=_pari3559())_cede3695(A.pronte);_CODA3559.delete(k);}
+  if(k==='presentazione'&&_g3712())_cediScelta3562();if(_g3559()){const A=_altre3559(k);if((A.monta.length&&!_SUB3559.has(k))||_aspetta3562(k,A)||_scelto3578(k)||_quasi3668(k,A)){_inFila3559(k,{elemento,firma,misura});return true;}for(const q of A.monta)_cedi3559(q);while(A.pronte.length>=_pari3559(k,A))_cede3695(A.pronte);_CODA3559.delete(k);}
   const _due3464=!(typeof navigator!=='undefined'&&navigator.deviceMemory>0&&navigator.deviceMemory<6);if(!_g3559())for(const [k2,P] of [..._PR3441])if(!P.preso&&!(_due3464&&(k==='spogliatoio'&&k2==='arrivo'||k==='parata'&&k2==='gala'||k==='ritiro'&&k2==='partenza'/* giro 3499 */)))buttaScena3441(k2);/* [giro 3464] l'arrivo e poi lo spogliatoio della stessa partita possono aspettare insieme, da 6 GB in su */
   const el=document.createElement('div');el.setAttribute('data-pronta3441','attesa');el.setAttribute('data-k3441',k);el.setAttribute('aria-hidden','true');
   el.style.cssText='position:fixed;inset:0;overflow:hidden;z-index:-1;opacity:0.001;pointer-events:none;'+(misura?'right:auto;bottom:auto;'+misura:'');/* non a zero: a zero il browser non compone la tela e il lavoro della scheda slitta a dopo il tocco */
-  document.body.appendChild(el);const root=ReactDOM.createRoot(el);_PR3441.set(k,{el,root,firma,preso:false,elemento,misura,t:performance.now()});_w3441(k,{t0:Math.round(performance.now()),pronta:null,presa:null});root.render(elemento);return true;}catch(_e){return false;}}
+  document.body.appendChild(el);const root=ReactDOM.createRoot(el);_PR3441.set(k,{el,root,firma,preso:false,elemento,misura,t:performance.now()});_w3441(k,{t0:Math.round(performance.now()),pronta:null,presa:null});root.render(<Nascosta3745.Provider value={true}>{elemento}</Nascosta3745.Provider>);return true;}catch(_e){return false;}}
 /* firma = i dati della scena: se dalla preparazione sono cambiati (un altro numero di maglia, un altro compagno) la scena si monta da capo */
-function ScenaPronta3441({k,firma='',children}){const ref=React.useRef(null);const[P]=React.useState(()=>{_CODA3559.delete(k);_SCELTI3578.delete(k);if(_poca3658())for(const [q,P] of [..._PR3441])if(q!==k&&!P.preso&&!_segue3656(q,k))_cedi3559(q);/* [giro 3658] */if(_g3559())for(const q of _altre3559(k).monta)if(_DIETRO3559.has(q)&&!_segue3656(q,k)||q==='scelta'&&_g3562()&&_PRIMA3562.includes(k))_cedi3559(q);/* due caricamenti insieme rimettevano il velo sulla scena appena aperta */const q=_PR3441.get(k);if(!q||q.preso)return null;if(q.firma===firma)return q;buttaScena3441(k);return null;});React.useLayoutEffect(()=>{if(P)P.root.render(children);});
+function ScenaPronta3441({k,firma='',children}){const ref=React.useRef(null);const[P]=React.useState(()=>{_CODA3559.delete(k);_SCELTI3578.delete(k);if(_poca3658())for(const [q,P] of [..._PR3441])if(q!==k&&!P.preso&&!_segue3656(q,k))_cedi3559(q);/* [giro 3658] */if(_g3559())for(const q of _altre3559(k).monta)if(_DIETRO3559.has(q)&&!_segue3656(q,k)||q==='scelta'&&_g3562()&&_PRIMA3562.includes(k))_cedi3559(q);/* due caricamenti insieme rimettevano il velo sulla scena appena aperta */const q=_PR3441.get(k);if(!q||q.preso)return null;if(q.firma===firma)return q;buttaScena3441(k);return null;});React.useLayoutEffect(()=>{if(P)P.root.render(<Nascosta3745.Provider value={false}>{children}</Nascosta3745.Provider>);});
   React.useLayoutEffect(()=>{if(!P||!ref.current)return;P.preso=true;if(_altra3687(k))_lascia3687(1200);const w=P.el.clientWidth,h=P.el.clientHeight;ref.current.appendChild(P.el);P.el.setAttribute('data-pronta3441','presa');P.el.removeAttribute('aria-hidden');
     P.el.style.cssText='position:absolute;inset:0;overflow:hidden;';_w3441(k,{presa:Math.round(performance.now()),misure:[w,h,P.el.clientWidth,P.el.clientHeight]});if(P.el.clientWidth!==w||P.el.clientHeight!==h)try{window.dispatchEvent(new Event('resize'));}catch(_e){}
     return()=>buttaScena3441(k);},[]);// eslint-disable-line
@@ -14758,11 +14792,16 @@ function _g2601(){return !(typeof window!=='undefined'&&(window.__CPM_NO_G2601||
    misurato, la piazza del pullman restava viva da __CPM_G1020 / __CPM_AUT2450 / __CPM_FOLLA499_RES fino alla scena dopo. Si toccano solo gli oggetti nuovi che tengono un pezzo di scena. */
 /* [giro 3498] il testimone del ritiro, che ora nasce dietro la Home mentre il pullman e' aperto, e' di un'altra scena viva: la chiusura del pullman lo svuotava e la camera del ritiro si fermava */
 const _ALTRUI3498=new WeakSet();
+/* [giro 3755 · PO-3982] CHI SI CHIUDE NON SPEGNE LA SALA CHE ASPETTA. Lo stesso valeva per la sala stampa montata dietro mentre il pullman e' aperto: chiudendo il pullman la platea perdeva il suo passo («viva1903.passo is not a
+   function» a ogni fotogramma) e la sala si apriva ferma. Un testimone i cui pezzi stanno in un'altra scena, non ancora chiusa, non si tocca. Rosso window.__CPM_NO_G3755 */
+const _CHIUSE3755=new WeakSet();
+function _daAltri3755(o,mia,d){for(const k of Object.keys(o)){const v=o[k];if(!v||typeof v!=='object'||ArrayBuffer.isView(v))continue;if(v.isObject3D){let x=v;while(x.parent)x=x.parent;if(x.isScene&&x!==mia&&!_CHIUSE3755.has(x))return true;}
+  else if(d<3&&(Array.isArray(v)?v.length:Object.getPrototypeOf(v)===Object.prototype)&&_daAltri3755(Array.isArray(v)?v.slice(0,24):v,mia,d+1))return true;}return false;}
 function _testimoni3341(){const P=new WeakSet(),giro=f=>{for(const k of Object.keys(window))if(k.startsWith('__CPM_')){const o=window[k];if(o&&typeof o==='object')f(o);}};try{giro(o=>P.add(o));}catch(_e){}
   const grafico=x=>!!x&&typeof x==='object'&&!!(x.isObject3D||x.isMaterial||x.isBufferGeometry||x.isTexture||x.isWebGLRenderer||(x.domElement&&x.capabilities)),tiene=(o,d)=>{for(const k of Object.keys(o)){const v=o[k];if(!v||typeof v!=='object'||ArrayBuffer.isView(v))continue;if(grafico(v)||d<2&&(Array.isArray(v)||Object.getPrototypeOf(v)===Object.prototype)&&tiene(v,d+1))return true;}return false;};
   /* [giro 3605 · PO-3832] due pullman vivi insieme (quello preparato dietro la Home che si chiude, quello del «Salta il racconto» che si apre): chi si chiudeva svuotava i testimoni dell'altro, e la fila
      dei compagni restava senza il suo passo («P.passo is not a function»: nessuno saliva). Ora svuota solo l'ultimo rimasto. Rosso window.__CPM_NO_G3605 */
-  const V=_VIVI3605,g05=!window.__CPM_NO_G3605,io={};if(!V.size)_PRIMA3605=P;const P0=g05?_PRIMA3605:P;V.add(io);return()=>{V.delete(io);try{if(V.size&&g05)return;/* contro la fotografia del primo: anche i testimoni di chi si e' chiuso intanto */giro(o=>{if(!P0.has(o)&&!_ALTRUI3498.has(o)&&!grafico(o)&&tiene(o,0))_spoglia2482(o);});}catch(_e){}};}
+  const V=_VIVI3605,g05=!window.__CPM_NO_G3605,io={};if(!V.size)_PRIMA3605=P;const P0=g05?_PRIMA3605:P;V.add(io);return mia=>{V.delete(io);if(mia)_CHIUSE3755.add(mia);const g55=!!mia&&!window.__CPM_NO_G3755;try{if(V.size&&g05)return;/* contro la fotografia del primo: anche i testimoni di chi si e' chiuso intanto */giro(o=>{if(!P0.has(o)&&!_ALTRUI3498.has(o)&&!grafico(o)&&tiene(o,0)&&!(g55&&_daAltri3755(o,mia,0)))_spoglia2482(o);});}catch(_e){}};}
 const _VIVI3605=new Set();let _PRIMA3605=null;
 function _g3342(){try{return !window.__CPM_NO_G3342;}catch(_e){return false;}}
 function imbarco3342({T,scene,bus,tela,HL,Z,ZB,club,noi,noi2,nomi,ora,vivo,scocca}){
@@ -15229,7 +15268,7 @@ function Pullman1020({club=null,opp=null,stadio="",onFine=null,neutro=false,comp
     window.addEventListener('resize',onR);
     return()=>{alive=false;_BUS3660.delete(bus3660);cancelAnimationFrame(raf);window.removeEventListener('resize',onR);
       try{scene.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){const m=Array.isArray(o.material)?o.material:[o.material];m.forEach(x=>{if(x.map)x.map.dispose();if(x.emissiveMap&&x.emissiveMap!==x.map)x.emissiveMap.dispose();x.dispose&&x.dispose();});}});}catch(_e){}
-      try{renderer.dispose();if(renderer.forceContextLoss)renderer.forceContextLoss();}catch(_e){}try{if(renderer.domElement&&renderer.domElement.parentNode)renderer.domElement.parentNode.removeChild(renderer.domElement);}catch(_e){}if(lascia3341){imb=null;G.imbarco3342=null;lascia3341();}};
+      try{renderer.dispose();if(renderer.forceContextLoss)renderer.forceContextLoss();}catch(_e){}try{if(renderer.domElement&&renderer.domElement.parentNode)renderer.domElement.parentNode.removeChild(renderer.domElement);}catch(_e){}if(lascia3341){imb=null;G.imbarco3342=null;lascia3341(scene);}};
   },[],PAR);
   return <div data-cpm="pullman1020" style={parte?{position:"absolute",inset:0,overflow:"hidden",opacity:visto3342?1:0,transition:"opacity .45s"}:{position:"fixed",inset:0,zIndex:1000,background:sf2756("#0d1428"),overflow:"hidden"}}>
     <div ref={ref} style={{position:"absolute",inset:0}}/>
@@ -15766,6 +15805,12 @@ function stemmaTela1021(team,T,px,onOk){const c=document.createElement("canvas")
    diritti, parete accesa, fari dietro il tabellone con la luce che sfuma, e il pavimento lucido specchia il tabellone (caselle che girano comprese).
    Rosso __CPM_NO_G2904. Guardiano npm run sorteggio-vicino-2904. */
 function _g2904(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G2904);}catch(_e){return true;}}
+/* [giro 3744 · PO-3971, Antonio 28/12 «il caricamento è molto lento, a volte diversi secondi»] IL SORTEGGIO E' PRONTO QUANDO SI TOCCA. Aveva il suo tasto ma si montava davanti a te. Ora si monta mentre
+   il tasto e' a schermo, con l'orologio fermo all'inizio, e solo se c'e' un posto libero: non ne toglie a nessuno. Rosso window.__CPM_NO_G3744 */
+function _firma3744(q){try{const c=o=>o?[o.id||null,o.n||o.name||null]:null;return JSON.stringify([q.forma,c(q.club),(q.avv||[]).map(c),q.comp||null,q.turno||""]);}catch(_e){return String(Math.random());}}
+function PreparaSort3744({dati}){const f=_firma3744(dati),R=React.useRef(dati);R.current=dati;React.useEffect(()=>{if(window.__CPM_NO_G3744||typeof THREE==='undefined'||!_g1021())return;let iv=0;const via=dopoVelo3441(()=>{const g=()=>{if(!_PR3441.has('sorteggio')&&posto3559('sorteggio')&&!_davanti3526())preparaScena3441('sorteggio',<Sorteggio1021 {...R.current}/>,f);};g();iv=setInterval(g,700);},1);
+  return()=>{via();clearInterval(iv);const P=_PR3441.get('sorteggio');if(P&&!P.preso)buttaScena3441('sorteggio');};},[f]);return null;}
+function SorteggioPronto3744(q){const d={forma:q.forma,club:q.club,avv:q.avv,comp:q.comp,turno:q.turno};return <ScenaPronta3441 k="sorteggio" firma={_firma3744(d)}><Sorteggio1021 {...q}/></ScenaPronta3441>;}
 function Sorteggio1021({forma="girone",club=null,avv=[],comp="UCL",turno="",onFine=null}){
   useAmbiente3494('sala');
   const ref=React.useRef(null);const fineRef=React.useRef(false);const cbRef=React.useRef(onFine);cbRef.current=onFine;const [nero,setNero]=React.useState(false);const [visti,setVisti]=React.useState(0);
@@ -15780,8 +15825,8 @@ function Sorteggio1021({forma="girone",club=null,avv=[],comp="UCL",turno="",onFi
   _useScena3474(ref,()=>{
     const host=ref.current;const G={pronta:false,forma,tScena:0,rivelate:[],quadro:[],stemmi:0,stemmiAttesi:1+loro.length,caselle:loro.length,nomi:loro.map(nomeDi),club:nomeDi(noi),errore:null,fine:null,fot:0};
     try{window.__CPM_G1021=G;}catch(_e){}
-    let alive=true,raf=0,tPronta=-1;const tAvvio=performance.now();let nv=0;
-    const ritmo=()=>{const now=performance.now();if(tPronta<0&&(G.pronta||now-tAvvio>5000))tPronta=now-_prima2051('sorteggio');let s=tPronta<0?-1:(now-tPronta)/1000;
+    let alive=true,raf=0,tPronta=-1,tAvvio=performance.now();let nv=0,fatta3744=false;const nato3744=tAvvio;
+    const ritmo=()=>{const now=performance.now();if(host&&_attesa3441(host)){tAvvio=now;return -1;}/* [giro 3744] */if(tPronta<0&&(G.pronta||now-tAvvio>5000))tPronta=now-_prima2051('sorteggio');let s=tPronta<0?-1:(now-tPronta)/1000;
       try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_FERMA1021!=null&&s>+window.__CPM_FERMA1021){s=+window.__CPM_FERMA1021;tPronta=now-s*1000;}}catch(_e){}/* solo banco: la cronologia ferma (foto) */
       G.tScena=+s.toFixed(2);let k=0;for(const r of TT.rivela)if(s>=r+0.45)k++;k=Math.min(k,loro.length);if(k!==nv){nv=k;setVisti(k);}
       if(s>=TT.nero&&!G.nero){G.nero=true;setNero(true);}
@@ -15914,7 +15959,7 @@ function Sorteggio1021({forma="girone",club=null,avv=[],comp="UCL",turno="",onFi
     const cY=YB+HT/2;const camA=new T.Vector3(-3.2,4.2,26),camB=new T.Vector3(0,cY-0.4,17.5);const mira=new T.Vector3(),camP=new T.Vector3(),_v=new T.Vector3(),_a=new T.Vector3(),_b=new T.Vector3();
     const ease=u=>u<=0?0:u>=1?1:u*u*(3-2*u);const flip=u=>{if(u<=0)return 0;if(u>=1)return 1;const e=1-Math.pow(1-u,3);return e+Math.sin(u*Math.PI)*0.06;};/* un filo d'inerzia oltre il bordo, poi ferma */
     let fot=0;
-    const tick=()=>{if(!alive)return;raf=requestAnimationFrame(tick);const s=ritmo();const sc=Math.max(0,s);
+    const tick=()=>{if(!alive)return;raf=requestAnimationFrame(tick);const n3744=_attesa3441(renderer.domElement);if(n3744&&fatta3744)return;/* [giro 3744] pronta dietro la schermata: niente piu' disegni */const s=ritmo();const sc=Math.max(0,s);
       /* le caselle si girano */
       let foc=-1;
       for(const c of caselle){if(c.tu){c.cornice.material.opacity=0.28+0.08*Math.sin(sc*2.4);continue;}const r0=TT.rivela[c.i-1];const u=(sc-r0)/0.9;const f=flip(u);
@@ -15937,6 +15982,7 @@ function Sorteggio1021({forma="girone",club=null,avv=[],comp="UCL",turno="",onFi
       const pa=pg.attributes.position;for(let i=0;i<NP;i++){let y=pa.getY(i)+pv[i]*0.016;if(y>17)y=0;pa.setY(i,y);}pa.needsUpdate=true;
       _antiZ1241(scene,'sorteggio',renderer);renderer.render(scene,cam);fot++;G.fot=fot;
       if(!G.pronta){G.pronta=true;}
+      if(n3744&&fot>1&&(G.stemmi>=G.stemmiAttesi||performance.now()-nato3744>8000)){fatta3744=true;_pronta3441(renderer.domElement);}
       if(s>=0&&(fot%3===0||!G.quadro.length)){cam.updateMatrixWorld(true);_a.set(-WT/2,YB,0).project(cam);_b.set(WT/2,YB+HT,0).project(cam);
         G.quadro.push([+sc.toFixed(2),+Math.min(_a.x,_b.x).toFixed(3),+Math.max(_a.x,_b.x).toFixed(3),+Math.min(_a.y,_b.y).toFixed(3),+Math.max(_a.y,_b.y).toFixed(3)]);if(G.quadro.length>400)G.quadro.shift();}
     };
@@ -19260,7 +19306,7 @@ function _davanti3526(){try{for(const c of document.querySelectorAll('canvas'))i
 function preparaPoi3489(k,elemento,firma,subito){if(!_g3489())return undefined;let iv=0,mia=null;const presto=k==='zona'&&!window.__CPM_NO_G3561;const f=()=>{if(!window.__CPM_NO_G3526&&k!=='zona'){const z=_PR3441.get('zona');if(z&&!z.preso)buttaScena3441('zona');}/* anche l'ufficio passa davanti all'intervista */if(_g3559()||!_dietro3441())preparaScena3441(k,elemento(),firma);},
   /* [giro 3526] una scena per volta: chi ha una card da toccare sulla Home (presidente, festa, firma) passa davanti all'intervista della settimana, che riprende quando il posto si libera */
   /* [giro 3559] da 6 GB in su puo' restarne pronta un'altra accanto; l'intervista che si sta montando cede il posto a una card, quella gia' pronta solo se il posto manca */
-  libero=()=>{if(k==='firma'&&!_davanti3526())_cediScelta3562();if(_g3559()){const A=_altre3559(k),z=q=>k==='zona'||q!=='zona';if(A.monta.some(z)||A.pronte.filter(z).length>=_pari3559()||_davanti3526())return false;if(k!=='zona'&&(A.monta.length||A.pronte.length>=_pari3559()))buttaScena3441('zona');return true;}for(const[q,P]of _PR3441)if(!P.preso&&(k==='zona'||q!=='zona'))return false;return !_davanti3526();},
+  libero=()=>{if(k==='ufficio'&&_CODA3559.has('stampa')&&!window.__CPM_NO_G3742)return false;/* [giro 3742] la sala in fila ha un tasto sulla Home: passa prima */if(k==='firma'&&!_davanti3526())_cediScelta3562();if(k==='ufficio'&&_zona3714()&&!posto3559(k))return false;if(_g3559()){const A=_altre3559(k),z=q=>k==='zona'||q!=='zona';if(k==='zona'&&!_davanti3526()&&_posto3714(A))return true;if(A.monta.some(z)||A.pronte.filter(z).length>=_pari3559(k,A)||_davanti3526())return false;if(k!=='zona'&&(A.monta.length||A.pronte.length>=_pari3559(k,A)))buttaScena3441('zona');return true;}for(const[q,P]of _PR3441)if(!P.preso&&(k==='zona'||q!=='zona'))return false;return !_davanti3526();},
   h=()=>{if(mia&&mia.preso||presto&&document.querySelector('[data-cpm="intervista231"]')){clearInterval(iv);return;}const Q=_PR3441.get(k);if(Q){if(!Q.preso)mia=Q;return;}if(libero()&&preparaScena3441(k,elemento(),firma))mia=_PR3441.get(k);},
   g=()=>{if(window.__CPM_NO_G3526){f();return;}iv=setInterval(h,700);h();},via=subito?(f(),()=>{}):dopoVelo3441(g,presto||k==='firma'&&_g3562()?1:0);return()=>{via();clearInterval(iv);const P=_PR3441.get(k);if(P&&!P.preso)buttaScena3441(k);};}
 /* [giro 3525 · PO-3752, Antonio 28/12 «il caricamento e' molto lento, a volte diversi secondi»] LA FESTA CON LA SQUADRA E' PRONTA QUANDO SI TOCCA. Il riquadro del titolo, della promozione o
