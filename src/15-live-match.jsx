@@ -3625,7 +3625,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
     return{key:1000+_n*10,side:"H",dir:_ty<48.5?-1:(_ty>51.5?1:0),high:false,scored:_e==="goal",wide:_e==="wide"||_e==="post",post:_e==="post",blocked:_e==="blocked",
       nome:(t.chi&&t.chi.nome)||null,esito:_e,min:min|0,eroe:false,pun926:{x:+x.toFixed(1),y:+y.toFixed(1),ty:+_ty.toFixed(1)},t0:Date.now()};};
   useEffect(()=>{if(!_CPM_TEST||typeof window==='undefined')return;window.__CPM_VIS926_FORCE=(e,x,y,ty,eroe)=>{try{const _v=vis926Da({esito:e||'saved',from:{x:(x!=null?+x:79)-1.2,y:(y!=null?+y:58)},to:{y:(ty!=null?+ty:46)},chi:{nome:eroe?((player&&player.name)||"PROVA"):"PROVA"}},clockRef.current|0);if(eroe&&!(window.__CPM_NO_G932)){_v.eroe=true;_v.eroe932=true;}/* [giro 932] eroe=true: la punizione dell'eroe (solo collaudo) */vis204Ref.current=_v;setVis204(_v);setCutFx({key:Date.now(),dur:520});return _v.pun926;}catch(_x){return false;}};},[]);// eslint-disable-line -- [giro 926] solo collaudo (?cpmtest=1)
-  useEffect(()=>{if(!_CPM_TEST||typeof window==='undefined')return;window.__CPM_VIS204_FORCE=(e,d,h,er)=>{try{const _e=e||'saved';const _v={key:1000+(vis204N.current++)*10,side:"H",dir:d==null?1:d,high:!!h,scored:_e==="goal",wide:_e==="wide"||_e==="post",post:_e==="post",nome:"PROVA",esito:_e,min:clockRef.current|0,eroe:!!er,t0:Date.now()};vis204Ref.current=_v;setVis204(_v);return true;}catch(_x){return false;}};},[]);// eslint-disable-line -- [giro 204] solo collaudo (?cpmtest=1): apre la scena di sola visione con un esito dato, per foto e sonde
+  useEffect(()=>{if(!_CPM_TEST||typeof window==='undefined')return;window.__CPM_VIS204_FORCE=(e,d,h,er,sd)=>{try{const _e=e||'saved';const _v={key:1000+(vis204N.current++)*10,side:sd||"H",dir:d==null?1:d,high:!!h,scored:_e==="goal",wide:_e==="wide"||_e==="post",post:_e==="post",nome:"PROVA",esito:_e,min:clockRef.current|0,eroe:!!er,t0:Date.now()};vis204Ref.current=_v;setVis204(_v);return true;}catch(_x){return false;}};},[]);// eslint-disable-line -- [giro 204] solo collaudo (?cpmtest=1): apre la scena di sola visione con un esito dato, per foto e sonde
   /* [giro 191 PO-403 B — stacco «breve col tabellone» fra un rigore e l'altro. Rosso __CPM_NO_G191B] Al cambio di rigore (dal secondo in
      poi) lo schermo va al nero per STACCO191_MS col tabellino ✓ ✗ sopra; sotto il nero il 3D rifa' la scena (src/12, _sh191) e la
      rincorsa parte dopo lo stacco. Solo presentazione: la serie, gli esiti e i tempi del tabellino restano quelli di prima. */
@@ -3715,7 +3715,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
     }
     const st=soState.step+1;
     const kickN=Math.floor(Math.max(0,st)/2);
-    const delay=soState.step<-1?1500:(soState.step<0?1500:(st%2===0?1250:1950+((kickN>=1&&!(typeof window!=='undefined'&&window.__CPM_NO_G191B))?SPOSTA191_MS:0)));/* [giro 191 B] dal secondo rigore l'esito arriva dopo lo stacco: il tiro e' spostato di tanto quanto */
+    const delay=soState.step<-1?1500:(soState.step<0?1500:(st%2===0?1250:1950+((kickN>=1&&!(typeof window!=='undefined'&&window.__CPM_NO_G191B))?SPOSTA191_MS:0)+((typeof window!=='undefined'&&(window.__CPM_NO_G3593||window.__CPM_NO_G1767))?0:_EX3593*1000)/* [giro 3593] la rincorsa vera */));/* [giro 191 B] dal secondo rigore l'esito arriva dopo lo stacco: il tiro e' spostato di tanto quanto */
     const t=setTimeout(()=>{
       if(st>=0&&kickN>=soState.seq.length){setSoState(s=>({...s,step:st,cur:null,done:true}));return;}
       if(st<0){setSoState(s=>({...s,step:st}));return;}
@@ -4395,6 +4395,17 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
   /* [giro 502 · PO-713] le teste PO-700 dei 22 in campo + l'eroe si cuociono GIA' nella scheda del prepartita e nelle formazioni (il gioco e' fermo):
      all'ingresso in campo i corpi le trovano pronte. Di nuovo all'ingresso, nel caso la formazione abbia cambiato qualche nome. Ritirata __CPM_NO_G502. */
   useEffect(()=>{try{if(typeof preparaTeste502==='function'&&(phase==='matchday'||phase==='formations'||phase==='walkout'))preparaTeste502([player&&player.name].concat((matchPlayers||[]).map(e=>e&&e.nf)).concat(arbitro3230(typeof _oppClubObj!=='undefined'?_oppClubObj:null)/* [giro 3230] */).concat((()=>{try{if(typeof window!=='undefined'&&window.__CPM_NO_G553)return [];const F=(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_CHIAVI553)||null;const st=staff553((F&&F.casa)||(misterInPartita(player,context)||{}).name||'mister',(F&&F.ospiti)||chiaveOspiti553(typeof _oppClubObj!=='undefined'?_oppClubObj:null));return st?['casaM','ospM','casaV','ospV'].map(k=>st[k]&&st[k].fg).filter(Boolean):[];}catch(_e){return [];}})()));/* [giro 553] dopo i ventidue, lo staff della panchina (figurine «mister») */}catch(_e){}},[glbTry,phase==='walkout']);/* [giro 233 PO-453] i modelli della partita si chiedono all'apertura della partita (scheda del prepartita), non all'apertura del menu; «Riprova» li richiede *//* [giro 196] una partita non eredita l'attesa o il 2D della precedente */
+  /* [giro 3624b · PO-3851, coordinatore 29/12 «nessuna attesa all'ingresso in campo deve poter restare accesa per sempre»] RETE DI SICUREZZA.
+     Se dopo __CPM_CAP3624 ms (45 s) dall'inizio dell'ingresso le squadre sono ancora trattenute al tunnel (__CPM_WALKHOLD74 o __CPM_ATT196),
+     l'ingresso riparte da solo, sempre in 3D (mai _vai2D196): l'attesa dei corpi passa dalla stessa uscita del giro 1200 (via1200) e il 3D
+     smette di trattenere (__CPM_RETE3624ON). Traccia per i controlli: window.__CPM_RETE3624 {n,log} + cpmEv("rete3624"); prova-sito e' rossa se
+     scatta senza CPM_RETE_OK. Sotto l'avviso 209 decide il giocatore e la rete non tocca nulla. Rosso __CPM_NO_G3624B. */
+  useEffect(()=>{if(phase!=="walkout"||(typeof window!=='undefined'&&window.__CPM_NO_G3624B))return;const t0=Date.now();try{window.__CPM_RETE3624ON=false;}catch(_e){}
+    const iv=setInterval(()=>{try{if(avviso209Ref.current||modo2D196Ref.current)return;if(!(window.__CPM_WALKHOLD74===true||window.__CPM_ATT196===true))return;const ms=Date.now()-t0;if(ms<(+window.__CPM_CAP3624||45000))return;
+      const c=att196Ref.current;c.via1200=1;c.t=0;window.__CPM_RETE3624ON=true;const att=window.__CPM_ATT196===true;window.__CPM_ATT196=false;
+      const r=window.__CPM_RETE3624||(window.__CPM_RETE3624={n:0,log:[]});r.n++;if(r.log.length<8)r.log.push({ms,att,k:c.k||''});try{cpmEv("rete3624",{ms,att,k:c.k||''});}catch(_e){}
+      _att196(null);if(corpiHold232Ref.current){corpiHold232Ref.current=false;setCorpiHold232(false);}clearInterval(iv);}catch(_e){}},500);
+    return()=>{clearInterval(iv);try{window.__CPM_RETE3624ON=false;}catch(_e){}};},[phase]);
   useEffect(()=>{/* [giro 196] l'ingresso in campo aspetta i corpi giusti */
     if(phase!=="walkout"||!_g196On()||modo2D196Ref.current)return;
     const _glbExp=window.__CPM_GLB!==false&&(function(){try{return localStorage.getItem('cpm-glb')!=='0';}catch(e){return true;}})();

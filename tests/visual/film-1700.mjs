@@ -80,6 +80,16 @@ if (E.CPM_GI) {
   await regArray();
   fs.writeFileSync(OUT + '/scene.json', JSON.stringify(fuori)); await b.close(); srv.close(); process.exit(0);
 }
+/* [giro 3593] RIGORE DI SOLA VISIONE (stesso ramo della serie finale): CPM_VIS=goal|saved|wide|post[:eroe|:avv], una scena per voce separata da virgola */
+if (E.CPM_VIS) {
+  await page.evaluate(() => { window.__CPM_AUTOPLAY(false); window.__FILM.on(); }); const fuori = {}, SEC = +(E.CPM_SEC || 5); let nv = 0;
+  for (const v of E.CPM_VIS.split(',')) { const [es, chi] = v.split(':'), fr = [], nome = 'vis' + nv++;
+    console.log(nome, v, await page.evaluate(([e, h, a]) => window.__CPM_VIS204_FORCE(e, null, false, h, a ? 'A' : 'H'), [es, chi === 'eroe', chi === 'avv']));
+    for (let i = 0; i < SEC * 1000 / DT; i++) { const foto = OGNI > 0 && i % OGNI === 0; fr.push(await page.evaluate(async ([d, s]) => { await window.__FILM.passo(d, s); return { t: performance.now(), tit: document.body.innerText.includes('PROVA') }; }, [DT, !foto]));
+      if (foto) await page.screenshot({ path: OUT + `/${nome}-${String(i).padStart(4, '0')}.jpg`, type: 'jpeg', quality: 85, animations: 'allow' }); }
+    fuori[nome] = fr; for (let i = 0; i < 40; i++) await page.evaluate(() => window.__FILM.passo(100, true)); }
+  await regArray(); fs.writeFileSync(OUT + '/scene.json', JSON.stringify(fuori)); await b.close(); srv.close(); process.exit(0);
+}
 let n = 0, hl = 0, prev = ''; const idx = [], t0 = Date.now(), MAX = +(E.CPM_MAXF || 900), leggi = (E.CPM_LEGGI || '').split(',').filter(Boolean);
 await page.evaluate(() => window.__FILM.on());
 while (Date.now() - t0 < +(E.CPM_TETTO || 500000)) {
