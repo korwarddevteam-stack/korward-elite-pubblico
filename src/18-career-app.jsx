@@ -3559,7 +3559,7 @@ const getThisWeekMatchday=()=>{
   const par3545=fin3545&&!fin3545.podio?fin3545:null;
   /* [giro 3547 · PO-3774] col podio c'e' prima il gala, ma chi lo salta in fretta trovava la parata ancora da montare: quando il gala e' pronto e la Home e' ancora davanti, da 6 GB in su si
      prepara anche lei. Le due aspettano insieme come pullman e spogliatoio (giro 3464). Rosso __CPM_NO_G3547 */
-  useEffect(()=>{if(!fin3545||!fin3545.podio||(typeof window!=='undefined'&&window.__CPM_NO_G3547)||(typeof navigator!=='undefined'&&navigator.deviceMemory>0&&navigator.deviceMemory<6))return;
+  useEffect(()=>{if(!fin3545||!fin3545.podio||(typeof window!=='undefined'&&window.__CPM_NO_G3547)||(typeof navigator!=='undefined'&&navigator.deviceMemory>0&&navigator.deviceMemory<6&&!_media3678()))return;
     const iv=setInterval(()=>{if(statoScelta3437('gala')!=='pronta')return;clearInterval(iv);preparaParata3441(fin3545,player);},400);return()=>clearInterval(iv);},[!!(fin3545&&fin3545.podio),player.season]);// eslint-disable-line
   useEffect(()=>{if(!par3545)return;const via=dopoVelo3441(()=>preparaParata3441(par3545,player),presto3625);return()=>via();},[!!par3545,player.season]);// eslint-disable-line
   useEffect(()=>{if(typeof preparaGala3466!=='function')return;if(gala3466&&!par3545)return dopoVelo3441(()=>preparaGala3466(player),presto3625);

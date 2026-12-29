@@ -29,7 +29,7 @@ await page.waitForFunction(() => window.__R98.v, null, { timeout: 90000, polling
 const R = await page.evaluate(() => ({ ...window.__R98, L: window.__L, modo: document.querySelector('[data-cpm="ritiro489"]').dataset.scena518 })), S = await statoR(page);
 ok('A', (pv - ta) / 1000 <= TP && nP === 5, `dal tocco al pullman ${((pv - ta) / 1000).toFixed(2)} s (tetto ${TP}), persone ${nP}`);
 ok('B', (R.v - R.a) / 1000 <= TETTO && S && S.pronta, `pagina del ritiro senza campo per ${((R.v - R.a) / 1000).toFixed(2)} s (tetto ${TETTO})`);
-ok('C', vive.length <= 1, `scene vive in Home ${vive.length}`);
+ok('C', vive.length <= (GB < 4 ? 1 : 2)/* giro 3678: da 4 GB i posti sono due */, `scene vive in Home ${vive.length}`);
 for (let k = 0; k < 14 && await clicca(page, '^(Vai al finale|Avanti)'); k++) await sleep(500); await page.evaluate(() => { const D = [...document.querySelectorAll('button')].filter(x => x.offsetParent && !/Salta|Vai|Avanti/.test(x.textContent)); D.length && D[D.length > 1 ? 0 : 0].click(); }); await sleep(2500);
 const D = await page.evaluate(() => ({ el: document.querySelectorAll('[data-k3441="ritiro"],[data-k3441="partenza"]').length, altre: [...document.querySelectorAll('[data-pronta3441]')].map(e => e.dataset.k3441 + ' ' + e.dataset.pronta3441).join()/* [giro 3559] a ritiro chiuso un'altra scena in fila puo' ripartire */, rit: !!document.querySelector('[data-cpm="ritiro489"]') })); ok('D', !D.el && !D.rit, `alla fine ${JSON.stringify(D)}`);
 ok('E', !err.length, `errori ${err.length ? err[0] : 0}`);

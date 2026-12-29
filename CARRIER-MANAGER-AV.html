@@ -59684,7 +59684,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
     else{el.style.overflowY="hidden";el.style.paddingBottom="0px";if(wr){wr.style.overflow="hidden";wr.style.flex="1";}}
     return()=>{el.style.zoom="1.12";el.style.background="";el.style.overflowY="";el.style.paddingBottom="";if(wr){wr.style.overflow="";wr.style.flex="";}};},[phase,_zoomDom184]);
   const stagedRef45=useRef(false);/* [7.999.45 taccuino PO SIT #3 «001, eroe >= 43,3 u»] la scena ha messo in posizione l'eroe: finche' non si torna a 'playing' il motore non lo riscrive. Rosso __CPM_NO_STACCO45 */
-  useEffect(()=>{window.__CPM_IN_PARTITA923=true;if(typeof _poca3658==='function'&&_poca3658())for(const [q,P] of [..._PR3441])if(!P.preso)buttaScena3441(q);/* [giro 3658] poca memoria: in partita nessuna scena in attesa */return()=>{window.__CPM_IN_PARTITA923=false;};},[]);/* [giro 923 PO-636] finche' una partita e' aperta l'avviso di aggiornamento non compare (src/19) */
+  useEffect(()=>{window.__CPM_IN_PARTITA923=true;if(typeof _poca3658==='function'&&(_poca3658()||_media3678()))for(const [q,P] of [..._PR3441])if(!P.preso)buttaScena3441(q);/* [giro 3658] poca memoria: in partita nessuna scena in attesa */return()=>{window.__CPM_IN_PARTITA923=false;};},[]);/* [giro 923 PO-636] finche' una partita e' aperta l'avviso di aggiornamento non compare (src/19) */
   useEffect(()=>{phaseRef.current=phase;if(phase!=='playing')fuori712Ref.current=null;/* [giro 712] la fase della scena e' resa: si chiude la guardia dei battiti fuori ordine */if(/^hl_/.test(phase))rip716Ref.current=true;/* [giro 716] dopo ogni scena (aperta dal battito, incatenata o forzata) si deve la ripresa */try{window.__CPM_FASE496=phase;}catch(_e){}/* [giro 496] la cottura delle teste (src/16, _cotto496) rallenta negli highlight */if(phase==='playing')stagedRef45.current=false;return ()=>{try{if(window.__CPM_FASE496===phase)window.__CPM_FASE496='';}catch(_e){}};/* [giro 508] fuori dalla partita nessuna fase vecchia: le teste delle altre scene non aspettano */},[phase]);
   // [7.150.0 direttiva PO «riprendere anche DENTRO la partita»] SNAPSHOT per la ripresa dopo background: su
   //   visibilitychange(hidden)/pagehide salvo clock+punteggio+momentum della partita in corso → se la WebView si
@@ -79393,7 +79393,11 @@ function _poca3658(){const m=_ram3658();return m>=2&&m<4&&!(typeof window!=='und
 function _niente3658(){const m=_ram3658();return m>0&&m<4&&(!_poca3658()||typeof window!=='undefined'&&!!window.__CPM_IN_PARTITA923);}
 function _libera3658(){if(_poca3658())for(const [q,P] of [..._PR3441])if(!P.preso)_cedi3559(q);}
 try{if(typeof document!=='undefined')document.addEventListener('visibilitychange',()=>{if(document.hidden)_libera3658();});}catch(_e){}
-function _pari3559(){return typeof navigator!=='undefined'&&navigator.deviceMemory>0&&navigator.deviceMemory<6?1:2;}
+/* [giro 3678 · PO-3905, Antonio 28/12 «il caricamento è molto lento, a volte diversi secondi»] DUE SCENE PRONTE ANCHE DA 4 GB. Il telefono dichiara la memoria per scatti (2, 4, 8): «da 6 GB in su» voleva dire 8, e chi ne ha 4 o 6
+   teneva una scena sola: a fine stagione il gala occupava il posto e la cena del presidente si apriva fredda. In Home con due scene pronte si resta sotto il picco della partita; in cambio qui la partita butta le scene in attesa.
+   Rosso window.__CPM_NO_G3678 */
+function _media3678(){const m=_ram3658();return m>=4&&m<6&&!(typeof window!=='undefined'&&window.__CPM_NO_G3678);}
+function _pari3559(){const m=_ram3658();return m>0&&m<6&&!_media3678()?1:2;}
 /* [giro 3578 · PO-3805, Antonio 28/12 «il caricamento è molto lento, a volte diversi secondi»] LA SCENA SCELTA NON PERDE IL POSTO. Fra il tocco e l'apertura passa almeno un quarto di secondo: se in
    quell'attimo cominciava a prepararsi da sola un'altra scena (il ritiro dopo il pullman), quella scelta, pronta, tornava in fila e nessuno la rimontava: si apriva dopo 25 s. Chi e' stato toccato si
    segna qui e finche' non si apre le altre aspettano. Rosso window.__CPM_NO_G3578 */
@@ -104993,7 +104997,7 @@ const getThisWeekMatchday=()=>{
   const par3545=fin3545&&!fin3545.podio?fin3545:null;
   /* [giro 3547 · PO-3774] col podio c'e' prima il gala, ma chi lo salta in fretta trovava la parata ancora da montare: quando il gala e' pronto e la Home e' ancora davanti, da 6 GB in su si
      prepara anche lei. Le due aspettano insieme come pullman e spogliatoio (giro 3464). Rosso __CPM_NO_G3547 */
-  useEffect(()=>{if(!fin3545||!fin3545.podio||(typeof window!=='undefined'&&window.__CPM_NO_G3547)||(typeof navigator!=='undefined'&&navigator.deviceMemory>0&&navigator.deviceMemory<6))return;
+  useEffect(()=>{if(!fin3545||!fin3545.podio||(typeof window!=='undefined'&&window.__CPM_NO_G3547)||(typeof navigator!=='undefined'&&navigator.deviceMemory>0&&navigator.deviceMemory<6&&!_media3678()))return;
     const iv=setInterval(()=>{if(statoScelta3437('gala')!=='pronta')return;clearInterval(iv);preparaParata3441(fin3545,player);},400);return()=>clearInterval(iv);},[!!(fin3545&&fin3545.podio),player.season]);// eslint-disable-line
   useEffect(()=>{if(!par3545)return;const via=dopoVelo3441(()=>preparaParata3441(par3545,player),presto3625);return()=>via();},[!!par3545,player.season]);// eslint-disable-line
   useEffect(()=>{if(typeof preparaGala3466!=='function')return;if(gala3466&&!par3545)return dopoVelo3441(()=>preparaGala3466(player),presto3625);
