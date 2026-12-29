@@ -30004,7 +30004,7 @@ function ThreeMatchView(props){
     return()=>clearTimeout(t);
   },[bgAction]);
 
-  useEffect(()=>{const _gen3587=(function*(){/* [giro 3587] il montaggio e' un generatore: vedi _corre3587 */
+  useEffect(()=>{try{if(typeof window!=='undefined'&&!window.__CPM_NO_G3624)window.__CPM_PRONTI196=null;}catch(_e3624){}/* [giro 3624] la funzione dei corpi pronti della partita di prima non vale per questa: la rimette il montaggio */const _gen3587=(function*(){/* [giro 3587] il montaggio e' un generatore: vedi _corre3587 */
     const mount=mountRef.current;if(!mount)return;_t714('montaggio');
     const _deb2482=!(typeof window!=='undefined'&&window.__CPM_NO_G2482);const _primaO2482=new WeakSet();try{if(_deb2482)for(const k of Object.keys(window))if(k.startsWith('__CPM_')&&window[k]&&typeof window[k]==='object')_primaO2482.add(window[k]);}catch(_e){}/* [giro 2482c] i testimoni-oggetto che c'erano gia' al montaggio */const _prima1840=_deb2482?new WeakSet():new Map();try{for(const k of Object.keys(window))if(k.startsWith('__CPM_')&&typeof window[k]==='function'){if(_deb2482)_prima1840.add(window[k]);else _prima1840.set(k,window[k]);}}catch(_e){}/* [giro 2482 · PO-2709, rosso __CPM_NO_G2482] la mappa nome→funzione teneva vive le funzioni della partita prima (e con loro la sua scena): ogni vista tratteneva la precedente. Un insieme debole riconosce la funzione senza trattenerla *//* [giro 1840] gli agganci che c'erano gia' prima di questa partita non si toccano */
     // game coords (0-100) → mondo 3D: lunghezza su x (-50..50), larghezza su z (-34..34)
@@ -60540,9 +60540,14 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
   useEffect(()=>{/* [giro 196] l'ingresso in campo aspetta i corpi giusti */
     if(phase!=="walkout"||!_g196On()||modo2D196Ref.current)return;
     const _glbExp=window.__CPM_GLB!==false&&(function(){try{return localStorage.getItem('cpm-glb')!=='0';}catch(e){return true;}})();
-    if(!_glbExp||typeof window.__CPM_PRONTI196!=='function')return;
-    att196Ref.current.t=0;if(_chk196('walkout')==='avviso')return;
-    const iv=setInterval(()=>{if(_chk196('walkout')==='avviso')clearInterval(iv);},250);
+    /* [giro 3624 · PO-3851 · 29/12, blocco all'ingresso della 799] col montaggio a pezzi del 3D (giro 3587) __CPM_PRONTI196 nasce DOPO che l'ingresso e'
+       cominciato: qui non c'era ancora, l'effetto usciva e nessuno controllava piu', mentre il 3D al primo fotogramma dell'ingresso metteva le
+       squadre in attesa (__CPM_ATT196) per sempre (prova-sito: fermi al tunnel 240 s). Ora si aspetta la funzione, poi si controlla come prima.
+       Rosso __CPM_NO_G3624 (= uscita di prima). */
+    const _no3624=typeof window!=='undefined'&&!!window.__CPM_NO_G3624;
+    if(!_glbExp||(_no3624&&typeof window.__CPM_PRONTI196!=='function'))return;
+    att196Ref.current.t=0;if(typeof window.__CPM_PRONTI196==='function'&&_chk196('walkout')==='avviso')return;
+    const iv=setInterval(()=>{if(typeof window.__CPM_PRONTI196!=='function')return;if(_chk196('walkout')==='avviso')clearInterval(iv);},250);
     return()=>{clearInterval(iv);_att196(null);};
   },[phase,glbTry]);/* [giro 209] glbTry: «Riprova» riarma l'attesa da capo */
   const [att703,setAtt703]=useState(null);const [att703T,setAtt703T]=useState(0);/* [giro 703 PO-907] attesa con curiosita' fra il clic d'avvio e la scena pronta */

@@ -5072,7 +5072,7 @@ function ThreeMatchView(props){
     return()=>clearTimeout(t);
   },[bgAction]);
 
-  useEffect(()=>{const _gen3587=(function*(){/* [giro 3587] il montaggio e' un generatore: vedi _corre3587 */
+  useEffect(()=>{try{if(typeof window!=='undefined'&&!window.__CPM_NO_G3624)window.__CPM_PRONTI196=null;}catch(_e3624){}/* [giro 3624] la funzione dei corpi pronti della partita di prima non vale per questa: la rimette il montaggio */const _gen3587=(function*(){/* [giro 3587] il montaggio e' un generatore: vedi _corre3587 */
     const mount=mountRef.current;if(!mount)return;_t714('montaggio');
     const _deb2482=!(typeof window!=='undefined'&&window.__CPM_NO_G2482);const _primaO2482=new WeakSet();try{if(_deb2482)for(const k of Object.keys(window))if(k.startsWith('__CPM_')&&window[k]&&typeof window[k]==='object')_primaO2482.add(window[k]);}catch(_e){}/* [giro 2482c] i testimoni-oggetto che c'erano gia' al montaggio */const _prima1840=_deb2482?new WeakSet():new Map();try{for(const k of Object.keys(window))if(k.startsWith('__CPM_')&&typeof window[k]==='function'){if(_deb2482)_prima1840.add(window[k]);else _prima1840.set(k,window[k]);}}catch(_e){}/* [giro 2482 · PO-2709, rosso __CPM_NO_G2482] la mappa nome→funzione teneva vive le funzioni della partita prima (e con loro la sua scena): ogni vista tratteneva la precedente. Un insieme debole riconosce la funzione senza trattenerla *//* [giro 1840] gli agganci che c'erano gia' prima di questa partita non si toccano */
     // game coords (0-100) → mondo 3D: lunghezza su x (-50..50), larghezza su z (-34..34)
