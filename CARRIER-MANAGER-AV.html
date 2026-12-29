@@ -95675,8 +95675,8 @@ function _gap1204(){try{return (typeof window!=='undefined'&&window.__CPM_NO_G12
    separati, sul salvataggio piu' recente: la migrazione gira su una copia letta apposta e il risultato si butta, conta solo che codice e elenchi siano pronti.
    Chi tocca prima trova tutto come prima. Rosso __CPM_NO_G3473. */
 /* [giro 3627 · PO-3854, Antonio 28/12 «il caricamento e' molto lento, a volte diversi secondi»] LA PRIMA SCENA DOPO «CONTINUA» COMINCIA QUI. Il corpo dei calciatori (3,7 MB) e i volti di eroe, mister,
-   presidente e staff serviranno alla prima scena, e si chiedevano solo arrivati nella Home. Mai con poca memoria, risparmio dati o 3D spento. Rosso window.__CPM_NO_G3627 */
-function scaldaModello3627(p){try{const n=navigator;if(window.__CPM_NO_G3627||window.__CPM_GLB===false||typeof loadGLB!=='function'||(n.deviceMemory>0&&n.deviceMemory<4)||(n.connection&&n.connection.saveData))return;
+   presidente e staff serviranno alla prima scena, e si chiedevano solo arrivati nella Home. Mai sotto i 2 GB, con risparmio dati o 3D spento. Rosso window.__CPM_NO_G3627 */
+function scaldaModello3627(p){try{const n=navigator;if(window.__CPM_NO_G3627||window.__CPM_GLB===false||typeof loadGLB!=='function'||(n.deviceMemory>0&&n.deviceMemory<(window.__CPM_NO_G3677?4:2))/* [giro 3677 · PO-3904] anche da 2 GB: dal 3658 le scene si preparano pure li' e questi file servono comunque in Home, solo piu' tardi */||(n.connection&&n.connection.saveData))return;
   const W=window.__CPM_W3627={t0:performance.now()};loadGLB('./assets/cgtrader-review-lod1-kit-adapter.glb').then(()=>{W.ms=performance.now()-W.t0;if(typeof scaldaPersone3013==='function')scaldaPersone3013(p,false);}).catch(()=>{});}catch(_e){}}
 let _fatto3473=false;
 function scaldaContinua3473(slots){try{if(_fatto3473||window.__CPM_NO_G3473)return;const v=(slots||[]).filter(s=>s&&!s.corrupted&&!s.error&&!s.retired).sort((a,b)=>(b.savedAt||0)-(a.savedAt||0))[0];if(!v)return;
