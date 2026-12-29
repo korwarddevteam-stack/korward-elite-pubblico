@@ -10,7 +10,7 @@ import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harne
 const save = JSON.parse(fs.readFileSync(new URL('./fixtures/save-190-s12-ovr93.json', import.meta.url)));
 const SEMI = (process.env.CPM_SEMI || '1234,2021,7,99').split(',').map(Number);
 const GLB = process.env.CPM_GLB === '1'; const FOTO = process.env.CPM_FOTO || null; if (FOTO) fs.mkdirSync(FOTO, { recursive: true });
-const ESITO = process.env.CPM_ESITO || ''; const BASTA = +(process.env.CPM_BASTA740 || 0); const VIVI = new Map(); let BASTO = false; const out = [];
+const ESITO = process.env.CPM_ESITO || ''; const BASTA = +(process.env.CPM_BASTA740 || 0); const PRESTI = +(process.env.CPM_PRESTI740 || 0)/* [giro 3568] il braccio rosso continua finche' ha visto questi tiri col tuffo a inizio volo (u <= 0,2), non un numero di tiri qualunque: su 4 tiri il difetto capita una o due volte */; const VIVI = new Map(), VIVIZ = new Map(); let BASTO = false; const out = [];
 const srv = await startServer(); const b = await launchBrowser();
 function leggi(f, w) {
   if (!f.length) return { v: 'vuoto' };
@@ -47,7 +47,8 @@ async function gioca(sd) {
   while (Date.now() - t0 < +(process.env.CPM_TETTO || (BASTA ? 900000 : 420000)) && !BASTO) {/* [giro 1443] con CPM_BASTA740 la partita va fino al fischio (rete 900 s) o finche' i tiri bastano */ try { ph = await page.evaluate(() => window.__CPM_PHASE && window.__CPM_PHASE());
       R = await page.evaluate(() => window.__CPM_RES218 || []); W = await page.evaluate(() => window.__CPM_W710 || []); M = await page.evaluate(() => window.__CPM_W726 || []); Z = await page.evaluate(() => window.__CPM_W735 || []); } catch (e) { break; }
     if (ph === 'ended' || ph === 'ceremony') break;
-    if (BASTA) { VIVI.set(sd, W); const T = [...out.map(o => o.W), ...VIVI.values()].flat(); if (T.length >= BASTA && T.some(w => w.m298 === 'wide') && T.some(w => w.m298 === 'post')) { BASTO = true; break; } }/* [giro 1443] il guardiano si ferma quando ha i tiri che gli servono (evento), non al tetto di parete */
+    if (BASTA) { VIVI.set(sd, W); const T = [...out.map(o => o.W), ...VIVI.values()].flat(); VIVIZ.set(sd, Z); const pr = [...out.map(o => o.Z), ...VIVIZ.values()].flat().filter(z => (z.m === 'wide' || z.m === 'post') && z.uGk != null && z.uGk <= 0.2).length;
+      if (T.length >= BASTA && pr >= PRESTI && T.some(w => w.m298 === 'wide') && T.some(w => w.m298 === 'post')) { BASTO = true; break; } }/* [giro 1443] il guardiano si ferma quando ha i tiri che gli servono (evento), non al tetto di parete */
     if (FOTO) { const L = W[W.length - 1]; const fr = L && L.f[L.f.length - 1]; if (L && !fatte.has(L.k) && fr && ((fr[1] === 'assist_shot' && fr[2] >= +(process.env.CPM_FOTO_T || 0.7)) || fr[1] === 'deflect' || (fr[1] === '' && fr[0] > 300))) {/* sul finire del volo, al rimbalzo o col pallone fermo fuori */ fatte.add(L.k);
       try { const n = FOTO + '/726-' + (process.env.CPM_FOTO_TAG || 'x') + '-s' + sd + '-k' + L.k + '-' + (L.m298 || 'nulla'); await page.screenshot({ path: n + '.png' }); fs.writeFileSync(n + '.json', JSON.stringify(L.f.slice(-3))); } catch (e) {} } await sleep(120); continue; }
     await sleep(1500); }
@@ -56,7 +57,7 @@ async function gioca(sd) {
   return { P, sd, ph, R: R.filter(r => r.rew === "assist"), W, M, Z };
 }
 const q = [...SEMI];
-await Promise.all([0, 1].map(async () => { while (q.length && !BASTO) { const sd = q.shift(); try { const r = await gioca(sd); VIVI.delete(sd); out.push(r); console.log('seme ' + sd + ' fine ' + r.ph + ' scene assist ' + r.R.length + ' tiri del compagno in scena ' + r.W.length); } catch (e) { console.log('seme ' + sd + ' errore ' + String(e).slice(0, 160)); } } }));
+await Promise.all([0, 1].map(async () => { while (q.length && !BASTO) { const sd = q.shift(); try { const r = await gioca(sd); VIVI.delete(sd); VIVIZ.delete(sd); out.push(r); console.log('seme ' + sd + ' fine ' + r.ph + ' scene assist ' + r.R.length + ' tiri del compagno in scena ' + r.W.length); } catch (e) { console.log('seme ' + sd + ' errore ' + String(e).slice(0, 160)); } } }));
 await b.close(); srv.close();
 if (process.env.CPM_JSON) fs.writeFileSync(process.env.CPM_JSON, JSON.stringify(out));
 /* (1) motore: esiti del tiro del compagno sul passaggio arrivato; sp298 = l'esito che la partita ha scritto nel riquadro */
