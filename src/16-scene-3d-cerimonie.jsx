@@ -26,6 +26,8 @@
 function ProTransitionScreen({player,onChoose}){
   const _dk=window.innerWidth>=640;
   const{offers,forced,perf}=React.useMemo(()=>generateProContracts(player),[player.name,player.season,player.club?.id,player.u18Seasons,player.ovr,player.hasAgent,player.squadRole]);/* [7.262.0] doppia rete: il seed rende le offerte stabili anche dopo un reload, il memo evita di rigenerarle a ogni render */
+  const preso3594=useRef(false),scegli3594=o=>{preso3594.current=!!(o&&!o.isStayU18);onChoose(o);};
+  useEffect(()=>{const via=preparaArrivo3594(offers,player);return()=>{if(via)via();if(!preso3594.current)buttaScena3441('arrivoclub');};},[offers]);// eslint-disable-line -- [giro 3594] l'arrivo dell'offerta principale si monta mentre si legge
   const u18S=player.u18Seasons||0;
   const _n85=(typeof window!=="undefined"&&window.__CPM_NO_PICCOLI85)?u18S+1:Math.min(2,Math.max(1,u18S));/* [giro 85 bassa] u18Seasons e' GIA' incrementato alla chiusura (1 dopo la prima stagione): la barra contava una stagione in piu' («2 di 2» dopo una sola). Rosso __CPM_NO_PICCOLI85 */
   const[selIdx,setSelIdx]=useState(0);
@@ -34,8 +36,8 @@ function ProTransitionScreen({player,onChoose}){
       if(_scrive386(e))return;/* [7.386.0] chi scrive tiene la tastiera */
       if(e.key==="ArrowDown"||e.key==="ArrowRight"){e.preventDefault();setSelIdx(i=>Math.min(offers.length-1,i+1));return;}
       if(e.key==="ArrowUp"||e.key==="ArrowLeft"){e.preventDefault();setSelIdx(i=>Math.max(0,i-1));return;}
-      if(e.key==="Enter"){e.preventDefault();if(offers[selIdx])onChoose(offers[selIdx]);return;}
-      if(["1","2","3"].includes(e.key)){const i=parseInt(e.key)-1;if(offers[i])onChoose(offers[i]);}
+      if(e.key==="Enter"){e.preventDefault();if(offers[selIdx])scegli3594(offers[selIdx]);return;}
+      if(["1","2","3"].includes(e.key)){const i=parseInt(e.key)-1;if(offers[i])scegli3594(offers[i]);}
     };
     window.addEventListener("keydown",h);return()=>window.removeEventListener("keydown",h);
   },[offers,selIdx,onChoose]);// eslint-disable-line
@@ -99,7 +101,7 @@ function ProTransitionScreen({player,onChoose}){
                 {o.isNonConfirmed&&<span style={{fontSize:FS.caption,padding:"2px 6px",borderRadius:RAD.sm,background:TH.lossBg,color:TH.danger}}>❌ Non confermato</span>}
               </div>
             </div>
-            <Btn onClick={()=>onChoose(o)} v={o.isMain?"primary":o.isStayU18?"secondary":"ghost"} style={{flexShrink:0,padding:"9px 12px",fontSize:FS.small,...(typeof _F2794==='function'&&_F2794()?{flex:"1 1 100%",minHeight:48,fontSize:FS.bodyLg}:{})}}>
+            <Btn onClick={()=>scegli3594(o)} v={o.isMain?"primary":o.isStayU18?"secondary":"ghost"} style={{flexShrink:0,padding:"9px 12px",fontSize:FS.small,...(typeof _F2794==='function'&&_F2794()?{flex:"1 1 100%",minHeight:48,fontSize:FS.bodyLg}:{})}}>
               {o.isStayU18?"Resta →":"Accetta →"}
             </Btn>
           </div>
@@ -11116,6 +11118,7 @@ function _g3544(){return !(typeof window!=='undefined'&&window.__CPM_NO_G3544);}
 /* [giro 3548 · PO-3775, Antonio 28/12 «il caricamento e' molto lento, a volte diversi secondi»] CHI SALTA LA FIRMA NON ASPETTA. Le visite si montavano a firma aperta e l'arrivo a visite aperte: chi toccava
    «Salta» subito le trovava ancora da montare. Da 6 GB in su le visite si preparano mentre si legge l'offerta, appena la firma e' pronta, e l'arrivo durante la firma, appena lo sono le visite.
    Rosso window.__CPM_NO_G3548 */
+function _g3563(){return typeof _g3562==='function'&&_g3562()&&!(typeof window!=='undefined'&&window.__CPM_NO_G3563);}/* [giro 3563 · PO-3790] firma aperta: visite e arrivo cominciano a montarsi appena il velo si alza (0,3 s, prima 1,5) */
 function _g3548(){return _g3544()&&_g3559()&&!(typeof window!=='undefined'&&window.__CPM_NO_G3548)&&_pari3559()>1;}
 /* torna la funzione che smette di aspettare; se il posto e' preso dall'intervista della settimana, che col club nuovo non serve piu', glielo toglie */
 function preparaVisite3548(club,p){const d={tipo:'visita',club},q={...p,club},iv=setInterval(()=>{if(_PR3441.has('infermeria')){clearInterval(iv);return;}if(statoScelta3437('firma')!=='pronta'||_VELATI1029>0)return;
@@ -11123,21 +11126,29 @@ function preparaVisite3548(club,p){const d={tipo:'visita',club},q={...p,club},iv
 /* la scena in corso e' finita da sola ma la prossima si sta ancora montando: resta sull'ultima inquadratura, viva, al massimo 6 s. Un tocco qualunque passa subito avanti */
 function tieni3544(come,k,vai){if(come!=='tempo'||!_g3544()||statoScelta3437(k)!=='monta')return vai();const t0=performance.now();let iv=0;const via=()=>{clearInterval(iv);document.removeEventListener('click',via,true);vai();};
   iv=setInterval(()=>{if(statoScelta3437(k)!=='monta'||performance.now()-t0>6000)via();},100);document.addEventListener('click',via,true);}
+/* [giro 3594 · PO-3821, Antonio 28/12 «Spingi tutta la notte!»] IL PRIMO CLUB DA PROFESSIONISTA. Dalla Primavera si passa all'arrivo senza firma ne' visite davanti, quindi nessuno preparava lo stadio:
+   3,4-5,5 s sotto il velo (robot, CPU x2). Ora si monta mentre si leggono le offerte, col club dell'offerta principale; chi ne sceglie un'altra lo apre come prima. Rosso window.__CPM_NO_G3594 */
+function temaArrivo3594(club,contractType,p0){const p=p0||{};return tema2560(club,{stagione:p.season||1,nome:p.name,ovr:p.ovr,pop:p.popularity,num:p.jerseyNum,prestito:/prest/i.test(contractType||''),ultimi:p.arrivi2560});}
+function firmaArrivo3594(club,n,T){return [club&&club.id,n,T.id,T.seme,T.arrivo.num].join('|');}
+function palcoArrivo3594(club,player,T,q){return <PresentationStage3D club={club} arrivo={T} stagione={(player&&player.season)||1} beat={q} total={3} seed={Math.abs(T.seme)} avatarId={(player&&player.avatarId)||0} heroNum={T.arrivo.num} nomi={[String((player&&player.name)||'')||"eroe"]}/>;}
+function _g3594(){return _g3544()&&_g3441()&&arrivo2560On()&&!(typeof window!=='undefined'&&window.__CPM_NO_G3594);}
+/* il giocatore e' ancora quello della stagione che finisce: l'arrivo lo vede nella prossima */
+function preparaArrivo3594(offers,p){try{const o=(offers||[]).find(x=>x&&x.club&&!x.isStayU18);if(!o||!_g3594())return;return dopoVelo3441(()=>{const q={...p,season:(p.season||1)+1},T=temaArrivo3594(o.club,o.contractType,q);preparaScena3441('arrivoclub',palcoArrivo3594(o.club,q,T,0),firmaArrivo3594(o.club,String(p.name||''),T));},1);}catch(_e){}}
 function ArrivoScena2560({club,contractType,player,attesa,prepara,onContinue}){
   useScena3513(attesa?null:'stadio',attesa?null:'sfida');/* [giro 3513] */
   const [b,setB]=useState(0),[su,setSu]=useState(false),n=String((player&&player.name)||'');
   /* [giro 3544 · PO-3771] `prepara`: la scena che copre questa e' l'ultima (le visite, o la firma se le visite non ci sono), e intanto lo stadio si monta di nascosto. Rosso window.__CPM_NO_G3544 */
   useEffect(()=>{if(su||attesa)return;const t=setTimeout(()=>setSu(true),_PR3441.has('arrivoclub')?30:450);return()=>clearTimeout(t);},[attesa,su]);
-  useEffect(()=>{if(!prepara||su||!_g3544())return;if(prepara==='firma'){/* [giro 3548] */if(!_g3548())return;const iv=setInterval(()=>{if(statoScelta3437('infermeria')!=='pronta')return;clearInterval(iv);preparaScena3441('arrivoclub',palco(0),fir);},400);return()=>clearInterval(iv);}const vai=()=>preparaScena3441('arrivoclub',palco(0),fir),W=typeof window!=='undefined'&&window.__CPM_W3441&&window.__CPM_W3441.infermeria,Q=_PR3441.get('infermeria');if(Q&&W&&W.pronta){const t=setTimeout(vai,300);return()=>clearTimeout(t);}/* le visite erano gia' pronte: nessun velo da aspettare */return dopoVelo3441(vai);},[prepara]);// eslint-disable-line
+  useEffect(()=>{if(!prepara||su||!_g3544())return;if(prepara==='firma'){/* [giro 3548] */if(!_g3548())return;const iv=setInterval(()=>{if(statoScelta3437('infermeria')!=='pronta')return;clearInterval(iv);preparaScena3441('arrivoclub',palco(0),fir);},400);return()=>clearInterval(iv);}const vai=()=>preparaScena3441('arrivoclub',palco(0),fir),W=typeof window!=='undefined'&&window.__CPM_W3441&&window.__CPM_W3441.infermeria,Q=_PR3441.get('infermeria');if(Q&&W&&W.pronta){const t=setTimeout(vai,300);return()=>clearTimeout(t);}/* le visite erano gia' pronte: nessun velo da aspettare */return dopoVelo3441(vai,_g3563()?1:0);},[prepara]);// eslint-disable-line
   useEffect(()=>()=>buttaScena3441('arrivoclub'),[]);
-  const T=React.useMemo(()=>{const p=player||{};return tema2560(club,{stagione:p.season||1,nome:p.name,ovr:p.ovr,pop:p.popularity,num:p.jerseyNum,prestito:/prest/i.test(contractType||''),ultimi:p.arrivi2560});},[]);
+  const T=React.useMemo(()=>temaArrivo3594(club,contractType,player),[]);
   const V=VOCI2560[T.lv],i=T.seme,ult=b===2,stadio=getStadiumName(club),q=QUOTES2560[Math.abs(hashStr((club?.id||"x")+n))%QUOTES2560.length];
   const fine=()=>onContinue&&onContinue(T.id),R=[
     {t:"🎉 Ufficiale · "+(contractType||"Nuovo contratto"),n:club?.n||club?.name||"",s:`🏟️ ${stadio} · ${String(T.spettatori).replace(/(\d)(?=(\d{3})+$)/g,'$1.')} ${T.lv?"spettatori":"persone"}`},
     {t:V.m[i%3],n:"Numero "+T.arrivo.num,s:`💬 Il mister: «${q}»`},
     {t:V.t[(i>>>2)%3],n,s:V.g[(i>>>4)%V.g.length]}][b];
-  const om={textShadow:"0 2px 10px rgba(0,0,0,0.9)"},fir=[club&&club.id,n,T.id,i,T.arrivo.num].join('|');
-  const palco=q=><PresentationStage3D club={club} arrivo={T} stagione={(player&&player.season)||1} beat={q} total={3} seed={Math.abs(i)} avatarId={(player&&player.avatarId)||0} heroNum={T.arrivo.num} nomi={[n||"eroe"]}/>;
+  const om={textShadow:"0 2px 10px rgba(0,0,0,0.9)"},fir=firmaArrivo3594(club,n,T);
+  const palco=q=>palcoArrivo3594(club,player,T,q);
   return(<div data-cpm="arrivo2560" data-tema={T.id} data-lv={T.lv} style={{position:"fixed",inset:0,zIndex:9000,background:sf2756("#050810")}}>
     {su&&<ScenaPronta3441 k="arrivoclub" firma={fir}>{palco(b)}</ScenaPronta3441>}
     <div style={{position:"absolute",left:0,right:0,top:0,display:"flex",justifyContent:"center",padding:"calc(env(safe-area-inset-top, 0px) + 44px) 18px 64px",background:"linear-gradient(180deg,rgba(5,8,16,0.74) 0%,rgba(5,8,16,0.6) 68%,rgba(5,8,16,0) 100%)",pointerEvents:"none"}}>{/* il velo segue l'altezza delle parole: col testo ingrandito resta sotto tutte */}
@@ -14212,6 +14223,8 @@ function facciata1315(opp){let c=null;try{c=(opp&&typeof stadiumConfigFor==='fun
      rampe (le torri con le rampe a spirale). Rosso window.__CPM_NO_G1400 = come prima. */
   const g14=_g1400();
   if(g14){if(k==="ferro")stile="ferro";else if(k==="collina")stile="collina";else if(!k&&tp==="storico_it")stile="rampe";}
+  /* [giro 3528] stadio vero: la facciata viene da misura, sagoma e materiali della sua riga (src/10); la modernita' a sorte metteva la stessa a mezzo campionato */
+  if(g14&&c&&c.vero){const t=c.tinta1239|0;stile=c.fac3528||(k==="vela"?"vetro":k==="mattoni"||k==="arena"||k==="ferro"?k:cap<9000?"borgo":tp==="storico_it"?"rampe":t===4?"ferro":t===2?"catino":t===0?"mattoni":t===3?(tw==="tetto"?"arena":"mattoni"):c.roof==="full"?"vetro":"catino");}
   const h=stile==="collina"?Math.max(11,Math.min(15,8+cap/6000)):stile==="borgo"?11:Math.max(13,Math.min(26,9+cap/5500)),r=Math.max(52,Math.min(76,48+cap/3000));
   const torri=stile==="arena"?"tetto":stile==="borgo"?"traliccio":(tw==="tetto"&&stile!=="vetro")?"perimetrali":tw==="tetto"?"tetto":tw;
   const out={stile,h:+h.toFixed(1),r:+r.toFixed(1),torri,cap,tpl:tp,kind:k||null};

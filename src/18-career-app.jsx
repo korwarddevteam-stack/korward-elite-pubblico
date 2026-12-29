@@ -1614,9 +1614,10 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
   const apriScena2569=(fam,k,dati)=>{try{if(typeof decidi2569!=='function'||scelta2569||coda2569.current)return false;const d=decidi2569(player,fam,k);if(!d)return false;
     if(d.rimanda){setPlayer(p=>{const m=p.regia2593||{},q=(m.q||[]).filter(x=>!(x.fam===fam&&x.k===k));return {...p,regia2593:{...m,q:[...q,{fam,k,dati:dati||null,a:absW154(p)}].slice(-4)}};});return false;}/* [giro 2593] settimane piene: la scena aspetta */
     const sc={...(dati||{}),fam,k,variante:d.variante},t0=Date.now();scenaInArrivo1242.current=t0;
-    const libero=()=>!modaleAperto256()&&!document.querySelector(SCENE1308);
+    const arrivo63=()=>_g3563()&&[...document.querySelectorAll('[data-cpm="arrivo2560"]')].some(x=>!x.closest('[data-pronta3441="attesa"]'));/* [giro 3563] l'arrivo al club nuovo e' una schermata, non una finestra: la scena partiva li' sotto, senza preparazione */
+    const libero=()=>!modaleAperto256()&&!document.querySelector(SCENE1308)&&!arrivo63();
     const att37=typeof _g3437==='function'&&_g3437()&&!corsa3437.current;let monta37=0,tp37=t0,vista37=t0;if(att37)setAttesa3437(sc);/* [giro 3437] intanto si monta dietro; la corsa verso il prossimo momento invece si ferma subito sulla scena, come prima */
-    coda2569.current=setInterval(()=>{const ora=Date.now(),st=att37&&!corsa3437.current?statoScelta3437():'manca',aspetta=ora-t0<25000&&(st==='monta'||(att37&&st==='manca'&&ora-vista37<700));if(st==='manca'&&document.querySelector(SCENE1308))vista37=ora;if(aspetta)monta37+=ora-tp37;tp37=ora;
+    coda2569.current=setInterval(()=>{const ora=Date.now(),st=att37&&!corsa3437.current?statoScelta3437():'manca',aspetta=ora-t0<25000&&(st==='monta'||(att37&&st==='manca'&&ora-vista37<700));if(st==='manca'&&document.querySelector(SCENE1308))vista37=ora;if(aspetta||arrivo63())monta37+=ora-tp37;tp37=ora;
       if(ora-t0-monta37>40000){clearInterval(coda2569.current);coda2569.current=null;setAttesa3437(null);if(att37)buttaScena3441('scelta');return;}if(ora-t0<250||aspetta||!libero())return;
       clearInterval(coda2569.current);coda2569.current=null;setAttesa3437(null);setScelta2569(sc);setPlayer(p=>{const m=segna2593(p,fam+'.'+k,d.variante,!!(SCENE2569[fam]&&(SCENE2569[fam].chiavi[k]||{}).sempre));return {...p,scene2569:d.memoria,...(m?{regia2593:{...m,q:(m.q||[]).filter(x=>!(x.fam===fam&&x.k===k))}}:{})};});},120);
     return true;}catch(_e){return false;}};
@@ -1631,11 +1632,17 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
       const st=corsa3437.current?'manca':statoScelta3437(k);if(st==='monta'&&ora-t0<25000)return;if(occupata||(modaleAperto256()&&!corsa3437.current))return;/* mai sopra una domanda che stai leggendo */visto=true;clearInterval(iv);setAttesa3438(null);mostra3438(k,d);},120);
     return()=>{clearInterval(iv);if(!visto)buttaScena3441(k);};},[attesa3438,screen==="match"||screen==="seasonEnd"]);// eslint-disable-line
   /* [giro 3544 · PO-3771] le visite mediche dopo la firma del trasferimento si preparano mentre scorre la firma. Rosso __CPM_NO_G3544 */
+  const firma3563=useRef(false);firma3563.current=!!(firma1019||infScena1018);
   const poi3544=screen==="clubPresentation"&&firma1019&&firma1019.poi||null;
-  useEffect(()=>{if(!poi3544||typeof _g3544!=='function'||!_g3544())return;return dopoVelo3441(()=>prepara3438('infermeria',poi3544,player));},[poi3544]);// eslint-disable-line
+  useEffect(()=>{if(!poi3544||typeof _g3544!=='function'||!_g3544())return;return dopoVelo3441(()=>prepara3438('infermeria',poi3544,player),_g3563()?1:0);},[poi3544]);// eslint-disable-line
   /* [giro 3437 · PO-3664] la scena scelta si monta qui, DOPO gli effetti della scelta (il giocatore e' gia' quello nuovo). Se intanto parte la partita o finisce la stagione si smonta
      e va nella coda della regia (giro 2593): torna la settimana dopo. */
   useEffect(()=>{if(!attesa3437||typeof preparaScelta3437!=='function')return;const via=()=>!document.querySelector(SCENE1308)&&(preparaScelta3437(attesa3437,player),true);if(via())return;const iv=setInterval(()=>{if(via())clearInterval(iv);},200);/* mai due scene che caricano insieme */return()=>clearInterval(iv);},[attesa3437]);// eslint-disable-line
+  /* [giro 3563 · PO-3790] CLUB NUOVO, SCENA NUOVA. La scena della scelta era montata col club di prima: al trasferimento non serviva piu', ma si rimontava lo stesso mentre scorreva la firma (rubando il posto
+     alle visite mediche) e poi si buttava. Al cambio di club si butta subito e si rimonta col giocatore nuovo, passate firma e visite. Rosso __CPM_NO_G3563 */
+  const club3563=player.club&&player.club.id||"",visto3563=useRef(club3563);
+  useEffect(()=>{if(visto3563.current===club3563)return;visto3563.current=club3563;if(!attesa3437||typeof preparaScelta3437!=='function'||!_g3563())return;buttaScena3441('scelta');let v0=null;
+    const iv=setInterval(()=>{if(firma3563.current||document.querySelector(SCENE1308))return;clearInterval(iv);v0=dopoVelo3441(()=>{if(coda2569.current)preparaScelta3437(attesa3437,player);},1);},300);return()=>{clearInterval(iv);if(v0)v0();};},[club3563,attesa3437]);// eslint-disable-line
   useEffect(()=>{if(typeof buttaScena3441!=='function'||(screen!=="match"&&screen!=="seasonEnd"))return;if(attesa3437&&coda2569.current){clearInterval(coda2569.current);coda2569.current=null;setAttesa3437(null);const {fam,k,variante,...dati}=attesa3437;
       setPlayer(p=>{const m=p.regia2593||{},q=(m.q||[]).filter(x=>!(x.fam===fam&&x.k===k));return {...p,regia2593:{...m,q:[...q,{fam,k,dati,a:absW154(p)}].slice(-4)}};});}
     buttaScena3441('scelta');},[screen]);// eslint-disable-line
