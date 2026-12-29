@@ -1694,3 +1694,14 @@ Misura dopo: porta intera in tutte le scene di tiro del guardiano, pallone dentr
 - **Guardiano** `npm run tiro-largo-svelto-3747` (due partite vere, verde e rosso, circa 1 min e mezzo).
 - **Controlli vecchi riparati** (il braccio rosso non trovava più il caso; il verde era a posto): `tiro-largo-1805` (gi5 sostituita da gi64, rosso già sulla base), `arrivo-tiro-1809` (aggiunta gi16, rosso uguale con la correzione spenta), `tiro-perso-3122` (il criterio del rosso è CAMBIATO: due scene su tre sotto 0,3 e nessuna sopra 0,7, perché il lato del giro cambia con l'ora di partenza; il criterio del verde è lo stesso).
 - **Non girati:** gate completo, partita-vera, telefono. Rosso già noto: quadro-tiro-1804.
+
+## Giro 3748 · PO-3975 — Ad azione finita i difensori si rialzano
+
+- **Difetto.** Partite vere, semi 441 e 448: dopo «assist parato», col pallone già di un avversario, 5-7 difensori restavano accovacciati in guardia fino alla fine della scena; sul tiro alto si rialzavano solo quando l'eroe si disperava.
+- **Correzione** (src/12, `_m3748` letto da `_attesa32`; rosso `__CPM_NO_G3748`). A esito mostrato si rialzano quando il pallone è uscito, è degli avversari o, su un tiro dell'eroe, si è fermato. Non vale nelle azioni in cui difende l'eroe.
+- **Misure** (avversari in guardia, media): 448 hl 2 da 6,2 a 0; 448 hl 4 da 3,5 a 0; 441 hl 3 da 7,0 a 0 (ultimi 12 fotogrammi, 60 per il tiro alto). **Resta:** in 448 hl 2 si rialzano solo nell'ultimo mezzo secondo circa, perché il difensore arriva tardi sul pallone.
+- **Guardiano** `npm run guardia-morta-3748` (due partite vere, verde e rosso, circa 1 min).
+- **Ritocco al 3747.** Con un'altra ora di partenza la camera del seme 444 arrivava a 2,15 (limite 2,1): il passaggio ora dura fino a 0,9 s (1,96 e 1,69). Il controllo giudica due partenze.
+- **Controllo vecchio:** in `guardia-finita-3530` il braccio rosso spegne anche il 3748, che rialza gli stessi avversari per un'altra via; soglie invariate.
+- **Rosso già prima:** `volano-366`, braccio rosso cieco (0,129 u; sulla base senza il giro 0,115; attesi 0,15); il verde è a posto.
+- **Non girati:** gate completo, partita-vera, telefono.
