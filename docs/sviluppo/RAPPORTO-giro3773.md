@@ -46,10 +46,12 @@ Rossi che ci sono uguali su main 347861a0 (rifatti su una copia di main):
 - `arrivo-2560` parte A: gente in prestito (47).
 - `viso-serata-2835`: il verde passa (mediana 6,1-7,9), e' il braccio rosso «droni» a non staccare abbastanza (13,2, atteso oltre 14); su main lo stesso 13,2.
 - `presentazione-2559` parte A.
+- `presentazione-225`: un viso a 12,2-12,7 dalla figurina (limite 12; su main 13,0) e palmi dell'applauso a 0,075 (limite 0,08; su main 0,075).
 
 `pronta-3442`: un rosso con altri controlli in parallelo («tela ancora presente 2,5 s dopo la chiusura»), poi due verdi da solo.
 
 Controlli adattati, senza toccare le soglie:
 - `presentazione-142`: ognuno torna al SUO posto, che ora sta su due righe.
+- `presentazione-225` (e misura-240/256): lo stesso, il ritorno in fila si misura dal suo posto.
 - `presentazione-1758`: le chiamate di disegno degli arredi si contano con l'inquadratura vecchia (100 contro 92). Con quella nuova sono 158, perche' in quadro ci sono la squadra e piu' tribuna;
   fotogrammi al secondo 15 contro 14,3.
