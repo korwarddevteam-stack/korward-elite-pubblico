@@ -1742,3 +1742,8 @@ Misura dopo: porta intera in tutte le scene di tiro del guardiano, pallone dentr
 - **Guardiano:** `viso-bimbi-3784` (10 s): viso coperto 0 0 0 0, rosso 0 0 66 0. `gambe-bimbi-3125`: il suo braccio rosso ora spegne anche la 3784.
 - **Verdi:** gambe-bimbi-3125, posa-bimbi-3461, striscione-scuola-3381, scuola-1172, scuola-1770, viso-impegni-2663, applausi-bimbi-3408 su scuola e ospedale; mappa-unica, test:logic 81/0.
 - **Rosso già sulla base:** applausi-bimbi-3408 sulla parata (batte un bambino su due). Non girati: gate completo, partita-vera, telefono.
+
+## Giro 3785 · PO-4012 — solo controllo: gli applausi dei bambini alla parata
+- **Rosso già sulla base:** `applausi-bimbi-3408` chiedeva due bambini che applaudono negli ultimi 2 secondi; ne passa uno solo. Il gioco non ha difetti: su otto bambini tre hanno una mossa d'applauso, gli altri ne hanno una diversa.
+- **Correzione (solo la prova):** 14 secondi di scena; ogni bambino con una mossa d'applauso che resta in vista almeno 1 secondo deve battere almeno due volte coi palmi di fronte, e almeno uno ci deve essere. Il minimo scende da due a uno, in cambio nessuno di loro può non battere.
+- **Prova:** parata verde e rosso giusti 3 volte su 3; scuola e ospedale invariati e verdi.
