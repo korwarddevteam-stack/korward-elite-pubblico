@@ -15779,6 +15779,12 @@ function stemmaTela1021(team,T,px,onOk){const c=document.createElement("canvas")
    diritti, parete accesa, fari dietro il tabellone con la luce che sfuma, e il pavimento lucido specchia il tabellone (caselle che girano comprese).
    Rosso __CPM_NO_G2904. Guardiano npm run sorteggio-vicino-2904. */
 function _g2904(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G2904);}catch(_e){return true;}}
+/* [giro 3744 · PO-3971, Antonio 28/12 «il caricamento è molto lento, a volte diversi secondi»] IL SORTEGGIO E' PRONTO QUANDO SI TOCCA. Aveva il suo tasto ma si montava davanti a te. Ora si monta mentre
+   il tasto e' a schermo, con l'orologio fermo all'inizio, e solo se c'e' un posto libero: non ne toglie a nessuno. Rosso window.__CPM_NO_G3744 */
+function _firma3744(q){try{const c=o=>o?[o.id||null,o.n||o.name||null]:null;return JSON.stringify([q.forma,c(q.club),(q.avv||[]).map(c),q.comp||null,q.turno||""]);}catch(_e){return String(Math.random());}}
+function PreparaSort3744({dati}){const f=_firma3744(dati),R=React.useRef(dati);R.current=dati;React.useEffect(()=>{if(window.__CPM_NO_G3744||typeof THREE==='undefined'||!_g1021())return;let iv=0;const via=dopoVelo3441(()=>{const g=()=>{if(!_PR3441.has('sorteggio')&&posto3559('sorteggio')&&!_davanti3526())preparaScena3441('sorteggio',<Sorteggio1021 {...R.current}/>,f);};g();iv=setInterval(g,700);},1);
+  return()=>{via();clearInterval(iv);const P=_PR3441.get('sorteggio');if(P&&!P.preso)buttaScena3441('sorteggio');};},[f]);return null;}
+function SorteggioPronto3744(q){const d={forma:q.forma,club:q.club,avv:q.avv,comp:q.comp,turno:q.turno};return <ScenaPronta3441 k="sorteggio" firma={_firma3744(d)}><Sorteggio1021 {...q}/></ScenaPronta3441>;}
 function Sorteggio1021({forma="girone",club=null,avv=[],comp="UCL",turno="",onFine=null}){
   useAmbiente3494('sala');
   const ref=React.useRef(null);const fineRef=React.useRef(false);const cbRef=React.useRef(onFine);cbRef.current=onFine;const [nero,setNero]=React.useState(false);const [visti,setVisti]=React.useState(0);
@@ -15793,8 +15799,8 @@ function Sorteggio1021({forma="girone",club=null,avv=[],comp="UCL",turno="",onFi
   _useScena3474(ref,()=>{
     const host=ref.current;const G={pronta:false,forma,tScena:0,rivelate:[],quadro:[],stemmi:0,stemmiAttesi:1+loro.length,caselle:loro.length,nomi:loro.map(nomeDi),club:nomeDi(noi),errore:null,fine:null,fot:0};
     try{window.__CPM_G1021=G;}catch(_e){}
-    let alive=true,raf=0,tPronta=-1;const tAvvio=performance.now();let nv=0;
-    const ritmo=()=>{const now=performance.now();if(tPronta<0&&(G.pronta||now-tAvvio>5000))tPronta=now-_prima2051('sorteggio');let s=tPronta<0?-1:(now-tPronta)/1000;
+    let alive=true,raf=0,tPronta=-1,tAvvio=performance.now();let nv=0,fatta3744=false;const nato3744=tAvvio;
+    const ritmo=()=>{const now=performance.now();if(host&&_attesa3441(host)){tAvvio=now;return -1;}/* [giro 3744] */if(tPronta<0&&(G.pronta||now-tAvvio>5000))tPronta=now-_prima2051('sorteggio');let s=tPronta<0?-1:(now-tPronta)/1000;
       try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_FERMA1021!=null&&s>+window.__CPM_FERMA1021){s=+window.__CPM_FERMA1021;tPronta=now-s*1000;}}catch(_e){}/* solo banco: la cronologia ferma (foto) */
       G.tScena=+s.toFixed(2);let k=0;for(const r of TT.rivela)if(s>=r+0.45)k++;k=Math.min(k,loro.length);if(k!==nv){nv=k;setVisti(k);}
       if(s>=TT.nero&&!G.nero){G.nero=true;setNero(true);}
@@ -15927,7 +15933,7 @@ function Sorteggio1021({forma="girone",club=null,avv=[],comp="UCL",turno="",onFi
     const cY=YB+HT/2;const camA=new T.Vector3(-3.2,4.2,26),camB=new T.Vector3(0,cY-0.4,17.5);const mira=new T.Vector3(),camP=new T.Vector3(),_v=new T.Vector3(),_a=new T.Vector3(),_b=new T.Vector3();
     const ease=u=>u<=0?0:u>=1?1:u*u*(3-2*u);const flip=u=>{if(u<=0)return 0;if(u>=1)return 1;const e=1-Math.pow(1-u,3);return e+Math.sin(u*Math.PI)*0.06;};/* un filo d'inerzia oltre il bordo, poi ferma */
     let fot=0;
-    const tick=()=>{if(!alive)return;raf=requestAnimationFrame(tick);const s=ritmo();const sc=Math.max(0,s);
+    const tick=()=>{if(!alive)return;raf=requestAnimationFrame(tick);const n3744=_attesa3441(renderer.domElement);if(n3744&&fatta3744)return;/* [giro 3744] pronta dietro la schermata: niente piu' disegni */const s=ritmo();const sc=Math.max(0,s);
       /* le caselle si girano */
       let foc=-1;
       for(const c of caselle){if(c.tu){c.cornice.material.opacity=0.28+0.08*Math.sin(sc*2.4);continue;}const r0=TT.rivela[c.i-1];const u=(sc-r0)/0.9;const f=flip(u);
@@ -15950,6 +15956,7 @@ function Sorteggio1021({forma="girone",club=null,avv=[],comp="UCL",turno="",onFi
       const pa=pg.attributes.position;for(let i=0;i<NP;i++){let y=pa.getY(i)+pv[i]*0.016;if(y>17)y=0;pa.setY(i,y);}pa.needsUpdate=true;
       _antiZ1241(scene,'sorteggio',renderer);renderer.render(scene,cam);fot++;G.fot=fot;
       if(!G.pronta){G.pronta=true;}
+      if(n3744&&fot>1&&(G.stemmi>=G.stemmiAttesi||performance.now()-nato3744>8000)){fatta3744=true;_pronta3441(renderer.domElement);}
       if(s>=0&&(fot%3===0||!G.quadro.length)){cam.updateMatrixWorld(true);_a.set(-WT/2,YB,0).project(cam);_b.set(WT/2,YB+HT,0).project(cam);
         G.quadro.push([+sc.toFixed(2),+Math.min(_a.x,_b.x).toFixed(3),+Math.max(_a.x,_b.x).toFixed(3),+Math.min(_a.y,_b.y).toFixed(3),+Math.max(_a.y,_b.y).toFixed(3)]);if(G.quadro.length>400)G.quadro.shift();}
     };
