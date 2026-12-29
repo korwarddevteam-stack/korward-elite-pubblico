@@ -60,7 +60,7 @@ export function misura177(R) {
   for (let i = Math.max(1, d - 45); i < F.length; i++) { if (F[i].f - F[i - 1].f !== 1) continue; let dy = Math.abs(fwd(i) - fwd(i - 1)) * 180 / Math.PI; if (dy > 180) dy = 360 - dy; if (i > d + 20) { giroRil = Math.max(giroRil, dy); continue; } giro = Math.max(giro, dy);
     const p = J(F[i].h, 'pel'), q = J(F[i - 1].h, 'pel'); salto = Math.max(salto, Math.hypot(p[0] - q[0], p[2] - q[2]) * m * 100); }
   return { n: F.length, scala: +m.toFixed(3), partenza: d, tScena: F[d].ck, gesto, clip, pesoGesto: peso, piede: piede === 'R' ? 'dx' : 'sx',
-    dtPiccoF: iPk - d, dtPiccoMs: Math.round((iPk - d) * 1000 / 60), dtAvantiF: iAv == null ? null : iAv - d, vAvantiMs: r1(vAv), dtVicinoF: iMin - d, vPiedeMs: r1(vPk), vPallaMs: r1(vPalla),
+    dtPiccoF: iPk - d, vAlTocco: +(Math.max(vRel(d, K), vRel(d - 1, K)) / Math.max(vPk, 0.01)).toFixed(2), dtPiccoMs: Math.round((iPk - d) * 1000 / 60), dtAvantiF: iAv == null ? null : iAv - d, vAvantiMs: r1(vAv), dtVicinoF: iMin - d, vPiedeMs: r1(vPk), vPallaMs: r1(vPalla),
     dContattoCm: r1(dCont * m * 100), dMinCm: r1(dMin170 * m * 100), dMinAssolutoCm: r1(dMin * m * 100),
     puntaQuotaCm: r1((kd[1] - suolo) * m * 100), pallaQuotaCm: r1((bd[1] - suolo) * m * 100), dPiantaCm: r1(Math.hypot(kd[0] - bd[0], kd[2] - bd[2]) * m * 100),
     appoggioQuotaCm: r1(med(hq)), appoggioScorreCmF: r1(med(sc)), appoggioScorreMaxCmF: r1(Math.max(...sc, 0)), appoggioCavigliaSuCm: r1(cavSu), palloneFermoCm: r1(fermo), giroMaxGradiF: r1(giro), giroDopoGradiF: r1(giroRil), saltoBacinoMaxCmF: r1(salto) };

@@ -2259,6 +2259,10 @@ function preparaSimula1520(fn,fine){if(!_g1520())return false;
     if(!x.done){setTimeout(passo,0);return;}
     _pronti1520.clear();_pronti1520.set(k,x.value);try{if(typeof window!=='undefined')window.__CPM_W1520={pezzi:pz,n:(window.__CPM_W1520&&window.__CPM_W1520.n||0)+1};}catch(_e){}fine();};
   setTimeout(passo,0);return true;}
+/* [giro 3621] la partita di fn() a fette per un altro generatore: cattura l'ingresso, gioca un minuto per yield, lascia il risultato in _pronti1520.
+   fn() chiamata subito dopo lo trova pronto; se qualcosa va storto si gioca intera, come prima. */
+function* aFette3621(fn){_catt1520={o:null};try{fn();}catch(_e){}const o=_catt1520&&_catt1520.o;_catt1520=null;if(!o)return;
+  const k=JSON.stringify(o),g=_simMotoreG1520(o);let x=g.next();while(!x.done){yield 0;x=g.next();}_pronti1520.set(k,x.value);}
 /* [giro 3477 · PO-3704] L'OFFERTA DI UN CLUB DELLA TUA STESSA LEGA. Alla firma le giornate passate del club nuovo si giocano tutte col motore
    dentro il tocco «Accetta». Qui si giocano prima, mentre leggi l'offerta: una fetta da _BUD3477 ms per volta, poi si lascia respirare la
    pagina. Il risultato entra nella memoria di legaDopoTrasferimento212: la firma trova gia' fatto cio' che e' pronto e gioca il resto. Ritorna
