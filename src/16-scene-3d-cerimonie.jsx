@@ -6989,11 +6989,15 @@ function _fettina3490(V,F,s,c,R,r){if(F.i>=F.L.length){V.f41=null;return true;}c
    della precedente, al massimo 1,5 s; dove il segnale non esiste si va avanti come prima */
 function _coda3499(F,gl){if(!F.sy)return false;let via=performance.now()-F.ts>1500;try{via=via||gl.isContextLost()||gl.getSyncParameter(F.sy,gl.SYNC_STATUS)===gl.SIGNALED;}catch(_e){via=true;}if(!via)return true;try{gl.deleteSync(F.sy);}catch(_e){}F.sy=null;return false;}
 function _segna3499(F,gl){try{if(!gl||!gl.fenceSync||(typeof window!=='undefined'&&window.__CPM_NO_G3499))return;F.sy=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);F.ts=performance.now();gl.flush();}catch(_e){F.sy=null;}}
-function _fette3441(V,s,c,R,r){let F=V.f41;const gl=r&&r.getContext?r.getContext():null;if(F&&_coda3499(F,gl))return false;if(!F){const L=[];s.traverseVisible(o=>{if((o.isMesh||o.isPoints||o.isLine||o.isSprite)&&o.material)L.push(o);});F=V.f41={L,i:0};}
+function _fette3441(V,s,c,R,r){let F=V.f41;const gl=r&&r.getContext?r.getContext():null;if(F&&_coda3499(F,gl))return false;if(!F){const L=[];s.traverseVisible(o=>{if((o.isMesh||o.isPoints||o.isLine||o.isSprite)&&o.material)L.push(o);});F=V.f41={L,i:0};}F.s65=s;F.c65=c;
   if(_g3490()){const q=_fettina3490(V,F,s,c,R,r);if(!q)_segna3499(F,gl);return q;}
   if(F.i>=F.L.length){V.f41=null;return true;}const M=F.L.map(o=>o.layers.mask),da=F.i,a=da+6;F.i=a;
   try{for(let i=0;i<F.L.length;i++)if(i<da||i>=a)F.L[i].layers.mask=0;R(s,c);}finally{for(let i=0;i<F.L.length;i++)F.L[i].layers.mask=M[i];}return false;}
-function _ferma3441(r){const V=r&&r.__velo1029;if(!V||!_attesa3441(r.domElement))return false;return !!V.ferma3441||(!V.f41&&!V.ok&&(V.k41=(V.k41|0)+1)%4!==0);}/* mentre si prepara, un giro di conti su quattro: nessuno vede il movimento */
+/* [giro 3665 · PO-3892, Antonio 28/12 «Spingi tanto sull'ottimizzazione delle scene 3D perché il caricamento è molto lento»] MENTRE SI PREPARANO I MATERIALI I CORPI NON SI MUOVONO. A ogni pezzo della resa
+   di prova si rifacevano clip, postura, spalle e capelli di tutti i corpi, e nessuno li vede: un terzo del lavoro. Ora si disegna il pezzo e basta; un giro di conti intero ogni sei, cosi' chi entra
+   in scena dopo prende la sua posa. Rosso window.__CPM_NO_G3665 */
+function _solofette3665(r,V){const F=V.f41;if(!F.s65||(typeof window!=='undefined'&&window.__CPM_NO_G3665)||(V.g65=(V.g65|0)+1)%6===0)return false;try{r.render(F.s65,F.c65);return true;}catch(_e){return false;}}
+function _ferma3441(r){const V=r&&r.__velo1029;if(!V||!_attesa3441(r.domElement))return false;if(V.f41&&!V.ferma3441&&_solofette3665(r,V))return true;return !!V.ferma3441||(!V.f41&&!V.ok&&(V.k41=(V.k41|0)+1)%4!==0);}/* mentre si prepara, un giro di conti su quattro: nessuno vede il movimento */
 function _dietro3441(){for(const P of _PR3441.values())if(!P.preso)return true;return false;}
 /* [giro 3576] una scena scartata mentre si preparava usciva subito dall'elenco e si smontava un attimo dopo: nel fotogramma in mezzo si credeva aperta e si disegnava intera, 1,9-2,3 s fermi (banco, CPU x2) proprio mentre se ne apriva un'altra */
 const _VIA3576=new Set();
