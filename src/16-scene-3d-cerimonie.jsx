@@ -7520,7 +7520,36 @@ function _velo1029(r){try{const R=r.render.bind(r);const V={fatto:false,t0:0,vel
   const D2668=r.dispose;if(typeof D2668==='function')r.dispose=function(){if(V.velato&&_g2668())mostra(false);const z=D2668.apply(r,arguments);if(_g3398()){r.__v3397=r.__f3256=null;V.cam=null;_chiudi3663(V.S3398);try{if(V.S3398&&(typeof _CPM_TEST==='undefined'||!_CPM_TEST))_lascia3398(V.S3398);}catch(_e){}V.S3398=V.u3398=null;}return z;};/* [giro 3398] un disegnatore chiuso puo' restare in memoria (lo tiene un materiale comune): non deve tenere la scena *//* [giro 2668] */
   r.__velo1029=V;}catch(_e){}return r;}
 (function(){try{if(typeof THREE==='undefined'||!THREE.WebGLRenderer||THREE.WebGLRenderer.__v1029)return;const O=THREE.WebGLRenderer;
-  const N=function(o){const r=new O(o);return _velo1029(r);};N.prototype=O.prototype;N.__v1029=true;THREE.WebGLRenderer=N;}catch(_e){}})();
+  const N=function(o){const r=new O(o);_velo1029(r);_segna3707(r);return r;};N.prototype=O.prototype;N.__v1029=true;THREE.WebGLRenderer=N;}catch(_e){}})();
+/* [giro 3707 · PO-3934 · Antonio 29/12 «La scena sembra bloccata, non termina mai» · «Tutte le scene 3d sono bloccate! Errore grave»] RETE DI SICUREZZA DEL 3D.
+   Sul telefono di Antonio scene e partita restavano ferme (scena disegnata e immobile, o «Ci siamo quasi» per sempre); sul banco non si riproduce
+   (806 e 805, copie su disco accese, prova-sito: tutto verde). Qualunque sia la causa, nessuna scena 3D puo' restare ferma per sempre:
+   ogni disegnatore segna l'ora dell'ultimo disegno FINITO (dopo il disegno: un disegno lungo che compila non conta come fermo) e se la grafica e' persa.
+   Fuori partita: una scena che si vede (pagina davanti, tela a schermo, non dietro la Home) e non disegna da FERMO3707 ms, o con la grafica persa da
+   PERSO3707 ms, va avanti da sola col suo tasto (Salta / Continua / Chiudi), come se lo toccasse il giocatore. La partita ha la sua rete (src/15).
+   Traccia: window.__CPM_G3707 {n,log}, localStorage cpm-rete3707 (ultimi 8 casi, con l'ultimo errore della pagina). Spenta sul banco salvo __CPM_RETE3707;
+   rosso window.__CPM_NO_G3707. Prove sul banco: window.__CPM_FINTO3707='fermo' (scene) o 'partita' (i disegni falliscono, come un ciclo che si rompe a ogni fotogramma). */
+const FERMO3707=8000,PERSO3707=3000,_R3707=new Set(),_W3707={n:0,log:[],err:''};try{if(typeof window!=='undefined'){window.__CPM_G3707=_W3707;window.addEventListener('error',e=>{try{_W3707.err=String((e&&e.message)||e).slice(0,160);}catch(_e){}});}}catch(_e){}
+function _on3707(){try{if(typeof window==='undefined'||window.__CPM_NO_G3707)return false;if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&!window.__CPM_RETE3707)return false;return true;}catch(_e){return false;}}
+function _diario3707(caso){try{_W3707.n++;const v=Object.assign({t:Date.now(),v:(typeof GAME_VERSION!=='undefined'?GAME_VERSION:'?'),err:_W3707.err},caso);if(_W3707.log.length<20)_W3707.log.push(v);
+  const L=JSON.parse(localStorage.getItem('cpm-rete3707')||'[]');L.push(v);localStorage.setItem('cpm-rete3707',JSON.stringify(L.slice(-8)));try{if(typeof cpmEv==='function')cpmEv('rete3707',v);}catch(_e){}}catch(_e){}}
+function _persa3707(r){try{const gl=r.getContext&&r.getContext();return !!(gl&&gl.isContextLost&&gl.isContextLost());}catch(_e){return false;}}
+function _segna3707(r){try{const R=r.render;r.__ult3707=0;r.__nato3707=performance.now();r.render=function(){{const F=typeof window!=='undefined'&&window.__CPM_FINTO3707;if(F&&(F==='fermo'&&!this.__partita3707||F==='partita'&&this.__partita3707))throw new Error('finto3707');}const z=R.apply(this,arguments);r.__ult3707=performance.now();r.__n3707=(r.__n3707|0)+1;return z;};
+  _R3707.add(r);if(!_giro3707)_giro3707=setInterval(_guarda3707,1000);}catch(_e){}}
+let _giro3707=0;
+function _tasto3707(cv){/* solo dentro lo strato a tutto schermo della scena (il primo antenato fisso): mai un tasto della Home o del menu */let x=cv.parentElement;for(let k=0;x&&x!==document.body&&k<20;k++,x=x.parentElement){if(getComputedStyle(x).position==='fixed')break;}if(!x||x===document.body||getComputedStyle(x).position!=='fixed')return null;
+  for(const b of x.querySelectorAll('button,[role=button]')){const t=(b.textContent||'').trim();if(/^(Salta|Continua|Chiudi|Avanti|Prosegui|Fine)\b/i.test(t)&&b.getClientRects().length)return b;}return null;}
+function _guarda3707(){const ora=performance.now();if(!_R3707.size){clearInterval(_giro3707);_giro3707=0;return;}const vede=typeof document!=='undefined'&&!document.hidden;
+  for(const r of [..._R3707]){try{const cv=r.domElement;if(!cv||!cv.isConnected){r.__via3707=r.__via3707||ora;if(ora-r.__via3707>5000)_R3707.delete(r);continue;}r.__via3707=0;
+    if(!vede||r.__partita3707||!_on3707()){r.__da3707=0;continue;}
+    const q=cv.getBoundingClientRect(),grande=q.width>=innerWidth*.6&&q.height>=innerHeight*.35&&q.bottom>0&&q.top<innerHeight;
+    if(!grande||(typeof _attesa3441==='function'&&_attesa3441(cv))||cv.closest('[aria-hidden="true"]')){r.__da3707=0;continue;}
+    if(!r.__da3707)r.__da3707=ora;/* da quando si vede: il conto parte da qui, non dall'ultimo disegno dietro la Home */
+    const persa=_persa3707(r);if(persa){r.__pp3707=r.__pp3707||ora;}else r.__pp3707=0;
+    const ult=Math.max(r.__ult3707||0,r.__da3707),fermo=(r.__n3707|0)>=30&&ora-ult>FERMO3707/* fermo = una scena che si muoveva (almeno 30 disegni) e ha smesso: una tela disegnata una volta sola non e' ferma, e' ferma per scelta */,perso=persa&&ora-r.__pp3707>PERSO3707;
+    if(!fermo&&!perso||r.__fatto3707)continue;r.__fatto3707=true;const b=_tasto3707(cv);_diario3707({dove:'scena',perche:perso?'grafica persa':'disegno fermo',ms:Math.round(ora-ult),tasto:b?(b.textContent||'').trim().slice(0,20):''});
+    if(b)try{b.click();}catch(_e){}}catch(_e){}}}
+
 function _g1029k(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1029K);}catch(_e){return true;}}
 function _g1029u(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1029U);}catch(_e){return true;}}
 function _g1029g(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1029G);}catch(_e){return true;}}
@@ -12586,6 +12615,7 @@ function _parla884(av){const T=THREE,B={},LR=['r','l'];
    riscrivono IN ASSOLUTO a ogni fotogramma — se il mixer non li ha riscritti (l'osso vale ancora quanto scritto da noi) si riparte dalla
    base salvata, altrimenti la base e' la posa nuova della clip: niente accumulo. Rotazione totale al massimo 0,8 rad (46°). Peso w 0..1.
    Rosso window.__CPM_NO_G891 (la testa resta quella di idle, come il 884). */
+function _g3708(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G3708);}catch(_e){return true;}}
 function _g891(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G891);}catch(_e){return true;}}
 function _g3148(){return !(typeof window!=='undefined'&&window.__CPM_NO_G3148);}
 function _sguardo891(av){const T=THREE;let sm=null,head=null,neck=null;
@@ -13693,15 +13723,17 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
        bersaglio), err0/err (gradi fra sguardo e testa del compagno, prima/dopo), yaw (min/max, quanto spazia), ripartenze dalla base, compagni guardati. */
     const P891={f:null,w:0,el:0,tn:0,off:false,tg:null,i:-1};const SEQ891=[0.5,0.12,0.85,0.35,0.68,0.0,1.0,0.25];
     const SGUARDO891=()=>{const u=S.cap;const kp=!D&&scP==='capitano';if((!D&&!kp)||!u||P891.off||!_g891())return;const tn=performance.now();const dts=P891.tn?Math.min(0.25,(tn-P891.tn)/1000):0;P891.tn=tn;
-      const vuole=kp?!!G.capOra:G.beat===1;if(!vuole&&!P891.f)return;
+      const pre3708=kp&&_g3708()&&!G.capOra&&(G.tScena||0)<TT.cap;/* [giro 3708 · PO-3935, Antonio 29/12 «la postura del numero 8 e' sbagliata, sembra triste»] MISURATO: prima del suo discorso il capitano sta in piedi con la testa di idle 29-35 gradi sotto l'orizzonte (lo sguardo partiva solo al discorso: 7-9 gradi). Ora dall'inizio della scena guarda avanti la panca all'altezza degli occhi, poi al discorso i compagni uno a uno. Rosso __CPM_NO_G3708 */
+      if(kp&&P891.pre3708&&!pre3708){P891.pre3708=false;P891.el=0;P891.i=-9;}/* al discorso la sequenza dei compagni riparte da capo, come prima */
+      const vuole=kp?(!!G.capOra||!!pre3708):G.beat===1;if(!vuole&&!P891.f)return;
       if(!P891.f){u.av.updateMatrixWorld(true);P891.f=_sguardo891(u.av);if(!P891.f){P891.off=true;G.sguardo891={errore:'ossa'};return;}P891.tg=new T.Vector3();
         G.sguardo891={w:0,sec:0,giu0:null,giu:null,giuT:null,err0:null,err:null,errMax:0,yaw:null,rip:0,guardati:[],n:0};}
       P891.w=vuole?Math.min(1,P891.w+dts/0.5):Math.max(0,P891.w-dts/0.6);if(P891.w>0)P891.el+=dts;
       const sed=uomini.filter(x=>x!==S.cap&&x!==S.mister&&x.B.head).sort((x,y)=>x.av.position.x-y.av.position.x);
-      let tgt=null;if(sed.length){const i=Math.round(SEQ891[Math.floor(P891.el/((typeof window!=='undefined'&&window.__CPM_NO_G1349)?1.7:1.15))%SEQ891.length]*(sed.length-1));/* [giro 1349 PO-1576, rosso sguardo-891 del treno grande 51155370941] MISURATO: il capitano parla 3,6 s (TEMPI879 cap->scelta) e cambiava compagno ogni 1,7 s: il terzo sguardo cadeva a 3,4 s, l'ultimo fotogramma utile (el 3,36 sul banco): guardava due compagni su tre. Ogni 1,15 s: tre compagni in ogni beat, anche a fotogrammi lenti. Rosso __CPM_NO_G1349 (1,7 s). */const h=sed[i].B.head.getWorldPosition(_v);
-        if(P891.i<0){P891.tg.copy(h);}else P891.tg.lerp(h,Math.min(1,dts/0.3));const W=G.sguardo891;if(i!==P891.i&&W.guardati.indexOf(i)<0){W.guardati.push(i);if(W.guardati.length===3)W.t3=+P891.el.toFixed(2);/* [giro 1349] quando arriva il terzo compagno */}P891.i=i;tgt=P891.tg;}
+      let tgt=null;if(pre3708&&sed.length){P891.pre3708=true;/* il mister gli sta alle spalle (sguardo fuori di 43-50 gradi): guarda avanti la panca, all'altezza degli occhi */let mx=0,mz=0;for(const o of sed){const q=o.B.head.getWorldPosition(_v);mx+=q.x;mz+=q.z;}const hy=u.B.head.getWorldPosition(_v).y;const h=_v.set(mx/sed.length,hy-0.12,mz/sed.length);if(P891.i!==-2){P891.tg.copy(h);P891.i=-2;}else P891.tg.lerp(h,Math.min(1,dts/0.3));tgt=P891.tg;}else if(sed.length){const i=Math.round(SEQ891[Math.floor(P891.el/((typeof window!=='undefined'&&window.__CPM_NO_G1349)?1.7:1.15))%SEQ891.length]*(sed.length-1));/* [giro 1349 PO-1576, rosso sguardo-891 del treno grande 51155370941] MISURATO: il capitano parla 3,6 s (TEMPI879 cap->scelta) e cambiava compagno ogni 1,7 s: il terzo sguardo cadeva a 3,4 s, l'ultimo fotogramma utile (el 3,36 sul banco): guardava due compagni su tre. Ogni 1,15 s: tre compagni in ogni beat, anche a fotogrammi lenti. Rosso __CPM_NO_G1349 (1,7 s). */const h=sed[i].B.head.getWorldPosition(_v);
+        if(P891.i===-1){P891.tg.copy(h);}else P891.tg.lerp(h,Math.min(1,dts/0.3));const W=G.sguardo891;if(i!==P891.i&&W.guardati.indexOf(i)<0){W.guardati.push(i);if(W.guardati.length===3)W.t3=+P891.el.toFixed(2);/* [giro 1349] quando arriva il terzo compagno */}P891.i=i;tgt=P891.tg;}
       const k=P891.w*P891.w*(3-2*P891.w),r=P891.f(k,tgt),W=G.sguardo891;W.w=r.w;W.sec=+P891.el.toFixed(2);W.rip+=r.rip;
-      if(k>0.9&&r.err!=null){W.n++;W.giu0=r.giu0;W.giu=r.giu;W.giuT=r.giuT;W.err0=r.err0;W.err=r.err;W.errMax=Math.max(W.errMax,r.err);W.yaw=W.yaw?[Math.min(W.yaw[0],r.yaw),Math.max(W.yaw[1],r.yaw)]:[r.yaw,r.yaw];}};
+      if(k>0.9&&r.err!=null){W.n++;W.giu0=r.giu0;W.giu=r.giu;W.giuT=r.giuT;W.err0=r.err0;W.err=r.err;W.errMax=Math.max(W.errMax,r.err);W.yaw=W.yaw?[Math.min(W.yaw[0],r.yaw),Math.max(W.yaw[1],r.yaw)]:[r.yaw,r.yaw];if(pre3708)W.pre3708=W.pre3708?[Math.min(W.pre3708[0],r.giu),Math.max(W.pre3708[1],r.giu)]:[r.giu,r.giu];}};/* [giro 3708] testimone: gradi sotto l'orizzonte mentre ascolta il mister */
     /* [giro 992 · PO-1105] lo sguardo del mister verso chi ascolta: nel discorso prima della partita (scena «mister») guarda i seduti uno alla volta
        (sequenza fissa, cambio ogni 1,1 s, inseguimento 0,3 s), nella festa (beat 2: applaude e ride) guarda il marcatore. Gira DOPO il mixer e
        PRIMA della risata (che piega il collo all'indietro sopra lo sguardo), di terra() e di _spalle146. Orologio della scena (s). Peso su in
