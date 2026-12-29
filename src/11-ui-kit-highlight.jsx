@@ -6273,6 +6273,12 @@ function buildHLTimeline(hl,o){
   if(hl.pre&&!beats.some(b=>b.tag==='feint')&&!(typeof window!=='undefined'&&window.__CPM_NO_DOPPIO148)){
     const _i148=beats.findIndex(b=>b&&b.ball&&b.ball.from==='HERO');
     if(_i148>=0)beats.splice(_i148,0,{tag:'feint',dur:hl.pre==='roulette'?0.9:0.5,ball:{from:'HERO',to:'HERO',kind:'dribble'},moves:[]});
+    /* [giro 3633 PO-3860, rosso __CPM_NO_G3633, guardiano sterzata-pallone-3633] LA STERZATA PORTA VIA IL PALLONE. MISURATO (partita vera, seme 554 hl 7, «Sterzata esterna e cross»):
+       il tratto di finta non aveva spostamento, l'eroe girava su se' stesso per 0,5 s accanto a un pallone immobile e ripartiva a 0,95 s. Sterzata e rientro sono un tocco: ora in quel
+       tratto l'eroe fa gia' i primi 2,6 u della corsa che segue, col pallone al piede. La strada e la durata totali non cambiano. */
+    if(_i148>=0&&(hl.pre==='dribble_outside'||hl.pre==='dribble_inside')&&!(typeof window!=='undefined'&&window.__CPM_NO_G3633)){
+      const _q=beats.slice(0,_i148).reduce((r,b)=>{b.moves.forEach(m=>{if(m.who==='HERO')r=m.to;});return r;},A.HERO),_n=beats[_i148+1],_m=_n&&_n.ball.to==='HERO'&&(_n.moves||[]).find(m=>m.who==='HERO');
+      if(_q&&_m){const _dx=_m.to[0]-_q[0],_dy=_m.to[1]-_q[1],_l=Math.hypot(_dx,_dy*0.68);if(_l>4){const _k=Math.min(0.35,2.6/_l);beats[_i148].moves=[mv('HERO',_q[0]+_dx*_k,_q[1]+_dy*_k,true)];beats[_i148].g33=1;}}}
   }
   /* [giro 2762 PO-2989 · Antonio 25/12 «Molto spesso i tiri sono ravvicinati al portiere e le conclusioni sono veramente poco naturali… rivedere un po' le
      distanze». Rosso __CPM_NO_G2762] SI TIRA DAL LIMITE, NON ADDOSSO AL PORTIERE. Misurato (caccia larga, semi 811-818): la costruzione spingeva chi tira di
@@ -6334,7 +6340,7 @@ function resolveTimeline(tl){
     (b.moves||[]).forEach(m=>{pos[m.who]=m.to.slice();});
     const after={}; Object.keys(pos).forEach(k=>after[k]=pos[k].slice());
     const to=res(b.ball.to);
-    out.push({tag:b.tag,dur:b.dur,kind:b.ball.kind,from,to,before,after,fromId:(typeof b.ball.from==='string')?b.ball.from:null,toId:(typeof b.ball.to==='string')?b.ball.to:null});/* [7.227.0 #45] l'ID del portatore sopravvive alla risoluzione: l'executor deve incollare la palla ai piedi di CHI la porta, non dell'eroe per definizione */
+    out.push({tag:b.tag,dur:b.dur,kind:b.ball.kind,from,to,before,after,fromId:(typeof b.ball.from==='string')?b.ball.from:null,toId:(typeof b.ball.to==='string')?b.ball.to:null,...(b.g33?{g33:1}:{})});/* [7.227.0 #45] l'ID del portatore sopravvive alla risoluzione: l'executor deve incollare la palla ai piedi di CHI la porta, non dell'eroe per definizione */
   });
   return out;
 }
