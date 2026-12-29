@@ -6,17 +6,18 @@
      B · la sala era pronta prima del tocco, e il riepilogo e' rimasto davanti
      C · mai un fotogramma con la tela al buio dopo che si e' vista
      D · una sola sala, e l'intervista e' del dopo partita
-   Uso: npm run pronta-3506 · CPM_ROSSO=1 (__CPM_NO_G3506) deve bocciare A. */
+   Uso: npm run pronta-3506 · CPM_ROSSO=1 (__CPM_NO_G3506) deve bocciare A.
+   [giro 3596 · PO-3823] npm run pronta-3596 = riepilogo letto solo 7 s: la sala comincia 0,9 s dopo il fischio, non 3,6. CPM_ROSSO96=1 (__CPM_NO_G3596) deve bocciare B. */
 import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 const { startServer, launchBrowser, installCdnRoutes, sleep } = await import('./lib/harness.mjs'), { aspettaFischio270 } = await import('./lib/fischio-270.mjs');
-const ROSSO = process.env.CPM_ROSSO === '1', CPU = +(process.env.CPM_CPU || 2), LEGGE = +(process.env.CPM_LEGGE || 14), TETTO = +(process.env.CPM_TETTO || 1.5), FOTO = process.env.CPM_FOTO || '';
+const ROSSO = process.env.CPM_ROSSO === '1', R96 = process.env.CPM_ROSSO96 === '1', CPU = +(process.env.CPM_CPU || 2), LEGGE = +(process.env.CPM_LEGGE || 14), TETTO = +(process.env.CPM_TETTO || 1.5), FOTO = process.env.CPM_FOTO || '';
 const save = JSON.parse(fs.readFileSync(new URL('./fixtures/save-190-s12-ovr93.json', import.meta.url)));{ const pl = save.player || save, A = { ars: 66, new: 64 }; for (const t of pl.standings || []) if (A[t.id] != null) { t.pts = A[t.id]; t.gd = Math.max(t.gd, 30); } }/* titolo aperto: la partita ha una posta, l'intervista c'e' */
 const ko = [], srv = await startServer(), b = await launchBrowser(); let ec = 1;
 const ok = (l, c, m) => { if (!c) ko.push(l); console.log((c ? '  ✓ ' : '  ✗ ') + l + ' · ' + m); };
 try {
   const ctx = await b.newContext({ viewport: { width: 384, height: 758 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' }), page = await ctx.newPage(), err = []; await installCdnRoutes(page); page.on('pageerror', e => err.push(String(e.message).slice(0, 160)));
-  await page.addInitScript(([s, r]) => { Object.assign(window, { __CPM_GLB: true, __CPM_DISCO502: 1, __CPM_DISCO3034: 1 }, r ? { __CPM_NO_G3506: 1 } : {}); try { if (!localStorage.getItem('cpm-v3')) localStorage.setItem('cpm-v3', s); } catch (e) {} }, [JSON.stringify(save), ROSSO]);
+  await page.addInitScript(([s, r, r96]) => { if (r96) window.__CPM_NO_G3596 = 1; Object.assign(window, { __CPM_GLB: true, __CPM_DISCO502: 1, __CPM_DISCO3034: 1 }, r ? { __CPM_NO_G3506: 1 } : {}); try { if (!localStorage.getItem('cpm-v3')) localStorage.setItem('cpm-v3', s); } catch (e) {} }, [JSON.stringify(save), ROSSO, R96]);
   await page.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => document.getElementById('root').children.length > 0, null, { timeout: 90000 }); await sleep(1500);
   await page.locator('button,[role=button]').filter({ hasText: /Continua/ }).first().click({ timeout: 20000 }); await page.waitForFunction(() => window.__CPM_CAREER, null, { timeout: 60000 }); await sleep(1500);
@@ -36,6 +37,7 @@ try {
   ok('D', R.tele === 1 && /^(win|draw|loss)$/.test(R.ctx || ''), `tele ${R.tele}, momento ${R.ctx}, motivo ${R.iv}`);
   if (err.length) ok('errori', false, err.slice(0, 3).join(' | '));
   if (ROSSO) { ec = ko.join() === 'A' ? 0 : 1; console.log(ec ? `FAIL [rosso] atteso A, falliti: ${ko.join() || 'nessuno'}` : 'PASS [rosso] senza il 3506 la sala si prepara solo a riepilogo chiuso'); }
+  else if (R96) { ec = ko.includes('B') ? 0 : 1; console.log(ec ? 'FAIL [rosso] atteso B' : 'PASS [rosso] senza il 3596 dopo ' + LEGGE + ' s la sala non e\' ancora pronta'); }
   else { ec = ko.length ? 1 : 0; console.log(ec ? `FAIL [verde] ${ko.join()}` : 'PASS [verde] l\'intervista dopo la partita e\' pronta quando si apre'); }
 } catch (e) { console.log(`FAIL [${ROSSO ? 'rosso' : 'verde'}] errore della sonda: ${String(e && e.message || e).slice(0, 300)}`); }
 await b.close(); srv.close(); process.exit(ec);
