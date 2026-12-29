@@ -491,6 +491,7 @@
     "eventi-dopo-3173": "node eventi-dopo-3173.mjs && CPM_ROSSO=1 node eventi-dopo-3173.mjs",
     "caratteri-3040": "node caratteri-3040.mjs && CPM_ROSSO=1 node caratteri-3040.mjs",
     "suoni-3041": "node suoni-3041.mjs && CPM_NO_BUILD3041=1 CPM_ROSSO=1 node suoni-3041.mjs",
+    "impronte-3638": "node impronte-3638.mjs && ! CPM_ROSSO=1 node impronte-3638.mjs",
     "aggiornamento-3042": "node aggiornamento-3042.mjs && CPM_NO_BUILD3042=1 CPM_ROSSO=1 node aggiornamento-3042.mjs",
     "tuffo-salto-2001": "node tuffo-salto-2001.mjs",
     "tuffo-braccio-2000": "node tuffo-braccio-2000.mjs",
