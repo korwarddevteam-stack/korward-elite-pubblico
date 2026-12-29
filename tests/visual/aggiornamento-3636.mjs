@@ -40,7 +40,7 @@ async function partita(cambia, scrivi) { const page = await ctx.newPage(); await
   const stato = () => page.evaluate(() => { const t = window.__CPM_W3478, c = window.__CPM_W3319, g = window.__CPM_W3320, X = (w, f) => ({ fatte: f, riprese: w.riprese, scritte: w.scritte, ms: w.ms, imp: w.imp }); return { trame: X(t, t.dipinte), calze: X(c, c.dipinte), gesti: X(g, g.calcolate) }; });
   if (scrivi) { const T1 = Date.now(); let prima = '', da = Date.now(); while (Date.now() - T1 < 60000) { const s = await stato(), n = [s.trame.scritte, s.calze.scritte, s.gesti.scritte].join(); if (n !== prima) { prima = n; da = Date.now(); } if (s.trame.scritte >= s.trame.fatte && s.calze.scritte >= s.calze.fatte && s.gesti.scritte >= s.gesti.fatte) break; if (Date.now() - da > 9000) break; await sleep(400); } }
   const S = await stato(); await page.close(); return ok ? S : null; }
-const VER = [/const GAME_VERSION ?= ?"[^"]+"/, 'const GAME_VERSION = "7.999.99999"'], TOC = n => [new RegExp('function ' + n + '\\([^)]*\\) ?\\{'), x => x + 'void 3636;'];
+const VER = [/const GAME_VERSION ?= ?"[^"]+"/, 'const GAME_VERSION = "7.999.99999"'], TOC = n => [new RegExp('function\\*? ' + n + '\\([^)]*\\) ?\\{'), x => x + 'void 3636;'];
 let P = null, D = null, C = null, nota = ''; try { P = await partita([], true); D = await partita([VER]); if (!ROSSO) C = await partita(['_somma2976', '_calza1745', '_lenta2317'].map(TOC)); } catch (e) { nota = String(e.message).slice(0, 200); }
 await b.close(); srv.close(); console.log(`\n=== AGGIORNAMENTO 3636${ROSSO ? ' · BRACCIO ROSSO __CPM_NO_G3636' : ''} ===`);
 if (!P || !D || (!ROSSO && !C)) KO.push('non giudicato: ' + (nota || 'partita non arrivata in campo')); else for (const k of ['trame', 'calze', 'gesti']) { const p = P[k], d = D[k];
