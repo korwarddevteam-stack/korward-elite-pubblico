@@ -43,7 +43,7 @@ async function tiro(sc, rosso, spento) {
      (massimo 1,01 u/s). Ora i tiri girano SEMPRE con lo stacco. 2) Rientri: il tempo per scegliere (9/12/16 s di orologio) scadeva sul banco lento prima dei 2,5 s
      di scena → «non giudicato». Qui il tempo per scegliere dura 90 s (il gioco arma il tempo RIMASTO, sempre un po' sotto i 9 s: percio' da 4 s in su): la frenata del portiere non dipende da lui. Soglie invariate. */
   if (sc.p) await page.addInitScript(() => { const st = window.setTimeout; window.setTimeout = (f, ms, ...a) => st(f, ms > 4000 && ms <= 16000 ? 90000 : ms, ...a); });
-  await page.addInitScript(r => { window.__CPM_REC = true; window.__CPM_CINE = 1; if (r[0]) window.__CPM_NO_G265 = 1; if (r[1]) window.__CPM_PRESENT = 1; if (r[2]) window.__CPM_NO_G2031 = 1; if (r[3]) window[r[3]] = 1; }, [rosso, !!process.env.CPM_PRESENT || !sc.p, sc.p, spento || '']); /* [giro 2031] SOLO nei rientri provocati, nei due bracci: la sonda manda il portiere a x 87 e il tetto d'uscita del 2031 non ce lo lascia arrivare; correva parallelo alla porta e la stessa frenata (1,8 u) contava come scarto di lato (1,18 u). Soglie invariate; nelle altre scene il 2031 resta acceso */
+  await page.addInitScript(r => { window.__CPM_REC = true; window.__CPM_CINE = 1; if (r[0]) window.__CPM_NO_G265 = 1; if (r[1]) window.__CPM_PRESENT = 1; if (r[2]) window.__CPM_NO_G2031 = 1; for (const f of r[3].split(',')) if (f) window[f] = 1; }, [rosso, !!process.env.CPM_PRESENT || !sc.p, sc.p, spento || '']); /* [giro 2031] SOLO nei rientri provocati, nei due bracci: la sonda manda il portiere a x 87 e il tetto d'uscita del 2031 non ce lo lascia arrivare; correva parallelo alla porta e la stessa frenata (1,8 u) contava come scarto di lato (1,18 u). Soglie invariate; nelle altre scene il 2031 resta acceso */
   try {
     await openMatch(page, port); await sleep(800);
     if (!await page.evaluate(g => window.__CPM_FORCE_SIT(g, true), sc.gi)) { await page.close(); return { nonGiud: 'force fallito' }; }
@@ -90,7 +90,7 @@ async function tiro(sc, rosso, spento) {
     let dMax = 0, xMax = -99; for (let i = iB; i <= iK; i++) { const f = R[i]; dMax = Math.max(dMax, dd(f)); xMax = Math.max(xMax, f.gx); }
     const K = R[iK], vK = Math.hypot(K.vx || 0, K.vz || 0);
     if (process.env.CPM_TRACCIA) for (let i = 0; i <= iK + 2 && i < R.length; i += +(process.env.CPM_TRACCIA)) { const f = R[i]; console.log(`     ${f.ck.toFixed(2)} ${f.ph} arco${f.at} corpo(${f.gx};${f.gz}) bersaglio(${f.ex};${f.ez}) commesso(${f.cx};${f.cz}) v(${f.vx};${f.vz}) stacco${f.sn} pallone(${f.bx};${f.bz}) ${f.op || ''}`); }
-    return { zB: K.cz, dMax: +dMax.toFixed(2), xMax, xK: K.gx, zK: K.gz, vK: +vK.toFixed(2), bers: B.length, gesto: iA >= 0 ? R[iA].op : null };
+    return { opK: K.op || null, /* [giro 3651] se al calcio il gesto e' gia' partito il punto e' quello del gesto (il palo dove va il pallone, 3,54): basta che non superi il palo */ zB: K.cz, dMax: +dMax.toFixed(2), xMax, xK: K.gx, zK: K.gz, vK: +vK.toFixed(2), bers: B.length, gesto: iA >= 0 ? R[iA].op : null };
   } catch (e) { try { await page.close(); } catch (_e) {} return { nonGiud: 'errore: ' + String(e.message || e).slice(0, 100) }; }
 }
 
@@ -105,14 +105,14 @@ async function braccio(rosso) {
     const d = [];
     if (o.prov) { if (o.lat > GIRO) d.push(`giro largo (${o.lat} u di lato rispetto alla retta verso il suo punto)`); if (o.xMax > LINEA) d.push(`in porta (x ${o.xMax}, linea ${LINEA})`); if (o.dF > 1.0 || o.vF > 1.0) d.push(`non torna (dopo 2,5 s a ${o.dF} u dal suo punto, ${o.vF} u/s)`);
       console.log(`  ${d.length ? '✗' : '·'} ${id}: rilasciato a ${o.d0} u dal suo punto in corsa a ${o.v0} u/s · si allontana ancora di ${o.dPiu} u · scarto di lato ${o.lat} u · x massima ${o.xMax} · dopo 2,5 s a ${o.dF} u dal punto, ${o.vF} u/s${d.length ? ' → ' + d.join(', ') : ''}`); }
-    else { if (o.xMax > LINEA) d.push(`in porta prima del calcio (x ${o.xMax}, linea ${LINEA})`); if (o.vK > CORSA) d.push(`in corsa al calcio (${o.vK} u/s)`); if (!rosso && !(Math.abs(o.zB) <= PALI)) d.push(`va fuori dai pali (punto a z ${o.zB}, palo a 3,66)`);
+    else { if (o.xMax > LINEA) d.push(`in porta prima del calcio (x ${o.xMax}, linea ${LINEA})`); if (o.vK > CORSA) d.push(`in corsa al calcio (${o.vK} u/s)`); if (!rosso && !(Math.abs(o.zB) <= (o.opK ? 3.66 : PALI))) d.push(`va fuori dai pali (punto a z ${o.zB}, palo a 3,66)`);
       console.log(`  ${d.length ? '✗' : '·'} ${id}: x massima ${o.xMax} · al calcio (${o.xK}; ${o.zK}) a ${o.vK} u/s · massimo dal bersaglio del suo ciclo ${o.dMax} u (non giudicato) · gesto ${o.gesto || 'nessuno'}${d.length ? ' → ' + d.join(', ') : ''}`); }
     if (d.length) { dif.push(`${id}: ${d.join(', ')}`); if (sc.p) dif.prov = (dif.prov | 0) + 1; } }
   return dif;
 }
 const SOLO = process.env.CPM_SOLO || '';
 let ok = true; const fine = [];
-if (!SOLO) { const o = await tiro({ gi: 86, ai: 0, k: 'wide' }, false, '__CPM_NO_G3434'), z = o.zB; if (Math.abs(z) > PALI) fine.push(`braccio ROSSO 3434: senza la regola il portiere va a z ${z}, fuori dai pali`); else { ok = false; fine.push(`braccio ROSSO 3434 non separa (z ${z}${o.nonGiud ? ', non giudicato: ' + o.nonGiud : ''})`); } }
+if (!SOLO) { const o = await tiro({ gi: 86, ai: 0, k: 'wide' }, false, '__CPM_NO_G3434,__CPM_NO_G3651'), z = o.zB; if (Math.abs(z) > PALI) fine.push(`braccio ROSSO 3434: senza la regola il portiere va a z ${z}, fuori dai pali`); else { ok = false; fine.push(`braccio ROSSO 3434 non separa (z ${z}${o.nonGiud ? ', non giudicato: ' + o.nonGiud : ''})`); } }
 if (SOLO !== 'rosso') { const d = await braccio(false); if (d.length) { ok = false; fine.push(`braccio VERDE: ${d.length} difetti su ${SCENE.length} casi — ${d.join(' | ')}`); } else fine.push(`braccio VERDE: 0 difetti su ${SCENE.length} casi`); }
 if (SOLO !== 'verde') { const d = await braccio(true); const np = SCENE.filter(q => q.p).length; if ((d.prov | 0) < np || !np) { ok = false; fine.push(`braccio ROSSO: ${d.prov | 0} rientri provocati con un difetto su ${np} (attesi tutti): il guardiano non separa`); } else fine.push(`braccio ROSSO: ${d.prov} rientri provocati su ${np} con un difetto (${d.length} casi su ${SCENE.length} in tutto)`); }
 await b.close(); srv.close();

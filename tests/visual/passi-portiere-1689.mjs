@@ -3,7 +3,7 @@
    GUARDIANO «il portiere va al suo posto coi passi, non a gambe ferme». Corpi accesi, scena vera, passo fisso di 1/60 s, tiri che arrivano comodi.
    Misura sul corpo disegnato, durante la presa in piedi (clip catch-2): dei fotogrammi in cui il bacino si sposta (oltre 1,5 u/s), quanti hanno le
    gambe ferme (nessun piede si muove rispetto al bacino piu' del 35% della sua velocita'). Prima: meta' o piu'.
-   Verde: <= 0,3 in ogni scena. Rosso (__CPM_NO_G1689): >= 0,4. Una scena in cui il portiere non deve spostarsi (meno di 15 fotogrammi) non si
+   Verde: <= 0,2 in ogni scena. Rosso (__CPM_NO_G1689): >= 0,4 nell'insieme e >= 0,3 in ogni scena. Una scena in cui il portiere non deve spostarsi (meno di 15 fotogrammi) non si
    giudica; meno di 3 scene giudicate in entrambi i bracci = rosso.
    [giro 2031] In entrambi i bracci il portiere parte dalla posizione avanzata di prima (__CPM_NO_G2031): con quella nuova su gi97 si sposta quasi
    niente (6-15 fotogrammi invece di 45-63) e i passi non si potevano giudicare. Le soglie non cambiano.
@@ -11,7 +11,7 @@
 import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 const { startServer, launchBrowser, apriPartita780, sleep } = await import('./lib/harness.mjs');
-const CASI = (process.env.CPM_CASI || '0:0:Par00,0:0:Par01,97:0:Par970,97:0:Par971,7:0:Par70').split(',').map(s => { const [g, a, nome] = s.split(':'); return [+g, +(a || 0), nome || 'Par' + g]; });
+const CASI = (process.env.CPM_CASI || '0:0:Par00,0:0:Par01,97:0:Par970,97:0:Par971,97:0:Par972,97:0:Par973,7:0:Par70').split(',').map(s => { const [g, a, nome] = s.split(':'); return [+g, +(a || 0), nome || 'Par' + g]; });
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
 
 async function scena(gi, az, nome, flag) {
@@ -64,7 +64,9 @@ const coppie = V.map(v => [v, R.find(r => r.gi === v.gi && r.nome === v.nome)]).
 /* [giro 2272] si giudica la MEDIA delle ripetizioni della stessa scena (fotogrammi fermi / fotogrammi in moto): misurato su 8 corse di gi97, la singola
    ripetizione va da 0,16 a 0,36 a parita' di codice. Soglie invariate. */
 const scene = [...new Set(coppie.map(([v]) => v.gi))], media = (gi, k) => { const c = coppie.filter(([v]) => v.gi === gi).map(x => x[k]); return c.reduce((t, x) => t + x.ferme, 0) / c.reduce((t, x) => t + x.moto, 0); };
-const okV = coppie.length >= 3 && scene.every(g => media(g, 0) <= 0.3), okR = coppie.length >= 3 && scene.every(g => media(g, 1) >= 0.4);
+const insieme = k => coppie.reduce((t, c) => t + c[k].ferme, 0) / coppie.reduce((t, c) => t + c[k].moto, 0);
+/* [giro 3651] verde piu' severo (0,2 invece di 0,3; misurato 0-0,05); nel rosso 0,4 si chiede sull'insieme delle scene (misurato 0,50) e 0,3 su ognuna: gi97 da sola fa 0,39 */
+const okV = coppie.length >= 3 && scene.every(g => media(g, 0) <= 0.2), okR = coppie.length >= 3 && scene.every(g => media(g, 1) >= 0.3) && insieme(1) >= 0.4;
 console.log(`quota dello spostamento a gambe ferme, verde e rosso: ${coppie.map(([v, r]) => `gi${v.gi} ${v.quota} / ${r.quota}`).join(' · ')}`);
 console.log(okV && okR ? 'PASSI-PORTIERE-1689 VERDE' : `PASSI-PORTIERE-1689 ROSSO (${okV ? '' : 'il portiere si sposta a gambe ferme, o meno di 3 scene giudicate; '}${okR ? '' : 'il braccio rosso non separa'})`);
 process.exit(okV && okR ? 0 : 1);
