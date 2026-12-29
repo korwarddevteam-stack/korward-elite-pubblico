@@ -27,7 +27,33 @@ Il braccio rosso riproduce cio' che si vede nella foto delle 12:14:40 (scelte + 
 
 Guardiano `npm run partita-coperta-3705` (verde e rosso), nella riga src/16 della MAPPA.
 
+## Succede solo in Nazionale? (Antonio, 29/12 15:20, dopo il ritorno del difetto con Italia-Portogallo)
+Quasi. Lo spogliatoio 3D prima della partita c'e' solo in Nazionale (una volta per raduno), nei derby, nelle finali e al debutto (`contaSpogliatoio854`). E' lui che prepara i corpi mentre, sotto il pre-partita, si monta il campo: i due montaggi partono a circa un secondo l'uno dall'altro. In una normale partita di campionato lo spogliatoio non c'e'; dove arriva il pullman il campo si monta dopo.
+
+Percorso vero, tocchi veri, niente provocato (Home, pre-partita, formazioni, spogliatoio, ingresso; salvataggio con una qualificazione europea; processore rallentato dal pre-partita in poi, rete 3623 spenta):
+
+| processore | correzione | spogliatoio in preparazione al disegno di servizio | partita coperta |
+|---|---|---|---|
+| pieno | spenta | no (parte 1 s dopo) | no |
+| x4 | spenta | si' | **si'**, ancora coperta a partita cominciata (fine della prova) |
+| x8 | spenta | si' | **si'**, per 56 s, fino a dopo l'ingresso (campo rimontato) |
+| x4 | accesa | no | no |
+| x8 | accesa | si' | no |
+
+Spogliatoio a x8, dal tocco a quando si vede: 8,5 -> 2,8 s (una prova sola).
+
+## Derby, finale ed esordio (percorsi veri, processore x8 dal pre-partita, due prove insieme, rete 3623 spenta)
+Lo spogliatoio stava preparando i corpi al disegno di servizio in tutte le prove a x8.
+
+| percorso | senza correzione | con la correzione |
+|---|---|---|
+| derby in casa | partita coperta | libera |
+| finale di Coppa | partita coperta (a x4 una prova passata per poco) | libera |
+| esordio | partita coperta | libera |
+| derby in trasferta | non provato | libera |
+
+Dal tocco allo spogliatoio visibile: derby 10,4 -> 3,3 s, finale 33 -> 1,5 s, esordio 31 -> 12 s. I 12 s dell'esordio sono il banco carico (due prove insieme a x8): da solo a x4 0,6 · 0,9 · 3,7 s (l'ultima leggendo 3 s per schermata). Nessun'altra correzione necessaria. Salvataggi ricavati da quelli di prova (derby: avversario scambiato; esordio: partite giocate azzerate).
+
 ## Cosa non e' provato
-- La coincidenza sul banco e' provocata: due robot da 9 minuti l'uno col difetto acceso non l'hanno incontrata da soli.
-- Sul telefono di Antonio non c'e' una registrazione: che sia questa la causa di quella mattina e' una deduzione da codice, foto e riproduzione.
+- Sul telefono di Antonio non c'e' una registrazione: che sia questa la causa e' una deduzione da codice, foto e percorso rifatto sul banco.
 - Le reti 3623, 3707 e 3709 restano come seconda difesa.
