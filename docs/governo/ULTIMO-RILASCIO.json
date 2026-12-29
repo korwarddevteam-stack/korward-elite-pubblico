@@ -1,10 +1,10 @@
 {
-  "versione": "7.999.814",
-  "precedente": "7.999.813",
-  "quando": "2026-12-29T23:00:00Z",
+  "versione": "7.999.815",
+  "precedente": "7.999.814",
+  "quando": "2026-12-30T00:00:00Z",
   "tag": null,
   "modo": "manuale-PO",
   "corsa_treno": "gate completo sul ramo",
-  "nota": "Presentazioni delle squadre rifatte (3773-3774), ogni club ha il suo presidente con volti e corporature diverse, su PC le finestre della carriera e l'apertura di stagione a due metà (luogo a sinistra, domande a destra), la rete di sicurezza non salta più una scena sana aperta subito dopo un'altra (3707B), chi parte dalla panchina ha di nuovo il controllo (3706c), il gala di fine stagione si prepara a pezzi (3739), difensori che si rialzano e non affondano nel prato (3748-3750), contrasti e colpi di testa murati più credibili (3765-3767).",
+  "nota": "Nei tiri in porta il pallone non passa più attraverso un difensore e il colpo di testa fuori non sfiora la rete da dentro (3762); nelle feste e sul pullman nessun compagno ha più un braccio solo teso o la testa rovesciata (3783); alla scuola calcio i bambini applaudono senza che il braccio copra il viso (3784); la sala del preparatore atletico si apre in circa un secondo invece di cinque a processore lento (3740).",
   "data": "2026-12-21T12:10:00Z"
 }
