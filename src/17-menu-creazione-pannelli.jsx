@@ -1562,6 +1562,21 @@ function convocazione848(p,k){/* k: {tipo:'national'|'nationsCup'|'euroMondiale'
     if(!inizio)return null;
     return{avviso:"📞 Convocato dal CT: "+nation+" contro "+opp+" · "+comp};
   }catch(_e){return null;}}
+/* [giro 3247 · PO-3474, Antonio 28/12 «Fai anche la versione da non convocato, dispiaciuto ma carico a convincere il CT per le prossime
+   convocazioni!»] la tua nazione gioca la fase finale (cammino440 chiuso e qualificata) ma tu non sei nel gruppo: in estate la lista si vede
+   lo stesso dal divano, una volta per edizione. Solo se il posto era alla portata (sei a meno di 6 punti dalla soglia del CT, o hai gia'
+   giocato in Nazionale), mai da infortunato, svincolato, in Primavera o dopo l'addio. Il perche' e' la regola vera del gioco: sotto la
+   soglia di OVR, oppure meno di tre presenze (natTournamentPatch). Pura. Rosso __CPM_NO_G3247. */
+function _g3247(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G3247);}catch(_e){return true;}}
+function fuoriLista3247(p){try{if(!_g3247()||!_g848()||!p||(p.proStatus||"u18")!=="pro"||(p.week||1)<=38)return null;if(p.contractExpired||p.addioNaz441||(p.injured&&(p.injuryWeeks||0)>0))return null;
+    const s=p.season||1,c=p.cammino440;if(!c||c.sT!==s||!c.fatto||!(c.esito&&c.esito.q)||(c.tipo!=="Mondiale"&&c.tipo!=="Europeo"))return null;
+    const em=p.euroMondiale;if(em&&em.season===s)return null;if((p.worldMemory||[]).some(m=>m&&m.type==="euro_mondiale"&&m.season===s))return null;
+    const k=c.tipo+"|"+s+"|fuori";if(((p.convocazioni848||{}).tornei||[]).includes(k))return null;
+    const soglia=(NAT_CALL_LEVEL_1485[p.nation||"Italia"]||72)-8,o=Math.round(p.ovr||60),caps=p.nationalCaps||0;if(!caps&&o<soglia-6)return null;
+    const motivo=o<soglia?"Al CT serve un valore di almeno "+soglia+": tu sei a "+o+".":caps<3?(caps?"Hai solo "+caps+(caps===1?" presenza":" presenze")+" in Nazionale":"Non hai ancora presenze in Nazionale")+": il CT ha scelto chi ne ha di più.":"Il CT ha scelto altri: fagli cambiare idea sul campo.";
+    const sc=scena2461(p,{opp:""},{torneo:c.tipo,host:null,gruppo:[],fuori:1,motivo});return sc?{chiavi:["t:"+k],torneo:c.tipo,motivo,dati:{titolo:"Fuori dalla lista",scena2461:sc}}:null;}catch(_e){return null;}}
+function segnaFuori3247(p,r){const k=r.chiavi[0].slice(2);if(((p.convocazioni848||{}).tornei||[]).includes(k))return p;const n=segnaConvocazione848(p,r.chiavi),e=r.torneo==="Mondiale"?"il Mondiale":"l'Europeo";
+  return{...n,log:["😔 Lista per "+e+": il CT non ti ha chiamato. "+r.motivo,...(p.log||[])].slice(0,60),diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"fuori3247",e:"😔",headline:"Fuori dalla lista per "+e,body:r.motivo+" Alla prossima ci voglio essere.",color:TH.warning}])};}
 function segnaConvocazione848(p,chiavi){const f=p.convocazioni848||{};let prima=!!f.prima;const tornei=(f.tornei||[]).slice();
   (chiavi||[]).forEach(c=>{if(c==="prima")prima=true;else if(c.indexOf("t:")===0&&!tornei.includes(c.slice(2)))tornei.push(c.slice(2));});
   return{...p,convocazioni848:{prima,tornei:tornei.slice(-12)}};}
@@ -1810,11 +1825,11 @@ function scena2461(p,k,info){try{if(!_g2461()||!p)return null;
   const rep0=_rep947(p.position||"Attaccante"),rep=rep0==="J"?"C":rep0;
   const G={P:[],D:[],C:[],A:[]};
   ros.forEach(q=>{if(!q||!q.name||q.name===p.name)return;const r=_rep947(q.role);G[r==="J"?"C":r].push({n:q.name,c:q.club||""});});
-  if(G[rep].length)G[rep].pop();/* il posto dell'eroe: la lista resta della sua lunghezza */
-  const meta=Math.floor(G[rep].length/2);G[rep].splice(meta,0,{n:p.name||"Tu",c:(p.club&&p.club.n)||"",eroe:true});
+  if(info.fuori){/* [giro 3247] fuori dalla lista: la rosa resta intera, il suo posto e' di un altro */}else{if(G[rep].length)G[rep].pop();/* il posto dell'eroe: la lista resta della sua lunghezza */
+  const meta=Math.floor(G[rep].length/2);G[rep].splice(meta,0,{n:p.name||"Tu",c:(p.club&&p.club.n)||"",eroe:true});}
   const ct=(typeof ctDiNazione==="function"&&ctDiNazione(nation,p.season||1))||null;
   const nomiOpp=(info.gruppo||[]).map(o=>typeof o==="string"?o:(o&&(o.n||o.name))||"").filter(Boolean).slice(0,3);
-  return{compagni:compagniConvocati(p),tipo:info.torneo?"torneo":"prima",torneo:info.torneo||null,host:info.host||null,comp:info.comp||"",opp:k.opp||"Avversario",
+  return{compagni:compagniConvocati(p),...(info.fuori?{fuori:1,motivo:info.motivo||""}:{}),tipo:info.torneo?"torneo":"prima",torneo:info.torneo||null,host:info.host||null,comp:info.comp||"",opp:k.opp||"Avversario",
     nation,flag:nd.flag,col:nd.col||"#1e3a8a",col2:nd.col2||"#ffffff",ct:(ct&&ct.name)||"Il CT",
     gruppi:[["P","Portieri"],["D","Difensori"],["C","Centrocampisti"],["A","Attaccanti"]].map(([r,t])=>({r,t,l:G[r]})),
     rep,n:ros.length||23,num:p.jerseyNum||10,idx:info.idx|0,eroe:p.name||"Tu",caps:p.nationalCaps||0,
@@ -1836,7 +1851,7 @@ function Convocati2461({dati,onChiudi}){
   const iE=righe.findIndex(x=>x.eroe);
   const durLista=righe.length*_PASSO2461+_SOSTA2461+900;
   const rit3243=(_g3243v()&&S&&Array.isArray(S.compagni)&&S.compagni.length&&S.compagni[0]&&S.compagni[0].tipo)?[["ritrovo",4600]]:[];/* [giro 3243 grafica] le facce conosciute fra i convocati */
-  const beats=chi?[...(S.premiata?[]:[["fine",3200]]),["cammino",1100+(S.cammino||[]).length*450+1500],["numeri",3600],["tifosi",4400]]:vig?[["notte",3000],["cammino",1100+(S.cammino||[]).length*450+1900],["ct",4300],...(S.notte2804?[]:[["tifosi",4600]])/* [giro 2804] i messaggi si leggono nella camera */]:torneo?[["annuncio",2700],["lista",durLista],...rit3243,["maglia",2900],["girone",5200]]:[["telefono",2700],["lista",durLista],...rit3243,["maglia",3400]];
+  const beats=chi?[...(S.premiata?[]:[["fine",3200]]),["cammino",1100+(S.cammino||[]).length*450+1500],["numeri",3600],["tifosi",4400]]:vig?[["notte",3000],["cammino",1100+(S.cammino||[]).length*450+1900],["ct",4300],...(S.notte2804?[]:[["tifosi",4600]])/* [giro 2804] i messaggi si leggono nella camera */]:torneo?[...(S.dopoSalotto?[]:[["annuncio",2700]]),["lista",S.dopoSalotto?((S.compagni||[]).length?5200:3600):durLista],...rit3243,["maglia",2900],["girone",5200]]/* [giro 3246] dopo il salotto la lista e' gia' stata letta: si rivede intera */:[["telefono",2700],["lista",durLista],...rit3243,["maglia",3400]];
   const[b,setB]=React.useState(0);const[t,setT]=React.useState(0);
   const fatto=React.useRef(false);const chiudi=()=>{if(fatto.current)return;fatto.current=true;try{onChiudi&&onChiudi();}catch(_e){}};
   const avanti=()=>{if(b>=beats.length-1)chiudi();else{setB(b+1);setT(0);}};
@@ -1851,7 +1866,7 @@ function Convocati2461({dati,onChiudi}){
   const k=beats[b][0];
   /* lista: un nome ogni _PASSO2461 ms, sul tuo nome la lista si ferma _SOSTA2461 ms */
   let visti=righe.length,sosta=false;
-  if(k==="lista"){const tE=(iE+1)*_PASSO2461;if(t<tE)visti=Math.floor(t/_PASSO2461)+1;else if(t<tE+_SOSTA2461){visti=iE+1;sosta=true;}else visti=Math.min(righe.length,iE+1+Math.floor((t-tE-_SOSTA2461)/_PASSO2461));}
+  if(k==="lista"&&!S.dopoSalotto){const tE=(iE+1)*_PASSO2461;if(t<tE)visti=Math.floor(t/_PASSO2461)+1;else if(t<tE+_SOSTA2461){visti=iE+1;sosta=true;}else visti=Math.min(righe.length,iE+1+Math.floor((t-tE-_SOSTA2461)/_PASSO2461));}
   const flash=(n,seme)=>Array.from({length:n},(_, i)=>{const x=((i*53+seme*17)%86)+6,y=((i*31+seme*29)%60)+8,d=((i*7+seme)%10)/10;
     return <span key={"fl"+seme+i} style={{position:"absolute",left:x+"%",top:y+"%",width:34,height:34,borderRadius:RAD.pill,pointerEvents:"none",
       background:"radial-gradient(circle,rgba(255,255,255,0.95) 0%,rgba(255,255,255,0.35) 32%,rgba(255,255,255,0) 70%)",opacity:0,
@@ -1877,7 +1892,8 @@ function Convocati2461({dati,onChiudi}){
       <div style={{fontSize:FS.bodyLg,color:_C2461.testo,opacity:t>1300?1:0,transition:"opacity .4s",maxWidth:320,lineHeight:1.35}}>«Ti voglio con noi. Sei nella lista della Nazionale.»</div>
     </div>);
   else if(k==="lista"){const perGruppo=S.gruppi.filter(g=>torneo||g.r===S.rep);let pos=0;
-    corpo=(<div key="li" style={{flex:1,display:"flex",flexDirection:"column",minHeight:0,position:"relative"}}>
+    /* [giro 3246] dopo il salotto i nomi stanno su un fondo scuro: sui puntini della folla si leggevano male */const _scuro3246=S.dopoSalotto?{background:"rgba(4,8,18,0.84)",boxShadow:"0 0 18px 14px rgba(4,8,18,0.84)",borderRadius:RAD.sm}:null;
+    corpo=(<div key="li" style={{flex:1,display:"flex",flexDirection:"column",minHeight:0,position:"relative",..._scuro3246}}>
       {sosta&&flash(7,3)}{sosta&&<span style={{position:"absolute",inset:-40,background:"#ffffff",pointerEvents:"none",opacity:0,animation:"cpm2461Lampo .7s ease-out"}}/>}
       <div style={{...occh,color:_C2461.fioco,textAlign:"center",marginBottom:SP.sm}}>{torneo?"La lista dei "+S.n+" convocati":"I convocati · "+perGruppo[0].t}</div>
       <div style={{display:"grid",gridTemplateColumns:torneo?"minmax(0,1fr) minmax(0,1fr)":"minmax(0,1fr)",gap:SP.sm+"px "+SP.md+"px",alignContent:"center",flex:1,minHeight:0}}>
@@ -1898,7 +1914,10 @@ function Convocati2461({dati,onChiudi}){
           </div>))}
       </div>
       <div style={{minHeight:64,display:"flex",alignItems:"center",justifyContent:"center",textAlign:"center"}}>
-        {(sosta||visti>iE)&&<div key="tuo" style={{animation:"cpm2461In .35s ease-out"}}>
+        {!sosta&&torneo&&(S.compagni||[]).length>0&&visti>=righe.length?<div key="amici3246" data-cpm="amici3246" style={{animation:"cpm2461In .35s ease-out"}}>
+          <div style={{...occh,color:_C2461.oro}}>Con te in Nazionale</div>
+          {S.compagni.slice(0,3).map(c=><div key={c.n} style={{fontSize:FS.body,lineHeight:1.35,color:_C2461.testo}}><b>{_nomeCorto2461(c.n)}</b> · {c.frase}</div>)}
+        </div>:(sosta||visti>iE)&&<div key="tuo" style={{animation:"cpm2461In .35s ease-out"}}>
           <div style={{...occh,color:_C2461.oro}}>C'è il tuo nome</div>
           <div style={{fontSize:FS.title,fontWeight:FW.black,color:_C2461.testo}}>{S.eroe}</div>
         </div>}

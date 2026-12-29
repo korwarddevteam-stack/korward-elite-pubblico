@@ -11,7 +11,7 @@ const film = flag => new Promise(ok => { const out = fs.mkdtempSync(path.join(os
   for (const gi of SCENE) { const F = (S[gi] || []).filter(f => f.ph === 'hl_result').slice(1); if (F.length < 45) return ok(null); const A = {};
     for (const f of F) for (const b of f.corpi) if (b[2] !== 'E') (A[b[2]] = A[b[2]] || []).push(b[3]);
     for (const k in A) { const L = A[k], c = [0]; if (L.length < 20) continue; r.corpi++; for (let i = 1; i < L.length; i++) { const d = L[i] - L[i - 1]; c.push(c[i - 1] + d - P2 * Math.round(d / P2)); }
-      r.angolo = Math.max(r.angolo, ...L.map(Math.abs)); const m = Math.max(...c.map((v, i) => Math.abs(c[Math.min(i + 30, c.length - 1)] - v))) * 57.3; if (m > 270) r.giravolte.push(`gi${gi}/${k}:${Math.round(m)}`); } }
+      r.angolo = Math.max(r.angolo, ...L.map(Math.abs)); const m = Math.max(...c.map((v, i) => Math.abs(c[Math.min(i + 30, c.length - 1)] - v))) * 57.3; if (m > 270) { r.giravolte.push(`gi${gi}/${k}:${Math.round(m)}`); if (!flag) console.log(`traccia gi${gi}/${k} (gradi sommati@angolo):`, c.map((g, i) => Math.round(g * 57.3) + '@' + Math.round(L[i] * 57.3)).join(' ')); } } }
   ok(r); }); });
 const [v, r] = await Promise.all([film(''), film('__CPM_NO_G3558')]); console.log('verde', JSON.stringify(v)); console.log('rosso', JSON.stringify(r));
 const E = []; if (!v || !r || v.corpi < 12 || r.corpi < 12) E.push('non giudicato'); else { if (v.giravolte.length) E.push('verde: giravolte ' + v.giravolte); if (v.angolo > 6.3) E.push('verde: angolo ' + v.angolo); if (r.giravolte.length < 4) E.push('rosso: CIECO ' + r.giravolte.length); }

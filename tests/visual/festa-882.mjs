@@ -110,10 +110,12 @@ function statico() {
   const s15 = fs.readFileSync(new URL('../../src/15-live-match.jsx', import.meta.url), 'utf8');
   const altri = ['src/18-career-app.jsx', 'src/17-home-create-offers.jsx', 'src/14-motore-possesso.jsx'].filter(f => fs.existsSync(new URL('../../' + f, import.meta.url))).map(f => fs.readFileSync(new URL('../../' + f, import.meta.url), 'utf8'));
   const chiamate15 = (s15.match(/contaFesta882\(\{/g) || []).length, altrove = altri.reduce((n, t) => n + (t.match(/contaFesta882\(/g) || []).length, 0);
-  const nelFine = /const handleEnd=\(\)=>\{[\s\S]{0,4000}contaFesta882\(\{/.test(s15);
+  const nelFine = /const dati882=\(\)=>\{[^\n]*contaFesta882\(\{/.test(s15) && /const handleEnd=\(\)=>\{[\s\S]{0,4000}dati882\(\)/.test(s15) && (s15.match(/dati882\(\)/g) || []).length === 2; /* [giro 3604] il calcolo sta in dati882: lo leggono «Torna alla dashboard» e chi prepara la scena nascosta */
   return { chiamate15, altrove, nelFine };
 }
 
+/* [giro 3604] la scena si prepara nascosta al fischio: la copia in attesa non e' la scena aperta */
+const VISTA = '[data-cpm="spogliatoio854"]:not([data-pronta3441="attesa"] *)';
 async function vera() {
   const SAVE = JSON.parse(fs.readFileSync(new URL('./fixtures/save-190-s12-ovr93.json', import.meta.url)));
   const v = {};
@@ -128,11 +130,11 @@ async function vera() {
     const fase = () => page.evaluate(() => window.__CPM_PHASE && window.__CPM_PHASE()).catch(() => null);
     for (let k = 0; k < 30; k++) { if (await page.evaluate(() => typeof window.__CPM_PHASE === 'function')) break; await sleep(500); }
     await page.evaluate(() => window.__CPM_AUTOPLAY && window.__CPM_AUTOPLAY(true, { seed: 882, policy: 'seeded', tickMs: 300 }));
-    const tE = Date.now(); while (Date.now() - tE < 420000) { v.fase = await fase(); if (v.fase === 'ended' || await page.$('[data-cpm="spogliatoio854"]')) break; await sleep(1500); }
+    const tE = Date.now(); while (Date.now() - tE < 420000) { v.fase = await fase(); if (v.fase === 'ended' || await page.$(VISTA)) break; await sleep(1500); }
     await page.evaluate(() => window.__CPM_AUTOPLAY && window.__CPM_AUTOPLAY(false)).catch(() => {});
     v.ended = v.fase === 'ended';
-    if (!(await page.$('[data-cpm="spogliatoio854"]'))) { for (let k = 0; k < 6; k++) { await page.evaluate(() => { const b = document.querySelector('[data-cpm="post-continua-v2"]') || document.querySelector('[data-cpm="salta200"]'); if (b) b.click(); }); await sleep(800); if (await page.$('[data-cpm="spogliatoio854"]')) break; } }
-    v.scena = !!(await page.$('[data-cpm="spogliatoio854"][data-festa882="1"]'));
+    if (!(await page.$(VISTA))) { for (let k = 0; k < 6; k++) { await page.evaluate(() => { const b = document.querySelector('[data-cpm="post-continua-v2"]') || document.querySelector('[data-cpm="salta200"]'); if (b) b.click(); }); await sleep(800); if (await page.$(VISTA)) break; } }
+    v.scena = !!(await page.$(VISTA + '[data-festa882="1"]'));
     v.sc = await page.evaluate(() => window.__CPM_SC882 || null);
     await page.waitForFunction(() => !!window.__CPM_FINE882, null, { timeout: 60000 }).catch(() => {});
     v.fine = await page.evaluate(() => window.__CPM_FINE882 || null);

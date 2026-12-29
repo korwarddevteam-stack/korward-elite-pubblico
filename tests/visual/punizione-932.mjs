@@ -45,10 +45,12 @@ async function braccio(rosso) {
   const out = [];
   for (const c of CASI) {
     let ph = await matchPhase(pg); const t1 = Date.now(); while (ph !== 'playing' && Date.now() - t1 < 30000) { await sleep(400); ph = await matchPhase(pg); }
+    /* [giro 3614] come punizione-926 (giro 1445): si aspetta che la visione precedente sia chiusa e si campiona fino alla chiusura di questa */
+    const vis = () => pg.evaluate(() => !!document.querySelector('[data-cpm="visione204"]')); const tv = Date.now(); while (Date.now() - tv < 60000 && await vis()) await sleep(250);
     await pg.evaluate(() => { window.__CPM_PUN926 = []; });
     const ap = await pg.evaluate((q) => (window.__CPM_VIS926_FORCE ? window.__CPM_VIS926_FORCE(q.e, q.x, q.y, q.ty, true) : 'manca'), c);
     const dom = []; const tS = Date.now();
-    while (Date.now() - tS < 6200) {
+    let visto = false; while (Date.now() - tS < 40000 && !(visto && Date.now() - tS > 1500 && !(await vis()))) { if (await vis()) visto = true;
       dom.push(await pg.evaluate(() => { const v = document.querySelector('[data-cpm="visione204"]'); return v ? v.innerText.replace(/\s+/g, ' ') : null; }));
       await sleep(250);
     }
@@ -89,7 +91,7 @@ function giudica(r, rosso) {
     const post = W.filter(w => w.u >= 1.1); const passo = W.length > 1 ? (W[W.length - 1].u - W[0].u) / (W.length - 1) : 0; const rado = passo > 0.25;
     const kc = (volo[0] || post[0]) && (volo[0] || post[0]).km ? Math.hypot((volo[0] || post[0]).km.x - sp[0], (volo[0] || post[0]).km.z - sp[1]) : null;
     if (kc == null || kc > 1.2) mot.push(`eroe al calcio a ${kc == null ? 'n.d.' : kc.toFixed(2)} u dal pallone`);
-    const clip = W.filter(w => w.u >= 0.6 && (rado || w.u <= 1.1 + w.fd + 0.2) && w.kg === 'kick' && w.kgw >= 0.3);
+    const clip = W.filter(w => w.u >= 0.6 && (rado || w.u <= 1.1 + w.fd + 0.2) && /^(kick|penalty)$/.test(w.kg) /* [giro 3614] la rincorsa vera porta il calcio da fermo */ && w.kgw >= 0.3);
     if (rado) righe.push(`⚪ ${nome}: fotogrammi radi (passo ${passo.toFixed(2)} s di linea del tempo): clip «kick» giudicata dopo la rincorsa, non nella finestra stretta`);
     if (!clip.length) mot.push(`clip «kick» dell'eroe mai vista (clip viste: ${[...new Set(W.map(w => w.kg))].join(',')})`);
     /* l'eroe resta dove ha calciato */

@@ -15,7 +15,7 @@ const av=window.__CPM_AV1029().filter(a=>a&&a._isGk&&a.proc).sort((x,y)=>y.root.
 S.traverse(o=>{if(!b&&o.isMesh&&o.visible&&o.geometry&&o.geometry.type==='SphereGeometry'){const q=o.geometry.parameters.radius;if(q>0.1&&q<0.35)b=o.getWorldPosition(new T.Vector3());}});
 if(p&&b){p=p.getWorldPosition(new T.Vector3());window.__KP.push([performance.now(),b.x,b.z,p.x,p.z]);}}}catch(e){}return orig(S,C);};return r;};W.prototype=R.prototype;Object.assign(W,R);T.WebGLRenderer=W;},2);}`;
 const gira = (gi, az, rosso) => new Promise(ok => { const out = path.join(TMP, `${gi}-${az}-${rosso ? 'r' : 'v'}`);
-  const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: QUI, stdio: 'ignore', env: { ...process.env, CPM_OUT: out, CPM_INIT: SONDA, CPM_ARRAY: '__KP', CPM_SEME: '12', CPM_GI: String(gi), CPM_AZ: String(az), CPM_ESITO: 'success', CPM_SEC: '3', CPM_OGNI: '0', CPM_FLAGS: rosso ? '__CPM_NO_G2403' : '' } });
+  const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: QUI, stdio: 'ignore', env: { ...process.env, CPM_OUT: out, CPM_INIT: SONDA, CPM_ARRAY: '__KP', CPM_SEME: '12', CPM_GI: String(gi), CPM_AZ: String(az), CPM_ESITO: 'success', CPM_SEC: '4.2', CPM_OGNI: '0', CPM_FLAGS: rosso ? '__CPM_NO_G2403' : '' } });
   const t = setTimeout(() => p.kill(), 240000);
   p.on('exit', () => { clearTimeout(t); let K = []; try { K = JSON.parse(fs.readFileSync(out + '/array.json')); } catch (e) {}
     const passa = K.findIndex(k => k[1] >= k[3]); if (passa < 0) return ok({ gi, az, rosso, nullo: true });
