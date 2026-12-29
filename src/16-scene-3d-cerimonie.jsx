@@ -7056,7 +7056,12 @@ function aspettaAut3443(g,p){try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&!
 function parataDa3441(data,player){const club=data&&data.club,euro=data&&data.euro,pp=club?{...player,club,season:(data&&data.season)||(player&&player.season)}:player;
   return {club,euroWin:!!(euro&&euro.champion),avatarId:(player&&player.avatarId)||0,heroNum:(player&&player.jerseyNum)||10,coachName:(player&&player.coach&&player.coach.name)||null,rosa:rosaParata2452(pp),nome:(player&&player.name)||null};}
 /* prepara appena la scena che si vede ha alzato il velo da un secondo e mezzo: mai due caricamenti insieme. Torna la funzione che annulla */
-function dopoVelo3441(f,passi,quiete){let calmo=0,vista=false;const iv=setInterval(()=>{if(_VELATI1029>0){vista=true;calmo=0;return;}if(++calmo>=(passi||(vista?5:(quiete||12)))){clearInterval(iv);try{f();}catch(_e){}}},300);return()=>clearInterval(iv);}
+/* [giro 3657 · PO-3884, Antonio 28/12 «il caricamento e' molto lento, a volte diversi secondi»] LA PREPARAZIONE PARTE DOPO 1,2 s DI HOME, NON 3,6. I 3,6 s erano del giro 3441, quando preparare
+   voleva dire fermare la Home a colpi di uno o due secondi; oggi corpi, vestiti e programmi entrano a pezzi. Il giro 3501 li aveva gia' tolti alla piazza del ritiro, i 3561, 3562 e 3625 alle loro scene:
+   qui vale per tutte (presidente, festa, sala stampa, riunione, fascia, presentazione, gala, matrimonio). Dopo un velo restano 1,5 s. Rosso window.__CPM_NO_G3657 */
+const _ROSSI3657=['3657','3501','3561','3562','3563','3596','3625'];/* chi aveva gia' accorciato la sua attesa ha il braccio rosso che torna ai 3,6 s: resta com'era */
+function _calma3657(){return typeof window!=='undefined'&&_ROSSI3657.some(g=>window['__CPM_NO_G'+g])?12:4;}
+function dopoVelo3441(f,passi,quiete){let calmo=0,vista=false;const iv=setInterval(()=>{if(_VELATI1029>0){vista=true;calmo=0;return;}if(++calmo>=(passi||(vista?5:(quiete||_calma3657())))){clearInterval(iv);try{f();}catch(_e){}}},300);return()=>clearInterval(iv);}
 function preparaParata3441(data,player){try{if(!data||!(data.isChampion||(data.euro&&data.euro.champion))||(typeof window!=='undefined'&&(window.__CPM_NO_PARATA198||window.__CPM_NO_G2716)))return false;return preparaScena3441('parata',React.createElement(ParataBus3D,parataDa3441(data,player)));}catch(_e){return false;}}
 function ParataCompleta198({club,euroWin=false,avatarId=0,heroNum=10,coachName=null,rosa=null,nome=null}){
   const rosso=!!(typeof window!=='undefined'&&window.__CPM_NO_PARATA198);
