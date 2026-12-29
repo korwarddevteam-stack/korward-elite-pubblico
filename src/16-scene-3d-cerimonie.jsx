@@ -7017,7 +7017,7 @@ function _prepara3464(r,s,c,st,pronti){if(st.ok||(!pronti&&performance.now()-(st
    posto3559(k) = k puo' cominciare adesso. Rosso window.__CPM_NO_G3559 */
 const _CODA3559=new Map(),_SUB3559=new Set(['ufficio','scelta','impegno','infermeria','autografi','arrivoclub','arrivo','spogliatoio','notte','mercato','stampa']);let _giro3559=0;
 /* quando si apre una scena, queste smettono di montarsi e riprendono dopo; le altre sono il seguito di quella aperta (spogliatoio dopo l'arrivo, club dopo le visite, parata dopo il gala) */
-const _DIETRO3559=new Set(['zona','riunione','presidente','festa','firma','fascia','stampa','ritiro','partenza']);
+const _DIETRO3559=new Set(['zona','riunione','presidente','festa','firma','fascia','stampa','ritiro','partenza','salotto']);
 /* [giro 3656 · PO-3883, Antonio 28/12 «il caricamento e' molto lento, a volte diversi secondi»] IL CAMPO DEL RITIRO E' IL SEGUITO DEL PULLMAN. Toccato «Avvia Stagione» mentre il campo si montava
    (7,6 s gia' fatti), l'apertura della piazza lo rimetteva in fila; e la fila sta ferma sotto una scena aperta: per tutto il viaggio non si montava niente e il racconto si apriva senza campo per
    4,7-5,9 s. Ora, se la piazza era gia' pronta, il campo continua; altrimenti torna in fila e riparte sotto la piazza, appena si vede. Rosso window.__CPM_NO_G3656, guardiano pronta-3498 */
@@ -7520,7 +7520,36 @@ function _velo1029(r){try{const R=r.render.bind(r);const V={fatto:false,t0:0,vel
   const D2668=r.dispose;if(typeof D2668==='function')r.dispose=function(){if(V.velato&&_g2668())mostra(false);const z=D2668.apply(r,arguments);if(_g3398()){r.__v3397=r.__f3256=null;V.cam=null;_chiudi3663(V.S3398);try{if(V.S3398&&(typeof _CPM_TEST==='undefined'||!_CPM_TEST))_lascia3398(V.S3398);}catch(_e){}V.S3398=V.u3398=null;}return z;};/* [giro 3398] un disegnatore chiuso puo' restare in memoria (lo tiene un materiale comune): non deve tenere la scena *//* [giro 2668] */
   r.__velo1029=V;}catch(_e){}return r;}
 (function(){try{if(typeof THREE==='undefined'||!THREE.WebGLRenderer||THREE.WebGLRenderer.__v1029)return;const O=THREE.WebGLRenderer;
-  const N=function(o){const r=new O(o);return _velo1029(r);};N.prototype=O.prototype;N.__v1029=true;THREE.WebGLRenderer=N;}catch(_e){}})();
+  const N=function(o){const r=new O(o);_velo1029(r);_segna3707(r);return r;};N.prototype=O.prototype;N.__v1029=true;THREE.WebGLRenderer=N;}catch(_e){}})();
+/* [giro 3707 · PO-3934 · Antonio 29/12 «La scena sembra bloccata, non termina mai» · «Tutte le scene 3d sono bloccate! Errore grave»] RETE DI SICUREZZA DEL 3D.
+   Sul telefono di Antonio scene e partita restavano ferme (scena disegnata e immobile, o «Ci siamo quasi» per sempre); sul banco non si riproduce
+   (806 e 805, copie su disco accese, prova-sito: tutto verde). Qualunque sia la causa, nessuna scena 3D puo' restare ferma per sempre:
+   ogni disegnatore segna l'ora dell'ultimo disegno FINITO (dopo il disegno: un disegno lungo che compila non conta come fermo) e se la grafica e' persa.
+   Fuori partita: una scena che si vede (pagina davanti, tela a schermo, non dietro la Home) e non disegna da FERMO3707 ms, o con la grafica persa da
+   PERSO3707 ms, va avanti da sola col suo tasto (Salta / Continua / Chiudi), come se lo toccasse il giocatore. La partita ha la sua rete (src/15).
+   Traccia: window.__CPM_G3707 {n,log}, localStorage cpm-rete3707 (ultimi 8 casi, con l'ultimo errore della pagina). Spenta sul banco salvo __CPM_RETE3707;
+   rosso window.__CPM_NO_G3707. Prove sul banco: window.__CPM_FINTO3707='fermo' (scene) o 'partita' (i disegni falliscono, come un ciclo che si rompe a ogni fotogramma). */
+const FERMO3707=8000,PERSO3707=3000,_R3707=new Set(),_W3707={n:0,log:[],err:''};try{if(typeof window!=='undefined'){window.__CPM_G3707=_W3707;window.addEventListener('error',e=>{try{_W3707.err=String((e&&e.message)||e).slice(0,160);}catch(_e){}});}}catch(_e){}
+function _on3707(){try{if(typeof window==='undefined'||window.__CPM_NO_G3707)return false;if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&!window.__CPM_RETE3707)return false;return true;}catch(_e){return false;}}
+function _diario3707(caso){try{_W3707.n++;const v=Object.assign({t:Date.now(),v:(typeof GAME_VERSION!=='undefined'?GAME_VERSION:'?'),err:_W3707.err},caso);if(_W3707.log.length<20)_W3707.log.push(v);
+  const L=JSON.parse(localStorage.getItem('cpm-rete3707')||'[]');L.push(v);localStorage.setItem('cpm-rete3707',JSON.stringify(L.slice(-8)));try{if(typeof cpmEv==='function')cpmEv('rete3707',v);}catch(_e){}}catch(_e){}}
+function _persa3707(r){try{const gl=r.getContext&&r.getContext();return !!(gl&&gl.isContextLost&&gl.isContextLost());}catch(_e){return false;}}
+function _segna3707(r){try{const R=r.render;r.__ult3707=0;r.__nato3707=performance.now();r.render=function(){{const F=typeof window!=='undefined'&&window.__CPM_FINTO3707;if(F&&(F==='fermo'&&!this.__partita3707||F==='partita'&&this.__partita3707))throw new Error('finto3707');}const z=R.apply(this,arguments);r.__ult3707=performance.now();r.__n3707=(r.__n3707|0)+1;return z;};
+  _R3707.add(r);if(!_giro3707)_giro3707=setInterval(_guarda3707,1000);}catch(_e){}}
+let _giro3707=0;
+function _tasto3707(cv){/* solo dentro lo strato a tutto schermo della scena (il primo antenato fisso): mai un tasto della Home o del menu */let x=cv.parentElement;for(let k=0;x&&x!==document.body&&k<20;k++,x=x.parentElement){if(getComputedStyle(x).position==='fixed')break;}if(!x||x===document.body||getComputedStyle(x).position!=='fixed')return null;
+  for(const b of x.querySelectorAll('button,[role=button]')){const t=(b.textContent||'').trim();if(/^(Salta|Continua|Chiudi|Avanti|Prosegui|Fine)\b/i.test(t)&&b.getClientRects().length)return b;}return null;}
+function _guarda3707(){const ora=performance.now();if(!_R3707.size){clearInterval(_giro3707);_giro3707=0;return;}const vede=typeof document!=='undefined'&&!document.hidden;
+  for(const r of [..._R3707]){try{const cv=r.domElement;if(!cv||!cv.isConnected){r.__via3707=r.__via3707||ora;if(ora-r.__via3707>5000)_R3707.delete(r);continue;}r.__via3707=0;
+    if(!vede||r.__partita3707||!_on3707()){r.__da3707=0;continue;}
+    const q=cv.getBoundingClientRect(),grande=q.width>=innerWidth*.6&&q.height>=innerHeight*.35&&q.bottom>0&&q.top<innerHeight;
+    if(!grande||(typeof _attesa3441==='function'&&_attesa3441(cv))||cv.closest('[aria-hidden="true"]')){r.__da3707=0;continue;}
+    if(!r.__da3707)r.__da3707=ora;/* da quando si vede: il conto parte da qui, non dall'ultimo disegno dietro la Home */
+    const persa=_persa3707(r);if(persa){r.__pp3707=r.__pp3707||ora;}else r.__pp3707=0;
+    const ult=Math.max(r.__ult3707||0,r.__da3707),fermo=(r.__n3707|0)>=30&&ora-ult>FERMO3707/* fermo = una scena che si muoveva (almeno 30 disegni) e ha smesso: una tela disegnata una volta sola non e' ferma, e' ferma per scelta */,perso=persa&&ora-r.__pp3707>PERSO3707;
+    if(!fermo&&!perso||r.__fatto3707)continue;r.__fatto3707=true;const b=_tasto3707(cv);_diario3707({dove:'scena',perche:perso?'grafica persa':'disegno fermo',ms:Math.round(ora-ult),tasto:b?(b.textContent||'').trim().slice(0,20):''});
+    if(b)try{b.click();}catch(_e){}}catch(_e){}}}
+
 function _g1029k(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1029K);}catch(_e){return true;}}
 function _g1029u(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1029U);}catch(_e){return true;}}
 function _g1029g(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1029G);}catch(_e){return true;}}
@@ -12586,6 +12615,7 @@ function _parla884(av){const T=THREE,B={},LR=['r','l'];
    riscrivono IN ASSOLUTO a ogni fotogramma — se il mixer non li ha riscritti (l'osso vale ancora quanto scritto da noi) si riparte dalla
    base salvata, altrimenti la base e' la posa nuova della clip: niente accumulo. Rotazione totale al massimo 0,8 rad (46°). Peso w 0..1.
    Rosso window.__CPM_NO_G891 (la testa resta quella di idle, come il 884). */
+function _g3708(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G3708);}catch(_e){return true;}}
 function _g891(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G891);}catch(_e){return true;}}
 function _g3148(){return !(typeof window!=='undefined'&&window.__CPM_NO_G3148);}
 function _sguardo891(av){const T=THREE;let sm=null,head=null,neck=null;
@@ -13693,15 +13723,17 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
        bersaglio), err0/err (gradi fra sguardo e testa del compagno, prima/dopo), yaw (min/max, quanto spazia), ripartenze dalla base, compagni guardati. */
     const P891={f:null,w:0,el:0,tn:0,off:false,tg:null,i:-1};const SEQ891=[0.5,0.12,0.85,0.35,0.68,0.0,1.0,0.25];
     const SGUARDO891=()=>{const u=S.cap;const kp=!D&&scP==='capitano';if((!D&&!kp)||!u||P891.off||!_g891())return;const tn=performance.now();const dts=P891.tn?Math.min(0.25,(tn-P891.tn)/1000):0;P891.tn=tn;
-      const vuole=kp?!!G.capOra:G.beat===1;if(!vuole&&!P891.f)return;
+      const pre3708=kp&&_g3708()&&!G.capOra&&(G.tScena||0)<TT.cap;/* [giro 3708 · PO-3935, Antonio 29/12 «la postura del numero 8 e' sbagliata, sembra triste»] MISURATO: prima del suo discorso il capitano sta in piedi con la testa di idle 29-35 gradi sotto l'orizzonte (lo sguardo partiva solo al discorso: 7-9 gradi). Ora dall'inizio della scena guarda avanti la panca all'altezza degli occhi, poi al discorso i compagni uno a uno. Rosso __CPM_NO_G3708 */
+      if(kp&&P891.pre3708&&!pre3708){P891.pre3708=false;P891.el=0;P891.i=-9;}/* al discorso la sequenza dei compagni riparte da capo, come prima */
+      const vuole=kp?(!!G.capOra||!!pre3708):G.beat===1;if(!vuole&&!P891.f)return;
       if(!P891.f){u.av.updateMatrixWorld(true);P891.f=_sguardo891(u.av);if(!P891.f){P891.off=true;G.sguardo891={errore:'ossa'};return;}P891.tg=new T.Vector3();
         G.sguardo891={w:0,sec:0,giu0:null,giu:null,giuT:null,err0:null,err:null,errMax:0,yaw:null,rip:0,guardati:[],n:0};}
       P891.w=vuole?Math.min(1,P891.w+dts/0.5):Math.max(0,P891.w-dts/0.6);if(P891.w>0)P891.el+=dts;
       const sed=uomini.filter(x=>x!==S.cap&&x!==S.mister&&x.B.head).sort((x,y)=>x.av.position.x-y.av.position.x);
-      let tgt=null;if(sed.length){const i=Math.round(SEQ891[Math.floor(P891.el/((typeof window!=='undefined'&&window.__CPM_NO_G1349)?1.7:1.15))%SEQ891.length]*(sed.length-1));/* [giro 1349 PO-1576, rosso sguardo-891 del treno grande 51155370941] MISURATO: il capitano parla 3,6 s (TEMPI879 cap->scelta) e cambiava compagno ogni 1,7 s: il terzo sguardo cadeva a 3,4 s, l'ultimo fotogramma utile (el 3,36 sul banco): guardava due compagni su tre. Ogni 1,15 s: tre compagni in ogni beat, anche a fotogrammi lenti. Rosso __CPM_NO_G1349 (1,7 s). */const h=sed[i].B.head.getWorldPosition(_v);
-        if(P891.i<0){P891.tg.copy(h);}else P891.tg.lerp(h,Math.min(1,dts/0.3));const W=G.sguardo891;if(i!==P891.i&&W.guardati.indexOf(i)<0){W.guardati.push(i);if(W.guardati.length===3)W.t3=+P891.el.toFixed(2);/* [giro 1349] quando arriva il terzo compagno */}P891.i=i;tgt=P891.tg;}
+      let tgt=null;if(pre3708&&sed.length){P891.pre3708=true;/* il mister gli sta alle spalle (sguardo fuori di 43-50 gradi): guarda avanti la panca, all'altezza degli occhi */let mx=0,mz=0;for(const o of sed){const q=o.B.head.getWorldPosition(_v);mx+=q.x;mz+=q.z;}const hy=u.B.head.getWorldPosition(_v).y;const h=_v.set(mx/sed.length,hy-0.12,mz/sed.length);if(P891.i!==-2){P891.tg.copy(h);P891.i=-2;}else P891.tg.lerp(h,Math.min(1,dts/0.3));tgt=P891.tg;}else if(sed.length){const i=Math.round(SEQ891[Math.floor(P891.el/((typeof window!=='undefined'&&window.__CPM_NO_G1349)?1.7:1.15))%SEQ891.length]*(sed.length-1));/* [giro 1349 PO-1576, rosso sguardo-891 del treno grande 51155370941] MISURATO: il capitano parla 3,6 s (TEMPI879 cap->scelta) e cambiava compagno ogni 1,7 s: il terzo sguardo cadeva a 3,4 s, l'ultimo fotogramma utile (el 3,36 sul banco): guardava due compagni su tre. Ogni 1,15 s: tre compagni in ogni beat, anche a fotogrammi lenti. Rosso __CPM_NO_G1349 (1,7 s). */const h=sed[i].B.head.getWorldPosition(_v);
+        if(P891.i===-1){P891.tg.copy(h);}else P891.tg.lerp(h,Math.min(1,dts/0.3));const W=G.sguardo891;if(i!==P891.i&&W.guardati.indexOf(i)<0){W.guardati.push(i);if(W.guardati.length===3)W.t3=+P891.el.toFixed(2);/* [giro 1349] quando arriva il terzo compagno */}P891.i=i;tgt=P891.tg;}
       const k=P891.w*P891.w*(3-2*P891.w),r=P891.f(k,tgt),W=G.sguardo891;W.w=r.w;W.sec=+P891.el.toFixed(2);W.rip+=r.rip;
-      if(k>0.9&&r.err!=null){W.n++;W.giu0=r.giu0;W.giu=r.giu;W.giuT=r.giuT;W.err0=r.err0;W.err=r.err;W.errMax=Math.max(W.errMax,r.err);W.yaw=W.yaw?[Math.min(W.yaw[0],r.yaw),Math.max(W.yaw[1],r.yaw)]:[r.yaw,r.yaw];}};
+      if(k>0.9&&r.err!=null){W.n++;W.giu0=r.giu0;W.giu=r.giu;W.giuT=r.giuT;W.err0=r.err0;W.err=r.err;W.errMax=Math.max(W.errMax,r.err);W.yaw=W.yaw?[Math.min(W.yaw[0],r.yaw),Math.max(W.yaw[1],r.yaw)]:[r.yaw,r.yaw];if(pre3708)W.pre3708=W.pre3708?[Math.min(W.pre3708[0],r.giu),Math.max(W.pre3708[1],r.giu)]:[r.giu,r.giu];}};/* [giro 3708] testimone: gradi sotto l'orizzonte mentre ascolta il mister */
     /* [giro 992 · PO-1105] lo sguardo del mister verso chi ascolta: nel discorso prima della partita (scena «mister») guarda i seduti uno alla volta
        (sequenza fissa, cambio ogni 1,1 s, inseguimento 0,3 s), nella festa (beat 2: applaude e ride) guarda il marcatore. Gira DOPO il mixer e
        PRIMA della risata (che piega il collo all'indietro sopra lo sguardo), di terra() e di _spalle146. Orologio della scena (s). Peso su in
@@ -16466,7 +16498,7 @@ function _tieni1108(R){try{const {q,q2,q3,v,m4}=R;for(const m of R.mesh)if(m.vis
   const qk=rq(K,R.qk||(R.qk=new THREE.Quaternion()));
   for(const p of R.coppie){for(const c of p.catena){c.updateMatrix();c.matrixWorld.multiplyMatrices(c.parent.matrixWorld,c.matrix);}
     rq(p.s,q).premultiply(q3).multiply(p.rsi).multiply(p.rt).premultiply(qk);rq(p.t.parent,q2).invert();p.t.quaternion.copy(q2.multiply(q));p.t.updateMatrix();p.t.matrixWorld.multiplyMatrices(p.t.parent.matrixWorld,p.t.matrix);}
-  K.updateMatrixWorld(true);_dritto3461(R);_mani1581(R);_palmi3408(R);}catch(_e){}}
+  K.updateMatrixWorld(true);if(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_V3622)_prova3622(R);_dritto3461(R);_mani1581(R);_palmi3408(R);}catch(_e){}}
 /* [giro 1581 · PO-1808] «braccia che si contorcono» (Antonio 23/12): il bimbo copia le ROTAZIONI del pilota adulto, ma ha le braccia lunghe
    1,41 larghezze di spalle contro 0,98 dell'adulto. Su ogni gesto con le mani davanti (applauso, mani giunte) le mani del bimbo passavano oltre la
    meta' e si incrociavano davanti alla bocca (ospedale: 2 bimbi su 3 incrociati in 122-140 fotogrammi su 140). Qui la posizione di lato della mano,
@@ -16545,18 +16577,26 @@ const OSSA3461=['Hip','Spine01','Spine02','NeckTwist01','Head','L_Thigh','L_Calf
 function _riposo3461(kid){const T=THREE,B={},q=kid.getWorldQuaternion(new T.Quaternion()).invert();kid.traverse(o=>{if(o.isBone&&OSSA3461.includes(o.name)&&!B[o.name])B[o.name]=o;});if(!OSSA3461.every(n=>B[n]))return null;
   const su={};for(const n of ['Hip','Spine01','Spine02'])su[n]=new T.Vector3(0,1,0).applyQuaternion(B[n].getWorldQuaternion(new T.Quaternion()).premultiply(q).normalize().invert());/* il verso «in su» visto dall'osso, a riposo */
   const V=()=>new T.Vector3(),Q=()=>new T.Quaternion();return {B,su,q:{},p:{},a:V(),b:V(),c:V(),d:V(),e:V(),X:new T.Vector3(1,0,0),r:Q(),s:Q(),k:Q(),m:new T.Matrix4(),piega:0,t:0,w:0};}
-function _dritto3461(R){const D=R.d3461;if(!D||!_g3461())return;const T=THREE,{B,su,a,b,c,d,e,X,r,s,k,m}=D,K=R.kid,G=180/Math.PI;m.copy(K.matrixWorld).invert();k.setFromRotationMatrix(new T.Matrix4().extractRotation(K.matrixWorld));const ki=s.copy(k).invert();
-  for(const n of OSSA3461){(D.q[n]||(D.q[n]=new T.Quaternion())).setFromRotationMatrix(new T.Matrix4().extractRotation(B[n].matrixWorld)).premultiply(ki).normalize();(D.p[n]||(D.p[n]=new T.Vector3())).setFromMatrixPosition(B[n].matrixWorld).applyMatrix4(m);}
+/* [giro 3622 · PO-3849, Antonio 28/12 «cerca di ottimizzare le prestazioni il più possibile!»] IL BAMBINO SI RADDRIZZA CON UN GIRO DI CONTI SOLO. Misurato nell'ingresso in campo del sito (7.999.806, CPU x2): il raddrizzamento
+   del giro 3461 costava 7,4 ms a fotogramma, il triplo della copia della posa, perche' dopo ognuna delle undici ossa si rifaceva tutto il corpo da li' in giu' (dita comprese). Ora si rifa' solo l'osso, e quelli di mezzo
+   prima di lui; il corpo intero una volta sola alla fine. Stessa posa, cifra per cifra o quasi (guardiano dritto-3622). Rosso window.__CPM_NO_G3622 */
+const _no3622=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G3622;
+function _catena3622(D,n,o){const C=D.cat||(D.cat={});let L=C[n];if(!L){L=C[n]=[];const sue=new Set(OSSA3461.map(x=>D.B[x]));for(let x=o.parent;x&&x.isBone&&!sue.has(x);x=x.parent)L.unshift(x);if(n==='Hip')L.length=0;}return L;}
+function _prova3622(R){/* solo banco: la stessa posa coi due conti, scarto massimo delle ossa e matrici moltiplicate */const W=window.__CPM_V3622,D=R.d3461,K=R.kid;if(!D)return;const os=D.tutte||(D.tutte=(()=>{const L=[];K.traverse(o=>{if(o.isBone)L.push(o);});return L;})()),B0=OSSA3461.map(n=>[D.B[n],D.B[n].quaternion.clone(),D.B[n].position.clone()]),t0=D.t,p0=D.piega,no=window.__CPM_NO_G3622,fisso=performance.now()||1,MP=THREE.Matrix4.prototype,mul=MP.multiplyMatrices;let conta=0;
+  const giro=v=>{for(const [o,q,p] of B0){o.quaternion.copy(q);o.position.copy(p);}K.updateMatrixWorld(true);D.t=t0;D.piega=p0;window.__CPM_NO_G3622=v;D.ora=fisso;conta=0;_dritto3461(R);return {ms:conta,m:os.map(o=>o.matrixWorld.elements.slice())};};
+  try{MP.multiplyMatrices=function(a,b){conta++;return mul.call(this,a,b);};const vecchio=giro(true),nuovo=giro(!!window.__CPM_NO_G3622B);let d=0;vecchio.m.forEach((e,i)=>e.forEach((x,j)=>{d=Math.max(d,Math.abs(x-nuovo.m[i][j]));}));W.n=(W.n|0)+1;W.d=Math.max(W.d||0,d);W.v=(W.v||0)+vecchio.ms;W.g=(W.g||0)+nuovo.ms;}finally{MP.multiplyMatrices=mul;window.__CPM_NO_G3622=no;D.ora=0;}}
+function _dritto3461(R){const D=R.d3461;if(!D||!_g3461())return;const T=THREE,{B,su,a,b,c,d,e,X,r,s,k,m}=D,K=R.kid,G=180/Math.PI,U=D.U||(D.U=new T.Matrix4()),V=_no3622();m.copy(K.matrixWorld).invert();k.setFromRotationMatrix(U.extractRotation(K.matrixWorld));const ki=s.copy(k).invert();
+  for(const n of OSSA3461){(D.q[n]||(D.q[n]=new T.Quaternion())).setFromRotationMatrix(U.extractRotation(B[n].matrixWorld)).premultiply(ki).normalize();(D.p[n]||(D.p[n]=new T.Vector3())).setFromMatrixPosition(B[n].matrixWorld).applyMatrix4(m);}
   if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST){const z=D.pre||(D.pre={}),h=Math.max(0.05,D.p.Hip.y);for(const n of ['L_Hand','R_Hand','L_Foot','R_Foot','Head']){const o=n==='Head'||/Foot/.test(n)?B[n]:D[n]||(D[n]=R.kid.getObjectByName(n));if(o)(z[n]||(z[n]=new T.Vector3())).setFromMatrixPosition(o.matrixWorld).applyMatrix4(m).sub(D.p.Hip).divideScalar(h);}}/* per testimone1108 */
   const P=D.p,N=D.q,giu=v=>Math.atan2(Math.hypot(v.x,v.z),-v.y)*G,ss=_ss3460;let g=0;for(const l of ['L_','R_']){a.subVectors(P[l+'Calf'],P[l+'Thigh']);b.subVectors(P[l+'Foot'],P[l+'Calf']);g=Math.max(g,a.angleTo(b)*G,giu(a));}
-  const ora=typeof performance!=='undefined'?performance.now()/1000:0,dt=Math.max(0,Math.min(0.1,ora-(D.t||ora)));D.t=ora;D.piega=Math.max(g,D.piega-35*dt);const w=D.w=1-ss(30,48,D.piega);
+  const ora=(D.ora||(typeof performance!=='undefined'?performance.now():0))/1000,dt=Math.max(0,Math.min(0.1,ora-(D.t||ora)));D.t=ora;D.piega=Math.max(g,D.piega-35*dt);const w=D.w=1-ss(30,48,D.piega);
   const beccheggio=(n,x)=>{r.setFromAxisAngle(X,x);N[n].premultiply(r);};
   for(const n of ['Hip','Spine01','Spine02']){a.copy(su[n]).applyQuaternion(N[n]);const t=Math.atan2(a.z,a.y),q=(1-ss(35,60,Math.abs(t)*G))*(0.35+0.55*w);beccheggio(n,(0.05-t)*q);}/* tre gradi avanti: a zero la schiena si inarcava indietro */
   a.subVectors(P.Head,P.NeckTwist01);{const t=Math.atan2(a.z,a.y),v=Math.min(t,0.10+0.25*Math.max(0,t-0.10));beccheggio('NeckTwist01',v-t);}
   if(w>0)for(const l of ['L_','R_']){a.subVectors(P[l+'Calf'],P[l+'Thigh']).normalize();b.subVectors(P[l+'Foot'],P[l+'Calf']).normalize();c.subVectors(P[l+'Foot'],P[l+'Thigh']);c.z*=0.6;c.normalize();
     d.copy(a).lerp(c,0.85*w).normalize();N[l+'Thigh'].premultiply(r.setFromUnitVectors(a,d));d.copy(b).lerp(c,0.85*w).normalize();N[l+'Calf'].premultiply(r.setFromUnitVectors(b,d));}
   const py=Math.min(P.L_Foot.y,P.R_Foot.y),px=(P.L_Foot.x+P.R_Foot.x)/2,pz=(P.L_Foot.z+P.R_Foot.z)/2;
-  for(const n of OSSA3461){const o=B[n];o.parent.updateWorldMatrix(false,false);r.setFromRotationMatrix(new T.Matrix4().extractRotation(o.parent.matrixWorld)).invert();o.quaternion.copy(r.multiply(k).multiply(N[n])).normalize();o.updateMatrixWorld(true);}
+  for(const n of OSSA3461){const o=B[n];if(V)o.parent.updateWorldMatrix(false,false);else for(const x of _catena3622(D,n,o))x.matrixWorld.multiplyMatrices(x.parent.matrixWorld,x.matrix);r.setFromRotationMatrix(U.extractRotation(o.parent.matrixWorld)).invert();o.quaternion.copy(r.multiply(k).multiply(N[n])).normalize();if(V)o.updateMatrixWorld(true);else{o.updateMatrix();o.matrixWorld.multiplyMatrices(o.parent.matrixWorld,o.matrix);}}
   if(w>0){a.setFromMatrixPosition(B.L_Foot.matrixWorld).applyMatrix4(m);b.setFromMatrixPosition(B.R_Foot.matrixWorld).applyMatrix4(m);e.set((px-(a.x+b.x)/2)*w,(py-Math.min(a.y,b.y))*w,(pz-(a.z+b.z)/2)*w);
     d.copy(P.Hip).add(e);K.localToWorld(d);B.Hip.parent.worldToLocal(d);B.Hip.position.copy(d);}
   K.updateMatrixWorld(true);}
@@ -22940,7 +22980,7 @@ function piegate3246(u,m){if(!u||STRETTI3246.tese)return;const B=ossaDi3246(u),V
 /* i fuochi e i lampi sulla citta': arrivano col boato della strada */
 function fuochi3246(S,Z){const T=THREE,G=new T.Group(),mp=S.tela(128,128,(g,w)=>{g.clearRect(0,0,w,w);for(let i=0;i<26;i++){const a=i/26*Math.PI*2,r=w*(0.34+0.14*((i*7)%5)/5),q=g.createLinearGradient(w/2,w/2,w/2+Math.cos(a)*r,w/2+Math.sin(a)*r);q.addColorStop(0,'rgba(255,255,255,0)');q.addColorStop(0.6,'rgba(255,255,255,0.25)');q.addColorStop(1,'rgba(255,255,255,1)');g.strokeStyle=q;g.lineWidth=3;g.beginPath();g.moveTo(w/2,w/2);g.lineTo(w/2+Math.cos(a)*r,w/2+Math.sin(a)*r);g.stroke();g.fillStyle='#fff';g.beginPath();g.arc(w/2+Math.cos(a)*r,w/2+Math.sin(a)*r,3.2,0,7);g.fill();}});
   const F=[[-0.75,2.05,0.05,'#ffd27a',0.75],[0.55,2.20,0.35,'#8fd0ff',0.85],[-0.20,1.90,0.80,'#ff9a8a',0.60],[0.95,1.95,1.20,'#b9f29a',0.70],[-0.95,2.25,1.55,'#ffffff',0.80],[0.20,2.15,1.95,'#ffd27a',0.90]].map(([x,y,t0,c,r])=>{const m=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:mp,color:c,transparent:true,blending:T.AdditiveBlending,depthWrite:false,opacity:0}));m.position.set(x,y,Z);G.add(m);return {m,t0,r,y};});
-  const lu=new T.PointLight(0xbfd4ff,0,6,1.4);lu.position.set(0,1.9,Z+1.4);G.add(lu);G.passo=u=>{let L=0;for(const f of F){const k=u<0?-1:((u-f.t0)%2.6)/1.0,v=k>=0&&k<1;f.m.visible=v;if(!v)continue;const g=1-Math.pow(1-k,3);f.m.scale.setScalar(f.r*(0.15+0.85*g));f.m.position.y=f.y-0.10*k*k;f.m.material.opacity=k<0.55?1:1-(k-0.55)/0.45;L=Math.max(L,1-k);}lu.intensity=0.9*L;};G.passo(-1);return G;}
+  const lu=new T.PointLight(0xbfd4ff,0,6,1.4);lu.position.set(0,1.9,Z+1.4);if(_g3669())S.scene.add(lu);/* [giro 3669] fuori dal gruppo di casa: spento e acceso il gruppo, le luci della scena cambiavano di numero e lo studio in TV ricompilava nove materiali sul primo quadro (1,7 s) */else G.add(lu);G.passo=u=>{let L=0;for(const f of F){const k=u<0?-1:((u-f.t0)%2.6)/1.0,v=k>=0&&k<1;f.m.visible=v;if(!v)continue;const g=1-Math.pow(1-k,3);f.m.scale.setScalar(f.r*(0.15+0.85*g));f.m.position.y=f.y-0.10*k*k;f.m.material.opacity=k<0.55?1:1-(k-0.55)/0.45;L=Math.max(L,1-k);}lu.intensity=0.9*L;};G.passo(-1);return G;}
 /* chi c'e' davanti alla TV */
 function casa3246(p){const f=famiglia2570(p),n=(p&&p.name)||'eroe';if(f.compagna)return {...f,lei:{nome:f.compagna,chi:'compagna'}};return {...f,figlio:null,lei:{nome:volto3246(n,'mamma','donna'),chi:'mamma'},padre:f.padre||{nome:volto3246(n,'papa','mister')},genitori:true};}
 function montaSalotto3246(S,{player,sc,ctl}){const {T,scene,stato,cam,renderer}=S,p=player||{};let fam=casa3246(p);const cp=p.club||{},Q={col:sc.col,col2:sc.col2,nation:sc.nation,torneo:sc.torneo};stato.famiglia={lei:fam.lei.chi,figlio:fam.figlio?fam.figlio.anni:null,padre:!!fam.padre};ctl.stato=stato;renderer.localClippingEnabled=true;
@@ -23036,7 +23076,17 @@ function orologio3246(ST){let off=0;const fin=[];ST.L.reduce((a,x)=>{fin.push(a+
 function fatto3246(p,sc){const g=p.goals||0,m=p.matches||0,G=p.totalGoals||0,N=p.totalMatches||0,c=sc.caps||0,pl=(n,a,b)=>n+' '+(n===1?a:b),A=c?'Hai già '+pl(c,'presenza','presenze')+' in Nazionale.':'Finora mai una presenza in Nazionale.';
   if((p.age||0)>=33)return A+' A '+p.age+' anni potrebbe essere l\'ultima occasione.';const por=/portiere/i.test(p.position||'');if(m>=5)return A+' Quest\'anno '+pl(m,'partita','partite')+(por||!g?'':' e '+pl(g,'gol','gol'))+' col '+((p.club&&p.club.n)||'club')+'.';if(N>=5)return A+' In carriera '+pl(N,'partita','partite')+(por||!G?'':' e '+pl(G,'gol','gol'))+'.';return A;}
 const chi3247=p=>{const f=casa3246(p);return f.genitori?'Mamma':String(f.lei.nome||'').split(' ')[0];};
-function Salotto3246({player,sc,onFine}){const ST=React.useMemo(()=>stacchi3246(sc),[]),ctl=React.useMemo(()=>orologio3246(ST),[]);const fatto=React.useRef(false),[v,setV]=React.useState({k:'attesa',n:0});
+/* [giro 3669 · PO-3896, Antonio 28/12 «Spingi tanto sull'ottimizzazione delle scene 3D perché il caricamento è molto lento»] IL SALOTTO SI MONTA DIETRO LA HOME. La lista del CT vista da casa si montava al tocco:
+   8,1 s sul banco (processore a meta'). Ora si prepara appena la prima gara della fase finale e' quella da giocare (o la lista senza il tuo nome sta per arrivare). La copia nascosta e la scena vera
+   leggono lo STESSO orologio (pacchetto, regola del 3504): `fine` lo tiene la scena vera, mai la copia (regola del 3538). Rosso window.__CPM_NO_G3669 */
+let _SAL3669=null;const _ATS3669={k:'',t:0};
+function _g3669(){return !(typeof window!=='undefined'&&window.__CPM_NO_G3669);}
+function pacco3669(p,sc){let f='';try{f=JSON.stringify([sc,casa3246(p),p.name,p.avatarId||0,p.jerseyNum||0,p.club&&p.club.id,p.season||1]);}catch(_e){}if(_SAL3669&&_SAL3669.f===f&&!_SAL3669.usato)return _SAL3669;const ST=stacchi3246(sc);return {f,ST,ctl:orologio3246(ST),usato:false};}
+function preparaSalotto3669(p,dati){try{const sc=dati&&dati.scena2461;if(!_g3669()||!sala3246(p,dati)||window.__CPM_ROMPI3246)return false;const K=pacco3669(p,sc);if(!K.f||!preparaScena3441('salotto',<SalottoStage3246 player={p} sc={sc} ctl={K.ctl}/>,K.f))return !!(K===_SAL3669&&(_PR3441.has('salotto')||_CODA3559.has('salotto')));_SAL3669=K;return true;}catch(_e){return false;}}
+function buttaSalotto3669(){_SAL3669=null;const P=_PR3441.get('salotto');if(!P||!P.preso)buttaScena3441('salotto');}
+/* la lista senza il tuo nome si apre da sola: aspetta di essere pronta mentre la Home resta tua, al massimo 20 s. Sul banco solo con __CPM_ATT3669 */
+function aspettaSalotto3669(p,r){try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&!window.__CPM_ATT3669)return false;const k=r.chiavi.join();if(!preparaSalotto3669(p,r.dati))return false;if(_ATS3669.k!==k){_ATS3669.k=k;_ATS3669.t=performance.now();}const W=(window.__CPM_W3441||{}).salotto;return !(W&&W.pronta&&_PR3441.has('salotto'))&&performance.now()-_ATS3669.t<20000;}catch(_e){return false;}}
+function Salotto3246({player,sc,onFine}){const K3669=React.useMemo(()=>{const K=_g3669()?pacco3669(player||{},sc):{f:'',ST:stacchi3246(sc)};if(!K.ctl)K.ctl=orologio3246(K.ST);K.usato=true;return K;},[]),ST=K3669.ST,ctl=K3669.ctl;const fatto=React.useRef(false),[v,setV]=React.useState({k:'attesa',n:0});
   const fine=come=>{if(fatto.current)return;fatto.current=true;try{const W=window.__CPM_G3246=window.__CPM_G3246||{};W.fine=come;}catch(_e){}onFine&&onFine(come);};
   React.useEffect(()=>{const W={visti:[],t0:performance.now()};try{window.__CPM_G3246=W;}catch(_e){}let ult='';const A=(typeof AudioMgr!=='undefined')?AudioMgr:null,su=(f)=>{try{A&&f(A);}catch(_e){}};const VL=_vl2055();let lim=performance.now()+15000;
     const id=setInterval(()=>{const s=ctl.stato;lim+=_fermoVelo1029(VL);if(ctl.t0==null){if((s&&s.errore)||performance.now()>lim){W.ripiego=(s&&s.errore)||'tempo';fine('ripiego');}return;}
@@ -23047,7 +23097,7 @@ function Salotto3246({player,sc,onFine}){const ST=React.useMemo(()=>stacchi3246(
   const tit=k==='spento'||k==='conforto'?'Fuori dalla lista':k==='carica'?'La prossima volta':k==='tv'||k==='teso'||k==='nome'||k==='altro'?'La lista del CT':k==='sente'||k==='festa'||k==='abbraccio'?'Convocato!':'Stasera la lista';
   const msg=[['Lo spogliatoio','Ti abbiamo visto in diretta! Qui festeggiano tutti.'],[(player&&player.club&&player.club.n)||'Il club','Un nostro giocatore va '+(sc.torneo==='Mondiale'?'al Mondiale':"all'Europeo")+'. Complimenti!'],['Il tuo primo allenatore','Ricordati da dove sei partito. Goditela.']];if(!(player&&player.club&&player.club.n)||(typeof svincolato2100==='function'&&svincolato2100(player)))msg.splice(1,1);/* senza squadra il club non scrive */
   return <Velo2569 titolo={tit} sopra={sc.torneo+(sc.host?' · '+sc.host:'')} durata={60000} onFine={()=>fine('salta')} fondo="#070d18"><div data-cpm="salotto3246" onClick={()=>ctl.salta()} style={{position:"absolute",inset:0}}>
-    <SalottoStage3246 player={player} sc={sc} ctl={ctl}/>
+    <ScenaPronta3441 k="salotto" firma={K3669.f}><SalottoStage3246 player={player} sc={sc} ctl={ctl}/></ScenaPronta3441>
     {k==='salotto'&&<div style={{...sotto,fontSize:FS.bodyLg,lineHeight:1.4}}>{sc.ct} sta per leggere i {sc.n} convocati.</div>}
     {k==='visi'&&<div style={{...sotto,fontSize:FS.bodyLg,lineHeight:1.4}}>{fatto3246(player||{},sc)}</div>}
     {k==='tv'&&g&&<div data-cpm="lista3246" style={{...sotto,background:"linear-gradient(0deg,rgba(5,10,20,0.97) 78%,rgba(5,10,20,0))",padding:"48px 16px max(22px, env(safe-area-inset-bottom))"}}>
