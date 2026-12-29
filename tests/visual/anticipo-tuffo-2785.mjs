@@ -3,7 +3,8 @@
    GUARDIANO «sul gol subito il portiere stacca in tempo». Corpi accesi, azione difensiva dell'eroe fallita con gol subito, passo fisso di 1/60 s.
    Verde, su ogni scena: quando il pallone passa la linea di porta il portiere e' in volo (clip del tuffo a 0,85 s o piu': i piedi si staccano a 0,8),
    il bacino e' gia' andato di almeno 0,6 u dalla parte del pallone, il pallone non passa mai a meno di 0,6 u dal corpo, il tuffo finisce a terra e
-   poi c'e' il disappunto. Rosso (__CPM_NO_G2785): il pallone e' in porta e lui e' ancora coi piedi a terra (clip a 0,78 s o meno).
+   poi c'e' il disappunto. Rosso (__CPM_NO_G2785): il pallone e' in porta e lui non ha ancora staccato (clip sotto 0,85 s) ne' si e' spostato (bacino sotto 0,45 u).
+   [giro 3697] prima bastava la clip a 0,78 s o meno: col tiro a velocita' vera da 11 m vale 0,80, col bacino a 0,39 u contro 1,41 del verde.
    Scena non giudicata = rosso (si rifa' una volta). CPM_CASI="gi:azione:nome,..."; CPM_LOG=1 stampa i fotogrammi. */
 import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
@@ -59,6 +60,6 @@ async function scena(c, rosso) {
 const braccio = async (r, casi) => { const o = [], q = casi.slice(); await Promise.all([0, 1].map(async () => { while (q.length) { const c = q.shift(); let x = await scena(c, r); if (x.ok === null) x = await scena(c, r); o.push(x); } })); return o; };
 const V = await braccio(false, CASI), R = process.env.CPM_SOLO_VERDE ? [] : await braccio(true, CASI);
 await b.close(); srv.close();
-const okV = V.every(x => x.ok === true), okR = R.every(x => x.ok === false && x.clip != null && x.clip <= 0.78);
+const okV = V.every(x => x.ok === true), okR = R.every(x => x.ok === false && x.clip != null && x.clip < 0.85 && x.dzPassa < 0.45);
 console.log(okV && okR ? 'ANTICIPO-TUFFO-2785 VERDE' : `ANTICIPO-TUFFO-2785 ROSSO (${okV ? '' : 'il verde non regge; '}${okR ? '' : 'il braccio rosso non separa'})`);
 process.exit(okV && okR ? 0 : 1);

@@ -28,7 +28,7 @@ const srv = await startServer(); const port = srv.address().port; const browser 
 const stato = (pg) => pg.evaluate(() => { const q = s => document.querySelector(s); const P = JSON.parse(localStorage.getItem('cpm-v3') || '{}').player || {};
   const a = q('[data-cpm="avviso3d209"]'); const r = e => { if (!e) return null; const b = e.getBoundingClientRect(); return { w: Math.round(b.width), h: Math.round(b.height), x: Math.round(b.x), y: Math.round(b.y), b: Math.round(b.bottom), rr: Math.round(b.right) }; };
   const md = (P.calendar || []).find(m => m.matchday === 992);
-  return { ph: window.__CPM_PHASE ? window.__CPM_PHASE() : null, d2: !!window.__CPM_2D196, v2d: !!q('[data-cpm="vista2d"]') && !(window.__CPM_PHASE && window.__CPM_PHASE() === 'playing'),/* la mappa dall'alto del gioco fluido e' normale: conta solo al posto di una scena 3D */ tela: (() => { const c = document.querySelector('[data-cpm="vista3d-box"] canvas') || document.querySelector('canvas'); return c ? (c.__g209 ? 'vecchia' : 'nuova') : 'nessuna'; })(), att: !!q('[data-cpm="attesa196"]'),
+  return { ph: window.__CPM_PHASE ? window.__CPM_PHASE() : null, d2: !!window.__CPM_2D196, v2d: !!q('[data-cpm="vista2d"]') && !(window.__CPM_PHASE && /^(playing|hl_intro)$/.test(window.__CPM_PHASE())),/* [giro 3706] dal giro 2986 il campo dall'alto resta sul testo d'apertura (hl_intro) finche' la scena non e' pronta: e' voluto, dopo no · la mappa dall'alto del gioco fluido e' normale: conta solo al posto di una scena 3D */ tela: (() => { const c = document.querySelector('[data-cpm="vista3d-box"] canvas') || document.querySelector('canvas'); return c ? (c.__g209 ? 'vecchia' : 'nuova') : 'nessuna'; })(), att: !!q('[data-cpm="attesa196"]'),
     avv: !!a, mot: a ? a.getAttribute('data-motivo') : null, testo: a ? a.innerText.replace(/\s+/g, ' ').trim() : '', rip: r(q('[data-cpm="avviso3d209-riprova"]')), sim: r(q('[data-cpm="avviso3d209-simula"]')),
     vw: innerWidth, vh: innerHeight, nRip: window.__CPM_RIPROVA209 | 0, nSim: window.__CPM_SIM209 | 0, att196: !!window.__CPM_ATT196,
     pronti: (() => { try { const x = window.__CPM_PRONTI196 && window.__CPM_PRONTI196(); return x ? (x.pronti ? 'pronti' : x.motivo) : null; } catch (e) { return 'err'; } })(),
@@ -93,7 +93,7 @@ async function lento(schermo, flags) {
     rip = { t: x && x.t, rich: rete.richieste - r0, fasi: [...ph2] };
     g.push([x && x.nRip === 1, `riprova: tasto premuto una volta (contatore ${x && x.nRip})`]);
     g.push([C.some(c => c.tela === 'nuova'), `riprova: la scena 3D si rimonta da capo (tela 3D nuova: ${C.some(c => c.tela === 'nuova')})`]);
-    g.push([x && x.tela === 'nuova' && x.pronti === 'pronti' && !x.avv && !x.att196 && C.every(c => !c.d2 && !c.v2d), `riprova: corpi pronti in ${x ? (x.t / 1000).toFixed(1) : '—'} s, avviso via, partita in 3D (fasi dopo: ${[...ph2].join(',')}) · 2D mai`]);
+    g.push([x && x.tela === 'nuova' && x.pronti === 'pronti' && !x.avv && !x.att196 && C.every(c => !c.d2 && !c.v2d), `riprova: corpi pronti in ${x ? (x.t / 1000).toFixed(1) : '—'} s, avviso via, partita in 3D (fasi dopo: ${[...ph2].join(',')}) · 2D mai ${JSON.stringify(C.filter(c => c.d2 || c.v2d).map(c => [c.ph, c.t, c.pronti, c.att196]).slice(0, 12))}`]);
   } else g.push([false, 'riprova: non giudicato (nessun avviso)']);
   g.push([errs.length === 0, `lento: errori ${errs.length} ${errs.length ? JSON.stringify(errs.slice(0, 2)) : ''}`]);
   await ctx.close(); return { g, info: { t: A.t, fase: s.ph, rip } };
@@ -115,6 +115,9 @@ async function fallito(schermo, flags) {
     await pg.click('[data-cpm="avviso3d209-simula"]');
     let x = null, toast = ''; const t0 = Date.now();
     while (Date.now() - t0 < 20000) { x = await stato(pg); if (/\(sim\)|Vittoria|Pareggio|Sconfitta/.test(x.corpo)) toast = (x.corpo.match(/[^.·]{0,40}\(sim\)[^·]{0,60}/) || [x.corpo.slice(0, 80)])[0]; if (x.mh > s0.mh && x.carriera && toast) break; await sleep(400); }
+    /* [giro 3706] la partita simulata finisce sulla schermata del risultato («Fischio finale», quattro schede): il risultato lo dice lei, e si torna in carriera col suo tasto.
+       Prima la prova aspettava la sola scritta «(sim)» e leggeva il salvataggio con la schermata ancora aperta. */
+    if (await pg.locator('[data-cpm="salta200"]').isVisible().catch(() => false)) { if (!toast) toast = await pg.evaluate(() => ((document.body.innerText || '').replace(/\s+/g, ' ').match(/FISCHIO FINALE.{0,140}?(VITTORIA|PAREGGIO|SCONFITTA)/i) || [''])[0]); await foto(pg, `${schermo}-risultato-simula`); await pg.click('[data-cpm="salta200"]'); await sleep(800); }
     await foto(pg, `${schermo}-fallito-dopo-simula`);
     await sleep(8000);/* [giro 560] durata voluta: conta una volta «anche dopo altri 8 s» (intestazione) */
     await attendiSalvataggio543(pg, { motivo: 'salvataggio fermo dopo gli 8 s' });
