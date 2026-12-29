@@ -1,0 +1,10 @@
+# Giro 3671 · PO-3898 — Testa murata, chi mura raccoglie il pallone
+**Richiesta.** Antonio, 27/12 (riportata dal coordinatore): «gli highlights secondo me sono ancora migliorabili, i tiri, colpi di testa ecc possono diventare ancora più naturali» e «la preparazione dei gesti in generale».
+**Difetto.** Partita vera, seme 583 highlight 3, «Stacco in corsa potente» murato: il pallone respinto si ferma fra l'eroe e chi l'ha murato, a un metro da lui, e per circa un secondo nessuno dei due si muove; poi il difensore lo prende e gira attorno all'eroe passandogli davanti.
+**Causa.** L'intervento del muro resta aperto 0,85 s di scena (rallentata, 1,2 s veri) anche a salto finito, e il raccoglitore aspetta che si chiuda. Raccolto il pallone, la direzione era sempre «verso la fascia del pallone»: qui voleva dire attraversare la strada all'eroe.
+**Correzione** (src/12, rosso `__CPM_NO_G3671`). Solo sul colpo di testa murato in piedi: dopo 0,5 s, a volo finito e pallone entro 3,5 u, l'intervento si chiude e chi ha murato è il raccoglitore; esce dal lato dove sta il pallone; l'eroe lo rincorre a un corpo di fianco (1,5 u invece di 0,7). Esito e probabilità non cambiano, la scena non si allunga.
+**Misura.** Pallone raccolto a 2,48 s (prima 2,90); strada del pallone fra 2,6 e 3,6 s 3,8 u (prima 2,0). Riguardato con la camera del gioco.
+**Guardiano.** `murata-raccolta-3671` (verde + rosso, ~1 min).
+**Riparato.** `duello-testa-3670`: a macchina carica il difensore parte da un altro punto e la prova è uscita rossa una volta (distanza 2,4 u, quota 1,91), da sola verde. Ora il braccio verde si ripete una volta, dichiarandolo; soglie uguali.
+**Verdi.** murata-raccolta-3671, duello-testa-3670, testa-insegue-3631, murato-guarda-3646, murato-pallone-3630, testa-murata-2933, raccolta-1496, respinta-1686, anticipo-1598, ladro-scappa-3483, rincorsa-corpo-3539, corsa-testa-3264, difesa-343, mappa-unica, test:logic.
+**Non girati.** Gate completo, partita-vera, career-critical, testa-342, prestacco-422, angolo-117, testa-419, salti-274, testa-569, muro-1596 (già rosso prima).
