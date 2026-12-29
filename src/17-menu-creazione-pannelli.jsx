@@ -328,12 +328,16 @@ function _gap1204(){try{return (typeof window!=='undefined'&&window.__CPM_NO_G12
    migrazione del salvataggio (codice mai eseguito, elenchi dei nomi e delle rose ancora vuoti): 100-150 ms a x4. Ora si fanno a schermata ferma, in due compiti
    separati, sul salvataggio piu' recente: la migrazione gira su una copia letta apposta e il risultato si butta, conta solo che codice e elenchi siano pronti.
    Chi tocca prima trova tutto come prima. Rosso __CPM_NO_G3473. */
+/* [giro 3627 · PO-3854, Antonio 28/12 «il caricamento e' molto lento, a volte diversi secondi»] LA PRIMA SCENA DOPO «CONTINUA» COMINCIA QUI. Il corpo dei calciatori (3,7 MB) e i volti di eroe, mister,
+   presidente e staff serviranno alla prima scena, e si chiedevano solo arrivati nella Home. Mai con poca memoria, risparmio dati o 3D spento. Rosso window.__CPM_NO_G3627 */
+function scaldaModello3627(p){try{const n=navigator;if(window.__CPM_NO_G3627||window.__CPM_GLB===false||typeof loadGLB!=='function'||(n.deviceMemory>0&&n.deviceMemory<4)||(n.connection&&n.connection.saveData))return;
+  const W=window.__CPM_W3627={t0:performance.now()};loadGLB('./assets/cgtrader-review-lod1-kit-adapter.glb').then(()=>{W.ms=performance.now()-W.t0;if(typeof scaldaPersone3013==='function')scaldaPersone3013(p,false);}).catch(()=>{});}catch(_e){}}
 let _fatto3473=false;
 function scaldaContinua3473(slots){try{if(_fatto3473||window.__CPM_NO_G3473)return;const v=(slots||[]).filter(s=>s&&!s.corrupted&&!s.error&&!s.retired).sort((a,b)=>(b.savedAt||0)-(a.savedAt||0))[0];if(!v)return;
   let vivo=true;const W=window.__CPM_W3473={audio:0,migra:0},idle=f=>{const g=()=>{if(vivo)f();};if(typeof requestIdleCallback==='function')requestIdleCallback(g,{timeout:1500});else setTimeout(g,60);};
   const via=()=>{vivo=false;};document.addEventListener('pointerdown',via,{capture:true,once:true});
   const t=setTimeout(()=>idle(()=>{_fatto3473=true;const a=performance.now();try{AudioMgr.prepara3473();}catch(_e){}W.audio=performance.now()-a;
-    storage.load(v.slot).then(d=>{if(d&&d.player&&typeof migratePlayer==='function'&&!(typeof troppoNuovo399==='function'&&troppoNuovo399(d)))idle(()=>{const b=performance.now();try{migratePlayer(d.player);}catch(_e){}W.migra=performance.now()-b;});}).catch(()=>{});}),500);
+    storage.load(v.slot).then(d=>{if(d&&d.player&&typeof migratePlayer==='function'&&!(typeof troppoNuovo399==='function'&&troppoNuovo399(d)))idle(()=>{const b=performance.now();try{migratePlayer(d.player);}catch(_e){}W.migra=performance.now()-b;idle(()=>scaldaModello3627(d.player));});}).catch(()=>{});}),500);
   return()=>{vivo=false;clearTimeout(t);document.removeEventListener('pointerdown',via,true);};}catch(_e){}}
 function HomeScreen({onNew,onLoad,onDelete,onImport,slots}){
   useEffect(()=>scaldaContinua3473(slots),[slots]);

@@ -94980,12 +94980,16 @@ function _gap1204(){try{return (typeof window!=='undefined'&&window.__CPM_NO_G12
    migrazione del salvataggio (codice mai eseguito, elenchi dei nomi e delle rose ancora vuoti): 100-150 ms a x4. Ora si fanno a schermata ferma, in due compiti
    separati, sul salvataggio piu' recente: la migrazione gira su una copia letta apposta e il risultato si butta, conta solo che codice e elenchi siano pronti.
    Chi tocca prima trova tutto come prima. Rosso __CPM_NO_G3473. */
+/* [giro 3627 · PO-3854, Antonio 28/12 «il caricamento e' molto lento, a volte diversi secondi»] LA PRIMA SCENA DOPO «CONTINUA» COMINCIA QUI. Il corpo dei calciatori (3,7 MB) e i volti di eroe, mister,
+   presidente e staff serviranno alla prima scena, e si chiedevano solo arrivati nella Home. Mai con poca memoria, risparmio dati o 3D spento. Rosso window.__CPM_NO_G3627 */
+function scaldaModello3627(p){try{const n=navigator;if(window.__CPM_NO_G3627||window.__CPM_GLB===false||typeof loadGLB!=='function'||(n.deviceMemory>0&&n.deviceMemory<4)||(n.connection&&n.connection.saveData))return;
+  const W=window.__CPM_W3627={t0:performance.now()};loadGLB('./assets/cgtrader-review-lod1-kit-adapter.glb').then(()=>{W.ms=performance.now()-W.t0;if(typeof scaldaPersone3013==='function')scaldaPersone3013(p,false);}).catch(()=>{});}catch(_e){}}
 let _fatto3473=false;
 function scaldaContinua3473(slots){try{if(_fatto3473||window.__CPM_NO_G3473)return;const v=(slots||[]).filter(s=>s&&!s.corrupted&&!s.error&&!s.retired).sort((a,b)=>(b.savedAt||0)-(a.savedAt||0))[0];if(!v)return;
   let vivo=true;const W=window.__CPM_W3473={audio:0,migra:0},idle=f=>{const g=()=>{if(vivo)f();};if(typeof requestIdleCallback==='function')requestIdleCallback(g,{timeout:1500});else setTimeout(g,60);};
   const via=()=>{vivo=false;};document.addEventListener('pointerdown',via,{capture:true,once:true});
   const t=setTimeout(()=>idle(()=>{_fatto3473=true;const a=performance.now();try{AudioMgr.prepara3473();}catch(_e){}W.audio=performance.now()-a;
-    storage.load(v.slot).then(d=>{if(d&&d.player&&typeof migratePlayer==='function'&&!(typeof troppoNuovo399==='function'&&troppoNuovo399(d)))idle(()=>{const b=performance.now();try{migratePlayer(d.player);}catch(_e){}W.migra=performance.now()-b;});}).catch(()=>{});}),500);
+    storage.load(v.slot).then(d=>{if(d&&d.player&&typeof migratePlayer==='function'&&!(typeof troppoNuovo399==='function'&&troppoNuovo399(d)))idle(()=>{const b=performance.now();try{migratePlayer(d.player);}catch(_e){}W.migra=performance.now()-b;idle(()=>scaldaModello3627(d.player));});}).catch(()=>{});}),500);
   return()=>{vivo=false;clearTimeout(t);document.removeEventListener('pointerdown',via,true);};}catch(_e){}}
 function HomeScreen({onNew,onLoad,onDelete,onImport,slots}){
   useEffect(()=>scaldaContinua3473(slots),[slots]);
@@ -104269,11 +104273,19 @@ const getThisWeekMatchday=()=>{
     if(screen!=="seasonAwards"&&screen!=="seasonEnd")buttaScena3441('gala');},[gala3466,!!par3545,screen,player.season,player.avatarId]);// eslint-disable-line
   /* [giro 3489 · PO-3716] la firma del contratto si prepara mentre si legge la proposta, il discorso del presidente mentre la sua card sta sulla Home (src/16) */
   const chiavePres3489=(d,p)=>JSON.stringify([d.ids,d.tipo,d.luogo,d.vr,p.club&&p.club.id,p.name,p.avatarId|0,p.jerseyNum||10,(p.trophies||[]).length]);
-  const firma3489=screen==="dashboard"&&!firma1019&&typeof firma1019On==="function"&&firma1019On()?(transferOffer&&transferOffer.club&&!transferOffer.isRenewal?{club:transferOffer.club,tipo:"trasferimento"}:(negoModal&&negoModal.step!=="refused")||(transferOffer&&transferOffer.isRenewal)?{club:player.club,tipo:"rinnovo"}:null):null,kf3489=firma3489?chiave3489(firma3489.club,firma3489.tipo,player):"";
+  /* [giro 3628 · PO-3855] TOCCATO «FIRMA» LA COPIA PRONTA RESTA. Dal 3598 la firma aspetta il suo turno un disegno dopo la finestra dell'offerta: in quel disegno non risultava piu' chiesta e la copia gia' pronta si
+     buttava, 4-5,5 s di caricamento (banco, CPU x2). Finche' la firma e' in corso vale la richiesta di prima. Rosso window.__CPM_NO_G3628 */
+  const ferma3628=useRef(null),tiene3628=!!firma1019&&!(typeof window!=='undefined'&&window.__CPM_NO_G3628);
+  const ora3628=screen==="dashboard"&&!firma1019&&typeof firma1019On==="function"&&firma1019On()?(transferOffer&&transferOffer.club&&!transferOffer.isRenewal?{club:transferOffer.club,tipo:"trasferimento"}:(negoModal&&negoModal.step!=="refused")||(transferOffer&&transferOffer.isRenewal)?{club:player.club,tipo:"rinnovo"}:null):null;if(!tiene3628)ferma3628.current=ora3628&&{f:ora3628,k:chiave3489(ora3628.club,ora3628.tipo,player)};
+  const firma3489=ferma3628.current&&ferma3628.current.f,kf3489=ferma3628.current?ferma3628.current.k:"";
   useEffect(()=>{if(kf3489)return preparaPoi3489('firma',()=>stageFirma3489(firma3489.club,firma3489.tipo,player,null,null),kf3489);},[kf3489]);// eslint-disable-line
   /* [giro 3548 · PO-3775] con la firma pronta, mentre si legge l'offerta di trasferimento si preparano anche le visite (src/16); offerta rifiutata = smontate */
   const vis3548=useRef(false);
   useEffect(()=>{if(!firma3489||firma3489.tipo!=="trasferimento"||typeof _g3548!=='function'||!_g3548()||typeof infermeria1018!=='function'||!infermeria1018('visita'))return;vis3548.current=true;return preparaVisite3548(firma3489.club,player);},[kf3489]);// eslint-disable-line
+  /* [giro 3626 · PO-3853] infortunato: la settimana che stai per vivere passa dall'infermeria e si sa gia' nella Home, quindi si monta li'. Vissuta la settimana la apre apri3438; se non serve piu' si butta. Rosso window.__CPM_NO_G3626 */
+  const fisio3626=p=>{try{const wk=p.injuryWeeks||1;return p.injured&&typeof infermeria1018==='function'&&infermeria1018('fisio')&&wk>=(p.originalInjuryWeeks||wk)&&!(_g2593()&&(p.week||0)>=39)/* [giro 2593] nell'ultima settimana c'e' il galà: mai l'infermeria sotto */&&puo2593(p,'infermeria1018.fisio',{ogni:wk>=4?0:30,dist:0}).si/* [giro 2593] gli acciacchi leggeri: una volta a stagione; gli infortuni veri sempre */?{tipo:'fisio',label:(INJURY_TYPES_META[p.injuryType||"stiramento"]||{label:"Infortunio"}).label}:null;}catch(_e){return null;}};
+  const inf3626=screen==="dashboard"&&!player.weekLived&&!infScena1018&&!attesa3438&&!(typeof window!=='undefined'&&window.__CPM_NO_G3626)&&fisio3626(player)?(player.season||1)+'|'+(player.week||1):null,viss3626=useRef(false);viss3626.current=!!player.weekLived;
+  useEffect(()=>{if(!inf3626||typeof prepara3438!=='function')return;const p=player,via=dopoVelo3441(()=>prepara3438('infermeria',fisio3626(p),p),0,2);return()=>{via();setTimeout(()=>{if(viss3626.current)return;_CODA3559.delete('infermeria');const P=_PR3441.get('infermeria');if(P&&!P.preso)buttaScena3441('infermeria');},0);};},[inf3626]);// eslint-disable-line
   useEffect(()=>{if(!vis3548.current||kf3489||firma1019||infScena1018||screen!=="dashboard")return;vis3548.current=false;buttaScena3441('infermeria');},[kf3489,!!firma1019,!!infScena1018,screen]);// eslint-disable-line
   const dp3489=React.useMemo(()=>{try{if(!(screen==="dashboard"&&tab==="dashboard")||pres2588||salta163||typeof THREE==="undefined"||(_CPM_TEST&&!window.__CPM_G2588_ON))return null;const m=momento2588(player),d=m&&dati2588(player,m);return d&&(!d.f2588||!window.__CPM_NO_G3526)?d:null;}catch(_e){return null;}},[player,screen,tab,pres2588,salta163]),d3525=React.useMemo(()=>screen==="dashboard"&&tab==="dashboard"&&!festa387&&!salta163?festa3525(player):null,[player,screen,tab,festa387,salta163]),k3525=d3525&&!kf3489?firmaFesta3525(d3525,player):""/* [giro 3525] la festa col suo riquadro sulla Home: prima del discorso */,kp3489=dp3489&&!kf3489&&!k3525?chiavePres3489(dp3489,player):"";
   useEffect(()=>{if(k3525)return preparaPoi3489('festa',()=>stageFesta3525(d3525,player,null),k3525);},[k3525]);// eslint-disable-line
@@ -107840,7 +107852,7 @@ const getThisWeekMatchday=()=>{
       });
       const iT=INJURY_TYPES_META[type]||{label:"Infortunio",icon:"🩹"};
       setTimeout(()=>setWeekLiveModal({event:{txt:rehab.txt},changes:{fatigue:ef.fatigue||0,morale:ef.morale||0,form:ef.form||0},isRehab:true,rehabIcon:rehab.icon,injuryLabel:iT.label,injuryWeeks:wk}),50);
-      try{if(typeof infermeria1018==='function'&&infermeria1018('fisio')&&wk>=(player.originalInjuryWeeks||wk)&&!(_g2593()&&(player.week||0)>=39)/* [giro 2593] nell'ultima settimana c'e' il galà: mai l'infermeria sotto */&&puo2593(player,'infermeria1018.fisio',{ogni:wk>=4?0:30,dist:0}).si/* [giro 2593] gli acciacchi leggeri: una volta a stagione; gli infortuni veri sempre */&&(scenaInArrivo1242.current=Date.now()))setTimeout(()=>apri3438('infermeria',{tipo:'fisio',label:iT.label}),250);}catch(_e1018){}/* [giro 1018 · PO-1207] la prima settimana vissuta dell'infortunio passa dall'infermeria (una volta per infortunio: le settimane dopo hanno meno settimane residue) */
+      try{const _fis=fisio3626(player);if(_fis&&(scenaInArrivo1242.current=Date.now()))setTimeout(()=>apri3438('infermeria',_fis),250);}catch(_e1018){}/* [giro 1018 · PO-1207] la prima settimana vissuta dell'infortunio passa dall'infermeria (una volta per infortunio: le settimane dopo hanno meno settimane residue) */
       return;
     }
     if(svincolato2100(player)&&!_f873on){/* [giro 2100] svincolato: una settimana da solo, senza mister ne' compagni (solo testo) */
