@@ -8,11 +8,11 @@
         nessun loop generato (il brusio sintetico non c'e' piu'); guadagno = volume musica × 0,55 (±10%);
      2. dissolvenza in entrata: il primo guadagno campionato dopo l'avvio e' sotto meta' di quello finale e poi sale;
      3. loop senza scatto: sul buffer che suona, salto fine→inizio <= 99° percentile dei passi fra campioni vicini;
-     4. video intro (riascolto): la stessa sorgente continua (non riparte), nessun'altra musica, gli effetti di _S13 (fischio, calcio,
-        rete, folla) suonano e la musica sta sotto il boato;
+     4. «Rivedi intro»: la stessa sorgente continua e fino al secondo 12 del filmato non parte nessun altro suono (giro 2997);
      5. uscita: in carriera e in partita la sorgente si ferma in dissolvenza (guadagno a meta' strada, poi finita); fuori dalla partita torna;
      6. muto delle Opzioni (cpm-audio mute:true): ogni nodo partito ha guadagno effettivo 0 dal primo suono;
      7. volume musica 0,6 rispettato dal primo suono (guadagno 0,33 ±10%); musica spenta (on.music false): nessuna musica parte.
+     8. primo avvio vero (Home, creazione, filmato): solo musica; col rosso __CPM_NO_G2997 tornano fischio, calcio, rete e folla (giro 2997).
    Bracci: VERDE deve passare; ROSSO (window.__CPM_NO_G430 = la 7.999.217) deve CADERE su 1. «Non giudicato» (pagina che non monta,
    audio mai pronto, gancio assente) = rosso. Verde e rosso stampati per ultimi. */
 import fs from 'node:fs';
@@ -86,13 +86,12 @@ async function braccio(rosso) {
     // 4. intro
     const n0 = r1 ? r1.src.length : 0;
     await p.evaluate(() => window.dispatchEvent(new CustomEvent('cpm-replay-intro'))).catch(() => {});
-    const rI = await aspetta(p, r => r.src.slice(n0).some(e => /referee\/fischio/.test(e.file || ''))/* [giro 2995] nel filmato il fischio arriva al rigore, dopo il primo boato */ && r.src.slice(n0).some(e => /crowd\/(boato|esulta)/.test(e.file || '') && !e.finito), 40000);
-    const nuovi = rI ? rI.src.slice(n0) : []; const mI = vivaMusica(rI); const boato = nuovi.find(e => /crowd\/(boato|esulta)/.test(e.file || '') && !e.finito);
-    const fx = ['referee/fischio', 'ball/calcio', 'ball/rete', 'crowd/'].map(k => nuovi.some(e => (e.file || '').indexOf(k) >= 0));
-    const altriI = nuovi.filter(e => e.file && /^music\//.test(e.file));
-    ok('4 intro: A continua sotto gli effetti, nessun\'altra musica', sA && mI.length === 1 && mI[0].id === sA.id && fx.every(Boolean) && !altriI.length && boato && mI[0].g < boato.g,
-      `musica ${JSON.stringify(mI.map(e => `#${e.id} ${e.file} g=${e.g}`))} (sorgente della home #${sA && sA.id}) · effetti fischio/calcio/rete/folla ${fx.join('/')} · boato g=${boato && boato.g} · nuove music/* ${altriI.length}`);
-    await sleep(22000); // l'intro si chiude da sola
+    /* [giro 2997 · Antonio 29/12 «nell'intro lascerei solo la musica di sottofondo»] fino al secondo 12 del filmato (l'ultimo effetto di prima era a 10,8) non parte nessun altro suono */
+    const t12 = await p.waitForFunction(() => window.__CPM_G2995 && window.__CPM_G2995.t >= 12, null, { timeout: 60000 }).then(() => true).catch(() => false);
+    const rI = await R(p); const nuovi = rI ? rI.src.slice(n0) : []; const mI = vivaMusica(rI);
+    ok('4 rivedi intro: continua A e non parte nessun altro suono', sA && t12 && mI.length === 1 && mI[0].id === sA.id && Math.abs(mI[0].g - atteso) <= atteso * 0.1 && !nuovi.length && rI.osc === r1.osc && !rI.media.length,
+      `filmato oltre il secondo 12: ${t12} · musica ${JSON.stringify(mI.map(e => `#${e.id} ${e.file} g=${e.g}`))} (sorgente della home #${sA && sA.id}) · suoni nuovi ${JSON.stringify(nuovi.map(e => e.file))} · oscillatori ${r1 && r1.osc}→${rI && rI.osc}`);
+    await sleep(14000); // l'intro si chiude da sola
     // 5. uscita
     const esci = async (fn) => { const r0 = vivaMusica(await R(p)).filter(e => e.file === A); await p.evaluate(fn).catch(() => {}); await sleep(250); const r1 = await R(p); const m = r0[0] && r1.src.find(e => e.id === r0[0].id);
       /* [giro 3584] dal giro 3517 la musica si spegne in 2,2 s (prima 0,9): si aspetta che finisca, al massimo 4 s, non 1,6 s fissi */ await aspetta(p, r => !r0[0] || r.src.some(e => e.id === r0[0].id && e.finito), 4000); const r2 = await R(p); const m2 = r0[0] && r2.src.find(e => e.id === r0[0].id); return { prima: r0[0] && r0[0].g, mezzo: m && m.g, finito: m2 && m2.finito, file: r0[0] && r0[0].file }; };
@@ -131,13 +130,38 @@ async function braccio(rosso) {
   }
   return passi;
 }
+/* 8. [giro 2997] primo avvio vero: Home → Nuova carriera → creazione → filmato. Solo musica; col rosso __CPM_NO_G2997 tornano fischio, calcio, rete e folla. */
+async function primoAvvio(rosso) {
+  const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 });
+  await ctx.addInitScript((r) => { if (r) window.__CPM_NO_G2997 = true; }, rosso); await ctx.addInitScript(AGGANCIO);
+  const p = await ctx.newPage(); await installCdnRoutes(p); let info = ''; let ok = false;
+  try {
+    await p.goto(`http://localhost:${PORT}/CARRIER-MANAGER-AV.html`, { waitUntil: 'load', timeout: 90000 });
+    const tasto = () => [...document.querySelectorAll('button')].find(x => /^[^A-Za-z]*Nuova carriera[^A-Za-z]*$/i.test(x.textContent || ''));
+    await p.waitForFunction(tasto, null, { timeout: 90000 }); await sleep(1500);
+    await (await p.evaluateHandle(tasto)).asElement().click();
+    await p.waitForSelector('[data-cpm="crea-avanti-v2"]', { timeout: 30000 }); await sleep(2500);
+    await p.fill('input[name="cpm-hero-name"]', 'Luca Sereni'); await sleep(300); await p.click('[data-cpm="crea-avanti-v2"]');
+    await p.waitForSelector('[data-cpm="intro-salta"]', { timeout: 30000 }); await sleep(300); // il suono del tasto premuto e' della creazione
+    const r0 = await R(p); const n0 = r0.src.length;
+    const t12 = await p.waitForFunction(() => window.__CPM_G2995 && window.__CPM_G2995.t >= 12, null, { timeout: 90000 }).then(() => true).catch(() => false);
+    const r = await R(p); const nuovi = r.src.slice(n0); const m = vivaMusica(r); const altri = nuovi.filter(e => !/^music\//.test(e.file || ''));
+    const residui = r.src.filter(e => !e.finito && !/^music\//.test(e.file || ''));
+    const fx = ['referee/fischio', 'ball/calcio', 'ball/rete', 'crowd/'].map(k => nuovi.some(e => (e.file || '').indexOf(k) >= 0));
+    const solo = t12 && m.length === 1 && /^music\//.test(m[0].file || '') && m[0].g > 0 && !altri.length && !residui.length && r.osc === r0.osc && !r.media.length;
+    ok = rosso ? t12 && fx.every(Boolean) : solo;
+    info = `filmato oltre il secondo 12: ${t12} · musica ${JSON.stringify(m.map(e => `${e.file} g=${e.g}`))} · altri suoni partiti ${altri.length} ${JSON.stringify([...new Set(altri.map(e => e.file))])} · ancora in corso ${residui.length} · oscillatori ${r0.osc}→${r.osc}`;
+  } catch (e) { info = 'interrotto: ' + String(e.message).split('\n')[0]; }
+  await ctx.close(); return { nome: rosso ? '8 rosso: tornano fischio, calcio, rete e folla' : '8 primo avvio: nel filmato solo la musica', ok, info };
+}
+const P1 = await primoAvvio(false), P2 = await primoAvvio(true);
 const V = await braccio(false), RO = await braccio(true);
 await b.close(); srv.close();
 fs.mkdirSync(path.join(QUI, 'out'), { recursive: true });
 fs.writeFileSync(path.join(QUI, 'out/musica-avvio-430.json'), JSON.stringify({ verde: V, rosso: RO }, null, 1));
 const stampa = (t, L) => { console.log(t); for (const x of L) console.log(`  ${x.ok ? '✓' : '✗'} ${x.nome} — ${x.info}`); };
-stampa('VERDE', V); stampa('ROSSO (__CPM_NO_G430 = 7.999.217)', RO);
+stampa('VERDE', [...V, P1]); stampa('ROSSO (__CPM_NO_G2997 = effetti di prima)', [P2]); stampa('ROSSO (__CPM_NO_G430 = 7.999.217)', RO);
 const vOk = V.length === 7 && V.every(x => x.ok), rCade = RO.some(x => /^1 /.test(x.nome) && !x.ok);
-const motivi = []; if (!vOk) motivi.push('verde rosso'); if (!rCade) motivi.push('il rosso NON cade sulla 1');
+const motivi = []; if (!vOk || !P1.ok) motivi.push('verde rosso'); if (!P2.ok) motivi.push('il rosso __CPM_NO_G2997 non riporta gli effetti'); if (!rCade) motivi.push('il rosso NON cade sulla 1');
 if (motivi.length) { console.log('❌ musica-avvio-430 — ' + motivi.join(' · ')); process.exit(1); }
 console.log('✅ musica-avvio-430 verde (e il rosso __CPM_NO_G430 cade: home senza il brano A)');
