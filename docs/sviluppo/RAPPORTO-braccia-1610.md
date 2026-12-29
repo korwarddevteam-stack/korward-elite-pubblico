@@ -1638,3 +1638,9 @@ Misura (14 gol, semi 52 e 7): 5 scatti da 73 a 140 gradi in un fotogramma, perch
 Misura dopo: 0 scatti. Guardiano abbraccio-giro-3684 (verde 0, rosso 3-5).
 Rigiocate anche 18 partite intere: nessuna camera che salta, nessuno che si gira di colpo. Il pallone che sparisce dietro la porta sul tiro alto è voluto (lo prende il pubblico, giro 1624).
 Non girati: gate completo, partita-vera, telefono.
+
+## Giro 3731 · PO-3958 — Dopo un tiro parato porta, portiere, eroe e pallone restano nello stesso quadro
+
+Visto in partite vere (semi 401 e 403) e misurato su 16 tiri parati al banco: l'eroe stava al centro esatto, la porta era tagliata in 9 casi e il pallone fuori dallo schermo in 11, fino a fine scena.
+Correzione (src/12, blocco del finale 1800, rosso `__CPM_NO_G3731`): la camera resta dietro l'eroe ma gira (al massimo 0,6 rad) e arretra (fino a 4 u) del minimo che fa stare insieme eroe, pali e pallone; lo sguardo sta in mezzo a loro, prima i pali e poi il pallone, con l'eroe mai oltre 0,6 del semiquadro. Se il pallone è troppo lontano restano eroe e porta. Vale per tiro, testa, punizione e rigore falliti.
+Misura dopo: porta intera in tutte le scene di tiro del guardiano, pallone dentro in 5 su 6. Guardiano parata-quadro-3731.
