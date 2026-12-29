@@ -26272,7 +26272,10 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
         const _bu229b=!(typeof window!=='undefined'&&window.__CPM_NO_BU229)&&tlOn;
         /* [giro 3251 PO-3478, rosso __CPM_NO_G3251] PALLONE PERSO NEL DRIBBLING: UNA GUIDA SOLA. Chi ruba il pallone lo raccoglie gia' (raccoglitore 1263) e nello stesso tempo lo
            muoveva anche questo blocco: alla presa lo rimetteva 0,7 u davanti al corpo, 1,7-2 u in un fotogramma dall'altra parte. */
-        const _pr15=sr.current._persa3251,_pk15=sr.current._pkCol415,_uno15=!!(_pr15&&_pk15&&_pr15.k===_P93.hlSitKey&&_pk15.k===_pr15.k&&_pk15.m===_pr15.m);
+        const _pr15=sr.current._persa3251,_pk15=sr.current._pkCol415,_uno15=!!(_pr15&&_pk15&&_pr15.k===_P93.hlSitKey&&_pk15.k===_pr15.k&&_pk15.m===_pr15.m)||!!(
+          /* [giro 3674 PO-3901, rosso __CPM_NO_G3674, guardiano filtrante-gira-3674] ANCHE SUL PASSAGGIO TROPPO LUNGO. MISURATO (partita vera, seme 593 hl 7, «Filtrante» sbagliato): questo blocco portava via chi raccoglie
+             su una retta fissa verso la nostra porta, a 5 u/s, scavalcando il raccoglitore 1263 che gira intorno all'eroe: gli passava dentro, 0,2 u fra i corpi, col pallone. Se il raccoglitore c'e', guida solo lui. */
+          _P93.hlType==='pass'&&_bF93&&_pk15&&_pk15.k===_P93.hlSitKey&&_pk15.m&&!(typeof window!=='undefined'&&window.__CPM_NO_G3674));
         if(!_uno15&&_P93.matchPhase==='hl_result'&&!_bu229b&&!ballArcActive&&(!hlPostArcType||(_bF93&&hlPostArcType==='deflect'&&hlPostArcT>0.25))&&ball&&!_P93.hlDef&&(_bS93||_bF93)&&!(typeof window!=='undefined'&&window.__CPM_NO_CONDUCI93)){
           let _c93=sr.current._con93;
           if(!_c93){const _team93=_bS93?'home':'away';let _bd=1e9,_bm=null;
