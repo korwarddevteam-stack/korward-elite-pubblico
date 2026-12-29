@@ -48695,10 +48695,13 @@ sr.current._c1272v=true;
        /* lo stacco dell'azione parte insieme al tiro armato: si aspetta il nero pieno (al massimo 0,3 s di scena); senza stacco, o a stacco gia' passato, si gira subito */
        let v5=false;if(L5&&L5.on){v5=L5.off!=null;if(!v5){let u=9;try{const e=document.querySelector('[data-cut758]'),an=e&&e.getAnimations&&e.getAnimations()[0],g=an&&an.effect&&an.effect.getTiming();if(g&&an.currentTime!=null)u=(+an.currentTime-(+g.delay||0))/(+g.duration||1);}catch(_e){}
          L5.t+=dt;L5.nero=u>=0.18&&u<=0.6;v5=L5.nero||u>0.6||L5.t>0.3;if(v5&&_W5.__CPM_F1805)_W5.__CPM_F1805.push({nero:L5.nero,u:+u.toFixed(2),t:+L5.t.toFixed(2)});}}
-       if(v5){if(!ballArcActive)L5.fine+=dt;const via=S5._on1700||L5.fine>0.35||(S5._o1800&&S5._o1800.L);L5.w=clamp(L5.w+(via?-dt/0.6:dt/0.35),0,1);
+       if(v5){if(!ballArcActive)L5.fine+=dt;const via=S5._on1700||L5.fine>0.35||(S5._o1800&&S5._o1800.L);L5.w=clamp(L5.w+(via?-dt/0.6:dt/(L5.d47||0.35)),0,1);
          const hx=hero.position.x,hz=hero.position.z,th=Math.atan2(hx-48.6,hz),R5=11,Y5=3.8;
          if(L5.off==null){L5.th=Math.atan2(camera.position.x-hx,camera.position.z-hz);L5.r=Math.hypot(camera.position.x-hx,camera.position.z-hz);const L=S5.players||[];let m=1e9;for(const o of [0.22,-0.22,0.4,-0.4,0.05,0.6,-0.6]){const a=th+o,x=hx+Math.sin(a)*R5,z=hz+Math.cos(a)*R5;const c=(_cop656(x,Y5,z,hero,L)>0?2:0)+Math.abs(o)+(Math.abs(z)>32?1:0)+(d5(L5.th-th)*o<0?0.05:0);if(c<m){m=c;L5.off=o;}}
-           if(L5.nero){L5.w=1;L5.th=th+L5.off;L5.r=R5+1.5;L5.scatto=1;}}
+           if(L5.nero){L5.w=1;L5.th=th+L5.off;L5.r=R5+1.5;L5.scatto=1;}
+           /* [giro 3747 PO-3974, rosso __CPM_NO_G3747, guardiano tiro-largo-svelto-3747] DA LONTANO CI SI VA IN PIU' TEMPO. MISURATO (55 registrazioni di partite vere): sul cross alto calciato al volo la camera era a 25-30 u e
+              senza stacco faceva tutta la strada in 0,35 s, fino a 100 u al secondo: a occhio uno scatto. Ora il tempo cresce con la strada da fare. */
+           else if(!_W5.__CPM_NO_G3747)L5.d47=clamp(Math.hypot(camera.position.x-hx-Math.sin(th+L5.off)*R5,camera.position.y-Y5,camera.position.z-hz-Math.cos(th+L5.off)*R5)/27,0.35,0.8);}
          const d=d5(th+L5.off-L5.th);L5.th+=Math.sign(d)*Math.min(Math.abs(d),dt*2.4);L5.r+=(R5-L5.r)*Math.min(1,dt*2.6);
          const w=L5.w*L5.w*(3-2*L5.w),x=clamp(hx+Math.sin(L5.th)*L5.r,-52,52),z=clamp(hz+Math.cos(L5.th)*L5.r,-33,33),mx=hx+(48.6-hx)*0.45,mz=hz*0.55;
          tPx+=(x-tPx)*w;tPz+=(z-tPz)*w;tPy+=(Y5-tPy)*w;tLx+=(mx-tLx)*w;tLz+=(mz-tLz)*w;tLy+=(1.2-tLy)*w;kp=Math.max(kp,Math.min(1,dt*12)*w);kl=Math.max(kl,Math.min(1,dt*12)*w);

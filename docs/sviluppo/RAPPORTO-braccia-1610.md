@@ -1685,3 +1685,12 @@ Misura dopo: porta intera in tutte le scene di tiro del guardiano, pallone dentr
 - **Non finiti in 280 s:** ricevente-424, inquadra-273, linee-61, fasce-364 (braccio verde a posto, rosso interrotto). **Rosso a tratti già prima:** testa-insegue-3631 (media 2,8-3,1 u contro 2,4), uguale con la correzione spenta e sulla base senza il giro.
 - **Non girati:** gate completo, partita-vera, telefono.
 - **Dopo l'unione con la 811** `avvicino-3732` segnava uno scatto a 190 u/s (gi55): dal giro 3698 lo stacco nero della festa cade dentro la finestra misurata. Lo scatto è sotto il nero (stesso fotogramma, `__CPM_CUTLIVE` acceso): il testimone ora porta lo stacco e il controllo non conta quei fotogrammi (verde 38-46 u/s, rosso 74-87; soglie invariate).
+
+## Giro 3747 · PO-3974 — Cross alto calciato al volo: la camera non scatta più
+
+- **Difetto.** Su «Il cross di … arriva alto in area!» la camera parte da 25-30 u e, quando l'azione comincia senza stacco nero, arrivava dietro l'eroe in 0,35 s: fino a 100 u al secondo, a occhio uno scatto. In 55 registrazioni di partite vere i cinque movimenti più veloci erano tutti su questa scena.
+- **Correzione** (src/12, blocco del giro 1805; rosso `__CPM_NO_G3747`). Il tempo del passaggio cresce con la strada da fare, da 0,35 a 0,8 s. Da vicino e con lo stacco nero non cambia niente.
+- **Misure** (passo massimo fra due fotogrammi, in u ogni 1/30 di s): seme 444 da 3,1 a 1,8; seme 433 da 2,4 a 1,6. Eroe sempre nel quadro; la camera è al suo posto al momento del calcio. **Resta:** seme 433 hl 6 a 2,1, movimento di un'altra regola (dopo il gol).
+- **Guardiano** `npm run tiro-largo-svelto-3747` (due partite vere, verde e rosso, circa 1 min e mezzo).
+- **Controlli vecchi riparati** (il braccio rosso non trovava più il caso; il verde era a posto): `tiro-largo-1805` (gi5 sostituita da gi64, rosso già sulla base), `arrivo-tiro-1809` (aggiunta gi16, rosso uguale con la correzione spenta), `tiro-perso-3122` (il criterio del rosso è CAMBIATO: due scene su tre sotto 0,3 e nessuna sopra 0,7, perché il lato del giro cambia con l'ora di partenza; il criterio del verde è lo stesso).
+- **Non girati:** gate completo, partita-vera, telefono. Rosso già noto: quadro-tiro-1804.
