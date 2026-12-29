@@ -12712,14 +12712,14 @@ function golDecisivo882(ev,io,lo){try{const n=(ev||[]).filter(e=>e&&(e.type==="p
   return {eroe:e.type==="player_goal",nome,min:e.min|0,quanti:n.length,coerente:n.length===(io|0)};}catch(_e){return null;}}
 /* [giro 982 · PO-1188] rigM = chi ha segnato l'ultimo rigore della serie vinta ({hero,name}): la festa lo nomina (l'eroe se e' lui). Rosso __CPM_NO_G982. */
 const _g982=()=>{try{return !(typeof window!=='undefined'&&window.__CPM_NO_G982);}catch(_e){return true;}};
-function datiFesta882(player,rosa,d,ev,misterNome,season,week,avv,rigM){const io=String((player&&player.name)||"");const g=(d.rig?((rigM&&_g982()&&(rigM.hero||rigM.name))?{eroe:!!rigM.hero,nome:rigM.hero?null:String(rigM.name),min:0}:null):golDecisivo882(ev,d.io,d.lo))||{eroe:false,nome:null,min:0};/* ai rigori non c'è un gol decisivo di partita */
+function datiFesta882(player,rosa,d,ev,misterNome,season,week,avv,rigM,scena0/* giro 3607: la festa gia' scelta per questa partita */){const io=String((player&&player.name)||"");const g=(d.rig?((rigM&&_g982()&&(rigM.hero||rigM.name))?{eroe:!!rigM.hero,nome:rigM.hero?null:String(rigM.name),min:0}:null):golDecisivo882(ev,d.io,d.lo))||{eroe:false,nome:null,min:0};/* ai rigori non c'è un gol decisivo di partita */
   const R=(rosa||[]).filter(x=>x&&x.name&&x.name!==io);const low=s=>String(s||"").toLowerCase().trim();
   let marc=null;if(!g.eroe&&g.nome){const k=low(g.nome);marc=R.find(x=>low(x.name)===k)||R.find(x=>low(x.name).endsWith(" "+k))||null;}
   const marcEroe=!!g.eroe;/* un compagno che la rosa non riconosce (la cronaca dice «un compagno»): il secchio va a un compagno senza nome, mai a te */
   const h=Math.abs(hashStr(io+"|882|"+(season||1)+"|"+(week||1)+"|"+d.io+"-"+d.lo));
   let et=d.tipo==="coppa"?(d.derby?d.coppa+" · "+d.derby:d.coppa):d.derby;if(d.rig&&et)et+=" · ai rigori";
   return {io:d.io,lo:d.lo,rig:!!d.rig,tipo:d.tipo,etichetta:et||"Vittoria",marcEroe,marcNome:marcEroe?io:(marc?marc.name:(d.rig&&g.nome?g.nome:null)),marcNum:marcEroe?null:(marc&&marc.num!=null?marc.num:null),marcInRosa:marcEroe||!!marc,
-    minuto:g.min||null,misterNome:misterNome||"Il mister",risata:RISATE882[h%RISATE882.length],avv:avv||"",seme:h,scena:scenaVaria('festa',SCENE_FESTA,h)};}/* [Voce nuova · scene che cambiano] */
+    minuto:g.min||null,misterNome:misterNome||"Il mister",risata:RISATE882[h%RISATE882.length],avv:avv||"",seme:h,scena:scena0||scenaVaria('festa',SCENE_FESTA,h)};}/* [Voce nuova · scene che cambiano] */
 function vocefesta882(p,f){const chi=f.marcEroe?"a te":f.marcNome?"a "+f.marcNome:"al marcatore";
   return {season:(p&&p.season)||1,week:(p&&p.week)||1,type:"festa882",e:"🎉",headline:"Festa nello spogliatoio",
     body:f.rig?`${f.etichetta}: dopo il ${f.io}-${f.lo} si passa dai rigori${f.avv?" contro "+f.avv:""}. ${(VOCE_FESTA[f.scena]||VOCE_FESTA.gavettone)(f.marcEroe?"a te":f.marcNome?"a "+f.marcNome:"al gruppo")}${f.marcEroe||f.marcNome?" per l'ultimo rigore":""}, e ${f.misterNome} rideva.`:`${f.etichetta}: vittoria ${f.io}-${f.lo}${f.avv?" contro "+f.avv:""}. ${(VOCE_FESTA[f.scena]||VOCE_FESTA.gavettone)(chi)} per il gol decisivo${f.minuto?" al "+f.minuto+"'":""}, e ${f.misterNome} rideva.`,...(f.foto?{foto:f.foto}:{})};}
