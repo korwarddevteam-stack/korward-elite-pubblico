@@ -23,7 +23,7 @@ async function braccio(rosso) {
     await page.waitForFunction(() => typeof window.__CPM_APRI1020 === 'function', null, { timeout: 90000 });
     o.cens = await page.evaluate(() => { const L = CLUBS.filter(c => c && c.lg && c.lg !== 'Nazionale'), cnt = {}, fondi = {}, per = {};
       for (const c of L) { const f = facciata1315(c), s = stadiumConfigFor(c); cnt[f.stile] = (cnt[f.stile] || 0) + 1; if (f.fondo) fondi[f.fondo] = (fondi[f.fondo] || 0) + 1;
-        const tipo = s.kind === 'ferro' ? 'ferro' : s.kind === 'collina' ? 'collina' : (!s.kind && s.template === 'storico_it') ? 'rampe' : null; if (tipo && !per[tipo]) per[tipo] = c.id; }
+        const tipo = (s.kind === 'collina' || s.fac3528 === 'collina') ? 'collina' : s.kind === 'ferro' ? 'ferro' : (!s.kind && s.template === 'storico_it') ? 'rampe' : null; if (tipo && !per[tipo]) per[tipo] = c.id; }
       return { n: L.length, cnt, fondi, per }; });
     for (const tipo of KINDS) { const id = o.cens.per[tipo]; if (!id) { o.banco.push({ tipo, manca: 1 }); continue; }
       await page.evaluate(([id, club]) => { const opp = CLUBS.find(c => c.id === id); window.__CPM_G1020 = null; window.__CPM_PULL1180 = null; window.__CPM_FERMA1020 = 3;

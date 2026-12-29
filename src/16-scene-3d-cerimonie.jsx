@@ -14223,6 +14223,8 @@ function facciata1315(opp){let c=null;try{c=(opp&&typeof stadiumConfigFor==='fun
      rampe (le torri con le rampe a spirale). Rosso window.__CPM_NO_G1400 = come prima. */
   const g14=_g1400();
   if(g14){if(k==="ferro")stile="ferro";else if(k==="collina")stile="collina";else if(!k&&tp==="storico_it")stile="rampe";}
+  /* [giro 3528] stadio vero: la facciata viene da misura, sagoma e materiali della sua riga (src/10); la modernita' a sorte metteva la stessa a mezzo campionato */
+  if(g14&&c&&c.vero){const t=c.tinta1239|0;stile=c.fac3528||(k==="vela"?"vetro":k==="mattoni"||k==="arena"||k==="ferro"?k:cap<9000?"borgo":tp==="storico_it"?"rampe":t===4?"ferro":t===2?"catino":t===0?"mattoni":t===3?(tw==="tetto"?"arena":"mattoni"):c.roof==="full"?"vetro":"catino");}
   const h=stile==="collina"?Math.max(11,Math.min(15,8+cap/6000)):stile==="borgo"?11:Math.max(13,Math.min(26,9+cap/5500)),r=Math.max(52,Math.min(76,48+cap/3000));
   const torri=stile==="arena"?"tetto":stile==="borgo"?"traliccio":(tw==="tetto"&&stile!=="vetro")?"perimetrali":tw==="tetto"?"tetto":tw;
   const out={stile,h:+h.toFixed(1),r:+r.toFixed(1),torri,cap,tpl:tp,kind:k||null};
