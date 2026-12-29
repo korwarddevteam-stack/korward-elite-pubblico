@@ -246,19 +246,57 @@ const CASA3772={
   affari:[
     {id:"af-porte",chi:1,rit:700,sel:'[data-cpm="porte2794"]',t:"Il tuo contratto e il procuratore, cioè chi tratta con i club al posto tuo."},
     {id:"af-chiuso",chi:0,sel:'[data-cpm="chiuso2796"]',t:"Offerte, soldi e proprietà si aprono col primo contratto da professionista. È il tuo primo traguardo!"}]};
+/* [giro 3781 · PO-4008, Antonio 29/12 «È importante che il giocatore la prima volta che accede ad una schermata abbia una guida che poi può saltare»] LA GUIDA AL PRIMO INGRESSO IN OGNI
+   SCHERMATA dietro le quattro schede: una o due battute, vere per quello che la pagina mostra anche quando e' vuota. Chiave = scheda e pagina (qui3781); «a.s» vale per tutto lo staff.
+   Una pagina nuova di VISTE2810/2795/2796 aggiunge qui la sua battuta (lo pretende il guardiano guida-schermate-3781). Rosso __CPM_NO_G3781. */
+const _T3781='[data-cpm="testa2794"]',_d3781=k=>'.cpm-scroll [data-cpm="'+k+'"]',_p3781=k=>'.cpm-scroll [data-porta="'+k+'"]';
+const SCHERMATE3781=(()=>{const u=(t,chi,sel)=>[[t,chi,sel]],G={
+  "p.attributi":[["I tuoi attributi. Quelli in oro con la freccia sono i due in cui cresci di più allenandoti.",0,_d3781("attributi2810")+" > div:nth-child(2)"],["Da professionista puoi avere un personal trainer: scegli tu cosa migliorare.",1,_p3781("piano2810")]],
+  "p.ruolo":u("Qui leggi a che gradino sei in squadra e cosa ti manca per salire.",1),
+  "p.storia":[["La tua bacheca: i trofei e i premi che vinci finiscono qui.",0,_d3781("bacheca2810")],["Il resto è la tua carriera scritta: stagioni, imprese, persone e tifosi.",1,_d3781("porte2794")]],
+  "p.trofei":u("Tutti i trofei e i premi che hai vinto.",0),"p.stagioni":u("Ogni stagione che finisci lascia qui la sua riga, con gol, assist e presenze.",0),
+  "p.record":u("I tuoi numeri migliori, da battere.",0),"p.imprese":u("I traguardi della carriera. Quelli in verde li hai già raggiunti.",1),
+  "p.ricordi":u("Le cartoline e le pagine di diario di quello che ti succede.",0),"p.persone":u("Chi ti sta intorno: qui vedi com'è il rapporto coi giornalisti, e più avanti con chi incontri.",1),
+  "p.cuore":u("La squadra per cui tifi da bambino. Se è un'altra, cambiala da qui: il tuo procuratore lo terrà a mente.",1),
+  "p.tifosi":u("I tuoi seguaci. Gli sponsor li guardano: più ne hai, più valgono le loro offerte.",1),"p.ritiro":u("Da qui annunci la tua ultima stagione. Decidi tu quando.",0),
+  nazionale:u("La tua Nazionale: chi la allena, i prossimi tornei e cosa serve per essere chiamato.",0),
+  calendar:u("In cima c'è la partita di questa settimana. Sotto, le prossime; quando le giochi, qui trovi i risultati.",0,_d3781("ora2795")),
+  standings:u("La classifica completa. Se vuoi vedere gli altri campionati, scegli la lega in alto.",0),
+  "c.club":[["Il tuo club. Il prestigio, su 100, dice quanto è forte e conosciuto.",0,_d3781("club2795-testa")],["Tocca «Mister» per sapere cosa pensa di te, «Stadio» per vedere dove giochi.",1,_d3781("porte2794")]],
+  "c.rosa":[["Il tuo posto di oggi: qui leggi se parti titolare, in rotazione o dalla panchina.",0,_d3781("posto2795")],["Chi tira rigori e punizioni, e chi è il capitano. Tocca per vedere a che punto sei tu.",1,_p3781("gerarchie")]],
+  "c.gerarchie":u("Chi viene prima di te per i rigori e le punizioni. Si sale con il tiro, i voti e la fiducia del mister.",1),
+  "c.spogliatoio":u("Il legame coi compagni. Sotto ogni nome c'è il prossimo traguardo e cosa ci guadagni.",1),"c.tutti":u("Tutti i compagni, ruolo per ruolo. L'ultimo numero è quanto valgono; tu sei quello con la stella.",0),
+  "c.mister":u("Chi ti allena e come gioca. La barra è la sua fiducia in te: più sale, più giochi.",1),"c.presidente":u("Cosa ha in mente il club e com'è il rapporto col presidente. Le promesse mantenute lo fanno crescere.",1),
+  "c.stadio":u("Lo stadio di casa, e quanta gente ci sta.",0),"c.bacheca":u("I trofei del club.",0),"c.stagioni":u("Com'è finita ogni stagione del club, anno per anno.",0),
+  "a.contr":[["In cima c'è scritto cosa fare col contratto, anche quando non c'è niente da fare.",1,_d3781("decidi2796")],["Il tuo stipendio a confronto con quello che prenderesti altrove. Appena sotto, quando scade.",0,_d3781("altrove2798"),p=>(p.proStatus||"u18")==="pro"]],
+  "a.merc":u("Qui leggi se il mercato è aperto e se un club ti vuole.",1,_d3781("decidi2796")),"a.cessione":u("Se vuoi cambiare squadra, chiedilo da qui. Attento: la fiducia del mister scende.",1),
+  "a.proc":[["Il procuratore tratta con i club al posto tuo e si tiene una parte dello stipendio.",1,_T3781],["Ogni settimana puoi dargli un compito. Quello con la stella te lo consiglia lui.",0,_d3781("agente198-compito"),p=>(p.proStatus||"u18")==="pro"&&!!p.hasAgent&&!p.agentTask]],
+  "a.chiedi":u("Digli cosa vorresti: si muoverà per quello.",0),"a.piano":u("Quanto vuole farti valere entro fine stagione, e cosa pensa di te. Da qui puoi anche cambiarlo.",1),
+  "a.conto":u("Quanti soldi hai, quanto entra e quanto esce ogni settimana.",1),"a.investi":u("Qui metti al lavoro una parte dei tuoi soldi.",1),
+  "a.staff":u("Persone che paghi tu, ogni settimana, per rendere di più. Lavorano solo se le attivi.",1),"a.s":u("«Attiva» lo mette al lavoro per te. Il costo esce ogni settimana, finché non lo fermi.",0),
+  "a.prop":u("Quello che possiedi. Ogni acquisto cambia come ti vedono i tifosi, il mister e la stampa.",0),"a.accademia":u("Un vivaio col tuo nome. Serve un bel conto in banca.",1),
+  "a.compra":u("Sotto ogni acquisto leggi quanto costa e cosa cambia per te, nel bene e nel male.",1),"a.voci":u("Cosa si dice in giro di te e di quello che compri.",0),
+  "a.coppe":[["Qui leggi a che punto sei con le coppe.",0,_d3781("decidi2796")],["Per sapere come ci si arriva, turno per turno, apri questo.",1,_p3781("guida")]],
+  "a.nazionale":u("La Coppa Nazionale: chi perde esce.",0),"a.europa":u("Il tuo cammino in Europa.",0),"a.partite":u("Le tue partite in Europa, coi risultati.",0),"a.marcatori":u("Chi segna di più in Europa.",0),
+  "a.torneo":u("Il torneo che giochi con la Nazionale.",0),"a.guida":u("Come funziona ogni coppa: chi ci va, quando si gioca, quanti turni.",1),"a.storico":u("Chi ha vinto le coppe, anno per anno.",0)};
+  const o={};for(const k in G)o[k]=G[k].map(([t,chi,sel,se],i)=>({id:k+"."+i,chi,t,rit:i?250:700,sel:sel||_T3781,se}));return o;})();
+/* dove si trova il giocatore, col nome che usa la guida */
+const qui3781=(tab,pro,clu,aff)=>!_g3781()?tab:tab==="profile"?"p."+(pro||"storia"):tab==="club"?"c."+(clu||"club"):["agente","ufficio","coppe"].includes(tab)?"a."+(/^s-/.test(aff)?"s":aff):tab;
 const arrivo3772=p=>p.tutorialDone===true||!_g3772()?p.casa3772:{};/* solo chi arriva adesso nel suo primo club */
-const casaViva3772=p=>{const c=p&&p.casa3772;return _g3772()&&!!c&&typeof c==="object"&&!c.basta&&(!!c.riv||((p.season||1)===1&&(p.week||1)<=8));};
+const casaViva3772=p=>{const c=p&&p.casa3772;return _g3772()&&!!c&&typeof c==="object"&&!c.basta&&(_g3781()/* si apre quando ci entri, anche se succede alla terza stagione */||!!c.riv||((p.season||1)===1&&(p.week||1)<=8));};
 function useCasa3772(player,setPlayer,tab,libera,onFine){
   const [bene,setBene]=React.useState(null);React.useEffect(()=>{if(!bene)return;const t=setTimeout(()=>setBene(null),1800);return()=>clearTimeout(t);},[bene]);
-  const viva=casaViva3772(player),L=(CASA3772[tab]||[]).filter(x=>!x.se||x.se(player)),i=viva?(player.casa3772[tab]|0):0,l=viva&&libera?L[i]:null;
+  const viva=casaViva3772(player),L=(CASA3772[tab]||(_g3781()&&SCHERMATE3781[tab])||[]).filter(x=>!x.se||x.se(player)),i=viva?(player.casa3772[tab]|0):0,l=viva&&libera?L[i]:null;
   const torna=()=>{const s=document.querySelector('.cpm-scroll');if(s)s.scrollTo({top:0,behavior:"smooth"});};
   const vai=()=>{setPlayer(p=>({...p,casa3772:{...(p.casa3772||{}),[tab]:i+1}}));if(i+1>=L.length)torna();if(l.id==="saluto"){setBene("Buona carriera!");onFine();}};
+  const pagina=()=>{setPlayer(p=>({...p,casa3772:{...(p.casa3772||{}),[tab]:99}}));torna();if(tab==="dashboard")onFine();};/* [giro 3781] solo questa schermata: le altre si presentano quando ci entri */
   const basta=()=>{setPlayer(p=>({...p,casa3772:{basta:1}}));torna();setBene("Guida saltata. La ritrovi nelle Opzioni.");onFine();};
-  return {k:l?l.id:null,nodo:<>{l&&<Guida2655 key={"casa"+l.id} l={{...l,casa:1,porta:true,attende:true,testo:()=>l.t}} n={i+1} tot={L.length} dati={{}} onMostrata={()=>{}} onAssente={vai} onAvanti={vai} onSalta={basta}/>}
+  return {k:l?l.id:null,nodo:<>{l&&<Guida2655 key={"casa"+l.id} l={{...l,casa:1,porta:true,attende:true,testo:()=>l.t}} n={i+1} tot={L.length} dati={{}} onMostrata={()=>{}} onAssente={vai} onAvanti={vai} onSalta={basta} onPagina={pagina}/>}
     {bene&&<div data-cpm="bene3772" role="status" style={{position:"fixed",top:"calc(14px + env(safe-area-inset-top,0px))",left:0,right:0,zIndex:99991,display:"flex",justifyContent:"center",pointerEvents:"none",padding:"0 16px"}}>
       <div style={{background:TINTE.testo,color:TINTE.bg,fontSize:FS.bodyLg,fontWeight:FW.black,borderRadius:RAD.pill,padding:"9px 18px",boxShadow:TH.shadow,textAlign:"center"}}>{bene}</div></div>}</>};
 }
-const Guida2655=({l,n,tot,dati,onMostrata,onAssente,onAvanti,onSalta})=>{
+const _tasto3781=(k,t,f,st,pieno)=><button type="button" data-g2655={k} className="cpm-focus" onClick={f} style={{minHeight:48,padding:"6px 10px",borderRadius:RAD.sm,border:pieno?"none":"1px solid "+TH.cardBorder,background:pieno?TINTE.testo:"transparent",color:pieno?TINTE.bg:TH.text,fontFamily:"inherit",fontSize:pieno?FS.bodyLg:FS.body,fontWeight:pieno?FW.black:FW.bold,lineHeight:1.2,cursor:"pointer",...st}}>{t}</button>;
+const Guida2655=({l,n,tot,dati,onMostrata,onAssente,onAvanti,onSalta,onPagina})=>{const g81=_g3781()&&_g3000(3018),[chiede,setChiede]=React.useState(false),rChiede=React.useRef(false);rChiede.current=chiede;
   const radice=React.useRef(null),nuvola=React.useRef(null),t0=React.useRef(Date.now()),mostrata=React.useRef(false),portata=React.useRef(false),manca=React.useRef(0),alza=React.useRef(0),torna=React.useRef(null);
   const [b,setB]=React.useState(null);const [scossa,setScossa]=React.useState(0);const testo=React.useRef(null);
   React.useEffect(()=>{let vivo=true;
@@ -292,7 +330,7 @@ const Guida2655=({l,n,tot,dati,onMostrata,onAssente,onAvanti,onSalta})=>{
     giro();const iv=setInterval(giro,120);window.addEventListener("resize",giro);
     return()=>{vivo=false;clearInterval(iv);window.removeEventListener("resize",giro);if(torna.current)torna.current[0].scrollTo({top:torna.current[1],behavior:"smooth"});};},[]);// eslint-disable-line
   /* tastiera: mentre si legge i tasti non devono arrivare alla scena sotto */
-  React.useEffect(()=>{if(!b||l.fai)return;const f=e=>{if(e.key==="Tab")return;e.stopImmediatePropagation();if(e.key==="Enter"||e.key===" "){e.preventDefault();if(!e.repeat)onAvanti();}};
+  React.useEffect(()=>{if(!b||l.fai)return;const f=e=>{if(e.key==="Tab")return;e.stopImmediatePropagation();if(e.key==="Enter"||e.key===" "){e.preventDefault();if(!e.repeat){if(rChiede.current)setChiede(false);else onAvanti();}}};
     window.addEventListener("keydown",f,true);return()=>window.removeEventListener("keydown",f,true);},[!!b]);// eslint-disable-line
   const ombra=st=><div data-g2655="ombra" onClick={()=>setScossa(x=>x+1)} style={{position:"absolute",background:"rgba(4,7,16,0.72)",pointerEvents:"auto",...st}}/>;
   return <div ref={radice} data-cpm="guida2655" data-lezione={l.id} data-pausa417ok="" style={{position:"fixed",inset:0,zIndex:99990,pointerEvents:"none"}}>{b&&<>
@@ -300,12 +338,20 @@ const Guida2655=({l,n,tot,dati,onMostrata,onAssente,onAvanti,onSalta})=>{
     {ombra({left:0,right:0,top:0,height:b.y1})}{ombra({left:0,right:0,top:b.y2,bottom:0})}{ombra({left:0,width:b.x1,top:b.y1,height:b.y2-b.y1})}{ombra({left:b.x2,right:0,top:b.y1,height:b.y2-b.y1})}
     {!l.fai&&<div onClick={()=>setScossa(x=>x+1)} style={{position:"absolute",left:b.x1,top:b.y1,width:b.x2-b.x1,height:b.y2-b.y1,pointerEvents:"auto"}}/>}
     <div data-g2655="anello" style={{position:"absolute",left:b.ax,top:b.ay,width:b.aw,height:b.ah,boxSizing:"border-box",border:"2px solid "+TINTE.oro,borderRadius:RAD.md,pointerEvents:"none",animation:"cpmAnello2655 1.6s ease-in-out infinite"}}/>
-    <div ref={nuvola} key={"n"+scossa} data-g2655="nuvola" role="dialog" aria-label={"Guida, passo "+n+" di "+tot} style={{position:"absolute",left:16,right:16,top:b.y,margin:"0 auto",...(b.lx!=null?{left:b.lx,right:"auto",margin:0,width:400}:{}),maxWidth:400,boxSizing:"border-box",pointerEvents:"auto",background:TH.card,color:TH.text,border:"1px solid "+TH.cardBorder,borderRadius:RAD.lg,boxShadow:TH.shadow,padding:l.id==="saluto"?"14px 16px 14px":"14px 16px 8px",animation:scossa?"cpmScossa2655 .22s ease-in-out 2":undefined}}>
-      {_g3000(3018)?<div style={{display:"flex",gap:10,alignItems:"flex-start"}}>{l.id==="saluto"?<span style={{display:"flex",flexDirection:"column",gap:4}}><Tondo3018 chi={0} d={46}/><Tondo3018 chi={1} d={46}/></span>:<Tondo3018 chi={l.casa?l.chi:_CHI3018[l.id]||0} d={46}/>}<div style={{flex:1,minWidth:0}}>{l.id==="saluto"?<div style={{fontSize:FS.small,fontWeight:FW.bold,color:TINTE.oro,lineHeight:1.3}}>{_coppia3018().map(x=>x.split(" ")[0]).join(" e ")}</div>:<Nome3018 chi={l.casa?l.chi:_CHI3018[l.id]||0}/>}<div data-g2655="testo" aria-live="polite" style={{fontSize:FS.subhead,fontWeight:FW.bold,lineHeight:1.3,whiteSpace:"pre-line"}}>{testo.current}</div></div></div>
+    <div ref={nuvola} key={"n"+scossa} data-g2655="nuvola" role="dialog" aria-label={"Guida, passo "+n+" di "+tot} style={{position:"absolute",left:16,right:16,top:b.y,margin:"0 auto",...(b.lx!=null?{left:b.lx,right:"auto",margin:0,width:400}:{}),maxWidth:400,boxSizing:"border-box",pointerEvents:"auto",background:TH.card,color:TH.text,border:"1px solid "+TH.cardBorder,borderRadius:RAD.lg,boxShadow:TH.shadow,padding:g81?0:l.id==="saluto"?"14px 16px 14px":"14px 16px 8px",animation:scossa?"cpmScossa2655 .22s ease-in-out 2":undefined}}>
+      {g81?<><Testata3781 chi={l.casa?l.chi:_CHI3018[l.id]||0} duo={l.id==="saluto"} n={n} tot={tot} h={window.innerHeight<700?60:74}/>
+        {/* [giro 3781 · PO-4008, Antonio 29/12 «Chiedi conferma prima di saltare però, perché poi non gli compare più»] */}
+        <div style={{padding:"12px 14px 12px"}}>{chiede?<div data-g2655="conferma"><div data-g2655="testo" aria-live="polite" style={{fontSize:FS.subhead,fontWeight:FW.bold,lineHeight:1.3}}>{l.casa?"Vuoi saltare la guida?":"Vuoi saltare la guida della partita?"}</div>
+            <div style={{marginTop:4,fontSize:FS.body,lineHeight:1.35,color:TH.muted}}>{l.casa?"Se la salti tutta non compare più da sola: la ritrovi nelle Opzioni.":"Non compare più da sola: la ritrovi quando metti in pausa."}</div>
+            {_tasto3781("resta","Continua la guida",()=>setChiede(false),{width:"100%",marginTop:SP.md},1)}
+            <div style={{display:"flex",gap:SP.sm,marginTop:SP.sm}}>{l.casa&&onPagina&&_tasto3781("salta-pagina","Salta questa schermata",onPagina,{flex:"1 1 0"})}{_tasto3781("salta-tutto",l.casa?"Salta tutta la guida":"Sì, salta",onSalta,{flex:"1 1 0"})}</div></div>
+          :<><div data-g2655="testo" aria-live="polite" style={{fontSize:FS.subhead,fontWeight:FW.bold,lineHeight:1.3,whiteSpace:"pre-line"}}>{testo.current}</div>
+            <div style={{display:"flex",gap:SP.sm,marginTop:SP.md,justifyContent:"flex-end"}}>{l.id!=="saluto"&&_tasto3781("salta","Salta",()=>setChiede(true),{flex:l.fai?"0 0 auto":"0 0 30%"})}{!l.fai&&_tasto3781("capito",l.id==="saluto"?"Grazie, vado":"Ho capito",onAvanti,{flex:"1 1 0"},1)}</div></>}</div></>
+      :<>{_g3000(3018)?<div style={{display:"flex",gap:10,alignItems:"flex-start"}}>{l.id==="saluto"?<span style={{display:"flex",flexDirection:"column",gap:4}}><Tondo3018 chi={0} d={46}/><Tondo3018 chi={1} d={46}/></span>:<Tondo3018 chi={l.casa?l.chi:_CHI3018[l.id]||0} d={46}/>}<div style={{flex:1,minWidth:0}}>{l.id==="saluto"?<div style={{fontSize:FS.small,fontWeight:FW.bold,color:TINTE.oro,lineHeight:1.3}}>{_coppia3018().map(x=>x.split(" ")[0]).join(" e ")}</div>:<Nome3018 chi={l.casa?l.chi:_CHI3018[l.id]||0}/>}<div data-g2655="testo" aria-live="polite" style={{fontSize:FS.subhead,fontWeight:FW.bold,lineHeight:1.3,whiteSpace:"pre-line"}}>{testo.current}</div></div></div>
       :<div data-g2655="testo" aria-live="polite" style={{fontSize:FS.subhead,fontWeight:FW.bold,lineHeight:1.35}}>{testo.current}</div>}
       {!l.fai&&<button type="button" data-g2655="capito" className="cpm-focus" onClick={onAvanti} style={{display:"block",width:"100%",minHeight:48,marginTop:SP.md,border:"none",borderRadius:RAD.sm,background:TINTE.testo,color:TINTE.bg,fontFamily:"inherit",fontSize:FS.bodyLg,fontWeight:FW.black,cursor:"pointer"}}>{l.id==="saluto"?"Grazie, vado":"Ho capito"}</button>}
       <div style={{display:l.id==="saluto"?"none":"flex",alignItems:"center",justifyContent:"space-between",marginTop:4,color:TH.muted,fontSize:FS.small}}><span data-g2655="conto">{n} di {tot}</span>
-        <button type="button" data-g2655="salta" className="cpm-focus" onClick={onSalta} style={{minHeight:44,padding:"0 4px",background:"none",border:"none",color:TH.muted,fontFamily:"inherit",fontSize:FS.small,fontWeight:FW.bold,cursor:"pointer"}}>Salta la guida</button></div>
+        <button type="button" data-g2655="salta" className="cpm-focus" onClick={onSalta} style={{minHeight:44,padding:"0 4px",background:"none",border:"none",color:TH.muted,fontFamily:"inherit",fontSize:FS.small,fontWeight:FW.bold,cursor:"pointer"}}>Salta la guida</button></div></>}
     </div></>}</div>;
 };
 /* [giro 531 · PO-728, foto PO 01/12 «evita Scroll»] LE FINESTRE-DIALOGO STANNO IN UNA SCHERMATA. Nel confronto col procuratore (e nel

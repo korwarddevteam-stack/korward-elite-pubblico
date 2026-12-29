@@ -18,7 +18,7 @@ C=np.clip((A-(1-a[...,None])*B)/np.maximum(a[...,None],.12),0,255)
 # capelli al bordo: mai piu' chiari del castano dei ricci
 bordo=(1-np.maximum(viso,sp))[...,None];lc=C.mean(2,keepdims=True);C=C*(1-bordo)+bordo*np.where(lc>58,C*58/np.maximum(lc,1),C)
 # camicia grigia → blu della telecronaca (#2a3346), pieghe comprese
-s=A.max(2);sat=(s-A.min(2))/np.maximum(s,1);cam=((sat<np.where(s>88,.17,.24))&(s>34)&(Y>318)).astype(np.uint8)*255
-cam=Image.fromarray(cam).filter(ImageFilter.MedianFilter(5)).filter(ImageFilter.MaxFilter(3)).filter(ImageFilter.GaussianBlur(1.2));w=(np.asarray(cam).astype(np.float32)/255*sp)[...,None]
+s=A.max(2);sat=(s-A.min(2))/np.maximum(s,1);cam=((sat<np.where(s>88,.17,.24))&(s>34)&(Y>306)).astype(np.uint8)*255
+cam=Image.fromarray(cam).filter(ImageFilter.MedianFilter(5)).filter(ImageFilter.MaxFilter(3)).filter(ImageFilter.GaussianBlur(1.2));w=(np.asarray(cam).astype(np.float32)/255*np.maximum(sp,masc([(150,306),(372,306),(372,350),(150,350)],1)))[...,None]# anche il dentro del colletto, dietro il collo
 C=C*(1-w)+np.array([42,51,70],np.float32)*np.minimum(1.35,(s/186)**1.9)[...,None]*w
 Image.fromarray(np.dstack([C.clip(0,255),a*255]).astype(np.uint8)).save('assets/portraits/ai/voci/nadia-fracassi-ritaglio.webp',quality=88,method=6)

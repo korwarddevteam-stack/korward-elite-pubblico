@@ -557,12 +557,16 @@ const VOLTI_BIMBI1095=[35,357,920,969,871,819,174,515,153,813,390,999,782,562,63
 /* [giro 3759 · PO-3986, Antonio 29/12 «la Nadia Fracassi la fai diventare più figa»] LA VOCE CHE TI ACCOMPAGNA HA UN RITRATTO SUO, lo stesso ovunque compare: personaggio
    inventato, nato dal volto 8 del catalogo (tools/ritratti/nadia-3759.py). Il volto 8 non lo prende piu' nessun'altra giornalista. Rosso __CPM_NO_G3759. */
 const VOCE3759={chi:"nadia-fracassi",n:1001,f:"voci/nadia-fracassi.webp",da:8};
+/* [giro 3781 · PO-4008, Antonio 29/12 «Cura la grafica allo stesso modo dei due Caronte, ok ai volti»] anche Corrado Bertelli ha il ritratto suo, con la stessa cura (luce, sorriso,
+   grandezza della testa, blu della telecronaca): tools/ritratti/corrado-3781.py, dal volto 501, che nessun altro giornalista prende piu'. Rosso __CPM_NO_G3781. */
+const VOCE3781={chi:"corrado-bertelli",n:1002,f:"voci/corrado-bertelli.webp",da:501};
+const _g3781=()=>typeof window!=='undefined'&&!window.__CPM_NO_G3781;
 const ACCESO3759=true;/* Antonio 29/12 19:29 «Quello nuovo!» */
 const _g3759=()=>typeof window!=='undefined'&&!window.__CPM_NO_G3759&&(ACCESO3759||!!window.__CPM_G3759);
 function voltoId23(tipo,chiave,salto){
   const I=VOLTI23.idx;if(!I)return null;
   const sl=_slugVolto(chiave);const t=tipo||"giocatore";
-  if(t==="giornalista_f"&&sl===VOCE3759.chi&&_g3759())return VOCE3759.n;
+  if(t==="giornalista_f"&&sl===VOCE3759.chi&&_g3759())return VOCE3759.n;if(t==="giornalista"&&sl===VOCE3781.chi&&_g3781())return VOCE3781.n;
   if(t==="padre"){/* [giro 860 · PO-1087] il padre del figlio d'arte porta il volto che aveva da eroe (famiglia.padre.voltoEroe): chiave «volto-N» */
     if(typeof window!=='undefined'&&window.__CPM_NO_G860)return null;const m=/^volto-(\d+)$/.exec(sl);return m?+m[1]:null;}
   if(t==="giocatore"){const E=_eroe23();
@@ -594,7 +598,7 @@ function voltoId23(tipo,chiave,salto){
      giorno, soglia 5; gli altri volti dello stesso giro al massimo 3,0). Provato e tolto: smorzare il lucido in cottura su tutti i volti
      (6,2 -> 5,8, la striscia e' grigia, non piu' chiara della pelle). Lo staff non lo pesca piu'. Rosso window.__CPM_NO_G1099. */
   const _no1099=(typeof window!=='undefined'&&window.__CPM_NO_G1099)?null:_LUCIDI1099;
-  for(let k=0;k<pool.length;k++){const n=pool[(i+k)%pool.length].n;if(n===riservato)continue;if(n===VOCE3759.da&&t==="giornalista_f"&&_g3759())continue;if(_no1099&&t!=="giocatore"&&t!=="avversario"&&_no1099.has(n))continue;if(salti-->0)continue;return n;}
+  for(let k=0;k<pool.length;k++){const n=pool[(i+k)%pool.length].n;if(n===riservato)continue;if(n===VOCE3759.da&&t==="giornalista_f"&&_g3759())continue;if(n===VOCE3781.da&&t==="giornalista"&&_g3781())continue;if(_no1099&&t!=="giocatore"&&t!=="avversario"&&_no1099.has(n))continue;if(salti-->0)continue;return n;}
   return null;
 }
 /* [23/09 POC] UNA PERSONA, UNA FACCIA, IN OGNI SCENA. Dentro un `ScenaVolti23` ogni figurina registra il volto che mostra; se
@@ -602,7 +606,7 @@ function voltoId23(tipo,chiave,salto){
    rendering (deterministico), e fuori dalle collisioni il volto resta quello di sempre. */
 const ScenaCtx23=React.createContext(null);
 function ScenaVolti23({children}){const r=React.useRef(null);if(!r.current)r.current={chi:new Map(),perChiave:new Map()};return <ScenaCtx23.Provider value={r.current}>{children}</ScenaCtx23.Provider>;}
-function _fileVolto23(n){const I=VOLTI23.idx;if(!I||n==null)return null;if(n===VOCE3759.n)return I.base+VOCE3759.f;const r=I.g.find(x=>x.n===n)||I.s.find(x=>x.n===n);return r?I.base+r.f:null;}
+function _fileVolto23(n){const I=VOLTI23.idx;if(!I||n==null)return null;if(n===VOCE3759.n)return I.base+VOCE3759.f;if(n===VOCE3781.n)return I.base+VOCE3781.f;const r=I.g.find(x=>x.n===n)||I.s.find(x=>x.n===n);return r?I.base+r.f:null;}
 function voltoUrl(tipo,chiave,voltoId){
   try{
     const k=(tipo||"giocatore")+"/"+_slugVolto(chiave);
