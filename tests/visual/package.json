@@ -1410,6 +1410,7 @@
     "prato-2176": "node prato-2176.mjs",
     "porta-1679": "node porta-1679.mjs",
     "cielo-1673": "node cielo-1673.mjs",
+    "pannelli-provino": "node pannelli-provino.mjs && { node pannelli-provino.mjs --rosso; test $? -eq 1; }",
     "cartelloni-1674": "node cartelloni-1674.mjs",
     "folla-1312": "CPM_PROVA_ROSSO=1 node folla-1312.mjs",
     "presentazione-1313": "CPM_PROVA_ROSSO=1 node presentazione-1313.mjs",

@@ -3550,6 +3550,17 @@ function* buildStadiumG3588(scene,homeHex,awayHex,stadCfg={prestige:65,style:0})
     const t=new THREE.CanvasTexture(cv);t.wrapS=THREE.RepeatWrapping;t.wrapT=THREE.ClampToEdgeWrapping;
     return t;
   }catch(_e){return null;}})();
+  /* [stadio dei provini · Antonio 29/12 «va bene lo stadio dei provini, migliorerei solo un pò la tribuna, c'è un muro di cemento sotto i led» — rosso
+     __CPM_NO_PANNPROV] fra il prato e la fascia col nome restava nudo il basamento delle tribune, visibile negli angoli e sopra i cartelloni. Ora e' rivestito di
+     pannelli imbottiti nel colore di casa, con giunte, filetto chiaro in alto e zoccolo scuro in basso. Solo dove lo stadio lo chiede (tpl.pannelliProvino:
+     src/15 lo accende nei provini): gli altri impianti restano uguali. Una trama e un materiale per tutto lo stadio. */
+  const _pannProv=(T&&T.pannelliProvino&&!(typeof window!=='undefined'&&window.__CPM_NO_PANNPROV))?(()=>{try{
+    const cv=document.createElement("canvas");cv.width=512;cv.height=128;const x=cv.getContext("2d"),L=(c,k)=>{const q=new THREE.Color(c).lerp(new THREE.Color(0x3c3a40),0.24)/* stoffa, non smalto */.multiplyScalar(k).convertSRGBToLinear();return "rgb("+[q.r,q.g,q.b].map(v=>Math.round(v*255)).join(",")+")";};
+    for(let i=0;i<4;i++){const g=x.createLinearGradient(i*128,0,i*128+128,0);g.addColorStop(0,L(homeHex,0.72));g.addColorStop(0.14,L(homeHex,0.98));g.addColorStop(0.6,L(homeHex,i%2?0.95:1));g.addColorStop(1,L(homeHex,0.76));
+      x.fillStyle=g;x.fillRect(i*128,0,128,128);x.fillStyle=L("#14161c",1);x.fillRect(i*128,0,3,128);}
+    x.fillStyle=L("#e9e4da",1);x.fillRect(0,5,512,7);x.fillStyle=L("#1d2027",1);x.fillRect(0,112,512,16);
+    const t=new THREE.CanvasTexture(cv);t.wrapS=THREE.RepeatWrapping;t.anisotropy=4;return new THREE.MeshLambertMaterial({color:0xffffff,map:t,side:THREE.DoubleSide});}catch(_e){return null;}})():null;
+  try{if(typeof window!=='undefined')window.__CPM_PANNPROV=!!_pannProv;}catch(_e){}/* testimone di prova */
   const frontRows=[];
   const _gronde1673=[];/* [giro 1673] fili delle coperture vere: le testate a tetto stanno li' */
   const _tst2112=[];/* [giro hl2112 N] profili delle tribune per le testate */
@@ -3653,6 +3664,10 @@ function* buildStadiumG3588(scene,homeHex,awayHex,stadCfg={prestige:65,style:0})
          alla faccia del muro: occlude il cemento per profondita' REALE. La gerarchia col tifo resta perche' i
          teli ultras sono TRASPARENTI (quindi disegnati dopo ogni opaco) e appesi piu' avanti, a 0.14. */
       _bn.position.set(0,1.85,-(standD+3)/2-0.06);_bn.rotation.y=Math.PI;g.add(_bn);}}
+    if(_pannProv){/* rivestimento del muro sotto la fascia LED: un piano per tribuna, due dove si apre il tunnel; la trama va a metri (un pannello = 2 u) */
+      const _bw=standW+2,_tr=_v411?[-1,1].map(sd=>[(_bw-_v411.w)/2,sd*(_v411.w/2+(_bw-_v411.w)/4)]):[[_bw,0]];
+      _tr.forEach(([w,xc])=>{const gm=new THREE.PlaneGeometry(w,1.95),uv=gm.attributes.uv;for(let i=0;i<uv.count;i++)uv.setX(i,uv.getX(i)*Math.round(w/8));
+        const m=new THREE.Mesh(gm,_pannProv);m.position.set(xc,0.975,-(standD+3)/2-0.06);m.rotation.y=Math.PI;m.receiveShadow=true;m.name='pannelli-provino';g.add(m);});}
     // Roof: PENSILINA arretrata sopra il fondo dell'anello alto — il vecchio sbalzo in avanti, visto
     // dalla camera broadcast alta, COPRIVA l'anello inferiore (banda opaca al posto dei tifosi)
     if(cx===0){const _lv=opts.lvl!=null?opts.lvl:_lvl437,D=standD,H=standH,tre=_nt>=3,rt=tre?H*1.34+2.4:H+1.8,zb=D*(tre?0.52:_lv<=0?0.34:0.36),dp=_lv<=0?D*0.20:D*(_lv>=3?0.62:_lv>=2?0.52:0.40);
