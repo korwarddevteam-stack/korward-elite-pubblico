@@ -15,7 +15,7 @@ async function braccio(rosso) {
   const conto = await p.evaluate(() => { const f = c => window.__CPM_FIG240(chiavePres2620(c), 'dirigente').file, M = {}; for (const c of CLUBS) M[f(c)] = (M[f(c)] || 0) + 1;
     return { ritratti: Object.keys(M).length, massimo: Math.max(...Object.values(M)), club: CLUBS.length, giovani: U18_CLUBS.every(u => { const c = CLUBS.find(x => x.id === u.id); return !c || f(c) === f(u); }) }; });
   const visi = [];
-  for (const id of ['juve', 'alm']) {
+  for (const id of ['juve', 'inter']) {
     await p.evaluate(id => { window.__P2620 = null; if (!window.__F2620) { const F = window.__F2620 = window.figurina240; window.figurina240 = function (av, chiave, scena, ruolo, tipo) { const fg = F.apply(this, arguments); if (scena === 'firma' && ruolo === 'presidente') window.__P2620 = { n: chiave, f: fg && fg.file }; return fg; }; }
       const el = document.createElement('div'); el.id = 'b2620'; el.style.cssText = 'position:fixed;inset:0;z-index:9999'; document.body.appendChild(el);
       window.__r2620 = ReactDOM.createRoot(el); window.__r2620.render(React.createElement(FirmaStage1019, { club: CLUBS.find(c => c.id === id), tipo: 'trasferimento', nome: 'Marco Ferrante', avatarId: 3, heroNum: 9 })); }, id);

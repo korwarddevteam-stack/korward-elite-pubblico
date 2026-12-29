@@ -531,6 +531,16 @@ const _FETTE23={mister:[0,0.30],procuratore:[0.30,0.50],giornalista:[0.50,0.70],
 const _LUCIDI1099=new Set([587]);/* [giro 1099] volti con riflesso di studio sul contorno: fuori dallo staff (vedi voltoId23) */
 const _STAFF_M23=new Set([7,59,73,87,101,159,173,187,201,259,273,287,301,359,373,387,401,459,473,487,501,559,573,587,601,659,673,687,701,759,773,787,801,859,873,887,901,955,973,991]);
 const _STAFF_F23=new Set([8,16,44,116,130,144,216,230,316,416,430,444,516,530,544,616,630,644,716,744,816,830,844,918,936]);
+/* [Antonio 29/12/2026 «Il presidente delle squadre non deve avere sempre lo stesso volto, a volte e' un po' cicciottello, a volte e' magro slanciato, un po' come nella realta'»]
+   I PRESIDENTI. Tutti i club si dividevano CINQUE ritratti, e in 3D un corpo solo. Ora 32 ritratti loro (tools/ritratti/presidenti.py, ricavati dai nostri: nessuna persona vera), ognuno col
+   suo tipo: c cicciottello, r robusto, n normale, m magro, s slanciato. Il corpo 3D segue il ritratto (corpoPres in src/16). Dipende solo dal club: niente nel salvataggio, uguale in ogni scena e
+   stagione; dentro un campionato non si ripete. Rosso window.__CPM_NO_PRES32 */
+const _g32pres=()=>!(typeof window!=='undefined'&&window.__CPM_NO_PRES32);
+const PRES_TIPI={1001:'c',1002:'s',1003:'r',1004:'n',1005:'c',1006:'m',1007:'r',1008:'s',1009:'c',1010:'n',1011:'r',1012:'m',1013:'c',1014:'s',1015:'n',1016:'r',1017:'c',1018:'m',1019:'n',1020:'c',1021:'s',1022:'r',1023:'m',1024:'c',1025:'n',1026:'r',1027:'s',1028:'c',1029:'m',1030:'n',1031:'c',1032:'s'};
+const _PRES32={m:null};
+function voltoPres(sl){try{if(!_g32pres())return null;const N=Object.keys(PRES_TIPI).map(Number),id=String(sl).replace(/^presidente-/,'');
+  if(!_PRES32.m&&typeof CLUBS!=='undefined'){const G={},M=_PRES32.m={};for(const c of CLUBS)(G[c.lg]=G[c.lg]||[]).push(_slugVolto(c.id));for(const l in G){const us=new Set();for(const k of G[l].sort()){let i=_hash23('pres/'+k)%N.length;if(us.size<N.length)while(us.has(i))i=(i+1)%N.length;us.add(i);if(!(k in M))M[k]=N[i];}}}
+  const n=(_PRES32.m&&_PRES32.m[id])||N[_hash23('pres/'+id)%N.length];return VOLTI23.idx&&VOLTI23.idx.s.some(r=>r.n===n)?n:null;}catch(_e){return null;}}
 const _hash23=(x)=>{let h=2166136261>>>0;const t=String(x);for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}return h>>>0;};
 /* candidati per il volto dell'eroe: giovani giocatori con la carnagione e il colore di capelli dell'aspetto 3D scelto */
 function candidatiEroe23(avatarId){
@@ -558,6 +568,7 @@ function voltoId23(tipo,chiave,salto){
   if(t==="giocatore"){const E=_eroe23();
     if(/^avatar-\d+$/.test(sl)){const c=candidatiEroe23(+sl.slice(7));return c.length?c[0]:null;}
     if(/^eroe(-|$)/.test(sl)||(E&&E.nome&&sl===_slugVolto(E.nome)))return voltoEroeId23();}
+  if(t==="dirigente"&&/^presidente-/.test(sl)){const n=voltoPres(sl);if(n!=null)return n;}
   const riservato=voltoEroeId23();
   let pool;
   /* [giro 1095 · PO-1325, Antonio 20/12 «Le scene con i bambini devono essere credibili!»] i BAMBINI pescano solo fra i volti di 18-19
