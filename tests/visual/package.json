@@ -2897,6 +2897,7 @@
     "dribbling-perso-3603": "node dribbling-perso-3603.mjs",
     "recupero-pallone-3640": "node recupero-pallone-3640.mjs",
     "rigore-senza-assist-3641": "node rigore-senza-assist-3641.mjs",
+    "un-nero-3642": "node un-nero-3642.mjs",
     "autografi-1877": "node autografi-1877.mjs",
     "sfarfallio-1974": "node sfarfallio-1974.mjs",
     "barra-1985": "node barra-1985.mjs && FL=__CPM_NO_G1985 node barra-1985.mjs",
