@@ -12,7 +12,7 @@ Il giro 3575 aveva messo a pezzi le scene dello staff con un ambiente loro (`AMB
 ## Misure
 | | prima | dopo |
 |---|---|---|
-| `dist-web`, x4, robot: fermo piu' lungo nella preparazione/apertura della sala (una corsa per parte) | 5762 ms | 1134 ms |
+| `dist-web`, x4, livello 3, ordine alternato (dopo, prima, prima, dopo): fermo piu' lungo della pagina | 5532 / 5094 ms | 1428 / 1033 ms |
 | banco, x2, livello 3 (quattro corpi): lavoro in un colpo | 2558-2894 ms | 504-566 ms |
 | banco, x2, livello 1 (due corpi) | 1973-2174 ms | 466-586 ms |
 
@@ -21,5 +21,8 @@ Tempo totale per avere la sala pronta: invariato (25-26 s sul banco, bracci alte
 ## Guardiano
 `npm run prep-3740 [-- 1|2|3]`, verde e rosso nella stessa corsa: P il pezzo piu' lungo sta entro meta' del braccio rosso; S trame dei vestiti uguali punto per punto e posa entro 0,015 (le due letture piu' vicine su 12: lo staff respira). Capelli esclusi: arrivano dopo, col volto.
 
+## Correzione
+Il messaggio del commit f8e3afa27 dice «5762 -> 1134 ms»: il 1134 NON e' di questa sala. Nella corsa del robot dopo la correzione la sala non si e' aperta e quel fermo era dell'infermeria. Vale la tabella qui sopra, misurata aprendo la stessa sala nei due bracci.
+
 ## Restano
-Pezzi da ~1,1 s a x4 nella stessa sala: rifinitura delle mani (`_maniSu1884`, `_gambale2012`) e primo fotogramma (`_maniFisio2607` 0,6 s, `_posaA3358` 0,3 s); `_maniche2014` si paga una volta sola (3639).
+In questa sala un pezzo da 1,0-1,4 s a x4 (quale passo sia non e' stato cercato). Nell'infermeria, stessa corsa del robot: 1125 ms (`_maniSu1884`, `_gambale2012`) e 1134 ms al primo fotogramma (`_maniFisio2607` 0,6 s, `_posaA3358` 0,3 s).
