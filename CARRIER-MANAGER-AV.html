@@ -104140,7 +104140,7 @@ const getThisWeekMatchday=()=>{
   useEffect(()=>{if(typeof scaldaParata2716!=='function')return;const D=seasonEndData;if(D&&(screen==="seasonAwards"||screen==="seasonEnd")&&(D.isChampion||(D.euro&&D.euro.champion))){scaldaParata2716(D.club?{...player,club:D.club,season:D.season||player.season}:player,true);return;}
     if(!par2716)return;const t=setTimeout(()=>{try{scaldaParata2716(player,false);}catch(_e){}},(+window.__CPM_MS2356)||4500);return()=>clearTimeout(t);},[screen,par2716,player.week,player.season,seasonEndData]);// eslint-disable-line
   /* [giro 3441 · PO-3668] la parata si monta dietro il gala dei premi, fra una busta e l'altra: finito il gala si apre subito. Se si va altrove si smonta */
-  useEffect(()=>{if(typeof preparaParata3441!=='function')return;if(screen==="seasonAwards"&&seasonEndData)return dopoVelo3441(()=>preparaParata3441(seasonEndData,player));
+  useEffect(()=>{if(typeof preparaParata3441!=='function')return;if(screen==="seasonAwards"&&seasonEndData)return dopoVelo3441(()=>preparaParata3441(seasonEndData,player),presto3625);/* [giro 3625 · PO-3852] 0,9 s dopo l'apertura del gala invece di 3,6: chi salta in fretta la serata trovava la parata ancora da montare */
     if(screen!=="seasonEnd")buttaScena3441('parata');},[screen,seasonEndData]);// eslint-disable-line
   /* [giro 3466 · PO-3693] la serata dei premi: pronta dalla Home a campionato finito (o a ultima gara giocata). Se non sei sul podio resta per «La notte dei premi» della sintesi */
   /* [giro 3504 · PO-3731] settimana di una partita pesante: la sala della riunione tecnica si prepara nella Home, quando nessun'altra scena sta aspettando. Rosso __CPM_NO_G3504 */
@@ -104198,6 +104198,8 @@ const getThisWeekMatchday=()=>{
   const gala3466=screen==="dashboard"&&player.proStatus!=="u18"&&((player.week||1)>38||((player.week||1)===38&&!(player.calendar||[]).some(m=>m&&m.week===38&&!m.played)));
   /* [giro 3545 · PO-3772] campione senza nessun podio personale: il gala non si apre (giro 2992) e si va dritti alla parata, che cosi' si preparava solo al tocco. I premi sono
      una funzione dei dati della stagione, nessun sorteggio: qui si sa gia' come finira'. In quel caso dietro la Home si monta la parata al posto del gala. Rosso __CPM_NO_G3545 */
+  /* [giro 3625 · PO-3852] a stagione finita il tasto e' uno solo, «Chiudi la stagione»: gala e parata partono 0,9 s dopo la Home, non 3,6. Rosso __CPM_NO_G3625 */
+  const presto3625=typeof window!=='undefined'&&window.__CPM_NO_G3625?0:3;
   const fin3545=React.useMemo(()=>{try{if(!gala3466||(typeof window!=='undefined'&&window.__CPM_NO_G3545)||!_g2992())return null;
     const fs=ordinaClassifica259(player.standings||[],(a,b)=>b.pts-a.pts||b.gd-a.gd||b.gf-a.gf),id=player.club?.id||player.club?.n,pos=fs.findIndex(t=>t.id===id||(t.n||t.name)===(player.club?.n||player.club?.name));
     if(pos!==0&&!(player.euro&&player.euro.champion))return null;const aw=(player.lastAwards&&player.lastAwards.season===(player.season||1)&&player.lastAwards.aw)||generateSeasonAwards(player,fs);
@@ -104207,8 +104209,8 @@ const getThisWeekMatchday=()=>{
      prepara anche lei. Le due aspettano insieme come pullman e spogliatoio (giro 3464). Rosso __CPM_NO_G3547 */
   useEffect(()=>{if(!fin3545||!fin3545.podio||(typeof window!=='undefined'&&window.__CPM_NO_G3547)||(typeof navigator!=='undefined'&&navigator.deviceMemory>0&&navigator.deviceMemory<6))return;
     const iv=setInterval(()=>{if(statoScelta3437('gala')!=='pronta')return;clearInterval(iv);preparaParata3441(fin3545,player);},400);return()=>clearInterval(iv);},[!!(fin3545&&fin3545.podio),player.season]);// eslint-disable-line
-  useEffect(()=>{if(!par3545)return;const via=dopoVelo3441(()=>preparaParata3441(par3545,player));return()=>via();},[!!par3545,player.season]);// eslint-disable-line
-  useEffect(()=>{if(typeof preparaGala3466!=='function')return;if(gala3466&&!par3545)return dopoVelo3441(()=>preparaGala3466(player));
+  useEffect(()=>{if(!par3545)return;const via=dopoVelo3441(()=>preparaParata3441(par3545,player),presto3625);return()=>via();},[!!par3545,player.season]);// eslint-disable-line
+  useEffect(()=>{if(typeof preparaGala3466!=='function')return;if(gala3466&&!par3545)return dopoVelo3441(()=>preparaGala3466(player),presto3625);
     if(screen!=="seasonAwards"&&screen!=="seasonEnd")buttaScena3441('gala');},[gala3466,!!par3545,screen,player.season,player.avatarId]);// eslint-disable-line
   /* [giro 3489 · PO-3716] la firma del contratto si prepara mentre si legge la proposta, il discorso del presidente mentre la sua card sta sulla Home (src/16) */
   const chiavePres3489=(d,p)=>JSON.stringify([d.ids,d.tipo,d.luogo,d.vr,p.club&&p.club.id,p.name,p.avatarId|0,p.jerseyNum||10,(p.trophies||[]).length]);

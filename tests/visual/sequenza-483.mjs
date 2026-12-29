@@ -48,7 +48,7 @@ const scena = async (SC) => {
   const ctx = await b.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: FOTO ? 2 : 1 }); const page = await ctx.newPage(); await installCdnRoutes(page);
   page.on('pageerror', e => console.log('PAGEERROR', e.message.slice(0, 160)));
   const sv = JSON.parse(JSON.stringify(save)); const pl = sv.player; pl.week = 4; pl.weekLived = true; delete pl.loan; delete pl.transferSaga;
-  await page.addInitScript(([s, r]) => { window.__CPM_GLB = false; if (r) window.__CPM_NO_G483 = 1; localStorage.setItem('cpm-v3', JSON.stringify(s)); }, [sv, ROSSO]);
+  await page.addInitScript(([s, r]) => { window.__CPM_GLB = false; if (r) window.__CPM_NO_G483 = window.__CPM_NO_G3598 = 1; /* il turno unico del 3598 da solo copre il difetto: il rosso spegne entrambi */ localStorage.setItem('cpm-v3', JSON.stringify(s)); }, [sv, ROSSO]);
   await page.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 90000 });
   await page.waitForFunction(() => !!document.getElementById('root').children.length, null, { timeout: 60000 }); await sleep(1200);
   try { await page.getByText('Continua', { exact: false }).first().click({ timeout: 5000 }); } catch (e) {}
