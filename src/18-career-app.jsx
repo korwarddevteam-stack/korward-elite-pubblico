@@ -2725,26 +2725,33 @@ const getThisWeekMatchday=()=>{
       try{safeLS.set("cpm-match-resume","");}catch(_e2){}/* consuma subito: un solo tentativo */
       try{if(localStorage.getItem('cpm-pending-mr')){return;}}catch(_e3){}/* [7.163.0 LIVE-F5] esiste già il risultato al fischio (sidecar): NON rigiocare la partita — il recovery la committa */
       const snap=JSON.parse(raw);
-      if(snap&&snap.v===1&&typeof snap.clock==="number")setPendingResume(snap);
+      /* [giro 3794 · PO-4021] SE L'APP MUORE ANCORA MENTRE RIENTRA, LA PARTITA NON SI PERDE. Riprodotto: chiusa a meta' partita, riaperta e chiusa
+         di nuovo entro ~4 s (il telefono con poca memoria la chiude proprio mentre carica il campo), l'istantanea era gia' consumata e la gara
+         ripartiva dal primo minuto. Ora resta sul telefono col numero del tentativo: cinque rientri falliti di fila e si rinuncia (prima, passati
+         i 4 s, un crollo a ogni rientro si ripeteva senza fine). Rosso __CPM_NO_G3794, guardiano rientro-3794. */
+      if(snap&&snap.v===1&&typeof snap.clock==="number"){
+        if(!(typeof window!=="undefined"&&window.__CPM_NO_G3794)){const n=snap.t3794|0;if(n>=5)return;snap.t3794=n+1;safeLS.set("cpm-match-resume",JSON.stringify(snap));}
+        setPendingResume(snap);}
     }catch(_e){}
   },[]);// eslint-disable-line
+  const _tieni3794=sn=>{if(!(typeof window!=="undefined"&&window.__CPM_NO_G3794))safeLS.set("cpm-match-resume",JSON.stringify(sn));return sn;};
   useEffect(()=>{
     if(!pendingResume)return;
     /* [7.999.55] ripresa di una gara della NAZIONALE: la firma porta l'avversario, che si ricava dallo stato del torneo */
     if(/^(national|nationsCup|euroMondiale)/.test(pendingResume.context||"")&&!(typeof window!=="undefined"&&window.__CPM_NO_RIPRESA55)){
-      const snap=pendingResume;setPendingResume(null);
+      const snap=pendingResume;setPendingResume(null);safeLS.set("cpm-match-resume","");/* [giro 3794] si rimette solo se la gara e' davvero quella */
       const pre=(player.name||"")+"|"+(player.season||1)+"|"+(player.week||1)+"|";
       try{
         if(/^euroMondiale/.test(snap.context)){const em=player.euroMondiale;if(!em||!em.active||em.done)return;
           const ctx=em.phase==="qualificazioni"?"euroMondiale_qualif":em.phase==="group"?"euroMondiale_group":"euroMondiale_ko";
           const opp=em.phase==="qualificazioni"?((em.qualOpponents||[])[em.qualMatchIdx||0]||"Portogallo"):em.phase==="group"?((em.groupOpponents||[])[em.groupMatchIdx||0]||"Spagna"):(em.koOpponent||"Germania");
-          if(snap.sig!==pre+ctx+"|N:"+opp)return;startEuroMondialeMatch(snap);return;}
+          if(snap.sig!==pre+ctx+"|N:"+opp)return;startEuroMondialeMatch(_tieni3794(snap));return;}
         if(snap.context==="nationsCup"){const q=player.nationsCupQueue;if(!q||!q.active||q.done)return;
-          const opp=(q.opponents||[])[q.matchIdx||0]||"Avversario";if(snap.sig!==pre+"nationsCup|N:"+opp)return;startNationsCupMatch(snap);return;}
+          const opp=(q.opponents||[])[q.matchIdx||0]||"Avversario";if(snap.sig!==pre+"nationsCup|N:"+opp)return;startNationsCupMatch(_tieni3794(snap));return;}
         if(snap.context==="national"){let md=null;try{md=getThisWeekMatchday();}catch(_e){}if(!md||md.type!=="national")return;
           const opp=md.opponentName||"Avversario";if(snap.sig!==pre+"national|N:"+opp)return;
           setNationalCallupData({nation:player.nation||"Italia",isFirst:(player.nationalCaps||0)===0,newCaps:(player.nationalCaps||0)+1,opp,comp:compNaz1351(md,null)/* [giro 1351] */});
-          _resumeNat55.current=snap;return;}
+          _resumeNat55.current=_tieni3794(snap);return;}
       }catch(_e){}
       return;
     }
@@ -2752,9 +2759,9 @@ const getThisWeekMatchday=()=>{
     if(!md)return;/* calendario non ancora pronto → riprova al prossimo aggiornamento di player */
     const ctx=md.type==="cup"?"cup":md.type==="euro_group"?"euro_group":md.type==="euro"?"euro_ko":md.type==="national"?"national":"career";
     const expSig=(player.name||"")+"|"+(player.season||1)+"|"+(player.week||1)+"|"+ctx+"|"+(md.isHome!==false?"H":"A");/* [7.178.0 RC-2] specchio del writer */
-    const snap=pendingResume;setPendingResume(null);
+    const snap=pendingResume;setPendingResume(null);safeLS.set("cpm-match-resume","");/* [giro 3794] */
     if(snap.sig!==expSig)return;/* non è più la stessa gara → scarta (la fixture resta giocabile normalmente) */
-    startMatch(snap);
+    startMatch(_tieni3794(snap));
   },[player,pendingResume]);// eslint-disable-line
   useEffect(()=>{if(_resumeNat55.current&&nationalCallupData){const sn=_resumeNat55.current;_resumeNat55.current=null;startNationalMatch(sn);}},[nationalCallupData]);// eslint-disable-line  [7.999.55] amichevole della Nazionale: si rientra in campo appena la convocazione e' pronta
   const confirmMisterDiscorso=(responseKey)=>{
