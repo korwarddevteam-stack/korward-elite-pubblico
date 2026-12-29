@@ -23,12 +23,12 @@ const giudica = (nome) => { const f = D + nome + '.json'; if (!fs.existsSync(f))
     for (const x of A) { const d = best[21] * x[21] + best[22] * x[22] + best[23] * x[23]; if (d < -0.6) rov++; else if (d < 0.57) fuori++; } }
   const dentro = R.filter(x => x.length > 33 && x[32] < 0.18).length, vicino = R.filter(x => x.length > 33 && x[32] < 0.5).length, cer = R.filter(x => x[31] === 'ceremony').length;
   return { righe: R.length, cer, piegati, fuori, rov, dentro, vicino, min: R.reduce((m, x) => x.length > 33 ? Math.min(m, x[32]) : m, 9), pe: (r.pe || []).length }; };
-const E = await Promise.all(['', '__CPM_NO_G1580', '__CPM_NO_G1580B'].map(corsa));
+const E = await Promise.all(['', '__CPM_NO_G1580,__CPM_NO_G3691', '__CPM_NO_G1580B,__CPM_NO_G3691'].map(corsa));/* [giro 3691] i rossi provano l'abbraccio dello scambio di maglia: dal 29/12 nel gioco c'e' la stretta di mano, l'abbraccio torna solo qui */
 for (const e of E) console.log(`  ${e.flag || 'verde'}: ${e.o}`);
-const V = giudica('partita'), A = giudica('partita-__CPM_NO_G1580'), B = giudica('partita-__CPM_NO_G1580B');
+const V = giudica('partita'), A = giudica('partita-__CPM_NO_G1580__CPM_NO_G3691'), B = giudica('partita-__CPM_NO_G1580B__CPM_NO_G3691');
 for (const [n, x] of [['verde', V], ['rosso A', A], ['rosso B', B]]) console.log(`  ${n}: ${JSON.stringify(x)}`);
 const why = []; const ok = (c, m) => { console.log((c ? 'OK   ' : 'NO   ') + m); if (!c) why.push(m); };
-ok(V && V.righe >= 20000 && V.cer >= 10000 && V.piegati >= 1000 && V.vicino >= 10 && !V.pe, `VERDE giudicato: righe ${V && V.righe}, in cerimonia ${V && V.cer}, gomiti piegati ${V && V.piegati}, braccia vicine a un altro busto ${V && V.vicino}, errori ${V && V.pe}`);
+ok(V && V.righe >= 20000 && V.cer >= 10000 && V.piegati >= 1000 && (V.vicino >= 10 || V.min < 0.8) && !V.pe,/* [giro 3691] con la stretta di mano nessun braccio arriva a 0,5 da un altro busto (minimo 0,67): basta che qualcuno ci si avvicini; la profondita' della stretta la giudica abbraccio-3323 voce D */ `VERDE giudicato: righe ${V && V.righe}, in cerimonia ${V && V.cer}, gomiti piegati ${V && V.piegati}, braccia vicine a un altro busto ${V && V.vicino}, errori ${V && V.pe}`);
 ok(V && V.fuori + V.rov === 0, `VERDE cerniera: gomiti di lato ${V && V.fuori}, all'indietro ${V && V.rov} (0)`);
 ok(V && V.dentro === 0, `VERDE corpi: braccia dentro un altro busto ${V && V.dentro} fotogrammi, minimo ${V && V.min} (0, sotto 0,18)`);
 ok(A && A.righe >= 20000 && A.dentro >= 10, `ROSSO A __CPM_NO_G1580 cade: braccia dentro un altro busto ${A && A.dentro} fotogrammi, minimo ${A && A.min} (>= 10)`);

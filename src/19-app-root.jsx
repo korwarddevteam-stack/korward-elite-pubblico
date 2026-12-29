@@ -1744,6 +1744,18 @@ const TIENI213=120,ROTELLA213=300,TETTO213=4000,GUARDIA213=1500;
   const prec219=(el,n,ms,tieni)=>{try{if(window.__CPM_NO_G219||(el&&el.closest&&el.closest('[data-cpm="dpad"]')))return;window.__CPM_TOCCO219={n:n|0,tieni:!!tieni,fino:performance.now()+ms,t:performance.now()};}catch(_e){}};
   const molla219=()=>{try{const T=window.__CPM_TOCCO219;if(T&&T.tieni){T.tieni=false;T.n=0;}/* l'azione e' partita: la scena riprende subito (il salto dell'ingresso lo chiude proprio il ciclo 3D) */}catch(_e){}};
   let prem=null,tGiu=0,tRil=null,visto219=true,daRil219=false,gen219=0;
+  /* [giro tocco-visibile · richiesta Antonio 29/12 «il tocco col dito, soprattutto nelle schermate, deve essere visibile»] ONDINA AL PUNTO DI CONTATTO.
+     Pulsanti, schede, riquadri e righe premibili (tutto cio' che ha il cursore a mano: i div con onClick non sono button e il solo
+     schiacciamento non li copriva) mostrano un cerchio chiaro che nasce sotto il dito nello stesso fotogramma del pointerdown e svanisce in
+     ~420 ms. Un solo elemento fixed per tocco, fuori dal flusso (nessun layout, nessun filter sul contenitore), rimosso a fine animazione.
+     Esclusi pad e campo 2D della partita. Rosso window.__CPM_NO_ONDINA. */
+  const NOONDA=!!window.__CPM_NO_ONDINA;
+  const premibile=t=>{let n=t,i=0;while(n&&n.nodeType===1&&n!==document.body&&i<8){if(n.matches&&n.matches(SEL+",a[href],summary,label,[role=\"tab\"],[role=\"option\"],[onclick]"))return !spento(n);if(getComputedStyle(n).cursor==="pointer")return true;n=n.parentElement;i++;}return false;};
+  const ondina=e=>{if(NOONDA||e.button>0)return;const t=e.target;if(!t||!t.closest||t.closest('[data-cpm="dpad"]'))return;
+    try{if(!premibile(t))return;const d=document.createElement("span");d.className="cpm-ondina213";d.setAttribute("aria-hidden","true");
+      d.style.left=Math.round(e.clientX)+"px";d.style.top=Math.round(e.clientY)+"px";const f=()=>{if(d.parentNode)d.remove();};
+      d.addEventListener("animationend",f);setTimeout(f,900);document.body.appendChild(d);window.__CPM_ONDE213=(window.__CPM_ONDE213|0)+1;}catch(_e){}};
+  document.addEventListener("pointerdown",ondina,true);
   const rilascia=()=>{if(tRil){clearTimeout(tRil);tRil=null;}if(!prem)return;const el=prem;prem=null;el.removeAttribute("data-premuto213");el.removeAttribute("data-pos213");};
   document.addEventListener("pointerdown",e=>{
     if(e.button>0)return;const el=e.target&&e.target.closest?e.target.closest(SEL):null;if(!el)return;if(spento(el)){scuoti(el);return;}
@@ -1766,7 +1778,7 @@ const TIENI213=120,ROTELLA213=300,TETTO213=4000,GUARDIA213=1500;
     d.style.left=Math.round(r.width>=90?r.right-lato-10:r.left+r.width/2-lato/2)+"px";d.style.top=Math.round(r.top+r.height/2-lato/2)+"px";
     document.body.appendChild(d);a.ov=d;el.setAttribute("data-rotella213","");try{window.__CPM_ROT213=(window.__CPM_ROT213|0)+1;}catch(_e){}};
   const guarda=()=>{if(oss)return;oss=new MutationObserver(L=>{for(const [el,a] of attese){if(!el.isConnected){fine(el);continue;}if(a.dif)continue;
-      for(const r of L){if(a.ov&&(r.target===a.ov||a.ov.contains(r.target)))continue;if(r.type==="attributes"&&NOSTRI[r.attributeName])continue;if(r.type==="childList"&&[...r.addedNodes,...r.removedNodes].every(n=>n.classList&&n.classList.contains("cpm-rotella213")))continue;a.fatto=true;break;}
+      for(const r of L){if(a.ov&&(r.target===a.ov||a.ov.contains(r.target)))continue;if(r.type==="attributes"&&NOSTRI[r.attributeName])continue;if(r.type==="childList"&&[...r.addedNodes,...r.removedNodes].every(n=>n.classList&&(n.classList.contains("cpm-rotella213")||n.classList.contains("cpm-ondina213"))))continue;a.fatto=true;break;}
       if(a.fatto)fine(el);}});
     oss.observe(document.documentElement,{subtree:true,childList:true,attributes:true,characterData:true});};
   document.addEventListener("click",e=>{

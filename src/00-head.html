@@ -381,6 +381,10 @@ html:not(.no2996) #ld .sp3pct{font-size:clamp(12px,3.4vw,14px);}
 html.cpm-t213 .cpm-press:active,html.cpm-t213 .cpm-int:active{transform:none;}
 html.cpm-t213 [data-premuto213]{transition:scale 0s,filter 0s!important;filter:brightness(1.16) drop-shadow(0 0 6px rgba(255,236,205,.6))!important;}
 html.cpm-t213 [data-premuto213="b"],html.cpm-t213 [data-premuto213="a"]{scale:.96;}
+/* [tocco visibile] ondina sotto il dito: fixed, fuori dal flusso, non intercetta tocchi */
+.cpm-ondina213{position:fixed;z-index:2147483000;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.55) 0%,rgba(255,236,205,.32) 55%,rgba(255,236,205,0) 72%);transform:scale(.35);opacity:.95;animation:cpmOndina213 .42s ease-out forwards;will-change:transform,opacity;}
+@keyframes cpmOndina213{to{transform:scale(1.5);opacity:0}}
+@media(prefers-reduced-motion:reduce){.cpm-ondina213{animation-duration:.2s;transform:scale(1);}}
 html.cpm-t213 [data-pos213]{position:relative;}
 html.cpm-t213 [data-premuto213="b"]::before,html.cpm-t213 [data-premuto213="a"]::after{content:"";position:absolute;inset:-2.5%;}
 @media(prefers-reduced-motion:reduce){html.cpm-t213 [data-premuto213]{scale:none!important;}}

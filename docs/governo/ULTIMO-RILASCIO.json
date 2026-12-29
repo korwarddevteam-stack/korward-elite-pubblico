@@ -1,10 +1,10 @@
 {
-  "versione": "7.999.807",
-  "precedente": "7.999.806",
-  "quando": "2026-12-29T01:20:00Z",
+  "versione": "7.999.809",
+  "precedente": "7.999.808",
+  "quando": "2026-12-29T13:30:00Z",
   "tag": null,
   "modo": "manuale-PO",
-  "corsa_treno": "gate completo verde sul ramo",
-  "nota": "La schermata iniziale suona la sigla «Tutti in campo» e il tema dell'addio non ripete più il brano appena sentito (giro 3584); chi chiude il gioco davanti a un'intervista o a un colloquio col mister la ritrova pronta in meno di mezzo secondo (giri 3667-3668); sui telefoni da 2-4 GB il pullman del ritiro, la parata, il gala e la cena del presidente si preparano prima e due scene alla volta da 4 GB (giri 3675-3678); chiusa la parata la fila delle scene si svuota in circa 1 s, la riunione e la conferenza si preparano dopo 1,2 s dal velo, l'arrivo al club nuovo non viene più scalzato e la parata nel ritiro non dà più errore (giri 3660-3663); dopo un assist nato a centrocampo il compagno porta avanti il pallone e tira da 27 metri al massimo, sul tiro fuori il portiere non cammina oltre il palo e un compagno non passa dentro la schiena del portiere che si rialza (giri 3651-3653); «Accetta la cessione» trova la firma già pronta (giro 3679) e la presentazione in sala stampa nel club nuovo si prepara dietro la Home anche nelle settimane senza partita (giro 3685); negli highlight chi viene scostato muove le gambe e quando l'eroe rientra dalla fascia il compagno gli lascia la strada (giri 3644, 3649) e sul colpo di testa dell'eroe il difensore più vicino salta con lui, più basso (giro 3670)",
+  "corsa_treno": "gate completo sul ramo",
+  "nota": "Dopo una partita la rete di sicurezza delle scene non trattiene più la scena in memoria (da 262 a 170 MB nella Home) e un'attesa dimenticata non ferma più gli orologi delle altre scene (giro 3623); lo scambio di maglia diventa una stretta di mano con la mano sulla spalla, al posto dell'abbraccio, come scelto da Antonio (giro 3691); ogni pulsante e scheda mostra una piccola ondina sotto il dito (giro 3710); dopo il gol nessun compagno passa davanti alla camera (giri 3680-3681); la convocazione dal divano parte senza perdere il primo tocco e i bambini e il fumo della parata si preparano senza fermare il gioco (giri 3702-3703); con «Vai al prossimo momento» la sala della riunione tecnica è pronta mentre si legge il colloquio (giro 3694) e la presentazione al club nuovo non si apre più a freddo (giro 3695); su telefoni da 2-3 GB pullman e campo del ritiro, scena toccata, seguito e gala si preparano meglio (giri 3686-3689); controlli dei portieri e del tiro riparati (giro 3654)",
   "data": "2026-12-21T12:10:00Z"
 }

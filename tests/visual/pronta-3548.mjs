@@ -6,14 +6,16 @@
      C · la scena davanti resta sola (nessun puntino, mai coperta); alla fine si torna alla carriera nel club nuovo, senza resti
      D · offerta rifiutata: le visite preparate se ne vanno
    [giro 3659] CPM_GB=2: telefono che dichiara 2 GB. Le visite si montano sotto la firma e lo stadio sotto le visite; ogni scena si guarda PASSO 10 s. CPM_ROSSO=3659 (__CPM_NO_G3659) deve bocciare A e B.
+   [giro 3688] CPM_GB=2 CPM_META=1: la firma si chiude 6 s dopo l'inizio del montaggio delle visite, prima che siano «pronte» (M, altrimenti rosso); l'arrivo si monta lo stesso sotto le visite (B). A non si giudica: le visite sono a meta' apposta.
+     npm run seguito-meta-3688, CPM_ROSSO=3688 (__CPM_NO_G3688) deve bocciare B.
    Uso: npm run pronta-3548 · CPM_ROSSO=1 (__CPM_NO_G3548) deve bocciare A. */
 if (!process.env.CPM_CHROME) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 import fs from 'node:fs';
 const { startServer, launchBrowser, installCdnRoutes, sleep } = await import('./lib/harness.mjs');
-const GB = +(process.env.CPM_GB || 0), R59 = process.env.CPM_ROSSO === '3659', ROSSO = process.env.CPM_ROSSO === '1', CPU = +(process.env.CPM_CPU || 2), PASSO = +(process.env.CPM_PASSO || (GB ? 10 : 4)), LEGGE = +(process.env.CPM_LEGGE || 25), TETTO = +(process.env.CPM_TETTO || 2), FOTO = process.env.CPM_FOTO || '';
+const GB = +(process.env.CPM_GB || 0), R59 = process.env.CPM_ROSSO === '3659', R88 = process.env.CPM_ROSSO === '3688', META = process.env.CPM_META === '1', ROSSO = process.env.CPM_ROSSO === '1', CPU = +(process.env.CPM_CPU || 2), PASSO = +(process.env.CPM_PASSO || (GB ? 10 : 4)), LEGGE = +(process.env.CPM_LEGGE || 25), TETTO = +(process.env.CPM_TETTO || 2), FOTO = process.env.CPM_FOTO || '';
 const ko = [], ok = (l, c, t) => { if (!c) ko.push(l); console.log((c ? '  ✓ ' : '  ✗ ') + l + ' · ' + t); }; let ec = 1; const srv = await startServer(), b = await launchBrowser();
 try { const pg = await (await b.newContext({ viewport: { width: 384, height: 758 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' })).newPage(), pe = []; await installCdnRoutes(pg); pg.on('pageerror', e => pe.push(String(e.message).slice(0, 160)));
-  await pg.addInitScript(([s, r, gb, r59]) => { if (gb) Object.defineProperty(Navigator.prototype, 'deviceMemory', { configurable: true, get: () => gb }); if (r59) window.__CPM_NO_G3659 = 1; Object.assign(window, { __CPM_GLB: true, __CPM_FIRMA1019: 1, __CPM_INFERMERIA1018: 1, __CPM_G1253: 1, __CPM_POP224: 1 }, r ? { __CPM_NO_G3548: 1 } : {}); if (!sessionStorage.getItem('g')) { localStorage.setItem('cpm-v3', JSON.stringify(s)); sessionStorage.setItem('g', '1'); } }, [JSON.parse(fs.readFileSync(new URL('./fixtures/save-1537-offerta.json', import.meta.url))), ROSSO, GB, R59]);
+  await pg.addInitScript(([s, r, gb, r59, r88]) => { if (r88) window.__CPM_NO_G3688 = 1; if (gb) Object.defineProperty(Navigator.prototype, 'deviceMemory', { configurable: true, get: () => gb }); if (r59) window.__CPM_NO_G3659 = 1; Object.assign(window, { __CPM_GLB: true, __CPM_FIRMA1019: 1, __CPM_INFERMERIA1018: 1, __CPM_G1253: 1, __CPM_POP224: 1 }, r ? { __CPM_NO_G3548: 1 } : {}); if (!sessionStorage.getItem('g')) { localStorage.setItem('cpm-v3', JSON.stringify(s)); sessionStorage.setItem('g', '1'); } }, [JSON.parse(fs.readFileSync(new URL('./fixtures/save-1537-offerta.json', import.meta.url))), ROSSO, GB, R59, R88]);
   await pg.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 });
   const tasto = async (re, ms = 60000) => { const l = pg.locator('button').filter({ hasText: re }).last(); await l.waitFor({ state: 'visible', timeout: ms }); return l; };
   await (await tasto(/Continua/i, 90000)).tap(); const acc = await tasto(/^\s*accetta\b/i); await sleep(800); const club0 = await pg.evaluate(() => (window.__CPM_CAREER.snapshot().club || {}).n);
@@ -27,10 +29,13 @@ try { const pg = await (await b.newContext({ viewport: { width: 384, height: 758
   const pronte = () => pg.evaluate(() => ['firma', 'infermeria'].map(k => statoScelta3437(k)).join()); for (let i = 0; i < LEGGE * 2; i++) { if ((ROSSO || GB ? /^pronta/ : /^pronta,pronta/).test(await pronte())) break; await sleep(500); } console.log('  offerta letta: firma e visite ' + await pronte());
   await acc.tap(); const arriva = async k => { await pg.waitForFunction(k => window.__T38[k], k, { timeout: 100000, polling: 100 }); };
   const guarda = async (k, sel) => { await sleep(PASSO * 1000); await pg.locator(`[data-cpm=${sel}]`).locator('button').filter({ hasText: /salta/i }).last().tap({ timeout: 8000 }).catch(() => {}); };
-  await arriva('firma'); await guarda('firma', 'firma1019'); await arriva('visite'); if (FOTO) await pg.screenshot({ path: `${FOTO}/visite.png` });
+  await arriva('firma');
+  if (META) { const c = await pg.waitForFunction(() => { const w = (window.__CPM_W3441 || {}).infermeria; return w && w.pronta ? 'pronta' : w && w.t0 && performance.now() - w.t0 > 6000 ? "a meta'" : ''; }, null, { timeout: 40000, polling: 30 }).then(h => h.jsonValue());
+    await pg.locator('[data-cpm=firma1019]').locator('button').filter({ hasText: /salta/i }).last().tap({ timeout: 8000 }).catch(() => {}); console.log(`  firma chiusa con le visite ${c}`); } else await guarda('firma', 'firma1019'); await arriva('visite'); if (FOTO) await pg.screenshot({ path: `${FOTO}/visite.png` });
   await guarda('visite', 'infermeria1018'); await arriva('arrivo'); await sleep(600); if (FOTO) await pg.screenshot({ path: `${FOTO}/arrivo.png` });
   const T = await pg.evaluate(() => window.__T38), W = await pg.evaluate(() => { const w = window.__CPM_W3441 || {}, f = k => w[k] && w[k].pronta ? ((w[k].pronta - w[k].t0) / 1000).toFixed(1) + ' s' : 'no'; return [f('infermeria'), f('arrivoclub')]; });
-  ok('A', T.visite - T.davisite <= TETTO * 1000, `dalla fine della firma alle visite ${((T.visite - T.davisite) / 1000).toFixed(2)} s (tetto ${TETTO}), preparate ${W[0]}`);
+  if (META) { const m = await pg.evaluate(() => { const w = window.__CPM_W3441.infermeria; return !!w.presa && !(w.pronta && w.pronta <= w.presa); }); ok('M', m, `visite aperte prima di essere pronte: ${m}`); }
+  if (!META) ok('A', T.visite - T.davisite <= TETTO * 1000, `dalla fine della firma alle visite ${((T.visite - T.davisite) / 1000).toFixed(2)} s (tetto ${TETTO}), preparate ${W[0]}`);
   console.log(`  memoria al massimo ${T.mb} MB, tele insieme al massimo ${T.tele}`);
   console.log(`  scene viste: firma ${((T.davisite - T.firma) / 1000).toFixed(1)} s, visite ${((T.daarrivo - T.visite) / 1000).toFixed(1)} s`);
   ok('B', T.arrivo - T.daarrivo <= TETTO * 1000 && T.telaarrivo[0] === 384 && T.telaarrivo[1] === 758, `dalla fine delle visite all'arrivo ${((T.arrivo - T.daarrivo) / 1000).toFixed(2)} s (tetto ${TETTO}), tela ${T.telaarrivo}, preparato ${W[1]}`);
@@ -43,6 +48,7 @@ try { const pg = await (await b.newContext({ viewport: { width: 384, height: 758
     const P = await p2.waitForFunction(() => statoScelta3437('infermeria') === 'pronta', null, { timeout: 60000, polling: 300 }).then(() => 1).catch(() => 0); await p2.locator('button').filter({ hasText: /rifiut/i }).last().tap({ timeout: 8000 }).catch(() => {}); await sleep(1500);
     const c = p2.locator('[role=dialog] button').filter({ hasText: /rifiut|conferma/i }).last(); if (await c.count()) await c.tap({ timeout: 3000 }).catch(() => {}); await sleep(2500); const s2 = await p2.evaluate(() => [statoScelta3437('firma'), statoScelta3437('infermeria')].join()); ok('D', P && s2 === 'manca,manca', `preparate ${P ? 'si' : 'no'}, dopo il rifiuto firma e visite ${s2}`); }
   if (R59) { ec = ko.join() === 'A,B' ? 0 : 1; console.log(`${ec ? 'FAIL' : 'PASS'} [rosso 3659] attesi A,B, falliti: ${ko.join() || 'nessuno'}`); }
+  else if (R88) { ec = ko.join() === 'B' ? 0 : 1; console.log(`${ec ? 'FAIL' : 'PASS'} [rosso 3688] atteso B, falliti: ${ko.join() || 'nessuno'}`); }
   else if (ROSSO) { ec = ko.includes('A') && !ko.some(x => !'AB'.includes(x)) ? 0 : 1; console.log(ec ? `FAIL [rosso] atteso A (B puo' cadere con lui), falliti: ${ko.join() || 'nessuno'}` : 'PASS [rosso] senza il 3548 chi salta la firma aspetta le visite'); }
   else { ec = ko.length ? 1 : 0; console.log(ec ? `FAIL [verde] ${ko.join()}` : 'PASS [verde] chi salta la firma trova visite e arrivo pronti'); }
 } catch (e) { console.log(`FAIL [${ROSSO ? 'rosso' : 'verde'}] errore della sonda: ${String(e && e.message || e).slice(0, 300)}`); }

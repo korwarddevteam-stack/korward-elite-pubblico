@@ -1,0 +1,10 @@
+# Giro 3672 · PO-3899 — Finta e tiro, nessun compagno addosso all'eroe
+**Richiesta.** Antonio, 27/12 (riportata dal coordinatore): «gli highlights secondo me sono ancora migliorabili, i tiri, colpi di testa ecc possono diventare ancora più naturali» e «la preparazione dei gesti in generale».
+**Difetto.** Partita vera, seme 588 highlight 6, «Finta e tiro»: un compagno arriva da dietro e resta dentro il corpo dell'eroe (0,6 u) per mezzo secondo, proprio mentre carica e calcia.
+**Causa.** Due regole che dovevano tenerlo largo lo spingevano dentro. 1) Blocco 3255: il lato su cui scostarsi era scelto prima della svolta della finta e, col compagno di fianco, non si aggiornava più. 2) Blocco 2848 (nessuno fra camera ed eroe): il lato si aggiornava guardando la posizione già spostata, quindi mai; il corpo disegnato finiva fino a 2,3 u dal suo punto vero, dentro l'eroe.
+**Correzione** (src/12, rosso `__CPM_NO_G3672`). 1) Chi è già dall'altra parte della corsa (oltre 0,5 u) ci resta. 2) Per i compagni il lato segue la corsa vera. Esito, probabilità e durata non cambiano.
+**Misura.** Distanza minima eroe-compagno fra 0,9 e 2,0 s: 2,05 u (prima 0,59). Il compagno può partire da punti diversi secondo il carico: visto anche un passaggio a circa 1,4 u, senza toccarsi. Riguardato con la camera del gioco: l'eroe calcia da solo.
+**Guardiano.** `compagno-finta-3672` (verde + rosso, ~1 min).
+**Adeguati.** `compagno-rientro-3649` e `compagno-cross-3582`: la regola nuova cura il difetto anche con la vecchia spenta, il braccio rosso spegne tutte e due.
+**Verdi.** compagno-finta-3672, compagno-tiro-3647, compagno-testa-3648, compagno-rientro-3649, compagno-cede-3402, compagno-largo-3379, largo-eroe-3255, calcio-scoperto-2848, finta-passi-3485, finta-pallone-3486, sterzata-pallone-3633, dribbling-perso-3251, scambio-quadro-3643, scatti-2212, murata-raccolta-3671, mappa-unica, test:logic. Verdi solo da soli, rossi in parallelo: duello-testa-3670 (582 a quota 1,91), compagno-cross-3582 (il braccio rosso non separa).
+**Non girati.** Gate completo, partita-vera, career-critical, fasce-364, dribbling-226, piede-598.
