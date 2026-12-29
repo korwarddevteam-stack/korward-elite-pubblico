@@ -4390,9 +4390,14 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
   useEffect(()=>{/* [giro 196] l'ingresso in campo aspetta i corpi giusti */
     if(phase!=="walkout"||!_g196On()||modo2D196Ref.current)return;
     const _glbExp=window.__CPM_GLB!==false&&(function(){try{return localStorage.getItem('cpm-glb')!=='0';}catch(e){return true;}})();
-    if(!_glbExp||typeof window.__CPM_PRONTI196!=='function')return;
-    att196Ref.current.t=0;if(_chk196('walkout')==='avviso')return;
-    const iv=setInterval(()=>{if(_chk196('walkout')==='avviso')clearInterval(iv);},250);
+    /* [giro 3624 · PO-3851 · 29/12, blocco all'ingresso della 799] col montaggio a pezzi del 3D (giro 3587) __CPM_PRONTI196 nasce DOPO che l'ingresso e'
+       cominciato: qui non c'era ancora, l'effetto usciva e nessuno controllava piu', mentre il 3D al primo fotogramma dell'ingresso metteva le
+       squadre in attesa (__CPM_ATT196) per sempre (prova-sito: fermi al tunnel 240 s). Ora si aspetta la funzione, poi si controlla come prima.
+       Rosso __CPM_NO_G3624 (= uscita di prima). */
+    const _no3624=typeof window!=='undefined'&&!!window.__CPM_NO_G3624;
+    if(!_glbExp||(_no3624&&typeof window.__CPM_PRONTI196!=='function'))return;
+    att196Ref.current.t=0;if(typeof window.__CPM_PRONTI196==='function'&&_chk196('walkout')==='avviso')return;
+    const iv=setInterval(()=>{if(typeof window.__CPM_PRONTI196!=='function')return;if(_chk196('walkout')==='avviso')clearInterval(iv);},250);
     return()=>{clearInterval(iv);_att196(null);};
   },[phase,glbTry]);/* [giro 209] glbTry: «Riprova» riarma l'attesa da capo */
   const [att703,setAtt703]=useState(null);const [att703T,setAtt703T]=useState(0);/* [giro 703 PO-907] attesa con curiosita' fra il clic d'avvio e la scena pronta */
