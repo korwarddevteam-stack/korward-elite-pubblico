@@ -1543,7 +1543,7 @@
     "serata-261": "node serata-261.mjs",
     "collo-1197": "node collo-1197.mjs",
     "prova-sito": "node prova-sito.mjs",
-    "ingresso-3624": "CPM_PARTITE=salienti node prova-sito.mjs && ! CPM_SITO_DIR=dist-web CPM_PARTITE=salienti CPM_TMAX=90 CPM_FLAGS='{\"__CPM_NO_G3624\":1}' node prova-sito.mjs",
+    "ingresso-3624": "CPM_PARTITE=salienti node prova-sito.mjs && ! CPM_SITO_DIR=dist-web CPM_PARTITE=salienti CPM_TMAX=90 CPM_FLAGS='{\"__CPM_NO_G3624\":1,\"__CPM_NO_G3624B\":1}' node prova-sito.mjs && CPM_RETE_OK=serve CPM_SITO_DIR=dist-web CPM_PARTITE=salienti CPM_TMAX=120 CPM_FLAGS='{\"__CPM_NO_G3624\":1,\"__CPM_CAP3624\":20000}' node prova-sito.mjs && ! CPM_RETE_OK=serve CPM_SITO_DIR=dist-web CPM_PARTITE=salienti CPM_TMAX=120 CPM_FLAGS='{\"__CPM_NO_G3624\":1,\"__CPM_CAP3624\":20000,\"__CPM_NO_G3624B\":1}' node prova-sito.mjs",
     "prova-sito:rosso": "CPM_PROVA_ROSSO=1 node prova-sito.mjs",
     "tubo-2355": "CPM_PARTITE=intera node prova-sito.mjs && ! CPM_PARTITE=intera CPM_NO_G2355=1 node prova-sito.mjs",
     "nozze-2922": "node nozze-2922.mjs",

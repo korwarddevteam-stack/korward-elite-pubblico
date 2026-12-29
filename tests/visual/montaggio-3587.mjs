@@ -12,7 +12,7 @@ const esiti = {};
 for (const rosso of [false, true]) {
   const br = rosso ? 'rosso' : 'verde';
   const errs = []; const { ctx, page } = await apriBancoV2(b, port, { k: 't412', w: 412, h: 915, touch: true }, { errs });
-  await page.evaluate((R0) => { window.__CPM_GLB = true; window.__CPM_COMEVERO703 = 1; window.__CPM_SI_G3587 = 1;/* [seguito 29/12] spento di default dopo il blocco della 799 */ if (R0) window.__CPM_NO_G3587 = 1;
+  await page.evaluate((R0) => { window.__CPM_GLB = true; window.__CPM_COMEVERO703 = 1; if (R0) window.__CPM_NO_G3587 = 1;
     const G = window.__G3587 = []; let l = performance.now(); const f = () => { const n = performance.now(); if (n - l > 100) G.push([Math.round(l), Math.round(n - l)]); l = n; requestAnimationFrame(f); }; requestAnimationFrame(f); }, rosso);
   const cdp = await ctx.newCDPSession(page); await cdp.send('Emulation.setCPUThrottlingRate', { rate: CPU });
   let r = null; for (let k = 0; k < 10 && r !== true; k++) { r = await page.evaluate(() => window.__CPM_CAREER.playMatch()); if (r === 'opening') await page.evaluate(() => window.__CPM_CAREER.resolveOpening()); await sleep(800); }
