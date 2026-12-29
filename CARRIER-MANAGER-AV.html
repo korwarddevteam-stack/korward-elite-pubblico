@@ -73251,8 +73251,15 @@ function _useScena3474(ref,monta,deps,diretto){React.useEffect(()=>{const W=wind
 function _g3505(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G3505);}catch(_e){return true;}}
 function firmaStampa3505(q){try{const c=x=>x===undefined?'-':x===null?null:[x.id,x.n||x.name,x.c,x.c2,x.p||x.prestige];return JSON.stringify([q.avatarId|0,q.eroe,c(q.club),c(q.casa),q.comp||null,q.trofei||null,q.testate]);}catch(_e){return String(Math.random());}}
 function testate3505(p){return ((p&&p.journalists)||[]).map(j=>({c:j.color||"#475569",s:String(j.paper||j.name||"").split(/\s+/).map(w=>w[0]).join("").slice(0,3).toUpperCase()}));}
+/* [giro 3713 · PO-3940, Antonio 28/12 «il caricamento è molto lento, a volte diversi secondi»] NEL CLUB NUOVO LA SALA PASSA DAVANTI ALL'INTERVISTA DELLA SETTIMANA. «Vai in sala stampa» e' un tasto della Home, l'intervista arriva solo
+   vivendo la settimana: ma si montava prima lei e coi telefoni da 2-3 GB (un posto solo) la sala non si preparava mai (3,9 s, robot al ritmo di una persona). Vale per il primo minuto e mezzo nel club: chi lascia li' la
+   presentazione ritrova l'intervista pronta come sempre. Rosso window.__CPM_NO_G3713 */
+const _V3713={k:'',t:0};
+function _zona3713(p,x){if(x.ctx!=='presentazione'||!_g3559()||typeof window!=='undefined'&&window.__CPM_NO_G3713)return;const k=(p.club&&p.club.id||'')+'|'+(p.season||1),ora=performance.now();if(_V3713.k!==k){_V3713.k=k;_V3713.t=ora;}if(ora-_V3713.t>90000)return;
+  const z=_PR3441.get('zona'),A=_altre3559('stampa');if(z&&!z.preso&&(A.monta.includes('zona')||!A.monta.length&&A.pronte.length>=_pari3559()))buttaScena3441('zona');}
 function preparaStampa3505(p,x){if(!_g3505()||!_g1187())return false;const q={avatarId:p.avatarId||0,club:p.club||null,ctx:x.ctx,eroe:p.name||"",testate:testate3505(p),casa:x.casa,comp:x.comp||null,trofei:p.trophies||null},f=firmaStampa3505(q);
   const Q3559=_PR3441.get('stampa');if(Q3559&&!Q3559.preso&&Q3559.firma===f)return false;/* e' gia' questa */
+  _zona3713(p,x);
   /* [giro 3711 · PO-3938, Antonio 28/12 «il caricamento è molto lento, a volte diversi secondi»] POSTO OCCUPATO: LA SALA SI METTE IN FILA. Prima rinunciava e riprovava ogni 6 s: appena arrivati in un club nuovo l'ufficio del mister
      occupava il posto e «Vai in sala stampa» si apriva fredda (3,4-3,7 s, robot, processore a meta'). Ora si monta appena l'ufficio ha finito. Rosso window.__CPM_NO_G3711 */
   if(!posto3559('stampa')){if(typeof window!=='undefined'&&window.__CPM_NO_G3711||!_g3559())return false;const C=_CODA3559.get('stampa');if(!C||C.firma!==f)_inFila3559('stampa',{elemento:<SalaStampa1187 {...q}/>,firma:f,misura:'--pan1577:61%;'});return true;}

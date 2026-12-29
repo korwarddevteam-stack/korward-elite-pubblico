@@ -9,3 +9,5 @@ Antonio, 28/12: «il caricamento è molto lento, a volte diversi secondi».
 **Guardiano**: `npm run serata-scelta-3712` (pronta-3442 con CPM_CASO=scelta), rosso `__CPM_NO_G3712`, riga src/16 della mappa. La sonda non conta più i puntini di una scena nascosta (visibility:hidden).
 **Verdi**: serata-scelta-3712, pronta-3442, pullman-3686, pronta-3693, due-scene-3678, firma-cessione-3679, design-system, test:logic, mappa-unica. **Non girati**: gate, partita-vera, sentinelle.
 **Limite**: la scena della scelta si prepara più tardi; se si chiude tutto in fretta può aprirsi a metà.
+
+**Nota sul robot**: toccava senza pause (6 ms fra un'azione e l'altra), molto più in fretta di una persona: i suoi tempi servono a trovare i casi, non a dire quanto aspetta un giocatore. Il guardiano invece legge ogni passo per 4 s.

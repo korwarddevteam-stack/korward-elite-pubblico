@@ -11,3 +11,5 @@ Antonio, 28/12: «il caricamento è molto lento, a volte diversi secondi».
 **Limite**: chi tocca nei primi ~10 s dopo l'arrivo al club trova ancora la sala a metà. Il secondo giro del robot ha preso un'altra strada, senza cambio di club: il caso intero non è stato rivisto dal vivo.
 
 Scartato prima di questo: il gala «bloccato» 1-2 s all'apertura con CPU x4. Finire i materiali a fette sotto il velo non cambia il blocco (0,9-1,6 contro 0,8-1,9 s): il tempo è della scheda grafica simulata del banco.
+
+**Nota sul robot**: toccava senza pause (6 ms fra un'azione e l'altra), molto più in fretta di una persona: i suoi tempi servono a trovare i casi, non a dire quanto aspetta un giocatore.
