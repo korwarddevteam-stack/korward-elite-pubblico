@@ -127,7 +127,8 @@ async function motore(rosso) {
           if (ponte && m === 30) { M.chiedi.piazzato({ lato: 'home', kind: 'pen', x: 89, y: 50, batt: M.HERO, hold: 6 }); if (M._S.fermo && M._S.fermo.kind === 'pen' && !((M._S.cartellini || {})[M.HERO] || {}).r /* [giro 3301] un eroe gia' espulso non puo' battere: la partita non conta */) { T.ponte.n++; if (M._S.fermo.batt === M.HERO) T.ponte.eroe++; } }
           for (let k = 0; k < 22; k++) { const o = M.tick({ min: m, dt: 1 / 22, dec: true }) || [];
             for (const e of o) { if (e.t === 'battuta' && e.kind === 'pen' && e.chi && e.chi.team === 'home') { T.pen++; if (e.chi.eroe) T.eroe++; const n = e.chi.eroe ? 'EROE' : e.chi.nome; T.batt[n] = (T.batt[n] | 0) + 1; }
-              if (e.t === 'occasione_eroe' && e.origine && e.origine.kind === 'rigore') T.occ++; } } } }
+              if (e.t === 'occasione_eroe' && e.origine && e.origine.kind === 'rigore') T.occ++; } } }
+        { const F = M._S && M._S.fermo; if (F && F.kind === 'pen' && F.lato === 'home' && F._o27) T.pen++; } /* giro 3616: il rigore offerto e ancora fermo sul dischetto al fischio finale conta come gli altri (vedi sonda-rigorista-249) */ }
       return T; };
     const des = { i: 5, cog: 'GALLI' };
     const P0 = { name: 'Eroe Prova', club: { id: 'c257', n: 'Club 257' }, season: 2, premiPatto227: {} };

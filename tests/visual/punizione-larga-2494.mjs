@@ -9,7 +9,7 @@ import os from 'node:os';
 import path from 'node:path';
 const GI = ['13', '51'];
 const film = rosso => new Promise(ok => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'pl2494-'));
-  const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: ['ignore', 'ignore', 'inherit'], env: { ...process.env, CPM_OUT: d, CPM_GI: GI.join(','), CPM_AZ: '2', CPM_ESITO: 'fail', CPM_SEC: '3.7', CPM_OGNI: '0',
+  const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: ['ignore', 'ignore', 'inherit'], env: { ...process.env, CPM_OUT: d, CPM_GI: GI.join(','), CPM_AZ: '2', CPM_ESITO: 'fail', CPM_SEC: '4.9', CPM_OGNI: '0',
     CPM_W: '384', CPM_H: '758', CPM_INIT: "window.__CPM_FORCE_KIND='intercepted'", CPM_FLAGS: '__CPM_CONTA2178=0' + (rosso ? ',__CPM_NO_G2494' : '') } });
   p.on('exit', () => { let S = {}; try { S = JSON.parse(fs.readFileSync(d + '/scene.json')); } catch (e) {} fs.rmSync(d, { recursive: true, force: true }); ok(S); }); });
 const misura = F => { const T = (F || []).filter(q => q.ph === 'hl_result' && q.hh); if (T.length < 60) return null;

@@ -1517,3 +1517,14 @@ Antonio 29/12: «I giocatori nello spogliatoio sembrano afflitti che pregano».
 - **Guardiano** `spogliatoio-svegli-3601` (club, capitano, cerchio, Nazionale, fascia, sconfitta; verde e rosso).
 - **Rossi già presenti prima:** visi-spogliatoio-2939 (compagni non inquadrati), braccia-vita-2570 (gomito di lei a 4,7 s, scena che cambia a ogni prova).
 - **Non girati:** gate completo, partita-vera, prova sul telefono.
+
+## Giro 3600 · PO-3827 — Dopo un'azione sbagliata l'eroe non finisce di viso
+
+Antonio 26/12: «non far vedere spesso il viso dell'eroe».
+
+- **Misura.** 191 scene forzate, esito sbagliato, highlight normale: viso verso la camera per oltre il 30% degli ultimi 2,5 s in 53 scene; dopo la correzione in 6 (dribbling persi con rincorsa e due contrasti, dove il movimento è quello del gioco).
+- **Cause.** Finita la giocata l'eroe tornava al suo punto e si girava; nel fallo la camera gli girava davanti.
+- **Correzione** (src/12, rosso `__CPM_NO_G3600`): `_errore3600` e `_supera3531` lo fermano dov'è arrivato; da fermo si volta verso la porta mancata; `O9.f60` tiene la camera alle spalle nel fallo. Nei momenti che contano resta com'era.
+- **Guardiano** `errore-spalle-3600` (cinque scene, uguale in quattro prove). **Riparato** `finta-persa-2720`: non trovava più la sua scena già prima, ora la scena è forzata.
+- **Rossi:** eroe-gambe-1029 già prima (1,1 s sulla base, 1,8 s qui: oscilla con le scene estratte). giravolta-3558 rosso 2 volte su circa 20, solo col banco carico (gi33, avversario 21, 311 gradi); in 36 altre letture della stessa scena non si è ripetuto, quindi la causa non è trovata. Ora il controllo stampa la traccia dell'angolo quando succede.
+- **Non girati:** gate completo, partita-vera, prova sul telefono.
