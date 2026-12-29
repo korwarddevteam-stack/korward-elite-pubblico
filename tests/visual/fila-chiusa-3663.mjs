@@ -1,6 +1,7 @@
 /* [giro 3663 · PO-3890] CHIUSA UNA SCENA, I SUOI VOLTI NON SI PREPARANO PIU'.
    Si apre la parata, si chiude appena si vede e non si apre altro (si torna alla Home). VERDE: dopo la chiusura non si comincia piu' di un volto della parata
    e la fila e' vuota entro 6 s. ROSSO (window.__CPM_NO_G3663): se ne cominciano almeno tre, e fino alla fine la scena chiusa resta in memoria.
+   Si prova la strada di riserva (__CPM_NO_G3396, volti cotti sul telefono: senza rete o col file che non arriva); coi file gia' pronti la fila si svuota subito in tutti e due i bracci.
    Con un'altra scena aperta subito dopo non cambia niente: la fila da' gia' la precedenza a chi e' in scena (misurato, 12,7 contro 12,8 s).
    Uso: npm run fila-chiusa-3663 · CPM_BRACCIO=verde|rosso */
 if (!process.env.CPM_CHROME) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
@@ -12,7 +13,7 @@ const srv = await startServer(), URLP = `http://localhost:${srv.address().port}/
 async function braccio(rosso) {
   const b = await launchBrowser(), page = await (await b.newContext({ viewport: { width: 384, height: 758 } })).newPage(), err = [];
   page.on('pageerror', e => err.push(String(e.message).slice(0, 160))); await installCdnRoutes(page);
-  await page.addInitScript(r => { Object.assign(window, { __CPM_GLB: true, __CPM_G2794: 1, __CPM_SCENE2569: 1 }); if (r) window.__CPM_NO_G3663 = 1; }, rosso);
+  await page.addInitScript(r => { Object.assign(window, { __CPM_GLB: true, __CPM_G2794: 1, __CPM_SCENE2569: 1, __CPM_NO_G3396: 1 }); if (r) window.__CPM_NO_G3663 = 1; }, rosso);
   await page.goto(URLP, { waitUntil: 'load', timeout: 120000 }); await page.waitForFunction(() => document.getElementById('root').children.length > 0, null, { timeout: 90000 });
   await page.evaluate(() => { document.getElementById('root').style.display = 'none';
     /* testimone: ogni ritratto letto dalla fila, con l'ora e la scena del corpo che lo chiede */
