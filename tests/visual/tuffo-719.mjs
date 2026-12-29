@@ -14,9 +14,11 @@ const ARMI = (process.env.CPM_ARMI || 'verde,rosso').split(',');
    (CPM_ESITO=saved, la stessa provocazione di parata-710, uguale nei due bracci) col pilota «assist», cosi' il secondo tuffo c'e' a ogni
    passaggio arrivato; (2) un braccio che non ha avuto il caso (rosso: nessuna clip opposta · verde: nessun rimontaggio) rigioca con un
    seme in piu', fino a TENTATIVI corse: «non giudicato» dopo l'ultima e' rosso. Gioco e soglie non toccati. */
+/* [giro 3654 PO-3881] il doppio tuffo non capita piu' nelle partite (i giri sui portieri hanno tolto il primo tuffo d'incornata): lo provoca il
+   gancio solo banco __CPM_BIS719, uguale nei due bracci: una volta per scena, 0,4 s dopo il tuffo vero, se ne arma un altro dall'altra parte. */
 const SEMI = (process.env.CPM_SEMI779 || '7,1234,99').split(','); const TENT = Math.min(+(process.env.CPM_TENT || 3), SEMI.length);
 const una = (arm, seme) => new Promise((ok) => { let out = '';
-  const p = spawn(process.execPath, [new URL('./misura-719.mjs', import.meta.url).pathname], { env: { ...process.env, CPM_GLB: '1', CPM_SEMI: seme, CPM_POL: 'assist', CPM_ESITO: process.env.CPM_NO_E779 ? '' : 'saved', CPM_FLAG: arm === 'rosso' ? '__CPM_NO_G719' : '' } });
+  const p = spawn(process.execPath, [new URL('./misura-719.mjs', import.meta.url).pathname], { env: { ...process.env, CPM_GLB: '1', CPM_SEMI: seme, CPM_POL: 'assist', CPM_ESITO: process.env.CPM_NO_E779 ? '' : 'saved', CPM_FLAG: '__CPM_BIS719' + (arm === 'rosso' ? ',__CPM_NO_G719' : '') } });
   p.stdout.on('data', d => out += d); p.stderr.on('data', d => out += d); p.on('close', (c) => ok({ arm, c, out, seme })); });
 const visto = ({ arm, out }) => { const l = out.split('\n').find(x => x.startsWith('CLIP ')); if (!l) return false; const C = JSON.parse(l.slice(5)); return C.tuffiClip >= 3 && (arm === 'rosso' ? C.conOpposto >= 1 : C.rimontaggio.opposti >= 1); };
 const corri = async (arm) => { let r; const prove = []; for (let i = 0; i < TENT; i++) { r = await una(arm, SEMI[i]); prove.push(r.seme); if (visto(r)) break; } r.prove = prove; return r; };

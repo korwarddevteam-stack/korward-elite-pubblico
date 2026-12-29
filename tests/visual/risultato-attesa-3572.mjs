@@ -11,7 +11,7 @@ const film = flag => new Promise(ok => { const out = fs.mkdtempSync(path.join(os
   let A = []; try { A = JSON.parse(fs.readFileSync(out + '/array.json')); } catch (e) {} fs.rmSync(out, { recursive: true, force: true });
   const r = { ris: null, pos: null, righe: [] };
   for (const a of A) { let m = a.t.match(/^La partita al .*?\|.*? (\d+) - (\d+) /), q = a.alto.match(/\|(\d+)\|–\|(\d+)\|/); if (m && q && m[1] !== m[2]) { r.ris = m[1] === q[1] && m[2] === q[2]; r.righe.push(m[1] + '-' + m[2] + ' / schermo ' + q[1] + '-' + q[2]); }
-    m = a.t.match(/^Possesso palla\|.*? (\d+)% · .*? (\d+)%/); q = a.alto.match(/POSSESSO\|(\d+)% · (\d+)%/); if (m && q) { r.pos = m[1] === q[1] && m[2] === q[2]; r.righe.push(m[1] + '% / schermo ' + q[1] + '%'); } }
+    m = a.t.match(/^Possesso palla\|.*? (\d+)% · .*? (\d+)%/); q = a.alto.match(/POSSESSO\|(\d+)% [·–] (\d+)%/); if (m && q) { r.pos = m[1] === q[1] && m[2] === q[2]; r.righe.push(m[1] + '% / schermo ' + q[1] + '%'); } }
   ok(r); }); });
 const [v, r] = await Promise.all([film(''), film(',__CPM_NO_G3572')]); console.log('verde', JSON.stringify(v)); console.log('rosso', JSON.stringify(r));
 const E = []; if (v.ris == null || v.pos == null) E.push('verde: non giudicato'); if (v.ris === false) E.push('verde: risultato diverso dal tabellone'); if (v.pos === false) E.push('verde: possesso diverso dalle statistiche'); if (r.ris == null || r.pos == null) E.push('rosso: non giudicato'); else if (r.ris || r.pos) E.push('rosso: CIECO');
