@@ -1119,7 +1119,7 @@ function FormationView({homeTeam,awayTeam,player,homeRoster,awayRoster,onContinu
     /* [7.998.0 PO «schermata strasborda, info pressione inutile»] via il riquadro del pressing, campi piu' bassi
        (maglie 34 -> 28 px, righe e margini stretti), i due bottoni affiancati: tutto entra in uno schermo da
        telefono. Sonda formazioni24.mjs. Rosso __CPM_NO_FORMAZ24. */
-    const _c24=!(typeof window!=='undefined'&&window.__CPM_NO_FORMAZ24),_js24=_c24?28:34;
+    const _c24=!(typeof window!=='undefined'&&window.__CPM_NO_FORMAZ24),_js24=(_c24?28:34)+((()=>{try{return !window.__CPM_NO_G3800&&typeof _F2794==='function'&&_F2794()&&window.innerWidth>=1100&&window.innerHeight>=600;}catch(_e){return false;}})()?18:0);/* [giro 3800] su PC maglie piu' grandi */
     /* [giro 1121 · Antonio 21/12 «Pulsante ingresso in campo con colore sbagliato»] come il «Gioca la partita» del giro 1120: quando si gioca per una squadra che NON e' il club del giocatore (Nazionale), il tasto prende il colore di quella squadra. Rosso __CPM_NO_G1121 */
     const _sq1121=(rigLato257==="away"?awayTeam:homeTeam)||{};const _t1121=(!(typeof window!=='undefined'&&window.__CPM_NO_G1121)&&player&&player.club&&_sq1121.id&&_sq1121.id!==player.club.id&&typeof _sq1121.c==="string"&&_sq1121.c[0]==="#")?_sq1121.c:null;
     /* [7.999.126 PO-204 collaudo PO 03/10 22:49 «Prenditi più spazio verticale per il disegno delle formazioni»] La 7.999.24 aveva
@@ -1129,7 +1129,7 @@ function FormationView({homeTeam,awayTeam,player,homeRoster,awayRoster,onContinu
     const ref204=React.useRef(null);const [gap204,setGap204]=React.useState(0);
     React.useLayoutEffect(()=>{if(typeof window==='undefined'||window.__CPM_NO_FORMAZ204)return;
       const mis=()=>{try{const el=ref204.current;if(!el)return;const r=el.getBoundingClientRect();
-        const righe=Math.max(1,rosterRows(_homeNums).length+rosterRows(_awayNums).length);
+        const righe=Math.max(1,_pc3800?Math.max(rosterRows(_homeNums).length,rosterRows(_awayNums).length):rosterRows(_homeNums).length+rosterRows(_awayNums).length);/* [giro 3800] su PC le due formazioni stanno affiancate */
         const libero=window.innerHeight-r.bottom-12;setGap204(g=>{const n=clamp(Math.floor((libero+g*righe)/righe),0,36);return n===g?g:n;});}catch(_e){}};
       mis();window.addEventListener('resize',mis);return()=>window.removeEventListener('resize',mis);},[]);
     /* [giro 112b PO-314] UNA LINEA E' UNA RIGA. A 84 px d'etichetta su un telefono da 360 una riga da 4 maglie andava gia' a capo
@@ -1137,7 +1137,7 @@ function FormationView({homeTeam,awayTeam,player,homeRoster,awayRoster,onContinu
        da 5 (difesa a 5, centrocampo a 5) peggio ancora. L'etichetta si stringe quanto serve perche' n maglie + gli spazi entrino
        nella larghezza del campetto (il riquadro dell'eroe compreso), mai sotto 58 px: il cognome va coi puntini, la linea resta una.
        Dove c'e' spazio resta 84 px. Rosso __CPM_NO_G112 (84 fissi). */
-    const _lw112=(n)=>{if(typeof window!=='undefined'&&window.__CPM_NO_G112)return 84;try{const w=(ref204.current&&ref204.current.getBoundingClientRect().width)||(window.innerWidth-32);return clamp(Math.floor((w-14-3*(n-1))/n),58,84);}catch(_e){return 64;}};
+    const _lw112=(n)=>{if(typeof window!=='undefined'&&window.__CPM_NO_G112)return 84;try{const w0=(ref204.current&&ref204.current.getBoundingClientRect().width)||(window.innerWidth-32);const w=_pc3800?(w0-96)/2:w0;return clamp(Math.floor((w-14-3*(n-1))/n),58,84);}catch(_e){return 64;}};
     /* [giro 262 PO-513 — rosso window.__CPM_NO_G262] decisione PO 17/11: «Il rigorista nelle formazioni prima dell'ingresso in campo non deve
        essere specificato, al piu' il capitano». La «R» resta nella Rosa (src/18) e il motore continua a far calciare il designato (rig257 del live). */
     const _R257=(rr,pl)=>!!(typeof window!=='undefined'&&window.__CPM_NO_G262)&&!!rig257&&!!pl&&pl.name===rig257&&rr===(rigLato257==="away"?_awayNums:_homeNums);/* [giro 257] la «R» sul rigorista, solo nella squadra dell'eroe */
@@ -1146,7 +1146,34 @@ function FormationView({homeTeam,awayTeam,player,homeRoster,awayRoster,onContinu
        dei compagni (disegno e secondo colore) e lo distingue solo il nome in giallo; la testata mette il titolo al centro
        (Indietro a sinistra, giornata sotto il titolo). Guardiano npm run formazioni-339. */
     const _g339=!(typeof window!=='undefined'&&window.__CPM_NO_G339);
-    const Pannello=({team,rr,kit})=>(<Card style={{padding:0,overflow:"hidden"}}>
+    /* [giro 3800 · Antonio 29/12 «rendi spettacolare questa schermata»] LE FORMAZIONI COME UNA DIRETTA: prato vero (tagli d'erba larghi,
+       luce dei riflettori dall'alto nel colore del club, bordi in ombra, linee del campo: meta' campo e cerchio in alto, area e porta in
+       basso dove sta il portiere), maglie con l'ombra sul prato, l'eroe sotto un faro dorato (niente riquadro: PO-614), i titolari entrano
+       in sequenza dal portiere alle punte (sotto 0,9 s, i tasti sono subito attivi, niente animazione con «riduci movimento»).
+       Su PC (filo, da 1100x600 come la partita del giro 3048) le due formazioni stanno una di fronte all'altra con il VS al centro.
+       Solo disegno: niente cambia in rose, numeri, moduli o tasti. Rosso __CPM_NO_G3800 = schermata della 814. Guardiano formazioni-3800. */
+    const _g3800=!(typeof window!=='undefined'&&window.__CPM_NO_G3800);
+    const _pc3800=_g3800&&(()=>{try{return typeof _F2794==='function'&&_F2794()&&window.innerWidth>=1100&&window.innerHeight>=600;}catch(_e){return false;}})();
+    const _mov3800=_g3800&&!(()=>{try{return window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(_e){return false;}})();
+    /* i Pannelli si rimontano a ogni nuovo disegno della schermata (tattica avversaria in arrivo, misura gap204): il ritardo e' contato
+       dal PRIMO disegno (ritardo negativo = l'animazione riprende dove era), e dopo 1,2 s nessuna maglia rientra piu' */
+    const t3800=React.useRef(0);if(!t3800.current)t3800.current=Date.now();const _da3800=Date.now()-t3800.current;
+    const _in3800=(el,k,ri,nr,pi,lato)=>{if(!(_mov3800&&_da3800<1200))return el;const d=(lato*110+(nr-1-ri)*70+pi*25-_da3800)+"ms";
+      /* l'eroe non prende un involucro in piu': il suo riquadro eroe339 resta figlio diretto della linea (lo legge formazioni-339) */
+      if(el&&el.props&&el.props["data-cpm"]==="eroe339")return React.cloneElement(el,{className:((el.props.className||"")+" cpm-in3800").trim(),style:{...(el.props.style||{}),animationDelay:d}});
+      return(<div key={k} className="cpm-in3800" style={{animationDelay:d}}>{el}</div>);};
+    const _linea3800="2px solid rgba(255,255,255,0.20)";
+    const _campo3800=(c)=>(<div aria-hidden="true" style={{position:"absolute",inset:0,pointerEvents:"none",zIndex:0}}>
+      <div style={{position:"absolute",inset:0,background:"radial-gradient(120% 70% at 50% -8%,"+_rgba(c||"#ffffff",0.30)+" 0%,rgba(255,255,255,0.06) 38%,transparent 62%)"}}/>
+      <div style={{position:"absolute",left:"50%",top:-1,width:"clamp(70px,26%,150px)",aspectRatio:"2 / 1",transform:"translateX(-50%)",border:_linea3800,borderTop:"none",borderRadius:"0 0 999px 999px"}}/>
+      <div style={{position:"absolute",left:"50%",top:-3,width:6,height:6,marginLeft:-3,borderRadius:"50%",background:"rgba(255,255,255,0.35)"}}/>
+      <div style={{position:"absolute",left:"20%",right:"20%",bottom:-1,height:"min(30%,96px)",border:_linea3800,borderBottom:"none"}}/>
+      <div style={{position:"absolute",left:"36%",right:"36%",bottom:-1,height:"min(11%,34px)",border:_linea3800,borderBottom:"none"}}/>
+      <div style={{position:"absolute",left:"50%",bottom:"calc(min(30%,96px) - 1px)",width:"clamp(40px,12%,70px)",aspectRatio:"2 / 1",transform:"translate(-50%,0) scaleY(-1)",border:_linea3800,borderTop:"none",borderRadius:"0 0 999px 999px",clipPath:"inset(0 0 0 0)"}}/>
+      <div style={{position:"absolute",left:"44%",right:"44%",bottom:-1,height:4,background:"rgba(255,255,255,0.45)",borderRadius:2}}/>
+      <div style={{position:"absolute",inset:0,boxShadow:"inset 0 0 40px rgba(0,0,0,0.45)",background:"linear-gradient(180deg,transparent 70%,rgba(0,0,0,0.18))"}}/>
+    </div>);
+    const Pannello=({team,rr,kit,lato=0})=>(<Card style={{padding:0,overflow:"hidden",..._pc3800?{display:"flex",flexDirection:"column",height:"100%"}:{}}}>
       {/* [giro 2010 / PO-2237 «la grafica della partita come una vera diretta»] LA TESTATA DI OGNI FORMAZIONE COME IN TV: fascia nel colore del club
           (secondo colore sul bordo, giro 1985), stemma al posto del pallino, nome in maiuscolo; il pallino della maglia resta accanto al modulo.
           Stessa altezza di prima (stemma 20 px dentro la riga). Rosso __CPM_NO_G2010 = testata di prima. */}
@@ -1160,20 +1187,22 @@ function FormationView({homeTeam,awayTeam,player,homeRoster,awayRoster,onContinu
         <span title="Maglia" style={{width:10,height:10,borderRadius:"50%",background:kit,flexShrink:0,boxShadow:"0 0 0 1.5px "+_k}}/>
         <span className="cpm-num" style={{fontSize:FS.caption,fontWeight:FW.bold,color:TINTE.testo,background:"rgba(9,12,20,0.72)",borderRadius:RAD.pill,padding:"2px 8px"}}>{_fmtOf(rr)}</span>
       </div>);})()}
-      <div style={{background:"repeating-linear-gradient(0deg,#2c6a2f 0 22px,#2f7334 22px 44px)",padding:_c24?"4px 2px 5px":"8px 2px 10px"}}>
-        {rosterRows(rr).map((row,ri)=>(
-          <div key={ri} style={{display:"flex",justifyContent:"center",gap:3,flexWrap:"wrap",marginBottom:_c24?0:2,padding:gap204?`${Math.floor(gap204/2)}px 0 ${Math.ceil(gap204/2)}px`:0}}>
-            {row.map((pl,pi)=>{const isP=!!player&&pl.name===player.name;const _r=_R257(rr,pl);return isP?(
-              _g339?(<div key={pi} data-cpm="eroe339" style={{position:"relative"}}><JerseyIcon color={kit} number={pl.num} name={pl.name} isPlayer={true} divisa339={true} size={_js24} labelW={_lw112(row.length)} pattern={kitPatternFor(team)} color2={team&&team.c2}/>{_r&&<SegnoR257 abs/>}</div>):
+      <div data-cpm={_g3800?"campo3800":undefined} style={_g3800?{position:"relative",overflow:"hidden",background:"repeating-linear-gradient(0deg,#2a6a2e 0 34px,#317a36 34px 68px)",padding:_c24?"6px 2px 7px":"8px 2px 10px",..._pc3800?{flex:1,minHeight:"clamp(380px,calc(100vh - 360px),780px)",display:"flex",flexDirection:"column",justifyContent:"space-evenly"}:{}}:{background:"repeating-linear-gradient(0deg,#2c6a2f 0 22px,#2f7334 22px 44px)",padding:_c24?"4px 2px 5px":"8px 2px 10px"}}>
+        {_g3800&&_campo3800(team&&(team.c||team.col))}
+        {rosterRows(rr).map((row,ri,_rows)=>(
+          <div key={ri} style={{display:"flex",justifyContent:"center",gap:3,flexWrap:"wrap",marginBottom:_c24?0:2,padding:gap204?`${Math.floor(gap204/2)}px 0 ${Math.ceil(gap204/2)}px`:0,...(_g3800?{position:"relative",zIndex:1}:{})}}>
+            {row.map((pl,pi)=>_in3800((()=>{const isP=!!player&&pl.name===player.name;const _r=_R257(rr,pl);return isP?(
+              _g339?(<div key={pi} data-cpm="eroe339" className={_g3800?"cpm-eroe3800":undefined} style={{position:"relative"}}>{_g3800&&<span aria-hidden="true" className="cpm-faro3800"/>}<JerseyIcon color={kit} number={pl.num} name={pl.name} isPlayer={true} divisa339={true} size={_js24} labelW={_lw112(row.length)} pattern={kitPatternFor(team)} color2={team&&team.c2}/>{_r&&<SegnoR257 abs/>}</div>):
               <div key={pi} data-cpm="eroe339" style={{boxShadow:"0 0 0 2px #ffffff",borderRadius:RAD.sm,padding:1,position:"relative"}}><JerseyIcon color={kit} number={pl.num} name={pl.name} isPlayer={true} size={_js24} labelW={_lw112(row.length)}/>{_r&&<SegnoR257 abs/>}</div>
             ):_r?(<div key={pi} style={{position:"relative"}}><JerseyIcon color={kit} number={pl.num} name={pl.name} isPlayer={false} size={_js24} labelW={_lw112(row.length)} pattern={kitPatternFor(team)} color2={team&&team.c2}/><SegnoR257 abs/></div>)
-            :(<JerseyIcon key={pi} color={kit} number={pl.num} name={pl.name} isPlayer={false} size={_js24} labelW={_lw112(row.length)} pattern={kitPatternFor(team)} color2={team&&team.c2}/>);})}
+            :(<JerseyIcon key={pi} color={kit} number={pl.num} name={pl.name} isPlayer={false} size={_js24} labelW={_lw112(row.length)} pattern={kitPatternFor(team)} color2={team&&team.c2}/>);})(),pi,ri,_rows.length,pi,lato))}
           </div>))}
       </div>
     </Card>);
     const pr=oppTactic?clamp(oppTactic.pressure||0,0,100):0,prC=pr>66?TH.danger:pr>40?TH.warning:TH.success;
     return(
-    <div data-cpm="formazioni23" ref={ref204} data-gap204={gap204} style={{width:"100%",maxWidth:640,margin:"0 auto",display:"flex",flexDirection:"column",gap:_c24?SP.sm:SP.md}}>
+    <div data-cpm="formazioni23" ref={ref204} data-gap204={gap204} data-pc3800={_pc3800?"1":undefined} style={{width:"100%",maxWidth:_pc3800?1180:640,margin:"0 auto",display:"flex",flexDirection:"column",gap:_c24?SP.sm:SP.md}}>
+      {_g3800&&<style>{"@keyframes cpmIn3800{from{opacity:0;transform:translateY(14px) scale(.82)}to{opacity:1;transform:none}}.cpm-in3800{animation:cpmIn3800 .34s cubic-bezier(.2,.9,.3,1.25) backwards}.cpm-in3800 svg,[data-cpm=campo3800] svg{filter:drop-shadow(0 3px 2px rgba(0,0,0,.45))}.cpm-faro3800{position:absolute;left:50%;top:50%;width:150%;aspect-ratio:1;transform:translate(-50%,-55%);border-radius:50%;background:radial-gradient(circle,rgba(253,214,99,.70) 0%,rgba(253,214,99,.24) 40%,transparent 68%);pointer-events:none;z-index:-1;animation:cpmFaro3800 2.4s ease-in-out infinite}.cpm-eroe3800{isolation:isolate}@keyframes cpmFaro3800{0%,100%{opacity:.75}50%{opacity:1}}@media (prefers-reduced-motion:reduce){.cpm-faro3800{animation:none}}"}</style>}
       <Card style={{padding:`${SP.md}px ${SP.lg}px`}}>
         {/* le due colonne laterali hanno la stessa larghezza minima (a destra un gemello invisibile del tasto): il titolo resta al
             centro della testata e, se non ci sta, va a capo invece di passare sotto «Indietro» (etichette lunghe delle coppe a 360 px) */}
@@ -1202,8 +1231,13 @@ function FormationView({homeTeam,awayTeam,player,homeRoster,awayRoster,onContinu
       {/* [23/09 POC — collaudo PO «i cognomi vengono tagliati? hai molto spazio, sfruttalo!»] le due formazioni una sotto
           l'altra a tutta larghezza: ogni maglia ha ~85 px di etichetta invece di 38, i cognomi entrano interi */}
       {typeof _F2794==='function'&&_F2794()&&panca2797&&<Card data-cpm="panchina2797" role="status"><b style={{display:"block",fontSize:FS.bodyLg,color:TINTE.oro}}>Parti dalla panchina</b><span style={{fontSize:FS.body,color:TH.text,lineHeight:1.4}}>Il mister ha scelto gli undici qui sotto. Entrerai a partita iniziata.</span></Card>}
-      <Pannello team={homeTeam} rr={_homeNums} kit={homeKitCol}/>
-      <Pannello team={awayTeam} rr={_awayNums} kit={awayKitCol}/>
+      {_pc3800?(<div data-cpm="affiancate3800" style={{display:"grid",gridTemplateColumns:"1fr auto 1fr",alignItems:"stretch",gap:SP.md}}>
+        <Pannello team={homeTeam} rr={_homeNums} kit={homeKitCol} lato={0}/>
+        <div aria-hidden="true" style={{display:"flex",alignItems:"center",justifyContent:"center",width:56}}><span style={{width:56,height:56,borderRadius:"50%",display:"flex",alignItems:"center",justifyContent:"center",fontFamily:FONT_TV,fontWeight:FW.black,fontSize:FS.bodyLg,color:TINTE.testo,background:"linear-gradient(135deg,"+((homeTeam&&homeTeam.c)||"#334155")+" 0 50%,"+((awayTeam&&awayTeam.c)||"#334155")+" 50% 100%)",boxShadow:"0 0 0 3px rgba(9,12,20,0.9),0 6px 18px rgba(0,0,0,0.5)",textShadow:"0 1px 3px rgba(0,0,0,0.8)"}}>VS</span></div>
+        <Pannello team={awayTeam} rr={_awayNums} kit={awayKitCol} lato={1}/>
+      </div>):(<>
+      <Pannello team={homeTeam} rr={_homeNums} kit={homeKitCol} lato={0}/>
+      <Pannello team={awayTeam} rr={_awayNums} kit={awayKitCol} lato={1}/></>)}
       {_c24?(<div data-cpm="formaz-piede1546" ref={(p)=>{/* [giro 1546 · PO-1773] a 360x640 col testo grande le due formazioni spingevano «Ingresso in campo» sotto il bordo (668-750 px su 640): ora i due tasti restano attaccati al fondo visibile, le formazioni scorrono sopra. Come il giro 1296: il piede scende del padding dello scorritore. Rosso __CPM_NO_G1546 */try{if(!p||window.__CPM_NO_G1546)return;const sc=p.closest(".cpm-scroll");if(!sc)return;const pb=parseFloat(getComputedStyle(sc).paddingBottom)||0;p.style.bottom=(-pb)+"px";p.style.marginBottom=(-pb)+"px";}catch(_e){}}} style={(typeof window!=='undefined'&&window.__CPM_NO_G1546)?{display:"flex",gap:SP.sm}:{display:"flex",gap:SP.sm,position:"sticky",bottom:0,zIndex:5,padding:"10px 0 calc(10px + env(safe-area-inset-bottom,0px))",background:`linear-gradient(to top, ${TH.bg} 72%, transparent)`}}>
         <Btn data-pesante213=""/* [giro 213] monta la scena 3D: 1,3 s di filo principale misurati dopo il clic */ onClick={onSkip} v="ghost" style={{flex:"0 0 auto"}}>Salta l'ingresso</Btn>
         <Btn data-pesante213=""/* [giro 213] monta la scena 3D: 1,3 s di filo principale misurati dopo il clic */ onClick={onContinue} v="primary" tinta235={_t1121} size="lg" style={{flex:1}}>Ingresso in campo</Btn></div>):(<>
