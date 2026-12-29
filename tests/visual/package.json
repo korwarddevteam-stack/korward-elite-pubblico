@@ -416,6 +416,7 @@
     "arbitro-2112": "node arbitro-2112.mjs",
     "rigore-area-3210": "node rigore-area-3210.mjs",
     "rigore-rincorsa-3213": "node rigore-rincorsa-3213.mjs",
+    "rincorsa-3593": "node rincorsa-3593.mjs",
     "tabellone-piazzato-3301": "node tabellone-piazzato-3301.mjs",
     "punizione-ferma-3211": "node punizione-ferma-3211.mjs",
     "rigore-posti-2112": "node rigore-posti-2112.mjs",
