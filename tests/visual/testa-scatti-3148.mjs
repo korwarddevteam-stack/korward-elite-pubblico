@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* [giro 3148 · PO-3375] LA TESTA NON SCATTA NELLE SCENE 3D FUORI PARTITA.
-   COME MISURA: la scena vera col suo orologio a passi di 1/30 s, 12 s (15 la festa: la risata finisce fra 11 e 13 s); per ogni persona con un nome il passo della testa fra due fotogrammi. SCATTO = oltre 0,5 cm e tre volte (piu' 2 mm) i passi vicini,
+   COME MISURA: la scena vera col suo orologio a passi di 1/30 s, 12 s (15 la zona mista e la festa: la risata finisce fra 11 e 13 s); per ogni persona con un nome il passo della testa fra due fotogrammi. SCATTO = oltre 0,5 cm e tre volte (piu' 2 mm) i passi vicini,
    oppure oltre 3 gradi e tre volte (piu' 1) i vicini. I fotogrammi attorno a uno stacco di camera non contano (li' lo sguardo cambia di proposito e non si vede). VERDE: zero scatti in sei scene.
    ROSSO (__CPM_NO_G3148): almeno uno a bordocampo, nella zona mista e alla festa (il mister che smette di ridere). Meno di 300 fotogrammi o nessuna testa = non giudicato = rosso. (~1 minuto) */
 import './fluida-2588.mjs'; import { startServer, launchBrowser } from './lib/harness.mjs'; import { apri } from './braccia-passi-1610.mjs';
@@ -12,7 +12,7 @@ const conto = w => { const tg = [], L = []; for (let i = 2; i <= w.n; i++) { con
 const V = ['festa', 'bordocampo', 'zonamista', 'ufficio', 'conf2588', 'spogliatoio'], R = ['festa', 'bordocampo', 'zonamista'];
 const srv = await startServer(), b = await launchBrowser(), guai = [], coda = [...R.map(s => [s, true]), ...V.map(s => [s, false])];
 await Promise.all([0, 1, 2].map(async () => { while (coda.length) { const [sc, rosso] = coda.shift(), n = `${rosso ? 'rosso' : 'verde'} ${sc}`; let w = null, pe = [];
-  try { const r = await apri(b, srv.address().port, sc, { sec: sc === 'festa' ? 15 : 12, dsf: 1, eti: rosso ? '-r3148' : '-v3148', flag: rosso ? ['__CPM_NO_G3148'] : [], conta, pagina: async p => { const c = p.context(), k = c.close.bind(c); c.close = async () => { w = await p.evaluate(() => window.__W3148 || null).catch(() => null); return k(); }; } }); pe = r.pe; } catch (e) { pe = [String(e).slice(0, 120)]; }
+  try { const r = await apri(b, srv.address().port, sc, { sec: sc === 'festa' || sc === 'zonamista' ? 15 : 12/* [giro 3524] la zona mista parte un secondo dopo (corpi a pezzi): gli scatti del rosso cadevano sull'ultimo fotogramma dei 12 s */, dsf: 1, eti: rosso ? '-r3148' : '-v3148', flag: rosso ? ['__CPM_NO_G3148'] : [], conta, pagina: async p => { const c = p.context(), k = c.close.bind(c); c.close = async () => { w = await p.evaluate(() => window.__W3148 || null).catch(() => null); return k(); }; } }); pe = r.pe; } catch (e) { pe = [String(e).slice(0, 120)]; }
   const N = w ? Object.keys(w.b).length : 0; if (!w || w.n < 300 || !N || pe.length) { guai.push(`${n}: non giudicato (${w ? w.n : 0} fotogrammi, ${N} teste) ${pe[0] || ''}`); continue; }
   const S = conto(w); console.log(`${n}: ${N} teste, ${w.n} fotogrammi, ${S.length} scatti ${S.slice(0, 3).join(' · ')}`);
   if (rosso ? !S.length : S.length) guai.push(`${n}: ${S.length} scatti ${S.slice(0, 3).join(' · ')}`); } }));

@@ -1,18 +1,19 @@
 #!/usr/bin/env node
-// [giro 2722 PO-2949] L'AVVERSARIO SALTA L'EROE: LA CAMERA LO SEGUE SUBITO. Partita vera a passo fisso (film-1700.mjs, seme 293 (dal giro 2819; prima 202), Centrocampista, tramonto, secondo highlight, contrasto fallito, highlight normale,
-// corpi accesi, 384x758). Misurato: si aspettava il riquadro dell'esito e per un secondo chi andava via col pallone stava tagliato sul bordo.
-// Misura: da 0,45 a 0,95 s dopo che il pallone e' a piu' di 4 u dall'eroe, quota di fotogrammi col pallone lontano dal bordo (|x| < 0,83) e la testa dell'eroe nel quadro disegnato. Verde: almeno 0,85. Rosso (__CPM_NO_G2722): al massimo 0,25.
-// Meno di 8 fotogrammi: «non giudicato» = rosso.
+// [giro 2722 PO-2949] L'AVVERSARIO SALTA L'EROE: LA CAMERA LO SEGUE SUBITO, senza aspettare il riquadro dell'esito (per un secondo e piu' chi andava via col pallone stava tagliato sul bordo).
+// Dal giro 3555 su scene forzate a passo fisso (film-1700, seme 61, gi130 e gi155, contrasto fallito, highlight normale): prima dipendeva dal secondo highlight di una partita vera, che a ogni modifica
+// del motore poteva non essere piu' un contrasto perso («verde null, rosso null», gia' sulla 795).
+// Misura: secondi fra quando il pallone supera l'eroe (1,2 u verso la nostra porta) e quando parte il finale. Verde: al massimo 0,4. Rosso (__CPM_NO_G2722): almeno 1. Finale o sorpasso mai visti: «non giudicato» = rosso.
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+const SCENE = ['130', '155'];
 const film = rosso => new Promise(ok => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'ss2722-'));
-  const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: ['ignore', 'ignore', 'inherit'], env: { ...process.env, CPM_OUT: d, CPM_SEME: '293', CPM_NOME: '293', CPM_RUOLO: 'Centrocampista', CPM_TOD: 'dusk', CPM_ESITO: 'fail', CPM_HL: '2', CPM_POLITICA: 'shot',
-    CPM_OGNI: '2', CPM_W: '384', CPM_H: '758', CPM_LEGGI: '__CPM_G96', CPM_MAXF: '230', CPM_FLAGS: '__CPM_CONTA2178=0' + (rosso ? ',__CPM_NO_G2722' : '') } });
-  p.on('exit', () => { let S = []; try { S = JSON.parse(fs.readFileSync(d + '/indice.json')); } catch (e) {} fs.rmSync(d, { recursive: true, force: true });
-    const T = S.filter(x => x.ph === 'hl_result').map(x => x.v && x.v.__CPM_G96).filter(g => g && g.hw && g.bw && g.hh && g.b), i = T.findIndex(g => Math.hypot(g.bw[0] - g.hw[0], g.bw[2] - g.hw[1]) > 4), F = i < 0 ? [] : T.slice(i + 7, i + 15);
-    ok(F.length < 8 ? null : { n: F.length, insieme: +(F.filter(g => Math.abs(g.b[0]) < 0.83 && Math.abs(g.b[1]) < 0.97 && Math.abs(g.hh[0]) < 0.95 && Math.abs(g.hh[1]) < 0.95).length / F.length).toFixed(2) }); }); });
-const [V, R] = await Promise.all([film(0), film(1)]);
-const okV = !!V && V.insieme >= 0.85, okR = !!R && R.insieme <= 0.25;
-console.log((okV ? '✓' : '✗') + ' verde ' + JSON.stringify(V) + '\n' + (okR ? '✓' : '✗') + ' rosso ' + JSON.stringify(R) + '\n' + (okV && okR ? '✅ saltato-subito-2722 verde' : '❌ saltato-subito-2722 ROSSO')); process.exit(okV && okR ? 0 : 1);
+  const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: ['ignore', 'ignore', 'inherit'], env: { ...process.env, CPM_OUT: d, CPM_SEME: '61', CPM_GI: SCENE.join(','), CPM_ESITO: 'fail',
+    CPM_SEC: '4', CPM_OGNI: '0', CPM_FLAGS: '__CPM_NO_G2986=0,__CPM_CONTA2178=0' + (rosso ? ',__CPM_NO_G2722' : '') } });
+  p.on('exit', () => { let S = {}; try { S = JSON.parse(fs.readFileSync(d + '/scene.json')); } catch (e) {} fs.rmSync(d, { recursive: true, force: true }); ok(SCENE.map(gi => misura(S[gi] || []))); }); });
+function misura(F) { const i = F.findIndex(f => f.hw && f.bw && f.hw[0] - f.bw[0] > 1.2), n = F.findIndex(f => f.pp); return i < 0 || n < 0 ? null : { passa: i, finale: n, attesa: +(Math.max(0, n - i) * 0.033).toFixed(2) }; }
+const [V, R] = await Promise.all([film(0), film(1)]); let ko = 0;
+SCENE.forEach((gi, k) => { const v = V[k], r = R[k], okV = !!v && v.attesa <= 0.4, okR = !!r && r.attesa >= 1; if (!okV || !okR) ko++;
+  console.log(`${okV ? '✓' : '✗'} gi${gi} verde ${JSON.stringify(v)}\n${okR ? '✓' : '✗'} gi${gi} rosso ${JSON.stringify(r)}`); });
+console.log(ko ? '❌ saltato-subito-2722 ROSSO' : '✅ saltato-subito-2722 verde'); process.exit(ko ? 1 : 0);

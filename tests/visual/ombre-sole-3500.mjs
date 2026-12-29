@@ -1,0 +1,41 @@
+#!/usr/bin/env node
+/* [giro 3500 · PO-3727] GUARDIANO: NIENTE OMBRE SENZA PERSONA. Fuori partita chi aspetta il suo volto non si disegna (giro 3397): la sua ombra di contatto restava sul prato da sola.
+   Apre il ritiro (dischi morbidi) la presentazione (ombre di _ombre1029 e luce vera) e gli autografi coi volti trattenuti: a ogni disegno a velo alzato conta le ombre DISEGNATE senza un corpo disegnato
+   entro 60 cm (piu' le sagome della luce vera, _luce1895, e le impronte delle scarpe, _orme2900), e le ombre di chi si vede. Poi libera i volti: le ombre devono tornare tutte.
+     A · ombre senza persona: 0 · B · chi si vede ha la sua ombra · C · la prova ha visto davvero corpi spenti · D · a volti arrivati nessuna ombra e' rimasta spenta
+   Il viso in prestito (giro 3527) resta spento in tutti e due i bracci: con lui quasi nessuno aspetta piu', e la regola vale per chi il prestito non lo prende (eroe, mister, presidente).
+   Uso: npm run ombre-sole-3500 · CPM_ROSSO=1 (__CPM_NO_G3500) deve bocciare A. */
+import fs from 'node:fs';
+if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
+const { startServer, launchBrowser, installCdnRoutes, sleep } = await import('./lib/harness.mjs');
+const src = fs.readFileSync(new URL('./censimento-scene-1029.mjs', import.meta.url), 'utf8'), pz = src.slice(src.indexOf('const CLUB'), src.indexOf('const scelte'));
+const { SCENE } = await import('data:text/javascript;base64,' + Buffer.from(pz + '\nexport {SCENE};').toString('base64')); SCENE.ritiro[1] = { ...SCENE.ritiro[1], idea: 'campo' };
+const ROSSO = process.env.CPM_ROSSO === '1', FOTO = process.env.CPM_FOTO || '', scelte = (process.argv[2] || 'ritiro,presentazione1,autografi').split(','), srv = await startServer(), b = await launchBrowser(), ko = new Set();
+const ok = (l, c, m) => { if (!c) ko.add(l); console.log((c ? '  ✓ ' : '  ✗ ') + l + ' · ' + m); };
+for (const n of scelte) { if (!SCENE[n]) { ok('C', false, 'scena sconosciuta ' + n); continue; }
+  const x = await b.newContext({ viewport: { width: 384, height: 758 }, serviceWorkers: 'block' }), p = await x.newPage(), err = []; await installCdnRoutes(x); p.on('pageerror', e => err.push(String(e.message).slice(0, 120)));
+  await p.addInitScript(r => { Object.assign(window, { __CPM_GLB: true, __CPM_G2794: 1, __CPM_SCENE2569: 1, __CPM_UFFICIO862: 1, __CPM_NO_G3527: 1 }, r ? { __CPM_NO_G3500: 1 } : {}); }, ROSSO);
+  await p.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 }); await p.waitForFunction(() => document.getElementById('root').children.length > 0, null, { timeout: 90000 });
+  await p.evaluate(([comp, props]) => { const T = THREE, W = T.WebGLRenderer, G = window.__O35 = { dis: 0, sole: 0, maxSole: 0, spentiMax: 0, conOmbra: 0, senza: 0, ombre: 0, blocca: true }, a = new T.Vector3(), c = new T.Vector3();
+    const disegnato = o => { for (let q = o; q; q = q.parent) if (!q.visible) return false; return true; };
+    const conta = (s, attesi) => { const C = [], O = []; let spenti = 0; s.traverse(o => { const u = o.userData; if (u.testa470 && u.chi240) { o.getWorldPosition(a); const v = disegnato(o); if (!v) spenti++; let pr = o; while (pr.parent && pr.parent !== s) pr = pr.parent; C.push([a.x, a.z, v, o]); }
+        else if (o.isMesh && o.material && (u.di3500 || (typeof _omb1029sT !== 'undefined' && _omb1029sT && o.material.map === _omb1029sT && o.scale.x >= 0.5)) && !u.sparsa1905) { o.getWorldPosition(c); O.push([c.x, c.z, disegnato(o), u.di3500 || null]); } });
+      const sopra = (q, o) => { for (let k = o; k; k = k.parent) if (k === q) return true; return false; }; G.dis++; G.ombre = O.length; G.spentiMax = Math.max(G.spentiMax, spenti); let sole = 0;
+      /* solo ombre che hanno un corpo loro, acceso o spento: quelle di sacche e casse non c'entrano */
+      for (const o of O) { if (!o[2]) continue; const suoi = C.filter(k => o[3] ? sopra(o[3], k[3]) : Math.hypot(k[0] - o[0], k[1] - o[1]) < 0.5); if (suoi.length && !suoi.some(k => k[2])) sole++; }
+      for (const k of C) { if (!k[2]) continue; const s1 = O.some(o => o[3] ? sopra(o[3], k[3]) : Math.hypot(k[0] - o[0], k[1] - o[1]) < 0.6); if (!s1) continue; const v = O.some(o => o[2] && (o[3] ? sopra(o[3], k[3]) : Math.hypot(k[0] - o[0], k[1] - o[1]) < 0.6)); v ? G.conOmbra++ : G.senza++; }
+      const L5 = s.userData.luce1895; if (L5 && !L5.L.muto) { let q = 0; for (const [o, k] of L5.C) if (k.visible && o.isSkinnedMesh && C.some(z => !z[2] && sopra(z[3], o))) q++; G.sagome = Math.max(G.sagome | 0, L5.C.length); if (G.dis > 6) G.luce = Math.max(G.luce | 0, q); }
+      const IP = s.userData.orme2900 && s.userData.orme2900.IP, M4 = new T.Matrix4(); if (IP && IP.visible) { let q = 0; for (let i = 0; i < IP.count; i++) { IP.getMatrixAt(i, M4); const e = M4.elements, v = C.map(k => [Math.hypot(k[0] - e[12], k[1] - e[14]), k[2]]).sort((p, z) => p[0] - z[0])[0]; if (v && v[0] < 0.7 && !v[1] && !C.some(k => k[2] && Math.hypot(k[0] - e[12], k[1] - e[14]) < 0.9)) q++; } G.orme = Math.max(G.orme | 0, IP.count); if (G.dis > 6) G.ormeSole = Math.max(G.ormeSole | 0, q); }
+      G.sole += sole; G.maxSole = Math.max(G.maxSole, sole); G.ora = { sole, attesi: attesi, nascosti: spenti, accese: O.filter(o => o[2]).length }; };
+    /* il disegno vero e' quello dentro il velo: si ascolta il primo oggetto disegnato di ogni giro */
+    THREE.WebGLRenderer = function (o) { const r = new W(o), R = r.render; let fatto = false, sc = null; r.render = function (s, cam) { fatto = false; sc = s; const V = r.__velo1029; if (s && s.isScene && !s.__o35) { s.__o35 = 1; const B = s.onBeforeRender; s.onBeforeRender = function () { if (!fatto && !(r.__velo1029 || {}).velato) { fatto = true; try { conta(sc, r.__v3397 ? r.__v3397.via.length : 0); } catch (e) { G.err = String(e); } } return B.apply(this, arguments); }; }
+        /* volti trattenuti: due corpi su tre aspettano finche' G.blocca */ if (G.blocca && s && s.isScene && !(V || {}).velato) { let k = 0; s.traverse(q => { const t = q.userData.testa470; if (t && q.userData.chi240 && k++ % 3) { if (t.pronta) { t.pronta = false; (G.presi || (G.presi = [])).push(t); } } }); }
+        return R.apply(r, arguments); }; return r; };
+    document.getElementById('root').style.display = 'none'; const ld = document.getElementById('ld'); if (ld) ld.style.setProperty('display', 'none', 'important'); const el = document.createElement('div'); el.style.cssText = 'position:fixed;inset:0;background:#000'; document.body.appendChild(el); ReactDOM.createRoot(el).render(React.createElement(eval(comp), props)); }, SCENE[n]);
+  await p.waitForFunction(() => window.__O35.dis >= 12, null, { timeout: 90000, polling: 200 }).catch(() => {}); if (FOTO) await p.screenshot({ path: `${FOTO}/${n}-${ROSSO ? 'rosso' : 'verde'}.png` });
+  const g = await p.evaluate(() => { const G = { ...window.__O35, presi: null }; const O = window.__O35; O.blocca = false; (O.presi || []).forEach(t => { t.pronta = true; }); return G; }); await sleep(500);
+  await p.waitForFunction(() => window.__O35.ora && !window.__O35.ora.attesi, null, { timeout: 60000, polling: 300 }).catch(() => {}); await sleep(1000); const f = await p.evaluate(() => window.__O35.ora);
+  ok('A', g.dis >= 12 && !g.err && g.sole === 0 && !g.luce && !g.ormeSole, `${n}: ombre senza persona ${g.maxSole} al massimo (${g.sole} in ${g.dis} disegni), sagome di luce senza persona ${g.luce | 0} su ${g.sagome | 0}, impronte ${g.ormeSole | 0} su ${g.orme | 0} ${g.err || ''}`);
+  ok('B', (g.conOmbra > 0 || g.ombre < 2/* seduti: solo impronte */) && !g.senza, `${n}: chi si vede con la sua ombra ${g.conOmbra}, senza ${g.senza}`); ok('C', g.spentiMax > 0, `${n}: corpi spenti nella prova ${g.spentiMax}, ombre in scena ${g.ombre}`);
+  ok('D', f && !f.attesi && !f.sole && f.accese > 0, `${n}: a volti arrivati ${JSON.stringify(f)}`); ok('E', !err.length, `${n}: errori ${err[0] || 0}`); await x.close(); }
+await b.close(); srv.close(); const esito = ROSSO ? ko.has('A') && !['B', 'C', 'D', 'E'].some(l => ko.has(l)) : !ko.size; console.log(`${esito ? 'PASS' : 'FAIL'} [${ROSSO ? 'rosso' : 'verde'}] niente ombre senza persona`); process.exit(esito ? 0 : 1);

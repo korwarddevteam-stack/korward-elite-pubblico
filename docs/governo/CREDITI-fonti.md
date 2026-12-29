@@ -55,3 +55,27 @@ entreranno nel gioco; la riga di cortesia è preparata (non attivata) nel rappor
 - **Scaricamento:** **scaricato dal PO il 12/11/2026** (carrello Gumroad a prezzo 0) e messo a disposizione della sessione tramite una sua cartella Drive condivisa via link; zip: pack 05 135.824.549 byte, sha256 `1a26159823911a0b509cee8b82e1f9916714dcf0dc71e90139ece7fc99792c44` · pack 04 161.335.621 byte, sha256 `56fcdcc77ceb7d4591309fbb088f32c35f2a39aebe087344fff1282c69721786`
 - **Originali:** gli zip e gli FBX **non sono nel repository né in `dist/`** (tenuti solo in una cartella temporanea fuori dal clone e cancellati a fine giro); rete di sicurezza in `.gitignore`
 - **Rischio repo pubblico:** il GLB convertito si scarica come file a sé dal repository pubblico; se questo sia «redistribute … as a standalone product»: Non posso confermarlo. **Rischio accettato dal PO il 12/11/2026**, come per CGTrader e Mixamo
+
+## Altri brani e suoni di terzi nel repo (giri 161-3513, aggiunto il 28/12)
+
+Righe prese da `docs/sviluppo/RAPPORTO-giro3513.md`: licenza letta sulla pagina dell'autore alla data indicata in ogni riga; quelle datate 28/12 lette quel giorno alla fonte, le altre alla data del registro, non rilette il 28/12. Ogni file ha la sua riga in `assets/audio/LICENZE.json`.
+
+- Suoni della folla «Match amical France-USA» (`sfx/crowd/ohh-1` e altri 4) — giro 161 · Romainbehar (Wikimedia Commons, «Own work», 9 June 2018) · CC0 1.0 · commons.wikimedia.org/wiki/File:Match_amical_France-USA_-_58241_spectateurs_-_Action_rat%C3%A9e_sur_faute_21h38.ogg, letta il 11/11
+- Musica «Triumphant» — giro 161 (`music/awards/trionfo`) · Emma_MA · CC0 · opengameart.org/content/triumphant, letta il 11/11
+- Musica «The World Is Ours» — giro 161 (`music/ceremony/il-mondo-e-nostro`) · Zane Little Music · CC0 · opengameart.org/content/the-world-is-ours, letta il 11/11
+- Musica «Storm Chasers» — giro 316 (`music/ceremony/cacciatori-di-tempeste`) · Eldritch Grim · CC0 · opengameart.org/content/storm-chasers, letta il 21/11
+- Suono «The Designer's Choice», Ambiences (`sfx/crowd/caldo-2`) — giro 161 · Nicholas A. Judy (The Designer's Choice) · CC0 1.0 · archive.org/details/Designers-Choice-Collection-Ambiences, letta il 11/11
+- Musica «Determined Pursuit (Epic Orchestra Loop)» — giro 429 (`music/menu/429-a-orchestra`) · Emma_MA · CC0 · opengameart.org/content/determined-pursuit-epic-orchestra-loop, letta il 27/11
+- Musica «Virtual Rush (loop)» — giro 429, non usato nel gioco (`music/menu/429-b-elettronica`) · Vitalezzz · CC0 · opengameart.org/content/virtual-rush, letta il 27/11
+- Musica «Fever Stadium (bpm165)» — giro 429 e 2562 (`music/menu/429-c-stadio`) · MintoDog · CC0 · opengameart.org/content/fever-stadium, letta il 27/11
+- Musica «The Ancient Legend» — giro 2696 (`music/temi/2696-vigilia`) · vitalezzz · CC0 · opengameart.org/content/the-ancient-legend, letta il 25/12
+- Musica «A Legend Will Rise» — giro 2696 (`music/temi/2696-vittoria`) · CodeManu · CC0 · opengameart.org/content/a-legend-will-rise-orchestral, letta il 25/12
+- Musica «At Home - Orchestral» — giro 2696 (`music/temi/2696-vita`) · Wolfgang_ · CC0 · opengameart.org/content/at-home-orchestral, letta il 25/12
+- Musica «Prologue Theme» — giro 2696 (`music/temi/2696-presidente`) · CleytonKauffman · CC0 · opengameart.org/content/prologue-theme, letta il 25/12
+- Musica «Cinematic percussion loop» — giro 3497 (`music/temi/2696-vigilia-b`) · Marwan Antonios · CC0 · opengameart.org/content/cinematic-percussion-loop, letta il 28/12
+- Musica «Hero's Reprise» — giro 3496 (`music/temi/2696-vittoria-b`) · nene · CC0 · opengameart.org/content/heros-reprise, letta il 28/12
+- Musica «Silver Lining (2025 remix)» — giro 3496 (`music/temi/2696-vita-b`) · Bobjt · CC0 · opengameart.org/content/silver-lining, letta il 28/12
+- Musica «Pirates Incoming» — giro 3497 (`music/temi/2696-vigilia-c`) · Eldritch Grim · CC0 · opengameart.org/content/pirates-incoming, letta il 28/12
+- Musica «Happy moments (piano 1.4)» — giro 3513 (`music/temi/2696-tenera`) · Centurion_of_war · CC0 · opengameart.org/content/happy-moments, letta il 28/12
+- Musica «Epic Trial» — giro 3513 (`music/temi/2696-sfida`) · Eldritch Grim · CC0 · opengameart.org/content/epic-trial, letta il 28/12
+- Suoni di tamburi, cori, campo e ambienti — giri 2693-2695, 3494, 3513 · generati per Korward Elite · nostri: nessun campione di terzi (la sala parte dal letto CC0 `sfx/crowd/letto-2`) · tools/audio-2693/, tools/audio-3494/genera.py

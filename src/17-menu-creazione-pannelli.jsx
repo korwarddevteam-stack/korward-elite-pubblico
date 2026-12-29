@@ -187,11 +187,18 @@ const CREDITI254=[
     {n:"«Happy Adventure (Loop)»",d:"Musica della carriera. Fonte: opengameart.org",aut:"TinyWorlds",lic:"CC0 1.0 (pubblico dominio)"},
     /* [giro 2696] i cinque temi, CC0: attribuzione non richiesta, voci di cortesia */
     ...((typeof window!=='undefined'&&window.__CPM_NO_G2696)?[]:[
-    {n:"«The Ancient Legend»",d:"Musica della vigilia di una grande partita. Fonte: opengameart.org",aut:"vitalezzz",lic:"CC0 (pubblico dominio)"},
+    {n:"«The Ancient Legend»",d:"Musica della notte prima della finale. Fonte: opengameart.org",aut:"vitalezzz",lic:"CC0 (pubblico dominio)"},
     {n:"«A Legend Will Rise»",d:"Musica della vittoria. Fonte: opengameart.org",aut:"CodeManu",lic:"CC0 (pubblico dominio)"},
-    {n:"«Sad Orchestral Theme»",d:"Musica della sconfitta. Fonte: opengameart.org",aut:"Gichco",lic:"CC0 (pubblico dominio)"},
     {n:"«At Home - Orchestral»",d:"Musica delle scene fuori dal campo. Fonte: opengameart.org",aut:"Wolfgang_",lic:"CC0 (pubblico dominio)"},
     {n:"«Prologue Theme»",d:"Musica dell'ufficio e della firma. Fonte: opengameart.org",aut:"Cleyton Kauffman",lic:"CC0 (pubblico dominio)"}]),
+    /* [giro 3496] le seconde tracce, CC0: voci di cortesia */
+    ...((typeof window!=='undefined'&&window.__CPM_NO_G3496)?[]:[
+    {n:"«Cinematic percussion loop»",d:"Musica della riunione tecnica e della vigilia. Fonte: opengameart.org",aut:"Marwan Antonios",lic:"CC0 (pubblico dominio)"},
+    {n:"«Pirates Incoming»",d:"Seconda musica della vigilia. Fonte: opengameart.org",aut:"Eldritch Grim",lic:"CC0 (pubblico dominio)"},
+    {n:"«Hero's Reprise»",d:"Seconda musica della vittoria. Fonte: opengameart.org",aut:"nene",lic:"CC0 (pubblico dominio)"},
+    {n:"«Silver Lining (2025 remix)»",d:"Seconda musica delle scene fuori dal campo. Fonte: opengameart.org",aut:"Bobjt",lic:"CC0 (pubblico dominio)"},
+    /* [giro 3513] */{n:"«Happy moments (piano 1.4)»",d:"Musica di nozze e nascita. Fonte: opengameart.org",aut:"Centurion_of_war",lic:"CC0 (pubblico dominio)"},
+    {n:"«Epic Trial»",d:"Musica dell'arrivo in un club nuovo e dei momenti di tensione. Fonte: opengameart.org",aut:"Eldritch Grim",lic:"CC0 (pubblico dominio)"}]),
     /* [giro 161] le tre sorgenti nuove: l'«ohh» dello stadio e i due brani delle cerimonie (voci assenti col rosso __CPM_NO_G161) */
     ...((typeof window!=='undefined'&&window.__CPM_NO_G161)?[]:[
     {n:"«Match amical France-USA — 58241 spectateurs — Action ratée sur faute»",d:((typeof window!=='undefined'&&window.__CPM_NO_G172)?"«Ohh» del pubblico":"Brusio e «ohh» del pubblico")/* [giro 172] il letto della folla viene da questa registrazione */+". Fonte: Wikimedia Commons",aut:"Romainbehar",lic:"CC0 1.0 (pubblico dominio)"},
@@ -317,7 +324,19 @@ async function salvaCopia331(){
   return{n,nome};
 }
 function _gap1204(){try{return (typeof window!=='undefined'&&window.__CPM_NO_G1204)?SP.sm:SP.box;}catch(_e){return SP.box;}}
+/* [giro 3473 · PO-3700] «CONTINUA» PREPARATO MENTRE LA SCHERMATA ASPETTA. Dentro il tocco cadevano la creazione del contesto audio e la prima esecuzione della
+   migrazione del salvataggio (codice mai eseguito, elenchi dei nomi e delle rose ancora vuoti): 100-150 ms a x4. Ora si fanno a schermata ferma, in due compiti
+   separati, sul salvataggio piu' recente: la migrazione gira su una copia letta apposta e il risultato si butta, conta solo che codice e elenchi siano pronti.
+   Chi tocca prima trova tutto come prima. Rosso __CPM_NO_G3473. */
+let _fatto3473=false;
+function scaldaContinua3473(slots){try{if(_fatto3473||window.__CPM_NO_G3473)return;const v=(slots||[]).filter(s=>s&&!s.corrupted&&!s.error&&!s.retired).sort((a,b)=>(b.savedAt||0)-(a.savedAt||0))[0];if(!v)return;
+  let vivo=true;const W=window.__CPM_W3473={audio:0,migra:0},idle=f=>{const g=()=>{if(vivo)f();};if(typeof requestIdleCallback==='function')requestIdleCallback(g,{timeout:1500});else setTimeout(g,60);};
+  const via=()=>{vivo=false;};document.addEventListener('pointerdown',via,{capture:true,once:true});
+  const t=setTimeout(()=>idle(()=>{_fatto3473=true;const a=performance.now();try{AudioMgr.prepara3473();}catch(_e){}W.audio=performance.now()-a;
+    storage.load(v.slot).then(d=>{if(d&&d.player&&typeof migratePlayer==='function'&&!(typeof troppoNuovo399==='function'&&troppoNuovo399(d)))idle(()=>{const b=performance.now();try{migratePlayer(d.player);}catch(_e){}W.migra=performance.now()-b;});}).catch(()=>{});}),500);
+  return()=>{vivo=false;clearTimeout(t);document.removeEventListener('pointerdown',via,true);};}catch(_e){}}
 function HomeScreen({onNew,onLoad,onDelete,onImport,slots}){
+  useEffect(()=>scaldaContinua3473(slots),[slots]);
   const _dk=window.innerWidth>=640;
   const[copia331,setCopia331]=useState(null);
   const[confirmDel,setConfirmDel]=useState(null);
@@ -1403,6 +1422,7 @@ function nuoviTraguardi441(p){
 }
 function addioAperto441(p){return !_no441()&&!!p&&(p.proStatus||"u18")==="pro"&&(p.age|0)>=32&&(p.nationalCaps|0)>=20&&!p.addioNaz441&&(p.week||1)<=6&&!(p.addioChiesto441===(p.season||1));}
 function CardTraguardo441({player,onChiudi}){
+  useMomento3514(!_no441()&&player&&player.trag441Nuovo?'career.milestone':null);
   if(_no441())return null;const id=player&&player.trag441Nuovo;const t=id&&TRAG441.find(x=>x.id===id);if(!t)return null;
   const a=albo441(player.nation);const flag=(NAT_CLUB_DATA[player.nation]||{}).nat||"🏳";
   const extra=id==="recPres"?`Superato ${a.pres[0].nome} (${a.pres[0].n}).`:id==="recGol"?`Superato ${a.gol[0].nome} (${a.gol[0].n} gol).`:"";
@@ -1558,6 +1578,7 @@ function segnaConvocazione848(p,chiavi){const f=p.convocazioni848||{};let prima=
   return{...p,convocazioni848:{prima,tornei:tornei.slice(-12)}};}
 function Convocazione848({dati,onChiudi}){
   const fatto=React.useRef(false);const chiudi=()=>{if(fatto.current)return;fatto.current=true;try{onChiudi&&onChiudi();}catch(_e){}};
+  useMomento3514(dati&&!(dati.scena2461&&_g2461())?'career.callup':null);
   if(!dati)return null;
   return(<div data-cpm="convocazione848">
     <style>{"@keyframes cpmPop919{from{opacity:0;transform:translateY(22px) scale(.94)}to{opacity:1;transform:none}}@keyframes cpmPop919Velo{from{opacity:0}to{opacity:1}}@keyframes cpmFesta942{0%{transform:translateY(-10vh) rotate(0deg)}100%{transform:translateY(112vh) rotate(420deg)}}"}</style>
@@ -1834,6 +1855,9 @@ function Convocati2461({dati,onChiudi}){
       if(dt>=beats[b][1]){clearInterval(id);if(b>=beats.length-1)chiudi();else{setB(v=>v+1);setT(0);}}},50);
     try{if(typeof window!=='undefined')window.__CPM_SCENA2461={tipo:S&&S.tipo,beat:beats[b][0],nBeat:beats.length,righe:righe.length,iEroe:iE};}catch(_e){}
     return()=>clearInterval(id);},[b]);// eslint-disable-line
+  /* [giro 3514] la lista si legge sui tamburi, coi fotografi in sala; la sigla parte quando il lettore arriva al tuo nome */
+  useTema2696(S&&_g3514()?(chi?'vita':vig?'notte':'riunione'):null);useAmbiente3494(S&&_g3514()&&!vig&&!chi?'sala':null);
+  useMomento3514(S&&beats[b][0]==='lista'&&t>=(iE+1)*_PASSO2461?'career.callup':null);
   if(!S)return null;
   const k=beats[b][0];
   /* lista: un nome ogni _PASSO2461 ms, sul tuo nome la lista si ferma _SOSTA2461 ms */
@@ -2252,6 +2276,7 @@ function CareerEndScreen({retData,onNewGame,onNewGamePlus}){
   // [6.58.0] CERIMONIA DI RITIRO — tributo d'addio animato (flash-safe) prima del riepilogo. Saltata con reduced-motion.
   const _reduceCer=(typeof window!=='undefined'&&window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const [cer,setCer]=useState(!_reduceCer);
+  useRitiro3516(cer);/* [giro 3516] */
   const [cer2,setCer2]=useState(false);// [7.20.0] atto II: la lettera d'addio + maglia ritirata
   const bio=generateRetirementBio(p,legacyScore);
   /* [7.20.0 L'ADDIO AL CALCIO — backlog favola] atto II della cerimonia: LETTERA D'ADDIO in prima persona
@@ -3982,6 +4007,7 @@ function TutorialOverlay({name,step,onNext,onSkip,rivista,player,onParti,onPassi
 }
 /* Sprint 217 — MilestoneCelebrationModal: overlay per milestone big (g50,g100,m100,ovr90) */
 function MilestoneCelebrationModal({milestone:_m0,onDismiss}){
+  useMomento3514(_m0?(/record/i.test(_m0.txt||'')?'career.record':/❌|💔|spezzat|mancat|tradit/i.test(_m0.txt||'')?'notify.neg172':'career.milestone'):null);
   const milestone=_F2794()?{..._m0,color:TINTE.oro}:_m0;/* [giro 2943] un oro solo per tutte le tappe: prima rosso, viola o verde secondo la tappa */
   const _f97=_F2794();React.useEffect(()=>{if(_f97)return;/* [giro 2797] si chiude da te: sparendo da sola, il dito finiva su «Tienila per dopo» della carta sotto */const t=setTimeout(onDismiss,4500);return()=>clearTimeout(t);},[]);
   const icon=milestone.txt.split(" ")[0];
@@ -5170,29 +5196,38 @@ function Filo2794({player,chiave,onCalendario,destra}){
 const _RIT2797=new Map();
 /* [giro 2990] la maglia col disegno vero del club: strisce, fasce, meta', banda, maniche. `motivo` = "disegno|#secondocolore" */
 function _secondo2990(pat,x,y){return pat==="stripes"||pat==="stripesw"?Math.floor(x*(pat==="stripes"?13:8)+0.5)%2===1:pat==="hoops"?Math.floor((y-0.7)*20)%2===1:pat==="halves"||pat==="half"?x>0.5:pat==="vband"?Math.abs(x-0.5)<0.11:pat==="band"?y>0.86&&y<0.94:pat==="sash"?Math.abs((x-0.18)*0.42-(y-0.72))<0.05:pat==="sleeves"?x<0.17||x>0.83:false;}
+/* [giro 3455 · PO-3682] IL RITRATTO SI SCONTORNA A TRATTI. Misurato (sito costruito, CPU x4): poco dopo l'apertura della Home lo scontorno fermava lo schermo 256-304 ms in un colpo solo, a ogni
+   ritratto nuovo. Ora le stesse operazioni cedono il passo fra una e l'altra (_aTratti3455: un tratto si chiude dopo ~8 ms) e la sfocatura somma negli stessi ordini senza controlli punto per punto:
+   immagine identica al pixel. Testimone __CPM_W3455 [tratti, ms del piu' lungo]. Rosso __CPM_NO_G3455 = un colpo solo con la sfocatura di prima. */
+function _g3455(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G3455);}catch(_e){return true;}}
+function _aTratti3455(g,ok){let n=0,mx=0;const giro=()=>{const t0=performance.now();let r;try{do{r=g.next();}while(!r.done&&(!_g3455()||performance.now()-t0<8));}catch(_e){ok(null);return;}n++;mx=Math.max(mx,performance.now()-t0);
+  if(!r.done){setTimeout(giro,0);return;}try{(window.__CPM_W3455=window.__CPM_W3455||[]).push([n,Math.round(mx)]);if(window.__CPM_W3455.length>40)window.__CPM_W3455.shift();}catch(_e){}ok(r.value);};giro();}
+function _sfoca3455(A,r,N){const C=new Float32Array(N*N),D=new Float32Array(N*N),R=new Float64Array(N);
+  for(let y=0,o=0;y<N;y++,o+=N)for(let x=0;x<N;x++){const a=x<r?0:x-r,b=x+r>=N?N-1:x+r;let q=0;for(let u=a;u<=b;u++)q+=A[o+u];C[o+x]=q/(b-a+1);}
+  for(let y=0;y<N;y++){R.fill(0);let n=0;for(let u=-r;u<=r;u++){const Y=y+u;if(Y<0)continue;const o=(Y<N?Y:N-1)*N;for(let x=0;x<N;x++)R[x]+=C[o+x];n++;}for(let x=0,o=y*N;x<N;x++)D[o+x]=R[x]/n;}return D;}
 function ritaglia2797(url,tinta,motivo,morbido=1){const k=url+"|"+tinta+"|"+morbido+(motivo?"|"+motivo:"");if(_RIT2797.has(k))return _RIT2797.get(k);
-  const P=new Promise((ok)=>{const im=new Image();im.onerror=()=>ok(null);im.onload=()=>{try{const N=300,cv=document.createElement("canvas");cv.width=cv.height=N;const g=cv.getContext("2d",{willReadFrequently:true});g.drawImage(im,0,0,N,N);const D=g.getImageData(0,0,N,N),d=D.data,V=new Uint8Array(N*N),Q=[];
+  const P=new Promise((ok)=>{const im=new Image();im.onerror=()=>ok(null);im.onload=()=>_aTratti3455((function*(){const N=300,cv=document.createElement("canvas");cv.width=cv.height=N;const g=cv.getContext("2d",{willReadFrequently:true});g.drawImage(im,0,0,N,N);const D=g.getImageData(0,0,N,N),d=D.data,V=new Uint8Array(N*N),Q=[];yield;
       const mi=i=>Math.min(d[i*4],d[i*4+1],d[i*4+2]),ma=i=>Math.max(d[i*4],d[i*4+1],d[i*4+2]),metti=(i,da)=>{if(!V[i]&&(mi(i)>222||(da!=null&&mi(i)>165&&ma(i)-mi(i)<16&&Math.abs(mi(i)-mi(da))<=3))/* l'ombra grigia del fondo sfuma piano: si toglie anche lei */){V[i]=1;Q.push(i);}};for(let x=0;x<N;x++){metti(x);metti(x*N);metti(x*N+N-1);}
-      while(Q.length){const i=Q.pop(),x=i%N,y=(i/N)|0;if(x>0)metti(i-1,i);if(x<N-1)metti(i+1,i);if(y>0)metti(i-N,i);if(y<N-1)metti(i+N,i);}
-      if(Q.length===0&&V.reduce((a,b)=>a+b,0)<N*N*0.12)return ok(null);/* una foto col suo fondo non si scontorna */
+      {let z=0;while(Q.length){if(++z%4096===0)yield;const i=Q.pop(),x=i%N,y=(i/N)|0;if(x>0)metti(i-1,i);if(x<N-1)metti(i+1,i);if(y>0)metti(i-N,i);if(y<N-1)metti(i+N,i);}}
+      if(Q.length===0&&V.reduce((a,b)=>a+b,0)<N*N*0.12)return null;/* una foto col suo fondo non si scontorna */
       /* le spalle verso il basso si allargano e basta: una maglia chiara sul fondo bianco veniva mangiata a morsi */
       {let sx=N,dx=-1;for(let y=Math.round(N*0.7);y<N;y++){for(let x=0;x<N;x++)if(!V[y*N+x]){if(x<sx)sx=x;break;}for(let x=N-1;x>=0;x--)if(!V[y*N+x]){if(x>dx)dx=x;break;}for(let x=sx;x<=dx;x++)V[y*N+x]=0;}}
       const h=String(tinta||"#374151").replace("#",""),T0=[0,2,4].map(i=>parseInt(h.substr(i,2),16)||0),mo=motivo?String(motivo).split("|"):null,T2=mo?[1,3,5].map(i=>parseInt(String(mo[1]||"").substr(i,2),16)||0):T0;
       /* [giro 2991] LA MAGLIA E LE SPALLE SENZA SCALINI: la maglia e' una maschera sfumata (non un si'/no per pixel), si allarga ai pezzetti chiari del
          colletto rimasti fuori, e il bordo delle spalle e' lisciato. Prima il contorno copiava a morsi il fondo bianco della foto. */
-      const liscia=(A,r)=>{let B=A;for(let v=0;v<2;v++){const C=new Float32Array(N*N);for(let y=0;y<N;y++)for(let x=0;x<N;x++){let q=0,n=0;for(let u=-r;u<=r;u++){const X=v?x:x+u,Y=v?y+u:y;if(X<0||X>=N||Y<0)continue;q+=B[Math.min(N-1,Y)*N+X];n++;}C[y*N+x]=q/n;}B=C;}return B;};
+      yield;const liscia=_g3455()?(A,r)=>_sfoca3455(A,r,N):(A,r)=>{let B=A;for(let v=0;v<2;v++){const C=new Float32Array(N*N);for(let y=0;y<N;y++)for(let x=0;x<N;x++){let q=0,n=0;for(let u=-r;u<=r;u++){const X=v?x:x+u,Y=v?y+u:y;if(X<0||X>=N||Y<0)continue;q+=B[Math.min(N-1,Y)*N+X];n++;}C[y*N+x]=q/n;}B=C;}return B;};
       const S=new Float32Array(N*N),F=[],lu=i=>Math.max(d[i*4],d[i*4+1],d[i*4+2]),sa=i=>{const m=lu(i);return m?(m-mi(i))/m:0;};
-      for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x;if(V[i])continue;const mx=lu(i),sc=sa(i);if((y>N*0.72&&mx>95&&sc<0.13)||(y>N*0.6&&mx>140&&sc<0.07)){S[i]=1;F.push(i);}}
+      for(let y=0;y<N;y++){if(y%32===31)yield;for(let x=0;x<N;x++){const i=y*N+x;if(V[i])continue;const mx=lu(i),sc=sa(i);if((y>N*0.72&&mx>95&&sc<0.13)||(y>N*0.6&&mx>140&&sc<0.07)){S[i]=1;F.push(i);}}}
       for(let g=0;g<5&&F.length;g++){const L=F.splice(0);for(const i of L){const x=i%N,y=(i/N)|0;for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1]]){const X=x+a,Y=y+b;if(X<0||X>=N||Y<N*0.62||Y>=N)continue;const k=Y*N+X;if(!S[k]&&!V[k]&&lu(k)>95&&sa(k)<0.21){S[k]=1;F.push(k);}}}}
-      const K=new Float32Array(N*N);for(let i=0;i<N*N;i++)K[i]=V[i]?0:1;
-      const Kv=liscia(liscia(K,1),1),Ks=liscia(liscia(K,4),4),gr=(v,a,b)=>{const u=Math.max(0,Math.min(1,(v-a)/(b-a)));return u*u*(3-2*u);};
+      yield;const K=new Float32Array(N*N);for(let i=0;i<N*N;i++)K[i]=V[i]?0:1;
+      let Kv=liscia(K,1);yield;Kv=liscia(Kv,1);yield;let Ks=liscia(K,4);yield;Ks=liscia(Ks,4);yield;const gr=(v,a,b)=>{const u=Math.max(0,Math.min(1,(v-a)/(b-a)));return u*u*(3-2*u);};
       for(let i=0;i<N*N;i++)if(V[i]&&((i/N)|0)>N*0.7&&Ks[i]>0.3)S[i]=1;/* fuori dal bordo c'e' il bianco della foto: li' e' maglia */
-      const W=liscia(S,1);
-      for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x,j=i*4,sp=gr(y/N,0.7,0.76),mx=lu(i),m0=mi(i),w=gr(W[i],0.12,0.62);
+      yield;const W=liscia(S,1);yield;
+      for(let y=0;y<N;y++){if(y%16===15)yield;for(let x=0;x<N;x++){const i=y*N+x,j=i*4,sp=gr(y/N,0.7,0.76),mx=lu(i),m0=mi(i),w=gr(W[i],0.12,0.62);
         if(w>0){const l=V[i]?0.95:Math.min(1.18,Math.pow(Math.max(mx,sp*w*120)/202,2.4)),T=mo&&_secondo2990(mo[0],x/N,y/N)?T2:T0;for(let c=0;c<3;c++)d[j+c]=Math.min(255,d[j+c]*(1-w)+T[c]*l*w);}
-        const testa=V[i]?0:gr(Kv[i],0.58,0.99)*(Kv[i]<0.985?1-Math.max(0,Math.min(1,(m0-105)/80)):1),spalle=gr(Ks[i],0.42,0.68);d[j+3]=Math.round(255*(testa*(1-sp)+spalle*sp));}
-      for(let m=1;m<morbido;m++){const A=new Uint8Array(N*N);for(let i=0;i<N*N;i++)A[i]=d[i*4+3];for(let y=1;y<N-1;y++)for(let x=1;x<N-1;x++){const i=y*N+x;if(!A[i])continue;let q=0;for(let v=-1;v<2;v++)for(let u=-1;u<2;u++)q+=A[i+v*N+u];d[i*4+3]=Math.min(A[i],q/9);}}/* [giro 3000] grande a tutto schermo: contorno ancora piu' morbido */
-      g.putImageData(D,0,0);ok(cv.toDataURL("image/png"));}catch(_e){ok(null);}};im.src=url;});
+        const testa=V[i]?0:gr(Kv[i],0.58,0.99)*(Kv[i]<0.985?1-Math.max(0,Math.min(1,(m0-105)/80)):1),spalle=gr(Ks[i],0.42,0.68);d[j+3]=Math.round(255*(testa*(1-sp)+spalle*sp));}}
+      for(let m=1;m<morbido;m++){yield;const A=new Uint8Array(N*N);for(let i=0;i<N*N;i++)A[i]=d[i*4+3];for(let y=1;y<N-1;y++)for(let x=1;x<N-1;x++){const i=y*N+x;if(!A[i])continue;let q=0;for(let v=-1;v<2;v++)for(let u=-1;u<2;u++)q+=A[i+v*N+u];d[i*4+3]=Math.min(A[i],q/9);}}/* [giro 3000] grande a tutto schermo: contorno ancora piu' morbido */
+      yield;g.putImageData(D,0,0);yield;return cv.toDataURL("image/png");})(),ok);im.src=url;});
   _RIT2797.set(k,P);if(_RIT2797.size>24)_RIT2797.delete(_RIT2797.keys().next().value);return P;}
 /* [giro 3003] finche' il volto non arriva si vede una sagoma, mai un riquadro vuoto */
 const Sagoma3003=({h})=><svg data-cpm="sagoma3003" aria-hidden="true" width={h} height={h} viewBox="0 0 100 100" style={{display:"block",flexShrink:0,opacity:.34,animation:"cpmSag3003 1.6s ease-in-out infinite alternate"}}><style>{"@keyframes cpmSag3003{from{opacity:.2}to{opacity:.38}}@media (prefers-reduced-motion:reduce){[data-cpm=sagoma3003]{animation:none!important}}"}</style><path fill={TINTE.testo} d="M50 14c-12 0-20 9-20 22 0 14 8 27 20 27s20-13 20-27c0-13-8-22-20-22zM40 62v7c-14 4-30 8-34 31h88c-4-23-20-27-34-31v-7c-6 5-14 5-20 0z"/></svg>;
@@ -5201,10 +5236,18 @@ function Volto2797({tipo,chiave,tinta,motivo,h=96,ripiego=null,style,voltoId=nul
   const url=chiave?voltoUrl(tipo,chiave,voltoId):null;useEffect(()=>{let vivo=true;setU(null);if(url&&sagoma)prendiVolto3003(url);if(url)ritaglia2797(url,tinta,motivo,h>200?4:1/* [giro 3000] grande a tutto schermo: contorno piu' morbido */).then(x=>{if(vivo){pronta.current=x||null;setU(x||false);}});return()=>{vivo=false;};},[url,tinta,motivo]);
   if(sagoma&&!u&&(u===null||!url)){if(!pronta.current)return <Sagoma3003 h={h}/>;/* si cambia volto: resta quello di prima, velato, finche' il nuovo non c'e' */return <img data-cpm="volto2797" data-ok={0} alt="" aria-hidden="true" src={pronta.current} width={h} height={h} style={{display:"block",width:h,height:h,flexShrink:0,opacity:.45,transition:"opacity .25s",...style}}/>;}
   if(!url||u===false)return ripiego;return <img data-cpm="volto2797" data-ok={u?1:0} alt="" aria-hidden="true" src={u||undefined} width={h} height={h} style={{display:"block",width:h,height:h,flexShrink:0,opacity:u?1:0,transition:"opacity .25s",filter:"drop-shadow(0 4px 10px rgba(0,0,0,.45))",...style}}/>;}
+/* [giro 3457 · PO-3684] IL PUBBLICO DISEGNATO PESA MENO. La tribuna e lo stadio di sera erano 648 e 756 cerchi: ogni disegno e' un documento
+   a parte e il browser ne calcolava lo stile un cerchio per volta, dentro il tocco che apre la schermata. Le teste non si toccano mai fra
+   loro, quindi quelle con lo stesso colore e la stessa trasparenza stanno in una forma sola: stesso disegno. `L` = [x, y, raggio, colore,
+   trasparenza] coi numeri gia' scritti come testo. Guardiano pubblico-3457, rosso __CPM_NO_G3457. */
+function teste3457(L){if(typeof window!=="undefined"&&window.__CPM_NO_G3457)return L.map(q=>'<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+q[2]+'" fill="'+q[3]+'" opacity="'+q[4]+'"/>').join("");
+  const M=new Map();for(const q of L){const k=q[3]+"|"+q[4],R=+q[2];let v=M.get(k);if(!v)M.set(k,v=[q[3],q[4],""]);v[2]+="M"+(q[0]-R).toFixed(1)+" "+q[1]+"a"+R+" "+R+" 0 1 0 "+2*R+" 0a"+R+" "+R+" 0 1 0-"+2*R+" 0";}
+  return[...M.values()].map(v=>'<path fill="'+v[0]+'" opacity="'+v[1]+'" d="'+v[2]+'"/>').join("");}
 /* la tribuna di sera nei colori del club: sta dietro alle testate e ai momenti */
 const _TRIB2797={};
-function tribuna2797(c){const a=(c&&c.c)||"#8e1f33",b=(c&&c.c2)||"#f4f1ea",k=a+b;if(_TRIB2797[k])return _TRIB2797[k];let s="";const tin=[a,a,b,"#f4f1ea",a,"#e8b44a"];
-  for(let r=0;r<9;r++)for(let i=0;i<72;i++){const h=((i+1)*2654435761+(r+3)*40503*97)>>>0;s+='<circle cx="'+(i*5.200+(r%2)*2.600).toFixed(1)+'" cy="'+(30+r*7+((h>>3)%3)*0.7).toFixed(1)+'" r="2.200" fill="'+tin[(h>>5)%6]+'" opacity="'+(0.14+r*0.02+((h>>9)%5)*0.07).toFixed(2)+'"/>';}
+function tribuna2797(c){const a=(c&&c.c)||"#8e1f33",b=(c&&c.c2)||"#f4f1ea",k=a+b;if(_TRIB2797[k])return _TRIB2797[k];let s="";const F=[],tin=[a,a,b,"#f4f1ea",a,"#e8b44a"];
+  for(let r=0;r<9;r++)for(let i=0;i<72;i++){const h=((i+1)*2654435761+(r+3)*40503*97)>>>0;F.push([(i*5.200+(r%2)*2.600).toFixed(1),(30+r*7+((h>>3)%3)*0.7).toFixed(1),"2.200",tin[(h>>5)%6],(0.14+r*0.02+((h>>9)%5)*0.07).toFixed(2)]);}
+  s=teste3457(F);
   const faro=x=>'<circle cx="'+x+'" cy="10" r="34" fill="url(#f)"/><g fill="#fffbe8"><rect x="'+(x-11)+'" y="6" width="6" height="4"/><rect x="'+(x-3)+'" y="6" width="6" height="4"/><rect x="'+(x+5)+'" y="6" width="6" height="4"/></g><path d="M'+(x-3)+' 12L'+(x-120)+' 100H'+(x-20)+'z" fill="#fff4d0" opacity=".09"/>';
   return _TRIB2797[k]="url(\"data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 366 90" preserveAspectRatio="xMaxYMax slice"><defs><radialGradient id="f"><stop offset="0" stop-color="#fffbe8" stop-opacity=".75"/><stop offset="1" stop-color="#fffbe8" stop-opacity="0"/></radialGradient></defs>'+s+faro(210)+faro(330)+'</svg>')+"\")";}
 const scena2797=(c)=>"linear-gradient(90deg,"+tinta2797(c&&c.c)+" 0%,"+tinta2797(c&&c.c)+"f0 38%,"+tinta2797(c&&c.c)+"59 100%),"+tribuna2797(c)+" right bottom/cover no-repeat,"+TINTE.inc;
@@ -5251,8 +5294,9 @@ function luogo2797(che,c){const k=che+((c&&c.c)||"")+((c&&c.c2)||"");if(_LUOGO27
   else{G("w",[0,"#070b14"],[.5,t],[1,"#141a26"]);G("p",[0,"#2f7d3f"],[1,"#123a20"]);s=R(0,0,400,520,"url(#w)");
     for(const x of [52,348])s+=P("M"+(x-4)+" 92h8l5 150h-18z","#1a2130")+R(x-34,62,68,34,"#1a2130");
     for(const x of [52,348]){for(let i=0;i<4;i++)for(let j=0;j<2;j++)s+='<circle cx="'+(x-24+i*16)+'" cy="'+(71+j*15)+'" r="5.500" fill="#fffbe8"/>';s+=luce(x,78,150)+P("M"+(x-20)+" 96L"+(x<200?150:-30)+" 420h"+(280)+"L"+(x+20)+" 96z","#fff4d0",' opacity=".06"');}
-    s+=P("M0 214q200-38 400 0v22q-200-38-400 0z","#262f3e")+P("M0 236q200-38 400 0v150H0z","#10151f");const tin=[a,a,b,"#f4f1ea",a,"#e8b44a"];
-    for(let r=0;r<15;r++)for(let i=0;i<54;i++){const h=caso(i,r),x=i*7.6+(r%2)*3.8,y=236+r*9.6-38*(x/400)*(1-x/400)*2*(1-r/16)+(h>>3)%3;if(r===7)continue;s+='<circle cx="'+x.toFixed(1)+'" cy="'+(y+4).toFixed(1)+'" r="3" fill="'+tin[(h>>5)%6]+'" opacity="'+(.3+r*.025+((h>>9)%5)*.07).toFixed(2)+'"/>';}
+    s+=P("M0 214q200-38 400 0v22q-200-38-400 0z","#262f3e")+P("M0 236q200-38 400 0v150H0z","#10151f");const F=[],tin=[a,a,b,"#f4f1ea",a,"#e8b44a"];
+    for(let r=0;r<15;r++)for(let i=0;i<54;i++){const h=caso(i,r),x=i*7.6+(r%2)*3.8,y=236+r*9.6-38*(x/400)*(1-x/400)*2*(1-r/16)+(h>>3)%3;if(r===7)continue;F.push([x.toFixed(1),(y+4).toFixed(1),"3",tin[(h>>5)%6],(.3+r*.025+((h>>9)%5)*.07).toFixed(2)]);}
+    s+=teste3457(F);
     s+=R(0,384,400,20,"#0c1018");for(let i=0;i<4;i++)s+=R(3+i*100,386,94,15,i%2?b:a);s+=R(0,404,400,116,"url(#p)");for(let i=0;i<5;i++)s+=P("M"+(200+(i*2-5)*50)+" 404h50L"+(200+(i*2-3)*120-20)+" 520H"+(200+(i*2-5)*120)+"z","#fff",' opacity=".06"');s+=P("M0 418h400","none",' stroke="#fff" stroke-opacity=".7" stroke-width="3"');}
   return _LUOGO2797[k]="url(\"data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 520" preserveAspectRatio="xMidYMax slice"><defs>'+d+'</defs>'+s+'</svg>')+"\")";}
 /* dove succede, dal testo: una parola che dice il posto, altrimenti lo stadio di sera */
@@ -5356,6 +5400,8 @@ const _lum2797=h=>{let v=String(h||"").replace("#","");if(v.length===3)v=v.repla
 function contrasto2797(a,b){const l=_lum2797(a);return b&&Math.abs(_lum2797(b)-l)>.35?b:l>.55?"#14181f":"#ffffff";}
 /* che cosa si vede a ogni passo dell'apertura. extra = {num, acquisto}. Rosso window.__CPM_NO_G3088 = stadio e volto dell'eroe a ogni passo. */
 const _g3088=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3088);
+/* [giro 3499] il pullman del ritiro montato prima del tocco: stessi dati, stessa scena */
+function firmaPar3499(club,q){try{return JSON.stringify([club&&club.id,q.luogo,q.giorni,q.nomi,q.stadio]);}catch(_e){return '';}}
 function quadro3088(k,p,extra){if(!_g3088())return k==="presidente"&&_g3087()?{luogo:"ufficio",chi:chi2797("presidente",p)}:undefined;
   const x=extra||{},cosa=(luogo,che,altro)=>({luogo,chi:null,cosa:{che,...altro}}),c=(p&&p.club)||{};
   if(k==="estate")return cosa("mare","ombrellone");if(k==="ritiro"){let q="monti";try{if(/mare/.test(ritiroPlan(p).loc.clima))q="mare";}catch(_e){}const r=cosa(q,"pullman");if(x.parte3342&&_g3342())r.parte3342=x.parte3342;return r;}
@@ -5386,7 +5432,7 @@ function Quadro2797({q,testa2797}){const[basso,setBasso]=useState(false),rif=use
     {busto&&<span className="cpm-rise" style={{position:"absolute",left:"50%",bottom:23,width:mis,height:mis,marginLeft:-mis/2}}><Volto2797 tipo={chi.tipo} chiave={chi.chiave} tinta={chi.tinta} h={mis}/></span>}
     {v.cosa&&!largo&&h>=(basso?52:90)&&<span className="cpm-rise" key={v.cosa.che} style={{position:"absolute",left:"50%",bottom:26,width:Math.round(mis*.92),height:Math.round(mis*.92),marginLeft:-mis*.46}}><Cosa2797 c={v.cosa} club={club} h={Math.round(mis*.92)}/></span>}
     {v.sala3341&&!largo&&h>=150&&<SalaStampa1187 scala416={1} ctx="apertura" avatarId={v.sala3341.avatarId||0} eroe={v.sala3341.name||""} club={club} trofei={v.sala3341.trophies||null} testate={(v.sala3341.journalists||[]).map(j=>({c:j.color||"#475569",s:String(j.paper||j.name||"").split(/\s+/).map(w=>w[0]).join("").slice(0,3).toUpperCase()}))}/>}
-    {v.parte3342&&!largo&&h>=150&&<Pullman1020 club={club} opp={club} stadio={v.parte3342.stadio} tod="day" parte={v.parte3342} onFine={v.parte3342.onFine}/>}</div>);}
+    {v.parte3342&&!largo&&h>=150&&<ScenaPronta3441 k="partenza" firma={firmaPar3499(club,v.parte3342)}><Pullman1020 club={club} opp={club} stadio={v.parte3342.stadio} tod="day" parte={v.parte3342} onFine={v.parte3342.onFine}/></ScenaPronta3441>}</div>);}
 /* chi ti parla in questo momento */
 function chi2797(k,player){k=String(k||"");const p=player||{},c=p.club||{},ab="#27303f";
   if(/^(procuratore|rinnovo|offert)/.test(k)&&p.agent&&p.agent.name)return{tipo:"procuratore",chiave:p.agent.name,tinta:ab};

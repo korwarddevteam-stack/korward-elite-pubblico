@@ -1,0 +1,14 @@
+/* [giro 3469 · PO-3696] Dopo il gol la mano del compagno di lato arriva davvero sulla spalla del marcatore. Prima, fuori portata, il braccio restava alla clip (peso k 0,40-0,72 della presa) e la mano
+   si fermava a 30-40 cm. Partite vere a passo fisso (film-1700): gi0 seme 55 e gi78 seme 51; per ogni compagno accanto a peso pieno: peso della presa (mediana) >= 0,95 e mano a <= 0,26 u dalla spalla.
+   Verde e rosso insieme. Rosso: window.__CPM_NO_G3469 (il peso della presa cade sotto 0,85). */
+import fs from 'node:fs'; import { spawn } from 'node:child_process';
+if (!process.env.CPM_CHROME) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
+const SONDA = `(function(){window.__L3469=[];const id=setInterval(function(){try{if(typeof _cingi2676!=='function'||typeof THREE==='undefined')return;clearInterval(id);const o=_cingi2676;window._cingi2676=function(a,b,w,t){const r=o.apply(this,arguments);try{if(w>=.9&&(t==='spalla'||t==='pacca')){const P=n=>n.getWorldPosition(new THREE.Vector3()),H=['l','r'].map(q=>P(_braccio1025(a,q).H)),S=['l','r'].map(q=>P(_braccio1025(b,q).U));window.__L3469.push([t,+W3008.k.toFixed(3),+Math.min(...H.flatMap(x=>S.map(z=>x.distanceTo(z)))).toFixed(3)]);}}catch(e){}return r;};}catch(e){}},500);})();`;
+const film = (gi, seme, flag) => new Promise(ok => { const out = `/tmp/g3469-${flag ? 'r' : 'v'}-${gi}`; fs.rmSync(out, { recursive: true, force: true });
+  const p = spawn(process.execPath, ['film-1700.mjs'], { stdio: 'ignore', env: { ...process.env, CPM_OUT: out, CPM_SEME: seme, CPM_GI: gi, CPM_ESITO: 'success', CPM_SEC: '12.2', CPM_OGNI: '999', CPM_INIT: SONDA, CPM_ARRAY: '__L3469', CPM_FLAGS: '__CPM_NO_G2986=0,' + (flag || '__CPM_X') } });
+  p.on('close', () => { let L = []; try { L = JSON.parse(fs.readFileSync(out + '/array.json', 'utf8')) || []; } catch (e) {} const G = {}; for (const [t, k, d] of L) (G[t] = G[t] || []).push([k, d]); const med = (v, i) => v.map(x => x[i]).sort((a, b) => a - b)[v.length >> 1];
+    ok(Object.entries(G).filter(([, v]) => v.length >= 8).map(([t, v]) => ({ gi, t, n: v.length, k: med(v, 0), mano: med(v, 1) }))); }); });
+const giro = async flag => [...await film('0', '55', flag), ...await film('78', '51', flag)];
+const [v, r] = await Promise.all([giro(''), giro('__CPM_NO_G3469')]); console.log('verde', JSON.stringify(v)); console.log('rosso', JSON.stringify(r));
+const pieno = L => L.some(x => x.t === 'pacca'), mv = !pieno(v) ? 'non giudicato' : v.some(x => x.k < 0.95) ? 'braccio fuori portata' : v.some(x => x.mano > 0.26) ? 'mano lontana dalla spalla' : '', mr = !pieno(r) ? 'non giudicato' : r.some(x => x.k < 0.85) ? '' : 'CIECO';
+console.log(`verde: ${mv || 'la mano arriva'} · rosso: ${mr || 'mano nel vuoto, come prima'}`); console.log(mv || mr ? '❌ abbraccio-portata-3469' : '✅ abbraccio-portata-3469'); process.exit(mv || mr ? 1 : 0);
