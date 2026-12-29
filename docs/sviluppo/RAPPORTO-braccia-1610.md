@@ -1620,3 +1620,21 @@ Correzione (src/12, rosso `__CPM_NO_G3681`): la regola vale fino alla fine dell'
 Misura: con la forma finale 25 passate su 26 a zero, una con un solo fotogramma; prima fino a 8 fotogrammi. Il controllo ora non conta chi sta sotto il quadro (camera a 4,6 u d'altezza) e stampa chi passa. Prima e dopo: festa-3681-prima-dopo.jpg.
 Riparato anche largo-eroe-3255 (il rosso spegne 3647 e 3402, che da soli tenevano i compagni a 0,88 u).
 Aperti: abbraccio-raccordo-2688 ha il braccio rosso cieco anche col 3681 spento (il verde è a zero); festa-882 supera 280 s e non è giudicata.
+
+## Giro 3682 · PO-3909 — Il controllo sull'abbraccio torna a vedere il difetto (solo prove)
+
+abbraccio-raccordo-2688 aveva il braccio rosso cieco: la rincorsa della punizione (3211) spostava i tempi della festa e nascondeva lo scatto. Il braccio rosso ora spegne anche `__CPM_NO_G3211`; soglie uguali, due film alla volta invece di tre (memoria). Verde 0/0, rosso 1 e 3.
+Riparato anche frenata-2210, instabile (rosso cieco una volta su tre): censite 76 scene, cambiate quattro, soglie uguali, verde quattro volte su quattro (rosso 5-6 arresti in 5 scene).
+
+## Giro 3683 · PO-3910 — Nel dribbling e sul tiro nessun difensore scatta da un punto all'altro
+
+Misura (36 scene forzate, seme 52): 7 salti di 0,6-1,4 u in un fotogramma. Due cause: 1) la guida del difensore nel duello correva a 13 u/s fissi e si fermava di colpo sul punto; 2) il limite finale scambiava per uno stacco di scena un corpo rimasto indietro e lo portava subito a destinazione.
+Correzione (src/12, rosso `__CPM_NO_G3683`): la guida frena con la distanza, segue la velocità del punto e cambia velocità al massimo di 120 u/s²; il corpo in ritardo rincorre frenando (massimo 14 u/s) e si salta solo se è saltato anche il punto logico.
+Misura dopo: 0 salti su 36 scene. Guardiano duello-frenata-3683 (verde 0, rosso 3).
+
+## Giro 3684 · PO-3911 — Chi corre ad abbracciare l'eroe si gira in modo graduale
+
+Misura (14 gol, semi 52 e 7): 5 scatti da 73 a 140 gradi in un fotogramma, perché tre regole scrivevano a turno il verso del corpo. Ora una sola (`_gira3684`, src/12, rosso `__CPM_NO_G3684`), a velocità limitata; chi abbraccia non è più girato verso la direzione di corsa.
+Misura dopo: 0 scatti. Guardiano abbraccio-giro-3684 (verde 0, rosso 3-5).
+Rigiocate anche 18 partite intere: nessuna camera che salta, nessuno che si gira di colpo. Il pallone che sparisce dietro la porta sul tiro alto è voluto (lo prende il pubblico, giro 1624).
+Non girati: gate completo, partita-vera, telefono.
