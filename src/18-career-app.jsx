@@ -3528,10 +3528,10 @@ const getThisWeekMatchday=()=>{
   useEffect(()=>{if(!fas3537&&!fascia434&&typeof buttaScena3441==='function')buttaScena3441('fascia');},[fas3537,!!fascia434]);// eslint-disable-line
   /* [giro 3505 · PO-3732] la conferenza prima della partita (o la presentazione al club nuovo): la sala stampa si prepara nella Home; se prima c'e' la riunione tecnica, mentre il mister parla.
      Rosso __CPM_NO_G3505 */
-  const ivRef3506=useRef(null);ivRef3506.current=interviewModal;const sta3505Ref=useRef(null);/* si calcola dopo il disegno, mai a ogni disegno: usa funzioni scritte piu' sotto */
+  const ivRef3506=useRef(null);ivRef3506.current=interviewModal;const ap3655Ref=useRef('');/* [giro 3655] c'e' da fare la conferenza d'apertura: la sala e' sua */const sta3505Ref=useRef(null);/* si calcola dopo il disegno, mai a ogni disegno: usa funzioni scritte piu' sotto */
   const nazionale3595=()=>{if((typeof window!=='undefined'&&(window.__CPM_NO_G3595||window.__CPM_NO_IV231||window.__CPM_NO_IV243))||!_g183()||assente1482(player))return null;const nq=player.nationsCupQueue,em=player.euroMondiale;
     if(nq&&nq.active&&!nq.done&&!_ncqInAttesa(nq,player))return "nationsCup";if(em&&em.active&&!em.done&&!_emInAttesa(em,player))return em.phase==="qualificazioni"?"euroMondiale_qualif":em.phase==="group"?"euroMondiale_group":"euroMondiale_ko";return null;};
-  sta3505Ref.current=()=>{try{if(riu3504||(com3534&&ok3534!==comK3534)||interviewModal||player.injured)return null;
+  sta3505Ref.current=()=>{try{if(ap3655Ref.current||riu3504||(com3534&&ok3534!==comK3534)||interviewModal||player.injured)return null;
     /* [giro 3595 · PO-3822] con una gara della Nazionale da giocare l'intervista arriva sempre (intervista183), anche col «Simula», che non passa da preparaDopo3506: la sala era montata solo
        al momento di aprirla. Stessa regola del tasto Simula per scegliere la gara, stessi dati dell'intervista (la gara simulata non ha chi ospita). Rosso __CPM_NO_G3595 */
     const nz=nazionale3595();if(nz)return ()=>preparaStampa3505({...player,club:clubIntervista94(player,nz)||player.club},{ctx:"win",casa:undefined,comp:compIntervista1360(player,nz)});
@@ -3540,7 +3540,7 @@ const getThisWeekMatchday=()=>{
     if(!(typeof window!=='undefined'&&window.__CPM_NO_PRES214)&&presentazioneView(player))return ()=>preparaStampa3505(player,{ctx:"presentazione",casa:undefined,comp:null});
     if(player.tutorialDone!==true||!_g3235()||calcMatchWeight(player,opp.id||md.opponentId,player.standings||[],player.week||1)<7)return null;
     return ()=>preparaStampa3505(player,{ctx:"prematch",casa:casa3235(player,md,opp),comp:compIntervista1360(player,md.type==="cup"?"cup":md.type==="euro"?"euro_ko":md.type==="euro_group"?"euro_group":"career")});}catch(_e){return null;}};
-  useEffect(()=>{if(screen!=="dashboard"||typeof preparaStampa3505!=='function'||!_g3505())return;let v0=()=>{};let vuoti=0;const vai=()=>{v0();if(sta3505Ref.current()){vuoti=0;v0=dopoVelo3441(()=>{const f=sta3505Ref.current();if(f)f();});}else if(!ivRef3506.current&&++vuoti===3)buttaScena3441('stampa');/* preparata per un'intervista che non c'e' stata: non occupa il posto */};
+  useEffect(()=>{if(screen!=="dashboard"||typeof preparaStampa3505!=='function'||!_g3505())return;let v0=()=>{};let vuoti=0;const vai=()=>{v0();if(sta3505Ref.current()){vuoti=0;v0=dopoVelo3441(()=>{const f=sta3505Ref.current();if(f)f();});}else if(!ivRef3506.current&&!ap3655Ref.current&&++vuoti===3)buttaScena3441('stampa');/* preparata per un'intervista che non c'e' stata: non occupa il posto */};
     const t=setTimeout(vai,400),iv=setInterval(vai,6000);/* un'altra scena puo' averne preso il posto, o la settimana e' cambiata */return()=>{clearTimeout(t);clearInterval(iv);v0();};},[screen,!!riun2789]);// eslint-disable-line
   /* [giro 3506 · PO-3733] l'intervista dopo la partita: stessa regola che la decidera' alla chiusura (intervista183), stessa sala. Rosso __CPM_NO_G3506 */
   const preparaDopo3506=(res)=>{try{if((typeof window!=='undefined'&&(window.__CPM_NO_G3506||window.__CPM_NO_IV231))||!_g183()||!res||res.assente1482)return;const m=_playingMdRef.current;
@@ -3601,6 +3601,9 @@ const getThisWeekMatchday=()=>{
      hanno una scena loro. Se poi si cambia numero di maglia la firma cambia e si riprepara. Rosso __CPM_NO_G3442 */
   const firmaPres3442=()=>{try{return JSON.stringify([player.club&&player.club.id,player.season||1,player.proStatus,player.avatarId||0,player.jerseyNum||0,player.name,presBeats().map(b=>b&&b.n)]);}catch(_e){return '';}};
   const _ap3442=screen==="dashboard"&&!presEvent&&!ritiroEvent&&(player.week||1)===1&&openingWiz?openingPending():[],pres3442=_ap3442.includes("presentazione")&&!_ap3442.includes("ritiro")&&!_ap3442.includes("estate")&&!(typeof window!=='undefined'&&window.__CPM_NO_G3442)?firmaPres3442():'';
+  /* [giro 3655 · PO-3882] la conferenza d'apertura si monta durante i passi che la precedono, e prima della serata (che si mette in fila da sola) */
+  const _st3655=_ap3442.includes("stampa")&&!_ap3442.includes("ritiro")&&!_ap3442.includes("estate")&&typeof _g3655==='function'&&_g3655()&&window.innerWidth<900?firma3655(player,player.club):'';ap3655Ref.current=_st3655;const passo3655=useRef('');passo3655.current=_ap3442[0]||'';
+  useEffect(()=>{if(!_st3655)return;const via=dopoVelo3441(()=>{if(passo3655.current!=='stampa')prepara3655(player);},4);return()=>{via();const P=_PR3441.get('stampa');if(P&&!P.preso&&P.firma===_st3655)buttaScena3441('stampa');};},[_st3655]);// eslint-disable-line
   useEffect(()=>{if(pres3442&&typeof preparaScena3441==='function')return dopoVelo3441(()=>preparaScena3441('presentazione',stagePres3442(0),pres3442));},[pres3442]);// eslint-disable-line
   useEffect(()=>{if(typeof buttaScena3441==='function'&&!presEvent&&((player.week||1)!==1||screen!=="dashboard"))buttaScena3441('presentazione');},[presEvent,player.week,screen]);// eslint-disable-line
   /* [giro 3013 · PO-3240] i volti delle persone che tornano in ogni scena si preparano sulla Home: subito i cinque piu' importanti (prima della partita, che parte a
