@@ -1678,6 +1678,7 @@
 "La partita in 3D non si carica": "The 3D match won't load",
 "Non riusciamo a scaricare i giocatori. Forse internet non c'è.": "We can't download the players. You may be offline.",
 "Internet va troppo piano: i giocatori non sono arrivati in tempo.": "The connection is too slow: the players didn't arrive in time.",
+"Il campo in 3D si è fermato due volte su questo dispositivo.": "The 3D pitch stopped twice on this device.",
 "Puoi riprovare, oppure simulare la partita e vedere subito il risultato.": "You can try again, or simulate the match and see the result straight away.",
 "↻ Riprova": "↻ Retry",
 "Carica di nuovo la partita in 3D": "Load the 3D match again",
