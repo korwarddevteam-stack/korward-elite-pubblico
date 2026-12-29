@@ -56,7 +56,7 @@ async function barra(sfida, extra) {
     return { testo: el.innerText.replace(/\s+/g, ' '), larghezza: barra ? barra.style.width : null };
   });
 }
-for (const [sfida, extra, voce] of [['talento', { ovr: 62, age: 19 }, /OVR 62 su 90/], ['sempreverde', { age: 18, ovr: 62 }, /18 anni su 34/]]) {
+for (const [sfida, extra, voce] of [['talento', { ovr: 62, age: 19 }, /OVR 62 su 85/], ['sempreverde', { age: 18, ovr: 62 }, /18 anni su 34/]]) {
   const r = await barra(sfida, extra);
   if (!r) { caso('barra ' + sfida, false, false, 'barra non trovata nel Profilo'); continue; }
   const w = parseFloat(r.larghezza); const ok = voce.test(r.testo) && w < 40;

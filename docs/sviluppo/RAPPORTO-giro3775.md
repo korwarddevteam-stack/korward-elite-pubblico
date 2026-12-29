@@ -33,3 +33,15 @@ Riga aggiunta in MAPPA (src/17 e src/18) in ci-runner.mjs.
 ## Controlli girati
 test:logic verde · save-compat 15/15 · mappa-unica verde. career-critical 13/13 passi verdi. Non girati: gate completo, partita-vera
 (non tocca motore ne' partita): le prove lunghe restano al treno.
+
+## Seconda parte (scelte di Antonio 29/12: «Riduci pure le sfide ma devono essere molto sensate, coerenti ed interessanti» · «Fai tu»)
+Misura: 11 carriere simulate (attaccanti, club di prestigio 62-92, OVR di partenza 55-78, 9-17 stagioni). Massimo di gol a stagione 36;
+OVR 85 entro i 25 anni in 2 carriere su 11 (partendo da 74 e 78); Fedele chiusa da 4 carriere su 4 senza fare nulla; Sempreverde = 17 stagioni.
+- Si scelgono 5 sfide, una per asse: **Campione in 5 anni** (ex La Scalata) · **Bomber Puro 35 gol** (era 50) · **Talento Puro OVR 85** (era 90,
+  testo «Porta il tuo livello (OVR) a 85 prima dei 26 anni») · **Centurione** · **Assist Machine 60** (era 75).
+- Tolte dalla SCELTA ma non dal gioco (`ritirata:true`): Fedele per Sempre, Sempreverde, Scalata Rapida (stessa idea di Campione in 5 anni).
+  I salvataggi che le hanno le continuano con le regole di sempre. Le soglie scendono soltanto: nessuna sfida aperta peggiora.
+- Non fatti (rimandati dal coordinatore a dopo la richiesta a Google): premio vero e sfida nella Home.
+- Guardiano `npm run sfide-3775b` (elenco scelta, tre ritirate ancora nel gioco, soglie), rosso `CPM_ROSSO3775B=1` (= `__CPM_NO_G3775B`):
+  difetti visti, controlli verdi. `decisioni-50` aggiornato (il giocatore della prova ora e' da pro, come chiede la nuova regola).
+- Controlli: test:logic 81/81 · career-critical · difetti-373 verde (9/9) · mappa-unica · sfide-3775 e 3775b verdi. Non girati: gate completo, partita-vera.

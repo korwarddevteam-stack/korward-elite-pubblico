@@ -15388,12 +15388,12 @@ const getThisWeekMatchday=()=>{
             const getChallengeProgress=(id)=>{
               const p=player;
               if(id==="scalata")return{cur:ch.check(p)?1:0,max:1,label:"campionato"};
-              if(id==="bomber")return{cur:p.goals||0,max:50,label:"gol stagione"};
-              if(id==="talento")return{cur:Math.min(p.ovr||60,90),max:90,label:"OVR",pct:Math.max(0,Math.min(100,Math.round(((p.ovr||60)-50)/40*100))),txt:"OVR "+(p.ovr||60)+" su 90"};/* [giro 3775] la barra parte da 50, non da 0 */
+              if(id==="bomber")return{cur:p.goals||0,max:SFIDE_SOGLIE3775.bomber(),label:"gol stagione"};
+              if(id==="talento"){const _t=SFIDE_SOGLIE3775.talento();return{cur:Math.min(p.ovr||60,_t),max:_t,label:"OVR",pct:Math.max(0,Math.min(100,Math.round(((p.ovr||60)-50)/(_t-50)*100))),txt:"OVR "+(p.ovr||60)+" su "+_t};}/* [giro 3775] la barra parte da 50, non da 0 */
               if(id==="fedele")return{cur:Math.max(0,...(p.fanLegend||[]).map(f=>f.seasons)),max:5,label:"stagioni stesso club"};
               if(id==="nazionale_star")return{cur:p.nationalCaps||0,max:20,label:"presenze nazionale"};
               if(id==="sempreverde")return{cur:Math.min(p.age||17,34),max:34,label:"anni",pct:Math.max(0,Math.min(100,Math.round(((p.age||17)-17)/17*100))),txt:Math.min(p.age||17,34)+" anni su 34"};/* [giro 3775] la barra parte da 17, non da 0 */
-              if(id==="assist_machine")return{cur:p.totalAssists||0,max:75,label:"assist carriera"};
+              if(id==="assist_machine")return{cur:p.totalAssists||0,max:SFIDE_SOGLIE3775.assist(),label:"assist carriera"};
               if(id==="scalata_rapida")return{cur:ch.check(p)?1:0,max:1,label:"trofeo"};
               return null;
             };

@@ -3064,7 +3064,9 @@
     "estate-2951": "node estate-2951.mjs && CPM_ROSSO=1 node estate-2951.mjs",
     "campetto-2816": "node campetto-2816.mjs && CPM_ROSSO=1 node campetto-2816.mjs",
     "sfide-3775": "node sfide-3775.mjs",
-    "sfide-3775:rosso": "CPM_ROSSO3775=1 node sfide-3775.mjs"
+    "sfide-3775:rosso": "CPM_ROSSO3775=1 node sfide-3775.mjs",
+    "sfide-3775b": "node sfide-3775b.mjs",
+    "sfide-3775b:rosso": "CPM_ROSSO3775B=1 node sfide-3775b.mjs"
   },
   "dependencies": {
     "playwright": "^1.48.0",
