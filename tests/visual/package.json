@@ -2875,6 +2875,7 @@
     "aggiornamento-3636": "node aggiornamento-3636.mjs && CPM_ROSSO=1 node aggiornamento-3636.mjs",
     "trama-colori-3635": "node trama-colori-3635.mjs && CPM_ROSSO=1 node trama-colori-3635.mjs",
     "sotto-tuta-3577": "node sotto-tuta-3577.mjs && CPM_ROSSO=1 node sotto-tuta-3577.mjs",
+    "apertura-stampa-3655": "node apertura-stampa-3655.mjs && ! CPM_ROSSO=1 node apertura-stampa-3655.mjs",
     "posto-scelto-3578": "node posto-scelto-3578.mjs && CPM_ROSSO=1 node posto-scelto-3578.mjs",
     "scena-davanti-3576": "node scena-davanti-3576.mjs && CPM_ROSSO=1 node scena-davanti-3576.mjs",
     "corpi-3575": "node corpi-3575.mjs",
