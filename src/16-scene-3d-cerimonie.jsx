@@ -7004,7 +7004,7 @@ const _DIETRO3559=new Set(['zona','riunione','presidente','festa','firma','fasci
    4,7-5,9 s. Ora, se la piazza era gia' pronta, il campo continua; altrimenti torna in fila e riparte sotto la piazza, appena si vede. Rosso window.__CPM_NO_G3656, guardiano pronta-3498 */
 const _SEGUITO3656={ritiro:'partenza'};/* [giro 3659 · PO-3886] con poca memoria il trasferimento restava freddo dopo la firma: visite 4,2 s, arrivo allo stadio 5,3 (robot, 2 GB dichiarati). Qui il seguito si monta sotto la scena che si guarda, uno solo:
    visite sotto la firma, stadio sotto le visite. Due scene insieme restano molto sotto la partita. Rosso window.__CPM_NO_G3659 */
-const _SEGUITO3659={infermeria:'firma',arrivoclub:'infermeria'};
+const _SEGUITO3659={infermeria:'firma',arrivoclub:'infermeria',...(typeof window!=='undefined'&&window.__CPM_NO_G3676?{}:{parata:'gala'})};/* [giro 3676 · PO-3903] la parata si monta sotto il gala che si guarda: con 2-3 GB restava in fila fino alla fine della serata (12 s sul banco). Rosso window.__CPM_NO_G3676 */
 function _segue3656(q,k){if(typeof window!=='undefined'&&(window.__CPM_NO_G3656||_poca3658()&&window.__CPM_NO_G3659))return false;const p=_SEGUITO3656[q]||(_poca3658()?_SEGUITO3659[q]:null),w=p&&(window.__CPM_W3441||{})[p];if(!w)return false;if(k)return p===k&&!!w.pronta;const P=_PR3441.get(p);return !!(P&&P.preso&&(w.viva||w.pronta));}
 function _g3559(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G3559);}catch(_e){return true;}}
 /* [giro 3658 · PO-3885, Antonio 28/12 «le prestazioni del gioco devono essere davvero importanti»] ANCHE CON POCA MEMORIA LA SCENA E' PRONTA. Sotto i 4 GB non si preparava niente (prudenza del 3441, mai misurata): i telefoni
