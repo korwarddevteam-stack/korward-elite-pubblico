@@ -31,3 +31,5 @@ Il messaggio del commit f8e3afa27 dice «5762 -> 1134 ms»: il 1134 NON e' di qu
 
 ## Restano
 In questa sala un pezzo da 1,0-1,4 s a x4 (quale passo sia non e' stato cercato). Nell'infermeria, stessa corsa del robot: 1125 ms (`_maniSu1884`, `_gambale2012`) e 1134 ms al primo fotogramma (`_maniFisio2607` 0,6 s, `_posaA3358` 0,3 s).
+
+Aggiunta dopo la prima catena: a macchina carica (quattro prove insieme) la scena del mental coach si apre dopo 20 s e `staff-2576` smetteva di aspettare prima; ora aspetta l'evento fino a 75 s. Due copie insieme piu' le prove di memoria: verdi tutte e due. Nessun controllo e' stato allentato.

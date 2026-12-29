@@ -34,12 +34,12 @@ const sana = (s, corpi, nome) => { ok(!s.err, nome + ': nessun errore di scena '
 const chiusa = async nome => { const c = await salta(); ok(!c.velo, nome + ': «Salta» la chiude'); ok(c.perso === true && c.mem[0] <= 2, nome + ': memoria grafica liberata (scheda grafica chiusa: ' + c.perso + ', geometrie e trame ancora contate prima della chiusura ' + JSON.stringify(c.mem) + ')'); };
 await staff(); await foto('0-ufficio');
 ok(await piu('perkMental'), 'Ufficio: «+» del mental coach si tocca');
-let s = await scena(ROSSO ? 6000 : 20000); ok(!!s && s.tipo === 'mental' && s.liv === 1, 'ingaggiato il mental coach: si vede il colloquio ' + (s ? s.testo.slice(0, 90) : '(niente)'));
+let s = await scena(ROSSO ? 6000 : 75000); ok(!!s && s.tipo === 'mental' && s.liv === 1, 'ingaggiato il mental coach: si vede il colloquio ' + (s ? s.testo.slice(0, 90) : '(niente)'));
 if (s) { sana(s, 2, 'colloquio'); const v = await page.evaluate(() => JSON.parse(localStorage.getItem('cpm-v3') || '{}')), m = Math.round((((v.player || v).stats) || {})['mentalità'] || 0); ok(s.val.grande && s.val.grande[1] === m, `il numero e' quello vero: mentalita' ${s.val.grande && s.val.grande[1]} contro ${m} nel salvataggio`); await foto('1-mental'); await chiusa('colloquio'); }
 await staff(); await piu('perkNutrition'); s = await scena(4000); ok(!s, 'seconda figura nella stessa settimana: nessuna scena in fila'); if (s) await salta();
 const st0 = await page.evaluate(() => window.__CPM_CAREER.get()); await page.evaluate(w => window.__CPM_CAREER.patch({ week: w, perkTrainer: true, perkTrainerLv: 3 }), st0.week + 1); await sleep(1500); await staff();
 await page.evaluate(() => { const t = document.querySelector('[data-cpm="trainer281-dribbling"]'); if (t) { t.scrollIntoView({ block: 'center' }); t.click(); } });
-s = await scena(ROSSO ? 6000 : 20000); ok(!!s && s.tipo === 'trainer' && s.modo === 'palla' && s.liv === 3, 'piano «dribbling» al livello 3: allenamento col pallone ' + (s ? s.testo.slice(0, 110) : '(niente)')); if (s) { sana(s, 3, 'allenamento'); await foto('2-trainer'); await chiusa('allenamento'); }
+s = await scena(ROSSO ? 6000 : 75000); ok(!!s && s.tipo === 'trainer' && s.modo === 'palla' && s.liv === 3, 'piano «dribbling» al livello 3: allenamento col pallone ' + (s ? s.testo.slice(0, 110) : '(niente)')); if (s) { sana(s, 3, 'allenamento'); await foto('2-trainer'); await chiusa('allenamento'); }
 for (const [gain, k, nome] of [[52000, 'su', 'guadagno forte'], [-36000, 'giu', 'perdita forte'], [6000, '', 'esito normale']]) {
   await libera(); await page.evaluate(g => { const S = window.__CPM_CAREER.get().season; window.__CPM_CAREER.patch({ regia2593: null, season: S + 1, week: 1, investHist24: [{ s: S, prof: 'rischioso', amt: 200000, gain: g, fonte: 'ufficio' }] }); }, gain); await sleep(600); await libera();
   s = await scena(ROSSO || !k ? 6000 : 30000); if (!k) { ok(!s, nome + ': nessuna scena'); continue; }
