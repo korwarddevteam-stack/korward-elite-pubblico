@@ -36,3 +36,23 @@ Al tunnel: `__CPM_WALKHOLD74` vero col contatore del 74 a 0, cioe' la trattenuta
 restare fermo (tetto 90 s). Nella riga src/15 e nella riga di prova-sito.mjs. Verde e rosso nella stessa corsa: ok.
 
 ## Non confermato sul telefono.
+
+## 3624b — rete di sicurezza (richiesta del coordinatore, 29/12 02:15 UTC)
+«Nessuna attesa all'ingresso in campo deve poter restare accesa per sempre… sempre in 3D e mai in 2D, e lasciare una traccia.»
+- src/15: un effetto dell'ingresso guarda ogni 500 ms; se dopo `__CPM_CAP3624` (45 s) dall'inizio dell'ingresso le squadre sono
+  ancora trattenute (`__CPM_WALKHOLD74` o `__CPM_ATT196`), l'attesa dei corpi esce dalla stessa porta del giro 1200 (`via1200`),
+  `__CPM_ATT196` torna falso e `__CPM_RETE3624ON` dice al 3D di non trattenere piu'. Mai `_vai2D196`. Sotto l'avviso 209 (decide
+  il giocatore) la rete non tocca nulla.
+- src/12: la trattenuta `_hold74` e l'accensione di `__CPM_ATT196` al primo fotogramma dell'ingresso rispettano `__CPM_RETE3624ON`.
+- Traccia: `window.__CPM_RETE3624 {n, log:[{ms, att, k}]}` + `cpmEv("rete3624")`. prova-sito la legge e diventa ROSSA se la rete
+  e' scattata (l'attesa non si e' chiusa da sola), salvo `CPM_RETE_OK`; con `CPM_RETE_OK=serve` e' rossa se NON scatta.
+- Rosso `__CPM_NO_G3624B`.
+
+| braccio (build del sito, salienti) | esito |
+|---|---|
+| verde (correzione + rete) | 82 s, rete mai scattata |
+| senza correzione e senza rete | fermo al tunnel (90 s) |
+| senza correzione, rete a 20 s | 81 s, rete scattata a 20,0 s, partita in 3D (highlights giocati) |
+| senza correzione, rete spenta, `CPM_RETE_OK=serve` | fermo al tunnel e rete non scattata |
+
+`npm run ingresso-3624` gira i quattro bracci (~7 min).
