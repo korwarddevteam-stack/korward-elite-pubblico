@@ -31,3 +31,9 @@ Chi fa usare una funzione nuova a `_maniche2014` o `_tondo3446g` la aggiunge all
 ## Trovato e riparato: la pagina di prova delle teste
 Dal giro 3450 (28/12) `teste-470.html` non caricava più le teste (`_carica1552` sta in `src/11`, che quella pagina non ha): i controlli che la usano
 restavano appesi. Ora carica il file intero. Il gioco non era toccato.
+
+## Controlli rifatti sopra la 803
+I 43 controlli che usano la pagina delle teste: 42 verdi. Rosso `estratti-809`: l'elenco nomina file di altri giri (asta-bandierina-3286,
+porta-palla-3556, stadio-3588, sonda-214, gesture-window, catene-possesso, passo-1071) e prove locali non versionate; nessun file di questi due giri.
+`corpi-3575` rosso con tre controlli insieme (vestizione del preparatore, quota 0,63 su 0,5), verde da solo (0,28).
+Non girati: gate completo, partita-vera, sentinelle, career-critical. Telefono vero non misurato.
