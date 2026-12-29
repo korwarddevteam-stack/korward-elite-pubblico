@@ -4398,9 +4398,14 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
   useEffect(()=>{/* [giro 196] l'ingresso in campo aspetta i corpi giusti */
     if(phase!=="walkout"||!_g196On()||modo2D196Ref.current)return;
     const _glbExp=window.__CPM_GLB!==false&&(function(){try{return localStorage.getItem('cpm-glb')!=='0';}catch(e){return true;}})();
-    if(!_glbExp||typeof window.__CPM_PRONTI196!=='function')return;
-    att196Ref.current.t=0;if(_chk196('walkout')==='avviso')return;
-    const iv=setInterval(()=>{if(_chk196('walkout')==='avviso')clearInterval(iv);},250);
+    /* [giro 3624 · PO-3851 · 29/12, blocco all'ingresso della 799] col montaggio a pezzi del 3D (giro 3587) __CPM_PRONTI196 nasce DOPO che l'ingresso e'
+       cominciato: qui non c'era ancora, l'effetto usciva e nessuno controllava piu', mentre il 3D al primo fotogramma dell'ingresso metteva le
+       squadre in attesa (__CPM_ATT196) per sempre (prova-sito: fermi al tunnel 240 s). Ora si aspetta la funzione, poi si controlla come prima.
+       Rosso __CPM_NO_G3624 (= uscita di prima). */
+    const _no3624=typeof window!=='undefined'&&!!window.__CPM_NO_G3624;
+    if(!_glbExp||(_no3624&&typeof window.__CPM_PRONTI196!=='function'))return;
+    att196Ref.current.t=0;if(typeof window.__CPM_PRONTI196==='function'&&_chk196('walkout')==='avviso')return;
+    const iv=setInterval(()=>{if(typeof window.__CPM_PRONTI196!=='function')return;if(_chk196('walkout')==='avviso')clearInterval(iv);},250);
     return()=>{clearInterval(iv);_att196(null);};
   },[phase,glbTry]);/* [giro 209] glbTry: «Riprova» riarma l'attesa da capo */
   const [att703,setAtt703]=useState(null);const [att703T,setAtt703T]=useState(0);/* [giro 703 PO-907] attesa con curiosita' fra il clic d'avvio e la scena pronta */
@@ -4464,7 +4469,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
   const [spog854,setSpog854]=useState(null);const visto854Ref=useRef(false);const ing854Ref=useRef(null);
   /* [giro 3506 · PO-3733] a partita finita, mentre si legge il riepilogo, chi gestisce la carriera prepara la sala dell'intervista che verra' (src/18) */
   const fine3506Ref=useRef(null);fine3506Ref.current=()=>{if(onFine3506)onFine3506(_buildEndResult());};
-  useEffect(()=>{if(phase!=="ended"||!onFine3506||typeof dopoVelo3441!=='function')return;return dopoVelo3441(()=>{try{fine3506Ref.current();}catch(_e){}});},[phase]);// eslint-disable-line
+  useEffect(()=>{if(phase!=="ended"||!onFine3506||typeof dopoVelo3441!=='function')return;return dopoVelo3441(()=>{try{fine3506Ref.current();}catch(_e){}},(typeof window!=='undefined'&&window.__CPM_NO_G3596)?0:3/* [giro 3596 · PO-3823] 0,9 s di quiete invece di 3,6: il campo 3D e' gia' smontato e chi chiude presto il riepilogo trova la sala. Rosso __CPM_NO_G3596 */);},[phase]);// eslint-disable-line
   /* [giro 3444] prep3444Ref e' riempito piu' sotto, a ogni disegno, coi dati della partita */
   const prep3444Ref=useRef(null),fatto3444Ref=useRef('');
   useEffect(()=>{if(typeof preparaScena3441!=='function')return;const P=prep3444Ref.current;if(!P)return;if(!P.pre){fatto3444Ref.current='';buttaScena3441('spogliatoio');return;}
@@ -15122,7 +15127,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                 ):(()=>{
                   const _rb901=Math.min(mStats.rb,30);const _raw901=clamp(5.8+_rb901*0.13+(score.home>score.away?0.35:score.home<score.away?-0.30:0),4.0,10.0);let _voto901=Math.round(_raw901*10)/10;try{if(!(typeof window!=='undefined'&&(window.__CPM_NO_VOTO20||window.__CPM_NO_VOTO29))&&motoreRef.current&&motoreRef.current.pagelle){const _k29=hlIdx+'|'+(outcome&&outcome.outKey)+'|'+score.home+'-'+score.away+'|'+mStats.goals+'|'+mStats.assists;const _C29=voto29Ref.current;if(_C29.k!==_k29){const _e29=motoreRef.current.pagelle().find(x=>x&&x.eroe);_C29.k=_k29;_C29.v=(_e29&&typeof _e29.voto==='number')?_e29.voto:null;}if(_C29.v!=null)_voto901=_C29.v;}}catch(_e29b){}/* [7.999.29] anche il voto nel riquadro di fine scena e' la pagella del motore: prima era una terza formula (bonus delle scene). Calcolato UNA volta per esito (cache voto29Ref): chiamato a ogni render faceva oscillare il guardiano passo-velocita (misurato: rosso 3 volte su 4, verde 3 su 3 con il riquadro spento) */
                   const _parz=outcome.overlayTone==="partial";/* [giro esiti corti] ok parziale (assist non finalizzato) in arancione */const _titCol901=outcome.outKey==="foul"||_parz?"#fb923c":outcome.ok?"#4ade80":outcome.overlayTone==="neutral"?"#cbd5e1":"#f87171";
-                  const _titTxt901=(outcome.outKey==="foul"?"FALLO":(outcome.overlay||(outcome.ok?"Riuscito":(outcome.woodwork&&_g2653())?"Legno!":"Fallito")))+(outcome.timeout?(_F2794()?" · Troppo tardi":" · ⏱ Troppo tardi"):(giocataMostrata419(chosenAct?.label)&&((outcome.overlay||"").length+giocataMostrata419(chosenAct.label).length)<=30)?(" · "+giocataMostrata419(chosenAct.label)):"")/* [giro esiti corti] il nome della giocata si accoda solo se il titolo resta su una riga a 412 px */;/* [giro 96b D2] l'esitazione non porta il nome di un'azione non scelta */
+                  const _titTxt901=(outcome.outKey==="foul"?"FALLO":(outcome.overlay||(outcome.ok?"Riuscito":_legno3592(outcome)?"Legno!":"Fallito")))+(outcome.timeout?(_F2794()?" · Troppo tardi":" · ⏱ Troppo tardi"):(giocataMostrata419(chosenAct?.label)&&((outcome.overlay||"").length+giocataMostrata419(chosenAct.label).length)<=30)?(" · "+giocataMostrata419(chosenAct.label)):"")/* [giro esiti corti] il nome della giocata si accoda solo se il titolo resta su una riga a 412 px */;/* [giro 96b D2] l'esitazione non porta il nome di un'azione non scelta */
                   return(
                   <div data-cpm="esito" style={{position:"absolute",left:0,right:0,bottom:0,zIndex:16,maxHeight:"40vh",boxSizing:"border-box",overflow:"hidden",background:"linear-gradient(180deg,rgba(5,8,16,0) 0%,rgba(5,8,16,0.88) 22%,rgba(5,8,16,0.95) 100%)",padding:"14px 14px 12px",display:"flex",flexDirection:"column",gap:8,animation:"cpmEsitoIn901 .32s ease-out"}}>
                     <style>{"@keyframes cpmEsitoIn901{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}"}</style>
@@ -15265,7 +15270,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                   contenuto della banda del telefono. Le statistiche restano sotto. Rosso __CPM_NO_G96B_D12 = la striscia di prima. */}
               {!isNarrow&&phase==="hl_result"&&outcome&&resultReveal&&!(typeof window!=='undefined'&&window.__CPM_NO_G96B_D12)&&(()=>{
                 const _tc=outcome.outKey==="foul"||outcome.overlayTone==="partial"?"#fb923c":outcome.ok?"#4ade80":outcome.overlayTone==="neutral"?"#cbd5e1":"#f87171";
-                const _tt=(outcome.outKey==="foul"?"FALLO":(outcome.overlay||(outcome.ok?"Riuscito":(outcome.woodwork&&_g2653())?"Legno!":"Fallito")));
+                const _tt=(outcome.outKey==="foul"?"FALLO":(outcome.overlay||(outcome.ok?"Riuscito":_legno3592(outcome)?"Legno!":"Fallito")));
                 const _az=outcome.timeout?"⏱ Troppo tardi":(giocataMostrata419(chosenAct?.label)||"");
                 return(
                 <div data-cpm="esito-pc" style={{flex:_pc?"0 1 auto":"1 1 auto",minHeight:0,overflowY:"auto",display:"flex",flexDirection:"column",gap:12,padding:"20px 18px",background:outcome.ok?"linear-gradient(180deg,rgba(5,50,20,0.55),rgba(15,23,42,0))":"linear-gradient(180deg,rgba(60,8,8,0.55),rgba(15,23,42,0))",borderBottom:"1px solid rgba(255,255,255,0.08)"}}>

@@ -8,12 +8,13 @@
    D rialzata: salto della velocita' del bacino fra due fotogrammi, u/s (massimo)               verde <= 4    rosso >= 8    (2269, 2271)
    E si volta verso il pallone: velocita' massima, rad/s (massimo)                              verde <= 4    rosso >= 7    (2270)
    [giro 2660] gi6 tiro fuori aggiunta: con le camere e le clip di adesso il difetto D vecchio (8,07 u/s) si vede solo li' (gi1 e gi70 rosse: 3,7 e 0,7).
+   [giro 3568] gi6 si sceglie al fotogramma 130 della scelta: li' i difetti D e C di prima si vedono sempre (21,6 e 55; al 60 D dava 4,3). C si giudica anche su gi6; nel rosso su gi1 e gi6 (43 e 54 gradi): dal giro 3512 gi70 parte da piu' lontano e il suo gesto non finisce piu' in tuffo (16).
    Rosso = __CPM_NO_G2268, 2268B, 2269, 2270, 2271, 2271B, 2272, e 2323 (il suo raccordo delle braccia copre il difetto del 2271B: senza, C rosso dava 12) e 2314 (sfuma la stessa correzione del gomito: C rosso dava 4).
    Dal 7.999.719 anche 2541 e 2542 (costruzione del tiro e passo del pallone cambiati: gi6 e gi70 arrivano al tuffo in un altro modo, C rosso dava 16 e D 4; con la geometria di prima 54 e 9,7). Scena non giudicata = rosso (una ripetizione). Il solo braccio rosso si ripete una volta se una misura non separa (B da 2 a 7,4 da una corsa all'altra, dipende da dove parte il portiere): vale il massimo. CPM_BRACCIO=verde|rosso. */
 import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 const { startServer, launchBrowser, apriPartita780, sleep } = await import('./lib/harness.mjs');
-const CASI = [{ g: 6, o: 'fail', k: 'wide', n: 'If' }, { g: 1, o: 'fail', k: 'saved', n: 'Id' }, { g: 70, o: 'fail', k: 'wide', n: 'Ig' }, { g: 97, o: 'success', k: '', n: 'Ib' }, { g: 3, o: 'success', k: '', n: 'If' }];
+const CASI = [{ g: 6, o: 'fail', k: 'wide', n: 'If', ch: 130 }, { g: 1, o: 'fail', k: 'saved', n: 'Id' }, { g: 70, o: 'fail', k: 'wide', n: 'Ig' }, { g: 97, o: 'success', k: '', n: 'Ib' }, { g: 3, o: 'success', k: '', n: 'If' }];
 const ROSSI = ['2268', '2268B', '2269', '2270', '2271', '2271B', '2272', '2314', '2323', '2541', '2542'].map(x => '__CPM_NO_G' + x);
 const srv = await startServer(), b = await launchBrowser();
 
@@ -31,7 +32,7 @@ async function scena(c, rosso) {
     await page.evaluate(c => {
       window.__CPM_FORCE_OUTCOME = c.o; window.__CPM_FORCE_KIND = c.k || undefined;
       window.__M2268 = { r: 0, ch: 0, fr: [], names: null, tick(S) {
-        const M = this, ph = window.__CPM_PHASE(); if (!/^hl_/.test(ph)) return; window.__CPM_DT60 = 1; if (ph === 'hl_result') M.r++; if (ph === 'hl_choose') M.ch++;
+        const M = this, ph = window.__CPM_PHASE(); if (!/^hl_/.test(ph)) return; window.__CPM_DT60 = 1; if (ph === 'hl_result') M.r++; if (ph === 'hl_choose' && ++M.ch === (c.ch || 60)) setTimeout(() => { window.__R2268 = 1; window.__CPM_RESOLVE(0); }, 0);/* [giro 3568] si sceglie a un fotogramma fisso della scena: prima decideva la sonda ogni 0,35 s veri, e sotto carico gi6 cambiava strada (D rosso 9,1 o 4,3) */
         const av = window.__CPM_AV1029().filter(a => a && a._isGk && a.proc).sort((x, y) => y.root.position.x - x.root.position.x)[0]; if (!av) return; S.updateMatrixWorld(true);
         let os = null; (av.visualRoot || av.root).traverseVisible(o => { if (!os && o.isSkinnedMesh) os = o.skeleton.bones; }); if (!os) return;
         const bs = os.filter(o => /^(pelvis|(upperarm|lowerarm|thigh|calf|foot)_[lr])$/.test(o.name)); if (!M.names) M.names = bs.map(o => o.name);
@@ -41,7 +42,7 @@ async function scena(c, rosso) {
     }, c);
     const t0 = Date.now();
     while (Date.now() - t0 < 170000) { await sleep(350);
-      const s = await page.evaluate(() => { const f = window.__CPM_PHASE(), M = window.__M2268; if (f === 'hl_result') window.__R2268 = 1; if (!window.__R2268 && f === 'hl_choose' && M.ch >= 60) window.__CPM_RESOLVE(0); return { f, r: M.r }; });
+      const s = await page.evaluate(() => { const f = window.__CPM_PHASE(), M = window.__M2268; if (f === 'hl_result') window.__R2268 = 1; return { f, r: M.r }; });
       if (s.f !== 'hl_choose' && s.f !== 'hl_result') await page.mouse.click(200, 470).catch(() => {}); if (s.r > 600 || (s.f === 'playing' && s.r > 30)) break; }
     const m = await page.evaluate(() => ({ N: __M2268.names, F: __M2268.fr, err: __M2268.err }));
     return misura(m.N, m.F, m.err);
@@ -64,7 +65,7 @@ const med = a => { const s = a.slice().sort((x, y) => x - y), m = s.length >> 1;
 const braccio = async rosso => { const o = [], q = CASI.slice(); await Promise.all([0, 1].map(async () => { while (q.length) { const c = q.shift(); let x = await scena(c, rosso); if (x.err) x = await scena(c, rosso);/* una ripetizione */
   x.g = c.g; o.push(x); console.log(`  ${rosso ? 'rosso' : 'verde'} gi${c.g} ${c.o}: ${x.err ? 'NON GIUDICATA ' + x.err : 'A ' + x.A.toFixed(1) + ' · B ' + x.B + ' · C ' + x.C.toFixed(1) + ' · D ' + x.D.toFixed(2) + ' · E ' + x.E.toFixed(1)}`); } }));
   if (o.some(x => x.err)) return null;
-  return { A: med(o.map(x => x.A)), B: o.reduce((s, x) => s + x.B, 0) / o.length, C: (rosso ? Math.min : Math.max)(...o.filter(x => x.g === 1 || x.g === 70).map(x => x.C)), D: Math.max(...o.map(x => x.D)), E: Math.max(...o.map(x => x.E)) }; };
+  return { A: med(o.map(x => x.A)), B: o.reduce((s, x) => s + x.B, 0) / o.length, C: (rosso ? Math.min : Math.max)(...o.filter(x => x.g === 1 || x.g === 6 || (!rosso && x.g === 70)).map(x => x.C)), D: Math.max(...o.map(x => x.D)), E: Math.max(...o.map(x => x.E)) }; };
 const SV = { A: 11, B: 1.25, C: 18, D: 4, E: 4 }, SR = { A: 13, B: 2.5, C: 30, D: 8, E: 7 }, solo = process.env.CPM_BRACCIO || ''; const motivi = [];
 for (const r of [false, true]) { if (solo && solo !== (r ? 'rosso' : 'verde')) continue; let m = await braccio(r); if (r && m && Object.keys(SR).some(k => m[k] < SR[k])) { console.log('  braccio rosso sotto soglia: una ripetizione, vale il massimo delle due corse'); const n = await braccio(r); if (n) for (const k in n) m[k] = Math.max(m[k], n[k]); }
   if (!m) { motivi.push(`braccio ${r ? 'rosso' : 'verde'} non giudicato`); continue; }

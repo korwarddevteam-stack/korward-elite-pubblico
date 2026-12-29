@@ -2224,7 +2224,8 @@ if(typeof window!=='undefined'){try{window.__CPM_MOTORE_CREA=creaMotorePossesso;
 const _pronti1520=new Map();let _catt1520=null;const _TOK1520={giro1520:true};const _BUD1520=40;
 function simulaPartitaMotore(o){o=o||{};
   if(_catt1520){_catt1520.o=o;throw _TOK1520;}
-  if(_pronti1520.size){let k=null;try{k=JSON.stringify(o);}catch(_e){}const r=k!=null?_pronti1520.get(k):null;if(r){_pronti1520.delete(k);return r;}}
+  if(_pronti1520.size){let k=null;try{k=JSON.stringify(o);}catch(_e){}const r=k!=null?_pronti1520.get(k):null;if(r){_pronti1520.delete(k);if(typeof window!=='undefined')window.__CPM_P1520=(window.__CPM_P1520||0)+1;return r;}}
+  if(typeof window!=='undefined'&&!_catt1520)window.__CPM_I1520=(window.__CPM_I1520||0)+1;/* [giro 3620] testimoni: partite trovate pronte / giocate intere in un colpo */
   const g=_simMotoreG1520(o);let x=g.next();while(!x.done)x=g.next();return x.value;}
 function* _simMotoreG1520(o){o=o||{};
   const P=[[8,50,1],[18,12],[18,38],[18,62],[18,88],[38,25],[38,50],[38,75],[55,22],[55,78]];
@@ -2258,4 +2259,39 @@ function preparaSimula1520(fn,fine){if(!_g1520())return false;
     if(!x.done){setTimeout(passo,0);return;}
     _pronti1520.clear();_pronti1520.set(k,x.value);try{if(typeof window!=='undefined')window.__CPM_W1520={pezzi:pz,n:(window.__CPM_W1520&&window.__CPM_W1520.n||0)+1};}catch(_e){}fine();};
   setTimeout(passo,0);return true;}
+/* [giro 3477 · PO-3704] L'OFFERTA DI UN CLUB DELLA TUA STESSA LEGA. Alla firma le giornate passate del club nuovo si giocano tutte col motore
+   dentro il tocco «Accetta». Qui si giocano prima, mentre leggi l'offerta: una fetta da _BUD3477 ms per volta, poi si lascia respirare la
+   pagina. Il risultato entra nella memoria di legaDopoTrasferimento212: la firma trova gia' fatto cio' che e' pronto e gioca il resto. Ritorna
+   la funzione che ferma la preparazione. Rosso __CPM_NO_G3477. */
+/* [giro 3619 · PO-3846] CHI FIRMA SUBITO NON FERMA LA PAGINA. Con «Accetta» toccato prima che le giornate fossero pronte, quelle mancanti si
+   giocavano tutte dentro il tocco (4,6 s di pagina ferma a CPU x4, misurati giocando una carriera da sola). Ora attendiOfferta3619 mette in
+   attesa la firma: il tasto mostra la rotellina, le giornate si finiscono a fette piu' grandi e la firma parte appena sono pronte. Offerta chiusa
+   nel frattempo = nessuna firma. Rosso __CPM_NO_G3619; sotto cpmtest la firma resta immediata salvo __CPM_SI3619. */
+const _BUD3477=10,_BUD3619=28;let _prep3477=null;
+function attendiOfferta3619(p,club,ov,fine){
+  if(typeof window!=='undefined'&&window.__CPM_NO_G3619)return false;
+  if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&!(typeof window!=='undefined'&&window.__CPM_SI3619))return false;
+  const id=club&&(club.id||club.n);if(!_prep3477||_prep3477.id!==id){if(!preparaOfferta3477(p,club,ov))return false;}
+  _prep3477.attesa=fine;clearTimeout(_prep3477.t);_prep3477.t=setTimeout(_prep3477.passo,0);return true;}
+function preparaOfferta3477(p,club,ov){
+  if(typeof window!=='undefined'&&window.__CPM_NO_G3477)return null;
+  const _lg=c=>c&&(((ov||{})[c.id])||c.lg);if(!p||!p.club||!club||_lg(club)!==_lg(p.club))return null;
+  const L=legaDopoTrasferimento212(p,club,ov,true);const M=L.mancanti;if(!L.gioca||!M.length)return null;
+  let k=0,g=null,ch=null,vivo=true,pz=0;
+  if(_prep3477)_prep3477.ferma();
+  const P={id:club.id||club.n,attesa:null,t:0};
+  const chiudi=()=>{vivo=false;if(_prep3477===P)_prep3477=null;const f=P.attesa;P.attesa=null;if(f)f();};
+  const poi=()=>{P.t=setTimeout(passo,P.attesa?0:8);};
+  const passo=()=>{if(!vivo)return;const t0=performance.now(),bud=P.attesa?_BUD3619:_BUD3477;
+    try{
+      if(!g){if(k>=M.length){chiudi();return;}_catt1520={o:null};let preso=false;try{L.gioca(M[k]);}catch(e){if(e!==_TOK1520)throw e;preso=true;}
+        const o=_catt1520.o;_catt1520=null;if(!preso){k++;poi();return;}
+        ch=JSON.stringify(o);g=_simMotoreG1520(o);}
+      let x;do{x=g.next();}while(!x.done&&performance.now()-t0<bud);pz++;
+      if(x.done){_pronti1520.set(ch,x.value);L.gioca(M[k]);_pronti1520.delete(ch);g=null;k++;
+        if(typeof window!=='undefined')window.__CPM_W3477={giornate:k,di:M.length,pezzi:pz};}
+    }catch(_e){_catt1520=null;chiudi();return;}
+    poi();};
+  P.passo=passo;P.ferma=()=>{vivo=false;P.attesa=null;clearTimeout(P.t);if(_prep3477===P)_prep3477=null;};
+  _prep3477=P;P.t=setTimeout(passo,400);return P.ferma;}
 /* CMAV-MOTORE-END */

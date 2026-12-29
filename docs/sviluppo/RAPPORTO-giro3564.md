@@ -53,3 +53,20 @@ Il gioco era sano nelle quattro: il braccio verde passava, il rosso non mostrava
 
 Rifatte e verdi senza cambiare niente: terra-2407, calcio-serie-1767, parata-cross-2658, rigore-camera-1244, mira-rigori-1768, presa-1597, tuffo-719, punizione-926, punizione-1129.
 - `tiri-367`: su GitHub due pagine ferme per 180 s («non giudicato»); una pagina ferma ora si rifa' una volta, dichiarandolo, poi e' rossa.
+
+## Giro 3589 (PO-3816): due prove che cambiavano esito da una volta all'altra (solo prove)
+- `portiere-fluido-2268`: la scelta scattava ogni 0,35 s veri, quindi in un punto diverso della scena; ora a un fotogramma fisso.
+- `fuori-712`: sul banco senza disegno sincrono due battiti nello stesso compito leggevano la posizione tenuta dal giro 2200; spento nei due bracci. Verde 0 differenze, rosso 352.
+
+## Giro 3590 (PO-3817): sul tiro fuori il portiere non fa piu' il passo verso il pallone (rosso __CPM_NO_G3590)
+- Causa: quando al caricamento il pallone passa a 1,2 u o piu' dal portiere, il riflesso del giro 223 gli da' un passo di 0,3 u verso il pallone; al calcio il pallone passa piu' vicino (0,92 u) e il giro 3566 correggeva solo gli altri due gesti. Misurato: 0,84 u prima, 0,98 u dopo (su GitHub 0,79). Guardiano `tiro-portiere-1621`, scena «pallonetto-soglia» coi due bracci.
+- `tiro-specchio-2930`: ogni scena partiva da dove il pallone era finito nella scena prima (anche dalla rete, a 2,6 u dalla linea): svolte di 40-87 gradi che non erano del tiro. Ora parte da un punto fisso della sua zona, con pallone fermo. Due giri su due verdi (mediana 4,4 e 2,9 gradi contro 30,9 e 24,8 del rosso). gi74 da sola: 21 tiri, svolta massima 8,7 gradi.
+
+## Giro 3591 (PO-3818): il cucchiaio parato resta in mano al portiere (rosso __CPM_NO_G3591)
+- Visto nei filmati: la riga dice «Il portiere NON si muove! Legge il cucchiaio e raccoglie il pallone», ma il pallone gli cadeva davanti e rotolava. Causa: la presa comoda del giro 2112 riconosceva solo «comodo» e «parata facile». Guardiano `presa-2112`, caso «cucchiaio» col tasto vero: verde 0,43 u dal portiere e quota 1,07 fino alla fine, rosso 2,57 u e quota 0,22.
+- `tiri-367`: su un tiro molto obliquo (gi17 a giro) l'arrivo si leggeva a x 48,5 ma il bersaglio sta a 49: 1,67 m di scarto erano della misura. Ora il bersaglio si riporta sulla stessa x lungo la retta del tiro; soglia uguale (0,35 m). Verde e rosso sul banco.
+
+## Giro 3592 (PO-3819): «Legno!» solo quando il pallone ha preso il legno (rosso __CPM_NO_G3592)
+- Visto nei filmati: rigore calciato alto col titolo «Legno!» sopra «Alta! La potenza c'era, la mira no», e rigore sul palo col titolo «Fallito» sopra «Sul legno! Il portiere era battuto». Causa: il titolo guardava se `woodwork` era pieno, ma quel campo porta anche «alto» e resta vuoto quando la frase non nomina palo o traversa. Guardiano `tabellone-piazzato-3301`, parte «titoli».
+- Filmati anche 4 punizioni (due gol, una parata, un palo) e altri 3 rigori: nessun altro difetto visibile.
+- `tiro-portiere-1621`: la scena «soglia» misurava la distanza, che dipende anche da quanto il pallone passa gia' vicino al calcio (GitHub 0,90 u contro 0,93 richiesti). Ora misura il passo di lato del portiere dal calcio al passaggio: 0 u col verde, 0,18 u col rosso (soglie 0,05 e 0,1).
