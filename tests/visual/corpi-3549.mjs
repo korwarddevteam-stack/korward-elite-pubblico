@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* [giro 3549 · PO-3776, Antonio 28/12 «Spingi tanto sull'ottimizzazione delle scene 3D»] MENTRE UNA SCENA SI PREPARA DIETRO, LA HOME NON SI FERMA PER VESTIRE I CORPI.
    Ospedale, fisioterapia e festa vestivano piu' corpi (o il mister intero) in un colpo solo. COME MISURA, carriera vera, processore CPU volte piu' lento, i due bracci uno dopo l'altro:
-     O, I · ospedale e fisioterapia: il fermo piu' lungo della pagina, dalla richiesta all'apertura, al massimo QUOTA del braccio rosso, con gli stessi corpi e la scena che si apre
+     O, I · ospedale e fisioterapia: il pezzo di conto piu' lungo mentre si vestono i corpi (dal giro 3575: prima si giudicava il fermo della pagina intera, che nella fisioterapia senza il giro andava da 538 a 1508 ms), al massimo QUOTA del braccio rosso, con gli stessi corpi e la scena che si apre
      F · festa: il pezzo di conto piu' lungo della vestizione (__CPM_W1521.spogliatoio.mx) al massimo QUOTA del braccio rosso, con gli stessi corpi
    Il confronto e' fra bracci, non con un tetto in ms: una macchina carica rallenta tutti e due. Ogni braccio si misura una volta; una scena che non arriva e' rossa.
    Uso: npm run corpi-3549 [-- O|I|F] · il braccio rosso e' __CPM_NO_G3549, dentro la stessa corsa. */
@@ -22,7 +22,7 @@ async function apri(rosso, festa) {
 async function scena(rosso, fam, dati, sel, nome) {
   const { ctx, page, err } = await apri(rosso, false), t0 = await page.evaluate(([f, d]) => { const t = performance.now(); window.__CPM_CAREER.apri3438(f, d); return t; }, [fam, dati]);
   await page.waitForFunction(s => document.querySelector(s), sel, { timeout: 60000, polling: 100 });
-  const r = await page.evaluate(t => { const s = [window.__CPM_IMP863, window.__CPM_INF1018].filter(Boolean).pop() || {}; return { ms: Math.round(Math.max(0, ...window.__L49.filter(x => x[0] >= t - 5).map(x => x[1]))), corpi: s.corpi | 0, pronta: !!s.pronta, s: +((performance.now() - t) / 1000).toFixed(1) }; }, t0);
+  const r = await page.evaluate(t => { const s = [window.__CPM_IMP863, window.__CPM_INF1018].filter(Boolean).pop() || {}; const W = (window.__CPM_W1521 || {}).impegno || (window.__CPM_W1521 || {}).infermeria; return { ms: s.fiato3549 || (W && W.mx) || 0, fermo: Math.round(Math.max(0, ...window.__L49.filter(x => x[0] >= t - 5).map(x => x[1]))), corpi: s.corpi | 0, pronta: !!s.pronta, s: +((performance.now() - t) / 1000).toFixed(1) }; }, t0);
   if (FOTO) { await sleep(3000); await page.screenshot({ path: `${FOTO}/3549-${nome}-${rosso ? 'rosso' : 'verde'}.png` }); } await ctx.close(); return { ...r, err };
 }
 async function festa(rosso) {
@@ -34,6 +34,6 @@ async function festa(rosso) {
 }
 const CASI = { O: ['ospedale', r => scena(r, 'impegno', { tipo: 'ospedale' }, '[data-cpm="impegno863"]', 'ospedale')], I: ['fisioterapia', r => scena(r, 'infermeria', { tipo: 'fisio', label: 'Stiramento' }, '[data-cpm="infermeria1018"]', 'fisio')], F: ['festa', festa] };
 try { for (const [l, [nome, f]] of Object.entries(CASI)) { if (SOLO.length && !SOLO.includes(l)) continue; const v = await f(false), r = await f(true);
-  ok(l, v.pronta && r.pronta && v.ms > 0 && v.corpi > 0 && v.corpi === r.corpi && !v.err.length && v.ms <= QUOTA * r.ms, `${nome}: fermo piu' lungo ${v.ms} ms, senza il giro ${r.ms} ms (quota ${(v.ms / r.ms).toFixed(2)}, massimo ${QUOTA}) · corpi ${v.corpi}/${r.corpi} · pronte ${v.pronta}/${r.pronta}${v.s ? ` · aperta dopo ${v.s}/${r.s} s` : ''}${v.err.length ? ' · ' + v.err[0] : ''}`); }
+  ok(l, v.pronta && r.pronta && v.ms > 0 && v.corpi > 0 && v.corpi === r.corpi && !v.err.length && v.ms <= QUOTA * r.ms, `${nome}: vestire i corpi, pezzo piu' lungo ${v.ms} ms, senza il giro ${r.ms} ms (quota ${(v.ms / r.ms).toFixed(2)}, massimo ${QUOTA}) ${v.fermo ? `· fermo piu' lungo della pagina ${v.fermo}/${r.fermo} ms ` : ''}· corpi ${v.corpi}/${r.corpi} · pronte ${v.pronta}/${r.pronta}${v.s ? ` · aperta dopo ${v.s}/${r.s} s` : ''}${v.err.length ? ' · ' + v.err[0] : ''}`); }
 } catch (e) { ko.push('sonda'); console.log('  ✗ errore della sonda: ' + String(e && e.message || e).slice(0, 300)); }
 await b.close(); srv.close(); console.log(ko.length ? `FAIL ${ko.join()}` : 'PASS i corpi si vestono a pezzi dietro la Home'); process.exit(ko.length ? 1 : 0);

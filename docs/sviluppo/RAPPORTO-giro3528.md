@@ -43,3 +43,60 @@ Antonio, 28/12 21:54Z: «lo stadio arechi di Salerno, fallo please».
   da rifare quando il nuovo sara' pronto.
 - Non confermati dalle fonti: colore dei seggiolini e forma delle torri faro. Restano quelli del gioco.
 - Interruttore `__CPM_NO_G3528` e guardiano `stadi-veri-3528`, lo stesso del giro (33 stadi, piu' il controllo degli anelli).
+
+## Seguito del 28-29/12: tutti gli altri stadi (219 club, 252 su 252)
+
+Antonio, 28/12 23:10Z: «riesci a fare tutti gli stadi?».
+
+- `src/10`: una riga di testo per club (id, posti, modello, angoli, tribune coperte lato per lato, tinta, anelli). `src/11`: `_roofFor` legge i lati nominati
+  (`tetti3528`) prima delle regole di sagoma. `src/16`: la facciata all'arrivo del pullman viene dalla stessa riga (prima dalla modernità estratta a sorte).
+- Per uno stadio vero il minimo di 9.000 posti non vale più (Bolzano 5.539, Pau 4.031). Per i club con la riga il resto dell'affluenza è invariato.
+- Impianti condivisi: Marassi (`sam`, `gen`), Jan Breydel (`club`, `krc`).
+
+### Posti: fonti lette il 28/12/2026
+en.wikipedia.org, tabelle «Stadiums» delle stagioni 2026–27 di Serie A, Serie B, Premier League, Championship, La Liga, Segunda División, Bundesliga, 2. Bundesliga, Ligue 1,
+Ligue 2, Primeira Liga, Eredivisie, Belgian Pro League, Süper Lig; per i club fuori da quei campionati «List of football stadiums in Italy / England / Spain / France / Portugal /
+the Netherlands / Belgium / Turkey / Germany». Singole: Pendik 4.105, Niort 10.886, Leicester 32.262, Luton 12.056, Bilbao 53.331, Betis 60.721, PSV 35.119 (pagine Wikipedia), Zaragoza 20.071
+e Cittadella 7.623 (stadiumdb.com). Cifre in conflitto: Cremona 15.191 (it.wikipedia, dopo i lavori 2022) contro 20.641; Mallorca 23.142 contro 27.142; Villa Park 43.205
+a impianto intero (36.887 nel 2026-27 con la North Stand chiusa per lavori); Middlesbrough 34.742 contro 33.746; Wolfsburg 30.000 e West Bromwich 26.850 dalle tabelle.
+
+### Coperture e angoli confermati da una fonte
+Coperture: Firenze, Torino, Bologna (tribuna), Udine, Sassuolo, Genova, Verona, Monza, Parma (curve scoperte, angoli chiusi), Cremona, Modena, Palermo, Catanzaro, La Spezia, Bari, Venezia,
+Frosinone, Cesena, Cosenza, Brescia, Como (it./en.wikipedia), Cittadella (stadiumdb), Leicester (coperto, angoli chiusi), Middlesbrough (coperto, tre angoli chiusi), Ipswich (coperto), Braga
+(due tribune coperte), Malaga, Cadice, Getafe, Girona, Mallorca, Zaragoza. Angoli: QPR, Norwich, Burnley, PSV chiusi.
+
+Gli elenchi completi degli stadi esteri sono nella sezione qui sotto. Per gli italiani non nominati sopra restano a memoria tetti e angoli.
+
+### Verifica della notte del 29/12: 189 stadi esteri (codici dei club come in `src/02`; `krc` gioca nello stadio di `club`)
+
+Angoli, dalle piante degli edifici di OpenStreetMap (Overture Maps, pubblicazione 2026-12-16.0, strati «land_use» e «buildings»), guardate una per una. Dove sono chiusi due angoli su quattro
+il gioco puo' solo scegliere: e' rimasta la forma che c'era (per esempio Vigo, Stoke, Bristol, Liegi, Waregem, Volendam, Kasimpasa).
+- Confermati 158: avl, bha, eve, lei, wol, cry, ful, bre, nfo, bou, mid, cov, swn, shu, ips, lee, bur, nor, wba, bri, milw, bla, pre, car, wat, sto, qpr, vill, rsoc, bet, osa, cel, ath, ray, mall, get, las, alm, esp, dep, real2, lev, tene, vld, bur2, zgz, mir, alb, elx, mal, snd, ovi, cad, alm2, cor2, rbl, b04, fra, fre, wob, mgb, stu, aug, hof, kol, wer, dsc, boc, ber, hbu, han, nub, kar, kil, kaa, duf, fur, s04, mag, pad, ros, brn, sar, dre, stp, mon, lyon, nice, lille, len, str, nan, rei, tou, lor, bre2, cle, hac, metz, gre, nic2, val2, pau, cae, lav, dun, gui, rod, aja2, aux, que, bra, vsc, rioave, bav, estoril, fama, morei, vize, chav, farense, psv, az, utr, twe, vita, gron, heer, wil, nec, her, gor, spa, exc, cam, volen, club, and, genk, gent, std, ant, cha, mec, kor, stu2, wes, zul, eup, tra, ada, siv, kas, ant2, kay, hat, riz, kag.
+- Corretti 15: gir, hue, fer, mai, arm, osn, ren, mtp, ami, soch, bas2, gviz, emm, ohl, bch. Rennes, Magonza e Montpellier anche con un testo (fr. e de.wikipedia).
+- Non confermabili 16 (pianta assente, incompleta o poco chiara): tro, ann, ala, ank, bas, kon, pen, sam2, aroca, casa, scar, aves, usj, ser, lut, con2.
+
+Tetti, dai testi (es./de./fr./pt./en.wikipedia, copie fra 08/04/2025 e 07/12/2026) o dalle coperture segnate come tali in OpenStreetMap.
+- Confermati 39: lei, mid, ips, bra, mal, cad, get, gir, mall, zgz, dep, ber, ros, kaa, dre, han, mgb, nub, dsc, fur, arm, kil, soch, ren, bav, nec, val2, kag, cle, eup, avl, fre, wob, b04, str, exc, emm, las, bet.
+- Corretti 7: Ferrol «todas ellas a cubierto»; Braunschweig «24.406 überdachte Plätze»; Dunkerque «4 933 places assises et couvertes»; Brest, solo la Plein Ciel e' scoperta (il lato e'
+  dedotto dalla pianta); Montpellier, «la tribune d'honneur est la seule tribune non couverte»; Barcelos «todas cobertas»; Osnabrück, tetto della tribuna est tolto nell'estate 2024 (e' dietro una porta: nel gioco la curva di casa).
+- Non confermabili 143: bha, eve, wol, cry, ful, bre, nfo, bou, lut, cov, swn, shu, lee, bur, nor, wba, bri, milw, bla, pre, car, wat, sto, qpr, vill, rsoc, osa, cel, ath, ray, alm, esp, real2, lev, tene, vld, hue, bur2, mir, alb, elx, snd, ovi, alm2, cor2, rbl, fra, stu, aug, mai, hof, kol, wer, boc, hbu, kar, duf, s04, mag, pad, sar, stp, mon, lyon, nice, lille, len, nan, rei, tou, lor, hac, metz, gre, nic2, pau, cae, lav, ann, tro, ami, gui, rod, aja2, bas2, aux, que, con2, vsc, rioave, estoril, fama, morei, vize, chav, aroca, casa, scar, aves, farense, psv, az, utr, twe, vita, gron, heer, wil, her, gor, spa, cam, volen, club, and, genk, gent, std, usj, ant, ohl, cha, mec, kor, stu2, wes, ser, zul, bch, tra, bas, ada, siv, kas, ank, ant2, kon, kay, hat, riz, ala, pen, sam2. I testi letti non dicono quali tribune sono coperte. Almeria: OpenStreetMap segna un tetto su tutto l'anello, nel gioco e' coperta solo la
+  tribuna principale; nessun testo lo chiarisce, lasciato com'era.
+
+Karagümrük all'Olimpico Atatürk: confermato (en.wikipedia, 26/10/2026), con due coperture sui lati lunghi. Modelli e tinte restano a memoria per tutti.
+
+Facciata all'arrivo del pullman: Barcelos tiene quella di prima (`fac=catino`), altrimenti il vetro superava il 25% dei club e `pullman-1401` era rosso.
+
+Prima della consegna, verdi: stadi-veri-3528 (252), stadi-1239, pullman-1401, mappa-unica, insegna-2262, conca-2297, career-critical. Non girati: gate completo e partita-vera (li fa il treno).
+
+Prove: una partita intera a Monaco (75.024 posti) e una a Deventer (10.000), finite al 90' senza errori, sei momenti salienti ciascuna. Ingresso in campo (dall'avvio della partita al gioco, banco, 5 giri
+a bracci alternati, col nuovo e con `__CPM_NO_G3528`): Monaco 53 s prima e 52 s ora, Deventer 49 e 45 (mediane).
+
+### Limiti noti
+- Il gioco costruisce sempre quattro tribune dritte: Braga (due tribune e una parete di roccia) e Vallecas (un fondo senza tribuna) sono solo avvicinati.
+- Lecce: copertura integrale in montaggio, fine lavori prevista a dicembre 2026 (calcioefinanza.it, 06/10/2026): messo coperto. Betis: impianto suo, anche se ora gioca alla Cartuja. Karagümrük: Olimpico Atatürk
+  da 77.563 posti, a memoria (pagina del club non letta).
+- Molti stadi portoghesi piccoli si somigliano (una tribuna coperta, circa 5.000 posti).
+
+### Verifiche
+- `stadi-veri-3528`: 252 stadi costruiti, posti, tetti lato per lato, angoli; quattro pagine insieme; `CPM_FOTO=cartella` scrive la foto dall'alto di ognuno. Guardati tutti.
+- Ritoccati: `stadi-1239` (la regola di assegnazione si misura senza la tabella, nei due bracci) e `pullman-1401` (la collina di Braga è dichiarata dalla sua riga).

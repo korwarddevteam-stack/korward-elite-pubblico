@@ -1472,3 +1472,37 @@ dribbling-226: gi18 riuscito (dribbling + assist) ha uno scatto di camera fuori 
 - **Controlli vicini verdi:** gol-subito-1708, gol-subito-spalle-3554, guardia-finita-3530, volo-1703, saltato-subito-2722, gambe-festa-3471, camera-difesa-3557, testa-prato-2493, squad-react, guardia-1683, mappa-unica, test:logic 81/0.
 - **Non girati:** gate completo, partita-vera, telefono.
 - **Segnalato:** quadro-tiro-1804 verde sul gioco, ma il suo braccio rosso (gi77 palo) da 8 fotogrammi contro 10 anche sulla 797 pulita: da ritarare a parte.
+
+## Giro 3571 · PO-3798 — assist parato: vista la parata si torna su chi ha tirato
+- **Difetto:** partita vera, seme 704, primo saliente (uno-due con HOWARD, parato): il tiratore esce dal quadro e la scena finisce su un altro compagno fermo, piccolo, col pallone sul bordo.
+- **Causa:** dopo la parata lo sguardo sta a metà fra portiere e pallone fino a fine scena; il pallone lo porta via un difensore e la camera gli va dietro. (Prima ipotesi, soggetto cambiato, provata e scartata: il soggetto non cambiava.)
+- **Correzione** (`src/12`, blocco 1807): 1,1 s dopo la respinta l'ottica si riapre su tiratore e porta. Solo negli highlight normali; nei momenti che contano resta la regola 3159. Rosso `__CPM_NO_G3571`.
+- **Misura** (guardiano `parata-tiratore-3571`, ultimi 30 fotogrammi): tiratore nel quadro 0 % prima, 100 % dopo; parata visibile al 100 % in tutti e due.
+- **Vicini verdi:** parato-porta-3159, compagno-1807, palo-compagno-2273, pallone-vista-2084, tiro-compagno-2721, cross-area-1281, gol-compagno-2779, gol-compagno-fermo-3532, assist-fuori-2179 (gli ultimi tre sulla stesura prima dell'ultimo ritocco, che restringe la regola), mappa-unica, test:logic 81/0.
+- **Provato e ritirato:** centrare il quadro anche nel secondo dopo il tiro fallito: l'eroe scendeva e risaliva di 0,2 di quadro in mezzo secondo.
+- **Non girati:** gate completo, partita-vera, telefono.
+
+## Giro 3572 · PO-3799 — in trasferta il riquadro dopo l'azione rovesciava il risultato
+
+- **Sintomo.** Finita l'azione, mentre la partita riprende, compare un riquadro coi dati della gara. Fuori casa, dopo un gol nostro, diceva «FC Tyneside 1 - 0 FC Merseyside» col tabellone a 0-1.
+- **Causa.** `score.home` e `possession` sono della squadra del protagonista, non di chi gioca in casa; `schedeAttesa241` li abbinava ai nomi casa/ospiti. Inoltre il possesso era quello interno che guida il ritmo (80%), non quello delle statistiche (54%).
+- **Correzione** (`src/15`): in trasferta i numeri si scambiano; il possesso si legge dal tabellino del motore. Rosso `__CPM_NO_G3572`.
+- **Guardiano** `risultato-attesa-3572` (40 s): verde 0-1 e 54% come sullo schermo, rosso 1-0 e 80%.
+- **Non girati:** gate completo, partita-vera, telefono.
+
+## Giro 3573 · PO-3800 — «Si riparte dal centro» copriva Statistiche e Pagelle
+
+- **Sintomo.** Dopo un gol, alla ripresa, la scritta partiva sopra le due linguette (rettangolo 140-173 contro 143-189 a 412x915) e saliva di 60 px sui numeri della partita.
+- **Correzione** (`src/15`, `sotto3573`): in gioco fluido la scritta parte 68 px sotto le linguette, misurate sul posto (aperte sono piu' alte). Negli highlight non cambia nulla. Rosso `__CPM_NO_G3573`.
+- **Guardiano** `pillola-linguette-3573`: verde 68 px sotto, rosso 49 px sopra il bordo. Foto `riparte-3573-prima-dopo.jpg`.
+- **Non girati:** gate completo, partita-vera, telefono.
+
+## Giro 3599 · PO-3826 — davanti all'eroe sta il difensore che la scritta nomina
+
+- **Sintomo** (partita intera, seme 731, 52'): la scritta dice «Duello sulla fascia con PEARCE!», davanti all'eroe c'e' ROSS e Pearce sta a 12 m.
+- **Causa misurata**: `_sw219` (due avversari che si scambiano il posto) dice «il corpo i usa il bersaglio di j»; la marcatura (`marca143`) si applicava al bersaglio e finiva quindi sull'altro corpo della coppia.
+- **Correzione** (`src/12`, `_i143`): la marcatura si applica al corpo del difensore nominato. Rosso `__CPM_NO_G3599`.
+- **Misura** (6 partite, 31 scene col difensore nominato): scene in cui un altro avversario e' piu' vicino del nominato 8 → 6; i casi netti nati dallo scambio (es. 11,1 m contro 1,2 m) sono spariti.
+- **Resta**: 736 al 61' (nominato a 6,5 m, un altro a 2,6) e altri scarti di 0,1-3 m, quasi tutti senza scambio; non indagati.
+- **Controllo**: `marcatore-nominato-3599` (verde 5 scene con lo scambio, nessuna lontana; rosso 2 su 4). Vicini verdi: marcatore-2747, duello-quadro-3119, saltato-spalle-3555, dribbling-spalle-3531, giravolta-3558, portatore-286 (solo braccio verde, 9 casi), mappa-unica, test:logic 81/0. `pressing-143`: un rosso alla prima corsa (5,08 m), poi verde 6 volte su 6 con gli stessi numeri della 797.
+- Non girati: gate completo, partita-vera, telefono.
