@@ -5,18 +5,19 @@
      B · la scena dei due bracci e' la stessa: stessi corpi, stessa scena della prima pagina
      C · mentre si prepara la Home non si ferma piu' di MASSIMO ms di fila (fino al tocco su «Avvia Stagione»: dopo si monta il pullman, che si ferma anche senza il ritiro)
      D · finito il racconto non resta nessuna scena in attesa
-   Uso: npm run pronta-3498 · CPM_ROSSO=1 (__CPM_NO_G3498) deve fallire A. */
+   Uso: npm run pronta-3498 · CPM_ROSSO=1 (__CPM_NO_G3498) deve fallire A.
+   npm run pronta-3666:rosso · senza il giro 3666 il campo non si prepara mentre si guarda il pullman: deve fallire A. */
 import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 const { startServer, launchBrowser, installCdnRoutes, sleep } = await import('./lib/harness.mjs'); const { SAVE489, clicca, statoR } = await import('./misura-489.mjs');
 const ROSSO = process.env.CPM_ROSSO === '1', CPU = +(process.env.CPM_CPU || 2), TETTO = +(process.env.CPM_TETTO || 1.5), MASSIMO = +(process.env.CPM_MASSIMO || 1500), WH = +(process.env.CPM_WH || 15000), FOTO = process.env.CPM_FOTO || '';
 const srv = await startServer(), b = await launchBrowser(), ko = new Set(), err = []; const ok = (l, c, m) => { if (!c) ko.add(l); console.log((c ? '  ✓ ' : '  ✗ ') + l + ' · ' + m); };
 const ctx = await b.newContext({ viewport: { width: 384, height: 758 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' }); await installCdnRoutes(ctx); const page = await ctx.newPage(); page.on('pageerror', e => err.push(String(e.message).slice(0, 160)));
-await page.addInitScript(([s, r]) => { Object.assign(window, { __CPM_GLB: true, __CPM_TOD: 'day', __CPM_G2794: 1, __CPM_DISCO502: 1, __CPM_DISCO3034: 1 }, r ? { __CPM_NO_G3498: 1 } : {}); try { localStorage.setItem('cpm-v3', s); localStorage.setItem('cpm-intro-seen', '1'); } catch (e) {}
+await page.addInitScript(([s, r]) => { Object.assign(window, { __CPM_GLB: true, __CPM_TOD: 'day', __CPM_G2794: 1, __CPM_DISCO502: 1, __CPM_DISCO3034: 1 }, r ? { ['__CPM_NO_G' + r]: 1 } : {}); try { localStorage.setItem('cpm-v3', s); localStorage.setItem('cpm-intro-seen', '1'); } catch (e) {}
   window.__L = []; try { new PerformanceObserver(l => l.getEntries().forEach(e => window.__L.push([Math.round(e.startTime), Math.round(e.duration)]))).observe({ entryTypes: ['longtask'] }); } catch (e) {}
   const R = window.__R98 = { a: null, v: null }; const g = () => { const C = document.querySelector('[data-cpm="ritiro489"]'); if (C && R.a == null) R.a = performance.now();
     if (C) { const cv = [...C.querySelectorAll('canvas')].filter(c => c.width > 50 && c.getBoundingClientRect().height > 90), veli = [...C.querySelectorAll('[data-att2756],[data-att1175a],.a1029v')].filter(e => getComputedStyle(e).display !== 'none' && +getComputedStyle(e).opacity > .5);
-      if (cv.length && !veli.length && cv.some(c => !/brightness\(0\)/.test(c.style.filter || '')) && (window.__CPM_R481 || {}).pronta) { R.v = performance.now(); return; } } requestAnimationFrame(g); }; requestAnimationFrame(g); }, [JSON.stringify(SAVE489), ROSSO]);
+      if (cv.length && !veli.length && cv.some(c => !/brightness\(0\)/.test(c.style.filter || '')) && (window.__CPM_R481 || {}).pronta) { R.v = performance.now(); return; } } requestAnimationFrame(g); }; requestAnimationFrame(g); }, [JSON.stringify(SAVE489), ROSSO ? process.env.CPM_GIRO || '3498' : 0]);
 await page.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 }); await page.waitForFunction(() => document.getElementById('root').children.length > 0, null, { timeout: 90000 }); await sleep(1500);
 await page.locator('button,[role=button]').filter({ hasText: /Continua/ }).first().click({ timeout: 20000 }); await sleep(1500); await clicca(page, '^Non ora$');
 const cdp = await ctx.newCDPSession(page); await cdp.send('Emulation.setCPUThrottlingRate', { rate: CPU }); const t0 = await page.evaluate(() => performance.now()); await sleep(WH);
