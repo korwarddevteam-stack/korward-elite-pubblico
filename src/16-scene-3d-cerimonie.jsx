@@ -14554,7 +14554,10 @@ function _g2601(){return !(typeof window!=='undefined'&&(window.__CPM_NO_G2601||
 const _ALTRUI3498=new WeakSet();
 function _testimoni3341(){const P=new WeakSet(),giro=f=>{for(const k of Object.keys(window))if(k.startsWith('__CPM_')){const o=window[k];if(o&&typeof o==='object')f(o);}};try{giro(o=>P.add(o));}catch(_e){}
   const grafico=x=>!!x&&typeof x==='object'&&!!(x.isObject3D||x.isMaterial||x.isBufferGeometry||x.isTexture||x.isWebGLRenderer||(x.domElement&&x.capabilities)),tiene=(o,d)=>{for(const k of Object.keys(o)){const v=o[k];if(!v||typeof v!=='object'||ArrayBuffer.isView(v))continue;if(grafico(v)||d<2&&(Array.isArray(v)||Object.getPrototypeOf(v)===Object.prototype)&&tiene(v,d+1))return true;}return false;};
-  return()=>{try{giro(o=>{if(!P.has(o)&&!_ALTRUI3498.has(o)&&!grafico(o)&&tiene(o,0))_spoglia2482(o);});}catch(_e){}};}
+  /* [giro 3605 · PO-3832] due pullman vivi insieme (quello preparato dietro la Home che si chiude, quello del «Salta il racconto» che si apre): chi si chiudeva svuotava i testimoni dell'altro, e la fila
+     dei compagni restava senza il suo passo («P.passo is not a function»: nessuno saliva). Ora svuota solo l'ultimo rimasto. Rosso window.__CPM_NO_G3605 */
+  const V=_VIVI3605,g05=!window.__CPM_NO_G3605,io={};if(!V.size)_PRIMA3605=P;const P0=g05?_PRIMA3605:P;V.add(io);return()=>{V.delete(io);try{if(V.size&&g05)return;/* contro la fotografia del primo: anche i testimoni di chi si e' chiuso intanto */giro(o=>{if(!P0.has(o)&&!_ALTRUI3498.has(o)&&!grafico(o)&&tiene(o,0))_spoglia2482(o);});}catch(_e){}};}
+const _VIVI3605=new Set();let _PRIMA3605=null;
 function _g3342(){try{return !window.__CPM_NO_G3342;}catch(_e){return false;}}
 function imbarco3342({T,scene,bus,tela,HL,Z,ZB,club,noi,noi2,nomi,ora,vivo,scocca}){
   const P={pronti:false,errore:null,n:0,sali:false,dentro:0,porta:1,chiusa:false},PX=HL-1.02,U=[],Y=0.02;
@@ -20245,13 +20248,16 @@ function StaffStage2576({tipo="prep",liv=1,club=null,avatarId=0,nome="",heroNum=
     const rimetti=b=>{for(const e of b){e[0].quaternion.copy(e[1]);e[0].position.copy(e[2]);}};
     /* un oggetto portato da un osso: si mette dove deve stare nella posa di adesso e poi lo segue */
     const lega=(m,osso)=>{m.updateMatrix();osso.updateWorldMatrix(true,false);const rel=osso.matrixWorld.clone().invert().multiply(m.matrix);m.matrixAutoUpdate=false;scene.add(m);attacca.push(()=>{m.matrix.multiplyMatrices(osso.matrixWorld,rel);m.matrixWorldNeedsUpdate=true;});return m;};
-    const persona=(pkg,ch,abito,alt,x,z,versoX,versoZ,posa)=>{const kM=abito.kit;if(kM)abito={...abito,shirt:kM.shirt||casa,pantaloni:kM.shirt||casa,scarpe:'#24262b'};/* [giro 2789] il mister: la sua tuta di sempre */const av=corpoCG23(pkg,{shirt:abito.shirt,shorts:abito.pantaloni,socks:abito.pantaloni,altezza:alt});if(!av)return null;const ap=(typeof appearanceFromSeed==='function')?appearanceFromSeed(hashStr(ch)):null;
-      try{K._applyHyperKit(av,{shirt:abito.shirt,shorts:abito.pantaloni,socks:abito.pantaloni,shoes:abito.scarpe,pattern:'solid'},null);K._vesti573(av,'tuta',kM||abito);}catch(_e){}try{if(ap)cgCorporatura(av,{girth:abito.girth||ap.girth||1});}catch(_e){}
+    /* [giro 3606 · PO-3833] vestire un corpo e' un compito solo da mezzo secondo e passa: chi monta la scena dietro la Home (staff3504) lo fa a pezzi con personaG, che cede dentro il vestito.
+       Stesso corpo, stesso ordine. Rosso window.__CPM_NO_G3606 */
+    const personaG=function*(pkg,ch,abito,alt,x,z,versoX,versoZ,posa){const kM=abito.kit;if(kM)abito={...abito,shirt:kM.shirt||casa,pantaloni:kM.shirt||casa,scarpe:'#24262b'};/* [giro 2789] il mister: la sua tuta di sempre */const av=corpoCG23(pkg,{shirt:abito.shirt,shorts:abito.pantaloni,socks:abito.pantaloni,altezza:alt});if(!av)return null;const ap=(typeof appearanceFromSeed==='function')?appearanceFromSeed(hashStr(ch)):null;
+      try{K._applyHyperKit(av,{shirt:abito.shirt,shorts:abito.pantaloni,socks:abito.pantaloni,shoes:abito.scarpe,pattern:'solid'},null);if(K._vesti573g&&!(typeof window!=='undefined'&&window.__CPM_NO_G3606)){yield 1;yield* K._vesti573g(av,'tuta',kM||abito);yield 1;}else K._vesti573(av,'tuta',kM||abito);}catch(_e){}try{if(ap)cgCorporatura(av,{girth:abito.girth||ap.girth||1});}catch(_e){}
       if(!figurina240(av,ch,PN,abito.ruolo||'medico',abito.fig||'giocatore'))try{if(ap)cgCapelli142(av,ap);}catch(_e){}
       av.position.set(x,0,z);av.rotation.y=Math.atan2(versoX-x,versoZ-z);scene.add(av);const c=(pkg.animations||[]).find(q=>q&&q.name===(posa==='seduto'?'sit-to-stand':'idle'));
       if(c){const mx=new T.AnimationMixer(av),a=mx.clipAction(c);a.play();a.time=posa==='seduto'?0.02:0.4;a.paused=true;mx.update(0);const b=salva(av);mx.stopAllAction();mx.uncacheRoot(av);rimetti(b);}
       av.updateMatrixWorld(true);if(posa!=='seduto'){try{_gambeSu1821(av,0.3,1);av.userData.giu1821=null;}catch(_e){}try{braccia_SF3(av,12);}catch(_e){}}
       stato.corpi++;return av;};
+    const persona=(...a)=>_drena720(personaG(...a));
     /* le mani su un oggetto davanti al corpo: polso, dita e lato dell'indice nel riferimento di chi lo tiene (+x sinistra, +z avanti) */
     const mano=(av,l,p,dita,ind,polo)=>{const k=av.userData.alt2576||1;const w=V(p[0]*k,p[1]*k,p[2]*k).applyAxisAngle(V(0,1,0),av.rotation.y).add(av.position);_mano1019(av,l,w,dita,ind,polo,true);try{_ditaSF5(av.userData.nb1019,l);}catch(_e){}};
     const oggetto=(av,m,p,rx,ry,osso)=>{const k=av.userData.alt2576||1;m.position.set(p[0]*k,p[1]*k,p[2]*k).applyAxisAngle(V(0,1,0),av.rotation.y).add(av.position);m.quaternion.setFromEuler(new T.Euler(rx,av.rotation.y+(ry||0),0,'YXZ'));return lega(m,osso);};
@@ -20267,13 +20273,13 @@ function StaffStage2576({tipo="prep",liv=1,club=null,avatarId=0,nome="",heroNum=
     /* il corpo si siede: bacino a quota q sopra (x,z), cosce sul sedile, mani sulle cosce */
     const siedi=(av,x,q,z)=>{const B=ossa(av);try{_strette3123(av,B);_seduto1710(av,B);_cosceGiu2156(B);_gambale2012(av,1);if(av.userData.g2012)av.userData.g2012.m.length=0;_maniSu1884(av,1);av.userData.m1884=null;}catch(e){stato.errSiedi=String(e&&e.message||e);}av.updateMatrixWorld(true);_grembo2870(av,B);const p=B.pelvis.getWorldPosition(V());av.position.x+=x-p.x;av.position.y+=q-p.y;av.position.z+=z-p.z;av.updateMatrixWorld(true);return B;};
     const posaDi=(av,c,t)=>{const mx=new T.AnimationMixer(av),a=mx.clipAction(c);a.play();a.time=t;a.paused=true;mx.update(0);const b=salva(av);mx.stopAllAction();mx.uncacheRoot(av);rimetti(b);av.updateMatrixWorld(true);};
-    const aiuti=(pkg,clip)=>({pkg,clip,G,K,scene,attacca,stato,pkgB:()=>pkgB,persona:(...a)=>persona(pkg,...a),reggi,mano,lega,oggetto,siedi,posaDi,salva,rimetti,ossa,eroe:()=>eroe});
+    const aiuti=(pkg,clip)=>({pkg,clip,G,K,scene,attacca,stato,pkgB:()=>pkgB,persona:(...a)=>persona(pkg,...a),personaG:(...a)=>personaG(pkg,...a),reggi,mano,lega,oggetto,siedi,posaDi,salva,rimetti,ossa,eroe:()=>eroe});
     const pr=(typeof loadGLB==='function'&&typeof corpoCG23==='function'&&window.__CPM_GLB!==false)?loadGLB('./assets/cgtrader-review-lod1-kit-adapter.glb').catch(()=>null):Promise.resolve(null);
     let corsa=null,tubo2773=null,mas2773=null;const altri=((amb&&amb.pacchi)||[]).map(n=>window.__CPM_GLB===false?null:loadGLB('./assets/cgtrader-clip-'+n+'.glb').catch(()=>null));let pkgB=null;if(amb&&amb.bimbi&&window.__CPM_GLB!==false)altri.push(loadGLB(URL_BIMBO1108).then(m=>{pkgB=m;return null;}).catch(()=>null));if(amb&&amb.attesa)altri.push(amb.attesa);
     Promise.all([pr,(typeof voltiPronti225==='function')?voltiPronti225(4000):null,...altri]).then(([pkg,_v,...ex])=>{if(!pkg||!alive)return;const clip=n=>{for(const q of [pkg,...ex]){const c=q&&(q.animations||[]).find(c=>c&&c.name===n);if(c)return c;}return null;};
       const cid=String((club&&(club.id||club.n))||'club');
-      try{const ce=(typeof corpoEroe431==='function')?corpoEroe431(avatarId):{height:1.86,girth:1},alt=Math.min(1.95,ce.height||1.86);const abE=amb&&amb.abito,av=corpoCG23(pkg,{shirt:kitE.shirt,shorts:kitE.shorts,socks:kitE.socks,altezza:alt});
-        if(av){try{K._applyHyperKit(av,kitE,null,abE?undefined:(heroNum||undefined));if(abE)K._vesti573(av,'tuta',abE);}catch(_e){}if(!abE)try{calzoncini863(av,false);}catch(_e){}try{cgCorporatura(av,{girth:ce.girth||1});}catch(_e){}
+      const eroe3606=function*(){/* [giro 3606] dietro la Home anche l'eroe si veste a pezzi: era il compito piu' lungo (1,6 s col processore a un quarto) */try{const ce=(typeof corpoEroe431==='function')?corpoEroe431(avatarId):{height:1.86,girth:1},alt=Math.min(1.95,ce.height||1.86);const abE=amb&&amb.abito,av=corpoCG23(pkg,{shirt:kitE.shirt,shorts:kitE.shorts,socks:kitE.socks,altezza:alt});
+        if(av){yield 1;try{K._applyHyperKit(av,kitE,null,abE?undefined:(heroNum||undefined));yield 1;if(abE){if(K._vesti573g)yield* K._vesti573g(av,'tuta',abE);else K._vesti573(av,'tuta',abE);}}catch(_e){}yield 1;if(!abE)try{calzoncini863(av,false);}catch(_e){}try{cgCorporatura(av,{girth:ce.girth||1});}catch(_e){}
           if(!figurina240(av,nome||'eroe',PN,'eroe'))try{const a2=AVATARS[((avatarId|0)%AVATARS.length+AVATARS.length)%AVATARS.length];if(a2)cgCapelli142(av,{hair:a2.hair,skin:a2.skin});}catch(_e){}
           if(!abE)try{_pelle957(_gambe957(av));}catch(_e){}
           scene.add(av);const B=ossa(av);eroe=av;stato.corpi++;
@@ -20292,9 +20298,9 @@ function StaffStage2576({tipo="prep",liv=1,club=null,avatarId=0,nome="",heroNum=
             stato.passo=+v.toFixed(2);const suola=0.028;av.position.y+=ALT+suola-ym;stato.giuY=+(ALT+suola-ym).toFixed(3);corsa={mx,a,v,pugni:_pugni2576(av,B)};a.time=0;}
           if(mas2773&&tap)try{/* [giro 2773] l'analizzatore del respiro sul montante, il tubo ci arriva dall'alto */tap.updateMatrixWorld(true);const x=LA2773/2-0.02,y=ALT+1.09,z=LU2773/2+0.05,f=tap.localToWorld(V(x,y+0.075,z-0.03)),d=V(0,1,-0.55).normalize().applyQuaternion(tap.quaternion),lt=V(1,0,0).applyQuaternion(tap.quaternion),t=_tubo2773(T,f,d,lt);scene.add(t.m);tubo2773=t;}catch(e){stato.errTubo=String(e&&e.message||e);}
           G.push({av,eroe:1});}}
-      }catch(e){stato.errEroe=String(e&&e.message||e);}
+      }catch(e){stato.errEroe=String(e&&e.message||e);}};
       const chiudi3504=()=>{for(const g of G){if(!g.eroe&&!g.mx&&!g.base)g.base=salva(g.av);g.av.traverse(o=>{if(o.isMesh)o.frustumCulled=false;});}stato.pronta=true;stato.tPronta=performance.now();};
-      if(!P&&amb.staff3504){const A=aiuti(pkg,clip),passi=(function*(){try{for(const _p of amb.staff3504(A,cid)){for(const g of G)if(!g.eroe&&!g.mx&&!g.base)g.base=salva(g.av);/* se la scena si apre a meta', chi c'e' gia' sta nella sua posa */yield 1;}}catch(e){stato.errStaff=String(e&&e.stack||e).slice(0,300);}})();
+      const resto3606=()=>{if(!P&&amb.staff3504){const A=aiuti(pkg,clip),passi=(function*(){try{for(const _p of amb.staff3504(A,cid)){for(const g of G)if(!g.eroe&&!g.mx&&!g.base)g.base=salva(g.av);/* se la scena si apre a meta', chi c'e' gia' sta nella sua posa */yield 1;}}catch(e){stato.errStaff=String(e&&e.stack||e).slice(0,300);}})();
         if(_dietro3441()){_pezzi1521(passi,()=>alive,'staff3504').then(ok=>{if(ok)chiudi3504();});return;}
         while(!passi.next().done);chiudi3504();return;}
       if(!P)try{amb.staff(aiuti(pkg,clip),cid);}catch(e){stato.errStaff=String(e&&e.stack||e).slice(0,300);}
@@ -20305,7 +20311,9 @@ function StaffStage2576({tipo="prep",liv=1,club=null,avatarId=0,nome="",heroNum=
           for(const l of ['l','r']){const s=l==='l'?1:-1;_mano1019(c,l,V(-0.62+s*0.15,0.835,-1.62),[-s*0.15,-0.1,1],[-s*1,0,0],[s*0.5,-0.8,-0.3],true);try{_ditaSF5(c.userData.nb1019,l);}catch(_e){}}G.push({av:c,mira:'tavolo',seduto:1});}}
       }catch(e){stato.errStaff=String(e&&e.message||e);}
       for(const g of G){if(!g.eroe&&!g.mx)g.base=salva(g.av);g.av.traverse(o=>{if(o.isMesh)o.frustumCulled=false;});}
-      stato.pronta=true;stato.tPronta=performance.now();
+      stato.pronta=true;stato.tPronta=performance.now();};
+      if(_dietro3441()&&!(typeof window!=='undefined'&&window.__CPM_NO_G3606)){_pezzi1521(eroe3606(),()=>alive,'eroe3606').then(ok=>{if(ok)resto3606();}).catch(e=>{stato.err=String(e&&e.message||e);});return;}
+      _drena720(eroe3606());resto3606();
     }).catch(e=>{stato.err=String(e&&e.message||e);});
     /* ── la regia: dentro tutti anche nel telefono stretto, carrellata lenta in avanti ── */
     const camA=[0.5,1.6,5.5],camB=[0.2,1.5,4.7],guarda=[0.04,1.5,-0.2],DUR=7000;
@@ -22131,8 +22139,8 @@ AMB2576.riunione=(c)=>{const scena=c.renderer,{T,V,scene,X,bx,cl,F,tela,piano,ca
     /* [giro 3504] un corpo per pezzo: preparata dietro la Home, nove corpi montati in un compito solo la fermavano 2 s */
     staff3504:function*(A){facce2791(D.chiavi,D.mister,nome2791);const sf=(typeof staff553==='function')?staff553(D.mister,null):null,kitM=(typeof buildKit==='function')?buildKit(casa):{shirt:casa,shorts:due,socks:casa};kitM.stemma=club;
       const chi=[{chiave:D.mister,fig:'mister',ruolo:'mister',kit:kitM,alt:(sf&&sf.casaM&&sf.casaM.h)||1.78,girth:sf&&sf.casaM&&sf.casaM.ap&&sf.casaM.ap.girth}].concat(D.chiavi.map((q,i)=>({chiave:q.chiave,fig:q.fig,ruolo:'medico',alt:i?1.75:1.80,ab:i?{stile:'polo',shirt:'#eef1f4',c2:casa,pantaloni:'#26334a',scarpe:'#e9ecef'}:{stile:'felpa',shirt:'#2b3646',c2:casa,camicia:'#e8edf3',pantaloni:'#1f2937',scarpe:'#dcdcda'}})));
-      for(const [i,q] of chi.entries()){yield 1;const [x,z]=pos[i],ab=q.kit?{kit:q.kit,fig:q.fig,ruolo:q.ruolo,girth:q.girth}:{...q.ab,fig:q.fig,ruolo:q.ruolo};const a=A.persona(q.chiave,ab,q.alt,x,z,x*0.25,2.2);if(!a)continue;const g={av:a,B:A.ossa(a),mira:'punto',punto:V(0,1.3,1),peso:0.8,ind:x<0?'l':'r',i};if(i===2&&x>0){A.reggi(a,true);g.occupato=1;}A.G.push(g);ist[i]=g;}
-      for(const [i,n] of D.compagni.entries()){yield 1;const f=file[[0,2,3,4,5][i]];const m=A.persona(n,{...tutaCo,ruolo:'medico'},1.76+0.03*(i%3),f[0],f[1],f[0],-9,'seduto');if(!m)continue;m.rotation.y=Math.PI;const k=A.clip('sit-to-stand');if(k)A.posaDi(m,k,0.02);A.siedi(m,f[0],SE+0.085,f[1]);suole2791(m);A.G.push({av:m,seduto:1,mira:'punto',punto:bersaglio,peso:0.75});}},
+      for(const [i,q] of chi.entries()){yield 1;const [x,z]=pos[i],ab=q.kit?{kit:q.kit,fig:q.fig,ruolo:q.ruolo,girth:q.girth}:{...q.ab,fig:q.fig,ruolo:q.ruolo};const a=yield* A.personaG(q.chiave,ab,q.alt,x,z,x*0.25,2.2);if(!a)continue;const g={av:a,B:A.ossa(a),mira:'punto',punto:V(0,1.3,1),peso:0.8,ind:x<0?'l':'r',i};if(i===2&&x>0){A.reggi(a,true);g.occupato=1;}A.G.push(g);ist[i]=g;}
+      for(const [i,n] of D.compagni.entries()){yield 1;const f=file[[0,2,3,4,5][i]];const m=yield* A.personaG(n,{...tutaCo,ruolo:'medico'},1.76+0.03*(i%3),f[0],f[1],f[0],-9,'seduto');if(!m)continue;m.rotation.y=Math.PI;const k=A.clip('sit-to-stand');if(k)A.posaDi(m,k,0.02);A.siedi(m,f[0],SE+0.085,f[1]);suole2791(m);A.G.push({av:m,seduto:1,mira:'punto',punto:bersaglio,peso:0.75});}},
     agg:(t,dt)=>{if(D.passo!==passo){passo=D.passo;tp=0;uP=-1;}else tp+=dt;if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_R2789_T!=null)tp=+window.__CPM_R2789_T;stato.passo2789=[passo,+tp.toFixed(2)];if(window.__CPM_S2576_T!=null&&ist[0]){const h=testaDi(ist[0],TE);stato.testaM2789=[h.x,h.y,h.z,ist[0].av.rotation.y];}/* solo banco: dov'e' il viso del mister */
       if(tp<3.4?tp-uP>0.045||uP<0:tp-uP>0.12){uP=tp;quadro2789(g2,1024,590,D,tp,FONT);tx.needsUpdate=true;}
       const c=D.passi[passo].chi,p=ist[c==='mister'?0:c+1];for(const g of ist)if(g)g.parla=g===p;

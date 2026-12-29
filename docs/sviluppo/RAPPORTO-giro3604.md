@@ -1,0 +1,27 @@
+# Giri 3604, 3605, 3606 · PO-3831, PO-3832, PO-3833
+
+Richiesta (Antonio, 28/12): «Spingi tanto sull'ottimizzazione delle scene 3D perché il caricamento è molto lento, a volte diversi secondi».
+Base: 4ece76ca (3502, sopra 798). Punto di partenza: il robot `censo-3559` su quattro carriere, scene sopra 1 s dal tocco. Tempi del banco, processore rallentato, scheda grafica simulata: il telefono vero non è misurato.
+
+## 3604 · dopo la partita
+Causa: festa e sconfitta nello spogliatoio non si preparavano mai; l'intervista cominciava 3,6 s dopo il fischio.
+Ora al fischio si prepara lo spogliatoio che si aprirà (chiave `dopopartita`, dati calcolati una volta sola da `dati879` / `dati882`), poi la sala dell'intervista.
+
+| CPU ×2, riepilogo letto 10 s | prima | dopo |
+|---|---|---|
+| festa | 14,83 s | 0,65 s |
+| sconfitta pesante | 14,50 s | 0,33 s |
+| inizio della preparazione dell'intervista | 3,5 s | subito |
+
+Se si chiude il riepilogo prima di 7-9 s la scena si apre a metà preparazione. Memoria dopo due partite: 180 MB, nessuna scena viva. Guardiano `pronta-3604`, rosso `__CPM_NO_G3604`.
+`festa-882` e `spogliatoio-879` prendevano la copia nascosta per la scena aperta: ora la escludono, soglie invariate.
+
+## 3605 · due pullman insieme
+«P.passo is not a function» in una carriera vera, toccando «Salta il racconto»: il pullman preparato che si chiudeva svuotava i testimoni di quello che si apriva, e nessuno saliva. Ora svuota solo l'ultimo rimasto. `apertura-3d-3341` era rosso già sulla base («la piazza resta in memoria»): contava come resto il campo del ritiro, che dal 3498 nasce mentre il pullman è a schermo. Ora esclude quella scena sola: pullman vivi 0. Guardiano `pullman-doppio-3605`, rosso `__CPM_NO_G3605`.
+
+## 3606 · la Home ferma mentre si prepara la sala dello staff
+Il compito più lungo era il vestito dell'eroe, poi ogni persona. Ora si vestono a pezzi se la scena è nascosta. CPU ×4: blocco più lungo 1,61-1,67 s → 0,41-0,45 s. Aperta senza preparazione, la scena si monta come prima.
+Guardiano `pronta-3606` (è `pronta-3504` a un quarto di processore), rosso `__CPM_NO_G3606`. Il rosso ha tre tentativi: una volta su quattro, con un'altra prova in parallelo, i vestiti erano già in memoria e il blocco non si vedeva.
+
+## Resta
+Al thread gemello: visite mediche, firma, zona al primo avvio.
