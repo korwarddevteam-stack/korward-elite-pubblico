@@ -472,7 +472,7 @@ function HomeScreen({onNew,onLoad,onDelete,onImport,slots}){
                   <div style={{fontWeight:800,fontSize:FS.body,color:TH.text,marginBottom:1,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{s.name}</div>
                   {s.figlioDi&&!_no857()&&<div data-cpm="figlio857-slot" style={{fontSize:FS.caption,color:TH.txAmber,fontWeight:FW.bold,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>👨‍👦 Figlio di {s.figlioDi}</div>}
                   <div style={{fontSize:FS.caption,color:TH.muted,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{s.retired?<span style={{color:"#92400e",fontWeight:700}}>🏁 Carriera conclusa · S.{s.season}</span>:(_no182nomi()?<>{_renameClub6(s.club)} · S.{s.season} W.{s.week}/38</>:<span style={{display:"flex",minWidth:0}}>{/* [giro francesi] il nome passa da _renameClub6: un salvataggio vecchio mostra il nome nuovo gia' nella lista, senza riscrivere il salvataggio */}{/* [giro 182 PO-378] il nome del club nello slot passa dalla funzione unica (intero → dizionario → sigla), mai coi puntini; stagione e settimana restano intere */}<NomeSquadra182 as="span" cpm="slot-club-182" team={[...CLUBS,...U18_CLUBS,...U18_CLUBS_P2].find(c=>c.n===_renameClub6(s.club))||{n:_renameClub6(s.club)}} style={{flex:"0 1 auto",minWidth:0}}/><span style={{flex:"0 0 auto"}}>{_F2794()?"\u00a0· stagione "+s.season+", sett. "+s.week:" · S."+s.season+" W."+s.week+"/38"}</span></span>)}</div>{/* [7.258.0] uno slot ritirato non promette una settimana da giocare */}
-                  <div style={{fontSize:FS.caption,color:TH.faint,marginTop:1,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>💾 {fmtDate(s.savedAt)}</div>
+                  {/* [giro 3967 · PO-4194] un salvataggio senza data (importato, o fatto prima che la data si scrivesse) lasciava un trattino solo in fondo alla scheda: la riga si mostra solo con la data. Rosso __CPM_NO_G3967 */}{(s.savedAt||(typeof window!=="undefined"&&window.__CPM_NO_G3967))&&<div data-cpm="slot-data-3967" style={{fontSize:FS.caption,color:TH.faint,marginTop:1,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>💾 {fmtDate(s.savedAt)}</div>}
                 </div>
                 <OvrRing value={s.ovr} size={40}/>
               </div>
@@ -5310,17 +5310,41 @@ function fatto3956(p){try{
   if(vinta&&a===1)di("un-assist","Assist e vittoria "+con+": il passaggio giusto vale quanto un gol.","Hai visto il compagno prima di tutti, me compresa. Bell'assist!");
   if([5,8,12,16,20,25,30].includes(imb))di("imbattuti","Non perdete da "+imb+" partite di campionato: questa squadra ha carattere.",imb+" partite senza sconfitte. Battervi sta diventando un mestiere difficile.");
   if(vinta&&io&&+m.rating>=7)di("bravo","Vittoria "+con+" e prestazione di sostanza: anche senza gol, ti sei visto.","Da "+String((+m.rating).toFixed(1)).replace(".",",")+" in pagella "+con+". Dalla cabina avrei dato qualcosina in più!","Partita piena, "+O+" battuto. Queste le noto, sai?");
-  if(!R.length)return null;const r=R[0];return {k:r.k,t:r.v[(hashStr((p.name||"")+r.k)%97+s+(r.v.length<3?w>>1:w))%r.v.length]};
+  if(!R.length)return null;const r=R[0];
+  /* [seguito 3956, Antonio 30/12 «per parcondicio metti ogni tanto anche corrado»] circa un commento su quattro lo fa Corrado Bertelli, con parole sue: da telecronista, asciutto. Rosso __CPM_NO_G3956C */
+  const chi=!(typeof window!=='undefined'&&window.__CPM_NO_G3956C)&&_g3781()&&hashStr((p.name||"")+"|"+s+"|"+w)%4===0?"c":"n";
+  if(chi==="c"){const maiu=x=>x[0].toUpperCase()+x.slice(1),C={
+    campioni:["Signore e signori, campioni! Una frase che un telecronista sogna di dire: grazie per avermela regalata."],
+    fine:["Fischio finale sulla stagione: "+gol(p.goals||0)+" a referto. Una pagina da conservare."],
+    arrivo:["Cambio di maglia: da oggi si gioca "+artClub1426(nome,"con")+". Ho già imparato a dirlo bene al microfono."],
+    ritorno:["Rieccoti "+artClub1426(nome,"a")+". Il pubblico, i volti amici non li dimentica."],
+    "primo-gol":["Minuto, porta, nome: ho annotato tutto. Il primo gol in carriera va scritto a penna."],
+    traguardo:["Aggiorno il taccuino: "+tr+" gol in carriera. Mi servirà un taccuino più grande."],
+    tripletta:[maiu(g===3?"tre":g+"")+" volte il tuo nome in una sola telecronaca. In tanti anni non capita spesso!"],
+    "derby-vinto":["Il derby è vostro. Di partite ne ho raccontate tante, ma queste hanno un altro suono."],
+    presenze:[pr+" partite in carriera: la costanza è una dote, e i numeri la raccontano bene."],
+    "serie-gol":["Taccuino alla mano: "+serie+" partite di fila a segno. E la penna è ancora carica.","Gol, e siamo a "+serie+" partite consecutive. A questo punto il tuo nome lo dico a memoria."],
+    derby:["Settimana di derby. Ho già preparato la voce e l'acqua: ci sarà da raccontare."],
+    doppietta:["Due volte in gol "+con+". Alla seconda mi sono alzato in piedi anch'io, e io non mi alzo mai."],
+    decisivo:["Partita sul filo "+con+": un gol di scarto, e tu nel tabellino. Roba da finale di telecronaca."],
+    assist:[a+" assist "+con+". I gol fanno rumore, i passaggi così fanno le squadre."],
+    vittorie:[vinte+" vittorie consecutive. Lo dico piano per scaramanzia, ma lo dico."],
+    gol:["Un gol "+con+" da rivedere con calma, magari due volte.","Rete tua "+con+". Sul mio taccuino c'è una stellina accanto al nome."],
+    primi:["Classifica alla mano: davanti a tutti ci siete voi. Bel panorama."],
+    "un-assist":["Passaggio, gol, vittoria "+con+". Le cose semplici sono le più belle da raccontare."],
+    imbattuti:["Il registro dice "+imb+" partite di campionato senza sconfitte. E il registro non mente."],
+    bravo:["Vittoria "+con+" e una prova ordinata, da rivedere. Le partite buone si riconoscono anche senza gol."]}[r.k];if(C)r.v=C;}
+  return {k:r.k,chi,t:r.v[(hashStr((p.name||"")+r.k)%97+s+(r.v.length<3?w>>1:w))%r.v.length]};
 }catch(_e){return null;}}
 /* mai due settimane di fila per le cose piccole: se ha parlato la settimana scorsa tace. I momenti grandi li dice sempre. La settimana scorsa si rilegge dal salvataggio, senza campi nuovi */
 const GRANDI3956=["campioni","fine","arrivo","ritorno","primo-gol","traguardo","tripletta","derby-vinto","presenze"];
 function nadia3956(p){const r=fatto3956(p);if(!r||GRANDI3956.includes(r.k)||(p.week||1)<=2)return r;try{const w=p.week-1,via=(p.matchHistory||[]).filter(m=>m&&m.week>=w&&(m.season==null||m.season===(p.season||1))),som=k=>via.reduce((n,m)=>n+(+m[k]||0),0);
   return nadia3956({...p,week:w,injured:false,isSuspended:false,matchHistory:(p.matchHistory||[]).filter(m=>via.indexOf(m)<0),totalGoals:(p.totalGoals||0)-som("goals"),goals:(p.goals||0)-som("goals"),totalMatches:(p.totalMatches||0)-via.filter(m=>+m.rating>0).length,calendar:(p.calendar||[]).map(m=>m&&m.week>=w&&m.played?{...m,played:false,result:null}:m)})?null:r;}catch(_e){return r;}}
 const _g3956=()=>_g3759()&&!(typeof window!=='undefined'&&window.__CPM_NO_G3956);
-function Nadia3956({player}){const r=React.useMemo(()=>_g3956()?nadia3956(player):null,[player]);if(!r)return null;
-  return(<section data-cpm="nadia3956" data-fatto={r.k} aria-label="Il commento di Nadia Fracassi" style={{display:"flex",alignItems:"flex-end",gap:12,marginBottom:_sb(SP.md),padding:"0 14px 0 10px",minHeight:72,borderRadius:RAD.lg,border:"1px solid "+TINTE.bordo,background:TINTE.sup,overflow:"hidden"}}>
-    <span style={{flexShrink:0,width:68,height:68,display:"block"}}><Volto2797 tipo="giornalista_f" chiave="Nadia Fracassi" h={68}/></span>
-    <span style={{flex:"1 1 0",minWidth:0,alignSelf:"center",padding:"9px 0"}}><span style={{display:"block",fontSize:FS.small,color:TINTE.sec,lineHeight:1.3}}>Nadia Fracassi</span><span data-cpm="nadia3956-testo" style={{display:"block",fontSize:FS.body,lineHeight:1.35,color:TINTE.testo}}>{r.t}</span></span></section>);}
+function Nadia3956({player}){const r=React.useMemo(()=>_g3956()?nadia3956(player):null,[player]);if(!r)return null;const cor=r.chi==="c",nome=cor?"Corrado Bertelli":"Nadia Fracassi";
+  return(<section data-cpm="nadia3956" data-fatto={r.k} data-chi={r.chi} aria-label={"Il commento di "+nome} style={{display:"flex",alignItems:"flex-end",gap:12,marginBottom:_sb(SP.md),padding:"0 14px 0 10px",minHeight:72,borderRadius:RAD.lg,border:"1px solid "+TINTE.bordo,background:TINTE.sup,overflow:"hidden"}}>
+    <span style={{flexShrink:0,width:68,height:68,display:"block"}}><Volto2797 tipo={cor?"giornalista":"giornalista_f"} chiave={nome} h={cor?84:68}/* il suo ritratto ha piu' aria sopra la testa */ style={cor?{margin:"-16px 0 0 -8px"}:undefined}/></span>
+    <span style={{flex:"1 1 0",minWidth:0,alignSelf:"center",padding:"9px 0"}}><span style={{display:"block",fontSize:FS.small,color:TINTE.sec,lineHeight:1.3}}>{nome}</span><span data-cpm="nadia3956-testo" style={{display:"block",fontSize:FS.body,lineHeight:1.35,color:TINTE.testo}}>{r.t}</span></span></section>);}
 /* [giro 2797 · dopo la sesta prova al buio: «quasi solo rettangoli grigi, poche immagini»] CHI TI PARLA SI VEDE. Il ritratto della figurina, scontornato
    una volta sola (il fondo bianco se ne va partendo dai bordi) e con la maglia nel colore giusto: niente file nuovi. Se la foto non c'e' o non si puo'
    leggere non resta un buco: si torna all'icona. */
@@ -5634,7 +5658,7 @@ function Risposta2797({sw,log,chiavi}){const[txt,setTxt]=useState(NOTA2797.sw===
 /* la testa di «Tu»: il tuo giocatore, grande, nello stadio del tuo club */
 function Eroe2797({player,sotto,destra,onApri,onAttributi}){const c=player.club||{};return(<header data-cpm="testa2794" data-eroe2797="1" style={{position:"relative",overflow:"hidden",display:"flex",alignItems:"stretch",minHeight:148,marginBottom:_sb(SP.sm),borderRadius:RAD.xl,border:"1px solid "+TINTE.bordo,background:scena2797(c)}}>
   <span style={{flex:"1 1 0",minWidth:0,padding:"14px 0 12px 16px",display:"flex",flexDirection:"column",justifyContent:"space-between",gap:6,position:"relative",zIndex:1}}>
-    <span><span style={{display:"block",...fsTV(String(player.name||"").split(/\s+/).some(x=>x.length>10)?FS.title:FS.h,FW.black),lineHeight:1.05,color:TINTE.testo,overflowWrap:"anywhere"}}>{player.name}</span><span style={{display:"block",fontSize:FS.small,lineHeight:1.35,color:TINTE.testo,marginTop:3}}>{sotto}</span></span>
+    <span><span style={{display:"block",...fsTV(String(player.name||"").split(/\s+/).some(x=>x.length>10)?FS.title:FS.h,FW.black),lineHeight:1.05,color:TINTE.testo,overflowWrap:"anywhere"}}>{player.name}</span><span data-cpm="eroe-sotto-825" style={{display:"block",fontSize:FS.small,lineHeight:1.35,color:TINTE.testo,marginTop:3,overflow:"hidden"}}>{/* [bug carriera 30/12 · collaudo 825] «Italia · Attaccante ·» a fine riga: il punto che separa le voci restava in coda quando la riga andava a capo. Ora ogni voce porta il suo punto davanti e il punto di inizio riga sta fuori dal bordo (nascosto). Rosso __CPM_NO_GTU825, guardiano tu-825 */}{typeof sotto==="string"&&!(typeof window!=="undefined"&&window.__CPM_NO_GTU825)?<span style={{display:"flex",flexWrap:"wrap",marginLeft:"-1em"}}>{sotto.split(" · ").map((v,i)=><span key={i} data-voce825="1" style={{whiteSpace:v.length>24?"normal":"nowrap",minWidth:0}}><span aria-hidden="true" style={{display:"inline-block",width:"1em",textAlign:"center"}}>·</span>{v}</span>)}</span>:sotto}</span></span>
     <button type="button" data-cpm="eroe-attributi" aria-label={"OVR "+Math.round(player.ovr||60)+", apri gli attributi"} onClick={onAttributi} className="cpm-press cpm-focus" style={{display:"flex",flexWrap:"wrap",alignItems:"center",alignSelf:"flex-start",gap:"0 8px",minHeight:44,padding:0,border:0,background:"transparent",fontFamily:"inherit",textAlign:"left",cursor:"pointer"}}><b className="cpm-num" style={{...fsTV(FS.displayLg,FW.black),lineHeight:0.95,color:TINTE.oro}}>{Math.round(player.ovr||60)}</b><span style={{display:"flex",flexDirection:"column",lineHeight:1.2}}><span style={{fontSize:FS.small,color:TINTE.testo}}>OVR</span><span style={{fontSize:FS.small,fontWeight:FW.bold,color:TINTE.oro,whiteSpace:"nowrap"}}>Attributi ›</span></span></button></span>
   <button type="button" data-cpm="figurina-testata" aria-label="Apri la figurina" onClick={onApri} className="cpm-press" style={{alignSelf:"flex-end",flexShrink:0,width:140,minHeight:146,marginRight:46,padding:0,border:0,background:"transparent",display:"flex",alignItems:"flex-end",justifyContent:"center",cursor:"pointer"}}><Volto2797 tipo="giocatore" chiave={player.name} tinta={c.c||"#8e1f33"} h={150} ripiego={<span style={{paddingBottom:12}}><FiguraV2 player={player} w={76}/></span>}/></button>
   <span style={{position:"absolute",top:10,right:10,zIndex:2}}>{destra}</span></header>);}

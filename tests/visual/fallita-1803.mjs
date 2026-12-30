@@ -3,6 +3,7 @@
 // Verde, negli ultimi 20 fotogrammi di 8 s: eroe alto fra 0,2 e 0,34 dell'immagine, camera sotto i 2,8 u, busto nella fascia visibile sopra il riquadro. Durante il finale: camera mai
 // oltre 2,2 u in 33 ms, eroe mai spostato di oltre 0,3 di quadro ed eroe sempre nel quadro (PO-506). Rosso (__CPM_NO_G1803): eroe sotto 0,2 e camera sopra i 2,8 u.
 // [giro 3122] il dribbling perso (gi30) nei momenti che contano ha dal 2761 il finale largo con chi va via: qui e' spento nei due bracci, si giudica il finale sull'eroe.
+// [giro 3942] gi30 nel rosso: la camera resta alta 4 u (il verde ne ammette 2,8) ma altre regole tengono gia' l'eroe a 0,204-0,206; li' il rosso cade sulla sola altezza della camera.
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -28,6 +29,6 @@ for (const gi of SCENE) { const v = misura(V[gi], gi), r = misura(R[gi], gi); co
   if (!(v.taglia >= 0.2 && v.taglia <= 0.34)) no(`gi${gi}: eroe alto ${v.taglia}`); if (v.alta > 2.8) no(`gi${gi}: camera a ${v.alta} u`); if (!(v.busto >= -0.5 && v.busto <= 0.2)) no(`gi${gi}: busto a ${v.busto}`);
   if (v.passo > 2.2) no(`gi${gi}: salto di camera ${v.passo} u`); if (v.salto > 0.3) no(`gi${gi}: l'eroe salta nel quadro di ${v.salto}`);
   if (v.fuori) no(`gi${gi}: eroe fuori dal quadro per ${v.fuori} fotogrammi`);
-  if (!(r.taglia < 0.2 && r.alta > 2.8)) no(`gi${gi}: il rosso non cade`); }
+  if (!((r.taglia < 0.2 || gi === '30') && r.alta > 2.8)) no(`gi${gi}: il rosso non cade`); }
 console.log(ko ? '❌ fallita-1803 ROSSO' : '✅ fallita-1803 verde');
 process.exit(ko ? 1 : 0);

@@ -1888,3 +1888,17 @@ Banco gi108 k0 («Colpo di testa», «Passaggio intercettato», esito che il gio
 - Guardiano `festa-soli-3941`: negli ultimi 30 fotogrammi mai sotto 1,7 u (verde 0, rosso 17-18), nessuno scatto (0,19 u al massimo per fotogramma).
 - Vicini verdi: festa-cross-3897, abbraccio-giro-3684, avvicino-3732, gol-compagno-fermo-3532, festa-libera-3472, inchiodati-2616, chi-segna-3880, gambe-festa-3471, finale-gira-2972, partenze-2209, save-compat. Non girati: gate completo, partita-vera, telefono.
 - Foto: giri/braccia-1610/festa-soli-3941-prima-dopo.jpg
+
+## Giro 3942 · PO-4169 — I controlli rossi della notte sulla partita (stabilizzazione)
+
+Treno grande 52662671289 (commit 5295c43). Rifatti sul banco 58 controlli della partita usciti rossi.
+
+- **Un difetto vero, corretto**: vinto il contrasto, il rinvio dell'eroe si montava due volte (il gesto cambiava chiave quando finiva l'azione «contrasto»). Ora un calcio solo. src/12, rosso `__CPM_NO_G3942`, terzo braccio in `spazza-subito-3543`.
+- **Controlli riparati (il gioco era giusto)**: gol-diversi-1977, festa-libera-1806, festa-avversario-3167, fallita-1803, rincorsa-testa-2863, intervento-1800, vista-compagno-2083, fiato-2121, molla-testa-3346, murata-raccolta-3671, orlo-1793. I limiti del verde non sono stati allargati; dove e' cambiato il criterio del braccio rosso e' scritto nel file.
+  Cambi di criterio del rosso: conduzione-1498 e murata-raccolta-3671 (confronto col verde invece di un valore fisso), festa-avversario-3167 e fallita-1803. intervento-1800 ora gira una scena per pagina: in fila sulla stessa pagina la camera di gi155 fa ancora un passo di 2,3 u in un fotogramma (limite 2).
+- **Rosso vero, piccolo, aperto**: conduzione-1498. Il braccio rosso ora separa, ma nel verde l'eroe che ha rubato palla in area si ferma a 1,9-3,9 u dal difensore battuto secondo la partenza; il limite e' 3 (gi130 2,86 con la partenza fissa). Non corretto adesso: chiede una modifica alla strada dell'eroe.
+- **Verdi senza toccarli**: una trentina (carico del computer o partenza dell'orologio).
+- **Ancora rosso**: padrone-visibile-3487. Il verde e' giusto (compagno col pallone sempre disegnato), ma il braccio rosso mostra il difetto solo in una partenza su quattro: da mettere fra i dichiarati finche' non si trova un'altra scena.
+- **Non della partita, passati ad altri**: corpi-apertura-3553 (serata di presentazione e Primavera: al primo disegno nessuna persona), sparito-1938 (rosso cieco), corpo-eroe-1823 (calzettoni dell'eroe nello spogliatoio, 60 contro un limite di 22).
+- **Non finiti nel tempo dato, da rifare con piu' tempo**: deviazione-628/757/796, parata-710, campo2d-2198, salti-691, aereo-252, fallo-652, presa-tenuta-1681, testa-419, testa-380, scivolate-381, piede-598, rialzo-1698, recupero-1494 e altri lunghi.
+- Non girati: gate completo, partita-vera, telefono.
