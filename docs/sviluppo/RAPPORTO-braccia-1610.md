@@ -1782,3 +1782,15 @@ Difetto degli strumenti, gioco invariato. Dopo l'unione con la 816 due guardiani
 - Stessa partenza a freddo di prima (contrasto-1978 e recupero-viso-2783 insieme): da scaduta dopo 456 s a verde in 107 s.
 - Provati anche parata-dritta-3786, avvio-1070, trenino-317, mappa-unica, test:logic 81/0. Sulla 816 riprovati 48 guardiani dei giri recenti: tutti verdi.
 - Guardate altre otto partite intere (semi 465-472): nessun difetto nuovo.
+
+## Giro 3846 · PO-4073 — chi mura il tiro gira attorno all'eroe
+
+Difetto trovato filmando otto partite sulla 817 (seme 479, «Murato dalla difesa») e rifatto al banco (gi0): se il difensore del muro parte da dietro, la scivolata passava dentro l'eroe (0,28 u fra i centri) e la separazione dei corpi lo spingeva dall'altra parte in un fotogramma (1,3 u, 25-43 u/s). Sembrava comparire dal nulla davanti al tiratore.
+
+- src/12, accanto alla separazione del giro 657: chi mura sceglie il lato dove sta gia' e affianca l'eroe a 0,65 u; il passo intero non supera 13 u/s e si spegne in due decimi quando il muro e' fatto.
+- Finche' e' disteso le altre guide non lo trascinano piu' (al banco scorreva 2 u a terra a 9 u/s) e si rialza ripartendo piano. Per questo torna verde `muro-1596`, rosso gia' prima (coda 2,25 contro 1,5; ora 0,73).
+- Rosso `__CPM_NO_G3846`; guardiano `muro-aggira-3846` (~35 s): verde 14 u/s e 0,67-0,70 u, rosso 25 u/s e 0,28-0,44 u.
+- Verdi sulla 818: muro-1596 (4 partenze), muro-tocca-1863, muro-capriola-2429, duello-frenata-3683, guardia-morta-3748 e 26 guardiani dei giri recenti; prima dell'unione anche cross-tocca-2128. Due partite intere: nessuno scatto.
+- Non giudicati per tempo (oltre 270 s): difesa-343, corpi-657, tiro-vero-2129, murato-corpo-1855 (bracci verdi letti buoni nei primi tre), muro-735.
+- Rossi da riparare, non del gioco: muro-70 (la scena cambia da una corsa all'altra, anche sulla base), muro-compagno-2143 (non giudicato anche sulla base), dribbling-suo-3294 (verde buono, braccio rosso cieco: col motore nuovo la scena del seme 452 e' un'altra).
+- Non girati: gate completo, partita-vera, telefono.
