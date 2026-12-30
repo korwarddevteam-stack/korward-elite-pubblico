@@ -1880,3 +1880,11 @@ Partita vera seme 508 hl 5 (cross alto, «Colpo di testa potente»): il cross ar
 
 ## Giro 3901 · PO-4128 — Passaggio di testa intercettato a centrocampo: si vede chi ha il pallone
 Banco gi108 k0 («Colpo di testa», «Passaggio intercettato», esito che il gioco dà da solo): la testa era esclusa dalle regole 3734 e 3899 (nate per i passaggi) e il pallone usciva di lato fino alla fine. Ora, con l'eroe a metà campo o più indietro (x <= 8), vale come gli altri passaggi: pallone nel quadro negli ultimi 30 fotogrammi da 0 a 0,87. Rosso `__CPM_NO_G3901`, guardiano `intercetto-testa-3901`; riparato `intercetto-prato-2637` (11 fotogrammi contro 10, ora 0).
+
+## Giro 3941 · PO-4168 — Dopo il gol gli avversari non entrano nell'abbraccio
+- Difetto (partite vere, semi 492 e 509, e un caso fra i semi 456-508): sul finale della festa l'avversario che torna al suo posto di difesa attraversa il gruppo e finisce fra i compagni, fino a 0,15-0,24 u da uno di loro.
+- Causa: il suo posto di difesa cade dentro il gruppo; nessuna regola teneva libera la festa (il corridoio 3472/3681 protegge solo la linea camera-eroe).
+- Correzione (`_f41`, src/12, in testa ad `animOne`): finche' dura la festa il punto d'arrivo dentro 5,5 u dal gruppo si sposta sul bordo, di fianco e mai fra camera e festa; la strada gira attorno. Rosso `__CPM_NO_G3941`.
+- Guardiano `festa-soli-3941`: negli ultimi 30 fotogrammi mai sotto 1,7 u (verde 0, rosso 17-18), nessuno scatto (0,19 u al massimo per fotogramma).
+- Vicini verdi: festa-cross-3897, abbraccio-giro-3684, avvicino-3732, gol-compagno-fermo-3532, festa-libera-3472, inchiodati-2616, chi-segna-3880, gambe-festa-3471, finale-gira-2972, partenze-2209, save-compat. Non girati: gate completo, partita-vera, telefono.
+- Foto: giri/braccia-1610/festa-soli-3941-prima-dopo.jpg
