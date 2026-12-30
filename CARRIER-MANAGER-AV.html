@@ -121375,7 +121375,7 @@ const getThisWeekMatchday=()=>{
                               const _nSt={fontSize:FS.caption,fontWeight:500,color:TH.text,flex:"0 1 auto"};
                               return(
                               <div key={i} data-cpm="cal-euro-218" data-stato218={_st218} data-ko218={_ko218} style={{display:"flex",alignItems:"center",gap:5,padding:"5px 8px",borderRadius:RAD.xs,background:_bg,border:"1px solid "+_bd}}>
-                                <span style={{fontSize:FS.caption,color:_ecCol,fontWeight:800,minWidth:22,flexShrink:0}}>{roundLbl}</span>
+                                <span style={{fontSize:FS.caption,color:_ecCol,fontWeight:800,minWidth:22,flexShrink:0}}>{via2549(2553)?String(roundLbl).replace(/ di finale$/i,""):roundLbl/* «sett. 20» accanto a «Ottavi di Finale» toglieva il posto ai nomi: tagliati a 375 px (calendario-218) */}</span>
                                 <span style={{fontSize:FS.caption,color:TH.muted,minWidth:20,flexShrink:0}}>{via2549(2553)?"sett.\u00a0"+m.week:"W"+m.week}</span>
                                 <span style={{flex:1,minWidth:0,display:"flex",alignItems:"baseline",gap:4,overflow:"hidden"}}>
                                   <NomeSquadra182 as="span" team={_hT} fb={homeN} style={_nSt}/>

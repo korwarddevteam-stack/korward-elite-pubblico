@@ -31,7 +31,9 @@ async function giro(w, h, t, lungo) {
     const passo = () => page.evaluate(() => { const m = document.body.innerText.match(/Passo (\d) di (\d)[^\n]*/); return m ? m[0] : /Tutto pronto!/.test(document.body.innerText) ? 'pronto' : null; });
     const aspetta = async (n) => { for (let i = 0; i < 14; i++) { const p = await passo(); if (p) return p; await sleep(250); } if (n) { await tasto('avvia stagione|vivi la settimana', 4000); } return null; };
     await tasto('avvia stagione'); await tasto('vacanza'); await tasto('parti per il ritiro'); for (let i = 0; i < 4; i++) await tasto('^avanti|vai al finale', 5000); await tasto('cura ogni dettaglio', 6000);
-    R.dopoRitiro = await aspetta(true); await tasto('capito, presidente'); await tasto('benvenuti ai nuovi|avanti tutta'); await tasto('basso profilo'); await tasto('👕 scegli');
+    R.dopoRitiro = await aspetta(true); /* [giro 3087] il Presidente fa tre domande: si risponde a tutte, l'ultimo tasto è «Grazie, Presidente» */
+    R.colloquio = 0; for (; R.colloquio < 8; R.colloquio++) { const t = page.locator('[data-pres3087]').first(); try { await t.waitFor({ state: 'visible', timeout: R.colloquio ? 2500 : 15000 }); await t.click({ timeout: 4000 }); } catch (e) { break; } await sleep(350); }
+    await tasto('benvenuti ai nuovi|avanti tutta'); await tasto('basso profilo'); await tasto('👕 scegli');
     R.maglia = await page.evaluate(() => { const q = [...document.querySelectorAll('button')].filter(x => x.offsetParent && !x.disabled && /^#?\d{1,2}$/.test((x.innerText || '').trim())); const x = q[q.length - 1]; if (x) x.click(); return x ? x.innerText.trim() : null; }); await sleep(500); await tasto('conferma', 1500);
     R.dopoMaglia = await aspetta(true); await tasto('vai allo stadio'); await tasto('^salta$'); R.dopoSerata = await aspetta(false);
   }
