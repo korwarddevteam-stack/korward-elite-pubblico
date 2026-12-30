@@ -18,11 +18,12 @@ let difetti = 0, giudicati = 0;
 const leggi = page => page.evaluate(() => {
   const cv = document.querySelector('[data-vero3838]'); if (!cv) return null; const C = cv.getBoundingClientRect();
   const G = [...cv.querySelectorAll('[data-g3838]')].map(g => { const f = g.querySelector('[data-tondo3838]') || g.querySelector('[data-cpm-figurina]'); const nm = g.querySelector('[data-nome3838]');
-    return { f: f && f.getBoundingClientRect().toJSON(), n: nm && nm.getBoundingClientRect().toJSON(), t: nm ? nm.innerText : '', cut: nm ? (getComputedStyle(nm).textOverflow === 'ellipsis' && nm.scrollWidth > nm.clientWidth + 1) : true }; });
+    return { td: !!g.querySelector('[data-tondo3838]'), f: f && f.getBoundingClientRect().toJSON(), n: nm && nm.getBoundingClientRect().toJSON(), t: nm ? nm.innerText : '', cut: nm ? (getComputedStyle(nm).textOverflow === 'ellipsis' && nm.scrollWidth > nm.clientWidth + 1) : true }; });
   const inter = (a, b) => Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
   const dentro = r => r.left >= C.left - 1 && r.right <= C.right + 1 && r.top >= C.top - 1 && r.bottom <= C.bottom + 1;
   const err = [];
   G.forEach((g, i) => { if (!g.f || !g.n) { err.push('manca volto o nome ' + i); return; }
+    if (!g.td) err.push('figurina al posto del volto tondo: ' + g.t); /* [giro 3983] Antonio: niente figurine nelle formazioni */
     if (g.cut) err.push('cognome coi puntini: ' + g.t);
     if (inter(g.n, g.f) > 4) err.push('cognome sopra il proprio volto: ' + g.t);
     if (!dentro(g.f)) err.push('volto fuori dal prato: ' + g.t); if (!dentro(g.n)) err.push('cognome fuori dal prato: ' + g.t);
@@ -55,7 +56,7 @@ for (const [W, H] of DIM) for (const [noi, loro, casa] of CASI) {
   const mob = W < 900;
   const ctx = await b.newContext({ viewport: { width: W, height: H }, isMobile: mob, hasTouch: mob }); await installCdnRoutes(ctx); const page = await ctx.newPage();
   const errs = []; page.on('pageerror', e => errs.push(String(e.message).slice(0, 160)));
-  await page.addInitScript(o => { window.__CPM_GLB = false; if (o.no3839) window.__CPM_NO_G3839 = 1; window.__CPM_MOD3838 = { noi: o.noi, loro: o.loro }; if (o.r) { window.__CPM_NO_G3838A = 1; window.__CPM_NO_G3838T = 1; window.__CPM_NO_G3838D = 1; } if (o.dbg) window.__DBG3838 = 1; if (o.r) window.__CPM_NO_G3838L = 1; if (!localStorage.getItem('cpm-v3')) localStorage.setItem('cpm-v3', JSON.stringify(o.s)); }, { s: casa ? inCasa(SAVE) : SAVE, r: ROSSO, noi, loro, dbg: !!process.env.DBG, no3839: !!process.env.CPM_NO3839 });
+  await page.addInitScript(o => { window.__CPM_GLB = false; if (o.no3839) window.__CPM_NO_G3839 = 1; window.__CPM_MOD3838 = { noi: o.noi, loro: o.loro }; if (o.r) { window.__CPM_NO_G3983F = 1; window.__CPM_NO_G3838A = 1; window.__CPM_NO_G3838T = 1; window.__CPM_NO_G3838D = 1; } if (o.dbg) window.__DBG3838 = 1; if (o.r) window.__CPM_NO_G3838L = 1; if (!localStorage.getItem('cpm-v3')) localStorage.setItem('cpm-v3', JSON.stringify(o.s)); }, { s: casa ? inCasa(SAVE) : SAVE, r: ROSSO, noi, loro, dbg: !!process.env.DBG, no3839: !!process.env.CPM_NO3839 });
   await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1&filo=1`, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => document.getElementById('root')?.children.length > 0, null, { timeout: 90000 }); await sleep(1200);
   try { await page.getByText('Continua', { exact: false }).first().click({ timeout: 5000 }); } catch (e) {}

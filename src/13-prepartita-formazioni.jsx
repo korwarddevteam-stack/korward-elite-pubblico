@@ -1070,6 +1070,7 @@ function _rgba3838(h,a){try{const c=hexToRgb(h);return "rgba("+c.r+","+c.g+","+c
    i giocatori entrano (insieme: 53/s). La camera del telefono si muove solo con transform (prima animava anche top: un calcolo di pagina a
    ogni passo). Rosso __CPM_NO_G3839 = com'era. */
 const _S3839=!(typeof window!=="undefined"&&window.__CPM_NO_G3839);
+const _F3983=!(typeof window!=="undefined"&&window.__CPM_NO_G3983F);/* [giro 3983 · Antonio 31/12 00:48 «non mi piace che per alcuni giocatori mostri la figurina e per altri, toglila a tutti»] nelle formazioni (sigla e campo, telefono e PC) ogni giocatore, eroe compreso, e' un volto tondo col cognome sotto: niente piu' figurine. Il duello iniziale resta. Rosso __CPM_NO_G3983F */
 const _R3983=!(typeof window!=="undefined"&&(window.__CPM_NO_G3983R||window.__CPM_NO_G3952));/* [giro 3983 · Antonio 31/12 00:27 «deve essere più lenta la "lettura" delle formazioni»] ogni reparto resta 1,2 s + 0,32 s a giocatore (prima 0,8 + 0,15): il tempo di leggere volto e nome. Rosso __CPM_NO_G3983R = 3954 */
 const _L3952=!(typeof window!=="undefined"&&window.__CPM_NO_G3952);/* [giro 3952b · Antonio 30/12 15:13 «le formazioni sembrerebbero ok, solo un po' piu' lente e sfumate»] passi della regia circa 1,4 volte piu' lunghi, camera 1,1 s, volti che entrano in dissolvenza morbida senza rimbalzo. Rosso __CPM_NO_G3952 = 3952 */
 const _CSS3838="@keyframes cpmMorbido3952{from{opacity:0;transform:translateY(-14px) scale(1.08)}to{opacity:1;transform:none}}@keyframes cpmCade3838{from{opacity:0;transform:translate(-50%,-140%) scale(.6)}to{opacity:1;transform:translate(-50%,-100%) scale(1)}}"
@@ -1256,10 +1257,11 @@ function Scena3838({tipo,homeTeam,awayTeam,player,hRows,aRows,homeKit,awayKit,lb
   const gettone=(pl,side,tipoF,X,Y,sc,ri,key,si,rr,fx,aw,tondo)=>{const isP=!!player&&pl.name===player.name;if(!visto(si,rr,isP))return null;const fz=fx||Math.round((pc?46:40)*sc);const ent=anima||!!regia;
     return(<div key={key} data-g3838="1" data-cpm={isP?"eroe339":undefined} style={{position:"absolute",left:X+"%",top:Y+"%",transform:tondo?`translate(-50%,${-Math.round(fz/2+2)}px)`:"translate(-50%,-78%)",zIndex:Math.round(Y*10)+(isP?500:0),width:aw?Math.round(aw):fx?Math.max(62,Math.round(fx*1.55)):(pc?96:Math.round(74*sc+6)),pointerEvents:"none"}}>
       <div className={ent?"cpm-a3838":undefined} style={{display:"flex",flexDirection:"column",alignItems:"center",gap:2,animation:ent?(regia?`${_L3952?"cpmMorbido3952 .8s cubic-bezier(.25,.8,.25,1)":"cpmCala3838 .55s cubic-bezier(.2,1.5,.35,1)"} ${(key.length%5)*(_L3952?70:45)}ms backwards`:`cpmSu3838 .45s ease-out ${180+ri*150-da}ms backwards`):"none"}}>
-        <div style={{position:"relative",borderRadius:RAD.sm,boxShadow:isP?"0 0 0 2px "+TINTE.oro+",0 0 18px 4px rgba(253,214,99,.55)":"0 3px 8px rgba(0,0,0,.55)"}}>
+        <div style={{position:"relative",borderRadius:tondo&&_F3983?"50%":RAD.sm,boxShadow:isP?"0 0 0 2px "+TINTE.oro+",0 0 18px 4px rgba(253,214,99,.55)":"0 3px 8px rgba(0,0,0,.55)"}}>
           {tondo?<div data-tondo3838="1" style={{width:fz,height:fz,borderRadius:"50%",overflow:"hidden",position:"relative",background:"#cbd5e1",boxShadow:"0 0 0 2px "+(isP?TINTE.oro:side.kit)}}>
               {/* [giro 3838] sul telefono il volto e' un tondo come nelle grafiche TV: la foto della figurina piccola (sotto i 52 px e' tutta foto), tagliata sul viso */}
-              <div style={{position:"absolute",left:0,top:-Math.round(fz*0.08)}}>{(()=>{try{return <Figurina tipo={tipoF} chiave={pl.name} larg={fz}/>;}catch(_e){return null;}})()}</div></div>
+              {_F3983&&fz>50?<div style={{position:"absolute",left:0,top:-Math.round(fz*0.08),width:50,transform:`scale(${(fz/50).toFixed(3)})`,transformOrigin:"0 0"}}>{(()=>{try{return <Figurina tipo={tipoF} chiave={pl.name} larg={50}/>;}catch(_e){return null;}})()}</div>
+                :<div style={{position:"absolute",left:0,top:-Math.round(fz*0.08)}}>{(()=>{try{return <Figurina tipo={tipoF} chiave={pl.name} larg={fz}/>;}catch(_e){return null;}})()}</div>}</div>
             :(()=>{try{return <Figurina tipo={tipoF} chiave={pl.name} larg={fz}/>;}catch(_e){return null;}})()}
           <span className="cpm-num" style={{position:"absolute",zIndex:3,left:-7,...(fx?{top:-5}:{bottom:-5}),minWidth:20,padding:"0 4px",borderRadius:RAD.xs,background:"rgba(5,8,16,.92)",border:"1px solid "+side.kit,color:_num3838(side.kit,side.team),fontFamily:FONT_TV,fontWeight:FW.black,fontSize:FS.caption,lineHeight:"16px",textAlign:"center",textShadow:"0 1px 2px rgba(0,0,0,.7)"}}>{pl.num}</span></div>
         {(()=>{const nm=String(_cogn3838(pl.name)||"").toUpperCase();const wa=aw||(fx?Math.max(62,fx*1.55):(pc?96:Math.round(74*sc+6)));
@@ -1342,7 +1344,9 @@ function Scena3838({tipo,homeTeam,awayTeam,player,hRows,aRows,homeKit,awayKit,lb
     if(regia.f==="reparto"){const row=side.rows[regia.ri]||[];return <div data-regia3838="reparto">{fascia(null,_REP3838(side,regia.ri),row.filter(q=>!(player&&q.name===player.name)).map(q=>q.num+" "+_cogn3838(q.name)).join(" · ")||"—",false)}</div>;}
     if(regia.f==="eroe"){const pl=tutti(side.rows).find(q=>player&&q.name===player.name)||{};return(<div key={passo} data-regia3838="eroe" style={{position:"absolute",inset:0,zIndex:3000,display:"flex",alignItems:"center",justifyContent:"center",background:"radial-gradient(circle at 50% 45%,rgba(253,214,99,.35),rgba(5,8,16,.75) 60%)"}}>
       <div className="cpm-a3838" style={{display:"flex",flexDirection:"column",alignItems:"center",gap:SP.sm,animation:"cpmVs3838 .55s ease-out backwards"}}>
-        <div style={{borderRadius:RAD.md,boxShadow:"0 0 0 3px "+TINTE.oro+",0 0 40px 10px rgba(253,214,99,.5)"}}>{(()=>{try{return <Figurina tipo="giocatore" chiave={pl.name} larg={pc?170:130}/>;}catch(_e){return null;}})()}</div>
+        {_F3983?(()=>{const d=pc?180:150;return(<div data-tondo3838="1" style={{width:d,height:d,borderRadius:"50%",overflow:"hidden",position:"relative",background:"#cbd5e1",boxShadow:"0 0 0 4px "+TINTE.oro+",0 0 40px 10px rgba(253,214,99,.5)"}}>
+          <div style={{position:"absolute",left:0,top:-Math.round(d*0.08),width:50,transform:`scale(${(d/50).toFixed(3)})`,transformOrigin:"0 0"}}>{(()=>{try{return <Figurina tipo="giocatore" chiave={pl.name} larg={50}/>;}catch(_e){return null;}})()}</div></div>);})()
+          :<div style={{borderRadius:RAD.md,boxShadow:"0 0 0 3px "+TINTE.oro+",0 0 40px 10px rgba(253,214,99,.5)"}}>{(()=>{try{return <Figurina tipo="giocatore" chiave={pl.name} larg={pc?170:130}/>;}catch(_e){return null;}})()}</div>}
         <div style={{fontSize:FS.caption,fontWeight:FW.bold,letterSpacing:2,color:TINTE.oro,textTransform:"uppercase"}}>Numero {pl.num} · il tuo giocatore</div>
         <div style={{fontFamily:FONT_TV,fontWeight:FW.black,fontSize:pc?FS.display:FS.h,color:TINTE.testo,textTransform:"uppercase",textShadow:"0 3px 12px rgba(0,0,0,.7)"}}>{_cogn3838(pl.name||"")}</div></div></div>);}
     if(regia.f==="mister"){const m=_misterDi(side);return <div data-regia3838="mister">{fascia(null,regia.si===0?"In panchina":"Sulla loro panchina",m?("All. "+String(m).replace(/^(Mister|CT)\s+/,"")):"Il mister",false)}</div>;}
@@ -1367,7 +1371,7 @@ function Scena3838({tipo,homeTeam,awayTeam,player,hRows,aRows,homeKit,awayKit,lb
           const _L3838=typeof window!=="undefined"&&window.__CPM_NO_G3838L;/* rosso: volti senza il limite del passo (si coprono) */
           const fx=meta&&!_L3838?Math.round(Math.max(30,Math.min(50,sp*0.8,gv-27))):_L3838?Math.round(Math.max(26,Math.min(pieno?84:68,sp*0.9))):Math.round(Math.max(n>=5?20:26,Math.min(pieno?84:68,sp*0.78,(gv*0.9-(window.__CPM_NO_G3838S?12:28))/(FIG.h/FIG.w),(gp*0.9-(window.__CPM_NO_G3838S?12:23))/(FIG.h/FIG.w))));/* la fila vicina e' piu' grande: margine per il suo volto e per il bollino del numero */
           const aw=Math.max(48,Math.min(140,sp-4));
-          if(!senzaG)E.push({a:[pl,side,tipoF,X,Y,1,n-1-ri,si+"-"+ri+"-"+pi,si,ri,fx,aw,meta],fx});});});
+          if(!senzaG)E.push({a:[pl,side,tipoF,X,Y,1,n-1-ri,si+"-"+ri+"-"+pi,si,ri,fx,aw,meta||_F3983],fx});});});
       /* [giro 3838] nessun volto oltre 1,25 volte il piu' piccolo della squadra (PC 5-3-2: i cinque difensori la meta' degli altri) */
       if(!V&&_S3839){EE.push(...E);return;}/* [giro 3838b] su PC le due squadre stanno sullo stesso campo: stessa regola per tutte e due insieme */
       if(E.length){const mn=Math.min(...E.map(e=>e.fx));E.forEach(e=>{if(!window.__CPM_NO_G3838U)e.a[10]=Math.min(e.fx,Math.ceil(mn*1.25));L.push(gettone(...e.a));});}});
@@ -1403,7 +1407,7 @@ function Scena3838({tipo,homeTeam,awayTeam,player,hRows,aRows,homeKit,awayKit,lb
      dopo. Finiti i reparti allarga sulla squadra schierata. Rosso __CPM_NO_G3838P = la meta' campo ferma di prima. */
   const _ppOk=!pc&&!(typeof window!=="undefined"&&window.__CPM_NO_G3838P);
   const primoPiano=(side,si,ri,H,Wsc)=>{const row=side.rows[ri]||[];const nr=Math.max(1,row.length);/* [giro 3838] da quattro in su il volto e' un tondo grande col cognome sotto (la figurina sotto gli 80 px non scrive il cognome) */
-    const tnd=nr>=4&&!window.__CPM_NO_G3838K;const fz=Math.round(Math.min(118,(Wsc-16)/nr-(tnd?14:12)));const hF=tnd?fz:Math.round(fz*FIG.h/FIG.w);
+    const tnd=_F3983||(nr>=4&&!window.__CPM_NO_G3838K);const fz=Math.round(Math.min(118,(Wsc-16)/nr-(tnd?14:12)));const hF=tnd?fz:Math.round(fz*FIG.h/FIG.w);
     const tipoF=si===0?"giocatore":"avversario";const top=Math.round(H/2-hF*0.62);
     return(<div key={"pp"+si+"-"+ri} data-primopiano3838={ri} style={{position:"absolute",left:0,right:0,top,zIndex:2500,display:"flex",justifyContent:"space-evenly",alignItems:"flex-start",pointerEvents:"none"}}>
       {row.map((pl,pi)=>{const isP=!!player&&pl.name===player.name;const nm=String(_cogn3838(pl.name)||"").toUpperCase();const wa=fz+10;
