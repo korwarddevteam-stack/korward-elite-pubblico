@@ -26,14 +26,20 @@ const srv = await startServer(), port = srv.address().port, browser = await laun
 
 async function apertura(NO, eroe) {
   const ctx = await browser.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 1 }), page = await ctx.newPage();
-  await installCdnRoutes(page); const errs = []; page.on('pageerror', e => errs.push(String(e.message).slice(0, 160)));
+  await installCdnRoutes(page); const errs = [];
+  /* [giro 1325 · PO-1113] orologio finto a 30 fotogrammi al secondo (come su un telefono): a orologio vero e fps headless la quota della bocca e le gocce cambiavano fra due giri uguali */
+  await page.addInitScript((await import('./braccia-passi-1610.mjs')).orologio1610); page.on('pageerror', e => errs.push(String(e.message).slice(0, 160)));
   await page.addInitScript((no) => { window.__CPM_GLB = true; localStorage.setItem('cpm-intro-seen', '1'); if (no) window.__CPM_NO_G887 = 1; }, NO);
   try {
     await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 });
     await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 90000 });
     const ok = await page.evaluate(p => typeof window.__CPM_APRI854 === 'function' ? window.__CPM_APRI854(p) : 'assente', props(eroe));
     if (ok !== true) return { err: 'banco: ' + ok };
-    await page.waitForFunction(() => window.__CPM_G854 && (window.__CPM_G854.fine || window.__CPM_G854.errore), null, { timeout: 180000 });
+    await page.evaluate(() => { window.__P1610.mano = true; });
+    for (let k = 0; k < 4000; k++) {
+      const fin = await page.evaluate(async () => { for (let i = 0; i < 30; i++) { window.__P1610.passo(1000 / 30); await new Promise(r => { const m = new MessageChannel(); m.port1.onmessage = r; m.port2.postMessage(0); }); } const G = window.__CPM_G854; return !!(G && (G.fine || G.errore)); });
+      if (fin) break;
+    }
     const r = await page.evaluate(() => { const G = window.__CPM_G854; return { q: G.gav887 ? { ...G.gav887, campioni: G.gav887.campioni.length } : null, gav: G.gav, piedi: G.piedi, spalle: G.spalle, fine: G.fine && G.fine.come, errore: G.errore || null, fot: G.fot }; });
     r.errs = errs; return r;
   } finally { await ctx.close(); }
