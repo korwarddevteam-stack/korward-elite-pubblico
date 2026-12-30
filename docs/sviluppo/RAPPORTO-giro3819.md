@@ -64,3 +64,14 @@ Passeggiata col figlio APPROVATA. Nel ritiro, guardato fotogramma per fotogramma
 - **arrivo a piena velocita' e frenata secca**: nell'ultimo metro e mezzo il passo rallenta e si accorcia.
 Guardiano `passeggio-3819` braccio A: anche chi e' fermo (almeno 3) non tiene le mani al petto. Verdi: passeggio-3819 (3 su 4: una volta il braccio B dell'estate e' uscito rosso senza che la riga si vedesse, poi tre verdi), ritiro-vivi-3751, ritiro-1905.
 Video: giri/3819/ritiro-arrivo-v4-prima-dopo.mp4 (scheda del gioco 412x480).
+
+## Quinta passata (30/12, Antonio 09:25 Roma: «migliora graficamente ed in maniera naturale tutte le scene del ritiro estivo, ad esempio in questa scena sembra che hanno le maglie stracciate e sono spaesati»)
+
+La passeggiata col figlio (approvata) e' andata al treno da sola: /mnt/project-files/giri/3819/estate-sola-3819.patch (base 5295c43c).
+
+Giro delle 10 pagine del ritiro filmate nella forma della scheda (412x480): corsa, coni, scatti, tiri, partitella, stretching, riposo, tifosi senza difetti evidenti; le peggiori l'arrivo e il discorso del mister.
+- **Maglie «stracciate» = le cinghie dello zaino** (giro 3819b): scatole nere davanti al petto che entravano e uscivano dalla maglia col respiro. Le maglie delle altre pagine, guardate ingrandite, sono pulite. Ora chi porta la roba ha il **borsone del club in mano**: braccio che pende (omero e avambraccio girati verso il basso sulle ossa vere: copiare la posa «idle» lasciava il braccio aperto), manico nel palmo, e arrivato lo **posa davanti ai piedi** di traverso (di fianco finiva sui piedi del vicino a 55 cm). Il mister comincia a parlare al gruppo quando e' quasi tutto davanti a lui.
+- **Discorso del mister**: la squadra a 2,55 e 3,55 m attorno a lui (era a 3,5 e 5 m, una fila sull'orizzonte), l'eroe in prima fila al centro, camera piu' vicina e piu' bassa.
+LEZIONE: nei corpi CGTrader del ritiro le ossa giuste sono quelle di `_ossa23`; una clip suonata con un mixer nuovo sul corpo intero non da' la posa che si vede.
+Guardiano `passeggio-3819` braccio A anche sui borsoni (manico al polso 100%, braccio giu' 100%, posati sul prato 100%, contro un piede 0%, zaini 0); rosso `__CPM_NO_G3819E` (zaino di prima, 2640 cinghie viste). Verdi: passeggio-3819, ritiro-1905, ritiro-vivi-3751, ritiro-pose-3337.
+Video: giri/3819/ritiro-arrivo-v5-prima-dopo.mp4, ritiro-mister-v5-prima-dopo.mp4.
