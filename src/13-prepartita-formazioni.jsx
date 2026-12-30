@@ -1196,8 +1196,8 @@ function Scena3801({tipo,homeTeam,awayTeam,player,hRows,aRows,homeKit,awayKit,lb
      all'altra. Linee del modulo, modulo scritto, l'eroe in oro, entrata reparto per reparto. */
   const modulo3801=rows=>rows.slice(0,-1).map(r=>r.length).reverse().join("-");
   const _pr3801=(v,top,bot,k)=>top+(bot-top)*(v/(1+k-k*v));/* v 0 lontano .. 1 vicino */
-  const gettone=(pl,side,tipoF,X,Y,sc,ri,key,si,rr)=>{const isP=!!player&&pl.name===player.name;if(!visto(si,rr,isP))return null;const fz=Math.round((pc?46:40)*sc);const ent=anima||!!regia;
-    return(<div key={key} data-g3801="1" data-cpm={isP?"eroe339":undefined} style={{position:"absolute",left:X+"%",top:Y+"%",transform:"translate(-50%,-78%)",zIndex:Math.round(Y*10)+(isP?500:0),width:pc?96:Math.round(74*sc+6),pointerEvents:"none"}}>
+  const gettone=(pl,side,tipoF,X,Y,sc,ri,key,si,rr,fx)=>{const isP=!!player&&pl.name===player.name;if(!visto(si,rr,isP))return null;const fz=fx||Math.round((pc?46:40)*sc);const ent=anima||!!regia;
+    return(<div key={key} data-g3801="1" data-cpm={isP?"eroe339":undefined} style={{position:"absolute",left:X+"%",top:Y+"%",transform:"translate(-50%,-78%)",zIndex:Math.round(Y*10)+(isP?500:0),width:fx?Math.round(fx*1.55):(pc?96:Math.round(74*sc+6)),pointerEvents:"none"}}>
       <div className={ent?"cpm-a3801":undefined} style={{display:"flex",flexDirection:"column",alignItems:"center",gap:2,animation:ent?(regia?`cpmCala3801 .55s cubic-bezier(.2,1.5,.35,1) ${(key.length%5)*45}ms backwards`:`cpmSu3801 .45s ease-out ${180+ri*150-da}ms backwards`):"none"}}>
         <div style={{position:"relative",borderRadius:RAD.sm,boxShadow:isP?"0 0 0 2px "+TINTE.oro+",0 0 18px 4px rgba(253,214,99,.55)":"0 3px 8px rgba(0,0,0,.55)"}}>
           {(()=>{try{return <Figurina tipo={tipoF} chiave={pl.name} larg={fz}/>;}catch(_e){return null;}})()}
@@ -1208,8 +1208,11 @@ function Scena3801({tipo,homeTeam,awayTeam,player,hRows,aRows,homeKit,awayKit,lb
   /* telefono: una squadra in verticale, attacco in alto (lontano), portiere in basso (vicino) */
   const campoTel=(side,tipoF,pieno)=>{const VW=100,VH=100,k=.55,top=6,bot=92;const n=side.rows.length;const L=[];
     const W=v=>62+36*v;/* larghezza del prato alla profondita' v, in % */
+    const vw=(typeof window!=="undefined"&&window.innerWidth)||384;
     side.rows.forEach((row,ri)=>{const v=n>1?0.17+0.77*ri/(n-1):0.5;const Y=_pr3801(v,top,bot,k);const sc=0.82+0.22*v;
-      row.forEach((pl,pi)=>{const u=(pi+1)/(row.length+1);const X=50+(u-0.5)*W(v)*(row.length>=4?1:0.82);L.push(gettone(pl,side,tipoF,X,Y,sc,n-1-ri,ri+"-"+pi,side===nostri?0:1,ri));});});
+      /* a tutto schermo (regia) i volti prendono la larghezza della riga: reparto da 3 a 5 senza sovrapporsi */
+      const nr=row.length,lw=pieno?Math.min(96,W(v)+8):W(v)*(nr>=4?1:0.82);const fx=pieno?Math.round(Math.max(44,Math.min(78,0.62*vw*lw/100/Math.max(nr,2.4))*(0.9+0.12*v))):0;
+      row.forEach((pl,pi)=>{const u=pieno?(nr>1?(pi+0.5)/nr:0.5):(pi+1)/(nr+1);const X=50+(u-0.5)*lw;L.push(gettone(pl,side,tipoF,X,Y,sc,n-1-ri,ri+"-"+pi,side===nostri?0:1,ri,fx));});});
     const P=(v,x)=>[50+(x-0.5)*W(v),_pr3801(v,top-2,bot+4,k)];const poly=pts=>pts.map(([v,x])=>P(v,x).join(",")).join(" ");
     return(<div data-cpm="campo3801" onClick={regia?saltaRegia:undefined} style={{position:"relative",width:"100%",...(pieno?{height:"100%"}:{aspectRatio:"10/12.5",maxHeight:"70vh"}),borderRadius:RAD.md,overflow:"hidden",background:"#0a1a10"}}>
       <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" style={{position:"absolute",inset:0,width:"100%",height:"100%"}}>
@@ -1230,7 +1233,7 @@ function Scena3801({tipo,homeTeam,awayTeam,player,hRows,aRows,homeKit,awayKit,lb
     const XS=(x,v)=>50+(x-50)*(0.80+0.20*v);
     [nostri,loro].forEach((side,si)=>{const n=side.rows.length;const tipoF=si===0?"giocatore":"avversario";
       side.rows.forEach((row,ri)=>{const prof=n>1?(n-1-ri)/(n-1):0;/* 0 portiere .. 1 attacco */const x=si===0?6+36*prof:94-36*prof;
-        row.forEach((pl,pi)=>{const v=(pi+1)/(row.length+1);const Y=_pr3801(v,top,bot,k);L.push(gettone(pl,side,tipoF,XS(x,v),Y,(row.length>=5?0.74:0.86)+0.18*v,n-1-ri,si+"-"+ri+"-"+pi,si,ri));});});});
+        row.forEach((pl,pi)=>{const v=(pi+1)/(row.length+1);const Y=_pr3801(v,top,bot,k);const vh=(typeof window!=="undefined"&&window.innerHeight)||900;const fx=pieno?Math.round(Math.min(74,0.5*(bot-top)/100*vh/(row.length+1))*(0.88+0.16*v)):0;L.push(gettone(pl,side,tipoF,XS(x,v),Y,(row.length>=5?0.74:0.86)+0.18*v,n-1-ri,si+"-"+ri+"-"+pi,si,ri,fx));});});});
     const P=(x,v)=>[XS(x,v),_pr3801(v,top-6,bot+3,k)];const poly=pts=>pts.map(([x,v])=>P(x,v).join(",")).join(" ");
     return(<div data-cpm="campo3801" onClick={regia?saltaRegia:undefined} style={{position:"relative",width:"100%",height:pieno?"100%":"clamp(460px,calc(100vh - 500px),680px)",borderRadius:RAD.md,overflow:"hidden",background:"#0a1a10",border:"1px solid rgba(255,255,255,.12)"}}>
       <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" style={{position:"absolute",inset:0,width:"100%",height:"100%"}}>
@@ -1254,11 +1257,22 @@ function Scena3801({tipo,homeTeam,awayTeam,player,hRows,aRows,homeKit,awayKit,lb
     const fascia=(fig,testa,corpo,grande)=>(<div key={passo} className="cpm-a3801" style={{position:"absolute",left:pc?"18%":8,right:pc?"18%":8,bottom:pc?16:10,zIndex:3000,display:"flex",alignItems:"center",gap:SP.md,padding:grande?SP.md:`${SP.sm}px ${SP.md}px`,borderRadius:RAD.md,background:`linear-gradient(100deg,${_rgba3801(c1,0.96)},${_rgba3801(c1,0.82)} 55%,rgba(5,8,16,.92))`,borderLeft:"6px solid "+c2,boxShadow:"0 10px 28px rgba(0,0,0,.6)",animation:"cpmSx3801 .32s ease-out backwards"}}>
       {fig}<div style={{minWidth:0,flex:1}}><div style={{fontSize:FS.caption,fontWeight:FW.bold,letterSpacing:1.5,textTransform:"uppercase",color:grande?TINTE.oro:"rgba(255,255,255,.8)"}}>{testa}</div>
       <div style={{fontFamily:FONT_TV,fontWeight:FW.black,fontSize:grande?(pc?FS.display:FS.h):FS.title,lineHeight:1.05,color:TINTE.testo,textTransform:"uppercase",whiteSpace:grande?"nowrap":"normal",overflow:"hidden",textOverflow:"ellipsis"}}>{corpo}</div></div></div>);
-    if(regia.f==="sfida"){const fac=(pl,tipoF,team,tit,dx)=>(<div className="cpm-a3801" style={{display:"flex",flexDirection:"column",alignItems:"center",gap:6,animation:`${dx?"cpmDx3801":"cpmSx3801"} .5s ease-out backwards`}}>
-        <TeamBadge team={team} size={pc?100:46}/>{pl&&(()=>{try{return <Figurina tipo={tipoF} chiave={pl.name} larg={pc?210:96}/>;}catch(_e){return null;}})()}
-        <div style={{fontSize:FS.caption,fontWeight:FW.bold,letterSpacing:1.5,color:dx?"rgba(255,255,255,.8)":TINTE.oro,textTransform:"uppercase"}}>{tit}</div></div>);
-      return(<div key={passo} data-regia3801="sfida" style={{position:"absolute",inset:0,zIndex:3000,display:"flex",alignItems:"center",justifyContent:"center",gap:pc?SP.xl||32:SP.md,background:`linear-gradient(115deg,${_rgba3801((nostri.team&&nostri.team.c)||"#334155",0.94)} 0 49%,rgba(5,8,16,.95) 49% 51%,${_rgba3801((loro.team&&loro.team.c)||"#334155",0.94)} 51%)`}}>
-        {fac(io,"giocatore",nostri.team,"Tu",false)}<div className="cpm-a3801" style={{fontFamily:FONT_TV,fontWeight:FW.black,fontSize:pc?132:56,color:TINTE.oro,textShadow:"0 4px 20px rgba(0,0,0,.7)",animation:"cpmVs3801 .6s ease-out .15s backwards"}}>VS</div>{fac(rivale,"avversario",loro.team,"Il loro attaccante",true)}</div>);}
+    if(regia.f==="sfida"){const fl=pc?230:Math.min(150,Math.round(((typeof window!=="undefined"&&window.innerWidth)||384)*0.38));
+      const fac=(pl,tipoF,team,tit,riga,dx)=>(<div className="cpm-a3801" style={{flex:1,minWidth:0,display:"flex",flexDirection:"column",alignItems:"center",gap:pc?10:6,animation:`${dx?"cpmDx3801":"cpmSx3801"} .5s ease-out backwards`}}>
+        <TeamBadge team={team} size={pc?96:52}/>
+        <div style={{maxWidth:"100%",fontFamily:FONT_TV,fontWeight:FW.black,fontSize:pc?FS.h:FS.bodyLg,color:TINTE.testo,textTransform:"uppercase",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis",textShadow:"0 2px 8px rgba(0,0,0,.6)"}}>{(team&&(team.n||team.name))||""}</div>
+        {pl&&(()=>{try{return <div style={{borderRadius:RAD.md,boxShadow:dx?"0 8px 28px rgba(0,0,0,.6)":"0 0 0 3px "+TINTE.oro+",0 0 30px 6px rgba(253,214,99,.45)"}}><Figurina tipo={tipoF} chiave={pl.name} larg={fl}/></div>;}catch(_e){return null;}})()}
+        {pl&&<div style={{maxWidth:"100%",textAlign:"center"}}>
+          <div style={{fontSize:FS.caption,fontWeight:FW.bold,letterSpacing:1.5,color:dx?"rgba(255,255,255,.8)":TINTE.oro,textTransform:"uppercase"}}>{tit}</div>
+          <div style={{fontFamily:FONT_TV,fontWeight:FW.black,fontSize:pc?FS.h:FS.subhead,color:TINTE.testo,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis",textTransform:"uppercase"}}>{pl.num!=null?pl.num+" ":""}{_cogn3801(pl.name)}</div>
+          {riga&&<div style={{fontSize:pc?FS.body:FS.caption,color:"rgba(255,255,255,.85)"}}>{riga}</div>}</div>}</div>);
+      const gS=player?(player.goals||0):0;
+      return(<div key={passo} data-regia3801="sfida" style={{position:"absolute",inset:0,zIndex:3000,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:pc?24:12,padding:pc?"24px 40px":"12px 10px",background:`linear-gradient(115deg,${_rgba3801((nostri.team&&nostri.team.c)||"#334155",0.94)} 0 49%,rgba(5,8,16,.95) 49% 51%,${_rgba3801((loro.team&&loro.team.c)||"#334155",0.94)} 51%)`}}>
+        {sub&&<div className="cpm-a3801" style={{maxWidth:"100%",padding:"4px 12px",borderRadius:RAD.pill||999,background:"rgba(5,8,16,.7)",border:"1px solid rgba(255,255,255,.18)",fontSize:pc?FS.body:FS.caption,fontWeight:FW.bold,color:TINTE.testo,textAlign:"center",animation:"cpmSu3801 .45s ease-out backwards"}}>{sub}</div>}
+        <div style={{width:"100%",maxWidth:pc?1000:undefined,display:"flex",alignItems:"center",justifyContent:"center",gap:pc?SP.xl||32:SP.sm}}>
+          {fac(io,"giocatore",nostri.team,"Tu",gS+(gS===1?" gol":" gol")+" in stagione",false)}
+          <div className="cpm-a3801" style={{flexShrink:0,fontFamily:FONT_TV,fontWeight:FW.black,fontSize:pc?132:44,color:TINTE.oro,textShadow:"0 4px 20px rgba(0,0,0,.7)",animation:"cpmVs3801 .6s ease-out .15s backwards"}}>VS</div>
+          {fac(rivale,"avversario",loro.team,"Il loro attaccante",null,true)}</div></div>);}
     if(regia.f==="titolo")return(<div key={passo} data-regia3801="titolo" style={{position:"absolute",inset:0,zIndex:3000,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:SP.sm,background:`linear-gradient(115deg,${_rgba3801(c1,0.92)} 0 48%,${_rgba3801(c2,0.85)} 48% 52%,${_rgba3801(c1,0.92)} 52%)`,animation:"cpmVs3801 .5s ease-out backwards"}}>
       <TeamBadge team={side.team} size={pc?110:84}/><NomeSquadra182 as="div" team={side.team} style={{fontFamily:FONT_TV,fontWeight:FW.black,fontSize:pc?FS.display:FS.h,color:TINTE.testo,textTransform:"uppercase",textShadow:"0 3px 12px rgba(0,0,0,.6)",maxWidth:"92%",textAlign:"center"}}/>
       <div style={{fontFamily:FONT_TV,fontWeight:FW.black,fontSize:FS.title,color:TINTE.testo,padding:"2px 14px",borderRadius:999,background:"rgba(5,8,16,.7)",letterSpacing:1}}>{regia.si===0?"La formazione":"Gli avversari"} · {modulo3801(side.rows)}</div></div>);

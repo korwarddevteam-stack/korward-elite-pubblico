@@ -10,6 +10,10 @@ const srv = await startServer(), b = await launchBrowser(); let ec = 1; const ta
 try {
   const mob = W < 900; const ctx = await b.newContext({ viewport: { width: W, height: H }, isMobile: mob, hasTouch: mob, deviceScaleFactor: 2, serviceWorkers: 'block' }); await installCdnRoutes(ctx);
   const pg = await ctx.newPage(), pe = []; pg.on('pageerror', e => pe.push(String(e.message).slice(0, 160)));
+  /* CPU=4: processore rallentato 4 volte; si misurano i fotogrammi mentre la regia e' in onda */
+  if (process.env.CPU) { const cdp = await ctx.newCDPSession(pg); await cdp.send('Emulation.setCPUThrottlingRate', { rate: +process.env.CPU }); }
+  await pg.addInitScript(() => { window.__FR3801 = []; let t0 = 0; const f = t => { if (document.querySelector('[data-cpm="regia3801"]')) { if (t0) window.__FR3801.push(t - t0); t0 = t; } else t0 = 0; requestAnimationFrame(f); }; requestAnimationFrame(f); });
+  process.on('exit', () => {});
   await pg.addInitScript(o => { Object.assign(window, { __CPM_POP224: 1 }); if (o.regia) window.__CPM_REGIA3801 = 1; /* il tocco su «Ingresso in campo» aspetta 5 s dall'apertura delle formazioni: la strada lo premerebbe subito e la foto mancherebbe la schermata */
     let apertaDa = 0; setInterval(() => { try { if (window.__CPM_PHASE && window.__CPM_PHASE() === 'formations') { if (!apertaDa) apertaDa = Date.now(); } else apertaDa = 0; } catch (e) {} }, 100);
     window.addEventListener('click', e => { const t = e.target && e.target.closest && e.target.closest('button'); if (t && /INGRESSO IN CAMPO/i.test(t.innerText) && apertaDa && Date.now() - apertaDa < o.hold) { e.stopImmediatePropagation(); e.preventDefault(); } }, true); if (!sessionStorage.getItem('g')) { localStorage.setItem('cpm-v3', JSON.stringify(o.s)); sessionStorage.setItem('g', '1'); } }, { s: SAVE, regia: !!process.env.REGIA, hold: process.env.FILM ? +process.env.FILM * 1000 + 4000 : 5000 });
@@ -45,6 +49,7 @@ try {
   let playing = -1; const t0 = Date.now(), viste = new Set();
   for (let i = 0; i < 240; i++) { const ph = await pg.evaluate(() => window.__CPM_PHASE()).catch(() => ''); viste.add(ph); if (ph === 'playing' || /^hl_/.test(ph)) { playing = Date.now() - t0; break; } await sleep(500); }
   fs.writeFileSync(`${OUT}/${tag}-fischio.png`, await pg.screenshot());
+  try { const fr = await pg.evaluate(() => window.__FR3801 || []); if (fr.length) { const q = [...fr].sort((a, b) => a - b); const pc = k => q[Math.min(q.length - 1, Math.floor(q.length * k))].toFixed(0); console.log('regia fotogrammi', fr.length, '· mediana', pc(.5), 'ms · p95', pc(.95), 'ms · max', q[q.length - 1].toFixed(0), 'ms · sopra 50 ms', fr.filter(x => x > 50).length); } } catch (_e) {}
   console.log('fasi', [...viste].join(' > '), '· gioco dopo', playing, 'ms dall\'ingresso · errori', pe.length, pe.slice(0, 2).join(' | '));
   ec = s && s.sfida && s.largo && playing >= 0 && !pe.length ? 0 : 1;
 } catch (e) { console.log('FAIL errore della sonda: ' + String(e.message).slice(0, 300)); }
