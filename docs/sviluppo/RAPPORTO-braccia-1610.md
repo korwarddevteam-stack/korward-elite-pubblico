@@ -1826,3 +1826,12 @@ Solo prove, gioco invariato.
 - **gol-subito-spalle-3554** era rosso (gi132: viso alla camera 0,25 contro 0,2), con lo stesso valore anche prima dell'unione con la 820. Due cause nella prova: il primo fotogramma di gi132 portava ancora il «pallone in rete» della scena prima, quindi si contava anche l'attesa; e il pallone entra mentre l'eroe e' nell'affondo a vuoto, poi gli servono altri 0,4 s per girarsi. Ora l'ingresso e' il passaggio da fuori a dentro e il viso si conta da 1 s dopo. Soglie invariate. Misurato: verde 0 e 0, rosso 1 e 1.
 - **palo-compagno-2273** aveva il braccio rosso cieco (14 su 14): il difetto c'e' ancora, ma compare 0,8-1,4 s dopo il legno, oltre la finestra giudicata. Ora si giudicano 80 fotogrammi invece di 14, con partenza fissa. Misurato: verde 80/80 in tre scene; rosso 42, 25 e 80 (in gi108 il pallone resta vicino alla porta). Buono anche con la partenza 2.
 - Non girati: gate completo, partita-vera.
+
+## Giro 3880 · PO-4107 — cambio di gioco: dopo il gol la camera resta su chi ha segnato, ed e' lui che esulta
+
+- **Difetto** (partita vera, seme 490, momento 2, «Lancio diagonale a cambiare fronte»): l'eroe lancia Russell, Russell crossa, Spencer segna. Finito il volo la camera lasciava Spencer, attraversava circa 40 metri di prato vuoto e si fermava su Russell a braccia alzate a meta' campo; Spencer restava fermo a braccia basse.
+- **Causa**: a volo finito chi attacca il cross non e' piu' indicato (`crossRcvMesh` nullo) e sia la camera (blocco 1807) sia l'esultanza (`_scorer373`) ripiegavano sul primo ricevente (`passTargetMesh`).
+- **Correzione** (src/12, rosso `__CPM_NO_G3880`): a tiro concluso la camera non cambia piu' uomo; per l'esultanza vince chi ha segnato (`_mar3423`, giro 3423) quando i compagni sono due.
+- **Guardiano** `chi-segna-3880` (gi181, tre partenze): verde salto 0,5 u e braccia su 1,0; rosso 10,7-13 u e 0.
+- Prima e dopo: `chi-segna-3880-prima.jpg`, `chi-segna-3880-dopo.jpg`.
+- Non girati: gate completo, partita-vera.
