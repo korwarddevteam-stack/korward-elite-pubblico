@@ -87191,7 +87191,7 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
     yield 1;if(_g1177()){try{yield* _spogliatoio1177g({T,scene,homeHex,awayHex,club,posti,SEDE,sf2:_gSF2(),R,lv:lv2415});}catch(_e){try{console.warn('spogliatoio1177',_e);}catch(_e2){}}}
     /* [giro 2415] la vetrina coi trofei del club, sul muro verso il tunnel (dopo l'unione: ha i suoi materiali) */
     const VT=trofei2413(trofei,club);G.g2415.trofei=VT.length;yield 1;if(VT.length&&!F)try{vet2415=vetrina2413(T,{trofei:VT,liv:lv2415,c:homeHex,base:0.8,vetro:false});vet2415.position.set(5.52,0,-2.1);vet2415.rotation.y=-Math.PI/2;scene.add(vet2415);G.g2415.vetrina={...vet2415.userData.vetrina2413,env:undefined};}catch(_e){G.errore=G.errore||'vetrina';}
-    };const pr3736=dietro3736?_pezzi1521(stanza3736(),()=>alive,'stanza-spogliatoio'):(F||D)&&_g3863()&&_g1521()?_pezzi1521(stanza3736(),()=>alive,'stanza-spogliatoio',null,100):(_drena720(stanza3736()),null);
+    };const pr3736=dietro3736?_pezzi1521(stanza3736(),()=>alive,'stanza-spogliatoio'):(F||D)&&_g3863()&&_g3736()&&_g1521()?_pezzi1521(stanza3736(),()=>alive,'stanza-spogliatoio',null,100):(_drena720(stanza3736()),null);
     /* ── i corpi ── */
     const uomini=[];let clipDi=()=>null;const S={};
     const ce431=(typeof corpoEroe431==='function')?corpoEroe431(avatarId):{height:1.86,girth:1};
