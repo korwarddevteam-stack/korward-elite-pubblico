@@ -16,3 +16,5 @@ toccandoli da soli a pagina ferma (0,06-0,17 s): era lavoro delle scene preparat
 
 **memoria-2483**: parti A e B verdi col ramo dei giri 3860-3861 (Home dopo 1 e 2 partite sotto il tetto). Il suo braccio rosso 3463 non cade piu' (151 MB, scene 0):
 stesso risultato sulla 820 senza questi giri (150 MB, scene 0). Quella controprova va rifatta da chi segue il guardiano; causa non cercata qui.
+
+**Catena sopra la 820** (giri 3860, 3861, 3862 insieme): 25 su 25 verdi al primo tentativo.
