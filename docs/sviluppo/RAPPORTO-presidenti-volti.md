@@ -18,4 +18,4 @@ Voce nuova: corpo del presidente proporzionato al suo viso (Antonio, 30/12: «il
 - `CORPI_PRES2` + `panciaPres`: pancia davanti e piu' alta, bordo della giacca sui fianchi, braccia piene attorno all'osso fino al polso. `_visoPieno`: guance, mascella e sotto il mento per tondi (pieno) e robusti (un terzo), a testa gia' cotta: i volti pronti restano buoni.
 - Misure sul tondo (FC Zebre), prima e dopo: avambraccio 34,5 -> 43,2 mm, mascella (mezza) 63,7 -> 76,3 mm, vita 44,4 -> 34,7 cm. FC Tynes: vita 44,4 -> 26,7 cm.
 - Vale in cena, firma e spogliatoio. Rosso `__CPM_NO_PRESCORPO`, guardiano `presidenti-volti` (parte D).
-- Girati e verdi: presidenti-volti, presidente-cena-3131, presidente-club-2620, mani-firma-1882, presidente-2588. Non girati: catena generale, telefono.
+- Girati e verdi: presidenti-volti, presidente-cena-3131, presidente-club-2620, mani-firma-1882, presidente-2588. Poi anche teste-470 e teste-502 (verde e rosso); teste-470 con la pagina `teste-470.html` del ramo ejwpg9: quella di main resta appesa perche' non dichiara `_VESTE3791`, difetto precedente. presidenti-volti ora e' nella mappa. Non girati: catena generale, telefono.
