@@ -18556,7 +18556,7 @@ const _BTN_SIZE={sm:{padding:"7px 12px",minHeight:36,get fontSize(){return FS.sm
 /* [giro 2985 · PO-3212] IL SECONDO TOCCO NON SCEGLIE SULLA SCHERMATA NUOVA. Vero se il tocco e' nato prima che la schermata si vedesse, o entro
    ATTESA2985 ms: si legge l'ora del TOCCO (timeStamp), non quella in cui il gestore gira, cosi' vale anche col telefono occupato a caricare.
    Tastiera e lettori di schermo (detail 0) passano sempre. Rosso window.__CPM_NO_G2985. Guardiano tocco-doppio-2985. */
-const ATTESA2985=700;
+const ATTESA2985=typeof window!=='undefined'&&window.__CPM_NO_G3891?700:350;/* [giro 3891 · PO-4118] era 700: chi tocca «Gioca» mezzo secondo dopo averlo visto non deve toccare due volte */
 /* da quando la schermata SI VEDE: il secondo fotogramma dopo il montaggio (su un telefono lento fra montaggio e disegno passa anche mezzo secondo); prima, ogni tocco e' ancora di quella vecchia */
 const vista2985=ref=>{ref.current=Infinity;let a=requestAnimationFrame(()=>{a=requestAnimationFrame(()=>{ref.current=performance.now();});});return()=>cancelAnimationFrame(a);};
 const tocco2985=(e,nata)=>{try{if(window.__CPM_NO_G2985||nata==null)return false;const n=(e&&e.nativeEvent)||e;if(!n||!n.detail)return false;return n.timeStamp-nata<ATTESA2985;}catch(_e){return false;}};
@@ -71190,7 +71190,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
   const _velDopo475=(()=>{const _i=MATCH_SPEEDS.indexOf(matchSpeed);const _n=MATCH_SPEEDS[(_i<0?0:(_i+1)%MATCH_SPEEDS.length)];return _n===1.5?"1,5×":_n+"×";})();
   const _tPausa475=<button className="cpm-t475" data-cpm="pausa475" data-pausa417ok="" onClick={()=>setPaused(v=>!v)} aria-pressed={paused?"true":"false"} aria-label={paused?"Partita in pausa. Riprendi (P)":"Metti in pausa (P)"} title={paused?"Riprendi (P)":"Pausa (P)"} style={_sty475(paused)}>
     {paused?_ico475(<path d="M8 5.5v13l10-6.5z" fill="currentColor"/>):_ico475(<><rect x="6.5" y="5" width="3.6" height="14" rx="1" fill="currentColor" stroke="none"/><rect x="13.9" y="5" width="3.6" height="14" rx="1" fill="currentColor" stroke="none"/></>)}</button>;
-  const _tVel475=<button className="cpm-t475" data-cpm="velocita475" onClick={()=>{const _i=MATCH_SPEEDS.indexOf(matchSpeed);const _n=MATCH_SPEEDS[(_i<0?0:(_i+1)%MATCH_SPEEDS.length)];setMatchSpeed(_n);try{localStorage.setItem("cpm-match-speed",String(_n));}catch(_e){}}}
+  const _tVel475=<button className="cpm-t475" data-cpm="velocita475" data-ripeti3891="" onClick={()=>{const _i=MATCH_SPEEDS.indexOf(matchSpeed);const _n=MATCH_SPEEDS[(_i<0?0:(_i+1)%MATCH_SPEEDS.length)];setMatchSpeed(_n);try{localStorage.setItem("cpm-match-speed",String(_n));}catch(_e){}}}
     aria-label={"Velocità della partita: "+_vel475+". Tocca per passare a "+_velDopo475+"."} title={"Velocità della partita — tocca per passare a "+_velDopo475} style={{..._sty475(matchSpeed!==1),fontSize:matchSpeed===1.5?FS.caption:FS.body,letterSpacing:matchSpeed===1.5?-.3:0}}>{_vel475}</button>;
   const _tAudio475=<button className="cpm-t475" data-cpm="audio-partita" data-pausa417ok="" onClick={_apriAudio172} aria-pressed={_muto475?"true":"false"} aria-label={_muto475?"Audio della partita spento. Apri le impostazioni audio":"Audio della partita acceso. Apri le impostazioni audio"} title="Audio (mette in pausa)" style={_sty475(_muto475)}>
     {_ico475(<><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/>{_muto475?<><path d="M16 9.5l5 5"/><path d="M21 9.5l-5 5"/></>:<><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18.2 6.5a7.5 7.5 0 0 1 0 11"/></>}</>)}</button>;
@@ -71316,7 +71316,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                       stretti, quindi il pollice ha piu' bersaglio di prima, non meno. La scrittura della
                       preferenza e' la STESSA riga di prima: nessun cambio al modello, solo al comando. */
                   <button
-                    onClick={()=>{const _i=MATCH_SPEEDS.indexOf(matchSpeed);const _n=MATCH_SPEEDS[(_i<0?0:(_i+1)%MATCH_SPEEDS.length)];setMatchSpeed(_n);try{localStorage.setItem("cpm-match-speed",String(_n));}catch(_e){}}}
+                    data-ripeti3891="" onClick={()=>{const _i=MATCH_SPEEDS.indexOf(matchSpeed);const _n=MATCH_SPEEDS[(_i<0?0:(_i+1)%MATCH_SPEEDS.length)];setMatchSpeed(_n);try{localStorage.setItem("cpm-match-speed",String(_n));}catch(_e){}}}
                     title={"Velocità della partita — tocca per passare a "+((()=>{const _i=MATCH_SPEEDS.indexOf(matchSpeed);const _n=MATCH_SPEEDS[(_i<0?0:(_i+1)%MATCH_SPEEDS.length)];return _n===1.5?"1,5×":_n+"×";})())}
                     aria-label={"Velocità della partita: "+(matchSpeed===1.5?"1,5×":matchSpeed+"×")+". Tocca per cambiare."}
                     style={{background:"rgba(255,255,255,0.16)",border:"none",borderRadius:RAD.sm,cursor:"pointer",marginLeft:2,
@@ -71419,7 +71419,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                   )}
                   {!_g475&&["playing","hl_intro","hl_move","hl_choose","hl_result"].includes(phase)&&!_sh173/* [giro 173] */&&(
                     <button className="cpm-t40m"
-                      onClick={()=>{const _i=MATCH_SPEEDS.indexOf(matchSpeed);const _n=MATCH_SPEEDS[(_i<0?0:(_i+1)%MATCH_SPEEDS.length)];setMatchSpeed(_n);try{localStorage.setItem("cpm-match-speed",String(_n));}catch(_e){}}}
+                      data-ripeti3891="" onClick={()=>{const _i=MATCH_SPEEDS.indexOf(matchSpeed);const _n=MATCH_SPEEDS[(_i<0?0:(_i+1)%MATCH_SPEEDS.length)];setMatchSpeed(_n);try{localStorage.setItem("cpm-match-speed",String(_n));}catch(_e){}}}
                       title={"Velocità della partita — tocca per passare a "+((()=>{const _i=MATCH_SPEEDS.indexOf(matchSpeed);const _n=MATCH_SPEEDS[(_i<0?0:(_i+1)%MATCH_SPEEDS.length)];return _n===1.5?"1,5×":_n+"×";})())}
                       aria-label={"Velocità della partita: "+(matchSpeed===1.5?"1,5×":matchSpeed+"×")+". Tocca per cambiare."}
                       style={{background:TINTE.tasto,border:"none",borderRadius:RAD.xs,cursor:"pointer",fontSize:FS.caption,fontWeight:900,letterSpacing:.2,padding:"4px 4px",minWidth:22,lineHeight:1,fontFamily:"inherit",color:"#f1f5f9",fontVariantNumeric:"tabular-nums",...(_hbV2108?{..._hbV2108,margin:"-14px 0"}:{}),...(_t40m108?{marginRight:devToolsOn()?(_no108("13")?20:24):0}:{})}}>
@@ -84243,7 +84243,7 @@ function SeasonAwardsScreen({awards,player,season,club,onContinue,richiesta}){/*
           oltre 1000 px sotto la piega e la schermata non diceva come uscire (trovato giocando tre stagioni di una carriera nuova). Ora il piede resta
           fermo in basso sopra il contenuto, come i piedi delle altre schermate di fine stagione. Rosso __CPM_NO_G1533 */}
       {!richiesta&&<div data-cpm="premi-piede1533" ref={(p)=>{/* come il giro 1296: lo scorritore tiene 80 px per la barra delle schede, che qui non c'e': il piede scende di quel padding */try{if(!p||window.__CPM_NO_G1533)return;const sc=p.closest(".cpm-scroll");if(!sc)return;const pb=parseFloat(getComputedStyle(sc).paddingBottom)||0;p.style.bottom=(-pb)+"px";p.style.marginBottom=(-pb)+"px";}catch(_e){}}} style={(typeof window!=='undefined'&&window.__CPM_NO_G1533)?undefined:{position:"sticky",bottom:0,zIndex:5,margin:"4px 0 0",padding:"12px 0 calc(12px + env(safe-area-inset-bottom,0px))",background:`linear-gradient(to top, ${TH.bg} 70%, transparent)`}}>
-      <Btn onClick={onContinue} v="primary" fw style={{padding:"16px",fontSize:FS.bodyLg,marginTop:4,...((typeof window!=='undefined'&&window.__CPM_NO_G1931)?{}:{textWrap:"balance"})}}>
+      <Btn data-calma3891="" onClick={onContinue} v="primary" fw style={{padding:"16px",fontSize:FS.bodyLg,marginTop:4,...((typeof window!=='undefined'&&window.__CPM_NO_G1931)?{}:{textWrap:"balance"})}}>
         {(typeof window!=='undefined'&&window.__CPM_NO_G1931)?"Vai al bilancio della stagione →":"Vai al bilancio della stagione\u00a0→"/* [giro 1931 · PO-2158] col testo grande la freccia andava da sola sulla seconda riga: ora resta attaccata all'ultima parola */}
       </Btn>
       </div>}
@@ -122848,6 +122848,21 @@ const TIENI213=120,ROTELLA213=300,TETTO213=4000,GUARDIA213=1500;
   const attese=new Map();let oss=null;
   /* [giro 1935] ogni tocco annota, nel suo pointerdown (tempo del dito), quale tasto c'era sotto e con quale scritta: il clic di un tocco si confronta col tocco PRIMA, anche se quello non ha prodotto un clic (scelte che reagiscono al rilascio, finestre che si chiudono prima del clic) */
   const SCAMBIO1935=1000;let prec1935=null,cur1935=null;document.addEventListener("pointerdown",e=>{if(e.button>0)return;const b=e.target&&e.target.closest?e.target.closest(SEL):null;prec1935=cur1935;cur1935={el:b,tx:b?b.textContent:"",t:e.timeStamp,x:e.clientX,y:e.clientY,tp:e.pointerType||""};},true);
+  /* [giro 3891 · PO-4118, Antonio 30/12 «molto spesso sulle schermate devo premere due volte per farlo scattare»] SI ASSORBE SOLO IL TOCCO CIECO. Il giro 1935
+     scartava ogni tocco dato entro 1 s sullo stesso punto se il tasto era cambiato: misurato col dito, chi gioca svelto («Crea il tuo calciatore» → «Avanti» a 632 ms,
+     «Firmo l'accordo» → «Vai alla cena» a 520, la velocita' 1× → 1,5× fino a 981) doveva premere due volte. Ora conta da quanto il tasto nuovo SI VEDE sotto il dito
+     (guardato nei fotogrammi dopo il tocco), non quanto tempo e' passato dal tocco prima: comparso da meno di CIECO3891 ms, o non ancora disegnato = cieco, si assorbe
+     (anche oltre il secondo, col telefono occupato); altrimenti vale. Un interruttore (velocita', suono, apri/chiudi) si puo' ribattere subito. Rosso window.__CPM_NO_G3891. */
+  const CIECO3891=250/* sotto un quarto di secondo nessuno legge un tasto nuovo e decide */,DURA3891=3000;let vis3891=null;
+  const sotto3891=(x,y)=>{const e=document.elementFromPoint(x,y);return e&&e.closest?e.closest(SEL):null;};
+  document.addEventListener("pointerdown",e=>{const C=cur1935;if(window.__CPM_NO_G3891||e.button>0||!C||!(C.tp==="touch"||C.tp==="pen")||(C.el&&C.el.closest('[data-cpm="dpad"]')))return;
+    const v={c:C,el:C.el,t:null,fin:0,prima:vis3891};vis3891=v;if(!C.el)return;let ult=0;
+    const giro=()=>{if(vis3891!==v||v.fin)return;const o=performance.now();if(o-ult>=(o-C.t<1000?30:100)){ult=o;let q=null;try{q=sotto3891(C.x,C.y);}catch(_e){}
+        if(q&&q!==v.el){v.el=q;v.t=o;}else if(q&&q===C.el&&v.t==null&&q.textContent!==C.tx)v.t=o;}
+      if(o-C.t<DURA3891)requestAnimationFrame(giro);else v.fin=1;};requestAnimationFrame(giro);},true);
+  /* vero = il tocco C e' caduto su un tasto che non si era ancora potuto vedere (P = il tocco prima) */
+  const cieco3891=(el,C,P)=>{if(el===P.el&&el.matches('[aria-pressed],[aria-expanded],[role="switch"],[data-ripeti3891]'))return false;const v=vis3891&&vis3891.prima;
+    const soglia=el.matches('[data-calma3891]')?700:CIECO3891;/* chi salta una pagina che non torna (i premi della stagione) chiede piu' tempo */if(!v||v.c!==P)return C.t-P.t<soglia;if(v.fin)return false;if(v.t==null||!(v.el===el||v.el.contains(el)||el.contains(v.el)))return true;if(window.__CPM_D3891)window.__CPM_D3891.push([el.textContent.slice(0,20),Math.round(C.t-v.t)]);return C.t-v.t<soglia;};
   const fine=(el)=>{const a=attese.get(el);if(!a)return;if(window.__CPM_FOTO213&&/cpmtest=1/.test(location.search))return;/* solo foto di collaudo: la rotellina resta per la fotografia */attese.delete(el);clearTimeout(a.tr);clearTimeout(a.tt);if(a.ov){a.ov.remove();}el.removeAttribute("data-rotella213");if(!attese.size&&oss){oss.disconnect();oss=null;}};
   const rotella=(el)=>{const a=attese.get(el);if(!a||a.ov||!el.isConnected)return;const r=el.getBoundingClientRect();const d=document.createElement("span");d.className="cpm-rotella213";d.setAttribute("aria-hidden","true");
     const lato=Math.max(14,Math.min(20,Math.round(r.height*0.42)));d.style.width=d.style.height=lato+"px";d.style.color=getComputedStyle(el).color;
@@ -122872,7 +122887,7 @@ const TIENI213=120,ROTELLA213=300,TETTO213=4000,GUARDIA213=1500;
          Se il clic arriva su un tasto diverso da quello che il dito ha toccato (e non e' lo stesso tasto ridisegnato con la stessa
          scritta), si assorbe. Rosso __CPM_NO_G1938. */
       if(!window.__CPM_NO_G1938&&C&&(C.tp==="touch"||C.tp==="pen")&&e.timeStamp-C.t<1000&&Math.hypot((e.clientX||C.x)-C.x,(e.clientY||C.y)-C.y)<32&&C.el&&C.el!==el&&!C.el.contains(el)&&!el.contains(C.el)&&!(!C.el.isConnected&&C.tx===el.textContent)){e.stopImmediatePropagation();e.preventDefault();try{window.__CPM_FANT1938=(window.__CPM_FANT1938|0)+1;}catch(_e){}return;}try{if(window.__CPM_D1935)window.__CPM_D1935.push({dt:C&&P?Math.round(C.t-P.t):null,d:C&&P?Math.round(Math.hypot(C.x-P.x,C.y-P.y)):null,tp:C&&C.tp,p:P&&P.el?P.el.textContent.slice(0,18):null,el:el.textContent.slice(0,18)});}catch(_e){}/* testimone del giro 1935: scrive solo se la sonda ha preparato la lista */
-      if(C&&P&&P.el&&(C.tp==="touch"||C.tp==="pen")&&C.t-P.t<SCAMBIO1935&&Math.hypot(C.x-P.x,C.y-P.y)<32&&((P.el!==el&&!P.el.contains(el)&&!el.contains(P.el))||P.tx!==C.tx)/* un tasto diverso, o lo STESSO nodo con un'altra scritta: React lo riusa («Vivi la settimana» diventa «Gioca vs …» sotto il dito) */){e.stopImmediatePropagation();e.preventDefault();try{window.__CPM_SCAMBIO1935=(window.__CPM_SCAMBIO1935|0)+1;}catch(_e){}return;}}
+      if(C&&P&&P.el&&(C.tp==="touch"||C.tp==="pen")&&(window.__CPM_NO_G3891?C.t-P.t<SCAMBIO1935:C.t-P.t<DURA3891)&&Math.hypot(C.x-P.x,C.y-P.y)<32&&((P.el!==el&&!P.el.contains(el)&&!el.contains(P.el))||P.tx!==C.tx)&&(window.__CPM_NO_G3891||cieco3891(el,C,P))/* un tasto diverso, o lo STESSO nodo con un'altra scritta: React lo riusa («Vivi la settimana» diventa «Gioca vs …» sotto il dito) */){e.stopImmediatePropagation();e.preventDefault();try{window.__CPM_SCAMBIO1935=(window.__CPM_SCAMBIO1935|0)+1;}catch(_e){}return;}}
     if(attese.has(el)){e.stopImmediatePropagation();e.preventDefault();try{window.__CPM_DOPPIO213=(window.__CPM_DOPPIO213|0)+1;}catch(_e){}return;}
     const a={t:performance.now(),fatto:false,ov:null};attese.set(el,a);guarda();
     a.tt=setTimeout(()=>fine(el),Math.max(TETTO213,GUARDIA213));

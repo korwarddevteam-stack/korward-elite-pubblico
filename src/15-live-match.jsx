@@ -13798,7 +13798,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
   const _velDopo475=(()=>{const _i=MATCH_SPEEDS.indexOf(matchSpeed);const _n=MATCH_SPEEDS[(_i<0?0:(_i+1)%MATCH_SPEEDS.length)];return _n===1.5?"1,5×":_n+"×";})();
   const _tPausa475=<button className="cpm-t475" data-cpm="pausa475" data-pausa417ok="" onClick={()=>setPaused(v=>!v)} aria-pressed={paused?"true":"false"} aria-label={paused?"Partita in pausa. Riprendi (P)":"Metti in pausa (P)"} title={paused?"Riprendi (P)":"Pausa (P)"} style={_sty475(paused)}>
     {paused?_ico475(<path d="M8 5.5v13l10-6.5z" fill="currentColor"/>):_ico475(<><rect x="6.5" y="5" width="3.6" height="14" rx="1" fill="currentColor" stroke="none"/><rect x="13.9" y="5" width="3.6" height="14" rx="1" fill="currentColor" stroke="none"/></>)}</button>;
-  const _tVel475=<button className="cpm-t475" data-cpm="velocita475" onClick={()=>{const _i=MATCH_SPEEDS.indexOf(matchSpeed);const _n=MATCH_SPEEDS[(_i<0?0:(_i+1)%MATCH_SPEEDS.length)];setMatchSpeed(_n);try{localStorage.setItem("cpm-match-speed",String(_n));}catch(_e){}}}
+  const _tVel475=<button className="cpm-t475" data-cpm="velocita475" data-ripeti3891="" onClick={()=>{const _i=MATCH_SPEEDS.indexOf(matchSpeed);const _n=MATCH_SPEEDS[(_i<0?0:(_i+1)%MATCH_SPEEDS.length)];setMatchSpeed(_n);try{localStorage.setItem("cpm-match-speed",String(_n));}catch(_e){}}}
     aria-label={"Velocità della partita: "+_vel475+". Tocca per passare a "+_velDopo475+"."} title={"Velocità della partita — tocca per passare a "+_velDopo475} style={{..._sty475(matchSpeed!==1),fontSize:matchSpeed===1.5?FS.caption:FS.body,letterSpacing:matchSpeed===1.5?-.3:0}}>{_vel475}</button>;
   const _tAudio475=<button className="cpm-t475" data-cpm="audio-partita" data-pausa417ok="" onClick={_apriAudio172} aria-pressed={_muto475?"true":"false"} aria-label={_muto475?"Audio della partita spento. Apri le impostazioni audio":"Audio della partita acceso. Apri le impostazioni audio"} title="Audio (mette in pausa)" style={_sty475(_muto475)}>
     {_ico475(<><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/>{_muto475?<><path d="M16 9.5l5 5"/><path d="M21 9.5l-5 5"/></>:<><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18.2 6.5a7.5 7.5 0 0 1 0 11"/></>}</>)}</button>;
@@ -13924,7 +13924,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                       stretti, quindi il pollice ha piu' bersaglio di prima, non meno. La scrittura della
                       preferenza e' la STESSA riga di prima: nessun cambio al modello, solo al comando. */
                   <button
-                    onClick={()=>{const _i=MATCH_SPEEDS.indexOf(matchSpeed);const _n=MATCH_SPEEDS[(_i<0?0:(_i+1)%MATCH_SPEEDS.length)];setMatchSpeed(_n);try{localStorage.setItem("cpm-match-speed",String(_n));}catch(_e){}}}
+                    data-ripeti3891="" onClick={()=>{const _i=MATCH_SPEEDS.indexOf(matchSpeed);const _n=MATCH_SPEEDS[(_i<0?0:(_i+1)%MATCH_SPEEDS.length)];setMatchSpeed(_n);try{localStorage.setItem("cpm-match-speed",String(_n));}catch(_e){}}}
                     title={"Velocità della partita — tocca per passare a "+((()=>{const _i=MATCH_SPEEDS.indexOf(matchSpeed);const _n=MATCH_SPEEDS[(_i<0?0:(_i+1)%MATCH_SPEEDS.length)];return _n===1.5?"1,5×":_n+"×";})())}
                     aria-label={"Velocità della partita: "+(matchSpeed===1.5?"1,5×":matchSpeed+"×")+". Tocca per cambiare."}
                     style={{background:"rgba(255,255,255,0.16)",border:"none",borderRadius:RAD.sm,cursor:"pointer",marginLeft:2,
@@ -14027,7 +14027,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                   )}
                   {!_g475&&["playing","hl_intro","hl_move","hl_choose","hl_result"].includes(phase)&&!_sh173/* [giro 173] */&&(
                     <button className="cpm-t40m"
-                      onClick={()=>{const _i=MATCH_SPEEDS.indexOf(matchSpeed);const _n=MATCH_SPEEDS[(_i<0?0:(_i+1)%MATCH_SPEEDS.length)];setMatchSpeed(_n);try{localStorage.setItem("cpm-match-speed",String(_n));}catch(_e){}}}
+                      data-ripeti3891="" onClick={()=>{const _i=MATCH_SPEEDS.indexOf(matchSpeed);const _n=MATCH_SPEEDS[(_i<0?0:(_i+1)%MATCH_SPEEDS.length)];setMatchSpeed(_n);try{localStorage.setItem("cpm-match-speed",String(_n));}catch(_e){}}}
                       title={"Velocità della partita — tocca per passare a "+((()=>{const _i=MATCH_SPEEDS.indexOf(matchSpeed);const _n=MATCH_SPEEDS[(_i<0?0:(_i+1)%MATCH_SPEEDS.length)];return _n===1.5?"1,5×":_n+"×";})())}
                       aria-label={"Velocità della partita: "+(matchSpeed===1.5?"1,5×":matchSpeed+"×")+". Tocca per cambiare."}
                       style={{background:TINTE.tasto,border:"none",borderRadius:RAD.xs,cursor:"pointer",fontSize:FS.caption,fontWeight:900,letterSpacing:.2,padding:"4px 4px",minWidth:22,lineHeight:1,fontFamily:"inherit",color:"#f1f5f9",fontVariantNumeric:"tabular-nums",...(_hbV2108?{..._hbV2108,margin:"-14px 0"}:{}),...(_t40m108?{marginRight:devToolsOn()?(_no108("13")?20:24):0}:{})}}>
