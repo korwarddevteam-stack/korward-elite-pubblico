@@ -44,13 +44,15 @@ for (const [gain, k, nome] of [[52000, 'su', 'guadagno forte'], [-36000, 'giu', 
   await libera(); await page.evaluate(g => { const S = window.__CPM_CAREER.get().season; window.__CPM_CAREER.patch({ regia2593: null, season: S + 1, week: 1, investHist24: [{ s: S, prof: 'rischioso', amt: 200000, gain: g, fonte: 'ufficio' }] }); }, gain); await sleep(600); await libera();
   s = await scena(ROSSO || !k ? 6000 : 30000); if (!k) { ok(!s, nome + ': nessuna scena'); continue; }
   ok(!!s && s.tipo === 'inv' && String(s.modo).startsWith(k), nome + ': si vede il salotto ' + (s ? s.testo.slice(0, 120) : '(niente)')); if (s) { ok(!!s.val.inv && s.val.inv.gain === gain && s.val.inv.amt === 200000, nome + ': sullo schermo del salotto l\'importo e\' quello vero ' + JSON.stringify(s.val.inv)); ok(!s.testo.includes(Math.abs(gain).toLocaleString('it-IT')), nome + ': il testo non ripete la cifra dello schermo'); sana(s, 1, nome); await foto('3-' + k); await chiusa(nome); } }
-/* [giro 2579] le due esultanze: in cima le mani stanno sopra la testa coi piedi larghi quanto in piedi; dopo i pugni si torna dritti con le braccia giu' */
-if (!ROSSO) { for (const [vr, t, nome] of [[0, 1.35, 'esultanza a V'], [1, 4, 'dopo i pugni']]) {
+/* [giro 2579] e [giro 3930] le due esultanze. Dal 3930 l'eroe sta seduto sul divano: non alza piu' le braccia a V, stringe i pugni davanti al petto (variante 0 due, variante 1 uno) e poi li riposa sulle gambe. Si misura quanto la nocca piu' alta sale fra il riposo e il colpo */
+if (!ROSSO) { for (const vr of [0, 1]) { const Y = []; for (const t of [2.1, 7.5]) {
   const r = await page.evaluate(([vr, t]) => new Promise(fine => { window.__CPM_S2576_B = 1; window.__CPM_S2576_T = t; window.__CPM_S2576 = null; const el = document.createElement('div'); el.style.cssText = 'position:fixed;inset:0;z-index:20000'; document.body.appendChild(el); const R = ReactDOM.createRoot(el);
     R.render(React.createElement(StaffStage2576, { tipo: 'inv', liv: 2, club: CLUBS[0], avatarId: 3, nome: 'Marco Ferrante', heroNum: 9, variante: vr, val: { vel: 74, fis: 71, forma: 68, fatica: 22, bpm: 170, riposo: 55, inv: { amt: 1e5, gain: 3e4 } } }));
     const T0 = Date.now(), k = () => { const s = window.__CPM_S2576; if (s && s.braccia && s.braccia.length && s.fotogrammi > 12) { const b = s.braccia[0]; const o = { testa: s.testa[1], mani: b.s.map(q => q[3][1]), spalle: b.s.map(q => q[0][1]) }; R.unmount(); el.remove(); fine(o); } else if (Date.now() - T0 > 60000) { R.unmount(); el.remove(); fine(null); } else setTimeout(k, 60); }; k(); }), [vr, t]);
-  if (!r) { ok(false, nome + ': non giudicata'); continue; } const d = r.mani.map(y => Math.round((y - r.testa) * 100));
-  ok(vr ? d.every(x => x < -45) : d.every(x => x >= 25), `${nome}: nocche a ${d.join(' e ')} cm dall'osso della testa (${vr ? 'attese giu\', sotto -45' : 'attesi almeno +25, cioe\' le mani sopra i capelli'})`); } }
+  Y.push(r && r.mani.map(y => Math.round((y - r.testa) * 100))); }
+  const nome = vr ? 'pugno tirato' : 'due pugni', [su, giu] = Y; if (!su || !giu) { ok(false, nome + ': non giudicata'); continue; }
+  const sale = su.map((y, i) => y - giu[i]), alto = vr ? Math.max(...sale) : Math.min(...sale);
+  ok(alto >= (vr ? 8 : 12) && giu.every(y => y < -45), `${nome}: nocche a ${su.join(' e ')} cm dall'osso della testa, poi a riposo ${giu.join(' e ')} (devono salire di almeno ${vr ? 8 : 12} e riposare sotto -45)`); } }
 ok(!pe.length, 'nessun errore in pagina ' + (pe[0] || ''));
 await b.close(); srv.close(); if (ROSSO) { console.log(guai.length ? `VERDE braccio rosso staff-2576: ${guai.length} guai trovati` : 'ROSSO braccio rosso staff-2576: non separa'); process.exit(guai.length ? 0 : 1); }
 console.log(guai.length ? `ROSSO staff-2576 (${guai.length}): ${guai[0]}` : 'VERDE staff-2576'); process.exit(guai.length ? 1 : 0);
