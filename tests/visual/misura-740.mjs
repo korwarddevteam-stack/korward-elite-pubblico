@@ -18,9 +18,10 @@ function leggi(f, w) {
   const iD = f.findIndex(x => x[1] === 'deflect');
   let maxX = -1e9, zAt = 0; for (const x of f) if (x[9] > maxX) { maxX = x[9]; zAt = x[10]; }
   const pre = iD > 0 ? f[iD - 1] : null;
+  const passo = iD > 1 ? Math.min(1.6, Math.max(0, f[iD - 1][9] - f[iD - 2][9])) : 0; /* [giro 3857] sulle macchine lente fra due fotogrammi il pallone fa fino a 1,6 u: l'ultimo prima del rimbalzo puo' stare un passo prima del palo */
   let v = 'altro';
   if (maxX >= 48.3 && Math.abs(zAt) > 3.6 && iD < 0) v = 'fuori';
-  else if (pre && pre[9] >= 47.6 && Math.abs(pre[10]) >= 2.9 && Math.abs(pre[10]) <= 3.8 && pre[5] > 1.2) v = 'palo';
+  else if (pre && pre[9] + passo >= 47.6 && Math.abs(pre[10]) >= 2.9 && Math.abs(pre[10]) <= 3.8 && pre[5] > 1.2) v = 'palo';
   else if (w && w.dDif <= 2 && !/^gk_/.test(w.gk)) v = 'murato';/* il rimbalzo addosso a un difensore (testimone __CPM_W726) */
   else if (pre && pre[9] < 43 && pre[5] > 4) v = 'murato';
   else if (pre && pre[5] <= 2.5 && gkDive) v = 'parata';

@@ -55,8 +55,8 @@ for (const rosso of [false, true]) {
     await page.evaluate(() => window.__CPM_AUTOPLAY(true, { seed: 5, policy: 'cross', tickMs: 150 }));
     await page.waitForFunction(() => window.__CPM_MOTORE_OBJ && window.__CPM_MOTORE_OBJ(), null, { timeout: 60000 }).catch(() => {});
     await page.evaluate(() => { window.__CPM_X218 = []; window.__CPM_FORCE_OUTCOME = 'fail'; window.__CPM_FORCE_KIND = 'out'; window.__CPM_FORCE_SIT(16, true); });
-    const t0 = Date.now(); let x = null;
-    while (Date.now() - t0 < 40000) { x = await page.evaluate(() => (window.__CPM_X218 || []).slice(-1)[0] || null); if (x && x.xf != null && (x.xf >= 46 || (Date.now() - t0 > 25000))) break; await sleep(500); }
+    const t0 = Date.now(); let tx = 1e15, x = null;/* [giro 3858] i 25 s partono quando il cross e' registrato: su una macchina lenta in 40 s dal via non era ancora partito (x n.d.) */
+    while (Date.now() - t0 < 150000) { x = await page.evaluate(() => (window.__CPM_X218 || []).slice(-1)[0] || null); if (x && tx > 1e14) tx = Date.now(); if (x && x.xf != null && (x.xf >= 46 || (Date.now() - tx > 25000))) break; await sleep(500); }
     R.x3d = x; await ctx.close(); }
   esito[rosso ? 'rosso' : 'verde'] = R;
   console.log((rosso ? 'ROSSO' : 'VERDE') + ' azioni-cross ' + R.n + ' · riquadro col lessico del tiro ' + R.lex.length + ' · motore in contraddizione ' + R.mot.length + ' su ' + R.nm + ' · 3D cross fuori: x finale ' + (R.x3d ? R.x3d.xf : 'n.d.') + ' (fotogrammi ' + (R.x3d ? R.x3d.n : 0) + ')');

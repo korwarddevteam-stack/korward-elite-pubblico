@@ -6,8 +6,10 @@
    riquadro della scritta: A composta · B col riempimento delle lettere trasparente (restano alone/contorno/pillola) · C senza
    sovrimpresso (solo il quadro 3D). Maschera delle lettere = pixel dove A e B differiscono. Misure (rapporto di luminanza WCAG):
      locale  = lettera (A sulla maschera) contro cio' che le sta dietro (B sulla maschera): alone dello stesso colore = 1
-     quadro  = lettera contro il quadro 3D sotto (C sulla maschera): cartelloni/maglie del club dietro la scritta
-   Soglia: mediana di min(locale, quadro) >= 4,5 e nessun gol sotto 3 (WCAG AA testo grande = 3).
+     intorno = lettera contro cio' che si vede attorno alle lettere (A, da 3 a 8 px dalla maschera, il decimo di pixel piu' sfavorevole)
+     quadro  = lettera contro il quadro 3D sotto (C sulla maschera): [giro 3887] solo stampato. Dal cartellino del gol (giro 1704) la scritta sta su una fascia
+               nera piena: il quadro sotto non si vede e il suo contrasto (1,8 su un prato chiaro, scritta bianca su nero) dava un rosso falso
+   Soglia: mediana di min(locale, intorno) >= 4,5 e nessun gol sotto 3 (WCAG AA testo grande = 3).
    Parte RIC — ricevente dell'assist nel 3D: scene con passaggio d'assist forzate, il cast del motore nomina il ricevente
    (__CPM_B4RIC/__CPM_PT219, solo sonde): il compagno che riceve davvero nel 3D deve essere quello nominato, sempre.
    Rossi: CPM_ARMI=rosso accende __CPM_NO_G99D9 e __CPM_NO_G99RIC (ognuno deve vedersi). CPM_PARTI=D9|RIC per una parte sola.
@@ -94,12 +96,15 @@ async function parteD9(arm) {
       const C = png(await page.screenshot({ clip }));
       await page.evaluate(() => { delete window.__CPM_FROZEN; document.querySelectorAll('*').forEach(n => { n.style.animationPlayState = ''; }); document.querySelectorAll('[data-g103copia]').forEach(n => n.remove()); document.querySelectorAll('[data-g103orig]').forEach(n => { n.style.visibility = ''; n.removeAttribute('data-g103orig'); }); });
       const tc = (String(box.col).match(/\d+/g) || [255, 255, 255]).map(Number);/* [giro 103] maschera = pixel di RIEMPIMENTO: diversi fra A e B e, in A, del colore della lettera (niente bordi sfumati del contorno) */
-      const lt = [], lb = [], lc = []; for (let i = 0; i < A.d.length; i += 4) { const dd = Math.abs(A.d[i] - B.d[i]) + Math.abs(A.d[i + 1] - B.d[i + 1]) + Math.abs(A.d[i + 2] - B.d[i + 2]);
+      const segno = new Uint8Array(A.w * A.h), lt = [], lb = [], lc = []; for (let i = 0; i < A.d.length; i += 4) { const dd = Math.abs(A.d[i] - B.d[i]) + Math.abs(A.d[i + 1] - B.d[i + 1]) + Math.abs(A.d[i + 2] - B.d[i + 2]);
         const df = Math.abs(A.d[i] - tc[0]) + Math.abs(A.d[i + 1] - tc[1]) + Math.abs(A.d[i + 2] - tc[2]);
-        if (dd > 90 && df < 120) { lt.push(lum(A.d, i)); lb.push(lum(B.d, i)); lc.push(lum(C.d, i)); } }
+        if (dd > 90) segno[i / 4] = 1; if (dd > 90 && df < 120) { lt.push(lum(A.d, i)); lb.push(lum(B.d, i)); lc.push(lum(C.d, i)); } }
+      /* attorno alle lettere: pixel fuori dalla maschera, distanti da 3 a 8 px */
+      const vicino = (x, y, q) => { for (let j = -q; j <= q; j++) for (let k = -q; k <= q; k++) { const X = x + k, Y = y + j; if (X >= 0 && Y >= 0 && X < A.w && Y < A.h && segno[Y * A.w + X]) return true; } return false; };
+      const la = []; for (let y = 0; y < A.h; y++) for (let x = 0; x < A.w; x++) if (!vicino(x, y, 2) && vicino(x, y, 8)) la.push(lum(A.d, (y * A.w + x) * 4));
       if (lt.length < 60) { righe.push({ col, gi: s.gi, ko: 'maschera vuota ' + lt.length }); fatto = true; continue; }
-      const L = med(lt), loc = rap(L, med(lb)), qua = rap(L, med(lc));
-      righe.push({ col, gi: s.gi, px: lt.length, testo: box.col, locale: +loc.toFixed(2), quadro: +qua.toFixed(2), min: +Math.min(loc, qua).toFixed(2) }); fatto = true;
+      const L = med(lt), loc = rap(L, med(lb)), qua = rap(L, med(lc)), ord = la.map(v => rap(L, v)).sort((p, q) => p - q), int = ord.length ? ord[Math.floor(ord.length * 0.1)] : 0;
+      righe.push({ col, gi: s.gi, px: lt.length, testo: box.col, locale: +loc.toFixed(2), quadro: +qua.toFixed(2), intorno: +int.toFixed(2), min: +Math.min(loc, int).toFixed(2) }); fatto = true;
       const t1 = Date.now(); while (Date.now() - t1 < 15000 && /^hl_/.test(await fase(page) || '')) await sleep(200);
       } catch (e) { errori.push(`D9 ${arm} ${col} tentativo ${tent}: ${String(e && e.message || e).split('\n')[0].slice(0, 160)}`); await page.evaluate(() => { delete window.__CPM_FROZEN; document.querySelectorAll('*').forEach(n => { n.style.animationPlayState = ''; }); document.querySelectorAll('[data-g103copia]').forEach(n => n.remove()); document.querySelectorAll('[data-g103orig]').forEach(n => { n.style.visibility = ''; n.removeAttribute('data-g103orig'); }); }).catch(() => {}); }
     }
@@ -107,48 +112,37 @@ async function parteD9(arm) {
   }
   await page._ctx.close();
   const mis = righe.filter(r => r.min != null), m = med(mis.map(r => r.min)), sotto = mis.filter(r => r.min < 3);
-  righe.forEach(r => console.log(`  ${arm} D9 ${String(r.col).padEnd(8)} gi${r.gi} ${r.ko ? '✗ ' + r.ko : `locale ${r.locale} · quadro ${r.quadro} · min ${r.min} (${r.px} px, testo ${r.testo})`}`));
+  righe.forEach(r => console.log(`  ${arm} D9 ${String(r.col).padEnd(8)} gi${r.gi} ${r.ko ? '✗ ' + r.ko : `locale ${r.locale} · intorno ${r.intorno} · quadro ${r.quadro} (non giudicato) · min ${r.min} (${r.px} px, testo ${r.testo})`}`));
   const ok = mis.length >= Math.ceil(COLORI.length * 0.8) && m >= 4.5 && !sotto.length;
   console.log(`${arm.toUpperCase()} D9 · gol misurati ${mis.length}/${COLORI.length} · mediana contrasto ${m == null ? '-' : m.toFixed(2)} · sotto 3: ${sotto.length} → ${ok ? 'VERDE' : 'ROSSO'}`);
   return { ok, cieco: mis.length < Math.ceil(COLORI.length * 0.8), perche: `gol misurati ${mis.length}/${COLORI.length} · mediana ${m == null ? '-' : m.toFixed(2)} · sotto 3: ${sotto.map(r => r.col + ' ' + r.min).join(', ') || 0}` };
 }
 
-/* RIC su partite vere: salvataggio S12, pilota automatico «assist» (come assist-nome-98). Il cast del motore esiste solo nel flusso vero
-   (le scene forzate non hanno cast). Per ogni scena con ricevente nominato e un passaggio servito nella conclusione (__CPM_B4, solo
-   sonde) si confronta il compagno servito nel 3D col nominato. */
-const save = JSON.parse(fs.readFileSync(new URL('./fixtures/save-190-s12-ovr93.json', import.meta.url)));
-async function partitaVera(sd, rosso) {
-  const ctx = await browser.newContext({ viewport: { width: 412, height: 915 } });
-  try { return await partitaVera0(ctx, sd, rosso); } finally { await ctx.close().catch(() => {}); }
-}
-async function partitaVera0(ctx, sd, rosso) {
-  const page = await ctx.newPage(); await installCdnRoutes(page);
-  const sv = JSON.parse(JSON.stringify(save)); const pl = sv.player || sv; pl.name = pl.name + ' ' + sd;
-  await page.addInitScript(([s, r, p1]) => { if (p1) window.__CPM_B4PRIMO = 1;/* [giro 104] CPM_B4PRIMO=1: lettura vecchia del ricevente (primo fotogramma di hl_result), per la prova */ window.__CPM_GLB = false; window.__CPM_REC = true; window.__CPM_B4REC = true; window.__CPM_G99DIAG = true; window.__CPM_PRESENT = 1; if (r) window.__CPM_NO_G99RIC = 1; localStorage.setItem('cpm-match-speed', '2')/* [giro 557 PO-748] '4' fuori da MATCH_SPEEDS: il gioco lo riscriveva a 1×; '2' e' il 2× vero */; localStorage.setItem('cpm-v3', JSON.stringify(s)); }, [sv, rosso, !!process.env.CPM_B4PRIMO]);
-  await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 90000 });
-  await page.waitForFunction(() => !!document.getElementById('root').children.length, null, { timeout: 60000 }); await sleep(1200);
-  try { await page.getByText('Continua', { exact: false }).first().click({ timeout: 5000 }); } catch (e) {}
-  await page.waitForFunction(() => !!window.__CPM_CAREER, null, { timeout: 20000 }); await sleep(1500);
-  try { await page.evaluate(() => window.__CPM_CAREER.dismiss()); } catch (e) {}
-  await page.evaluate(() => window.__CPM_CAREER.playMatch());
-  await page.waitForFunction(() => window.__CPM_PHASE && window.__CPM_PHASE() === 'playing', null, { timeout: 60000 }).catch(() => {});
-  await page.evaluate(s => window.__CPM_AUTOPLAY && window.__CPM_AUTOPLAY(true, { seed: s, policy: 'assist', tickMs: 150 }), sd);
-  const t0 = Date.now(); while (Date.now() - t0 < 420000) { const ph = await fase(page); if (ph === 'ended' || ph === 'ceremony') break; await sleep(1000); }
-  return await page.evaluate(() => window.__CPM_B4 || {});
-}
+/* RIC. [giro 3887] prima giocava due partite vere per braccio (venti minuti sul runner) e trovava 4 scene: quando il nominato era gia' il compagno
+   meglio piazzato il rosso serviva lui lo stesso e «non si vedeva» (4/4). Ora sei passaggi del catalogo, col ricevente nominato dalla sonda
+   (__CPM_CAST99, il cast del motore): un difensore, cioe' un uomo lontano e dietro il pallone, che la scelta geometrica non prende mai.
+     verde: servito nel 3D = nominato in tutte · rosso (__CPM_NO_G99RIC): il nominato resta dov'e' e viene servito un altro.
+   Le partite vere col cast del motore restano in assist-nome-98. */
 async function parteRIC(arm) {
-  const rosso = arm === 'rosso'; const T = { n: 0, ok: 0, ko: [] };
-  const semi = (process.env.CPM_G99_SEMI || '1234,2021').split(',').map(Number);
-  for (const sd of semi) { let B4 = null;
-    for (let t = 0; t < 2 && !B4; t++) { try { B4 = await partitaVera(sd, rosso); } catch (e) { errori.push(`RIC ${arm} seme ${sd} tentativo ${t}: ${String(e && e.message || e).split('\n')[0].slice(0, 160)}`); } }
-    if (!B4) continue;
-    for (const [k, e] of Object.entries(B4)) { const r = e.ricevente; if (r && e.prim104 && e.prim104.idx !== r.idx) T.stantio = (T.stantio | 0) + 1; if (e.prim104 && !e.prim104.conc) T.preConc = (T.preConc | 0) + 1;/* scene in cui il primo fotogramma di hl_result viene PRIMA della conclusione (costruzione in corso) *//* [giro 104] scene che la lettura vecchia (primo fotogramma di hl_result) avrebbe attribuito a un altro compagno */ if (!r || r.brain == null || r.brain === 21) continue;
-      T.n++; if (r.idx === r.brain) T.ok++; else T.ko.push(`seme ${sd} scena ${k} (${e.sit}) servito ${r.idx} nominato ${r.brain} a ${r.d}u` + (process.env.CPM_G99_DIAG ? ' ' + JSON.stringify(e.ult99 || []) : '')); }
-    console.log(`  ${arm} RIC seme ${sd}: ${T.ok}/${T.n} finora`); }
-  const pc = T.n ? (100 * T.ok / T.n).toFixed(1) : '-'; const ok = T.n >= 4 && T.ok === T.n;
-  console.log(`${arm.toUpperCase()} RIC · scene col ricevente nominato servito nel 3D ${T.n} · servito = nominato ${T.ok}/${T.n} (${pc}%) · letture stantie evitate ${T.stantio | 0} (primo fotogramma prima della conclusione in ${T.preConc | 0} scene) → ${ok ? 'VERDE' : 'ROSSO'}`);
+  const rosso = arm === 'rosso', T = { n: 0, ok: 0, ko: [] }, page = await nuova(rosso);
+  const cat = await page.evaluate(() => SITUATIONS.map((s, gi) => ({ gi, k: (s.actions || []).findIndex(a => { let h = {}; try { h = deriveHL(s, a) || {}; } catch (e) {} return h.type === 'pass' && (a.rew || a.reward) === 'assist'; }) })).filter(x => x.k >= 0));
+  const passo = Math.max(1, Math.floor(cat.length / 6)); const scelte = cat.filter((_, i) => i % passo === 0).slice(0, 6); let h = 0;
+  for (const s of scelte) { h++;
+    try {
+      const nom = await page.evaluate(([g, hl]) => { window.__CPM_FORCE_INTRO = 1; delete window.__CPM_FORCE_KIND; const ap = window.__CPM_MP ? window.__CPM_MP() : null;
+        const i = 1 + hl % 4; window.__CPM_CAST99.current = { min: 900 + hl, hl, ricevente: { i } }; return window.__CPM_FORCE_SIT(g, true) ? i : null; }, [s.gi, h]);
+      if (nom == null) continue;
+      await sleep(1500); await page.evaluate(() => { window.__CPM_FORCE_OUTCOME = 'success'; });
+      if (!await page.evaluate(k => window.__CPM_RESOLVE(k), s.k)) continue;
+      const e = await page.waitForFunction(k => { const q = window.__CPM_B4 && window.__CPM_B4[k]; return q && q.lancio ? q.lancio : null; }, `${900 + h}|${h}`, { timeout: 25000 }).then(x => x.jsonValue()).catch(() => null);
+      if (!e) { T.ko.push(`gi${s.gi}: passaggio non partito`); continue; }
+      T.n++; if (e.idx === nom) T.ok++; else T.ko.push(`gi${s.gi} servito ${e.idx} nominato ${nom} (motore ${e.brain})`);
+    } catch (e) { errori.push(`RIC ${arm} gi${s.gi}: ${String(e && e.message || e).split('\n')[0].slice(0, 160)}`); } }
+  await page._ctx.close();
+  const pc = T.n ? (100 * T.ok / T.n).toFixed(1) : '-', ok = T.n >= 4 && T.ok === T.n;
+  console.log(`${arm.toUpperCase()} RIC · passaggi col ricevente nominato ${T.n} · servito = nominato ${T.ok}/${T.n} (${pc}%) → ${ok ? 'VERDE' : 'ROSSO'}`);
   T.ko.slice(0, 12).forEach(x => console.log('    · ' + x));
-  return { ok, cieco: T.n < 4, perche: `servito = nominato ${T.ok}/${T.n}` + (T.ko.length ? ' · ' + T.ko.slice(0, 2).join(' · ') : '') };
+  return { ok, cieco: T.n < 4, perche: `servito = nominato ${T.ok}/${T.n}` };
 }
 
 const errori = [];

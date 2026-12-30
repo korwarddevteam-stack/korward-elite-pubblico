@@ -227,14 +227,14 @@ function useGuida2655(pronte,scena,dati){
 const _g3772=()=>_g2655()&&_corta3004()&&_g3000(3018)&&_F2794()&&!window.__CPM_NO_G3772;
 const CASA3772={
   dashboard:[
-    {id:"gioca",chi:0,rit:900,sel:'[data-cpm="gioca2794"]',t:"Eccoti a casa! Questo tasto è la tua prossima mossa: prima vivi la settimana, poi giochi la partita."},
+    {id:"gioca",chi:0,rit:900,sel:'[data-cpm="gioca2794"]',t:"Eccoti a casa! Questo tasto è la tua prossima mossa: prima vivi la settimana, poi giochi la partita.",avv:"Bentornato! Siamo Corrado e Nadia: la prima volta che apri una pagina, te la spieghiamo noi. Questo tasto è la tua prossima mossa."},
     {id:"salta",chi:1,sel:'[data-cpm="freccia2794"]',t:"Questo invece corre: scegli quante settimane saltare e il gioco le fa da solo. Si ferma quando tocca a te decidere."},
     {id:"settimane",chi:0,sel:'.f2794-filo',t:"La tua stagione: ogni casella è una settimana, con la sigla dell'avversario. Toccane una per i dettagli."},
     {id:"gara",chi:1,sel:'.f2794-gara > *',t:"Il prossimo avversario: quanto è forte (il prestigio) e chi parte favorito."},
     {id:"opzioni",chi:1,sel:'[data-cpm="filo2794"] [aria-label="Opzioni"]',t:"L'ingranaggio apre le opzioni: audio, testo più grande, salvataggi. Da lì rivedi anche questa guida."},
     {id:"notizie",chi:0,sel:'[data-cpm="altre2794"]',t:"Qui dentro ci sono le notizie e le voci della settimana. Aprilo quando vuoi sapere che aria tira."},
     {id:"menu",chi:1,sel:'.cpm-nav-tabs',t:"Il menù ha quattro voci.\nAdesso: la settimana e le scelte da fare.\nTu: attributi, storia e trofei.\nSquadra: classifica, calendario, compagni.\nAffari: contratto, procuratore, offerte."},
-    {id:"saluto",sel:'[data-cpm="gioca2794"]',t:"Se non sai cosa fare, premi sempre questo. Da qui cammini da solo: noi ci ritroviamo in telecronaca. Buona carriera!"}],
+    {id:"saluto",sel:'[data-cpm="gioca2794"]',t:"Se non sai cosa fare, premi sempre questo. Da qui cammini da solo: noi ci ritroviamo in telecronaca. Buona carriera!",avv:"Se non sai cosa fare, premi sempre questo. Noi ci ritroviamo nelle altre pagine, quando le apri. Buona partita!"}],
   tu:[
     {id:"tu-valore",chi:0,rit:700,sel:'[data-eroe2797]',t:"Questo sei tu. Il numero grande è quanto vali oggi: cresce con gli allenamenti e con le partite."},
     {id:"tu-fiducia",chi:1,sel:'[data-cpm="gradini235-home"] > *:first-child',t:"Questa è la fiducia del mister. Più è alta, più spesso giochi dall'inizio."},
@@ -283,15 +283,19 @@ const SCHERMATE3781=(()=>{const u=(t,chi,sel)=>[[t,chi,sel]],G={
 /* dove si trova il giocatore, col nome che usa la guida */
 const qui3781=(tab,pro,clu,aff)=>!_g3781()?tab:tab==="profile"?"p."+(pro||"storia"):tab==="club"?"c."+(clu||"club"):["agente","ufficio","coppe"].includes(tab)?"a."+(/^s-/.test(aff)?"s":aff):tab;
 const arrivo3772=p=>p.tutorialDone===true||!_g3772()?p.casa3772:{};/* solo chi arriva adesso nel suo primo club */
-const casaViva3772=p=>{const c=p&&p.casa3772;return _g3772()&&!!c&&typeof c==="object"&&!c.basta&&(_g3781()/* si apre quando ci entri, anche se succede alla terza stagione */||!!c.riv||((p.season||1)===1&&(p.week||1)<=8));};
+/* [giro 3926 · PO-4153, scelta di Antonio 30/12 «Sì, ovunque»] LA GUIDA ANCHE NELLE CARRIERE GIA' AVVIATE. Nadia e Corrado parlavano solo a chi nasceva col giro 3772: una carriera di prima non li
+   vedeva mai. Ora anche li' ogni pagina si spiega la prima volta che si apre (`avv` = carriera gia' avviata: due battute diverse), sempre con Salta. Rosso __CPM_NO_G3926. */
+const _g3926=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3926);
+const casaDi3926=p=>p&&(p.casa3772||(_g3926()&&_g3772()&&_g3781()&&p.tutorialDone===true?{avv:1}:undefined));
+const casaViva3772=p=>{const c=casaDi3926(p);return _g3772()&&!!c&&typeof c==="object"&&!c.basta&&(_g3781()/* si apre quando ci entri, anche se succede alla terza stagione */||!!c.riv||((p.season||1)===1&&(p.week||1)<=8));};
 function useCasa3772(player,setPlayer,tab,libera,onFine){
   const [bene,setBene]=React.useState(null);React.useEffect(()=>{if(!bene)return;const t=setTimeout(()=>setBene(null),1800);return()=>clearTimeout(t);},[bene]);
-  const viva=casaViva3772(player),L=(CASA3772[tab]||(_g3781()&&SCHERMATE3781[tab])||[]).filter(x=>!x.se||x.se(player)),i=viva?(player.casa3772[tab]|0):0,l=viva&&libera?L[i]:null;
+  const viva=casaViva3772(player),L=(CASA3772[tab]||(_g3781()&&SCHERMATE3781[tab])||[]).filter(x=>!x.se||x.se(player)),mem=casaDi3926(player)||{},i=viva?(mem[tab]|0):0,l=viva&&libera?L[i]:null;
   const torna=()=>{const s=document.querySelector('.cpm-scroll');if(s)s.scrollTo({top:0,behavior:"smooth"});};
-  const vai=()=>{setPlayer(p=>({...p,casa3772:{...(p.casa3772||{}),[tab]:i+1}}));if(i+1>=L.length)torna();if(l.id==="saluto"){setBene("Buona carriera!");onFine();}};
-  const pagina=()=>{setPlayer(p=>({...p,casa3772:{...(p.casa3772||{}),[tab]:99}}));torna();if(tab==="dashboard")onFine();};/* [giro 3781] solo questa schermata: le altre si presentano quando ci entri */
+  const vai=()=>{setPlayer(p=>({...p,casa3772:{...(casaDi3926(p)||{}),[tab]:i+1}}));if(i+1>=L.length)torna();if(l.id==="saluto"){if(!mem.avv)setBene("Buona carriera!");onFine();}};
+  const pagina=()=>{setPlayer(p=>({...p,casa3772:{...(casaDi3926(p)||{}),[tab]:99}}));torna();if(tab==="dashboard")onFine();};/* [giro 3781] solo questa schermata: le altre si presentano quando ci entri */
   const basta=()=>{setPlayer(p=>({...p,casa3772:{basta:1}}));torna();setBene("Guida saltata. La ritrovi nelle Opzioni.");onFine();};
-  return {k:l?l.id:null,nodo:<>{l&&<Guida2655 key={"casa"+l.id} l={{...l,casa:1,porta:true,attende:true,testo:()=>l.t}} n={i+1} tot={L.length} dati={{}} onMostrata={()=>{}} onAssente={vai} onAvanti={vai} onSalta={basta} onPagina={pagina}/>}
+  return {k:l?l.id:null,nodo:<>{l&&<Guida2655 key={"casa"+l.id} l={{...l,casa:1,porta:true,attende:true,testo:()=>mem.avv&&l.avv||l.t}} n={i+1} tot={L.length} dati={{}} onMostrata={()=>{}} onAssente={vai} onAvanti={vai} onSalta={basta} onPagina={pagina}/>}
     {bene&&<div data-cpm="bene3772" role="status" style={{position:"fixed",top:"calc(14px + env(safe-area-inset-top,0px))",left:0,right:0,zIndex:99991,display:"flex",justifyContent:"center",pointerEvents:"none",padding:"0 16px"}}>
       <div style={{background:TINTE.testo,color:TINTE.bg,fontSize:FS.bodyLg,fontWeight:FW.black,borderRadius:RAD.pill,padding:"9px 18px",boxShadow:TH.shadow,textAlign:"center"}}>{bene}</div></div>}</>};
 }
@@ -313,7 +317,7 @@ const Guida2655=({l,n,tot,dati,onMostrata,onAssente,onAvanti,onSalta,onPagina})=
       if(!mostrata.current){
         let libero=false;if(e&&eta>=(l.rit||250)){const r=rett(e),y=Math.min(Math.max((Math.max(0,r.top)+Math.min(innerHeight,r.bottom))/2,1),innerHeight-2);
           const h=document.elementFromPoint(r.left+r.width/2,y);libero=!!h&&(h===e||e.contains(h)||h.contains(e)||(getComputedStyle(e).pointerEvents==="none"&&!!e.parentElement&&e.parentElement.contains(h)));}
-        if(!libero&&l.casa&&e&&!portata.current&&eta>900&&e.closest('.cpm-scroll')){portata.current=true;e.scrollIntoView({block:"center"});return;}/* mezza sotto la barra: la si porta in vista */
+        if((!libero&&eta>900||libero&&_g3926()&&rett(e).top<0&&rett(e).height<innerHeight*0.6/* [giro 3926] il pezzo di sopra era fuori dallo schermo */)&&l.casa&&e&&!portata.current&&e.closest('.cpm-scroll')){portata.current=true;e.scrollIntoView({block:"center"});return;}/* mezza sotto la barra: la si porta in vista */
         if(!libero){if((!l.attende||(e&&e.dataset.cpm==="solo-166-velo"))/* le altre non fermano il tempo: si aspetta */&&eta>(l.rit||0)+(e?6000:1500)){vivo=false;onAssente();}return;}
         mostrata.current=true;testo.current=l.testo(dati);onMostrata();try{(window.__CPM_G2655=window.__CPM_G2655||[]).push({id:l.id,testo:testo.current,t:Date.now()});}catch(_e){}
       }
@@ -324,8 +328,8 @@ const Guida2655=({l,n,tot,dati,onMostrata,onAssente,onAvanti,onSalta,onPagina})=
       const sopra=y1,sotto=H-y2;const g=v=>Math.min(14,(v-h)/2),y=sopra>=h+4&&(sopra>=sotto||sotto<h+4)?y1-h-g(sopra):sotto>=h+4?y2+g(sotto):Math.max(4,H-h-8);
       if(l.casa&&alza.current<3&&nuvola.current&&y<y2&&y+h>y1){const sc=e.closest('.cpm-scroll');alza.current++;if(sc)sc.scrollTop+=(y2+h+18-H)*z;}/* schermo basso: la scheda sale quanto serve al fumetto per starle sotto */
       let lx=null,ly=y;if(l.casa&&W>=900)lx=Math.min(Math.max(8,(x1+x2)/2-200),W-408);if(l.casa&&W>=900&&x2<W*0.4){lx=x2+16;ly=Math.min(Math.max(8,y1),H-h-8);}/* PC: il menu' sta a sinistra, il fumetto gli sta accanto */
-      const ax=Math.max(0,(a.left-o.left)/z-5),ay=Math.max(0,(a.top-o.top)/z-4),aw=Math.min(W-ax,a.width/z+10),ah=Math.min(H-ay,a.height/z+8);
-      setB(q=>q&&Math.abs(q.ax-ax)+Math.abs(q.ay-ay)+Math.abs(q.aw-aw)+Math.abs(q.ah-ah)+Math.abs(q.x1-x1)+Math.abs(q.y1-y1)+Math.abs(q.x2-x2)+Math.abs(q.y2-y2)+Math.abs(q.y-ly)<2?q:{x1,y1,x2,y2,y:ly,lx,ax,ay,aw,ah});
+      const ax=Math.max(0,(a.left-o.left)/z-5),ay=Math.max(0,(a.top-o.top)/z-4),aw=Math.min(W-ax,a.width/z+10),taglia=l.casa&&_g3926()&&W<900&&ly<y2&&ly>y1+80?ly-10:H/* [giro 3926] con piu' righe il riquadro arriva fin sopra al fumetto, non dietro */,ah=Math.min(taglia-ay,(_g3926()?(a.bottom-o.top)/z+4-ay:a.height/z+8));
+      setB(q=>q&&Math.abs(q.ax-ax)+Math.abs(q.ay-ay)+Math.abs(q.aw-aw)+Math.abs(q.ah-ah)+Math.abs(q.x1-x1)+Math.abs(q.y1-y1)+Math.abs(q.x2-x2)+Math.abs(q.y2-Math.min(y2,taglia))+Math.abs(q.y-ly)<2?q:{x1,y1,x2,y2:Math.min(y2,taglia),y:ly,lx,ax,ay,aw,ah});
     };
     giro();const iv=setInterval(giro,120);window.addEventListener("resize",giro);
     return()=>{vivo=false;clearInterval(iv);window.removeEventListener("resize",giro);if(torna.current)torna.current[0].scrollTo({top:torna.current[1],behavior:"smooth"});};},[]);// eslint-disable-line

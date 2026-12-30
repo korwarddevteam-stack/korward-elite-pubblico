@@ -35,9 +35,9 @@ const SIM = ({ rosso, club }) => {
       for (const leg of [1, 2]) {
         const wk = leg === 1 ? 10 : 24, pari = r % 2 === 0;
         let myG = 4 + Math.floor(rnd() * 20) * anni; if ([100, 200, 300].some(t => myG >= t && myG < t + 6)) myG += 10; /* fuori dalle finestre del «gol numero 100» */ const rvG = pari ? myG + Math.floor(rnd() * 7) - 3 : Math.max(0, Math.floor(myG * (0.3 + rnd() * 2)));
-        const mh = []; for (let i = 0; i < wk - 2; i++) mh.push({ week: i + 1, opponent: 'Squadra ' + i, goals: (i % 2) ? 1 : 0, won: true });
-        if (leg === 2) mh.push({ week: 10, opponent: RV.n, goals: 0, won: false });
-        mh.push({ week: wk - 1, opponent: 'Squadra Z', goals: 1, won: true });
+        /* [giro 1325] dal giro 2488 una gara conta come giocata solo con il voto (rating): le righe vere lo hanno */ const mh = []; for (let i = 0; i < wk - 2; i++) mh.push({ week: i + 1, opponent: 'Squadra ' + i, goals: (i % 2) ? 1 : 0, won: true, rating: 6.5 });
+        if (leg === 2) mh.push({ week: 10, opponent: RV.n, goals: 0, won: false, rating: 6.0 });
+        mh.push({ week: wk - 1, opponent: 'Squadra Z', goals: 1, won: true, rating: 6.5 });
         const hist = []; for (let s = proSeason; s < sn; s++) hist.push({ season: s, club: club.n, clubId: club.id, goals: 3, matches: 3 }); /* presenze col club sempre sotto 50: il tributo «50 volte questa maglia» non copre il rivale */
         const p = { ...window.__CPM_P355, season: sn, week: wk, proStatus: 'pro', proSeason, age: 19 + anni, club, totalGoals: myG, goals: 3, matches: (wk - 1) % 40 + 1,
           history: hist, matchHistory: mh, arcSeen: {}, nationalCaps: 0, isCaptain: false, trophies: [], standings: [],

@@ -1028,7 +1028,7 @@ function agentInit(o){
    che il procuratore consiglia e l'Eroe decide — e infatti torna un giudizio, non un'azione. */
 /* [giro 3095 · PO-3322] «la squadra gira» detto con la squadra ultima e senza vittorie: vero se dopo cinque giornate sei nel terzo basso */
 function fatica3095(p){try{if(typeof window!=="undefined"&&window.__CPM_NO_G3095)return false;const st=(p&&p.standings)||[],n=st.length,c=p&&p.club;if(n<6||!c)return false;
-  const o=[...st].sort((a,b)=>(b.pts||0)-(a.pts||0)||((b.gf||0)-(b.ga||0))-((a.gf||0)-(a.ga||0))||(b.gf||0)-(a.gf||0)),i=o.findIndex(r=>r&&(r.id===c.id||r.isPlayer));
+  const o=ordinaClassifica259([...st],(a,b)=>(b.pts||0)-(a.pts||0)||((b.gf||0)-(b.ga||0))-((a.gf||0)-(a.ga||0))||(b.gf||0)-(a.gf||0)),i=o.findIndex(r=>r&&(r.id===c.id||r.isPlayer));
   return i>=0&&(o[i].played||0)>=5&&i+1>n*2/3;}catch(_e){return false;}}
 function agentAdvice(p,ag){
   const _p=p||{};const a=ag||_p.agent||null;
