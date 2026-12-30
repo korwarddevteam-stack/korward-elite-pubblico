@@ -51475,6 +51475,15 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
          (orologio della caduta _cad8T, logico: vale col corpo GLB e col procedurale). Un avversario di movimento dentro la capsula viene
          messo sul bordo, di lato rispetto all'asse dell'eroe; l'eroe non si tocca (e' il bersaglio logico della firma). Esclusi il
          portiere (una guida sola, giro 295) e il difensore del tunnel finche' il tunnel e' vivo (giro 585: e' l'eroe che gli gira attorno). */
+      /* [giro 3846 · PO-4073, rosso __CPM_NO_G3846, guardiano muro-aggira-3846] CHI MURA IL TIRO GIRA ATTORNO ALL'EROE. MISURATO (partita seme 479, banco gi0): se il difensore parte da dietro, la scivolata verso il punto del muro
+         passava DENTRO l'eroe (0,28 u fra i centri) e la separazione qui sotto lo spingeva dall'altra parte in un fotogramma: 1,3 u, 25-43 u/s, compariva di colpo davanti al tiratore.
+         Ora sceglie un lato (quello dove sta gia') e, mentre lo affianca, resta a 0,65 u dalla linea eroe-pallone; il passo che ne esce, sommate tutte le spinte, non supera 13 u/s. */
+      const _g3846=hero&&isHL&&dt>0&&oppMesh&&oppMesh!==awayGkMesh&&oppActType==="opp_tackle"&&oppMesh._src598&&oppMesh._src598[1]===P.hlSitKey&&/^muro/.test(oppMesh._src598[0])&&!(typeof window!=='undefined'&&window.__CPM_NO_G3846)?oppMesh:null;
+      if(_g3846){const m=_g3846,S=sr.current,W=S._m3846&&S._m3846.k===P.hlSitKey&&S._m3846.m===m?S._m3846:(S._m3846={k:P.hlSitKey,m,sg:0,x:null,z:null,n:-9});
+        const tx=(W.tx!=null?W.tx:(W.tx=m._slideToX!=null?m._slideToX:ballArcTgtX))-hero.position.x,tz=(W.tz!=null?W.tz:(W.tz=m._slideToZ!=null?m._slideToZ:ballArcTgtZ))-hero.position.z,tl=Math.hypot(tx,tz),
+          ux=tl>0.5?tx/tl:Math.sin(hero.rotation.y),uz=tl>0.5?tz/tl:Math.cos(hero.rotation.y),rx=m.position.x-hero.position.x,rz=m.position.z-hero.position.z,a=rx*ux+rz*uz,l=-rx*uz+rz*ux;
+        if(!W.sg)W.sg=l>=0?1:-1;if(ballArcActive)W.f=0;else W.f=(W.f||0)+dt;const e=W.f<0.15&&a>-1.9&&a<0.7?0.65*Math.min(1,(a+1.9)/0.9)-l*W.sg:0;
+        if(e>0){m.position.x-=uz*W.sg*e;m.position.z+=ux*W.sg*e;}}
       if(hero&&isHL&&dt>0&&!(typeof window!=='undefined'&&window.__CPM_NO_G657)){try{const S7=sr.current;
         const _cd7=S7._cad8T,_L7=(_cd7>=0&&_cd7<2.45)?1.0:0,_R7=0.6,_fx7=Math.sin(hero.rotation?hero.rotation.y:0),_fz7=Math.cos(hero.rotation?hero.rotation.y:0);
         const _D7=S7._du226&&S7._du226.k===P.hlSitKey?S7._du226:null;
@@ -51489,6 +51498,11 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
           if(_D7&&_m===_D7.m){_D7.cx=_m.position.x;_D7.cz=_m.position.z;if(_D7.puro){_D7.px+=_nx*_st;_D7.pz+=_nz*_st;}}
           if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){window.__CPM_SEP657=(window.__CPM_SEP657|0)+1;}}
       }catch(_e657){}}
+      if(_g3846){const m=_g3846,W=sr.current._m3846,n=sr.current._n798|0;/* [giro 3846] il passo intero, dopo tutte le spinte */
+        if(W.n===n-1){const dx=m.position.x-W.x,dz=m.position.z-W.z,d=Math.hypot(dx,dz),q=Math.max(3,13-50*(W.f||0))*dt;/* finito il muro si ferma in due decimi */if(d>q){m.position.x=W.x+dx/d*q;m.position.z=W.z+dz/d*q;}}
+        W.n=n;W.x=m.position.x;W.z=m.position.z;m._px=W.x;m._pz=W.z;}
+      else if(hero&&isHL&&dt>0&&sr.current._m3846&&sr.current._m3846.k===P.hlSitKey){const W=sr.current._m3846,m=W.m,n=sr.current._n798|0,v=m._av598;/* [giro 3846] finche' e' ancora a terra nella scivolata le altre guide non lo trascinano (banco gi0: 2 u disteso, 9 u/s) */
+        if(v&&v._gName!=="tackle")W.su=(W.su||0)+dt;if(W.n===n-1&&v&&(W.su||0)<0.4&&!(typeof window!=='undefined'&&window.__CPM_NO_G3846)){const dx=m.position.x-W.x,dz=m.position.z-W.z,d=Math.hypot(dx,dz),q=(1.2+15*(W.su||0))*dt;/* si rialza e riparte piano */if(d>q){m.position.x=W.x+dx/d*q;m.position.z=W.z+dz/d*q;}W.n=n;W.x=m.position.x;W.z=m.position.z;m._px=W.x;m._pz=W.z;}}
       /* [giro 585] testimone del tunnel (solo collaudo, __CPM_REC585): nel tratto 'tunnel' pallone, difensore del duello, i suoi due piedi
          (ossa delle punte e delle caviglie del corpo disegnato), l'eroe e il suo gesto. Il guardiano giudica il fotogramma in cui il pallone
          passa il difensore: fra i due piedi, lungo la perpendicolare alla corsa del pallone. */

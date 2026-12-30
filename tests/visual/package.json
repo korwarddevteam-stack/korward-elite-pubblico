@@ -3033,6 +3033,7 @@
     "festa-pose-3783": "node festa-pose-3783.mjs",
     "viso-bimbi-3784": "node viso-bimbi-3784.mjs",
     "parata-dritta-3786": "node parata-dritta-3786.mjs",
+    "muro-aggira-3846": "node muro-aggira-3846.mjs",
     "autografi-1877": "node autografi-1877.mjs",
     "sfarfallio-1974": "node sfarfallio-1974.mjs",
     "barra-1985": "node barra-1985.mjs && FL=__CPM_NO_G1985 node barra-1985.mjs",
