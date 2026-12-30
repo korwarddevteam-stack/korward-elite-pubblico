@@ -41,7 +41,7 @@ const misura = async (W, H) => {
   const A = await leggi();
   if (SFIDA) { await sleep(3500); /* volti */
     const S = await page.evaluate(() => { const r = document.querySelector('[data-sfida3838]'); const d = document.querySelector('[data-cpm="duello3838"]');
-      const tabs = [...document.querySelectorAll('[role="tab"]')]; return { sfida: !!r, duello: !!d, volti: d ? d.querySelectorAll('img').length : 0, stemmi: document.querySelector('[data-cpm="scontro3838"]') ? document.querySelector('[data-cpm="scontro3838"]').querySelectorAll('svg,img,canvas').length : 0, tabs: tabs.length,
+      const tabs = [...document.querySelectorAll('[role="tab"]')]; const cv = document.querySelector('[data-vero3838]'); const cr = cv && cv.getBoundingClientRect(); return { vero: !!cv, g: document.querySelectorAll('[data-vero3838] [data-g3838]').length, asp: cr ? Math.abs(cr.width / cr.height / parseFloat(cv.getAttribute('data-asp3838')) - 1) : 9, sfida: !!r, duello: !!d, volti: d ? d.querySelectorAll('img').length : 0, stemmi: document.querySelector('[data-cpm="scontro3838"]') ? document.querySelector('[data-cpm="scontro3838"]').querySelectorAll('svg,img,canvas').length : 0, tabs: tabs.length,
         nomi: [...document.querySelectorAll('[data-sfida3838] [role="tablist"] ~ div span')].length, corre: document.getAnimations().filter(x => x.playState === 'running' && /3838/.test(x.animationName) && !/Faro/.test(x.animationName)).length }; });
     let cambio = null; if (S.tabs === 2) { const prima = await page.evaluate(() => document.querySelector('[role="tablist"]').parentElement.innerText); await page.locator('[role="tab"]').nth(1).click(); await sleep(300);
       cambio = await page.evaluate(p => document.querySelector('[role="tablist"]').parentElement.innerText !== p && document.querySelectorAll('[role="tab"]')[1].getAttribute('aria-selected') === 'true', prima); }
@@ -58,8 +58,8 @@ try {
     console.log(`[${ROSSO ? 'rosso' : 'verde'} ${W}] ${JSON.stringify(m)}`);
     if (SFIDA) { const S = a.S;
       if (ROSSO) { const visto = !S.sfida && a.campi.length === 2; if (!visto) esito = 1; console.log(visto ? 'rosso visto: schermata del giro 3837' : 'ROSSO NON VISTO'); continue; }
-      const ok = S.sfida && S.duello && S.volti >= 1 && S.stemmi >= 2 && S.corre === 0 && a.sw <= a.W && a.tasto <= a.H + 0.5 && m.errs === 0 && (pc ? S.tabs === 0 : (S.tabs === 2 && m.A.cambio === true));
-      if (!ok) esito = 1; console.log(ok ? `VERDE ${W}: la grande sfida, duello col volto, ${pc ? 'formazioni affiancate' : 'una squadra alla volta'}` : `ROSSO ${W}`); continue; }
+      const ok = S.sfida && S.duello && S.volti >= 1 && S.stemmi >= 2 && S.corre === 0 && a.sw <= a.W && a.tasto <= a.H + 0.5 && m.errs === 0 && S.tabs === 0 && S.vero && S.g >= 20 && S.asp < 0.03; /* giro 3838: un campo solo con le proporzioni vere e le due squadre (Antonio 30/12 «Il campo sembra deformato») */
+      if (!ok) esito = 1; console.log(ok ? `VERDE ${W}: la grande sfida, duello col volto, campo vero con le due squadre` : `ROSSO ${W}`); continue; }
     if (ROSSO) { const visto = a.campi.length === 0 && !a.affiancate && a.faro === 0; if (!visto) esito = 1; console.log(visto ? 'rosso visto: schermata di prima' : 'ROSSO NON VISTO'); continue; }
     const ok = a.campi.length === 2 && a.faro === 1 && m.presto > 0 && a.rientro === 0 && m.B.rientro === 0 && a.opMin > 0.99 && a.sw <= a.W && a.tasto <= a.H + 0.5 && m.errs === 0
       && (pc ? (a.pc && a.affiancate && a.campi[0].r < a.campi[1].l && Math.abs(a.campi[0].h - a.campi[1].h) <= 2 && Math.abs(a.campi[0].t - a.campi[1].t) <= 2) : (!a.pc && a.campi[0].t < a.campi[1].t));
