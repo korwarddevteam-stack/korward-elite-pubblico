@@ -3,7 +3,7 @@
    GUARDIANO verde/rosso del TIRO MURATO. Il bersaglio del muro (7.197) nasce dalla posizione LOGICA dell'eroe: in partite vere
    (_p1348, 12 partite, 9 tiri murati) due conclusioni murate volavano INDIETRO (gi33: 27,6 -> 23,9 con 5 u di lato).
    Il giro 1118 riattacca lo stesso spostamento al pallone vero, sempre in avanti (src/12, rosso __CPM_NO_G1349).
-   Sul banco pallone e punto logico coincidono: la sonda PROVOCA il pallone 7 u di lato (__CPM_SPOSTA1349, solo ?cpmtest=1).
+   Sul banco pallone e punto logico coincidono: la sonda PROVOCA il pallone 9 u di lato (__CPM_SPOSTA1349, solo ?cpmtest=1; giro 3762: con 7 u il rosso stava a 60-64 gradi su 65).
    Scene: gi0/0 tiro e gi7/0 testa, tipo forzato «blocked». Testimone __CPM_G1349 (pallone e bersaglio all'armo, entrambi i bracci).
    VERDE: su ogni scena il volo va avanti (>= 1,6 u verso la porta) e non piu' di 65 gradi di lato. ROSSO: almeno una scena storta.
    Uso: node tiro-murato-1349.mjs */
@@ -16,7 +16,7 @@ for (const rosso of [false, true]) {
     let r = null;
     for (let tent = 1; tent <= 2 && !r; tent++) {
       const page = await b.newPage({ viewport: { width: 412, height: 915 } }); await installCdnRoutes(page);
-      await page.addInitScript(x => { window.__CPM_GLB = false; window.__CPM_PRESENT = 1; window.__CPM_SPOSTA1349 = 7; if (x) window.__CPM_NO_G1349 = 1; }, rosso);
+      await page.addInitScript(x => { window.__CPM_GLB = false; window.__CPM_PRESENT = 1; window.__CPM_SPOSTA1349 = 9; if (x) window.__CPM_NO_G1349 = 1; }, rosso);
       await openMatch(page, port, { skipLoadAll: true, name: 'Murato1349' });
       await page.evaluate(() => window.__CPM_AUTOPLAY(true, { seed: 7, policy: 'seeded', tickMs: 300 }));
       await page.waitForFunction(() => window.__CPM_MOTORE_OBJ && window.__CPM_MOTORE_OBJ() && typeof window.__CPM_FORCE_SIT === 'function', null, { timeout: 90000 }).catch(() => {});
