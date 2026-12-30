@@ -5,9 +5,6 @@ name: Prove del rilascio (giro 3797)
 # Massimo 4 macchine insieme, come il trenino del giro: il deploy tiene i suoi posti.
 on:
   workflow_dispatch:
-  push:
-    branches: ['claude/project-thread-aqxl9a']
-    paths: ['.github/workflows/prove-rilascio-3797.yml']
 permissions:
   contents: read
 concurrency:
@@ -61,3 +58,7 @@ jobs:
         env:
           VISION_PROVIDER: none
         run: node ci-runner.mjs solo ${{ matrix.passi }}
+      - name: Motivo per intero dei rossi
+        if: failure()
+        run: for f in tests/visual/out/ci-rossi/*.log; do echo "== $f"; cut -c1-600 "$f" | tail -60; done
+        working-directory: .
