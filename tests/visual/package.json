@@ -3088,6 +3088,7 @@
     "occasioni-2408": "node occasioni-2408.mjs && TIPO=finale node occasioni-2408.mjs && TIPO=mondiale-quarti node occasioni-2408.mjs && TIPO=normale node occasioni-2408.mjs && FL=__CPM_NO_G2408 node occasioni-2408.mjs",
     "siedi-3826": "node siedi-3826.mjs",
     "data-3861": "node data-3861.mjs",
+    "conv-3862": "node conv-3862.mjs && ! CPM_ROSSO=1 node conv-3862.mjs",
     "modelli-3860": "node modelli-3860.mjs",
     "sala-3836": "node sala-3836.mjs",
     "arredo-3829": "node arredo-3829.mjs",
