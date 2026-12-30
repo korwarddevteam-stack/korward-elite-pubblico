@@ -125,16 +125,19 @@ async function parteD9(arm) {
    Le partite vere col cast del motore restano in assist-nome-98. */
 async function parteRIC(arm) {
   const rosso = arm === 'rosso', T = { n: 0, ok: 0, ko: [] }, page = await nuova(rosso);
+  /* [giro 3889] sul banco lo stacco d'apertura e' spento: il nominato, un difensore, doveva attraversare mezzo campo a piedi in 1,5 s e su una macchina veloce non arrivava mai (0/4).
+     Come in partita, lo stacco lo mette sul punto. Si provano fino a dodici scene e ci si ferma alla quinta giudicata. */
+  await page.evaluate(() => { window.__CPM_PRESENT = 1; });
   const cat = await page.evaluate(() => SITUATIONS.map((s, gi) => ({ gi, k: (s.actions || []).findIndex(a => { let h = {}; try { h = deriveHL(s, a) || {}; } catch (e) {} return h.type === 'pass' && (a.rew || a.reward) === 'assist'; }) })).filter(x => x.k >= 0));
-  const passo = Math.max(1, Math.floor(cat.length / 6)); const scelte = cat.filter((_, i) => i % passo === 0).slice(0, 6); let h = 0;
-  for (const s of scelte) { h++;
+  const passo = Math.max(1, Math.floor(cat.length / 12)); const scelte = cat.filter((_, i) => i % passo === 0).slice(0, 12); let h = 0;
+  for (const s of scelte) { if (T.n >= 5) break; h++;
     try {
       const nom = await page.evaluate(([g, hl]) => { window.__CPM_FORCE_INTRO = 1; delete window.__CPM_FORCE_KIND; const ap = window.__CPM_MP ? window.__CPM_MP() : null;
         const i = 1 + hl % 4; window.__CPM_CAST99.current = { min: 900 + hl, hl, ricevente: { i } }; return window.__CPM_FORCE_SIT(g, true) ? i : null; }, [s.gi, h]);
       if (nom == null) continue;
       await sleep(1500); await page.evaluate(() => { window.__CPM_FORCE_OUTCOME = 'success'; });
       if (!await page.evaluate(k => window.__CPM_RESOLVE(k), s.k)) continue;
-      const e = await page.waitForFunction(k => { const q = window.__CPM_B4 && window.__CPM_B4[k]; return q && q.lancio ? q.lancio : null; }, `${900 + h}|${h}`, { timeout: 25000 }).then(x => x.jsonValue()).catch(() => null);
+      const e = await page.waitForFunction(k => { const q = window.__CPM_B4 && window.__CPM_B4[k]; return q && q.lancio ? q.lancio : null; }, `${900 + h}|${h}`, { timeout: 15000 }).then(x => x.jsonValue()).catch(() => null);
       if (!e) { T.ko.push(`gi${s.gi}: passaggio non partito`); continue; }
       T.n++; if (e.idx === nom) T.ok++; else T.ko.push(`gi${s.gi} servito ${e.idx} nominato ${nom} (motore ${e.brain})`);
     } catch (e) { errori.push(`RIC ${arm} gi${s.gi}: ${String(e && e.message || e).split('\n')[0].slice(0, 160)}`); } }

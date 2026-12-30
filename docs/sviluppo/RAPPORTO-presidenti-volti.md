@@ -10,3 +10,12 @@ Voce nuova: ogni club ha il suo presidente (Antonio, 29/12/2026: «Il presidente
 - Un ritratto nuovo: riga in presidenti.py e in PRES_TIPI, poi teste-470-figurine.py, volti-488.py, visi-491.py --da 1001, visi-493.py, indice-volti.mjs, volti-pronti-3396.mjs.
 - Limite: 32 presidenti per 252 club, quindi lo stesso viso torna in campionati diversi.
 - Girati il 29/12 e verdi: presidenti-volti, presidente-club-2620, presidente-cena-3131, presidente-2588, presidente-3087, apertura-pc, firma-1019/1029/1178/1617/1754/2037/2386/volto-2446/cessione-3679, mani-firma-1882, volti-pronti-3396, visi-491/493, teste-470, tema-unico, mappa-unica, test:logic, save-compat, design-system, griglia-mobile, career-critical. chi-conta-3228 rosso una volta con tre prove insieme, verde da solo sul ramo e sulla base. Non girati: validate-situations e partita-vera (la partita non è toccata).
+
+## Corpo e viso d'accordo (30/12/2026)
+Voce nuova: corpo del presidente proporzionato al suo viso (Antonio, 30/12: «il presidente è disegnato male, mezzo ciccione e con le braccia strettissime», «inoltre non ha il viso da grassottello»).
+- Causa: la pancia era una spinta del solo busto, larga sui fianchi e bassa; braccia e petto restavano da magro. E il tipo tondo toccava anche a ritratti asciutti (FC Tynes, nel video della cena).
+- Tipi riguardati uno per uno sui 32 ritratti, che non cambiano: 6 tondi, 5 robusti, 10 normali, 5 minuti, 6 slanciati (`PRES_TIPI` e `presidenti.py`; cambiati 1007, 1009, 1011, 1016, 1020, 1022, 1024, 1031).
+- `CORPI_PRES2` + `panciaPres`: pancia davanti e piu' alta, bordo della giacca sui fianchi, braccia piene attorno all'osso fino al polso. `_visoPieno`: guance, mascella e sotto il mento per tondi (pieno) e robusti (un terzo), a testa gia' cotta: i volti pronti restano buoni.
+- Misure sul tondo (FC Zebre), prima e dopo: avambraccio 34,5 -> 43,2 mm, mascella (mezza) 63,7 -> 76,3 mm, vita 44,4 -> 34,7 cm. FC Tynes: vita 44,4 -> 26,7 cm.
+- Vale in cena, firma e spogliatoio. Rosso `__CPM_NO_PRESCORPO`, guardiano `presidenti-volti` (parte D).
+- Girati e verdi: presidenti-volti, presidente-cena-3131, presidente-club-2620, mani-firma-1882, presidente-2588. Poi anche teste-470 e teste-502 (verde e rosso); teste-470 con la pagina `teste-470.html` del ramo ejwpg9: quella di main resta appesa perche' non dichiara `_VESTE3791`, difetto precedente. presidenti-volti ora e' nella mappa. Non girati: catena generale, telefono.

@@ -35,7 +35,7 @@ const save = JSON.parse(fs.readFileSync(new URL('./fixtures/save-c177-s5w20.json
 
 async function scena(b, port, rosso, opz = {}) {
   const R = { ko: [], num: {} }; const no = m => R.ko.push(m);
-  const prepara = p => p.addInitScript(([r, c, n, v]) => { window.__CPM_GLB = true; window.__CPM_REC = true; window.__CPM_SI868 = 1; window.__CPM_FORZA868 = 1; window.__CPM_CER_HOLD = 1; if (r) window.__CPM_NO_G868 = 1; if (v) window.__CPM_NO_SCAMBIO_VERO = 1; if (c) window.__CPM_CAMPIONE874 = 1; if (n) window.__CPM_NO_G874 = 1; localStorage.setItem('cpm-match-speed', '2'); }, [rosso ? 1 : 0, opz.campione ? 1 : 0, opz.no874 ? 1 : 0, opz.vecchio ? 1 : 0]);
+  const prepara = p => p.addInitScript(([r, c, n, v]) => { window.__CPM_GLB = true; window.__CPM_REC = true; window.__CPM_SI868 = 1; window.__CPM_FORZA868 = 1; window.__CPM_NO_G3940 = 1;/* [giro 3940] gesti e tempi del giro 868; la scena di oggi la giudica scambio-3940 */ window.__CPM_CER_HOLD = 1; if (r) window.__CPM_NO_G868 = 1; if (v) window.__CPM_NO_SCAMBIO_VERO = 1; if (c) window.__CPM_CAMPIONE874 = 1; if (n) window.__CPM_NO_G874 = 1; localStorage.setItem('cpm-match-speed', '2'); }, [rosso ? 1 : 0, opz.campione ? 1 : 0, opz.no874 ? 1 : 0, opz.vecchio ? 1 : 0]);
   const tag = opz.tag ? '-' + opz.tag : '';
   const { page } = await apriPartita780(b, port, { skipLoadAll: true, name: 'Maglia868' }, { viewport: VP, prepara });
   try {
@@ -136,7 +136,7 @@ async function scena(b, port, rosso, opz = {}) {
     const wA = await misura(V ? 7.2 : 4.6, opz.tag ? null : 'abbraccio');
     R.num.abbraccio = `dist ${wA.dist} · fasi ${wA.fasi.join('>')}`;
     if (!(wA.dist <= 1.0)) no(`C: distanza all'abbraccio ${wA.dist}`);
-    const _ab = k => (wA.gesti[k + ':abbraccio577'] | 0) + (wA.gesti[k + ':abbraccio868'] | 0);/* [giro 1025] lo scambio vero ha il suo abbraccio (abbraccio868) */
+    const _ab = k => (wA.gesti[k + ':abbraccio577'] | 0) + (wA.gesti[k + ':abbraccio868'] | 0) + (wA.gesti[k + ':spalla3691_868'] | 0);/* [giro 3691] la stretta con la mano sulla spalla *//* [giro 1025] lo scambio vero ha il suo abbraccio (abbraccio868) */
     if (!(_ab('eroe') > 0 && _ab('avv') > 0)) no(`C: abbraccio non montato (${JSON.stringify(wA.gesti)})`);
     /* D: Salta */
     await page.evaluate(() => { window.__CPM_T868 = null; });
