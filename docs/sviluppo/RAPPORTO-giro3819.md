@@ -83,3 +83,4 @@ Video: giri/3819/ritiro-arrivo-v5-prima-dopo.mp4, ritiro-mister-v5-prima-dopo.mp
 - Spegnimento `__CPM_NO_G3819F` (torna alla quinta passata). Non fatto: borsone a spalla (le cinghie sul petto erano le «maglie stracciate»).
 - Controlli: passeggio-3819 VERDE, ritiro-1905 VERDE, ritiro-vivi-3751 ok, ritiro-pose-3337 ok.
 - Video: giri/3819/ritiro-arrivo-v6-prima-dopo.mp4, ritiro-mister-v6-prima-dopo.mp4.
+- Tiri: camera da 26,5 a 24 dietro a chi calcia (a 22 tagliava i compagni sul bordo, ritiro-1905), palloni d'arredo sparsi (geometria loro, 20x14: pallone-ritiro-2286 conta solo quelli che si calciano), sacca con la rete, dischetti sull'arco, due borracce. tiratore-quadro-2290, pallone-ritiro-2286, ritiro-1905, ritiro-pose-3337 verdi. Video giri/3819/ritiro-tiri-v6-prima-dopo.mp4.
