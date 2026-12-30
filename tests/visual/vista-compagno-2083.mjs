@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 const film = rosso => new Promise(ok => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'vc2083-'));
-  const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: ['ignore', 'ignore', 'inherit'], env: { ...process.env, CPM_OUT: d, CPM_GI: '84,26,57', CPM_AZ: '0', CPM_ESITO: 'success', CPM_OGNI: '0', CPM_SEC: '6', CPM_W: '384', CPM_H: '758',
+  const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: ['ignore', 'ignore', 'inherit'], env: { CPM_CASO: '1'/* [giro 3942] partenza fissa: a orologio libero gi57 dava 13 o 32 */, ...process.env, CPM_OUT: d, CPM_GI: '84,26,57', CPM_AZ: '0', CPM_ESITO: 'success', CPM_OGNI: '0', CPM_SEC: '6', CPM_W: '384', CPM_H: '758',
     CPM_FLAGS: '__CPM_OST2083' + (rosso ? ',__CPM_NO_G2083' : '') } });
   p.on('exit', () => { let S = {}; try { S = JSON.parse(fs.readFileSync(d + '/scene.json')); } catch (e) {} fs.rmSync(d, { recursive: true, force: true }); ok(S); }); });
 const conta = F => { let n = 0, t = 0; for (const x of F || []) { if (!x.st) continue; t++; let [dx, dz] = x.dir; const l = Math.hypot(dx, dz) || 1; dx /= l; dz /= l; const w = Math.tan(x.fov * Math.PI / 360) * 384 / 758;
