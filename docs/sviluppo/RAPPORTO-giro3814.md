@@ -40,3 +40,11 @@ Misura prima: tornando dal prestito da capitano restavi capitano del club madre 
 - Guardiano `npm run passaggi-3816`: cinque fini stagione vere (rientro da capitano, riscatto, mister nuovo da capitano, nessun cambio, retrocessione); club, mister, fascia e lega di prima e dopo, ogni cambio deve avere la sua spiegazione e nessun racconto dove non cambia niente. Verde; rosso con 9 guasti.
 - Verdi anche rientro-3814, presidente-3087, test:logic, save-compat, career-critical.
 - Retrocessione: gia spiegata (riga di registro + presidente), ora dentro il guardiano. Restano per i blocchi dopo: trasferimento accettato a gennaio, svincolo, Primavera → prima squadra, tornei estivi, ritiro.
+
+## Giro 3817 / PO-4044 — trasferimento a stagione in corso
+
+- Prima: firmando a gennaio la fascia spariva in silenzio (`isCaptain:false` dal 7.282) e il mister nuovo non diceva niente.
+- Ora: la firma scrive `mister3816` con la settimana d'arrivo `w0`; nelle due settimane dopo il mister nuovo ti prende da parte
+  («Al … eri il capitano, lo so. Qui la fascia ce l'ha un altro…», oppure l'accoglienza se non eri capitano). Una volta sola.
+- Rosso `__CPM_NO_G3817`. Guardiano `passaggi-3816` caso 6 (offerta vera, firma col tasto Accetta, due «Avanza»): verde; rosso 11 guasti.
+- Prove: passaggi-3816 verde+rosso, rientro-3814 verde+rosso, test:logic, save-compat 15/15, career-critical (uscita 0). Non girati: gate completo, partita-vera, mappa.

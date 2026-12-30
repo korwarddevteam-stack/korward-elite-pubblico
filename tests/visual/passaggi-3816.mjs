@@ -26,14 +26,14 @@ const srv = await startServer(), b = await launchBrowser(), guasti = [], esito =
 const apri = async (nome, save, m) => {
   const page = await b.newPage({ viewport: { width: 384, height: 758 }, isMobile: true, hasTouch: true }); await installCdnRoutes(page);
   page.on('pageerror', e => guasti.push(`${nome}: errore di pagina ${e.message.slice(0, 120)}`));
-  await page.addInitScript(([s, r, m]) => { window.__CPM_G2794 = 1; window.__CPM_V425 = 1; window.__CPM_GLB = false; if (m != null) window.__CPM_MISTER3816 = m; if (r) { window.__CPM_NO_G3816 = 1; window.__CPM_NO_G3815 = 1; window.__CPM_NO_G3814 = 1; } if (!sessionStorage.getItem('s3816')) { localStorage.setItem('cpm-v3', JSON.stringify(s)); sessionStorage.setItem('s3816', '1'); } }, [{ phase: 'career', player: save }, ROSSO, m]);
+  await page.addInitScript(([s, r, m]) => { window.__CPM_G2794 = 1; window.__CPM_V425 = 1; window.__CPM_GLB = false; if (m != null) window.__CPM_MISTER3816 = m; if (r) { window.__CPM_NO_G3816 = 1; window.__CPM_NO_G3815 = 1; window.__CPM_NO_G3814 = 1; window.__CPM_NO_G3817 = 1; } if (!sessionStorage.getItem('s3816')) { localStorage.setItem('cpm-v3', JSON.stringify(s)); sessionStorage.setItem('s3816', '1'); } }, [{ phase: 'career', player: save }, ROSSO, m]);
   await page.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load' });
   await page.waitForFunction(() => { const x = [...document.querySelectorAll('button')].find(q => /Continua/i.test(q.textContent || '')); if (x) x.click(); return !!window.__CPM_CAREER; }, null, { timeout: 60000, polling: 300 }); await sleep(1200);
   return page; };
 const salvato = page => page.evaluate(() => JSON.parse(localStorage.getItem('cpm-v3')).player);
-for (const c of CASI) {
+for (const c of CASI.filter(c => !process.env.CPM_SOLO || c.n.startsWith(process.env.CPM_SOLO))) {
   const no = m => guasti.push(`${c.n}: ${m}`), page = await apri(c.n, c.p, c.m);
-  await page.evaluate(async () => { window.__CPM_CAREER.startNewSeason(); for (let i = 0; i < 160 && window.__CPM_CAREER.get().season === 3; i++) await new Promise(r => setTimeout(r, 250)); await new Promise(r => setTimeout(r, 800)); });
+  await page.evaluate(async () => { window.__CPM_CAREER.startNewSeason(); for (let i = 0; i < 320 && window.__CPM_CAREER.get().season === 3; i++) await new Promise(r => setTimeout(r, 250)); await new Promise(r => setTimeout(r, 800)); });
   const p = await salvato(page), testo = [...(p.log || []), ...(p.diary || []).map(d => (d.headline || '') + ' ' + (d.body || ''))].join(' | ');
   const prima = { club: c.p.club.id, mister: c.p.coach.name, cap: !!c.p.isCaptain, lg: c.p.club.lg }, dopo = { club: p.club && p.club.id, mister: p.coach && p.coach.name, cap: !!p.isCaptain, lg: p.club && p.club.lg };
   const rac = ['mister3816', 'rientro3814', 'riscatto3816'].filter(k => p[k] && p[k].s === S + 1);
@@ -60,6 +60,32 @@ for (const c of CASI) {
     if (righe.length !== 1) no(`righe del mister ${righe.length}`); else if (c.atteso.fascia === 'club' && !/eri il capitano/.test(righe[0].body)) no('la riga non dice della fascia: ' + righe[0].body);
     else if (c.atteso.fascia === 'mister' && !/La fascia la riassegno io/.test(righe[0].body)) no('la riga non dice della fascia: ' + righe[0].body);
     await pg.close(); } }
+/* [giro 3817 · PO-4044] trasferimento a stagione in corsa (gennaio, settimana 20) da capitano: offerta vera (generateTransferOffer) e firma vera
+   (acceptOffer). La fascia resta al club lasciato e il mister nuovo lo dice nelle due settimane dopo l'arrivo, una volta sola. */
+if (!process.env.CPM_SOLO || process.env.CPM_SOLO === '6') { const n = '6 gennaio da capitano', no = m => guasti.push(`${n}: ${m}`), W0 = 20;
+  const pg = await apri(n, base({ isCaptain: true, week: W0, presentSeason: S, mercatoSeen: S, campDone: true, jerseyNumSeason: S, presidentModalSeason: S, estateSeason955: S, seasonPledge: { season: S, tone: 'equilibrato' } }), null);
+  await pg.evaluate(() => window.__CPM_CAREER.dismiss()); await sleep(400); for (let k = 0; k < 6; k++) { await pg.evaluate(() => { window.__CPM_CAREER.dismiss(); const x = [...document.querySelectorAll('button')].find(q => /^\s*(Continua|OK|Ok|Ho capito|Chiudi|Avanti)\b/.test(q.innerText || '')); if (x) x.click(); }); await sleep(350); }
+  await pg.evaluate(() => window.__CPM_CAREER.goTab('dashboard')); await sleep(300);
+  for (let t = 0; t < 4 && await pg.evaluate(() => (window.__CPM_CAREER.snapshot().club || {}).id === 'sev'); t++) {/* come cammini-950: offerta vera, firma col tasto ACCETTA */
+    await pg.evaluate(() => { const C = window.__CPM_CAREER; const o = generateTransferOffer(C.snapshot()) || {}; const k = CLUBS.find(x => x.id === 'atm');
+      o.club = { id: k.id, n: k.n, a: k.a, p: k.p, c: k.c, c2: k.c2, nat: k.nat, lg: k.lg, isU18: false }; o.type = 'trasferimento'; o.isRenewal = false; C.setOffer(o); }); await sleep(600);
+    await pg.waitForFunction(() => { const az = document.querySelector('[data-cpm="offerta1247-azioni"]'); return !!(az && [...az.querySelectorAll('button')].some(x => /^\s*accetta/i.test(x.innerText))); }, null, { timeout: 4000 }).catch(() => {});
+    await pg.evaluate(() => { const az = document.querySelector('[data-cpm="offerta1247-azioni"]'); const x = az && [...az.querySelectorAll('button')].find(q => /^\s*accetta/i.test(q.innerText)); if (x) x.click(); else return window.__CPM_CAREER.acceptOffer(); }).then(r => process.env.CPM_DBG && console.log('accetta', r));
+    for (let i = 0; i < 40 && await pg.evaluate(() => (window.__CPM_CAREER.snapshot().club || {}).id === 'sev'); i++) await sleep(500); }
+  await sleep(1500); await pg.evaluate(() => window.__CPM_CAREER.dismiss()); await sleep(400);
+  if (process.env.CPM_DBG) console.log(await pg.evaluate(() => ({ offer: !!document.querySelector('[data-cpm="offerta1247-azioni"]'), txt: document.body.innerText.slice(0, 200), club: (window.__CPM_CAREER.snapshot().club||{}).id, to: typeof window.__CPM_CAREER.setOffer, d: [...document.querySelectorAll('[data-cpm]')].map(e=>e.dataset.cpm).filter(x=>/off/i.test(x)), log: (window.__CPM_CAREER.get().log || []).slice(0, 3) })));
+  const p = await salvato(pg), M = p.mister3816 || null;
+  esito[n] = { club: p.club && p.club.id, cap: !!p.isCaptain, mister: p.coach && p.coach.name, M };
+  if ((p.club || {}).id !== 'atm') no('trasferimento non avvenuto: ' + (p.club || {}).id);
+  else {
+    if (p.isCaptain) no('la fascia del club lasciato ti segue nel club nuovo');
+    if (!M || M.s !== S || M.w0 !== W0 || M.fascia !== 'club' || M.nome !== p.coach.name) no('nessun racconto del mister nuovo con la settimana d\'arrivo');
+    await pg.evaluate(async () => { for (let k = 0; k < 2; k++) { window.__CPM_CAREER.avanza912(); await new Promise(r => setTimeout(r, 2500)); window.__CPM_CAREER.dismiss(); await new Promise(r => setTimeout(r, 500)); } });
+    const q = await salvato(pg), righe = (q.diary || []).filter(d => /^(La fascia|Il mister)$/.test(d.headline || '') && d.season === S);
+    esito[n].w = { sett: q.week, righe: righe.length, testo: righe[0] && righe[0].body };
+    if (q.week <= W0) no('la settimana non avanza dopo la firma');
+    else if (righe.length !== 1) no(`righe del mister ${righe.length}`); else if (!/eri il capitano/.test(righe[0].body)) no('la riga non dice della fascia: ' + righe[0].body); }
+  await pg.close(); }
 await b.close(); srv.close();
 console.log(JSON.stringify(esito, null, 1)); guasti.forEach(g => console.log('  ✗ ' + g));
 if (ROSSO) { const ok = guasti.length >= 4; console.log(`[rosso] passaggi-3816: ${ok ? 'il difetto si vede (' + guasti.length + ' guasti)' : 'ROSSO KO'}`); process.exit(ok ? 0 : 1); }

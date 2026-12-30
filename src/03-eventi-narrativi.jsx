@@ -2981,7 +2981,7 @@ function sfuma3814(p){try{if(!_g3814()||!p||(p.proStatus||"u18")!=="pro"||p.reti
     return{campi:{loan:{...l,w3814:S}},txt:"🤝 "+txt,diario:{season:S,week:W,type:"story",e:"🤝",headline:"Il prestito sta finendo",body:txt,color:"#6366f1"}};}
   /* [giro 3816 · PO-4043] chi siede in panchina e chi porta la fascia: il primo giorno lo dice il mister, non un avviso di 3 secondi */
   const M=p.mister3816;
-  if(!(typeof window!=="undefined"&&window.__CPM_NO_G3816)&&M&&M.s===S&&!M.fatto&&W>=2&&W<=3&&p.club&&(p.club.n||"")===M.club){
+  if(!(typeof window!=="undefined"&&window.__CPM_NO_G3816)&&M&&M.s===S&&!M.fatto&&W>=(M.w0||1)+1&&W<=(M.w0||1)+2&&p.club&&(p.club.n||"")===M.club){
     const mi=M.nome||"Il mister",cl=artClub1426(M.club,"a");
     const txt=M.fascia==="club"?mi+" ti prende da parte: «"+cap1426(artClub1426(M.daClub,"a"))+" eri il capitano, lo so. Qui la fascia ce l'ha un altro, e per toglierla a lui devi convincere me e lo spogliatoio.»"
       :M.fascia==="mister"?mi+", il nuovo mister, ti prende da parte: «La fascia la riassegno io, dopo avervi visti giocare. Da oggi si riparte da zero, anche per te.»"
