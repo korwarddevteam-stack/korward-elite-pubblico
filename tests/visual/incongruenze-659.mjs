@@ -49,7 +49,7 @@ await page.evaluate(({ W }) => {
     { matchday: 997, week: W + 1, opponentId: 'x1', opponentName: 'Real Castellano', isHome: false, played: false, result: null, type: 'euro', competition: 'UCL', euroPhase: 'quarti', cupRoundName: 'Quarti di Finale' }];
   const euro = { active: true, competition: 'UCL', phase: 'quarti', season: p.season, groupOpponents: [], pts: 0, groupResults: [], qualified: true, champion: false, eliminated: false,
     koResults: [{ phase: 'r16', opp: 'Olympique Riviera', homeScore: 2, awayScore: 1, won: true }], koRound: 1 };
-  const mh = [1, 2, 3].map(k => ({ season: p.season, week: W - k, opponent: 'X', won: true, goals: 1, assists: 0, homeScore: 2, awayScore: 0 }));
+  const mh = [1, 2, 3].map(k => ({ season: p.season, week: W - k, opponent: 'X', won: true, goals: 1, assists: 0, rating: 7, homeScore: 2, awayScore: 0 }));/* [giro 1325] dal giro 2488 una gara senza voto non conta come giocata */
   C.patch({ standings: st, calendar: cal, euro, matchHistory: mh, popularity: 99, history: [], fanLegend: [], isCaptain: false, bankBalance: 52000, invest24: null, bondEv: null,
     seasonObjectives: [{ type: 'standing', target: 6, label: 'Finisci nei primi 6', bonus: { popularity: 5, value: 0.1 } }] });
 }, { W }); await sleep(900);

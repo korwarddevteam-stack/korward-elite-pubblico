@@ -31,7 +31,7 @@ export async function fila381(b, port, flags) { const fl612 = !!process.env.CPM_
     /* il renderer ha render come proprieta' propria: la camera dello schermo si prende da updateMatrixWorld (render la chiama a ogni disegno) — la prospettica aggiornata piu' spesso */ R.camC = new Map(); const um = T.Camera.prototype.updateMatrixWorld; T.Camera.prototype.updateMatrixWorld = function () { const o = um.apply(this, arguments); if (this.isPerspectiveCamera && R.attivo) { const k = (R.camC.get(this) || 0) + 1; R.camC.set(this, k); if (!R.cam || k > (R.camC.get(R.cam) || 0)) R.cam = this; R.camN = (R.camN || 0) + 1; } return o; };
     const up = T.AnimationMixer.prototype.update; const v = new T.Vector3(), w = new T.Vector3();
     T.AnimationMixer.prototype.update = function (dt) { const out = up.apply(this, arguments); try { if (!R.attivo) return out;
-      const root = this.getRoot(); if (!root || !root.isObject3D) return out; root.updateWorldMatrix(true, false); v.setFromMatrixPosition(root.matrixWorld);
+      const root = this.getRoot(); if (!root || !root.isObject3D) return out; { let o = root; while (o.parent) o = o.parent; if (!o.isScene) return out; }/* [giro 3887] solo corpi nella scena: il gioco misura il passo di ogni clip su una copia fuori scena (_passoNaturale7, 49 letture nell'origine), contata qui come «corpo che corre da fermo» */ root.updateWorldMatrix(true, false); v.setFromMatrixPosition(root.matrixWorld);
       let vis = true; for (let o = root; o; o = o.parent) if (!o.visible) { vis = false; break; }
       let schermo = false; if (vis && R.cam) { w.copy(v); w.y += 0.9; w.project(R.cam); schermo = w.z < 1 && Math.abs(w.x) <= 1 && Math.abs(w.y) <= 1; }
       const now = performance.now(); let c = R.c.get(this); if (!c) { c = { id: R.c.size, nome: (root.name || '') + '|' + ((root.parent && root.parent.name) || ''), n: 0, corsaFermo: 0, fermi: 0, vis: 0, schermo: 0, csVis: 0, csSchermo: 0, clips: {}, p: null, t: now, sp: 0, maxL: 0, es: [] }; R.c.set(this, c); }
@@ -39,6 +39,7 @@ export async function fila381(b, port, flags) { const fl612 = !!process.env.CPM_
       let loco = 0, nomeL = ''; for (const a of this._actions) { if (!a.isRunning()) continue; const ew = a.getEffectiveWeight(); if (ew < 0.05) continue; const nm = a.getClip().name; c.clips[nm] = (c.clips[nm] || 0) + 1; if (/jog|run|walk|strafe|sprint/i.test(nm) && ew > loco) { loco = ew; nomeL = nm; } }
       c.n++; if (vis) c.vis++; if (schermo) c.schermo++; c.maxL = Math.max(c.maxL, loco);
       const cf = c.sp < 0.3 && loco >= 0.3; if (cf) { c.st = (c.st || 0) + dts; if (c.st > (c.maxSt || 0)) { c.maxSt = c.st; c.maxStSch = schermo; } } else c.st = 0;
+      const jf = nomeL === 'jog' && loco >= 0.3; if (jf) { c.jN = (c.jN || 0) + 1; c.jV = Math.max(c.jV || 0, c.sp); c.jVm = Math.min(c.jVm == null ? 99 : c.jVm, c.sp); if (c.sp < 0.3) { c.jS = (c.jS || 0) + dts; c.jMax = Math.max(c.jMax || 0, c.jS); } else c.jS = 0; } else c.jS = 0;/* [giro 3887] la clip jog: quanto a lungo suona a corpo fermo, e a che velocita' */
       if (c.sp < 0.3) { c.fermi++; if (loco >= 0.3) { c.corsaFermo++; if (vis) c.csVis++; if (schermo) c.csSchermo++; if (c.es.length < 3) c.es.push([+v.x.toFixed(1), +v.z.toFixed(1), nomeL, +loco.toFixed(2)]); } }
     } catch (e) { R.err = String(e); } return out; };
   });
@@ -46,13 +47,13 @@ export async function fila381(b, port, flags) { const fl612 = !!process.env.CPM_
   let visto = false; const t0 = Date.now();
   while (Date.now() - t0 < SEC * 1000) { await sleep(400); const ph = await page.evaluate(() => window.__CPM_PHASE && window.__CPM_PHASE()); await page.evaluate((on) => { if (window.__CPM_F381) window.__CPM_F381.attivo = on; }, ph === 'walkout');
     if (ph !== 'walkout') { if (visto) break; continue; } visto = true; }
-  const K = await page.evaluate(() => { const R = window.__CPM_F381; return { err: R.err || null, camN: R.camN || 0, corpi: [...R.c.values()].map(c => ({ id: c.id, nome: c.nome, n: c.n, vis: c.vis, schermo: c.schermo, fermi: c.fermi, corsaFermo: c.corsaFermo, csVis: c.csVis, csSchermo: c.csSchermo, maxL: +c.maxL.toFixed(2), maxSt: +(c.maxSt || 0).toFixed(2), maxStSch: !!c.maxStSch, es: c.es, clips: Object.keys(c.clips).slice(0, 8).join(',') })) }; });
+  const K = await page.evaluate(() => { const R = window.__CPM_F381; return { err: R.err || null, camN: R.camN || 0, corpi: [...R.c.values()].map(c => ({ id: c.id, nome: c.nome, n: c.n, vis: c.vis, schermo: c.schermo, fermi: c.fermi, corsaFermo: c.corsaFermo, csVis: c.csVis, csSchermo: c.csSchermo, maxL: +c.maxL.toFixed(2), maxSt: +(c.maxSt || 0).toFixed(2), maxStSch: !!c.maxStSch, jN: c.jN || 0, jV: +(c.jV || 0).toFixed(2), jVm: +(c.jVm || 0).toFixed(2), jMax: +(c.jMax || 0).toFixed(2), es: c.es, clips: Object.keys(c.clips).slice(0, 8).join(',') })) }; });
   await ctx.close(); return { visto, errori, ...K };
 }
 if (import.meta.url === `file://${process.argv[1]}`) {
   const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
   const K = await fila381(b, port, FLAG);
   console.log(`disegni a schermo ${K.camN} · walkout visto ${K.visto} · corpi animati ${K.corpi.length} · errori ${K.errori.length} ${K.err || ''}`);
-  for (const c of K.corpi) if (c.n > 0) console.log(`#${c.id} ${c.nome.padEnd(28)} n ${c.n} vis ${c.vis} schermo ${c.schermo} fermi ${c.fermi} CORSA-DA-FERMO ${c.corsaFermo} (vis ${c.csVis} schermo ${c.csSchermo}) maxLoco ${c.maxL} striscia ${c.maxSt}s${c.maxStSch ? ' A SCHERMO' : ''} ${JSON.stringify(c.es)} [${c.clips}]`);
+  for (const c of K.corpi) if (c.n > 0) console.log(`#${c.id} ${c.nome.padEnd(28)} n ${c.n} vis ${c.vis} schermo ${c.schermo} fermi ${c.fermi} CORSA-DA-FERMO ${c.corsaFermo} (vis ${c.csVis} schermo ${c.csSchermo}) maxLoco ${c.maxL} striscia ${c.maxSt}s${c.maxStSch ? ' A SCHERMO' : ''} ${JSON.stringify(c.es)} [${c.clips}] jog ${c.jN} fr · vel ${c.jVm}-${c.jV} · da fermo ${c.jMax}s`);
   await Promise.race([b.close(), new Promise(r => setTimeout(r, 5000))]); srv.close(); setTimeout(() => process.exit(0), 200);
 }

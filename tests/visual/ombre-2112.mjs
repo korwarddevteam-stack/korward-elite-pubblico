@@ -23,7 +23,7 @@ async function misura(tod) {
   await page.evaluate(() => window.__CPM_FORCE_SIT(13, true));
   await page.waitForFunction(() => window.__CPM_PHASE && window.__CPM_PHASE() === 'hl_choose', null, { timeout: 40000 }).catch(() => {});
   await sleep(6000);
-  const r = await page.evaluate(() => {
+  const una = () => page.evaluate(() => {
     const T = window.THREE, s = window.__S, rr = window.__R; const f = window.__CPM_FOOT77 && window.__CPM_FOOT77(); if (!f) return { errore: 'eroe' };
     const omb = []; s.traverse(o => { if (o.name === 'ombre2112') omb.push(o); });
     /* centro: l'ombra di contatto piu' vicina all'eroe (proc), cioe' il punto fra i suoi piedi; senza ombre, il punto dell'eroe */
@@ -46,6 +46,9 @@ async function misura(tod) {
     let bracci = 0; for (let i = 0; i < NS; i++) if (set[i] >= 0.025 && !(set[(i + NS - 1) % NS] >= 0.025)) bracci++;
     return { ist, test, centro: [+cx.toFixed(2), +cz.toFixed(2)], vicino: +(sV / Math.max(1, nV)).toFixed(3), bracci, max: +Math.max(...set).toFixed(3) };
   });
+  /* [giro 3858 · PO-4085] cinque letture a 0,7 s: la chiazza sta fra i piedi e si muove col respiro (0,079-0,107 di giorno). Si tiene quella mediana per scurimento */
+  const L = []; for (let i = 0; i < 5; i++) { L.push(await una()); await sleep(700); }
+  const b0 = L.filter(q => !q.errore).sort((p, q) => p.vicino - q.vicino); const r = b0.length ? b0[b0.length >> 1] : L[0]; if (b0.length) console.log(`  ${tod}: scurimento nelle letture ${b0.map(q => q.vicino).join(' · ')}`);
   await page.close(); return r;
 }
 try {

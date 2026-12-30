@@ -44,6 +44,8 @@ async function braccio(nome, tipo, flag) {
     return { id: c.id, si: g({ goals: 1, assists: 1, rating: 7.2 }), no: g({ goals: 0, assists: 0, rating: 6.0 }), coppa: esito965(p, { context: 'cup', goals: 1, assists: 1, rating: 7.2 }) }; }));/* le cinque regole del compito, sulla funzione del gioco */
   R.pageerror = pe; await ctx.close(); return R; }
 const V1 = await braccio('verde-ok', 'ok'), V2 = await braccio('verde-ko', 'ko'), V3 = await braccio('verde-panca', 'panca'), R1 = await braccio('rosso965', 'ok', '__CPM_NO_G965');
+/* [giro 1325] la fiducia di fine partita ha anche la sua regola generale (voto 5,9 → −0,3; gara senza minuti → −1,2, misurato col compito spento): il compito si giudica sulla DIFFERENZA col braccio rosso dello stesso risultato */
+const RK = await braccio('rosso-ko', 'ko', '__CPM_NO_G965'), RP = await braccio('rosso-panca', 'panca', '__CPM_NO_G965'); const uguale = (a, b) => a != null && b != null && Math.abs(a - b) < 1e-6;
 await b.close(); srv.close();
 for (const x of [V1, V2, V3, R1]) console.log(x.nome + ' ' + JSON.stringify(x));
 const es = []; let ok = true; const s = (p, t) => { es.push(`${p ? '✅' : '❌'} ${t}`); ok = ok && p; };
@@ -53,10 +55,10 @@ for (const x of [V1, V2, V3, R1]) s(!!(x.c0 && x.c0.id && x.c0.ver), `${x.nome}:
 { const e = ves(V1); s(e && e.ok === true && d(V1) === 4 && V1.s1.diario - V1.s0.diario === 1 && V1.s1.log965.length === 1 && /rispettato/.test(V1.s1.log965[0]) && V1.avvisi.length === 1 && /rispettato/.test(V1.avvisi[0]),
     `verde-ok: esito ${JSON.stringify(e)} · fiducia ${V1.s0 && V1.s0.fiducia}→${V1.s1 && V1.s1.fiducia} (${d(V1)}) · diario +${V1.s1 && V1.s0 && V1.s1.diario - V1.s0.diario} · registro «${V1.s1 && V1.s1.log965}» · avvisi ${V1.avvisi.length}`);
   s(d(V1, 's1', 's2') === 0 && V1.s2.diario === V1.s1.diario, `verde-ok: la stessa fine ripassata non conta due volte (fiducia ${d(V1, 's1', 's2')}, diario ${V1.s1 && V1.s1.diario}→${V1.s2 && V1.s2.diario})`); }
-{ const e = ves(V2); s(e && e.ok === false && d(V2) === -1 && V2.s1.diario - V2.s0.diario === 1 && V2.avvisi.length === 1 && /mancato/.test(V2.avvisi[0]),
-    `verde-ko: esito ${JSON.stringify(e)} · fiducia ${d(V2)} · avviso «${V2.avvisi[0] || '-'}»`); }
-{ const e = ves(V3); s(e && e.ok === null && d(V3) === 0 && V3.avvisi.length === 1 && /non giudicato/.test(V3.avvisi[0]),
-    `verde-panca: esito ${JSON.stringify(e)} · fiducia ${d(V3)} · avviso «${V3.avvisi[0] || '-'}»`); }
+{ const e = ves(V2); s(e && e.ok === false && uguale(d(V2) - d(RK), -1) && V2.s1.diario - V2.s0.diario === 1 && V2.avvisi.length === 1 && /mancato/.test(V2.avvisi[0]),
+    `verde-ko: esito ${JSON.stringify(e)} · fiducia ${d(V2)} (base senza compito ${d(RK)}) · avviso «${V2.avvisi[0] || '-'}»`); }
+{ const e = ves(V3); s(e && e.ok === null && uguale(d(V3) - d(RP), 0) && V3.avvisi.length === 1 && /non giudicato/.test(V3.avvisi[0]),
+    `verde-panca: esito ${JSON.stringify(e)} · fiducia ${d(V3)} (base senza compito ${d(RP)}) · avviso «${V3.avvisi[0] || '-'}»`); }
 { s(!ves(R1) && d(R1) === 0 && R1.s1 && R1.s0 && R1.s1.diario === R1.s0.diario && R1.avvisi.length === 0,
     `rosso __CPM_NO_G965: esito ${JSON.stringify(ves(R1))} · fiducia ${d(R1)} · avvisi ${R1.avvisi.length} (atteso: nessun effetto)`); }
 s(Array.isArray(V1.tab) && V1.tab.length === 5 && V1.tab.every(t => t.si === true && t.no === false && t.coppa === null), `regole dei cinque compiti (gol, assist, decisivo, solido, leader): ${JSON.stringify(V1.tab)} · in coppa nessuna verifica`);
