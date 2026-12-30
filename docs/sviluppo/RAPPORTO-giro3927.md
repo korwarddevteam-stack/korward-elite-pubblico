@@ -47,3 +47,12 @@ Pacchetto git `giri/dettagli-scene/da-riprendere/gruppi-2-3.bundle` nei file di 
 
 ### Scene ancora da curare
 Autografi, bordo campo, ristorante e case, spot, infermeria e fisioterapia, convocazione nel salotto, addio e ritorno, estate, presentazione, gala, Natale e conforto. Montagna, lungomare, addio e ritiro vanno prima concordati col lavoro «Rendere naturali ritiro e passeggiata». Cena, formazioni prepartita, scambio maglia e ritiro estivo hanno gia' il loro lavoro.
+
+## Secondo gruppo: giri 3931-3934 (PO-4158-4161)
+
+- 3931 notte della finale, 3932 ultima notte di mercato: tende coi lacci, boiserie, quadri, luci da lettura, scarpe, scatole, contratto sul tavolino; nella notte di mercato l'eroe sta chinato e parla con le mani.
+- 3933 sala stampa: due telecamere vere (corpo, obiettivo, paraluce, monitorino, testa fluida, treppiede a due sezioni), bandiere del club, piante, caraffa, cuffie, fogli e cartelle, gradino della pedana. L'eroe muove la bocca e apre una mano, poi l'altra, sopra il tavolo.
+- 3934 zona mista: la stessa telecamera, porta degli spogliatoi, foto, bacheca, estintore, panca coi borsoni, tavolino dell'acqua, cartello appeso; sul campo comunale panchina di legno, borsone, borracce, cassetta. Chi chiede muove la bocca, l'eroe risponde con le mani.
+- Rossi: __CPM_NO_G3927 spegne tutto; __CPM_NO_G3933 e __CPM_NO_G3934 le due interviste.
+- Guardiano dettagli-3931: 8 scene su 8, braccio rosso 4 su 4. Costo: sala stampa livello 1 da 59 a 62 chiamate, zona mista livello 1 da 44 a 48 (36.750 -> 58.746 triangoli).
+- Sonda foto-interviste.mjs: foto ferme e filmato con l'orologio a mano (CPM_FILM). Tempi e memoria sul telefono non misurati.
