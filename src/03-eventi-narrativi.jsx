@@ -2767,7 +2767,7 @@ function sogliaRifiuto1008(p){return rapporto1008(p)<=-50?48:40;}
 function rigaRinnovo1008(p){const v=rapporto1008(p),pc=Math.round(8*v/100);if(!pc)return null;
   return pc>0?`🏛️ Il presidente ti stima (rapporto +${v}): offerta di partenza +${pc}%.`:`🏛️ Col presidente i rapporti sono tesi (rapporto ${v}): offerta di partenza ${pc}%.`;}
 /* cessione: probabilita' che la richiesta sia accolta; cessione nella notte del mercato (su 100) */
-function richiesta1008(p,base){return clamp(base+0.15*rapporto1008(p)/100,0.1,0.9);}
+function richiesta1008(p,base){return clamp(base+0.15*rapporto1008(p)/100+((typeof _g3814==="function"&&_g3814()&&p&&p.transferRequest&&p.transferRequest.rientro3814)?0.35:0)/* [giro 3814] chi torna da un prestito e chiede di andarsene al presidente viene ascoltato di piu' */,0.1,0.9);}
 function notte1008(p){return Math.round(50-20*rapporto1008(p)/100);}
 function perche1008(p){const v=rapporto1008(p);return v>=30?" Il presidente ti stima e ti ha ascoltato.":v<=-30?" Col presidente i rapporti sono tesi.":"";}
 /* promesse: il presidente promette solo se i rapporti non sono tesi */
@@ -2873,7 +2873,12 @@ function colloquio3087(p){const S=p.season||1,u18=(p.proStatus||"u18")!=="pro",n
   const _ls3095=p.lastLeagueShift,_ls=!(typeof window!=="undefined"&&window.__CPM_NO_G3095)&&_ls3095&&_ls3095.season===S-1&&(p.leagueArchive||[]).some(x=>x&&x.season===S-1&&x.playerClubId===cid1008(p))?_ls3095:null;
   /* [giro 3095 · PO-3322] un mese dopo la retrocessione il presidente apriva con «Semplice: lavora, segna, vinci»: retrocessione e promozione le nomina lui per primo */
   const frase=_ls&&_ls.playerRelegated?"Siamo retrocessi, e non l'ho ancora mandata giù. Quest'anno si risale.":_ls&&_ls.playerPromoted?"Siamo saliti, ed è stata una festa. Adesso viene il difficile: restarci.":_coppa3095(p)?"L'anno scorso abbiamo alzato un trofeo insieme. Adesso tutti vorranno batterci.":String(getPresidentOpeningQuote(p)||"").replace(/^[«"]|[»"]$/g,"");let A;
-  if(mem&&mem.via)A={q:mem.txt,r:[
+  const R14=rientro3814(p);/* [giro 3814] il rientro dal prestito lo nomina lui, coi fatti veri, e da qui puoi chiedere di andartene */
+  if(R14)A={q:"Bentornato. "+cosaFatto3814(R14)+": me l'hanno raccontato. Adesso però sei di nuovo nostro. Che intenzioni hai?",r:[
+      {id:"posto",t:"Voglio giocarmi il posto qui",re:"Il mister ti aspetta. Convincilo.",fx:{fid:2}},
+      {id:"cresciuto",t:"Torno più forte di come sono partito",re:"È per questo che ti abbiamo mandato là.",fx:{morale:3}},
+      {id:"via",t:"Voglio andare via",re:"Nessuno resta qui contro voglia. Sento "+artClub1426(R14.da.n,"")+" se ti riprende; ma finché nessuno paga, la maglia è questa. La richiesta la faccio partire io.",fx:{rap:-3,fid:-5}}]};
+  else if(mem&&mem.via)A={q:mem.txt,r:[
       {id:"cresciuto",t:"Torno più forte di come sono partito",re:"È per questo che ti abbiamo lasciato andare.",fx:{morale:3}},
       {id:"vale",t:"La parola che le ho dato vale ancora",re:"Allora ripartiamo da lì.",fx:{rap:2}},
       {id:"posto",t:"Adesso voglio giocarmi il posto qui",re:"Il mister ti aspetta. Convincilo.",fx:{fid:2}}]};
@@ -2903,11 +2908,17 @@ function colloquio3087(p){const S=p.season||1,u18=(p.proStatus||"u18")!=="pro",n
   const am=typeof ambizione337==="function"?ambizione337(p,(p.standings||[]).length):{usato:"",t:12},so=(p.seasonObjectives||[]).find(o=>o&&o.type==="standing"&&o.target);
   const vuole=u18?"Qui conta crescere, ma io le partite le voglio vincere.":am.usato==="titolo"?"Quest'anno voglio vincere il campionato.":am.usato==="europa"?(am.seconda?"Quest'anno voglio salire di categoria.":"Quest'anno voglio l'Europa."):am.usato==="meta"?"Voglio una stagione tranquilla, senza guardarci alle spalle.":am.usato==="salvezza"?"Quest'anno dobbiamo salvarci, e prima possibile.":"Voglio chiudere nei primi "+am.t+".";
   return{mem,t:so?so.target:am.t,scambi:[{k:"a",...A},
-    {k:"b",ob:true,q:vuole+" Da te mi aspetto questo: ci stai?",r:[
+    {k:"b",ob:true,q:vuole+" Da te mi aspetto questo: ci stai?",...(R14?{qVia:"Se arriva l'offerta giusta ti lascio andare. Fino ad allora però sei un giocatore nostro, e "+vuole.charAt(0).toLowerCase()+vuole.slice(1)+" Come ti comporti?",rVia:[
+      {id:"pro3814",t:"Da professionista, fino all'ultimo giorno",re:"È l'unica risposta che volevo sentire. Se poi resti, conterà.",fx:{rap:3}},
+      {id:"campo3814",t:"Lo dimostro in campo: così valgo di più",re:"Ragioni da mercante. Ma se segni, va bene a tutti e due.",fx:{morale:2}},
+      {id:"testa3814",t:"Ho la testa altrove, non le prometto niente",re:"Allora il mister deciderà di conseguenza.",fx:{rap:-2,fid:-3}}]}:{}),/* [giro 3814] dopo «Voglio andare via» il resto del colloquio non fa finta che tu resti */r:[
       {id:"parola",t:"Ci sto. Ha la mia parola",re:"Mi basta. L'anno prossimo, qui, ne riparliamo.",fx:{rap:3}},
       {id:"piu",t:"Posso fare anche di più",re:"Me lo segno. Se non arriva, te lo ricorderò io.",fx:{rap:5}},
       {id:"pazienza",t:"È tanto: le chiedo pazienza",re:"La pazienza costa cara. Ma almeno me lo dici in faccia.",fx:{rap:-2,morale:3}}]},
-    {k:"c",q:"E tu? Che cosa chiedi a me?",r:[
+    {k:"c",q:"E tu? Che cosa chiedi a me?",...(R14?{rVia:[
+      {id:"traverso3814",t:"Di non mettersi di traverso con le offerte",re:"Non chiederò cifre assurde. Ma nemmeno ti regalo.",fx:{rap:1}},
+      {id:"chiaro3814",t:"Di dirmi la verità, se nessuno mi vuole",re:"Te la dirò in faccia. E tu dimmelo, se cambi idea.",fx:{morale:2}},
+      {id:"niente3814",t:"Niente. Parlerò sul campo",re:"Allora parlaci bene, finché ci sei.",fx:{rap:2}}]}:{}),r:[
       {id:"difesa",t:"Che mi difenda, quando andrà male",re:"Fuori da questa stanza sei uno dei miei. Sempre.",fx:{morale:3}},
       {id:"mister",t:"Una buona parola col mister",re:"Una sola, però. Il resto digliela coi piedi.",fx:{fid:2}},
       {id:"niente",t:"Niente. Parlerò sul campo",re:"Mi piaci. Allora ci vediamo in tribuna.",fx:{rap:2}}]}]};}
@@ -2918,14 +2929,60 @@ function effetti3087(p,fx){const f={...(fx||{})},pro=(p.proStatus||"u18")==="pro
     if(!ok){f.morale=(f.morale||0)+f.fid;delete f.fid;}}
   Object.keys(f).forEach(k=>{if(!f[k])delete f[k];});return f;}
 const testo3087=f=>Object.keys(NOMI3087).filter(k=>f&&f[k]).map(k=>NOMI3087[k]+" "+(f[k]>0?"+":"−")+Math.abs(f[k])).join(" · ");
+/* [giro 3814] lo scambio come lo vedi: dopo «Voglio andare via» (risposta a) domanda e risposte del ramo di chi se ne vuole andare */
+function scambio3814(x,ids){return x&&(ids||{}).a==="via"?{...x,q:x.qVia||x.q,r:x.rVia||x.r}:x;}
 /* il colloquio e' finito: p -> p con gli effetti sommati, il ricordo per l'anno dopo e una riga nel diario. ids = {a,b,c} */
 function chiudi3087(p,ids){const S=p.season||1,C=colloquio3087(p),som={};const add=f=>Object.keys(f).forEach(k=>{som[k]=(som[k]||0)+f[k];});
-  if(C.mem&&C.mem.d)add(effetti3087(p,{rap:C.mem.d}));const sc=C.scambi.map(x=>x.r.find(r=>r.id===(ids||{})[x.k])).filter(Boolean);sc.forEach(r=>add(effetti3087(p,r.fx)));
+  if(C.mem&&C.mem.d)add(effetti3087(p,{rap:C.mem.d}));const sc=C.scambi.map(x=>scambio3814(x,ids).r.find(r=>r.id===(ids||{})[x.k])).filter(Boolean);sc.forEach(r=>add(effetti3087(p,r.fx)));
   const q={...p,presidentModalSeason:S,pres3087:{s:S,cid:cid1008(p),imp:(ids||{}).b||null,t:C.t,q:(ids||{}).c||null}};
   if(som.morale)q.morale=clamp((p.morale==null?70:p.morale)+som.morale,0,100);if(som.fid)q.coachTrust=clamp((p.coachTrust==null?60:p.coachTrust)+som.fid,0,100);if(som.intesa)q.teamChemistry=clamp((p.teamChemistry==null?50:p.teamChemistry)+som.intesa,0,100);
   if(som.rap){const v=tocca1008(p,som.rap);if(v)q.pres870=v;}
-  if(sc[1])q.diary=capDiary([...(p.diary||[]),{season:S,week:p.week||1,type:"story",e:"🏛️",headline:"A colloquio col presidente",body:"«"+C.scambi[1].q+"» Gli ho risposto: «"+sc[1].t+"».",color:TH.goldText}]);
+  const R14=rientro3814(p);if(R14&&(ids||{}).a==="via"){/* [giro 3814] la risposta apre la richiesta di cessione, verso il club del prestito */
+    q.transferRequest={season:S,week:p.week||1,status:"pending",pref:R14.da.id?{mode:"club",clubId:R14.da.id,forza:true}:null,club:(p.club&&p.club.id)||"",rientro3814:true};
+}
+  if(sc[1])q.diary=capDiary([...(p.diary||[]),{season:S,week:p.week||1,type:"story",e:"🏛️",headline:"A colloquio col presidente",body:"«"+scambio3814(C.scambi[1],ids).q+"» Gli ho risposto: «"+sc[1].t+"».",color:TH.goldText}]);
   return q;}
+/* [giro 3814 · PO-4041 · Antonio 30/12 03:11 «Manca filo logico tra una stagione ed un'altra, sono tornato alla vecchia squadra perché è finito il
+   prestito, ho vinto il campionato e coppa con la precedente ma nulla mi ritrovo all'Atletico senza spiegazione. Vorrei andare via» · 03:12 «Le
+   stagioni vanno sfumate, come un deejay che mixa canzoni» · 03:13 «Diamo anima a questo gioco»]
+   IL PRESTITO NON FINISCE A STACCO. Prima il rientro era un avviso di 3 secondi e una riga di diario; il titolo vinto col club del prestito
+   non tornava piu' fuori e per andarsene bisognava trovare da soli «Richiedi cessione». Ora, solo coi fatti veri della carriera:
+   · ultime settimane in prestito (34-38): il club del prestito ti dice come finira' (secco, opzione o obbligo, con le presenze vere);
+   · estate: una riga col saluto del vecchio club e chi ti aspetta;
+   · colloquio d'inizio stagione: il presidente del club madre ricorda cosa hai fatto la' e puoi rispondere «Voglio andare via», che apre
+     la richiesta di cessione verso il club del prestito (piu' facile da accettare di una richiesta qualunque: +0,35);
+   · prime giornate (2-4): un compagno ricorda il titolo, o le presenze se non hai vinto niente.
+   Nessuna schermata nuova. Salvato solo: p.rientro3814={s,da,casa,tit,pres,tipo,w} e p.loan.w3814 (facoltativi). Rosso __CPM_NO_G3814. */
+function _g3814(){return !(typeof window!=="undefined"&&window.__CPM_NO_G3814);}
+function _tit3814(t){if(!t||t.isNational||t.type==="int")return null;return t.type==="cup"?"la Coppa Nazionale":t.type==="euro"?((typeof nomeEC1665==="function"&&nomeEC1665(t.league))||"la coppa europea"):"il campionato";}
+function _elenco3814(a){return a.length<=1?(a[0]||""):a.slice(0,-1).join(", ")+" e "+a[a.length-1];}
+/* i fatti del prestito che si chiude: p = stato PRIMA del cambio di stagione */
+function fatti3814(p,newSeason,pres){try{if(!_g3814())return null;const l=p&&p.loan,da=p&&p.club,casa=l&&l.parentClub;if(!da||!casa)return null;
+  const S=p.season||1,dn=da.n||da.name,tit=[];(p.trophies||[]).forEach(t=>{if(t&&t.season===S&&(t.club===dn)){const x=_tit3814(t);if(x&&tit.indexOf(x)<0)tit.push(x);}});
+  return{s:newSeason,da:{n:dn,id:da.id||null},casa:{n:casa.n||casa.name,id:casa.id||null},tit,pres:Math.max(0,pres|0),tipo:l.type||"prestito",w:{}};}catch(_e){return null;}}
+/* il rientro di QUESTA stagione, nel club madre (null altrimenti) */
+function rientro3814(p){if(!_g3814()||!p)return null;const R=p.rientro3814,c=p.club;if(!R||R.s!==(p.season||1)||!c||!R.casa)return null;
+  if(R.casa.id?R.casa.id!==c.id:R.casa.n!==(c.n||c.name))return null;return R;}
+/* la frase che dice cosa hai fatto la' */
+function cosaFatto3814(R){const qui=cap1426(artClub1426(R.da.n,"a"));return R.tit.length?qui+" hai vinto "+_elenco3814(R.tit):R.pres>0?qui+" hai giocato "+R.pres+(R.pres===1?" partita":" partite"):qui+" hai fatto la tua stagione";}
+/* una riga per settimana, solo quando serve (chiamata all'arrivo di ogni settimana, qualunque percorso): {campi,txt,diario} o null */
+function sfuma3814(p){try{if(!_g3814()||!p||(p.proStatus||"u18")!=="pro"||p.retired)return null;const S=p.season||1,W=p.week||1;
+  const l=p.loan;
+  if(l&&l.parentClub&&p.club&&(l.untilSeason||0)===S+1&&W>=34&&W<=38&&l.w3814!==S){
+    const qui=p.club.n||"il club",casa=l.parentClub.n||"il club madre",pr=Math.max(0,(p.matches||0)-(l.matches1963!=null?l.matches1963:0)),t=l.type||"prestito";
+    const txt=t==="prestito con opzione"?"Il direttore "+artClub1426(qui,"di")+" ti ferma in corridoio: «A fine stagione decidiamo sul riscatto. Contano le presenze, ne hai "+pr+" e ne servono 8, e conta cosa pensa di te il mister.»"
+      :t==="prestito con obbligo"?"Il direttore "+artClub1426(qui,"di")+" ti ferma in corridoio: «L'obbligo di riscatto scatta con "+(l.minMatches||10)+" presenze. Ne hai "+pr+": il resto lo decidi tu in campo.»"
+      :"Il direttore "+artClub1426(qui,"di")+" ti ferma in corridoio: «Ti terremmo volentieri, ma il prestito finisce con la stagione. "+cap1426(artClub1426(casa,""))+" ci ha già detto che ti rivuole.»";
+    return{campi:{loan:{...l,w3814:S}},txt:"🤝 "+txt,diario:{season:S,week:W,type:"story",e:"🤝",headline:"Il prestito sta finendo",body:txt,color:"#6366f1"}};}
+  const R=rientro3814(p);
+  if(R&&!(R.w&&R.w.c)&&W>=2&&W<=4){
+    const tm=(p.teammates||[]).filter(m=>m&&m.name).sort((a,b)=>(b.bond||0)-(a.bond||0)||String(a.name).localeCompare(String(b.name)))[0],chi=tm?tm.name:"Un compagno";
+    const txt=R.tit.length?chi+" ti aspetta all'uscita dello spogliatoio: «"+cap1426(artClub1426(R.da.n,"a"))+" avete vinto "+_elenco3814(R.tit)+". Qui lo sanno tutti: adesso fallo anche con noi.»"
+      :chi+" ti aspetta all'uscita dello spogliatoio: «"+(R.pres>0?R.pres+(R.pres===1?" partita ":" partite ")+artClub1426(R.da.n,"a")+". Si vede che ti hanno fatto giocare":"Bentornato")+". Adesso il posto te lo devi prendere qui.»";
+    return{campi:{rientro3814:{...R,w:{...(R.w||{}),c:1}}},txt:"💬 "+txt,diario:{season:S,week:W,type:"story",e:"💬",headline:"Di nuovo "+artClub1426(R.casa.n,"a"),body:txt,color:"#6366f1"}};}
+  return null;}catch(_e){return null;}}
+/* la riga dell'estate: chi ti ha salutato e chi ti aspetta */
+function estate3814(p){const R=rientro3814(p);if(!R)return null;return cap1426(artClub1426(R.da.n,""))+" ti ha salutato"+(R.tit.length?" dopo "+_elenco3814(R.tit):"")+". A luglio ti aspetta "+artClub1426(R.casa.n,"")+".";}
 function getPresidentOpeningQuote(player){
   const s=player.season||1;
   const ct=player.coachTrust||50;
