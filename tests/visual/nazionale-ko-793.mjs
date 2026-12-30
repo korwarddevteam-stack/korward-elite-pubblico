@@ -50,7 +50,9 @@ async function braccio(tipo) {
   for (let i = 0; i < 20 && !(await page.getByText(/simula/i).count()); i++) await sleep(300);
   R.simula = await page.getByText(/simula/i).count();
   await page.evaluate(() => window.__CPM_AUTOPLAY(true, { seed: 7930, policy: 'seeded', tickMs: 150 }));
-  let ph = null, min = 0; for (let i = 0; i < 330; i++) { await sleep(1000); ph = await page.evaluate(() => (window.__CPM_PHASE && window.__CPM_PHASE()) || null); min = await page.evaluate(() => (window.__CPM_CLOCK && window.__CPM_CLOCK()) | 0); if (ph === 'ended') break; if (i % 20 === 0) console.error(tipo, 'fase', ph, 'min', min); }
+  /* [giro 3797] la serie dei rigori si guarda per 8 s e poi si salta col suo tasto, come fa il giocatore; anche la premiazione. Prima si aspettava tutto: su GitHub la finale
+     arrivava ai 330 s ancora in premiazione (rossa due volte su due, col gioco giusto) */
+  let ph = null, min = 0, soDa = 0; for (let i = 0; i < 450; i++) { if (ph === 'shootout' || ph === 'ceremony') { if (!soDa) soDa = Date.now(); if (Date.now() - soDa > 8000) { const b = page.getByRole('button', { name: /salta|continua|avanti/i }).last(); try { if (await b.isVisible()) { R.saltati = (R.saltati || 0) + 1; await b.click({ timeout: 1500 }); } } catch (e) {} } } await sleep(1000); ph = await page.evaluate(() => (window.__CPM_PHASE && window.__CPM_PHASE()) || null); min = await page.evaluate(() => (window.__CPM_CLOCK && window.__CPM_CLOCK()) | 0); if (ph === 'ended') break; if (i % 20 === 0) console.error(tipo, 'fase', ph, 'min', min); }
   R.fischio = { ph, min }; R.tab = await page.evaluate(() => window.__CPM_SCORE && window.__CPM_SCORE()); await page.evaluate(() => window.__CPM_AUTOPLAY(false));
   for (let i = 0; i < 14; i++) { const s = await page.evaluate(() => window.__CPM_CAREER.screen()); if (s !== 'match') break;
     const b = page.getByRole('button', { name: /avanti|continua|chiudi|torna|fine|salta/i }).last(); try { await b.click({ timeout: 3000 }); } catch (e) {} await sleep(900); }
