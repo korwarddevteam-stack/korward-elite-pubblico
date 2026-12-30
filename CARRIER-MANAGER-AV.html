@@ -113868,8 +113868,13 @@ const getThisWeekMatchday=()=>{
       // [5.89.0 STADI S3] EVOLUZIONE VISIBILE: la promozione amplia lo stadio (config derivato) → il diario lo racconta
       const stadiumEvoLog=((_no2564()||no2567())/* [giro 2567] prometteva posti che lo stadio poi non aveva: ora lo dice consolida2564, e solo se cambia */&&playerClubPromoted&&typeof stadiumConfigFor==="function")?(function(){try{const _c=stadiumConfigFor(p.club,{promoted:true});return `🏟️ Il club amplia lo stadio: nuova capienza ~${Math.round(_c.capacity/1000)}.000 posti!`;}catch(_e){return null;}})():null;
       const gbLog=isGB?`🏆 Miglior Giovane d'Europa Stagione ${p.season||1}! Riconoscimento continentale.`:null;
-      const newTeammates=portaLegame(p.teammates,generateTeammates({...p,season:newSeason}),1);/* [legame compagni di lunga data] il legame sopravvive al rollover (+7 a stagione insieme) */
-      const _p437=(typeof applicaPartenze437==="function")?applicaPartenze437(p,newSeason,newTeammates):{teammates:newTeammates};/* [PO-437] chi dei tre lascia il club: si ritira o e' ceduto, e saluta */
+      /* [bug carriera 30/12 · career-matrix save-restore S4 W1] al cambio di club nel passaggio di stagione (rientro dal prestito) i tre dello
+         spogliatoio restavano quelli del club di PRESTITO: il ricaricamento li riallineava alla rosa del club madre (3 nomi su 3 diversi fra
+         memoria e salvataggio, seme 32). Ora si pescano dal club della stagione nuova, senza legame ne' saluti del club lasciato.
+         Rosso window.__CPM_NO_GTMRIE = comportamento di prima. Guardiano npm run compagni-rientro-3012. */
+      const _tmRie3012=_cambioClub3816&&!(typeof window!=='undefined'&&window.__CPM_NO_GTMRIE);
+      const newTeammates=_tmRie3012?generateTeammates({...p,club:nextClub84,season:newSeason}):portaLegame(p.teammates,generateTeammates({...p,season:newSeason}),1);/* [legame compagni di lunga data] il legame sopravvive al rollover (+7 a stagione insieme) */
+      const _p437=_tmRie3012?{teammates:newTeammates}:(typeof applicaPartenze437==="function")?applicaPartenze437(p,newSeason,newTeammates):{teammates:newTeammates};/* [PO-437] chi dei tre lascia il club: si ritira o e' ceduto, e saluta */
       const newJournalists=generateJournalists();
       // Sprint 25B: fanLegend — increment seasons for current club
       let updFanLegend=[...(p.fanLegend||[])];
