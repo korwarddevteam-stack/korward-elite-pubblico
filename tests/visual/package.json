@@ -476,6 +476,7 @@
     "presa-1022": "node presa-1022.mjs",
     "testa-1022": "node testa-1022.mjs",
     "piedi-1022": "node piedi-1022.mjs",
+    "gira-passi-3763": "node gira-passi-3763.mjs",
     "consegna-1022": "node consegna-1022.mjs",
     "guanti-1022": "node guanti-1022.mjs",
     "fallo-1022": "node fallo-1022.mjs",
