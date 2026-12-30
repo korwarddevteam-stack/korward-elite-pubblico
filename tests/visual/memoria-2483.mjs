@@ -8,13 +8,17 @@
        veri, senza ?cpmtest, a 2x; nella Home dopo ogni partita nessuna scena viva e heap sotto CPM_MB2483 MB (predefinito 260).
    Rosso: CPM_ROSSO=1 accende window.__CPM_NO_G2482 (testimoni non spogliati, ascoltatori non staccati): il guardiano deve cadere.
          CPM_ROSSO=3463 (parte B) accende window.__CPM_NO_G3463: il modello condiviso tiene la scena della partita.
-   CPM_PARTE2483=A|B per una parte sola. */
+   CPM_PARTE2483=A|B per una parte sola.
+   [giro 3796] CPM_STAGIONE2483=1 (parte B, sonda): si gioca senza mai ricaricare finche' non cambia la stagione (tetto CPM_PASSI2483 passi), si
+   stampano anche nodi, ascoltatori e memoria del processo; CPM_SOLO2483=1 partite a soli salienti. */
+const STAG3796 = !!process.env.CPM_STAGIONE2483;
 import fs from 'fs';
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
 const ROSSO = process.env.CPM_ROSSO === '3463' ? 3463 : process.env.CPM_ROSSO === '1', PARTE = process.env.CPM_PARTE2483 || 'AB';
-const ATT = +(process.env.CPM_ATTESA2483 || 20000), KMAX = +(process.env.CPM_CHIAVI2483 || 2), NM = +(process.env.CPM_PARTITE2483 || 2), MB = +(process.env.CPM_MB2483 || 260);
+const ATT = +(process.env.CPM_ATTESA2483 || 20000), KMAX = +(process.env.CPM_CHIAVI2483 || 2), NM = +(process.env.CPM_PARTITE2483 || (process.env.CPM_STAGIONE2483 ? 60 : 2)), MB = +(process.env.CPM_MB2483 || 260);
 const guai = []; const ok = (c, t) => { console.log((c ? '  ok   ' : '  ROSSO ') + t); if (!c) guai.push(t); };
-const SAVE = fs.readFileSync(new URL('./fixtures/carriera-2483.json', import.meta.url), 'utf8');
+let SAVE = fs.readFileSync(new URL('./fixtures/carriera-2483.json', import.meta.url), 'utf8');
+if (process.env.CPM_SOLO2483) { const o = JSON.parse(SAVE); (o.player || o).modoPartita903 = 'solo'; SAVE = JSON.stringify(o); }
 const srv = await startServer(), b = await launchBrowser(), port = srv.address().port;
 async function pagina(url) {
   const ctx = await b.newContext({ viewport: { width: 384, height: 758 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
@@ -91,11 +95,13 @@ if (PARTE.includes('B')) {
   const PRIO = [/Tocca per chiudere/i, /RISULTATI PROVINO|Torna alla Home/i, /^CONTINUA →/, /GIOCA VS|^VIVI LA SETTIMANA|Vivi la settimana|AVANZA SETTIMANA|AVANZA \(INFORTUNATO\)/i, /Rischio|Sicura|Poco rischio/i, /^(inizia|continua|avanti|conferma|ok|ho capito|capito|vai|salta|chiudi|firma|accetta)/i,
     /gioca la partita|vedi le formazioni|ingresso in campo|calcio d.inizio|fischio/i, /vai al prossimo momento|prossimo momento/i, /continua|prosegui|avanti|fine|torna|chiudi|ok|capito|saltare|salta/i];
   const cnt = {}; let settW = '', last = '', same = 0, partite = 0, ff = false, home = false, misure = [];
-  for (let i = 0; i < 1400 && misure.length < NM; i++) {
+  for (let i = 0; i < +(process.env.CPM_PASSI2483 || (STAG3796 ? 9000 : 1400)) && misure.length < NM; i++) {
     const t = await testo(), sig = t.slice(0, 160); if (sig === last) same++; else { same = 0; last = sig; }
     { const w = (t.match(/Sett\. \d+|G\. \d+\/\d+/g) || []).join(); if (w && w !== settW) { settW = w; for (const k in cnt) delete cnt[k]; } }/* [giro 2923] i tocchi si contano per settimana: contati su tutta la corsa, dopo qualche settimana i tasti della Home erano esauriti e il robot si fermava (azzerarli a ogni schermata lo faceva rimbalzare fra due schermate) */
     /* [giro 3465] la figurina aperta dal tasto col ruolo («67 ATT») copre la Home e si chiude toccandola: non e' un tasto, il robot restava fermo li' */
     if (/Tocca per chiudere/i.test(t)) { const c = await page.evaluate(() => { const e = [...document.querySelectorAll('div,span,p')].filter(x => /^Tocca per chiudere$/i.test((x.innerText || '').trim())).pop(); if (!e) return null; const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }); if (c) { await page.mouse.click(c[0], c[1]); await sleep(900); if (same < 8) continue; } }
+    if (STAG3796) { const s = await page.evaluate(() => { try { const p = JSON.parse(localStorage.getItem('cpm-v3')).player; return [p.season | 0, p.week | 0]; } catch (e) { return null; } });
+      if (s) { global.__st3796 = global.__st3796 || s[0]; if (s[0] > global.__st3796) { console.log(`  stagione finita (passo ${i}, ${misure.length} partite)`); break; } } }
     if (/Segnala un problema/.test(t)) { await page.keyboard.press('Escape').catch(() => {}); await tap('×'); await sleep(500); continue; }
     if (/FISCHIO FINALE/.test(t) && !ff) { ff = true; partite++; home = true; console.log(`  fischio della ${partite}ª partita (passo ${i})`); } if (!/FISCHIO FINALE/.test(t)) ff = false;
     if (home && (/GIOCA VS/.test(t) || /St\. \d+ · G\. \d+/.test(t)) && !/FISCHIO FINALE/.test(t)) { await sleep(1500);
@@ -129,6 +135,9 @@ if (PARTE.includes('B')) {
     if (await page.evaluate(() => !!document.querySelector('[data-cpm="foglio2760"]'))) { if (!(await tap('Annulla')) && !(await tap('×'))) await page.keyboard.press('Escape').catch(() => {}); await sleep(800); continue; }
     const ts = await tasti(); let fatto = false, scelto = '';
     for (const re of PRIO) { const m = ts.find(x => re.test(x) && (cnt[x] || 0) < 4); if (m && await tap(m)) { fatto = true; scelto = m; break; } }
+    /* [giro 3797] finito in una scheda senza un tasto noto (Ufficio: «HOME» non e' fra i tasti del robot) ci restava a girare per 45 passi: come il giocatore, torna alla Home */
+    if (!fatto && same > 6 && same % 5 === 2 && await page.evaluate(() => { const h = [...document.querySelectorAll('button,[role=button]')].find(e => /^HOME$/i.test((e.innerText || '').trim())); if (!h) return null; const r = h.getBoundingClientRect(), q = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return q && (h === q || h.contains(q)) ? [r.x + r.width / 2, r.y + r.height / 2] : null; }).then(async q => { if (!q) return false; await page.mouse.click(q[0], q[1]); return true; })) {
+      fatto = true; for (const k in cnt) if (/AVANZA|VIVI|SESSIONE|GIOCA/i.test(k)) delete cnt[k]; }
     if (!fatto && ts.length) { const c = ts.filter(x => (cnt[x] || 0) < 2), pool = c.length ? c : ts; const m = pool[i % pool.length]/* [giro 3797] same + i cresceva di 2 a passo: con un numero pari di tasti meta' non veniva mai toccata (818: ferma 45 passi davanti a «Una stretta di mano», che il giocatore chiude al primo tocco) */; if (await tap(m)) scelto = m; }
     if (scelto) cnt[scelto] = (cnt[scelto] || 0) + 1;
     if (same > 45) { console.log('  schermata ferma 45 passi: ' + sig.slice(0, 80) + ' · tasti: ' + ts.slice(0, 12).join(' | '));
@@ -137,7 +146,7 @@ if (PARTE.includes('B')) {
       break; }
     await sleep(1400);
   }
-  ok(misure.length >= NM, `partite giocate fino alla Home: ${misure.length} su ${NM}`);
+  if (!STAG3796) ok(misure.length >= NM, `partite giocate fino alla Home: ${misure.length} su ${NM}`);
   misure.forEach((m, j) => { ok(m.sc <= m.aperte.length + m.pronte.length, `Home dopo la ${j + 1}ª partita: scene vive ${m.sc}, a schermo ${m.aperte.length}, preparate ${m.pronte.length}`); ok(m.mb <= MB, `Home dopo la ${j + 1}ª partita: ${m.mb} MB (tetto ${MB})`); });
   await ctx.close();
 }

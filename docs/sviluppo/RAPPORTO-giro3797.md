@@ -24,3 +24,5 @@ Mandato: sulla 817 online far girare il Salerno a processore 4 volte più lento 
 Non è un blocco del giocatore. La finestra era «Il conto delle parole»: con tocchi veri si chiude al primo tocco a 360×640, 384×758, 412×915 e 1280×720.
 Il robot sceglieva il tasto `(same + i) % n`: fermo sulla stessa schermata i due numeri crescono insieme, quindi salta un tasto sì e uno no; con 24 tasti metà resta irraggiungibile.
 Stesso salvataggio, partenza pari: ferma 45 passi; dispari: chiusa. Con `i % n`: chiusa in 5-6 passi in entrambi i casi. Corretti memoria-2483 e censo-3559.
+Secondo difetto del robot: finito nell'Ufficio per caso, non conosceva il tasto «HOME» in basso e restava lì 45 passi. Ora, fermo, lo tocca. Due giri sulla 818: 2 partite su 2, verdi.
+Seconda lettura a 257 MB in uno dei due giri (tetto 260, l'altro 172): memoria già libera non ancora ripresa dal browser, vedi RAPPORTO-giro3796.
