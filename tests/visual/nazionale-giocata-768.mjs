@@ -67,7 +67,7 @@ async function braccio(tipo) {
   }
   await ctx.close(); return R;
 }
-const G = await braccio('G'); const Q = await braccio('Q');
+const [G, Q] = await Promise.all([braccio('G'), braccio('Q')]);/* [giro 3797] insieme, ognuno nella sua scheda */
 await browser.close(); srv.close();
 const pt = (a, b) => a > b ? 3 : a === b ? 1 : 0;
 const tabOk = x => x.tab && x.dopo && x.dopo.em;

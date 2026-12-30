@@ -45,6 +45,9 @@ async function braccio(tipo) {
   const R = { tipo }; R.prima = await snap(page);
   R.step = await page.evaluate(() => { const C = window.__CPM_CAREER; C.dismiss && C.dismiss(); return String(C.step()); }); await sleep(800);
   R.apri = await page.evaluate(t => String(t === 'N' ? window.__CPM_CAREER.apriNC243() : window.__CPM_CAREER.apriNaz55()), tipo); await sleep(2500);
+  /* [giro 3797] si aspetta la partita montata (come il 768): a tempo fisso l'autoplay non c'era ancora su una pagina lenta */
+  for (let i = 0; i < 60; i++) { if (await page.evaluate(() => typeof window.__CPM_AUTOPLAY === 'function')) break; try { await page.locator('[data-cpm="festa942"]').click({ timeout: 800 }); } catch (e) {} await sleep(500); }
+  for (let i = 0; i < 20 && !(await page.getByText(/simula/i).count()); i++) await sleep(300);
   R.simula = await page.getByText(/simula/i).count();
   await page.evaluate(() => window.__CPM_AUTOPLAY(true, { seed: 7930, policy: 'seeded', tickMs: 150 }));
   let ph = null, min = 0; for (let i = 0; i < 330; i++) { await sleep(1000); ph = await page.evaluate(() => (window.__CPM_PHASE && window.__CPM_PHASE()) || null); min = await page.evaluate(() => (window.__CPM_CLOCK && window.__CPM_CLOCK()) | 0); if (ph === 'ended') break; if (i % 20 === 0) console.error(tipo, 'fase', ph, 'min', min); }
@@ -55,7 +58,8 @@ async function braccio(tipo) {
   await ctx.close(); return R;
 }
 const ARMI = (process.env.CPM_ARMS || 'KFN').split(''); const nulla = t => ({ tipo: t, step: 'saltato', prima: {}, fischio: {}, tab: null, dopo: null });
-const K = ARMI.includes('K') ? await braccio('K') : nulla('K'); const F = ARMI.includes('F') ? await braccio('F') : nulla('F'); const N = ARMI.includes('N') ? await braccio('N') : nulla('N');
+/* [giro 3797] i tre bracci insieme, ognuno nella sua scheda: la prova sta in ogni rilascio */
+const [K, F, N] = await Promise.all(['K', 'F', 'N'].map(t => ARMI.includes(t) ? braccio(t) : nulla(t)));
 await browser.close(); srv.close();
 const comune = x => x.step === 'blocked:' + (x.tipo === 'N' ? 'nationsCup' : 'euroMondiale') && x.apri === 'true' && x.simula >= 1 && x.fischio.ph === 'ended' && x.tab && x.dopo
   && x.dopo.scr !== 'match' && x.dopo.w === 39 && x.dopo.club === x.prima.club && x.dopo.clubW === 0;

@@ -53083,7 +53083,7 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
       try{const L=window.__CPM_LUCE1676;if(L&&sr.current&&L.F===sr.current._lu1676)_spoglia2482(L);}catch(_e2482){}
       /* [giro 2482c · PO-2709] ogni testimone-oggetto nato durante questa partita (window.__CPM_*) resta ai soli valori semplici: il robot giocatore
          ha trovato la scena della partita finita viva fino alla partita dopo da window.__CPM_FOLLA129.corpi2705 (una funzione della folla, giro 2705) */
-      try{if(_F2482)for(const k of Object.keys(window)){if(!k.startsWith('__CPM_'))continue;const v=window[k];if(v&&typeof v==='object'&&!_primaO2482.has(v)&&_ora2797.has(v)&&Object.getPrototypeOf(v)===Object.prototype)_spoglia2482(v);}}catch(_e2482){}
+      try{if(_F2482)for(const k of Object.keys(window)){if(!k.startsWith('__CPM_'))continue;if(k==='__CPM_CAREER')continue;/* [giro 3797] gli handler della carriera (solo collaudo) non sono della partita: spogliati qui, le prove della Nazionale giocata cadevano al fischio (screen is not a function) */const v=window[k];if(v&&typeof v==='object'&&!_primaO2482.has(v)&&_ora2797.has(v)&&Object.getPrototypeOf(v)===Object.prototype)_spoglia2482(v);}}catch(_e2482){}
       try{if(_F2482&&typeof _lasciaGl2482==='function')_lasciaGl2482(renderer.getContext());}catch(_e2482){}
       try{renderer.forceContextLoss();}catch(e){}try{renderer.dispose();}catch(e){}// 5.69.3: rilascia il contesto WebGL della partita a fine match → non si accumula tra una partita e l'altra
       };
@@ -80880,7 +80880,7 @@ function _lascia3398(S){if(!S||!S.size)return 0;let tolti=0,nodi=0;const visti=n
   const gira=(o,d,nuovo)=>{if(visti.has(o)||nodi++>20000)return;visti.add(o);const arr=Array.isArray(o);if(!arr&&Object.getPrototypeOf(o)!==Object.prototype)return;
     for(const k of Object.keys(o)){let v;try{const p=Object.getOwnPropertyDescriptor(o,k);if(!p||!('value' in p))continue;v=p.value;}catch(_e){continue;}if(nuovo&&typeof v==='function'){try{o[k]=null;tolti++;}catch(_e){}continue;}if(!v||typeof v!=='object')continue;
       if(v.isObject3D){if(suo(v)){try{o[k]=null;tolti++;}catch(_e){}}}else if(ospita(v)){try{o[k]=null;tolti++;}catch(_e){}}else if(d<5)gira(v,d+1,nuovo);}};
-  for(const k of Object.keys(window)){if(!k.startsWith('__CPM_'))continue;try{const v=window[k];if(!v||typeof v!=='object')continue;if(v.isObject3D){if(suo(v)){window[k]=null;tolti++;}}else gira(v,0,!!FUN3398[k]&&!_busVivo3660());}catch(_e){}}
+  for(const k of Object.keys(window)){if(!k.startsWith('__CPM_')||k==='__CPM_CAREER')continue;try{const v=window[k];if(!v||typeof v!=='object')continue;if(v.isObject3D){if(suo(v)){window[k]=null;tolti++;}}else gira(v,0,!!FUN3398[k]&&!_busVivo3660());}catch(_e){}}
   return tolti;}
 function _g3398(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G3398);}catch(_e){return true;}}
 let _N3397=0;

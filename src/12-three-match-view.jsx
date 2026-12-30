@@ -27851,7 +27851,7 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
       try{const L=window.__CPM_LUCE1676;if(L&&sr.current&&L.F===sr.current._lu1676)_spoglia2482(L);}catch(_e2482){}
       /* [giro 2482c · PO-2709] ogni testimone-oggetto nato durante questa partita (window.__CPM_*) resta ai soli valori semplici: il robot giocatore
          ha trovato la scena della partita finita viva fino alla partita dopo da window.__CPM_FOLLA129.corpi2705 (una funzione della folla, giro 2705) */
-      try{if(_F2482)for(const k of Object.keys(window)){if(!k.startsWith('__CPM_'))continue;const v=window[k];if(v&&typeof v==='object'&&!_primaO2482.has(v)&&_ora2797.has(v)&&Object.getPrototypeOf(v)===Object.prototype)_spoglia2482(v);}}catch(_e2482){}
+      try{if(_F2482)for(const k of Object.keys(window)){if(!k.startsWith('__CPM_'))continue;if(k==='__CPM_CAREER')continue;/* [giro 3797] gli handler della carriera (solo collaudo) non sono della partita: spogliati qui, le prove della Nazionale giocata cadevano al fischio (screen is not a function) */const v=window[k];if(v&&typeof v==='object'&&!_primaO2482.has(v)&&_ora2797.has(v)&&Object.getPrototypeOf(v)===Object.prototype)_spoglia2482(v);}}catch(_e2482){}
       try{if(_F2482&&typeof _lasciaGl2482==='function')_lasciaGl2482(renderer.getContext());}catch(_e2482){}
       try{renderer.forceContextLoss();}catch(e){}try{renderer.dispose();}catch(e){}// 5.69.3: rilascia il contesto WebGL della partita a fine match → non si accumula tra una partita e l'altra
       };
