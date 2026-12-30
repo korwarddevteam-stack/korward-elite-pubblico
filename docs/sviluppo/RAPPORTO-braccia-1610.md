@@ -1931,4 +1931,4 @@ Non girati: gate completo, partita-vera, telefono.
 - **padrone-visibile-3487** (solo controllo). Verde sempre al 100%. Il rosso era coperto dalla regola 3735 (camera più larga sul pallone vinto): spenta solo nel rosso, e il rosso si ripete fino a 5 volte perché il difetto dipende da quanto la camera passa vicino (0% o 100%). Con 3765 e 3735 spenti ma 3487 acceso resta al 100%, quindi conta lei.
 - Resta: in spalle-146 un campione del gesto negli highlight a 2,256 e uno a 2,296 (minimo 2,30), visti in alcune corse e non nelle ultime cinque; non corretto.
 - Non girati: gate completo, partita-vera, telefono.
-- premiazione-132: rosso una volta accanto ad altre prove (mani lette a metà salita), quattro volte verde da solo. Ora aspetta che le mani siano ferme per 12 fotogrammi.
+- **premiazione-132** (solo controllo). Rosso a tratti a computer carico, coi due corpi: il tempo della cerimonia si scriveva una volta e poi correva, e le mani si leggevano mentre la clip saliva ancora (seguito: -0,08, 0,22, 0,37 u sopra la testa mentre la clip va da 0,08 a 0,45). Ora il tempo si tiene fermo e si legge a clip arrivata. Soglie invariate, stampata la fase della clip.

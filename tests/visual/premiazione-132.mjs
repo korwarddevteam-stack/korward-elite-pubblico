@@ -43,23 +43,25 @@ async function braccio(rosso, corpo, KINDS, rossoCap) {
     const t0 = sc.beatsD.slice(0, i).reduce((a, x) => a + x, 0);
     let w = null;
     for (const f of [0.55, 0.75]) {/* si tiene il tempo a meta' alzata e si lascia assestare la clip (avanza di aDt*1,4 a fotogramma) */
-      await page.evaluate(t => { window.__CPM_CERT_SET = t; }, t0 + sc.beatsD[i] * f); await sleep(2500);
-      /* [giro 3944] a computer carico 2,5 s d'orologio non bastano (misurato: mani a -0,01 a meta' salita, da solo sempre 0,37): si aspettano 12 fotogrammi di scena in fila con le mani ferme, al piu' 25 s */
+      /* [giro 3944] il tempo si TIENE davvero fermo mentre la clip si assesta (prima si scriveva una volta e poi correva: a computer carico si leggeva a meta' salita, mani -0,01, o ad alzata finita),
+         e si legge quando la clip e' arrivata al suo fermo (0,45) e le mani sono ferme per 12 fotogrammi (al massimo 25 s, poi si giudica quello che c'e') */
+      await page.evaluate(t => { clearInterval(window.__t132); window.__CPM_CERT_SET = t; window.__t132 = setInterval(() => { window.__CPM_CERT_SET = t; }, 40); }, t0 + sc.beatsD[i] * f); await sleep(2500);
       await page.evaluate(() => { window.__CPM_G132 = { fr: [] }; });
-      await page.waitForFunction(() => { const F = (window.__CPM_G132 || { fr: [] }).fr.filter(x => x.beat === 'lift' && x.eroe && x.eroe.maniSuTesta != null).slice(-12).map(x => x.eroe.maniSuTesta); return F.length >= 12 && Math.max(...F) - Math.min(...F) < 0.01; }, null, { timeout: 25000, polling: 200 }).catch(() => {});
-      await page.evaluate(() => { window.__CPM_G132 = { fr: [] }; }); await sleep(1500);
+      await page.waitForFunction(() => { const F = (window.__CPM_G132 || { fr: [] }).fr.filter(x => x.beat === 'lift' && x.eroe && x.eroe.maniSuTesta != null).slice(-12).map(x => x.eroe.maniSuTesta); const u = (window.__CPM_G132 || { fr: [] }).fr.slice(-1)[0]; return F.length >= 12 && Math.max(...F) - Math.min(...F) < 0.011 && !!u && !!u.eroe && (u.eroe.tC == null || u.eroe.tC >= 0.44); }, null, { timeout: 25000, polling: 200 }).catch(() => {});
       const F = (await page.evaluate(() => (window.__CPM_G132 || { fr: [] }).fr)).filter(x => x.beat === 'lift' && x.eroe && x.eroe.maniSuTesta != null && x.cmp && x.cmp.length);
       if (F.length) w = F[F.length - 1];
+      await page.evaluate(() => clearInterval(window.__t132));
     }
     if (FOTO && w && k === 'int') await page.screenshot({ path: FOTO.replace('%s', `${rossoCap ? 'rosso137c' : rosso ? 'rosso132' : 'verde'}-${corpo}-alzata-${VW[0]}x${VW[1]}`) });
     const capL = w ? (w.cmp.find(c => c.c === 'cap') || null) : null;
     let capF = null; const j = sc.beats.indexOf('fest');
     if (j >= 0) {/* la festa dopo l'alzata: il capitano e' ancora davanti al palco */
       const tj = sc.beatsD.slice(0, j).reduce((a, x) => a + x, 0);
-      await page.evaluate(t => { window.__CPM_CERT_SET = t; }, tj + sc.beatsD[j] * 0.5); await sleep(2500);
+      await page.evaluate(t => { clearInterval(window.__t132); window.__CPM_CERT_SET = t; window.__t132 = setInterval(() => { window.__CPM_CERT_SET = t; }, 40); }, tj + sc.beatsD[j] * 0.5); await sleep(2500);
       await page.evaluate(() => { window.__CPM_G132 = { fr: [] }; }); await sleep(1500);
       const G = (await page.evaluate(() => (window.__CPM_G132 || { fr: [] }).fr)).filter(x => x.beat === 'fest' && x.cmp && x.cmp.some(c => c.c === 'cap'));
       if (G.length) capF = G[G.length - 1].cmp.find(c => c.c === 'cap');
+      await page.evaluate(() => clearInterval(window.__t132));
     }
     if (!w) { out[k] = { campione: false, motivo: 'testimone vuoto nel lift' }; }
     else {
@@ -90,7 +92,7 @@ await b.close(); srv.close();
 console.log(`soglie: mani >= ${SOGLIA_MANI} m sopra la testa · compagni <= ${SOGLIA_ANG}° dal podio · capitano <= ${SOGLIA_CAP}° dalla camera in lift e fest`);
 if (errs.length) console.log('pageerror:', errs[0]);
 let ok = !errs.length;
-const riga = (o, K) => K.map(k => o[k] && o[k].campione ? `${k}: mani ${o[k].maniSuTesta} (${o[k].nm}) · compagni max ${o[k].angMax}° · capitano→camera lift ${o[k].capLift}° fest ${o[k].fest ? o[k].capFest + '°' : '— (nessun beat)'} (→podio ${o[k].capLiftPod}°)` : `${k}: NON GIUDICATO (${o[k] && o[k].motivo})`).join(' | ');
+const riga = (o, K) => K.map(k => o[k] && o[k].campione ? `${k}: mani ${o[k].maniSuTesta} (${o[k].nm}${o[k].tC != null ? ', clip a ' + o[k].tC : ''}) · compagni max ${o[k].angMax}° · capitano→camera lift ${o[k].capLift}° fest ${o[k].fest ? o[k].capFest + '°' : '— (nessun beat)'} (→podio ${o[k].capLiftPod}°)` : `${k}: NON GIUDICATO (${o[k] && o[k].motivo})`).join(' | ');
 for (const x of ris) { if (x.v) { const g = giudica(x.v, x.K); ok = ok && g; x.gv = g; } if (x.r) { const g = cade(x.r, x.K); ok = ok && g; x.gr = g; } if (x.rc) { const g = cadeCap(x.rc, x.K); ok = ok && g; x.grc = g; } }
 for (const x of ris) if (x.v) console.log(`VERDE [${x.c}] ${x.gv ? 'ok' : 'FALLITO'} — ${riga(x.v, x.K)}`);
 for (const x of ris) if (x.r) console.log(`ROSSO [${x.c}] (__CPM_NO_G132) ${x.gr ? 'cade, come deve' : 'NON CADE'} — ${riga(x.r, x.K)}`);
