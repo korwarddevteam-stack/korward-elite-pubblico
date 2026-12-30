@@ -26,3 +26,5 @@ Il robot sceglieva il tasto `(same + i) % n`: fermo sulla stessa schermata i due
 Stesso salvataggio, partenza pari: ferma 45 passi; dispari: chiusa. Con `i % n`: chiusa in 5-6 passi in entrambi i casi. Corretti memoria-2483 e censo-3559.
 Secondo difetto del robot: finito nell'Ufficio per caso, non conosceva il tasto «HOME» in basso e restava lì 45 passi. Ora, fermo, lo tocca. Due giri sulla 818: 2 partite su 2, verdi.
 Seconda lettura a 257 MB in uno dei due giri (tetto 260, l'altro 172): memoria già libera non ancora ripresa dal browser, vedi RAPPORTO-giro3796.
+
+Esito finale su GitHub: Nazionale corta verde (corsa 52688487740); le 17 sentinelle tutte verdi (7 gruppi, 7-12 minuti l'uno, corsa 52682020328).
