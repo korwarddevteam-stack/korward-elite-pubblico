@@ -1476,7 +1476,12 @@ function Campo2D({folla=null,motore,kitCasa,kitOspiti,eroeLato,nomeEroe,numeroEr
         const ws=String((meteo&&((meteo.id||"")+" "+(meteo.name||"")+" "+(meteo.pitchFx||"")))||meteo||"").toLowerCase();
         const tipo=/snow|neve/.test(ws)?"neve":/rain|pioggia|temporal|storm|drizzle/.test(ws)?"pioggia":/fog|nebbia|foschia/.test(ws)?"nebbia":null;
         try{window.__CPM_METEO2D23=tipo;}catch(_e){}
-        if(tipo==="nebbia"){g.fillStyle="rgba(226,232,240,0.16)";g.fillRect(0,0,W,H);}
+        if(tipo==="nebbia"){
+          /* [giro 3979 · PO-4206, Antonio 31/12 «colori sbiaditi anche nel campo 2D»] con nebbia e foschia un velo bianco al 16% copriva tutto il campo, pedine e pallone compresi.
+             Ora la nebbia sta ai bordi e il centro del gioco resta coi suoi colori. Rosso __CPM_NO_G3979. */
+          if(typeof window!=='undefined'&&window.__CPM_NO_G3979)g.fillStyle="rgba(226,232,240,0.16)";
+          else{const F=M.neb3979&&M.neb3979.w===W&&M.neb3979.h===H?M.neb3979:(M.neb3979=(()=>{const c=g.createRadialGradient(W/2,H/2,Math.min(W,H)*0.30,W/2,H/2,Math.hypot(W,H)*0.54);c.addColorStop(0,"rgba(226,232,240,0.02)");c.addColorStop(1,"rgba(226,232,240,0.17)");return {w:W,h:H,c};})());g.fillStyle=F.c;}
+          g.fillRect(0,0,W,H);}
         else if(tipo){const n=tipo==="neve"?70:(/temporal|storm/.test(ws)?120:80);
           if(!M.meteo||M.meteo.length!==n){M.meteo=[];for(let i=0;i<n;i++)M.meteo.push({x:Math.random()*W,y:Math.random()*H,v:0.6+Math.random()*0.8});}
           if(tipo==="pioggia"){g.strokeStyle="rgba(210,225,245,0.30)";g.lineWidth=1;g.beginPath();
@@ -4055,7 +4060,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
   // VISUAL-TEST: mirror esito/mosse su window (solo ?cpmtest=1) per validare stato finale e cap movimenti
   useEffect(()=>{ if(typeof window!=='undefined'&&!window.__CPM_STORE_BUILD&&/[?&]cpmtest=1\b/.test(window.location.search||"")){window.__CPM_OUTCOME=outcome;/* [giro 2420] registro del testo dell'esito AL MOMENTO in cui il gioco lo genera (solo banco) */if(outcome&&outcome.text){const _l=(window.__CPM_OUTLOG2420=window.__CPM_OUTLOG2420||[]);if(!_l.length||_l[_l.length-1].o!==outcome)_l.push({o:outcome,text:outcome.text,ok:outcome.ok,key:outcome.outKey,kind:outcome.outKind,label:outcome.actionLabel,wood:outcome.woodwork||null,t:performance.now()});}window.__CPM_MOVES=movesLeft;window.__CPM_DEFDIST=()=>defDistRef.current;window.__CPM_DD221=(v)=>{defDistRef.current=v;setDefDist(v);};window.__CPM_MOVEGAIN=(dx,dy)=>_moveGain317(dx,dy);window.__CPM_MARKER=()=>_marker317();/* [7.317.0] la probe misura il guadagno per direzione */} });/* [7.317.0] SENZA dep array: con `[outcome,movesLeft]` i gancetti restavano appesi a una closure VECCHIA — `__CPM_MOVEGAIN` misurava la posizione dell'eroe di parecchi render prima (32,53 invece di 90,59) e la direzione usciva INVERTITA. Il gioco usava la closure fresca ed era corretto: era la probe a leggere il passato. */// eslint-disable-line
   const [pressureBar,setPressureBar]=useState(1);
-  const [paused,setPaused]=useState(false);
+  const [paused,setPaused]=useState(false);const [copre3980,setCopre3980]=useState(false);/* [giro 3980] velo sopra un momento mentre il 3D si rimonta */
   /* [giro 929 · PO-714 pezzo 2] suggerimenti del primo giorno in partita (componente e testi in src/11). Solo in carriera (il provino ha la
      sua guida «Come si gioca»). «partita» sulla pre-partita, se c'e' il tasto dei salienti; «saliente» al primo ingresso in gioco fluido (calcio
      d'inizio), prima che una scena possa aprirsi: mette la partita in PAUSA (lo stesso stato del tasto pausa: il motore non riceve nulla) e la nuvoletta prende il posto
@@ -4086,7 +4091,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
      rifiutano in pausa SENZA consumare la scelta: alla ripresa la stessa scelta funziona. Rosso window.__CPM_NO_G417. */
   const _g417=!(typeof window!=='undefined'&&window.__CPM_NO_G417);
   const _pausa417=_g417&&paused&&["playing","hl_intro","hl_move","hl_choose","hl_result"].includes(phase);
-  const pausa417Ref=useRef(false);pausa417Ref.current=_pausa417;const radice417Ref=useRef(null);
+  const pausa417Ref=useRef(false);pausa417Ref.current=_pausa417||copre3980;const radice417Ref=useRef(null);
   /* [giro 1944 · PO-2171 «batteria e calore»] PARTITA IN PAUSA = DISEGNO FERMO. Misurato (banco, CPU x1, sonda riposo): in pausa la scena 3D
      di un highlight continuava a disegnarsi a ogni fotogramma (6-7 disegni al secondo sul banco = tutti quelli che riesce, 60 sul telefono)
      e il campo 2D a 30 al secondo, sotto il velo PAUSA scuro al 78% con la sfocatura, che va rifatta a ogni fotogramma nuovo. Ora LiveMatch
@@ -4124,7 +4129,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
     :phase==="hl_choose"&&_sit2655?(_padVis210?(_vis2655.mossa?["scegli"]:[]):[...(isAimSit(_sit2655)?[]:[...(isNarrow?["numero"]:[]),"rischio"]),...(!_vis2655.scelta?["scelta"]:(isNarrow&&!_sit2655.lockMovement)?["tempo"]:[])])
     :phase==="hl_result"&&outcome&&resultReveal&&_vis2655.scelta&&isNarrow?["esito"]:[];
   const guida2655=useGuida2655(onBench?[]:_pronte2655,phase+"|"+hlIdx,{ok:!!(outcome&&outcome.ok)});
-  const fermo2655=!!guida2655.k&&phase!=="playing",pausaT=paused||fermo2655;
+  const fermo2655=!!guida2655.k&&phase!=="playing",pausaT=paused||fermo2655||copre3980;
   const mosse2655=useRef(null),ultima2655=useRef(null),pausa2655=useRef(null);
   useEffect(()=>{const k=guida2655.k;
     if(k==="mossa"){if(mosse2655.current==null)mosse2655.current=movesLeft;else if(movesLeft<mosse2655.current)guida2655.fatta("mossa","✓ Bene!");}else mosse2655.current=null;
@@ -4454,7 +4459,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
      pezzi: li' decidono i tetti di quell'attesa (giri 196, 1200 e 3624b: 20, 45 e 120 s), la rete aspetta; (b) finche' la preparazione non e' finita, un solo pezzo puo' durare piu' di 12 s: il
      limite senza segni di vita e' 30 s. E l'avviso della rete non da' piu' la colpa a internet. */
   useEffect(()=>{const S=rete3707Ref.current;const iv=setInterval(()=>{try{if(typeof _on3707!=='function'||!_on3707())return;const f=phaseRef.current,ora=performance.now(),ing=f==='walkout',g41=!window.__CPM_NO_G3741,g06=g41&&!window.__CPM_NO_G3706,salto=S.ora?ora-S.ora-1000:0;S.ora=ora;if(g41&&salto>2000){if(S.da)S.da=ora;if(S.pp)S.pp=ora;if(S.va)S.va+=salto;}
-      if(g06&&ing&&window.__CPM_ATT196===true){S.da=S.va=0;return;}const lento06=g06&&ing&&(window.__CPM_HYPER_COMPILED74!==true||window.__CPM_WALKHOLD74===true)?30000:12000;
+      if(g06&&(ing||(/^hl_/.test(f)&&!window.__CPM_NO_G3980))&&window.__CPM_ATT196===true){S.da=S.va=0;return;}const lento06=g06&&ing&&(window.__CPM_HYPER_COMPILED74!==true||window.__CPM_WALKHOLD74===true)?30000:12000;
       /* [giro 3726 · PO-3953, Antonio 29/12 «L'ha rifatto»: «Ci siamo quasi» sopra la partita al 4' e al 20', coi comandi attivi, e la rete non scattava] MISURATO SUL CODICE: il tempo
          dell'attesa ripartiva da zero a ogni ritorno al gioco fluido e un momento saliente dura meno di 30 s. Ora il velo si conta finche' resta (anche in gioco fluido) e, se la tela
          sotto disegna gia' (almeno 10 disegni finiti da quando c'e'), si TOGLIE da solo: 5 s nei momenti salienti (li' il velo non c'e' mai, la partita si e' gia' scoperta all'ingresso),
@@ -4486,6 +4491,18 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
     const iv=setInterval(()=>{if(typeof window.__CPM_PRONTI196!=='function')return;if(_chk196('walkout')==='avviso')clearInterval(iv);},250);
     return()=>{clearInterval(iv);_att196(null);};
   },[phase,glbTry]);/* [giro 209] glbTry: «Riprova» riarma l'attesa da capo */
+  /* [giro 3980 · PO-4207, Antonio 31/12 «Per un attimo si sono visti i burattini, poi t pose e poi ha caricato»] IL 3D CHE SI RIMONTA IN UN MOMENTO SALIENTE STA SOTTO IL VELO.
+     Riprodotto: scheda grafica persa (basta passare a un'altra app) → il 3D si rimonta (glbTry) → le attese dei corpi valevano solo per ingresso e gioco fluido, quindi in un
+     momento la scena nuova si vedeva subito: un fotogramma di pupazzi, uno di braccia a T, poi i corpi. Ora il velo dell'ingresso copre anche i momenti finche' i corpi non sono
+     pronti e la scena non ha fatto 3 disegni, coi tempi della scelta fermi; e un'uscita forzata dell'attesa (giro 1200) non vale piu' per il 3D rimontato dopo.
+     Restano i tetti di prima (20 s ai ritocchi, 120 s in tutto). Rosso __CPM_NO_G3980. Guardiano scoperta-3980. */
+  React.useLayoutEffect(()=>{if(!glbTry||(typeof window!=='undefined'&&window.__CPM_NO_G3980)||!_g196On()||modo2D196Ref.current)return;const c=att196Ref.current;c.via1200=0;c.t=0;
+    if(window.__CPM_GLB===false||!/^hl_/.test(phaseRef.current||''))return;
+    try{window.__CPM_ATT196=true;}catch(_e){}c.k='3980';setAtt196({pct:0.05,motivo:'regular'});setCopre3980(true);let da=0,n0=0;
+    const chiudi=()=>{clearInterval(iv);setCopre3980(false);};
+    const iv=setInterval(()=>{try{if(avviso209Ref.current||modo2D196Ref.current){chiudi();return;}if(!da){if(typeof window.__CPM_PRONTI196!=='function')return;const e=_chk196(phaseRef.current);if(e==='attesa')return;if(e!=='pronti'){chiudi();return;}da=performance.now();n0=(window.__CPM_R3707&&window.__CPM_R3707.__n3707)|0;return;}
+      if((((window.__CPM_R3707&&window.__CPM_R3707.__n3707)|0)-n0>=3&&performance.now()-da>250)||performance.now()-da>4000)chiudi();}catch(_e){chiudi();}},100);
+    return()=>{clearInterval(iv);setCopre3980(false);};},[glbTry]);// eslint-disable-line
   const [att703,setAtt703]=useState(null);const [att703T,setAtt703T]=useState(0);/* [giro 703 PO-907] attesa con curiosita' fra il clic d'avvio e la scena pronta */
   const _on703=()=>{try{if(typeof window==='undefined'||window.__CPM_NO_G703)return false;if(_CPM_TEST&&!window.__CPM_COMEVERO703&&!window.__CPM_ATT703)return false;return true;}catch(_e){return false;}};
   /* [giro 714 PO-936] LA SCENA SI PREPARA MENTRE GUARDI LE FORMAZIONI. Misurato (misura-703, percorso vero): dal clic su «Ingresso in campo»
@@ -6237,7 +6254,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
     const _mm=hideDirCursor(st)?0:cappedMM(st);movesLeftRef.current=_mm;setMovesLeft(_mm);return _mm;}catch(_e){return null;}};
   // hl_intro auto-advance → hl_move after 2.5s (tap/key to skip)
   useEffect(()=>{
-    if(phase!=="hl_intro"||paused||tiene2986)return;/* [giro 2986] il testo d'apertura parte quando la scena si vede */
+    if(phase!=="hl_intro"||paused||tiene2986||copre3980)return;/* [giro 2986] il testo d'apertura parte quando la scena si vede */
     const _fd292=forceDst292Ref.current;
     const go=_fd292?(()=>{forceDst292Ref.current=null;setPhase(_fd292.dst);}):startHL;
     const _introMs51=_fd292?_fd292.ms:(typeof window!=='undefined'&&window.__CPM_REVIEW&&situations[hlIdx]&&situations[hlIdx]._chainDepth)?1200:intro2986.current;/* [7.234.0 #51] in REVISIONE l'intro del SECONDO TEMPO è metà: il contesto è già noto, la conclusione deve arrivare mentre il PO sta ancora guardando */
@@ -6254,7 +6271,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
     const onKey=e=>{if(_scrive386(e))return;if(e.key===" "||e.key==="Enter"){clearTimeout(t);go();}};
     document.addEventListener("keydown",onKey);
     return()=>{clearTimeout(t);document.removeEventListener("keydown",onKey);};
-  },[phase,hlIdx,situations,paused,tiene2986]);// eslint-disable-line
+  },[phase,hlIdx,situations,paused,tiene2986,copre3980]);// eslint-disable-line
 
   // Pressure timer during hl_move — depletes over ~8s, auto-advances on expiry
   useEffect(()=>{
@@ -12249,7 +12266,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
     if(_du98||_fc98||_dr112)_outKind="dispossessed";
     const _du98tx=_dr112?["🌀 La finta non inganna il difensore: legge il cambio di passo e ti porta via il pallone.","🛡️ Il marcatore non abbocca alla finta e chiude: palla persa nel duello."]:_fc98?["😤 Resisti alla carica, ma l'arbitro lascia correre: il difensore ti porta via il pallone.","🛡️ Niente fallo: il marcatore entra pulito e recupera il pallone."]:_du98?["💪 Il marcatore vince il corpo a corpo e ti porta via il pallone.","😤 Spinto via dal difensore: palla persa prima dello scarico.","🛡️ Provi a coprirla col corpo, ma il marcatore la sporca e la recupera."]:null;
     const _TAT2112=["⚠️ Fallo tattico: il contropiede muore lì. Punizione per loro.","🛡️ Lo fermi con le cattive a metà campo: azione spezzata.","🧠 Fallo intelligente — la ripartenza è fermata sul nascere."];
-    let txt=_tat2112?_TAT2112[_seedOvl%_TAT2112.length]:_du98tx?_du98tx[(((_seedOvl|0)%_du98tx.length)+_du98tx.length)%_du98tx.length]:_sp298?_txSpreca298(_sp298,action.label,_ricNome298(castBrainRef.current),_seedOvl):(!_isDefHL76&&_tiene3556(key,ok,action.label))?_TIENE_TX3556[(((_seedOvl|0)%3)+3)%3]:(!ok&&key==='intercept'&&!_isDefHL76&&_solo3556('build',null,action.label)&&!/conduc/i.test(action.label))?_PERSO_TX3556[(((_seedOvl|0)%3)+3)%3]/* [giro 3556] portava il pallone: «Passaggio intercettato» parlava di un passaggio mai fatto */:_ch241?_ch241[_seedOvl%_ch241.length]:_cond70?_COND70[_seedOvl%_COND70.length]:_woodTx?_woodTx[_seedOvl%_woodTx.length]:_txP218?_txP218[_seedOvl%_txP218.length]:(_nkTx&&_MISS_TX[_nkTx])?((_nkTx==="wide"&&!(typeof window!=='undefined'&&window.__CPM_NO_G2112B))?_WIDE_TX2112:_MISS_TX[_nkTx])[((_nkTx==="saved"&&!(typeof window!=='undefined'&&window.__CPM_NO_G1351))?hashStr("parata1351|"+_seedOvl):_seedOvl)%_MISS_TX[_nkTx].length]/* [giro hl2112] tiro fuori: la riga dice il lato, come il 3D *//* [giro 1120 PO-1351] la frase della parata si rimescola: in partita col solo _seedOvl uscivano sempre le prime tre (0 tuffi su 7) */:(_reb840?_reb840[_seedOvl%_reb840.length]:(_chanceDrb?OUTCOME_TX.chance_dribble[_seedOvl%OUTCOME_TX.chance_dribble.length]:((typeof window!=='undefined'&&window.__CPM_OUTTX_FORZA&&OUTCOME_TX[key]&&OUTCOME_TX[key].find(x=>x.indexOf(window.__CPM_OUTTX_FORZA)>=0))||pick(OUTCOME_TX[key]||["Azione completata."]))));/* __CPM_OUTTX_FORZA: solo sonde, impone la frase che contiene il testo dato */// [5.90.0] cronaca dedicata all'uomo saltato
+    let txt=_tat2112?_TAT2112[_seedOvl%_TAT2112.length]:_du98tx?_du98tx[(((_seedOvl|0)%_du98tx.length)+_du98tx.length)%_du98tx.length]:_sp298?_txSpreca298(_sp298,action.label,_ricNome298(castBrainRef.current),_seedOvl):(!_isDefHL76&&_tiene3556(key,ok,action.label))?_TIENE_TX3556[(((_seedOvl|0)%3)+3)%3]:(!ok&&key==='intercept'&&!_isDefHL76&&_solo3556('build',null,action.label)&&!/conduc/i.test(action.label))?_PERSO_TX3556[(((_seedOvl|0)%3)+3)%3]/* [giro 3556] portava il pallone: «Passaggio intercettato» parlava di un passaggio mai fatto */:_ch241?_ch241[_seedOvl%_ch241.length]:_cond70?_COND70[_seedOvl%_COND70.length]:_woodTx?_woodTx[_seedOvl%_woodTx.length]:_txP218?_txP218[_seedOvl%_txP218.length]:(_nkTx&&_MISS_TX[_nkTx])?((_nkTx==="wide"&&!(typeof window!=='undefined'&&window.__CPM_NO_G2112B))?_WIDE_TX2112:_MISS_TX[_nkTx])[((_nkTx==="saved"&&!(typeof window!=='undefined'&&window.__CPM_NO_G1351))?hashStr("parata1351|"+_seedOvl):_seedOvl)%_MISS_TX[_nkTx].length]/* [giro hl2112] tiro fuori: la riga dice il lato, come il 3D *//* [giro 1120 PO-1351] la frase della parata si rimescola: in partita col solo _seedOvl uscivano sempre le prime tre (0 tuffi su 7) */:(_reb840?_reb840[_seedOvl%_reb840.length]:(_chanceDrb?OUTCOME_TX.chance_dribble[_seedOvl%OUTCOME_TX.chance_dribble.length]:((typeof window!=='undefined'&&window.__CPM_OUTTX_FOR3979&&OUTCOME_TX[key]&&OUTCOME_TX[key].find(x=>x.indexOf(window.__CPM_OUTTX_FOR3979)>=0))||pick(OUTCOME_TX[key]||["Azione completata."]))));/* __CPM_OUTTX_FOR3979: solo sonde, impone la frase che contiene il testo dato */// [5.90.0] cronaca dedicata all'uomo saltato
     /* [giro 2699 PO-2926, rosso __CPM_NO_G2699] LA FRASE DEL GOL NOMINA IL COLPO GIUSTO. Fra le otto righe del gol (OUTCOME_TX.goal) c'e'
        «Destro perfetto»: usciva anche sui colpi di testa (banco gi76 «Colpo di testa sul primo palo», angolo sul primo palo) e coi mancini.
        Ora sul colpo di testa diventa «Stacco perfetto», col piede sinistro «Sinistro perfetto». */
@@ -14778,17 +14795,17 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                   <button onClick={()=>{try{window.__CPM_GLB_FAIL=null;}catch(_e){}setGlbFail(null);setKickoffHold(false);if(_g196On()){_vai2D196('scelta');return;}/* [giro 196] mai i modelli di ripiego: si gioca in 2D */try{if(typeof window!=='undefined'&&window.__CPM_SHOW_PROC)window.__CPM_SHOW_PROC();}catch(_e2){}}}
                     style={{padding:"9px 18px",borderRadius:RAD.sm,border:"1px solid rgba(255,255,255,0.22)",background:"transparent",color:"rgba(255,255,255,0.62)",fontWeight:700,fontSize:FS.caption,cursor:"pointer",fontFamily:"inherit"}}>{_g196On()?"Gioca la partita in 2D":"Gioca comunque senza modelli 3D"}</button>
                 </div>)}
-              {att196&&!modo2D196&&(phase==="walkout"||phase==="playing")&&(_g1175a()?
-                <AttesaScena1175a marca="attesa196" nome="partita" pct={att196.pct} sotto={att196.motivo==="compila"||att196.motivo==="testa"||att196.motivo==="corpi"?"Ultimi ritocchi: i giocatori si preparano…":null}/>:
+              {(att196||copre3980)&&!modo2D196&&!avviso209&&(phase==="walkout"||phase==="playing"||copre3980)&&(A196=>_g1175a()?
+                <AttesaScena1175a marca="attesa196" nome="partita" pct={A196.pct} sotto={A196.motivo==="compila"||A196.motivo==="testa"||A196.motivo==="corpi"?"Ultimi ritocchi: i giocatori si preparano…":null}/>:
                 <div data-cpm="attesa196" style={{position:"absolute",inset:0,background:"#050814",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",zIndex:42,padding:"0 26px",textAlign:"center"}}>{/* [giro 196 PO-449] schermata d'attesa OPACA: dietro non si vede nessun corpo finche' non sono tutti CGTrader con clip */}
                   <div style={{fontSize:34,marginBottom:8}}>🏟️</div>
                   <div style={{fontSize:FS.bodyLg,fontWeight:900,color:"#f59e0b",letterSpacing:1.6,textTransform:"uppercase",marginBottom:8}}>Caricamento dei giocatori</div>
-                  <div style={{fontSize:FS.small,color:"rgba(255,255,255,0.78)",lineHeight:1.5,maxWidth:320,marginBottom:14}}>{att196.motivo==="compila"||att196.motivo==="testa"||att196.motivo==="corpi"?"Ultimi ritocchi: i giocatori si preparano…":"Stiamo scaricando i giocatori 3D. Con una connessione lenta serve qualche secondo."}</div>
+                  <div style={{fontSize:FS.small,color:"rgba(255,255,255,0.78)",lineHeight:1.5,maxWidth:320,marginBottom:14}}>{A196.motivo==="compila"||A196.motivo==="testa"||A196.motivo==="corpi"?"Ultimi ritocchi: i giocatori si preparano…":"Stiamo scaricando i giocatori 3D. Con una connessione lenta serve qualche secondo."}</div>
                   <div style={{width:"min(260px,70%)",height:8,background:"rgba(255,255,255,0.14)",borderRadius:RAD.pill,overflow:"hidden"}}>
-                    <div data-cpm="attesa196-barra" style={{height:"100%",width:Math.max(4,Math.round((att196.pct||0)*100))+"%",background:"#f59e0b",borderRadius:RAD.pill,transition:"width 0.3s linear"}}/>
+                    <div data-cpm="attesa196-barra" style={{height:"100%",width:Math.max(4,Math.round((A196.pct||0)*100))+"%",background:"#f59e0b",borderRadius:RAD.pill,transition:"width 0.3s linear"}}/>
                   </div>
-                  <div style={{marginTop:8,fontSize:FS.caption,color:"rgba(255,255,255,0.6)",fontVariantNumeric:"tabular-nums"}}>{Math.round((att196.pct||0)*100)}%</div>
-                </div>)}
+                  <div style={{marginTop:8,fontSize:FS.caption,color:"rgba(255,255,255,0.6)",fontVariantNumeric:"tabular-nums"}}>{Math.round((A196.pct||0)*100)}%</div>
+                </div>)(att196||{pct:0.95,motivo:'corpi'})}
               {(()=>{/* [giro 209 PO-470] AVVISO «la partita in 3D non si carica»: tetto superato, caricamento fallito o CH38 fermo. Opaco
                   (dietro non si vede nessun corpo), tasti grandi, area sicura del telefono rispettata. */
                 const _ch209=kickoffHold&&phase==="playing"&&glbFail&&_g196On()&&!_ris2D209();
