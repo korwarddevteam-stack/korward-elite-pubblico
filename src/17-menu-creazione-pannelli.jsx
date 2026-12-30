@@ -3668,7 +3668,7 @@ function fattiMister2263(p){const out=[];try{
   const g4=mh.filter(m=>m.rating!=null).slice(-4);
   if(p.position==="ATT"&&g4.length===4&&!g4.some(m=>(m.goals||0)>0))out.push("asciutto");
   if(pro&&(p.squadRole==="riserva"||p.squadRole==="rotazione"))out.push("panchina");
-  const st=[...(p.standings||[])].sort((a,b)=>(b.pts||0)-(a.pts||0)),mp=st.findIndex(t=>p.club&&(t.id===p.club.id));
+  const st=ordinaClassifica259([...(p.standings||[])],(a,b)=>(b.pts||0)-(a.pts||0)),mp=st.findIndex(t=>p.club&&(t.id===p.club.id));
   if(pro&&w>=10&&mp>=0&&st.length>6){if(mp<=1)out.push("vetta");else if(mp>=st.length-4)out.push("bassa");}
   if(w<=3)out.push("avvio");if(w>=34&&w<38)out.push("finale");
   return{c:out,A};}catch(_e){return{c:[],A:null};}}

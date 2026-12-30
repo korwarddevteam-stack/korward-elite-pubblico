@@ -1994,7 +1994,7 @@ function europa2850(p,st,wk){try{
   const v=verdettoDeciso(p,st,wk),R=v.R==null?0:v.R,my=mine.pts||0,oth=st.filter(t=>t!==mine);
   return{certa:oth.filter(o=>(o.pts||0)+3*R>=my).length<E,persa:oth.filter(o=>(o.pts||0)>my+3*R).length>=E};}catch(_e){return{certa:false,persa:false};}}
 /* [giro 3095 · PO-3322] «la salvezza è matematica, abbiamo sofferto» chiesto a chi era terzo: la salvezza è una notizia solo per chi sta nella metà bassa */
-function bassa3095(st,cid){if(typeof window!=='undefined'&&window.__CPM_NO_G3095)return true;const o=[...(st||[])].sort((a,b)=>(b.pts||0)-(a.pts||0)||(b.gd||0)-(a.gd||0)),i=o.findIndex(r=>r&&(r.id===cid||r.n===cid));return i<0||i+1>o.length/2;}
+function bassa3095(st,cid){if(typeof window!=='undefined'&&window.__CPM_NO_G3095)return true;const o=ordinaClassifica259([...(st||[])],(a,b)=>(b.pts||0)-(a.pts||0)||(b.gd||0)-(a.gd||0)),i=o.findIndex(r=>r&&(r.id===cid||r.n===cid));return i<0||i+1>o.length/2;}
 function verdettoPost2850(p,r){try{
   if(!p||!r||_noG2850())return null;
   const st0=p.standings||[];if(st0.length<2)return null;
@@ -2441,7 +2441,7 @@ function fattoTifosi2487(p,q,bene){try{
   if(g>0){const MH=(p.matchHistory||[]).filter(m=>m&&!m.injured&&!m.national);let i=MH.length-1;
     while(i>=0&&!(MH[i].week===q.wk&&(!q.opp||MH[i].opponent===q.opp)))i--;let z=0;for(let j=i-1;j>=0&&!((MH[j].goals)|0);j--)z++;
     if(i>=0&&z>=3)L.push("Finalmente! Dopo "+z+" partite a secco 🙌");}
-  if(bene&&q.won&&!q.cup&&!q.euro){const st=(p.standings||[]).slice().sort((a,b)=>(b.pts||0)-(a.pts||0)||(b.gd||0)-(a.gd||0));const cid=p.club&&(p.club.id||p.club.n);
+  if(bene&&q.won&&!q.cup&&!q.euro){const st=ordinaClassifica259((p.standings||[]).slice(),(a,b)=>(b.pts||0)-(a.pts||0)||(b.gd||0)-(a.gd||0));const cid=p.club&&(p.club.id||p.club.n);
     if(st.length&&(st[0].pts||0)>0&&(st[0].id===cid||st[0].n===(p.club&&p.club.n)))L.push("Primi in classifica, sognare non costa niente 😍");}
   if(bene&&(p.age||99)<=20)L.push("Ha "+p.age+" anni e gioca così: il futuro è suo");
   if(bene&&g>0&&(p.nationalCaps|0)>0)L.push("Con questi gol il CT non può fare a meno di te");
