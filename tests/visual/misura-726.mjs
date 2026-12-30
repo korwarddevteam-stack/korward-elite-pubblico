@@ -38,7 +38,7 @@ function leggi(f, w) {
   else if (pre && pre[9] < 43 && pre[5] > 4) v = 'murato';
   else if (pre && pre[5] <= 2.5 && gkDive) v = 'parata';
   const c = iD >= 0 ? f[iD] : null;
-  return { v, gkDive, muro: w || null, maxX: +maxX.toFixed(2), zAt: +zAt.toFixed(2), defl: pre ? { x: pre[9], z: pre[10], dGk: pre[5] } : null, cont: c ? { x: c[9], z: c[10], dGk: c[5], t: c[2] } : null, nf: f.length };
+  return { v, gkDive, muro: w || null, maxX: +maxX.toFixed(2), zAt: +zAt.toFixed(2), defl: pre ? { x: pre[9], z: pre[10], dGk: pre[5] } : null, cont: c ? { x: c[9], z: c[10], dGk: c[5], t: c[2] } : null, nf: f.length, coda: v === 'altro' ? f.slice(-3).concat(f.filter((_, i) => i % 8 === 0).map(x => [x[0], x[1], x[2], x[9], x[10]])) : undefined/* [giro 3701] un tiro non riconosciuto dice come e' finito */ };
 }
 async function gioca(sd) {
   const ctx = await b.newContext({ viewport: { width: 412, height: 915 } }); const page = await ctx.newPage(); await installCdnRoutes(page);
@@ -46,6 +46,7 @@ async function gioca(sd) {
   await page.addInitScript(([s, f, g]) => { window.__CPM_GLB = g; window.__CPM_REC = true; window.__CPM_REC710 = 1; window.__CPM_PRESENT = 1; window.__CPM_REALWAIT = 1;
     (f || '').split(',').forEach(k => { if (k) window[k] = 1; }); localStorage.setItem('cpm-match-speed', '2');
     if (!sessionStorage.getItem('__p726')) { localStorage.setItem('cpm-v3', JSON.stringify(s)); sessionStorage.setItem('__p726', '1'); } }, [sv, process.env.CPM_FLAG || '', GLB]);
+  if (+process.env.CPM_LENTO > 1) await (await ctx.newCDPSession(page)).send('Emulation.setCPUThrottlingRate', { rate: +process.env.CPM_LENTO });/* [giro 3701] solo collaudo: processore rallentato di n volte, per rivedere sul banco il runner */
   if (ESITO) await page.addInitScript((E) => { window.__P726 = 0; const ROT = ['wide', 'post', 'blocked'];
     setInterval(() => { try { const M = window.__CPM_MOTORE_OBJ && window.__CPM_MOTORE_OBJ(); if (!M || M.__p726 || typeof M.giocaScena !== 'function') return; const f = M.giocaScena;
       M.giocaScena = function (o) { const r = f.apply(this, arguments); if (r && r.fam === 'assist' && r.esito && r.esito !== 'intercettato') { const e = E === 'giro' ? ROT[window.__P726 % 3] : E; window.__P726++; return Object.assign({}, r, { ok: false, esito: e }); } return r; }; M.__p726 = 1; } catch (e) {} }, 200); }, ESITO);
