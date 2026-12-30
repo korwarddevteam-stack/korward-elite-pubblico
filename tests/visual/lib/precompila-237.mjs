@@ -12,6 +12,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
@@ -39,6 +40,28 @@ export function traduciPagina(html) {
 }
 
 const _mem = new Map();
+const dormi = ms => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+const vivo = pid => { try { process.kill(pid, 0); return true; } catch (e) { return e.code === 'EPERM'; } };
+/* [30/12/2026] TRADUCE UNA PROVA SOLA, LE ALTRE ASPETTANO. Misurato: dopo una modifica al gioco sei film partiti insieme traducevano tutti la stessa pagina, ~2 GB l'uno, e li tenevano
+   fino alla fine (la memoria della macchina finiva, tutte le prove scadevano). Ora chi arriva primo prende la serratura (<impronta>.lock col suo pid) e traduce in un processo figlio, che
+   uscendo restituisce la memoria; gli altri leggono il risultato. Serratura di un processo morto o piu' vecchia di 4 minuti: si toglie. Se il figlio fallisce si torna alla strada di prima (null).
+   Ritirata e prova del rosso: CPM_NO_UNA_TRADUZIONE=1. Guardiano una-traduzione. */
+function unaSola(fp, cf, dir) {
+  const lk = cf + '.lock', leggi = () => { try { return fs.readFileSync(cf); } catch (_e) { return null; } };
+  fs.mkdirSync(dir, { recursive: true });
+  for (;;) {
+    let mia = false;
+    try { fs.writeFileSync(lk, String(process.pid), { flag: 'wx' }); mia = true; } catch (e) { if (e.code !== 'EEXIST') return null; }
+    if (mia) {
+      try { const g = leggi(); if (g) return g; /* finita fra la prima lettura e la serratura */
+        spawnSync(process.execPath, [fileURLToPath(import.meta.url), fp], { env: { ...process.env, CPM_FIGLIO_237: '1' }, stdio: ['ignore', 'ignore', 'inherit'] });
+        return leggi(); } finally { fs.rmSync(lk, { force: true }); }
+    }
+    dormi(200);
+    const b = leggi(); if (b) return b;
+    try { const pid = +fs.readFileSync(lk, 'utf8'), eta = Date.now() - fs.statSync(lk).mtimeMs; if (eta > 240000 || (pid && !vivo(pid))) fs.rmSync(lk, { force: true }); } catch (_e) {}
+  }
+}
 /* Pagina tradotta per il file `fp`, in cache su disco per impronta (sha256 del sorgente).
    Scrittura atomica (tmp + rename): due guardiani in parallelo non leggono mai un file a meta'. */
 export function paginaTradotta(fp) {
@@ -49,6 +72,7 @@ export function paginaTradotta(fp) {
   const cf = path.join(dir, h + '.html');
   let buf = null;
   try { buf = fs.readFileSync(cf); } catch (_e) {}
+  if (!buf && !process.env.CPM_NO_UNA_TRADUZIONE && !process.env.CPM_FIGLIO_237) buf = unaSola(fp, cf, dir);
   if (!buf) {
     const t0 = Date.now();
     buf = Buffer.from(traduciPagina(src.toString('utf8')), 'utf8');
@@ -57,6 +81,7 @@ export function paginaTradotta(fp) {
     fs.writeFileSync(tmp, buf); fs.renameSync(tmp, cf);
     /* tiene solo le ultime 3 build in cache */
     try { const v = fs.readdirSync(dir).filter(f => f.endsWith('.html')).map(f => [f, fs.statSync(path.join(dir, f)).mtimeMs]).sort((a, b) => b[1] - a[1]); for (const [f] of v.slice(3)) fs.rmSync(path.join(dir, f), { force: true }); } catch (_e) {}
+    if (process.env.CPM_T237_TRAD) try { fs.appendFileSync(process.env.CPM_T237_TRAD, process.pid + '\n'); } catch (_e) {}/* testimone di una-traduzione */
     if (process.env.CPM_T237_VERBOSE) console.log(`[precompila-237] tradotta in ${Date.now() - t0} ms → ${cf}`);
   }
   _mem.set(h, buf);
@@ -68,3 +93,5 @@ export function annotaPagina(tipo) {
   const f = process.env.CPM_T237_LOG; if (!f) return;
   try { fs.appendFileSync(f, JSON.stringify({ t: Date.now(), pid: process.pid, tipo }) + '\n'); } catch (_e) {}
 }
+
+if (process.env.CPM_FIGLIO_237 && process.argv[1] === fileURLToPath(import.meta.url)) paginaTradotta(process.argv[2]);/* il processo figlio di unaSola */
