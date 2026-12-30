@@ -136,7 +136,7 @@ async function scena(b, port, rosso, opz = {}) {
     const wA = await misura(V ? 7.2 : 4.6, opz.tag ? null : 'abbraccio');
     R.num.abbraccio = `dist ${wA.dist} · fasi ${wA.fasi.join('>')}`;
     if (!(wA.dist <= 1.0)) no(`C: distanza all'abbraccio ${wA.dist}`);
-    const _ab = k => (wA.gesti[k + ':abbraccio577'] | 0) + (wA.gesti[k + ':abbraccio868'] | 0);/* [giro 1025] lo scambio vero ha il suo abbraccio (abbraccio868) */
+    const _ab = k => (wA.gesti[k + ':abbraccio577'] | 0) + (wA.gesti[k + ':abbraccio868'] | 0) + (wA.gesti[k + ':spalla3691_868'] | 0);/* [giro 3691] la stretta con la mano sulla spalla *//* [giro 1025] lo scambio vero ha il suo abbraccio (abbraccio868) */
     if (!(_ab('eroe') > 0 && _ab('avv') > 0)) no(`C: abbraccio non montato (${JSON.stringify(wA.gesti)})`);
     /* D: Salta */
     await page.evaluate(() => { window.__CPM_T868 = null; });
