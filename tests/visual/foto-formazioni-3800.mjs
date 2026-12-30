@@ -10,7 +10,7 @@ try {
   const ctx = await b.newContext({ viewport: { width: W, height: H }, isMobile: MOB, hasTouch: MOB, deviceScaleFactor: 2 }); await installCdnRoutes(ctx); const page = await ctx.newPage();
   const errs = []; page.on('pageerror', e => errs.push(String(e.message).slice(0, 200)));
   await page.addInitScript(o => { window.__CPM_GLB = false; for (const f of o.fl.split(',').filter(Boolean)) window[f] = 1; if (!localStorage.getItem('cpm-v3')) localStorage.setItem('cpm-v3', JSON.stringify(o.s)); }, { s: SAVE, fl: FL });
-  await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1&filo=1`, { waitUntil: 'load', timeout: 120000 });
+  await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1&filo=1${process.env.BZ ? '&formbozza=' + process.env.BZ : ''}`, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => document.getElementById('root')?.children.length > 0, null, { timeout: 90000 }); await sleep(1200);
   try { await page.getByText('Continua', { exact: false }).first().click({ timeout: 5000 }); } catch (e) {}
   await page.waitForFunction(() => !!window.__CPM_CAREER, null, { timeout: 30000 }); await sleep(1500);

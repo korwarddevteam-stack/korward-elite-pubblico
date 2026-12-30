@@ -1038,6 +1038,138 @@ function rosterRows(roster){
   return[att,mid,def,gk].filter(r=>r.length>0);
 }
 
+/* [giro 3801 · Antonio 30/12 01:00 «Più spettacolare… intendo la schermata con le formazioni»] DUE BOZZE da far scegliere, accese solo con
+   ?formbozza=a|b (o window.__CPM_FORM3801): A = lo stadio di notte (un solo campo in prospettiva con le due squadre, riflettori e tifo nei
+   colori dei club); B = la grande sfida (stemmi enormi, l'eroe col suo volto e i numeri veri della stagione contro il piu' forte di loro,
+   le formazioni coi volti, sul telefono una squadra alla volta). Spente: la schermata del giro 3800. Solo disegno, dati veri. */
+function _bozza3801(){try{if(typeof window==='undefined')return null;const q=(new URLSearchParams(location.search)).get('formbozza');const v=window.__CPM_FORM3801||q;return(v==="a"||v==="b")?v:null;}catch(_e){return null;}}
+function _cogn3801(n){try{return((typeof _surnBG==="function")?_surnBG(n||""):(n||"").split(" ").slice(-1)[0]).toUpperCase();}catch(_e){return String(n||"").toUpperCase();}}
+function _rgba3801(h,a){try{const c=hexToRgb(h);return "rgba("+c.r+","+c.g+","+c.b+","+a+")";}catch(e){return "rgba(255,255,255,"+a+")";}}
+const _CSS3801="@keyframes cpmCade3801{from{opacity:0;transform:translate(-50%,-140%) scale(.6)}to{opacity:1;transform:translate(-50%,-100%) scale(1)}}"
+ +"@keyframes cpmFaro3801{0%,100%{opacity:.7}50%{opacity:1}}"
+ +"@keyframes cpmSx3801{from{opacity:0;transform:translateX(-60px) scale(.7)}to{opacity:1;transform:none}}@keyframes cpmDx3801{from{opacity:0;transform:translateX(60px) scale(.7)}to{opacity:1;transform:none}}"
+ +"@keyframes cpmVs3801{0%{opacity:0;transform:scale(2.4)}60%{opacity:1;transform:scale(.9)}100%{transform:scale(1)}}@keyframes cpmSu3801{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}"
+ +"@keyframes cpmRaggio3801{0%,100%{opacity:.55}50%{opacity:.8}}"
+ +".cpm-m3801{animation:cpmCade3801 .42s cubic-bezier(.2,.9,.3,1.2) backwards}.cpm-m3801 svg{filter:drop-shadow(0 4px 3px rgba(0,0,0,.55))}"
+ +"@media (prefers-reduced-motion:reduce){.cpm-m3801,.cpm-a3801{animation:none!important}}";
+function Scena3801({tipo,homeTeam,awayTeam,player,hRows,aRows,homeKit,awayKit,lbl,round,onContinue,onSkip,onBack,tinta}){
+  const W=typeof window!=='undefined'?window.innerWidth:360,H=typeof window!=='undefined'?window.innerHeight:640;
+  const pc=W>=1100&&H>=600;
+  const mov=!(()=>{try{return window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(_e){return false;}})();
+  const t0=React.useRef(0);if(!t0.current)t0.current=Date.now();const da=Date.now()-t0.current;const anima=mov&&da<1500;
+  const eroeCasa=!!(player&&hRows.some(r=>r.some(p=>p.name===player.name)));
+  const nostri={team:eroeCasa?homeTeam:awayTeam,rows:eroeCasa?hRows:aRows,kit:eroeCasa?homeKit:awayKit};
+  const loro={team:eroeCasa?awayTeam:homeTeam,rows:eroeCasa?aRows:hRows,kit:eroeCasa?awayKit:homeKit};
+  const cH=(homeTeam&&homeTeam.c)||"#334155",cA=(awayTeam&&awayTeam.c)||"#334155";
+  const stadio=(()=>{try{return getStadiumName(homeTeam);}catch(_e){return "";}})();
+  const sub=[lbl,round,stadio].filter(Boolean).join(" · ");
+  const tasti=(<div style={{display:"flex",gap:SP.sm,position:"sticky",bottom:0,zIndex:5,padding:`${SP.sm}px 0`,background:"linear-gradient(180deg,transparent,rgba(5,7,15,0.92) 30%)"}}>
+    <Btn data-pesante213="" onClick={onSkip} v="ghost" style={{flex:"0 0 auto"}}>Salta l'ingresso</Btn>
+    <Btn data-pesante213="" onClick={onContinue} v="primary" tinta235={tinta} size="lg" style={{flex:1}}>Ingresso in campo</Btn></div>);
+  const indietro=onBack&&<button data-cpm="indietro294" onClick={onBack} aria-label="Indietro: torna al pre-partita" style={{position:"absolute",left:SP.sm,top:SP.sm,zIndex:6,minHeight:44,minWidth:44,padding:`0 ${SP.sm}px`,background:"rgba(5,7,15,0.55)",border:"1px solid rgba(255,255,255,0.18)",borderRadius:RAD.sm,color:TINTE.testo,fontSize:FS.small,fontWeight:FW.bold,fontFamily:"inherit",cursor:"pointer"}}>← Indietro</button>;
+  /* ===================== BOZZA A — LO STADIO DI NOTTE ===================== */
+  if(tipo==="a"){
+    const VW=1000,VH=pc?640:1560,top=pc?40:60,bot=VH-14,FW0=pc?520:560;const k=pc?0.7:0.55;
+    const yv=v=>top+(bot-top)*(v/(1+k-k*v));/* lontano schiacciato, vicino largo */const wv=v=>{const y=yv(v);return FW0+(VW-FW0)*((y-top)/(bot-top));};
+    const P=(u,v)=>[VW/2+(u-0.5)*wv(v)*0.96,yv(v)];
+    const poly=pts=>pts.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ");
+    const rett=(u0,u1,v0,v1)=>poly([P(u0,v0),P(u1,v0),P(u1,v1),P(u0,v1)]);
+    const cerchio=(cu,cv,r,a0=0,a1=360)=>{const L=[];for(let a=a0;a<=a1;a+=10){const t=a*Math.PI/180;L.push(P(cu+Math.cos(t)*r*0.62,cv+Math.sin(t)*r));}return poly(L);};
+    const strisce=[];for(let i=0;i<12;i++)strisce.push(<polygon key={i} points={rett(0,1,i/12,(i+1)/12)} fill={i%2?"#2b6e30":"#348238"}/>);
+    const ln={fill:"none",stroke:"rgba(255,255,255,0.55)",strokeWidth:pc?2.2:3};
+    const giocatori=[];
+    const metti=(rows,team,kit,vicino,lato)=>{const n=rows.length;rows.forEach((row,ri)=>{/* rows: [att..gk] */
+      const fr=n>1?ri/(n-1):1;/* 0 attacco, 1 portiere */const v=vicino?(0.58+fr*0.36):(0.42-fr*0.36);
+      row.forEach((pl,pi)=>{const u=row.length===1?0.5:0.14+0.72*(pi/(row.length-1));const[x,y]=P(u,v);const sc=wv(v)/VW;
+        const isP=!!player&&pl.name===player.name;const js=Math.round((pc?40:36)*(0.7+0.3*sc)*(pc?1:1.05));
+        const d=(lato*160+(n-1-ri)*80+pi*30-da);
+        giocatori.push(<div key={lato+"-"+ri+"-"+pi} data-cpm={isP?"eroe339":undefined} className={anima?"cpm-m3801":undefined} style={{position:"absolute",left:(x/VW*100)+"%",top:(y/VH*100)+"%",transform:"translate(-50%,-100%)",animationDelay:d+"ms",zIndex:Math.round(y),display:"flex",flexDirection:"column",alignItems:"center",pointerEvents:"none"}}>
+          {isP&&<span aria-hidden="true" style={{position:"absolute",left:"50%",bottom:-14,width:js*2.6,height:js*0.9,transform:"translateX(-50%)",borderRadius:"50%",background:"radial-gradient(closest-side,rgba(253,214,99,.85),rgba(253,214,99,.25) 60%,transparent)",animation:mov?"cpmFaro3801 2.2s ease-in-out infinite":"none"}}/>}
+          {isP&&<span aria-hidden="true" style={{position:"absolute",left:"50%",bottom:0,width:2,height:9999,maxHeight:"40vh",transform:"translate(-50%,0) translateY(-100%)",background:"linear-gradient(0deg,rgba(253,230,138,.5),transparent)",filter:"blur(2px)"}}/>}
+          <JerseyIcon color={kit} number={pl.num} name={pl.name} isPlayer={isP} divisa339={true} size={js} labelW={pc?96:Math.max(58,Math.round(70*sc))} pattern={kitPatternFor(team)} color2={team&&team.c2}/>
+        </div>);});});};
+    metti(loro.rows,loro.team,loro.kit,false,1);metti(nostri.rows,nostri.team,nostri.kit,true,0);
+    const testata=(<div style={{position:"relative",zIndex:4,display:"grid",gridTemplateColumns:"1fr auto 1fr",alignItems:"center",gap:SP.sm,padding:pc?`60px ${SP.xxl}px ${SP.sm}px`:`56px ${SP.md}px ${SP.sm}px`}}>
+      <div style={{display:"flex",alignItems:"center",gap:SP.sm,minWidth:0}}><TeamBadge team={homeTeam} size={pc?56:40}/><NomeSquadra182 as="span" team={homeTeam} style={{fontFamily:FONT_TV,fontWeight:FW.black,fontSize:pc?FS.h:FS.subhead,color:TINTE.testo,textTransform:"uppercase",minWidth:0,textShadow:"0 2px 8px rgba(0,0,0,.8)"}}/></div>
+      <div style={{display:"flex",flexDirection:"column",alignItems:"center"}}><span style={{fontFamily:FONT_TV,fontWeight:FW.black,fontSize:pc?FS.display:FS.h,color:TINTE.oro,letterSpacing:2,textShadow:"0 0 18px rgba(253,214,99,.6)"}}>VS</span></div>
+      <div style={{display:"flex",alignItems:"center",gap:SP.sm,minWidth:0,justifyContent:"flex-end"}}><NomeSquadra182 as="span" team={awayTeam} style={{fontFamily:FONT_TV,fontWeight:FW.black,fontSize:pc?FS.h:FS.subhead,color:TINTE.testo,textTransform:"uppercase",textAlign:"right",minWidth:0,textShadow:"0 2px 8px rgba(0,0,0,.8)"}}/><TeamBadge team={awayTeam} size={pc?56:40}/></div>
+      <div style={{gridColumn:"1 / -1",textAlign:"center",fontSize:FS.small,fontWeight:FW.bold,color:"rgba(255,255,255,0.72)",textTransform:"uppercase",letterSpacing:1}}>{sub}</div></div>);
+    return(<div data-cpm="formazioni23" data-bozza3801="a" style={{width:"100%",maxWidth:pc?1180:640,margin:"0 auto"}}><style>{_CSS3801}</style>
+      <div style={{position:"relative",overflow:"hidden",borderRadius:RAD.md,background:"radial-gradient(140% 60% at 50% 0%,#16203a 0%,#070a14 60%)",boxShadow:"0 20px 60px rgba(0,0,0,.6)"}}>
+        {indietro}
+        {/* tribune: due curve di tifo nei colori dei club, luci dei telefoni */}
+        <div aria-hidden="true" style={{position:"absolute",left:0,right:0,top:0,height:pc?"34%":"22%",background:`linear-gradient(90deg,${_rgba3801(cH,0.55)},transparent 45%,transparent 55%,${_rgba3801(cA,0.55)}),radial-gradient(circle at 20% 40%,rgba(255,255,255,.5) 0 1px,transparent 1.5px) 0 0/9px 7px,radial-gradient(circle at 60% 70%,rgba(255,255,255,.28) 0 1px,transparent 1.5px) 0 0/13px 9px,linear-gradient(180deg,#0d1220,#151c30)`,maskImage:"linear-gradient(180deg,#000 55%,transparent)",WebkitMaskImage:"linear-gradient(180deg,#000 55%,transparent)"}}/>
+        {/* riflettori */}
+        {[["-6%",cH,"rotate(24deg)"],["106%",cA,"rotate(-24deg)"]].map(([l,c,r],i)=>(<div key={i} aria-hidden="true" className="cpm-a3801" style={{position:"absolute",top:"-20%",left:l,width:"55%",height:"140%",transform:"translateX(-50%) "+r,transformOrigin:"50% 0",background:`linear-gradient(180deg,rgba(255,255,255,.30),${_rgba3801(c,0.10)} 45%,transparent 75%)`,clipPath:"polygon(46% 0,54% 0,100% 100%,0 100%)",mixBlendMode:"screen",animation:mov?`cpmRaggio3801 ${3+i}s ease-in-out infinite`:"none",pointerEvents:"none",zIndex:3}}/>))}
+        {testata}
+        <div style={{position:"relative",zIndex:2,width:"100%",aspectRatio:VW+" / "+VH,marginTop:pc?-24:0}}>
+          <svg viewBox={`0 0 ${VW} ${VH}`} width="100%" height="100%" style={{position:"absolute",inset:0}} aria-hidden="true">
+            <defs><radialGradient id="ne3801" cx="50%" cy="60%" r="70%"><stop offset="55%" stopColor="#000" stopOpacity="0"/><stop offset="100%" stopColor="#000" stopOpacity=".55"/></radialGradient></defs>
+            <polygon points={rett(-0.04,1.04,-0.02,1.02)} fill="#1d4f22"/>
+            {strisce}
+            <polygon points={rett(0,1,0,1)} {...ln}/>
+            <polyline points={poly([P(0,0.5),P(1,0.5)])} {...ln}/>
+            <polyline points={cerchio(0.5,0.5,0.09)} {...ln}/>
+            <polygon points={rett(0.2,0.8,0,0.16)} {...ln}/><polygon points={rett(0.36,0.64,0,0.055)} {...ln}/>
+            <polygon points={rett(0.2,0.8,0.84,1)} {...ln}/><polygon points={rett(0.36,0.64,0.945,1)} {...ln}/>
+            <polyline points={cerchio(0.5,0.16,0.07,20,160)} {...ln}/><polyline points={cerchio(0.5,0.84,0.07,200,340)} {...ln}/>
+            <polygon points={rett(0.44,0.56,-0.012,0)} fill="rgba(255,255,255,.75)"/><polygon points={rett(0.44,0.56,1,1.012)} fill="rgba(255,255,255,.75)"/>
+            <polygon points={rett(-0.04,1.04,-0.02,1.02)} fill="url(#ne3801)"/>
+          </svg>
+          {giocatori}
+        </div>
+      </div>
+      {tasti}
+    </div>);
+  }
+  /* ===================== BOZZA B — LA GRANDE SFIDA ===================== */
+  const tutti=r=>r.flat();
+  const rivale=(()=>{const r=loro.rows[0];return(r&&r[0])||null;})();/* la rosa non porta una valutazione: si mostra il loro attaccante, detto per quello che e' */
+  const io=player?tutti(nostri.rows).find(p=>p.name===player.name):null;
+  const [vista,setVista]=React.useState(0);
+  const reparti=rows=>{const n=rows.length;return rows.map((row,i)=>({nome:i===n-1?"Portiere":i===0?"Attacco":i===n-2?"Difesa":"Centrocampo",row})).reverse();};
+  const lista=(side,tipoF)=>(<div style={{display:"flex",flexDirection:"column",gap:SP.sm}}>
+    {reparti(side.rows).map((g,gi)=>(<div key={gi}>
+      <div style={{fontSize:FS.caption,fontWeight:FW.bold,color:"rgba(255,255,255,0.6)",textTransform:"uppercase",letterSpacing:1,margin:"2px 0 4px"}}>{g.nome}</div>
+      <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(150px,1fr))",gap:6}}>
+        {g.row.map((pl,pi)=>{const isP=!!player&&pl.name===player.name;return(<div key={pi} data-cpm={isP?"eroe339":undefined} className={anima?"cpm-a3801":undefined} style={{display:"flex",alignItems:"center",gap:SP.sm,padding:"4px 8px 4px 4px",borderRadius:RAD.sm,background:isP?"linear-gradient(90deg,rgba(253,214,99,.28),rgba(253,214,99,.06))":"rgba(255,255,255,0.05)",border:"1px solid "+(isP?"rgba(253,214,99,.6)":"rgba(255,255,255,0.08)"),animation:anima?`cpmSu3801 .35s ease-out ${gi*90+pi*30-da}ms backwards`:"none"}}>
+          {(()=>{try{return <Figurina tipo={tipoF} chiave={pl.name} larg={34}/>;}catch(_e){return null;}})()}
+          <span className="cpm-num" style={{fontFamily:FONT_TV,fontWeight:FW.black,fontSize:FS.subhead,color:side.kit,minWidth:22,textAlign:"right",textShadow:"0 1px 2px rgba(0,0,0,.6)"}}>{pl.num}</span>
+          <span style={{fontWeight:FW.bold,fontSize:FS.body,color:isP?TINTE.oro:TINTE.testo,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis",minWidth:0}}>{_cogn3801(pl.name)}</span></div>);})}
+      </div></div>))}
+  </div>);
+  const st=player?[[player.goals||0,"gol"],[player.assists||0,"assist"],[player.matches||0,"presenze"]]:[];
+  const scheda=(pl,tipoF,team,kit,titolo,righe,dx)=>pl&&(<div className={anima?"cpm-a3801":undefined} style={{flex:1,minWidth:0,display:"flex",flexDirection:dx?"row-reverse":"row",alignItems:"center",gap:SP.md,padding:SP.md,borderRadius:RAD.md,background:`linear-gradient(${dx?"270deg":"90deg"},${_rgba3801((team&&team.c)||"#334155",0.45)},rgba(5,7,15,0.4))`,border:"1px solid rgba(255,255,255,0.12)",animation:anima?`${dx?"cpmDx3801":"cpmSx3801"} .5s ease-out ${300-da}ms backwards`:"none"}}>
+    {(()=>{try{return <Figurina tipo={tipoF} chiave={pl.name} larg={pc?96:72}/>;}catch(_e){return null;}})()}
+    <div style={{minWidth:0,textAlign:dx?"right":"left"}}>
+      <div style={{fontSize:FS.caption,fontWeight:FW.bold,color:dx?"rgba(255,255,255,0.7)":TINTE.oro,textTransform:"uppercase",letterSpacing:1}}>{titolo}</div>
+      <div style={{fontFamily:FONT_TV,fontWeight:FW.black,fontSize:pc?FS.display:FS.h,lineHeight:1,color:TINTE.testo,textTransform:"uppercase",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}><span style={{color:kit}}>{pl.num} </span>{_cogn3801(pl.name)}</div>
+      <div style={{display:"flex",gap:SP.md,marginTop:4,justifyContent:dx?"flex-end":"flex-start",flexWrap:"wrap"}}>{righe.map(([n,t],i)=>(<span key={i} style={{fontSize:FS.small,color:"rgba(255,255,255,0.75)"}}><b className="cpm-num" style={{fontFamily:FONT_TV,fontSize:FS.subhead,color:TINTE.testo}}>{n}</b> {t}</span>))}</div>
+    </div></div>);
+  const scontro=(<div style={{position:"relative",overflow:"hidden",borderRadius:RAD.md,padding:pc?`${SP.xl||24}px ${SP.lg}px`:`64px ${SP.md}px ${SP.lg}px`,background:`linear-gradient(105deg,${cH} 0 49.6%,#05070f 49.6% 50.4%,${cA} 50.4% 100%)`}}>
+    <div aria-hidden="true" style={{position:"absolute",inset:0,background:"radial-gradient(80% 120% at 50% 50%,rgba(5,7,15,.15),rgba(5,7,15,.75))"}}/>
+    {indietro}
+    <div style={{position:"relative",display:"grid",gridTemplateColumns:"1fr auto 1fr",alignItems:"center",gap:SP.sm}}>
+      <div className={anima?"cpm-a3801":undefined} style={{display:"flex",flexDirection:"column",alignItems:"center",gap:SP.sm,minWidth:0,animation:anima?`cpmSx3801 .5s cubic-bezier(.2,.9,.3,1.2) ${-da}ms backwards`:"none"}}><TeamBadge team={homeTeam} size={pc?120:76}/><NomeSquadra182 as="span" team={homeTeam} style={{fontFamily:FONT_TV,fontWeight:FW.black,fontSize:pc?FS.displayLg:FS.title,lineHeight:1,color:TINTE.testo,textTransform:"uppercase",textAlign:"center",textShadow:"0 3px 12px rgba(0,0,0,.7)",maxWidth:"100%"}}/></div>
+      <span className={anima?"cpm-a3801":undefined} style={{fontFamily:FONT_TV,fontWeight:FW.black,fontSize:pc?FS.hero:FS.displayLg,color:TINTE.testo,textShadow:"0 0 24px rgba(255,255,255,.55),0 4px 10px rgba(0,0,0,.8)",animation:anima?`cpmVs3801 .55s ease-out ${250-da}ms backwards`:"none"}}>VS</span>
+      <div className={anima?"cpm-a3801":undefined} style={{display:"flex",flexDirection:"column",alignItems:"center",gap:SP.sm,minWidth:0,animation:anima?`cpmDx3801 .5s cubic-bezier(.2,.9,.3,1.2) ${-da}ms backwards`:"none"}}><TeamBadge team={awayTeam} size={pc?120:76}/><NomeSquadra182 as="span" team={awayTeam} style={{fontFamily:FONT_TV,fontWeight:FW.black,fontSize:pc?FS.displayLg:FS.title,lineHeight:1,color:TINTE.testo,textTransform:"uppercase",textAlign:"center",textShadow:"0 3px 12px rgba(0,0,0,.7)",maxWidth:"100%"}}/></div>
+    </div>
+    <div style={{position:"relative",textAlign:"center",marginTop:SP.md,fontSize:FS.small,fontWeight:FW.bold,color:"rgba(255,255,255,0.85)",textTransform:"uppercase",letterSpacing:1}}>{sub}</div>
+  </div>);
+  const duello=(<div style={{display:"flex",flexDirection:pc?"row":"column",gap:SP.sm,alignItems:"stretch"}}>
+    {scheda(io,"giocatore",nostri.team,nostri.kit,"Tu, stagione",st,false)}
+    
+    {scheda(rivale,"avversario",loro.team,loro.kit,"Il loro attaccante",[],true)}
+  </div>);
+  const schede=[nostri,loro];
+  const formazioni=pc?(<div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:SP.md}}>{schede.map((s,i)=>(<Card key={i} style={{padding:SP.md,background:"rgba(10,14,26,0.9)"}}><div style={{display:"flex",alignItems:"center",gap:SP.sm,marginBottom:SP.sm}}><TeamBadge team={s.team} size={28}/><NomeSquadra182 as="span" team={s.team} style={{fontFamily:FONT_TV,fontWeight:FW.black,fontSize:FS.subhead,color:TINTE.testo,textTransform:"uppercase",flex:1,minWidth:0}}/></div>{lista(s,i===0?"giocatore":"avversario")}</Card>))}</div>)
+    :(<Card style={{padding:SP.md,background:"rgba(10,14,26,0.9)"}}>
+      <div role="tablist" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:6,marginBottom:SP.md}}>{schede.map((s,i)=>{const c=(s.team&&s.team.c)||"#334155";const on=vista===i;return(<button key={i} role="tab" aria-selected={on} onClick={()=>setVista(i)} style={{minHeight:44,display:"flex",alignItems:"center",justifyContent:"center",gap:6,borderRadius:RAD.sm,border:"1px solid "+(on?c:"rgba(255,255,255,0.12)"),background:on?_rgba3801(c,0.55):"transparent",color:TINTE.testo,fontFamily:FONT_TV,fontWeight:FW.black,fontSize:FS.body,textTransform:"uppercase",cursor:"pointer",padding:"0 6px",minWidth:0}}><TeamBadge team={s.team} size={22}/><span style={{overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{i===0?"La tua squadra":"Avversari"}</span></button>);})}</div>
+      {lista(schede[vista],vista===0?"giocatore":"avversario")}</Card>);
+  return(<div data-cpm="formazioni23" data-bozza3801="b" style={{width:"100%",maxWidth:pc?1180:640,margin:"0 auto",display:"flex",flexDirection:"column",gap:SP.sm}}><style>{_CSS3801}</style>
+    {scontro}{duello}{formazioni}{tasti}</div>);
+}
+
 /* FORMATION VIEW */
 function FormationView({homeTeam,awayTeam,player,homeRoster,awayRoster,onContinue,onSkip,onBack=null,oppTactic,oppTacticLoading,homeKitCol,awayKitCol,competition=null,euroRound=null,contextLabel=null,rig257=null,rigLato257=null,tinta1120=null,panca2797=false}){/* [giro 1120] tinta1120: in Nazionale il colore della squadra per cui si gioca, per «Ingresso in campo» *//* [giro 257] rig257: nome del rigorista (src/14 rigorista257) · rigLato257: "home"/"away", la squadra dell'eroe */
   useEffect(()=>{
@@ -1116,6 +1248,8 @@ function FormationView({homeTeam,awayTeam,player,homeRoster,awayRoster,onContinu
      token, l'ingresso in campo e' il primario del kit. Rosso __CPM_NO_FORMAZ23. */
   if(!(typeof window!=='undefined'&&window.__CPM_NO_FORMAZ23)){
     const _lbl=contextLabel||(_isEuro?_ecFull122:(homeTeam?.lg||"Campionato"));
+    {const _bz=_bozza3801();if(_bz){const _sq=(rigLato257==="away"?awayTeam:homeTeam)||{};const _t=(player&&player.club&&_sq.id&&_sq.id!==player.club.id&&typeof _sq.c==="string"&&_sq.c[0]==="#")?_sq.c:null;
+      return <Scena3801 tipo={_bz} homeTeam={homeTeam} awayTeam={awayTeam} player={player} hRows={rosterRows(_homeNums)} aRows={rosterRows(_awayNums)} homeKit={homeKitCol} awayKit={awayKitCol} lbl={_lbl} round={euroRound} onContinue={onContinue} onSkip={onSkip} onBack={onBack} tinta={_t}/>;}}
     /* [7.998.0 PO «schermata strasborda, info pressione inutile»] via il riquadro del pressing, campi piu' bassi
        (maglie 34 -> 28 px, righe e margini stretti), i due bottoni affiancati: tutto entra in uno schermo da
        telefono. Sonda formazioni24.mjs. Rosso __CPM_NO_FORMAZ24. */
