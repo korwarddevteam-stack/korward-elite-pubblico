@@ -8,6 +8,7 @@
        veri, senza ?cpmtest, a 2x; nella Home dopo ogni partita nessuna scena viva e heap sotto CPM_MB2483 MB (predefinito 260).
    Rosso: CPM_ROSSO=1 accende window.__CPM_NO_G2482 (testimoni non spogliati, ascoltatori non staccati): il guardiano deve cadere.
          CPM_ROSSO=3463 (parte B) accende window.__CPM_NO_G3463: il modello condiviso tiene la scena della partita.
+         [giro 3843] insieme a __CPM_NO_G3719: dal 3719 la controluce veste copie e non piu' il modello condiviso, e il rosso da solo non cadeva piu'.
    CPM_PARTE2483=A|B per una parte sola.
    [giro 3796] CPM_STAGIONE2483=1 (parte B, sonda): si gioca senza mai ricaricare finche' non cambia la stagione (tetto CPM_PASSI2483 passi), si
    stampano anche nodi, ascoltatori e memoria del processo; CPM_SOLO2483=1 partite a soli salienti. */
@@ -23,7 +24,7 @@ const srv = await startServer(), b = await launchBrowser(), port = srv.address()
 async function pagina(url) {
   const ctx = await b.newContext({ viewport: { width: 384, height: 758 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
   const page = await ctx.newPage(); await installCdnRoutes(page);
-  await page.addInitScript(([s, r]) => { if (r === 3463) window.__CPM_NO_G3463 = 1; else if (r) window.__CPM_NO_G2482 = 1; try { localStorage.setItem('cpm-match-speed', '2'); } catch (e) {}
+  await page.addInitScript(([s, r]) => { if (r === 3463) { window.__CPM_NO_G3463 = 1; window.__CPM_NO_G3719 = 1; } else if (r) window.__CPM_NO_G2482 = 1; try { localStorage.setItem('cpm-match-speed', '2'); } catch (e) {}
     if (!sessionStorage.getItem('i2483')) { localStorage.setItem('cpm-v3', s); sessionStorage.setItem('i2483', '1'); } }, [SAVE, ROSSO]);
   const pe = []; page.on('pageerror', e => pe.push(String(e.message).slice(0, 160)));
   await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html${url}`, { waitUntil: 'load', timeout: 120000 });
@@ -123,6 +124,11 @@ if (PARTE.includes('B')) {
       const vive = () => page.evaluate(() => { const P = typeof _PR3441 === 'undefined' ? [] : [..._PR3441].filter(([, q]) => !q.preso && q.el && q.el.querySelector('canvas'));
         return { pronte: P.map(x => x[0]), aperte: [...document.querySelectorAll('[data-cpm-scena]')].filter(e => e.isConnected && e.querySelector('canvas') && !P.some(([, q]) => q.el.contains(e))).map(e => e.dataset.cpmScena) }; });
       let m = { ...await mis(), ...await vive() }; const t63 = Date.now(); while (m.sc > m.aperte.length + m.pronte.length && Date.now() - t63 < 40000) { await sleep(5000); m = { ...await mis(), ...await vive() }; } if (Date.now() - t63 > 1000) console.log(`  scene di troppo alla prima misura: ${m.sc > m.aperte.length + m.pronte.length ? 'restano' : 'liberate'} dopo ${((Date.now() - t63) / 1000).toFixed(0)} s`);
+      /* [giro 3843 · PO-4070] LA PARTITA APPENA FINITA LASCIA LA MEMORIA QUALCHE SECONDO DOPO IL SUO ULTIMO PASSO. MISURATO (pulizia forzata ogni secondo): 128+127 MB per 3 s
+         dopo il ritorno nella Home, ancora 124+127 (251) subito dopo «smontaggio finito», 68+96 (164) un secondo dopo. Chi leggeva in quell'attimo segnava 251-257 (giri 3796 e 3797).
+         Una lettura entro 60 MB dal tetto si rifa' ogni 2 s per 20 s: una memoria trattenuta davvero e' ancora li' e resta rossa. Il tetto non cambia. */
+      if (m.mb > MB - 60) { const p43 = m.mb, t43 = Date.now(); while (m.mb > MB - 60 && Date.now() - t43 < 20000) { await sleep(2000); const n43 = await mis(); if (n43.mb < m.mb) m.mb = n43.mb; }
+        console.log(`  prima lettura ${p43} MB, ${m.mb > MB - 60 ? 'resta a' : 'scesa a'} ${m.mb} dopo ${((Date.now() - t43) / 1000).toFixed(0)} s`); }
       misure.push(m); m.tela = await page.evaluate(() => { try { return ((_TELA1741 && _TELA1741._listeners && _TELA1741._listeners.dispose) || []).length; } catch (e) { return -1; } }); if (STAG3796) { const c = await page.context().newCDPSession(page); await c.send('Performance.enable'); const M = Object.fromEntries((await c.send('Performance.getMetrics')).metrics.map(x => [x.name, x.value])); await c.detach();
         const { execSync } = await import('child_process'); let rss = 0; try { rss = Math.round(+execSync("ps -eo rss,args | grep -- '--type=renderer' | grep -v grep | sort -rn | head -1 | awk '{print $1}'").toString() / 1024); } catch (e) {}
         const st = await page.evaluate(() => { try { const p = JSON.parse(localStorage.getItem('cpm-v3')).player; return `S${p.season} W${p.week}`; } catch (e) { return '?'; } });
@@ -138,7 +144,8 @@ if (PARTE.includes('B')) {
     /* [giro 3797] finito in una scheda senza un tasto noto (Ufficio: «HOME» non e' fra i tasti del robot) ci restava a girare per 45 passi: come il giocatore, torna alla Home */
     if (!fatto && same > 6 && same % 5 === 2 && await page.evaluate(() => { const h = [...document.querySelectorAll('button,[role=button]')].find(e => /^HOME$/i.test((e.innerText || '').trim())); if (!h) return null; const r = h.getBoundingClientRect(), q = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return q && (h === q || h.contains(q)) ? [r.x + r.width / 2, r.y + r.height / 2] : null; }).then(async q => { if (!q) return false; await page.mouse.click(q[0], q[1]); return true; })) {
       fatto = true; for (const k in cnt) if (/AVANZA|VIVI|SESSIONE|GIOCA/i.test(k)) delete cnt[k]; }
-    if (!fatto && ts.length) { const c = ts.filter(x => (cnt[x] || 0) < 2), pool = c.length ? c : ts; const m = pool[i % pool.length]/* [giro 3797] same + i cresceva di 2 a passo: con un numero pari di tasti meta' non veniva mai toccata (818: ferma 45 passi davanti a «Una stretta di mano», che il giocatore chiude al primo tocco) */; if (await tap(m)) scelto = m; }
+    if (!fatto && ts.length) { const nc = ts.filter(x => !/^\d+ (riposo|\d+-\d+)$/.test(x)), tt = nc.length ? nc : ts;/* [giro 3843] le caselle del calendario («3 3-2», «9 riposo») sono decine e non portano avanti: davanti a «Il seguito» il robot le girava per 45 passi senza arrivare alle due risposte */
+      const c = tt.filter(x => (cnt[x] || 0) < 2), pool = c.length ? c : tt; const m = pool[i % pool.length]/* [giro 3797] same + i cresceva di 2 a passo: con un numero pari di tasti meta' non veniva mai toccata (818: ferma 45 passi davanti a «Una stretta di mano», che il giocatore chiude al primo tocco) */; if (await tap(m)) scelto = m; }
     if (scelto) cnt[scelto] = (cnt[scelto] || 0) + 1;
     if (same > 45) { console.log('  schermata ferma 45 passi: ' + sig.slice(0, 80) + ' · tasti: ' + ts.slice(0, 12).join(' | '));
       /* [giro 2921] chi copre i tasti: per ognuno, l'elemento che sta davvero sotto il suo centro */
