@@ -9,7 +9,7 @@ const ROSSO = process.argv.includes('--rosso');
 const SAVE = JSON.parse(fs.readFileSync(new URL('./fixtures/save-190-s12-ovr93.json', import.meta.url)));
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
 const ctx = await b.newContext({ viewport: { width: 412, height: 915 }, serviceWorkers: 'block' });
-await ctx.addInitScript(([o, f]) => { window.__CPM_GLB = false; window.__CPM_RESUME_TEST = 1; f.forEach(k => window[k] = 1); if (!localStorage.getItem('z')) { localStorage.setItem('cpm-v3', JSON.stringify(o)); localStorage.setItem('z', '1'); } }, [SAVE, ROSSO ? ['__CPM_NO_G3794'] : []]);
+await ctx.addInitScript(([o, f]) => { window.__CPM_GLB = false; window.__CPM_RESUME_TEST = 1; f.forEach(k => window[k] = 1); if (!localStorage.getItem('z')) { localStorage.setItem('cpm-v3', JSON.stringify(o)); localStorage.setItem('z', '1'); } }, [SAVE, ROSSO ? ['__CPM_NO_G3794', '__CPM_NO_G3795'/* dal giro 3795 l'istantanea si scrive anche subito al rientro */] : []]);
 let page; const guasti = [];
 const apri = async () => { page = await ctx.newPage(); await installCdnRoutes(page); page.on('pageerror', e => { guasti.push('errore di pagina: ' + e.message.slice(0, 160)); });
   await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load' }); await page.waitForFunction(() => document.getElementById('root')?.children.length > 0); await sleep(1200);

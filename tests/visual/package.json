@@ -1116,6 +1116,7 @@
     "festa-57": "node festa-57.mjs",
     "tpose-56": "node tpose-56.mjs",
     "rientro-3794": "node rientro-3794.mjs && node rientro-3794.mjs --rosso",
+    "panchina-3795": "node panchina-3795.mjs && node panchina-3795.mjs --rosso",
     "ripresa-55": "node ripresa-55.mjs",
     "ct-54": "node ct-54.mjs",
     "contatto-53": "node contatto-53.mjs",

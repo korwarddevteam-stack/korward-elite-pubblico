@@ -59610,11 +59610,16 @@ function nomiPartita2356(player,opp,isHome){try{if(!player||!opp||typeof generat
   return L;}catch(_e){return null;}}
 function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN=0,onMatchEnd,isMatchHome=true,benchStart,benchReason="",entryMinute=60,titleStakes=null,mdEuroPhase=null,onQuit=null,onSimulateNat=null,resumeState=null,soloHL=false,onSimula209=null,prePartita246=false,modo903=null,onModo903=null,onTip929=null,onFine3506=null,torneo3770=null}){/* [giro 903 · PO-454] modo903: il modo ricordato («intera»/«salta»/«solo»), scelto col tasto unico della finestra della settimana: la pre-partita si salta e si applica quel modo · onModo903(m): la pre-partita dice alla carriera quale modo hai scelto *//* [giro 929 PO-714] onTip929(k): segna nel salvataggio un suggerimento del primo giorno gia' visto (solo carriera) *//* [giro 246 PO-508] prePartita246: il provino vero (src/17) passa dalla schermata pre-partita *//* [giro 209 PO-470] onSimula209: «Simula» dall'avviso «3D non caricabile» (CareerApp: stesso percorso del tasto Simula) *//* [giro 166 PO-364 C] soloHL: partita a SOLI HIGHLIGHT, scelta nel prompt per le gare senza posta *//* [7.150.0] resumeState: ripresa DENTRO la partita dopo background (clock/punteggio salvati → rientra in fase playing) *//* [7.14.0] onSimulateNat: Simula dal pre-partita per le gare di Nazionale (entrate dal CTA, senza altra uscita) *//* [6.77.0] onQuit: uscita pulita dal matchday (pre-partita, nessuno stato toccato) *//* [6.74.0 QA-28] mdEuroPhase: fase KO della voce calendario → il banner rigori usa lo STESSO seed della risoluzione */
   const _rsCk138=resumeState?clamp(resumeState.clock|0,1,88):0;/* [7.150.0] minuto di ripresa dopo background (0 = partita normale) */
+  /* [giro 3795 · PO-4022] CHI PARTE DALLA PANCHINA (O E' GIA' USCITO) RITROVA LA PARTITA DOV'ERA. L'istantanea si scriveva solo con l'eroe in campo:
+     app chiusa mentre era in panchina = partita dal primo minuto; chiusa dopo il cambio = si tornava in campo a prima del cambio, coi minuti da
+     rigiocare. Ora porta panchina, minuto d'ingresso, uscita, eventi e scene gia' giocate (niente scene in piu' a ogni riapertura). Senza il campo
+     p3795 (istantanea della versione di prima) si rientra come prima. Rosso __CPM_NO_G3795, guardiano panchina-3795. */
+  const _p95=(resumeState&&resumeState.p3795&&!(typeof window!=='undefined'&&window.__CPM_NO_G3795))?resumeState.p3795:null;
   // Dynamic HL count — based on match conditions, NOT random
   const numHLRef=useRef(0);
   const hlTimesRef=useRef([]);
   const _ultHL803=useRef({ult:-99,ultMin:-1,storia:[]});
-  const occ28Ref=useRef({E:0,ultMin:-1,esenti:0,T:0,r:0,storia:[]});/* [7.999.158 PO-221, decisione PO 11/10 «tetto di 7 scene»] dopo 7 scene aperte (i rigori non contano) la partita vissuta non apre piu' scene dell'eroe: niente finestra chiesta al motore, niente slot aggiunti, niente scene d'origine salvo il rigore. Misura prima: 8,4 scene a partita su 16 (obiettivo PO 5-7). Rosso __CPM_NO_TETTO7. */const _tetto7=()=>!(typeof window!=='undefined'&&window.__CPM_NO_TETTO7)&&(occ28Ref.current.ap7|0)>=7;const occ28Ctx=useRef({energy:100,pitchFx:null});/* [7.999.28] integrale del ritmo, scene esenti (catene, rigori/punizioni), ultimo bersaglio */
+  const occ28Ref=useRef({E:_p95?(+_p95.E||0):0,ultMin:-1,esenti:_p95?-(_p95.gio|0):0,T:0,r:0,storia:[],...(_p95?{ap7:_p95.ap7|0,punz221:_p95.pz|0}:{})});/* [7.999.158 PO-221, decisione PO 11/10 «tetto di 7 scene»] dopo 7 scene aperte (i rigori non contano) la partita vissuta non apre piu' scene dell'eroe: niente finestra chiesta al motore, niente slot aggiunti, niente scene d'origine salvo il rigore. Misura prima: 8,4 scene a partita su 16 (obiettivo PO 5-7). Rosso __CPM_NO_TETTO7. */const _tetto7=()=>!(typeof window!=='undefined'&&window.__CPM_NO_TETTO7)&&(occ28Ref.current.ap7|0)>=7;const occ28Ctx=useRef({energy:100,pitchFx:null});/* [7.999.28] integrale del ritmo, scene esenti (catene, rigori/punizioni), ultimo bersaglio */
   const _no28=()=>(typeof window!=='undefined'&&!!window.__CPM_NO_OCC28);
   const _fattori28=(min)=>{let ment=0,clubP=65,mw=0;
     try{const st=player&&player.coach&&player.coach.style;if(typeof TATTICHE_MOTORE!=='undefined'&&st&&TATTICHE_MOTORE.mister[st])ment=TATTICHE_MOTORE.mister[st].ment||0;}catch(_e){}
@@ -59630,7 +59635,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
       energy:occ28Ctx.current.energy,pitchFx:occ28Ctx.current.pitchFx,min:min|0,dG,oppRed,giallo,golEroe};};
   const [numHL,setNumHL]=useState(()=>{
     if(resumeState){/* [7.150.0] ripresa: gli HL si rischedulano nella SOLA finestra rimanente [clock..88] → conteggio ridotto */
-      var _c0=Math.max(0,Math.min(86,resumeState.clock|0));var _nR=clamp(Math.round((88-_c0)/16),1,4);numHLRef.current=_nR;return _nR;}
+      var _c0=Math.max(0,Math.min(86,resumeState.clock|0));var _nR=clamp(Math.round((88-_c0)/16),1,4);if(_p95&&typeof _p95.rim==='number')_nR=Math.max(0,Math.min(_nR,_p95.rim|0));/* [giro 3795] mai piu' scene di quante ne restavano */numHLRef.current=_nR;return _nR;}
     var oppP=opponent?.p||opponent?.prestige||65;
     var form=player.form||70;
     var fat=player.fatigue||0;
@@ -59701,13 +59706,14 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
   const _g253=!(typeof window!=='undefined'&&window.__CPM_NO_G253);
   const _g264=!(typeof window!=='undefined'&&window.__CPM_NO_G264);/* [giro 264] il battito della partita intera si applica per intero prima del successivo (vedi _batt264) */
   const [soloScelto243,setSoloScelto243]=useState(false);const soloScelto243Ref=useRef(false);/* il salvataggio della ripresa vive in un effetto montato una volta: legge il ref */
-  const [onBench,setOnBench]=useState(resumeState?false:benchStart);/* [7.150.0] ripresa: sempre in campo */
-  const onBenchRef=useRef(resumeState?false:benchStart);
+  const snap3795Ref=useRef(null);
+  const [onBench,setOnBench]=useState(_p95?!!(_p95.on||_p95.off):resumeState?false:benchStart);/* [7.150.0] ripresa: sempre in campo · [giro 3795] salvo chi era in panchina o gia' uscito */
+  const onBenchRef=useRef(_p95?!!(_p95.on||_p95.off):resumeState?false:benchStart);
   /* [7.38.0 Sezione 8] SOSTITUZIONE IN USCITA: minuto pre-calcolato dalla fatica d'ingresso (deterministico
      per partita) — un titolare stanco viene richiamato tra ~58' e ~86'; + gestione risultato (avanti di 2+
      dopo il 78' esci tra gli applausi). Solo career/cup, mai chi è ENTRATO dalla panchina. */
-  const subbedOffRef=useRef(false);
-  const [subbedOff,setSubbedOff]=useState(false);
+  const subbedOffRef=useRef(!!(_p95&&_p95.off));
+  const [subbedOff,setSubbedOff]=useState(!!(_p95&&_p95.off));
   /* [7.137.0 collaudo PO «la squalifica per espulsione deve essere REALE, deve arrivare dalla partita e non essere
      randomica ed inventata»] cartellini dell'EROE tracciati DAL VIVO: ogni fallo commesso (key "foul") può portare un
      giallo SEEDATO; alla 2ª ammonizione (o rosso diretto raro) → ESPULSIONE reale in campo (evento + uscita). A fine
@@ -59715,9 +59721,9 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
   const heroYellowsRef=useRef((resumeState&&resumeState.yc)|0);/* [7.163.0 LIVE-F3] ripresa: l'ammonizione presa prima del background non evapora (rischio doppio giallo reale) */
   const heroRedRef=useRef(!!(resumeState&&resumeState.rc));
   const heroFoulCntRef=useRef(0);
-  const sentOffRef=useRef(false);
-  const subOffMinRef=useRef(0);
-  const subOffWhyRef=useRef("");
+  const sentOffRef=useRef(!!(_p95&&_p95.esp));
+  const subOffMinRef=useRef(_p95?_p95.om|0:0);
+  const subOffWhyRef=useRef((_p95&&_p95.ow)||"");
   const subOffAtRef=useRef((()=>{const _v=(!benchStart&&(context==="career"||context==="cup")&&(player.fatigue||0)>=60)?clamp(56+Math.round((80-(player.fatigue||0))*1.1),56,80):null;return (_v!=null&&_rsCk138>0&&_v<=_rsCk138)?null:_v;})());/* [7.38.0] più sei stanco, prima esci (60→78' · 70→67' · 78→58') · [7.150.0] ripresa: se il minuto d'uscita è GIÀ passato, niente sostituzione immediata (sei appena rientrato) */
   useEffect(()=>{onBenchRef.current=onBench;},[onBench]);
   const [benchMinute,setBenchMinute226]=useState(()=>benchStart?entryMinute:0);
@@ -59738,7 +59744,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
   const tacticBonusRef=useRef(0);
   const tacticFiredRef=useRef([_rsCk138>=28,_rsCk138>=63,_rsCk138>=75,_rsCk138>=85]); // Sprint 113: 4 slots (28', 63', 75', 85') · [7.150.0] ripresa: gli ordini già passati non ri-scattano
   const [subEvent,setSubEvent]=useState(null); // string or null
-  const subFiredRef=useRef(false);
+  const subFiredRef=useRef(!!(_p95&&_p95.cambio));
   // Dynamic HL — reactive queue (opp_goal) + desperate flag (losing 0-2 at 72')
   const reactiveHLQueueRef=useRef([]);
   const desperateFiredRef=useRef(false);
@@ -60277,7 +60283,8 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
        scrittura periodica ogni 4 s in gioco oltre all'evento, finestra fino all'89'. Rosso __CPM_NO_RIPRESA55 = 7.150. */
     const _no55=typeof window!=="undefined"&&!!window.__CPM_NO_RIPRESA55;
     const _isNat55=/^(national|nationsCup|euroMondiale)/.test(context||"");
-    const _resumable=(context==="career"||context==="cup"||context==="euro_group"||context==="euro_ko")||(!_no55&&_isNat55);
+    const _g3795=!(typeof window!=="undefined"&&window.__CPM_NO_G3795);
+    const _resumable=(_g3795&&context==="primaSquadra912")||(context==="career"||context==="cup"||context==="euro_group"||context==="euro_ko")||(!_no55&&_isNat55);
     const _testOk55=typeof window!=="undefined"&&!!window.__CPM_RESUME_TEST;/* solo il guardiano ripresa-55 */
     if(!_resumable||((_CPM_TEST||_SIT_TEST)&&!_testOk55))return;
     const _sig=(player.name||"")+"|"+(player.season||1)+"|"+(player.week||1)+"|"+context+"|"+(_isNat55?("N:"+((opponent&&opponent.n)||"")):(isMatchHome?"H":"A"));/* [7.178.0 RC-2] +nome: due slot alla stessa S/W non si scambiano più lo snapshot *//* season|week|context|sede identifica univocamente la gara della settimana (fixture deterministico) */
@@ -60286,20 +60293,27 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
        1-2 mentre motore e registro MATCH_EV ripartivano da zero, e a fine gara il tabellino della gara diceva 0-0. Ora l'istantanea
        porta anche i gol del motore (tabellino e registro) e quelli del tabellone, e la ripresa li rimette al loro posto. Rosso
        __CPM_NO_G117B (istantanea com'era, ripresa com'era). */
-    const _g117Snap=()=>{try{if(typeof window!=="undefined"&&window.__CPM_NO_G117B)return null;const M=motoreRef.current;const T=M&&M.tabellino?M.tabellino():null;const S=M&&M._S;
+    const _g117Snap=()=>{try{if(typeof window!=="undefined"&&window.__CPM_NO_G117B)return null;if(_g3795&&resumeState&&!motoreRef.current)return resumeState.g117||null;/* [giro 3795] il motore non e' ancora rinato: valgono i numeri salvati */const M=motoreRef.current;const T=M&&M.tabellino?M.tabellino():null;const S=M&&M._S;
       const _num2067=o=>{const r={};if(o)for(const k in o){const v=o[k];if(typeof v==="number"&&isFinite(v))r[k]=v;}return r;};/* [giro 2067 · PO-2294] tutte le statistiche di squadra, non solo i gol */
       return{tab:T&&T.home&&T.away?{home:T.home.gol|0,away:T.away.gol|0,ah:T.home.assist|0,aa:T.away.assist|0}:null,st2067:(T&&T.home&&T.away&&!(typeof window!=="undefined"&&window.__CPM_NO_G2067))?{home:_num2067(T.home),away:_num2067(T.away)}:null,log:((S&&S._golLog)||[]).slice(0,30),
         ev:(typeof MATCH_EV!=="undefined"?MATCH_EV:[]).filter(e=>e&&e.ev==="goal").slice(0,30).map(e=>({min:e.min|0,side:e.side,src:e.src||null}))};}catch(_e){return null;}};
     const _nato3794=Date.now();
+    const _p3795=ph=>{const O=occ28Ref.current,inHl=/^hl_/.test(ph)?1:0,ix=hlIdxRef.current|0,off=!!subbedOffRef.current;
+      return{bs:!!benchStart,em:benchMinRef226.current|0,br:benchReason||"",on:!!onBenchRef.current&&!off,off,om:subOffMinRef.current|0,ow:subOffWhyRef.current||"",esp:!!sentOffRef.current,cambio:!!subFiredRef.current,
+        E:+(O.E||0).toFixed(4),gio:Math.max(0,ix+inHl-(O.esenti|0)),ap7:O.ap7|0,pz:O.punz221|0,rim:Math.max(0,hlTimesRef.current.filter(t=>t<9000).length-ix-inHl),
+        ev:(mEv1986.current||[]).filter(e=>e&&typeof e.txt==="string").slice(-40).map(e=>({min:e.min|0,type:e.type,txt:e.txt}))};};
     const _snap=()=>{try{const ph=phaseRef.current,ck=clockRef.current|0;
       const live=(ph==="playing"||ph==="hl_intro"||ph==="hl_move"||ph==="hl_choose"||ph==="hl_result");
-      if(live&&!onBenchRef.current&&!subbedOffRef.current&&ck>=3&&ck<=(_no55?86:89))safeLS.set("cpm-match-resume",JSON.stringify({v:1,sig:_sig,context,isHome:isMatchHome,clock:ck,...((resumeState&&(resumeState.t3794|0)&&Date.now()-_nato3794<30000&&ck<(resumeState.clock|0)+3)?{t3794:resumeState.t3794}:{})/* [giro 3794] finche' il rientro non ha retto 30 s o tre minuti di gara, il conto dei tentativi resta */,score:scoreRef.current,momentum:momentumRef.current,ms:{goals:mStatsSnapRef.current.goals||0,assists:mStatsSnapRef.current.assists||0,rb:mStatsSnapRef.current.rb||0,xg:mStatsSnapRef.current.xg||0},yc:heroYellowsRef.current||0,rc:!!heroRedRef.current,g117:_g117Snap(),s166:((salienti476Ref.current!==null&&!(typeof window!=='undefined'&&window.__CPM_NO_G476))?salienti476Ref.current:(soloHL||(_g243&&soloScelto243Ref.current)))?1:0/* [giro 476] la modalita' in corso, anche se cambiata a caldo *//* [giro 166] la ripresa rientra nella stessa modalita' */}));/* [7.163.0 super-test LIVE-F3] il punteggio tornava ma la TUA doppietta spariva (matchHistory goals:0, gialli evaporati) → lo snapshot porta il tabellino personale */
+      if(live&&(_g3795||(!onBenchRef.current&&!subbedOffRef.current))&&ck>=3&&ck<=(_no55?86:89))safeLS.set("cpm-match-resume",JSON.stringify({v:1,sig:_sig,context,isHome:isMatchHome,clock:ck,...((resumeState&&(resumeState.t3794|0)&&Date.now()-_nato3794<30000&&ck<(resumeState.clock|0)+3)?{t3794:resumeState.t3794}:{})/* [giro 3794] finche' il rientro non ha retto 30 s o tre minuti di gara, il conto dei tentativi resta */,score:scoreRef.current,momentum:momentumRef.current,ms:{goals:mStatsSnapRef.current.goals||0,assists:mStatsSnapRef.current.assists||0,rb:mStatsSnapRef.current.rb||0,xg:mStatsSnapRef.current.xg||0},yc:heroYellowsRef.current||0,rc:!!heroRedRef.current,...(_g3795?{p3795:_p3795(ph)}:{}),g117:_g117Snap(),s166:((salienti476Ref.current!==null&&!(typeof window!=='undefined'&&window.__CPM_NO_G476))?salienti476Ref.current:(soloHL||(_g243&&soloScelto243Ref.current)))?1:0/* [giro 476] la modalita' in corso, anche se cambiata a caldo *//* [giro 166] la ripresa rientra nella stessa modalita' */}));/* [7.163.0 super-test LIVE-F3] il punteggio tornava ma la TUA doppietta spariva (matchHistory goals:0, gialli evaporati) → lo snapshot porta il tabellino personale */
     }catch(_e){}};
+    if(_g3795)snap3795Ref.current=_snap;
     const vh=()=>{if(document.visibilityState==="hidden")_snap();};
     document.addEventListener("visibilitychange",vh);window.addEventListener("pagehide",_snap);
     const _iv55=_no55?null:setInterval(_snap,4000);/* [7.999.55] anche se l'evento di background non arriva, l'istantanea ha al massimo 4 s */
-    return()=>{document.removeEventListener("visibilitychange",vh);window.removeEventListener("pagehide",_snap);if(_iv55)clearInterval(_iv55);};
+    return()=>{document.removeEventListener("visibilitychange",vh);window.removeEventListener("pagehide",_snap);if(_iv55)clearInterval(_iv55);snap3795Ref.current=null;};
   },[]);// eslint-disable-line
+  /* [giro 3795] gol, cambio, scena finita, minuto d'ingresso: l'istantanea si scrive subito, non dopo i 4 s, cosi' chiudere l'app non cancella un esito */
+  useEffect(()=>{const t=setTimeout(()=>{if(snap3795Ref.current)snap3795Ref.current();},0);return()=>clearTimeout(t);},[score,onBench,subbedOff,benchMinute,phase]);// eslint-disable-line
   useEffect(()=>{if(phase==="ended"||phase==="ceremony"||phase==="shootout"){try{safeLS.set("cpm-match-resume","");}catch(_e){}}},[phase]);/* [7.150.0] partita conclusa → snapshot non più ripristinabile */
   useEffect(()=>{try{AudioMgr.tifoFase(phase);}catch(_a){}},[phase]);/* [giro 2693] la curva suona solo sul campo */
   useEffect(()=>{if(phase==="ended"){try{AudioMgr.hushMatch&&AudioMgr.hushMatch();}catch(_a){}}},[phase]);/* [7.102.0 collaudo PO] nella schermata GIORNALE (ended) il rumore folla/effetti partita si spengono */
@@ -60761,7 +60775,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
       const _pe=pPosRef.current||{x:58,y:50};ripresaSemeRef.current={...(ripresaSemeRef.current||{}),eroe:{x:_pe.x,y:_pe.y},fase:1};}
   },[phase]);// eslint-disable-line
   const [mxStats,setMxStats]=useState({shots:0,oppShots:0,fouls:0,corners:0});
-  const [matchEvents,setMatchEvents]=useState([]); // Sprint 113: {min,type,txt} key events for ended screen
+  const [matchEvents,setMatchEvents]=useState((_p95&&Array.isArray(_p95.ev))?_p95.ev:[]); // Sprint 113: {min,type,txt} key events for ended screen
   const [rec2009,setRec2009]=useState(null);const fatto2009=useRef(false);/* [giro 2009] cartello del recupero */const [sovra1987,setSovra1987]=useState(null);const att2750=useRef(null);const nSv1987=useRef(0);/* [giro 1987] linguetta di cartellini e cambi */
   const _sovra1987=(k,nome,mio,min)=>{try{if(_no1987())return;if(!_no2750()&&_HL2750.test(phaseRef.current||'')){att2750.current={k,nome,mio,min};return;}/* [giro 2750] la carta della scena e' aperta: dopo */try{if(typeof window!=='undefined'&&window.__CPM_REC){(window.__CPM_SV2092=window.__CPM_SV2092||[]).push({k,nome:String(nome||''),min:min|0});}}catch(_e){}/* [giro 2092] testimone delle linguette */const key=++nSv1987.current;setSovra1987({k,nome:String(nome||""),mio:!!mio,min:min|0,key});
     try{if(typeof window!=='undefined'){const W=(window.__CPM_SOVRA1987=window.__CPM_SOVRA1987||[]);if(W.length<40)W.push({k,nome:String(nome||""),mio:!!mio,min:min|0});}}catch(_e){}
@@ -105238,6 +105252,7 @@ const getThisWeekMatchday=()=>{
     const t=setTimeout(()=>{try{const opp=avversarioDiGiornata(getLeagueClubs(player),md,player);if(!opp)return;const L=nomiPartita2356(player,opp,md.isHome!==false);
       if(L&&L.length){try{window.__CPM_N2356=L.map(x=>x&&typeof x==='object'?x.n:x);}catch(_e){}preparaTeste502(L,{casa:true});}}catch(_e){}},_sim3017?((+window.__CPM_MS2356)*2||8000):(+window.__CPM_MS2356)||3000);
     return()=>clearTimeout(t);}catch(_e){}},[screen,tab,player.week,player.season]);
+  const p3795=sn=>(sn&&sn.p3795&&!(typeof window!=='undefined'&&window.__CPM_NO_G3795))?sn.p3795:null;
   const startMatch=(resumeSnap=null)=>{
     if(_corsa1520Ref.current)return;/* [giro 1520] la Simula a pezzi sta finendo questa partita: «Gioca» non la riapre */
     soloHL166Ref.current=(resumeSnap&&resumeSnap.v)?!!resumeSnap.s166:!!soloChiesta166Ref.current;soloChiesta166Ref.current=false;
@@ -105258,11 +105273,11 @@ const getThisWeekMatchday=()=>{
       if(_c912){
         if(_c912.giocata){notify("🔝 Questa settimana hai giocato con la prima squadra: la Primavera gioca senza di te. Usa «Simula».",TH.warning);return;}
         _playingMdRef.current=null;matchTypeRef.current="primaSquadra912";
-        matchBenchStartRef.current=true;matchEntryMinuteRef.current=_c912.entryMinute||70;
+        const _p95=p3795(matchResumeRef.current);matchBenchStartRef.current=true;matchEntryMinuteRef.current=(_p95&&_p95.em)||_c912.entryMinute||70;
         setCoachDecision(null);setCurrentMatchDerby(null);
         setMatchOpp(_c912.opp);setMatchIsHome(!!_c912.isHome);setMatchContext("primaSquadra912");
         setPlayer(p=>({...p,matchStatus:"bench"}));
-        setTimeout(()=>notify(_c912.primo?`🌟 Prima convocazione in prima squadra: ${_c912.club.n} – ${_c912.opp.n}. Parti dalla panchina.`:`🔝 Con la prima squadra ${artNaz1426(_c912.opp.n,"contro")}: parti dalla panchina.`,TH.accent),50);
+        if(!_p95)setTimeout(()=>notify(_c912.primo?`🌟 Prima convocazione in prima squadra: ${_c912.club.n} – ${_c912.opp.n}. Parti dalla panchina.`:`🔝 Con la prima squadra ${artNaz1426(_c912.opp.n,"contro")}: parti dalla panchina.`,TH.accent),50);
         setScreen("match");return;
       }}
     _playingMdRef.current={season:player.season||1,matchday:md.matchday,euroPhase:md.euroPhase||null,type:md.type||null,oppId:md.opponentId||null,oppName:md.opponentName||null,isHome:!!md.isHome};// [6.73.0] traccia il matchday in gioco → onMatchEnd lo marca committato (anti re-serve) · [6.74.0 QA-28] +euroPhase · [7.0.5] +identità (avversario/sede) per la marcatura robusta
@@ -105294,7 +105309,9 @@ const getThisWeekMatchday=()=>{
     matchTypeRef.current=md.type||"league"; // Sprint 88
     setMatchOpp(opp);setMatchIsHome(md.isHome!==false);
     if(matchResumeRef.current){/* [7.150.0] RIPRESA: salta convocazione/discorsi/conferenza — si rientra in campo (LiveMatch legge resumeState) */
-      matchBenchStartRef.current=false;setPlayer(p=>({...p,matchStatus:"starter"}));setScreen("match");return;}
+      const _p95=p3795(matchResumeRef.current),_bs95=!!(_p95&&_p95.bs);/* [giro 3795] chi era partito dalla panchina resta partito dalla panchina: minuti, voto e testi */
+      if(_bs95)matchEntryMinuteRef.current=_p95.em||60;
+      matchBenchStartRef.current=_bs95;setPlayer(p=>({...p,matchStatus:_bs95?"bench":"starter"}));setScreen("match");return;}
     // Sprint 116/123 — coach decision locked at modal-open time (ref guarantees same value shown in UI)
     const mwForDecision=calcMatchWeight(player,opp.id||md.opponentId,player.standings||[],player.week||1);
     const _cd116=coachDecisionRef.current||coachDecision||calcCoachDecision(player,mwForDecision);
@@ -105410,6 +105427,10 @@ const getThisWeekMatchday=()=>{
       }catch(_e){}
       return;
     }
+    /* [giro 3795] la partita con la prima squadra (sempre dalla panchina): prima non aveva istantanea */
+    if(pendingResume.context==="primaSquadra912"){const snap=pendingResume,c=chiamata912(player);setPendingResume(null);safeLS.set("cpm-match-resume","");
+      if(c&&!c.giocata&&p3795(snap)&&snap.sig===(player.name||"")+"|"+(player.season||1)+"|"+(player.week||1)+"|primaSquadra912|"+(c.isHome?"H":"A"))startMatch(_tieni3794(snap));
+      return;}
     let md=null;try{md=getThisWeekMatchday();}catch(_e){}
     if(!md)return;/* calendario non ancora pronto → riprova al prossimo aggiornamento di player */
     const ctx=md.type==="cup"?"cup":md.type==="euro_group"?"euro_group":md.type==="euro"?"euro_ko":md.type==="national"?"national":"career";
@@ -112349,7 +112370,7 @@ const getThisWeekMatchday=()=>{
             contribuiva allo scrollHeight → nessuno scroll possibile e CTA irraggiungibile. La classe lo rende
             pilotabile: l'effect per-fase di LiveMatch lo apre (overflow visible + flex auto) nelle fasi DOM. */}
         <div className="cpm-match-wrap" style={{flex:1,overflow:"hidden",display:"flex",flexDirection:"column"}}>
-          <MatchErrorBoundary key={`m|${matchContext||"career"}|${matchOpp?.id||matchOpp?.n||"x"}|${player.season||1}|${player.week||1}|${matchIsHome?"H":"A"}`}><LiveMatch player={(matchContext==="primaSquadra912")?giocatorePrima912(player):player} opponent={matchOpp} context={matchContext||"career"} onTip929={k=>setPlayer(p=>({...p,suggerimenti929:{...(p.suggerimenti929||{}),[k]:true}}))}/* [giro 929] */ onMatchEnd={onMatchEnd} onFine3506={preparaDopo3506} isMatchHome={matchIsHome} benchStart={matchBenchStartRef.current} benchReason={matchBenchStartRef.current?(coachDecision?.reason||""):""} entryMinute={matchEntryMinuteRef.current} titleStakes={(titleStakesRef.current=_titleStakes)} mdEuroPhase={_playingMdRef.current?.euroPhase||null} onQuit={()=>{try{safeLS.set("cpm-match-resume","");}catch(_e){}matchResumeRef.current=null;if(!(typeof window!=="undefined"&&window.__CPM_NO_P0_3))_playingMdRef.current=null;/* [P0 #3] tornare indietro dal pre-partita CHIUDE la gara: senza questo il riferimento restava carico e la prima partita di Nazionale successiva committava una giornata di campionato mai giocata */setScreen("dashboard");setTab("dashboard");}} onSimulateNat={()=>{const c=matchContext||"career";setScreen("dashboard");setTab("dashboard");setTimeout(()=>{try{if(c==="nationsCup")simulateNationsCupMatch();else if(c.indexOf("euroMondiale")===0)simulateEuroMondialeMatch();else if(c==="national")simulateAndAdvance();}catch(_e){}},80);}} onSimula209={()=>{/* [giro 209 PO-470] «Simula» dall'avviso «la partita in 3D non si carica»: si chiude la partita (nessun risultato dal vivo e' stato registrato: onMatchEnd non e' mai partito) e la si gioca col motore, con lo STESSO percorso e lo stesso avviso del risultato del tasto Simula. Una volta sola: la gara e' segnata giocata da quel percorso. */const c=matchContext||"career";try{safeLS.set("cpm-match-resume","");}catch(_e){}matchResumeRef.current=null;_playingMdRef.current=null;setScreen("dashboard");setTab("dashboard");setTimeout(()=>{try{if(c==="nationsCup")simulateNationsCupMatch();else if(c.indexOf("euroMondiale")===0)simulateEuroMondialeMatch();else simulateAndAdvance();}catch(_e){}},80);}} resumeState={matchResumeRef.current} modo903={_g903()?modo903Ref.current:null} onModo903={_g903()?(m=>{if(["intera","salta","solo"].includes(m))setPlayer(p=>p.modoPartita903===m?p:{...p,modoPartita903:m});}):null}/* [giro 903 · PO-454] */ soloHL={soloHL166Ref.current&&(_g229()||(matchContext||"career")==="career")/* [giro 229] in ogni competizione */&&!(typeof window!=='undefined'&&window.__CPM_NO_G166)}/* [7.150.0] ripresa dentro la partita · [7.14.0] onSimulateNat: Simula dal pre-partita di Nazionale */ /></MatchErrorBoundary>{/* [6.70.0] key per-partita: forza un remount PULITO di LiveMatch ad ogni cambio partita (contesto/avversario/settimana) → nessun carryover in memoria della partita precedente (collaudo PO «mantiene l'avversario precedente») */}
+          <MatchErrorBoundary key={`m|${matchContext||"career"}|${matchOpp?.id||matchOpp?.n||"x"}|${player.season||1}|${player.week||1}|${matchIsHome?"H":"A"}`}><LiveMatch player={(matchContext==="primaSquadra912")?giocatorePrima912(player):player} opponent={matchOpp} context={matchContext||"career"} onTip929={k=>setPlayer(p=>({...p,suggerimenti929:{...(p.suggerimenti929||{}),[k]:true}}))}/* [giro 929] */ onMatchEnd={onMatchEnd} onFine3506={preparaDopo3506} isMatchHome={matchIsHome} benchStart={matchBenchStartRef.current} benchReason={matchBenchStartRef.current?(coachDecision?.reason||(p3795(matchResumeRef.current)||{}).br||""):""} entryMinute={matchEntryMinuteRef.current} titleStakes={(titleStakesRef.current=_titleStakes)} mdEuroPhase={_playingMdRef.current?.euroPhase||null} onQuit={()=>{try{safeLS.set("cpm-match-resume","");}catch(_e){}matchResumeRef.current=null;if(!(typeof window!=="undefined"&&window.__CPM_NO_P0_3))_playingMdRef.current=null;/* [P0 #3] tornare indietro dal pre-partita CHIUDE la gara: senza questo il riferimento restava carico e la prima partita di Nazionale successiva committava una giornata di campionato mai giocata */setScreen("dashboard");setTab("dashboard");}} onSimulateNat={()=>{const c=matchContext||"career";setScreen("dashboard");setTab("dashboard");setTimeout(()=>{try{if(c==="nationsCup")simulateNationsCupMatch();else if(c.indexOf("euroMondiale")===0)simulateEuroMondialeMatch();else if(c==="national")simulateAndAdvance();}catch(_e){}},80);}} onSimula209={()=>{/* [giro 209 PO-470] «Simula» dall'avviso «la partita in 3D non si carica»: si chiude la partita (nessun risultato dal vivo e' stato registrato: onMatchEnd non e' mai partito) e la si gioca col motore, con lo STESSO percorso e lo stesso avviso del risultato del tasto Simula. Una volta sola: la gara e' segnata giocata da quel percorso. */const c=matchContext||"career";try{safeLS.set("cpm-match-resume","");}catch(_e){}matchResumeRef.current=null;_playingMdRef.current=null;setScreen("dashboard");setTab("dashboard");setTimeout(()=>{try{if(c==="nationsCup")simulateNationsCupMatch();else if(c.indexOf("euroMondiale")===0)simulateEuroMondialeMatch();else simulateAndAdvance();}catch(_e){}},80);}} resumeState={matchResumeRef.current} modo903={_g903()?modo903Ref.current:null} onModo903={_g903()?(m=>{if(["intera","salta","solo"].includes(m))setPlayer(p=>p.modoPartita903===m?p:{...p,modoPartita903:m});}):null}/* [giro 903 · PO-454] */ soloHL={soloHL166Ref.current&&(_g229()||(matchContext||"career")==="career")/* [giro 229] in ogni competizione */&&!(typeof window!=='undefined'&&window.__CPM_NO_G166)}/* [7.150.0] ripresa dentro la partita · [7.14.0] onSimulateNat: Simula dal pre-partita di Nazionale */ /></MatchErrorBoundary>{/* [6.70.0] key per-partita: forza un remount PULITO di LiveMatch ad ogni cambio partita (contesto/avversario/settimana) → nessun carryover in memoria della partita precedente (collaudo PO «mantiene l'avversario precedente») */}
         </div>
         {misterDiscorsoModal&&(
           <Modal open dismissable={false} width={400} quadro={quadroDisc(misterDiscorsoModal,player)}>{/* [7.993.0 PO «cerca gli altri» overlay fatti a mano] Modal standard */}
