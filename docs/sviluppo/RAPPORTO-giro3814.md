@@ -37,6 +37,6 @@ Misura prima: tornando dal prestito da capitano restavi capitano del club madre 
 - `p.riscatto3816`: il presidente apre il colloquio con «Abbiamo deciso di riscattarti: N presenze, e il mister ha garantito per te. Adesso sei nostro davvero.» (o l'obbligo scattato), tre risposte.
 - La riga del compagno del rientro passa alle giornate 3-5, per non uscire nella stessa settimana del mister.
 - Gancio solo collaudo `__CPM_MISTER3816` (forza il cambio panchina). Rosso `__CPM_NO_G3816`.
-- Guardiano `npm run passaggi-3816`: quattro fini stagione vere (rientro da capitano, riscatto, mister nuovo da capitano, nessun cambio); club, mister, fascia e lega di prima e dopo, ogni cambio deve avere la sua spiegazione e nessun racconto dove non cambia niente. Verde; rosso con 9 guasti.
+- Guardiano `npm run passaggi-3816`: cinque fini stagione vere (rientro da capitano, riscatto, mister nuovo da capitano, nessun cambio, retrocessione); club, mister, fascia e lega di prima e dopo, ogni cambio deve avere la sua spiegazione e nessun racconto dove non cambia niente. Verde; rosso con 9 guasti.
 - Verdi anche rientro-3814, presidente-3087, test:logic, save-compat, career-critical.
-- Restano per i blocchi dopo: promozione/retrocessione dentro il guardiano (oggi solo avviso e riga di registro), trasferimento accettato a gennaio, svincolo, Primavera → prima squadra, tornei estivi, ritiro.
+- Retrocessione: gia spiegata (riga di registro + presidente), ora dentro il guardiano. Restano per i blocchi dopo: trasferimento accettato a gennaio, svincolo, Primavera → prima squadra, tornei estivi, ritiro.

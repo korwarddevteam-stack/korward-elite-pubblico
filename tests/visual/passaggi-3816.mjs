@@ -1,7 +1,7 @@
 /* [giro 3816 · PO-4043, Antonio 30/12 «Copri tutti gli scenari possibili» · «Immedesimato nella vita e nelle dinamiche di un calciatore»]
    Ogni cambio al passaggio di stagione ha la sua spiegazione. Fine stagione vera (startNewSeason) in quattro casi:
    1 rientro dal prestito da capitano · 2 riscatto (opzione esercitata) · 3 mister nuovo da capitano (cambio forzato __CPM_MISTER3816=1) ·
-   4 resti, niente cambia (__CPM_MISTER3816=0). Per ognuno: club, mister, fascia e lega di prima e dopo; ogni cambio deve avere una riga
+   4 resti, niente cambia (__CPM_MISTER3816=0) · 5 retrocessione (la lega cambia: la spiegazione e' la riga della retrocessione). Per ognuno: club, mister, fascia e lega di prima e dopo; ogni cambio deve avere una riga
    (registro o diario) o un racconto in arrivo (mister3816, rientro3814, riscatto3816) che lo spieghi; nessun racconto dove non cambia niente.
    Poi la riga del mister in settimana 2 (percorso «Avanza») e la prima domanda del presidente (riscatto).
    Verde + rosso (CPM_NO_G3816=1 con __CPM_NO_G3814/3815: il gioco di prima, deve cadere). */
@@ -10,6 +10,8 @@ const ROSSO = !!process.env.CPM_NO_G3816, v = 74;
 const atm = { id: 'atm', n: 'AT Manzanares', a: 'ATM', p: 92, c: '#dc2626', c2: '#f5f5f5', nat: '🇪🇸', lg: 'Liga Ibérica' };
 const sev = { id: 'sev', n: 'FC Hispalense', a: 'HIS', p: 84, c: '#f5f5f5', c2: '#dc2626', nat: '🇪🇸', lg: 'Liga Ibérica' };
 const stats = { 'velocità': v, tecnica: v, fisico: v, 'mentalità': v, tiro: v, passaggio: v, dribbling: v, posizionamento: v };
+const IDS = [['juve','Torino Athletic'],['inter','FC Nerazzurri'],['milan','AC Rossoneri'],['napoli','FC Partenope'],['roma','FC Capitale'],['lazio','FC Biancoceleste'],['ata','FC Bergamo'],['fio','FC Viola'],['tor','FC Granata'],['bol','FC Felsineo'],['udi','FC Friulano'],['sas','FC Neroverde'],['cag','FC Sardo'],['sam','FC Blucerchiati'],['gen','FC Genova'],['ver','FC Scaligero'],['mon2','FC Brianzolo'],['lec','FC Salento']];/* come classifica-94: il club dell'eroe ultimo in Lega A */
+const lec = { id: 'lec', n: 'FC Salento', a: 'SAL', p: 66, c: '#facc15', c2: '#dc2626', nat: '🇮🇹', lg: 'Lega A' };
 const S = 3, prest = type => ({ type, parentClubId: 'atm', parentClub: atm, untilSeason: S + 1, matches1963: 0, parentContract: { duration: 2, wage: 20000, expiresAtSeason: S + 3 } });
 const base = (x = {}) => ({ name: 'Marco Ferri', nation: 'Italia', avatarId: 0, proStatus: 'pro', season: S, week: 38, weekLived: false, age: 24, ovr: v, tutorialDone: true, position: 'ATT', jerseyNum: 9, hasAgent: true, bankBalance: 50000,
   club: sev, stats, form: 60, morale: 60, fatigue: 20, coachTrust: 70, teamChemistry: 50, popularity: 30, matches: 30, goals: 10, matchHistory: [], log: [], diary: [], calendar: [], standings: [], worldMemory: [],
@@ -18,7 +20,8 @@ const CASI = [
   { n: '1 rientro da capitano', p: base({ isCaptain: true, loan: prest('prestito') }), m: null, atteso: { club: 'atm', cap: false, rac: ['mister3816', 'rientro3814'], fascia: 'club' } },
   { n: '2 riscatto', p: base({ loan: prest('prestito con opzione') }), m: 0, atteso: { club: 'sev', rac: ['riscatto3816'], q: /Abbiamo deciso di riscattarti: 30 presenze/ } },
   { n: '3 mister nuovo da capitano', p: base({ isCaptain: true }), m: 1, atteso: { club: 'sev', cap: false, rac: ['mister3816'], fascia: 'mister' } },
-  { n: '4 resti, niente cambia', p: base({}), m: 0, atteso: { club: 'sev', rac: [] } }];
+  { n: '4 resti, niente cambia', p: base({}), m: 0, atteso: { club: 'sev', rac: [] } },
+  { n: '5 retrocessione', p: base({ club: lec, coach: { name: 'Mister Salentino', style: 'Bilanciato', trustMod: 0 }, standings: IDS.map(([id, n], i) => ({ id, n, p: 38, w: 20 - i, d: 6, l: 12 + i - 6, gf: 60 - i * 2, ga: 30 + i * 2, gd: 30 - i * 4, pts: 80 - i * 3 })) }), m: 0, atteso: { club: 'lec', lg: 'Lega B', rac: [] } }];
 const srv = await startServer(), b = await launchBrowser(), guasti = [], esito = {};
 const apri = async (nome, save, m) => {
   const page = await b.newPage({ viewport: { width: 384, height: 758 }, isMobile: true, hasTouch: true }); await installCdnRoutes(page);
@@ -36,7 +39,7 @@ for (const c of CASI) {
   const rac = ['mister3816', 'rientro3814', 'riscatto3816'].filter(k => p[k] && p[k].s === S + 1);
   esito[c.n] = { prima, dopo, rac, fascia: p.mister3816 && p.mister3816.fascia };
   if (p.season !== S + 1) { no('stagione non cambiata'); await page.close(); continue; }
-  if (dopo.club !== c.atteso.club) no(`club ${dopo.club}`);
+  if (dopo.club !== c.atteso.club) no(`club ${dopo.club}`); if (c.atteso.lg && dopo.lg !== c.atteso.lg) no(`lega ${dopo.lg}, attesa ${c.atteso.lg}`);
   if (c.atteso.cap === false && dopo.cap) no('resti capitano senza che nessuno ti abbia dato la fascia');
   /* ogni cambio ha la sua spiegazione */
   if (prima.club !== dopo.club && !(testo.includes(p.club.n) && rac.includes('rientro3814'))) no('cambio di club senza spiegazione');
