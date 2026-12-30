@@ -6232,13 +6232,6 @@ function ThreeMatchView(props){
       /* asse di riferimento: la z locale del piede, se non e' quasi verticale; la stessa scelta per presa e posa */
       _v500a.set(0,0,1).applyQuaternion(qp);const useX=Math.abs(_v500a.y)>0.9;const yaw=(q)=>{_v500b.set(useX?1:0,0,useX?0:1).applyQuaternion(q);return Math.atan2(_v500b.x,_v500b.z);};
       let d=yaw(qg)-yaw(qp);while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;_q500.setFromAxisAngle(_Y500,d);qg.copy(_q500).multiply(qp).normalize();};
-    const _v3701=new THREE.Vector3(),_w3701=new THREE.Vector3(),_q3701=new THREE.Quaternion(),_p3701=new THREE.Quaternion();
-    /* [giro 3701] caviglia G e direzione qg volute per un piede -> alzate/raddrizzate quanto basta perche' tallone e punta non stiano sotto il prato; k = quanto vale */
-    const _erba3701=(av,b,Tp,Qp,G,qg,ry,k)=>{if(!b||av._isRef||(typeof window!=='undefined'&&window.__CPM_NO_G3701))return false;const o=_v3701.setFromMatrixPosition(b.matrixWorld).sub(Tp),g0=G.y;
-      if(G.y<ry+0.09)G.y=ry+0.09;/* la posa mescolata (corsa che sfuma nella guardia, col bacino gia' basso) teneva la caviglia fino a 0,06 u SOTTO il prato: si piega il ginocchio */
-      const lim=Math.min(G.y+o.y,ry+0.03)-0.005;let tocco=G.y>g0;o.applyQuaternion(_q3701.copy(Qp).invert());const punta=q=>G.y+_w3701.copy(o).applyQuaternion(q).y;
-      if(punta(qg)<lim){tocco=true;_p3701.copy(qg);_imbardata500(_p3701,Qp);if(punta(_p3701)<lim)qg.copy(_p3701);else{let a=0,c=1;for(let n=0;n<6;n++){const m=(a+c)/2;if(punta(_q3701.copy(qg).slerp(_p3701,m))<lim)a=m;else c=m;}qg.slerp(_p3701,c);}}
-      const m=ry+0.025-punta(qg);if(m>0){G.y+=m;tocco=true;}G.y=g0+(G.y-g0)*k;return tocco;};
     const _FERMI1022=/^(miss|pressing|chiamata|dribble)$/;/* [giro 1022 pezzo 5] anche pressing, chiamata e conduzione quando la radice e' ferma: la clip corre, il corpo no = corsa sul posto *//* [giro 1022] gesti fatti da fermo: i piedi restano piantati (regola dei passi 469) */
     /* [giro 2268 PO-2495. Rosso __CPM_NO_G2268, guardiano portiere-fluido-2268] IL PASSETTO DA FERMO NON SCATTA. MISURATO (12 azioni, ossa del portiere
        a ogni fotogramma): a ogni passo il piede si staccava di 6-7 cm in UN fotogramma e tornava giu' allo stesso modo (ginocchio 13-18 gradi, contro
@@ -6250,7 +6243,6 @@ function ThreeMatchView(props){
        l'eroe che si volta verso il pallone in arrivo (giro 3292, solo nel fotogramma disegnato) girava come una statua, coi due piedi che spazzavano 45 cm di prato
        in 0,3 s: la regola dei passi lavorava sul verso di prima. Ora lavora sul verso DISEGNATO (av._y3763, lo stesso che si disegna in questo fotogramma). */
     const _passi469=(av,aDt,puo)=>{if(!av||av._y3763==null||!av.root)return _passiR3763(av,aDt,puo);const y=av.root.rotation.y;av._u3763=av._y3763;av.root.rotation.y=av._y3763;try{_passiR3763(av,aDt,puo);}finally{av.root.rotation.y=y;av.root.updateMatrixWorld(true);}};
-    const _pesoGuardia3701=av=>{try{return av._idleDif.isRunning()?Math.min(1,av._idleDif.getEffectiveWeight()*1.25):0;}catch(_e){return 0;}};
     const _passiR3763=(av,aDt,puo)=>{try{if(!av||!av.root||!av._footL||!av._footR||!av.proc)return;
       const P=av._p469||(av._p469={w:0,pr:null,T:[new THREE.Vector3(),new THREE.Vector3()],Q:[new THREE.Quaternion(),new THREE.Quaternion()],f:[0,1].map(()=>({pin:null,p:new THREE.Vector3(),q:new THREE.Quaternion(),st:null,sf:new THREE.Vector3(),sq:new THREE.Quaternion()}))});
       _W469.dt68=aDt>0?aDt:0;_W469.n68=P.n68=(P.n68||0)+1;/* [giro 2268] tempo e aggiornamenti di questo corpo, per la velocita' del ginocchio */
@@ -6286,13 +6278,6 @@ function ThreeMatchView(props){
           {const F=P.f[i];if(F.dk>0){/* [giro 2268] anche la direzione del piede si scioglie in un attimo, non in un fotogramma (60 gradi, gi97) */F.dk-=(aDt||0)/0.18;if(F.dk>0){W.q.identity().slerp(F.dq,F.dk*F.dk*(3-2*F.dk));Q[i].premultiply(W.q);}}}
           if(O[i].lengthSq()>1e-8||P.f[i].dk>0){const g=gambe[i];W.f.set(Math.sin(av.root.rotation.y),0,Math.cos(av.root.rotation.y));W.G.copy(T[i]).add(O[i]);_gamba469(g[0],g[1],g[2],W.G,Q[i],W.f);}}
         gambe.forEach(g=>g.forEach(_uscita469));P.w0=1;return;}
-      const _gd3701=(!av._isGk&&!av._gName&&av._idleDif&&_pesoGuardia3701(av))||0;
-      if(P.w<=0&&_gd3701>0.02&&puo&&gambe[0]&&gambe[1]&&av.proc.position.y<0.05&&!(typeof window!=='undefined'&&window.__CPM_NO_G3701)){/* [giro 3701] la guardia che riparte: i piedi non sono piu' piantati ma la posa resta bassa finche' non sfuma */
-        const W=_W469,T=P.T,Q=P.Q,bl=[av._ballL,av._ballR],fw=W.f.set(Math.sin(av.root.rotation.y),0,Math.cos(av.root.rotation.y));P.k29=null;if(P.o29)P.o29.forEach(o=>o.set(0,0,0));P.f.forEach(F=>{F.pin=null;F.st=null;});
-        gambe.forEach(g=>g.forEach(_ingresso469));gambe[0][0].parent.updateWorldMatrix(true,false);gambe.forEach(g=>g[0].updateWorldMatrix(false,true));
-        for(let i=0;i<2;i++){gambe[i][2].getWorldPosition(T[i]);gambe[i][2].getWorldQuaternion(Q[i]).normalize();}
-        for(let i=0;i<2;i++){W.G.copy(T[i]);W.qg.copy(Q[i]);if(_erba3701(av,bl[i],T[i],Q[i],W.G,W.qg,rp.y,_gd3701))_gamba469(gambe[i][0],gambe[i][1],gambe[i][2],W.G,W.qg,fw);}
-        gambe.forEach(g=>g.forEach(_uscita469));P.w0=1;return;}
       if(P.w<=0){P.k29=null;if(P.o29)P.o29.forEach(o=>o.set(0,0,0));P.f.forEach(F=>{F.pin=null;F.st=null;});if(P.w0>0){gambe.forEach(g=>{if(g)g.forEach(_ingresso469);});}P.w0=0;return;}
       if(!gambe[0]||!gambe[1])return;P.k29=null;
       gambe.forEach(g=>g.forEach(_ingresso469));
@@ -6307,7 +6292,7 @@ function ThreeMatchView(props){
          lavoro/205 e unione 455 massimo 0,031 e 0,019 sopra i corpi fermi, 0 letture oltre 0,04; dall'unione 469 a main 0,05-0,144, 1-6
          letture oltre 0,04 a corsa. Rosso __CPM_NO_G500D (quota piantata, come il 469). */
       const _vy500=!(typeof window!=='undefined'&&window.__CPM_NO_G500D);
-      const _n68=!(typeof window!=='undefined'&&window.__CPM_NO_G2268B);const passa=P.f.some(F=>F.st);
+      const _n68=!(typeof window!=='undefined'&&window.__CPM_NO_G2268B);let passa=P.f.some(F=>F.st);
       /* [giro 2315 PO-2542, rosso __CPM_NO_G2315] IL PASSO D'ASSESTAMENTO E' UN PASSO, NON UN COLPO. Chi si ferma dopo il tiro sposta i piedi di 5-20 cm:
          il piede saliva sempre di 13 cm e quasi tutti nel primo fotogramma (radice del seno), cioe' 37-43 gradi di ginocchio in 33 ms, a destra e a
          sinistra di seguito. Ora sale in proporzione al passo (4-13 cm), con partenza e arrivo morbidi, in 0,26 s.
@@ -6323,7 +6308,7 @@ function ThreeMatchView(props){
           const g64=F.q.angleTo(Q[i]);if(g64>1.9)F.q.rotateTowards(Q[i],g64-1.9);/* mai oltre 110 gradi dalla posa: a 180 il giro piu' corto cambia verso e il piede saltava di 90 gradi (rovesciata) */}else F.sc64=false;/* anche la direzione: dal piede com'era disegnato alla posa, senza ricavare l'imbardata (con la punta in giu' l'asse di riferimento cambiava e il piede si girava di 120-156 gradi in un fotogramma) */
         /* [giro 3764] IL PIEDE LONTANO FA UN PASSO, NON UN SALTO. MISURATO (film a passo fisso, 9 scene): chi cambiava posa da fermo (guardia, riposo) si trovava un piede a 50-90 cm da dov'era il fotogramma prima. Ora parte subito il passo, anche se l'altro piede sta passando; il salto resta solo per i tagli di scena (oltre 1,6). */
         const _lon3764=F.pin?F.pin.distanceTo(T[i]):0,_sal3764=P.tol1022?1.2:_n29?0.95:_PASSI469.salto,_pas3764=on&&!av._isGk&&_lon3764<1.6&&!(typeof window!=='undefined'&&window.__CPM_NO_G3764);
-        if(_lon3764>_sal3764&&_pas3764){if(!F.st)F.st={from:F.sf.copy(F.pin),qf:F.sq.copy(F.q),u:0,l:_lon3764,h:_PASSI469.alza};}
+        if(_lon3764>_sal3764&&_pas3764){passa=true;if(!F.st)F.st={from:F.sf.copy(F.pin),qf:F.sq.copy(F.q),u:0,l:_lon3764,h:P.f[1-i].st?0.04:_PASSI469.alza};}/* con l'altro piede in aria questo resta basso: il corpo non deve restare sospeso */
         else if(_lon3764>_sal3764){F.pin.copy(T[i]);F.q.copy(Q[i]);F.st=null;F.gr1022=T[i].y<=Math.min(T[0].y,T[1].y)+0.03;}}
       if(on&&!passa){let k=-1,dk=P.tol1022||_PASSI469.tol;for(let i=0;i<2;i++){const F=P.f[i];if(!F.pin)continue;const d=Math.hypot(F.pin.x-T[i].x,F.pin.z-T[i].z);if(d>dk&&!(_vy500&&T[1-i].y>T[i].y+0.02)){dk=d;k=i;}}/* [giro 500] si passa solo con l'altro piede in appoggio nella posa (non piu' alto di 2 cm): se la clip alza l'altro piede il passo aspetta che torni giu' */
         if(k>=0){const F=P.f[k];F.st={from:F.sf.copy(F.pin),qf:F.sq.copy(F.q),u:0,l:dk,h:_n2315&&!av._isGk?Math.min(_PASSI469.alza,(typeof window!=='undefined'&&window.__CPM_NO_G3764?0.035:0.075)/* [giro 3764] il passo corto si alza come uno vero: con 3-6 cm il piede rasentava il prato e sembrava strisciare */+0.3*Math.hypot(F.pin.x-T[k].x,F.pin.z-T[k].z)):null};}}
@@ -6332,10 +6317,6 @@ function ThreeMatchView(props){
           const _to=F.st.to||T[i],_qt=F.st.qt||Q[i];F.pin.lerpVectors(F.st.from,_to,e);F.lift500=F.st.h!=null?Math.pow(Math.sin(Math.PI*u),2)*F.st.h:_alza2268(u,F.st);F.pin.y+=F.lift500;/* prima si alza, poi va, poi scende: il piede non striscia */F.q.copy(F.st.qf).slerp(_qt,e);if(u>=1){F.pin.copy(_to);F.q.copy(_qt);F.st=null;F.gr1022=true;}}
         W.G.copy(T[i]).lerp(F.pin,P.w);if(_vy500)W.G.y=T[i].y+(F.st?F.lift500:0)*P.w;if(P.tol1022)W.G.y=T[i].y+(Math.min(T[0].y,T[1].y)-T[i].y)*P.w;/* [giro 1022 pezzo 5] corsetta da ferma: i due piedi alla quota del piede piu' basso della posa, cioe' a terra, niente marcia sul posto *//* [giro 500] quota dalla posa */if(!F.st&&F.gr1022&&_n68&&!F.sc64){/* [giro 2268] un piede piantato con la punta in giu' si appoggia, non resta infilato nell'erba */W.q.copy(F.q);_imbardata500(W.q,Q[i]);if(W.q.angleTo(F.q)>0.12)F.q.slerp(W.q,1-Math.exp(-(aDt||0)*9));}
         W.qg.copy(Q[i]).slerp(F.q,P.w);if(_n68&&!F.sc64&&F.st&&F.gr1022&&_vy500&&!P.tol1022){W.q.copy(W.qg);_imbardata500(W.q,Q[i]);W.qg.slerp(W.q,Math.min(1,F.st.u/0.6));}/* [giro 2268] il passo parte dalla direzione del piede piantato: prima cambiava regola in un fotogramma (piede girato di 61 gradi, gi1) */else if(_vy500&&!F.sc64&&!P.tol1022&&!(F.gr1022&&!F.st&&!(typeof window!=='undefined'&&window.__CPM_NO_G1022D)))_imbardata500(W.qg,Q[i]);/* [giro 1022 pezzo 5, rosso __CPM_NO_G1022D] piede piantato A TERRA (presa col piede in appoggio o fine di un passo): tiene tutta la sua direzione, non solo l'imbardata; la posa ferma ondeggia e la punta strisciava (misurato: 6% dei fotogrammi in presa oltre 0,4 u/s di punta). Il piede piantato in aria resta come al giro 500 *//* [giro 1022 pezzo 5] corsetta da ferma: il piede piantato tiene anche la sua direzione (quella della posa oscilla e la punta strisciava) */
-        /* [giro 3701 PO-3928, rosso __CPM_NO_G3701, guardiano volano-366] LA PUNTA NON VA SOTTO L'ERBA. MISURATO (difensori che si fermano in guardia, 37 letture):
-           il piede piantato teneva la direzione della corsa, con la punta in giu', mentre la caviglia scendeva alla quota della posa: suola fino a 0,25 u sotto il prato
-           per 0,1-0,3 s. Ora il piede si raddrizza quanto basta perche' la punta si fermi sul prato, e la caviglia non scende sotto la sua quota da fermo. */
-        _erba3701(av,ball[i],T[i],Q[i],W.G,W.qg,ry,Math.max(P.w,_gd3701));
         (F.qo||(F.qo=new THREE.Quaternion())).copy(W.qg);if(W.G.distanceToSquared(T[i])>1e-8||Math.abs(W.qg.dot(Q[i]))<0.99999){const g=gambe[i];_gamba469(g[0],g[1],g[2],W.G,W.qg,fw);}
 }
       gambe.forEach(g=>g.forEach(_uscita469));P.w0=P.w;if(P.o29)P.o29.forEach(o=>o.set(0,0,0));
