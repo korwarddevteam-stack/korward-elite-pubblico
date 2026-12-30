@@ -13,3 +13,6 @@ e' arrivata. Se cambiano stagione, club dell'eroe o cessioni la passata riparte 
 
 Censimento dei tocchi (4 schede, 98 tasti, 3D acceso): gli altri tempi alti («Notizie e voci» 1,46 s, «Investimento» 0,59, «‹ Conto» 0,49) non si ripetono
 toccandoli da soli a pagina ferma (0,06-0,17 s): era lavoro delle scene preparate dietro. «Festeggia con la squadra» 0,60 s apre una scena.
+
+**memoria-2483**: parti A e B verdi col ramo dei giri 3860-3861 (Home dopo 1 e 2 partite sotto il tetto). Il suo braccio rosso 3463 non cade piu' (151 MB, scene 0):
+stesso risultato sulla 820 senza questi giri (150 MB, scene 0). Quella controprova va rifatta da chi segue il guardiano; causa non cercata qui.
