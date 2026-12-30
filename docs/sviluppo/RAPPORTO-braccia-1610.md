@@ -1810,3 +1810,46 @@ Solo prove, gioco invariato.
 - Correzione (src/12, `O9.i34`/`O9.k48`, rosso `__CPM_NO_G3848`): vale anche per la punizione messa in area e presa da loro; la camera parte subito dal lato del pallone.
 - Misura (gi13, gi51, due partenze, ultimi 2 s): pallone nel quadro da 0,02-0,05 a 0,82-0,88, eroe sempre dentro; giro massimo della camera non peggiore (gi51 108 -> 93 gradi al secondo rispetto alla prima stesura).
 - Guardiano `punizione-persa-3848` (68 s). Verdi anche punizione-larga-2494, intercetto-quadro-3734, cross-respinto-3749, parata-quadro-3731, parata-dritta-3786, murata-2118, punizione-ferma-3211. Non girati: gate completo, partita-vera, telefono.
+
+## Giro 3849 · PO-4076 — tiro del compagno murato: il pallone resta nel quadro
+
+- Sintomo (partita vera seme 482 hl 2, assist, anche 476 hl 6 e 478 hl 7): dopo il muro il pallone rotolava 11 u verso la camera ferma e usciva dal bordo basso; per 1,6 s restava il prato.
+- Correzione (src/12, blocco 1807, `_m49`, rosso `__CPM_NO_G3849`), solo col tiro del compagno murato: la camera arretra col pallone (al piu' 18 u), gira fino a 0,35 rad dalla sua parte se la respinta e' lunga e guarda a meta' fra chi ha tirato e il pallone. Difensore, muro ed esito invariati (giro 3832).
+- Misura (ultimi 2,5 s, pallone nello schermo, sette prove): verde 1,00 ovunque; rosso 0,00 in tre, 0,45-0,65 in tre, 1,00 in una.
+- Guardiano `murato-pallone-3849` (gi41, gi25, gi26; 94 s in coppia).
+- Verdi: muro-compagno-2143, compagno-1807, gol-compagno-2779, assist-fuori-2179, pallone-vista-2084, gol-compagno-fermo-3532, testa-fuori-2274, parata-tiratore-3571.
+- Rossi anche senza questa modifica (provati su 5decbf4dd): palo-compagno-2273 e muro-compagno-3832, in tutti e due e' il braccio rosso che non mostra piu' il difetto, il verde e' buono.
+- Non girati: gate completo, partita-vera, telefono.
+
+## Giro 3879 · PO-4106 — due guardiani della camera riparati (solo prove, il gioco non cambia)
+
+- **gol-subito-spalle-3554** era rosso (gi132: viso alla camera 0,25 contro 0,2), con lo stesso valore anche prima dell'unione con la 820. Due cause nella prova: il primo fotogramma di gi132 portava ancora il «pallone in rete» della scena prima, quindi si contava anche l'attesa; e il pallone entra mentre l'eroe e' nell'affondo a vuoto, poi gli servono altri 0,4 s per girarsi. Ora l'ingresso e' il passaggio da fuori a dentro e il viso si conta da 1 s dopo. Soglie invariate. Misurato: verde 0 e 0, rosso 1 e 1.
+- **palo-compagno-2273** aveva il braccio rosso cieco (14 su 14): il difetto c'e' ancora, ma compare 0,8-1,4 s dopo il legno, oltre la finestra giudicata. Ora si giudicano 80 fotogrammi invece di 14, con partenza fissa. Misurato: verde 80/80 in tre scene; rosso 42, 25 e 80 (in gi108 il pallone resta vicino alla porta). Buono anche con la partenza 2.
+- Non girati: gate completo, partita-vera.
+
+## Giro 3880 · PO-4107 — cambio di gioco: dopo il gol la camera resta su chi ha segnato, ed e' lui che esulta
+
+- **Difetto** (partita vera, seme 490, momento 2, «Lancio diagonale a cambiare fronte»): l'eroe lancia Russell, Russell crossa, Spencer segna. Finito il volo la camera lasciava Spencer, attraversava circa 40 metri di prato vuoto e si fermava su Russell a braccia alzate a meta' campo; Spencer restava fermo a braccia basse.
+- **Causa**: a volo finito chi attacca il cross non e' piu' indicato (`crossRcvMesh` nullo) e sia la camera (blocco 1807) sia l'esultanza (`_scorer373`) ripiegavano sul primo ricevente (`passTargetMesh`).
+- **Correzione** (src/12, rosso `__CPM_NO_G3880`): a tiro concluso la camera non cambia piu' uomo; per l'esultanza vince chi ha segnato (`_mar3423`, giro 3423) quando i compagni sono due.
+- **Guardiano** `chi-segna-3880` (gi181, tre partenze): verde salto 0,5 u e braccia su 1,0; rosso 10,7-13 u e 0.
+- Prima e dopo: `chi-segna-3880-prima.jpg`, `chi-segna-3880-dopo.jpg`.
+- Non girati: gate completo, partita-vera.
+
+## Giro 3881 · PO-4108 — l'assist porta il nome di chi ha battuto
+- Difetto (partita vera, seme 493 momento 6): angolo di Russell, gol dell'eroe, cartello «Assist Hughes». Causa: sul gol dell'eroe il nome usciva a sorte da tutta la rosa.
+- Correzione (`_r81` in src/15, rosso `__CPM_NO_G3881`): su cross e angolo il nome e' quello del crossatore della scena; negli altri casi resta a sorte, ma fra i compagni in campo.
+- Guardiano `assist-vero-3881` (nome letto dallo schermo): seme 493 angolo e seme 603 cross. Verde Russell e Spencer, rosso Hughes e nessuno. Due giri su due.
+- Verdi vicini: rigore-senza-assist-3641, marcatore-esulta-3423, chi-segna-3880, save-compat, una-traduzione, mappa-unica, test:logic 81/0. Foto assist-vero-3881-prima/dopo.jpg.
+
+## Giro 3882 · PO-4109 — largo-eroe-3255 riparato (solo prove)
+- Il braccio rosso non provava piu' il difetto sulle due scene vecchie (0,91 e 1,0 u contro 0,8). Quale regola nuova lo copra non e' stato trovato (dodici provate, nessuna). Aggiunta una terza scena, seme 436 momento 4: verde 1,11, rosso 0,62, uguale tre volte su tre. Soglie invariate.
+- Non girati: gate completo, partita-vera, telefono.
+
+## Giro 3883 · PO-4110 — cross sul secondo palo, tiro e parata con la porta davanti
+- Difetto (partita vera, seme 495 momento 4, «Cross servito · parato»): camera quasi sulla linea di fondo, porta fuori dallo schermo per l'83% del tempo dopo il tiro.
+- Causa: la camera del cross (1281/2780) si orientava sul bersaglio dell'arco, che sul cross riuscito e' piu' lontano del punto di caduta vero (1/0,85, giro 364).
+- Correzione (src/12, `_g364.arr`, `A.r83`, rosso `__CPM_NO_G3883`): punto di caduta vero; la camera parte dall'angolo piu' vicino alla porta che tiene pallone e ricevente nel quadro e gira mentre il cross vola; lo sguardo resta fra i due fino al colpo.
+- Misure: porta nel quadro 100% (rosso 17%), pallone e ricevente in volo 100%, passo della camera al massimo 0,42 u a fotogramma.
+- Guardiano `cross-porta-3883` (una sola scena: in otto partite cercate non ne sono uscite altre). Bracci rossi di marcatore-rete-3155 e secondo-palo-2780: spengono anche il 3883. Verdi 13 controlli sui cross e sul tiro del compagno.
+- Rosso gia' prima di questo giro: respinta-lunga-2275 (braccio di confronto, 0,85 contro 0,5). Non girati: gate completo, partita-vera, telefono, cross-area-1281 e fasce-364 (lenti, al treno).

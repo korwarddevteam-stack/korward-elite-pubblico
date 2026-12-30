@@ -784,7 +784,9 @@ function FigurinaKorward23({url,tipo,nome,ruolo,col,col2,w,h,titolo,style,rest,c
   const righe=[];
   if(w>=52&&!vecchia){
     const cogn=String(D.cognome||"").toUpperCase();
-    if(cogn){const f=_passoFS23(cogn,disp,[FS.subhead,FS.bodyLg,FS.body,FS.small,FS.caption],FW.black);righe.push({k:"cognome",t:cogn,fs:f||FS.caption,a:f?1:Math.ceil(_largTesto23(cogn,FS.caption,FW.black)/Math.max(1,disp))});}
+    if(cogn){const f=_passoFS23(cogn,disp,[FS.subhead,FS.bodyLg,FS.body,FS.small,FS.caption],FW.black);/* [giro 3838] un cognome lungo («SETTECENTONOVE») non va piu' a capo spezzato a meta': resta su una riga e si stringe in larghezza (rosso __CPM_NO_G3838N) */
+      const _sx=!f&&!(typeof window!=='undefined'&&window.__CPM_NO_G3838N)?Math.max(0.55,disp/Math.max(1,_largTesto23(cogn,FS.caption,FW.black)+2)):0;
+      righe.push({k:"cognome",t:cogn,fs:f||FS.caption,sx:_sx>0&&_sx<1?_sx:0,a:(f||_sx)?1:Math.ceil(_largTesto23(cogn,FS.caption,FW.black)/Math.max(1,disp))});}
     if(D.ruolo){let r=String(D.ruolo).toUpperCase();let f=_passoFS23(r,disp-12,[FS.small,FS.caption],FW.bold);if(!f&&r.indexOf(" · ")>0){r=r.split(" · ")[0];f=_passoFS23(r,disp-12,[FS.small,FS.caption],FW.bold);}if(f)righe.push({k:"ruolo",t:r,fs:f,a:1});}
     if(D.cm){const t=D.cm+" cm · "+D.kg+" kg";const f=_passoFS23(t,disp,[FS.small,FS.caption],FW.semibold);if(f)righe.push({k:"fisico",t,fs:f,a:1});}
     if(D.nome){const f=_passoFS23(D.nome,disp,[FS.body,FS.small,FS.caption],FW.medium);if(f)righe.push({k:"nome",t:D.nome,fs:f,a:1});}
@@ -860,7 +862,7 @@ function FigurinaKorward23({url,tipo,nome,ruolo,col,col2,w,h,titolo,style,rest,c
           ?<div key={r.k} style={{fontSize:r.fs,lineHeight:1.18,color:inkPill,background:c1,borderRadius:RAD.pill,padding:"1px 6px",fontWeight:FW.bold,letterSpacing:.4,whiteSpace:"nowrap"}}>{r.t}</div>
           :<div key={r.k} className={r.k==="fisico"?"cpm-num":undefined} style={{fontSize:r.fs,lineHeight:1.18,maxWidth:"100%",
               color:r.k==="cognome"?TH.text:TH.muted,fontWeight:r.k==="cognome"?FW.black:(r.k==="fisico"?FW.semibold:FW.medium),
-              letterSpacing:r.k==="cognome"?.4:0,whiteSpace:r.a>1?"normal":"nowrap",wordBreak:"normal",overflowWrap:r.a>1?"anywhere":"normal"}}>{r.t.replace(/-/g,"-\u200b")}</div>)}
+              letterSpacing:r.k==="cognome"&&!r.sx?.4:0,...(r.sx?{display:"inline-block",maxWidth:"none",transform:`scaleX(${r.sx.toFixed(3)})`,transformOrigin:"center"}:{}),whiteSpace:r.a>1?"normal":"nowrap",wordBreak:"normal",overflowWrap:r.a>1?"anywhere":"normal"}}>{r.t.replace(/-/g,"-\u200b")}</div>)}
       </div>}
     </div>);
 }
