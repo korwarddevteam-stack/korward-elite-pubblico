@@ -5,9 +5,6 @@ name: Prove del rilascio (giro 3797)
 # Massimo 4 macchine insieme, come il trenino del giro: il deploy tiene i suoi posti.
 on:
   workflow_dispatch:
-  push:   # solo per provarla prima che sia su main
-    branches: [claude/project-thread-aqxl9a]
-    paths: ['.github/workflows/prove-rilascio-3797.yml']
 permissions:
   contents: read
 concurrency:

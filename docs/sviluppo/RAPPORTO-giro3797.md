@@ -13,3 +13,14 @@ Mandato: sulla 817 online far girare il Salerno a processore 4 volte più lento 
 - `node ci-runner.mjs solo <a> <b>…`: quei passi in fila, un rosso si riprova una volta.
 - `.github/workflows/prove-rilascio-3797.yml` («Prove del rilascio»): Salerno ×3, Nazionale corta e le 17 sentinelle in 9 gruppi, 4 macchine insieme.
   Quando il file è su main: `gh api -X POST repos/korwarddevteam-stack/korward-elite-pubblico/actions/workflows/prove-rilascio-3797.yml/dispatches -f ref=<ramo>`
+
+## Esiti (30/12)
+- Salerno ×4 sulla 817, GitHub Actions: 7 verdi su 7, in campo 18-35 s dopo il tocco, avviso mai, rete mai. Rosso sul banco: la rete interviene.
+- Sentinelle su GitHub: vedi la corsa 52682020328. Nazionale intera: quarti, Coppa delle Nazioni, girone e qualificazione verdi; la finale ai rigori era rossa due volte
+  perché la prova smetteva di aspettare durante la premiazione: ora la serie si salta col suo tasto dopo 8 s.
+- 811: nessun rosso del gioco da confrontare.
+
+## memoria-2483 ferma sulla 818 (segnalazione del treno)
+Non è un blocco del giocatore. La finestra era «Il conto delle parole»: con tocchi veri si chiude al primo tocco a 360×640, 384×758, 412×915 e 1280×720.
+Il robot sceglieva il tasto `(same + i) % n`: fermo sulla stessa schermata i due numeri crescono insieme, quindi salta un tasto sì e uno no; con 24 tasti metà resta irraggiungibile.
+Stesso salvataggio, partenza pari: ferma 45 passi; dispari: chiusa. Con `i % n`: chiusa in 5-6 passi in entrambi i casi. Corretti memoria-2483 e censo-3559.

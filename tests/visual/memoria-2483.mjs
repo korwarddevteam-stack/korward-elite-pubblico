@@ -129,7 +129,7 @@ if (PARTE.includes('B')) {
     if (await page.evaluate(() => !!document.querySelector('[data-cpm="foglio2760"]'))) { if (!(await tap('Annulla')) && !(await tap('×'))) await page.keyboard.press('Escape').catch(() => {}); await sleep(800); continue; }
     const ts = await tasti(); let fatto = false, scelto = '';
     for (const re of PRIO) { const m = ts.find(x => re.test(x) && (cnt[x] || 0) < 4); if (m && await tap(m)) { fatto = true; scelto = m; break; } }
-    if (!fatto && ts.length) { const c = ts.filter(x => (cnt[x] || 0) < 2), pool = c.length ? c : ts; const m = pool[(STAG3796 ? i : same + i) % pool.length]; if (await tap(m)) scelto = m; }
+    if (!fatto && ts.length) { const c = ts.filter(x => (cnt[x] || 0) < 2), pool = c.length ? c : ts; const m = pool[i % pool.length]/* [giro 3797] same + i cresceva di 2 a passo: con un numero pari di tasti meta' non veniva mai toccata (818: ferma 45 passi davanti a «Una stretta di mano», che il giocatore chiude al primo tocco) */; if (await tap(m)) scelto = m; }
     if (scelto) cnt[scelto] = (cnt[scelto] || 0) + 1;
     if (same > 45) { console.log('  schermata ferma 45 passi: ' + sig.slice(0, 80) + ' · tasti: ' + ts.slice(0, 12).join(' | '));
       /* [giro 2921] chi copre i tasti: per ognuno, l'elemento che sta davvero sotto il suo centro */
