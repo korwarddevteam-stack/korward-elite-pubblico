@@ -26,14 +26,20 @@ const srv = await startServer(), b = await launchBrowser(), guasti = [], esito =
 const apri = async (nome, save, m) => {
   const page = await b.newPage({ viewport: { width: 384, height: 758 }, isMobile: true, hasTouch: true }); await installCdnRoutes(page);
   page.on('pageerror', e => guasti.push(`${nome}: errore di pagina ${e.message.slice(0, 120)}`));
-  await page.addInitScript(([s, r, m]) => { window.__CPM_G2794 = 1; window.__CPM_V425 = 1; window.__CPM_GLB = false; if (m != null) window.__CPM_MISTER3816 = m; if (r) { window.__CPM_NO_G3816 = 1; window.__CPM_NO_G3815 = 1; window.__CPM_NO_G3814 = 1; window.__CPM_NO_G3817 = 1; window.__CPM_NO_G3818 = 1; } if (!sessionStorage.getItem('s3816')) { localStorage.setItem('cpm-v3', JSON.stringify(s)); sessionStorage.setItem('s3816', '1'); } }, [{ phase: 'career', player: save }, ROSSO, m]);
+  await page.addInitScript(([s, r, m]) => { window.__CPM_G2794 = 1; window.__CPM_V425 = 1; window.__CPM_GLB = false; if (m != null) window.__CPM_MISTER3816 = m; if (r) { window.__CPM_NO_G3816 = 1; window.__CPM_NO_G3815 = 1; window.__CPM_NO_G3814 = 1; window.__CPM_NO_G3817 = 1; window.__CPM_NO_G3818 = 1; window.__CPM_NO_G3870 = 1; } if (!sessionStorage.getItem('s3816')) { localStorage.setItem('cpm-v3', JSON.stringify(s)); sessionStorage.setItem('s3816', '1'); } }, [{ phase: 'career', player: save }, ROSSO, m]);
   await page.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load' });
   await page.waitForFunction(() => { const x = [...document.querySelectorAll('button')].find(q => /Continua/i.test(q.textContent || '')); if (x) x.click(); return !!window.__CPM_CAREER; }, null, { timeout: 60000, polling: 300 }); await sleep(1200);
   return page; };
+/* fine stagione vera: un tocco solo (un secondo tocco a rollover lento la faceva cambiare due volte), attesa fino a 120 s */
+const fineStagione = page => page.evaluate(async () => { const C = window.__CPM_CAREER, a = () => new Promise(r => setTimeout(r, 250));
+  const t0 = Date.now(); C.startNewSeason(); const sea = () => { try { return JSON.parse(localStorage.getItem("cpm-v3")).player.season; } catch (_e) { return 3; } };
+  for (let i = 0; i < 480 && sea() === 3; i++) await a();
+  await new Promise(r => setTimeout(r, 800)); return Date.now() - t0; }).then(ms => { if (process.env.CPM_DBG) console.log('fine stagione in', ms, 'ms'); });
 const salvato = page => page.evaluate(() => JSON.parse(localStorage.getItem('cpm-v3')).player);
-for (const c of CASI.filter(c => !process.env.CPM_SOLO || c.n.startsWith(process.env.CPM_SOLO))) {
+const PARTE = process.env.CPM_PARTE || '';/* A = fine stagione (casi 1-5), B = a stagione in corso e ripresa (6-11): ognuna sta sotto i dieci minuti */
+for (const c of CASI.filter(c => PARTE !== 'B' && (!process.env.CPM_SOLO || c.n.startsWith(process.env.CPM_SOLO)))) {
   const no = m => guasti.push(`${c.n}: ${m}`), page = await apri(c.n, c.p, c.m);
-  await page.evaluate(async () => { window.__CPM_CAREER.startNewSeason(); for (let i = 0; i < 320 && window.__CPM_CAREER.get().season === 3; i++) await new Promise(r => setTimeout(r, 250)); await new Promise(r => setTimeout(r, 800)); });
+  await fineStagione(page);
   const p = await salvato(page), testo = [...(p.log || []), ...(p.diary || []).map(d => (d.headline || '') + ' ' + (d.body || ''))].join(' | ');
   const prima = { club: c.p.club.id, mister: c.p.coach.name, cap: !!c.p.isCaptain, lg: c.p.club.lg }, dopo = { club: p.club && p.club.id, mister: p.coach && p.coach.name, cap: !!p.isCaptain, lg: p.club && p.club.lg };
   const rac = ['mister3816', 'rientro3814', 'riscatto3816'].filter(k => p[k] && p[k].s === S + 1);
@@ -62,7 +68,7 @@ for (const c of CASI.filter(c => !process.env.CPM_SOLO || c.n.startsWith(process
     await pg.close(); } }
 /* [giro 3817 · PO-4044] trasferimento a stagione in corsa (gennaio, settimana 20) da capitano: offerta vera (generateTransferOffer) e firma vera
    (acceptOffer). La fascia resta al club lasciato e il mister nuovo lo dice nelle due settimane dopo l'arrivo, una volta sola. */
-if (!process.env.CPM_SOLO || process.env.CPM_SOLO === '6') { const n = '6 gennaio da capitano', no = m => guasti.push(`${n}: ${m}`), W0 = 20;
+if (PARTE !== 'A' && (!process.env.CPM_SOLO || process.env.CPM_SOLO === '6')) { const n = '6 gennaio da capitano', no = m => guasti.push(`${n}: ${m}`), W0 = 20;
   const pg = await apri(n, base({ isCaptain: true, week: W0, presentSeason: S, mercatoSeen: S, campDone: true, jerseyNumSeason: S, presidentModalSeason: S, estateSeason955: S, seasonPledge: { season: S, tone: 'equilibrato' } }), null);
   await pg.evaluate(() => window.__CPM_CAREER.dismiss()); await sleep(400); for (let k = 0; k < 6; k++) { await pg.evaluate(() => { window.__CPM_CAREER.dismiss(); const x = [...document.querySelectorAll('button')].find(q => /^\s*(Continua|OK|Ok|Ho capito|Chiudi|Avanti)\b/.test(q.innerText || '')); if (x) x.click(); }); await sleep(350); }
   await pg.evaluate(() => window.__CPM_CAREER.goTab('dashboard')); await sleep(300);
@@ -93,7 +99,7 @@ const TORNEI = [
   { n: '7 Mondiale, fuori ai quarti con 2 gol', x: { natHistory: [nh('Mondiale · Girone', { goals: 1 }), nh('Mondiale · Girone'), nh('Mondiale · Ottavi', { goals: 1 }), nh('Mondiale · Quarti')] }, re: /Ti ho visto al Mondiale, fuori ai quarti. E quei 2 gol li abbiamo visti tutti/ },
   { n: '8 Europeo vinto', x: { natHistory: [nh('Europeo · Girone'), nh('Europeo · Finale', { goals: 1 })], trophies: [{ season: S, club: 'Italia', league: 'Europeo', isNational: true, type: 'int' }] }, re: /Campione d'Europa! E quel gol l'abbiamo visto tutti/ },
   { n: '9 Mondiale da assente', x: { natHistory: [nh('Mondiale · Girone', { assente: 'infortunio' })] }, re: null }];
-if (!process.env.CPM_SOLO || process.env.CPM_SOLO === '7') for (const t of TORNEI) {
+if (PARTE !== 'A' && (!process.env.CPM_SOLO || process.env.CPM_SOLO === '7')) for (const t of TORNEI) {
   const no = m => guasti.push(`${t.n}: ${m}`);
   const pg = await apri(t.n, base({ season: S + 1, week: 2, presentSeason: S + 1, mercatoSeen: S + 1, campDone: true, jerseyNumSeason: S + 1, presidentModalSeason: S + 1, estateSeason955: S + 1, seasonPledge: { season: S + 1, tone: 'equilibrato' }, ...t.x }), 0);
   await pg.evaluate(() => window.__CPM_CAREER.dismiss()); await sleep(400);
@@ -104,7 +110,23 @@ if (!process.env.CPM_SOLO || process.env.CPM_SOLO === '7') for (const t of TORNE
   else if (!t.re) { if (righe.length) no('riga del torneo senza averlo giocato: ' + righe[0].body); }
   else if (righe.length !== 1) no(`righe del torneo ${righe.length}`); else if (!t.re.test(righe[0].body)) no('la riga non racconta il torneo: ' + righe[0].body);
   await pg.close(); }
+/* [giro 3870 · PO-4097] l'estate da infortunato: fine stagione vera, poi alla ripresa il medico dice com'e' andata (una volta sola) */
+const INF = [{ n: '10 estate da infortunato, guarito', w: 5, re: /L'infortunio è alle spalle/ }, { n: '11 estate da infortunato, ancora fermo', w: 14, re: /L'estate non è bastata\. Ancora \d+ settiman/ }];
+if (PARTE !== 'A' && (!process.env.CPM_SOLO || process.env.CPM_SOLO === '10')) for (const t of INF) {
+  const no = m => guasti.push(`${t.n}: ${m}`), page = await apri(t.n, base({ injured: true, injuryWeeks: t.w, injuryType: 'stiramento' }), 0);
+  await fineStagione(page);
+  const p = await salvato(page); await page.close();
+  esito[t.n] = { s: p.season, inf: p.injured, sett: p.injuryWeeks, I: p.estateInf3870 || null };
+  if (p.season !== S + 1) { no('stagione non cambiata (settimana ' + p.week + ', stagione ' + p.season + ')'); continue; }
+  if (!p.estateInf3870 || p.estateInf3870.s !== S + 1) { no('l\'estate da infortunato non lascia traccia'); continue; }
+  const pg = await apri(t.n + ' W2', { ...p, week: 2, presentSeason: p.season, mercatoSeen: p.season, campDone: true, jerseyNumSeason: p.season, presidentModalSeason: p.season, estateSeason955: p.season, seasonPledge: { season: p.season, tone: 'equilibrato' } }, 0);
+  await pg.evaluate(() => window.__CPM_CAREER.dismiss()); await sleep(400);
+  await pg.evaluate(async () => { for (let k = 0; k < 2; k++) { window.__CPM_CAREER.avanza912(); await new Promise(r => setTimeout(r, 2500)); window.__CPM_CAREER.dismiss(); await new Promise(r => setTimeout(r, 500)); } });
+  const q = await salvato(pg), righe = (q.diary || []).filter(d => /^(Ancora fermo|Di nuovo in gruppo)$/.test(d.headline || '') && d.season === S + 1);
+  esito[t.n].w = { sett: q.week, righe: righe.length, testo: righe[0] && righe[0].body };
+  if (righe.length !== 1) no(`righe del medico ${righe.length}`); else if (!t.re.test(righe[0].body)) no('la riga non dice com\'e\' andata: ' + righe[0].body);
+  await pg.close(); }
 await b.close(); srv.close();
 console.log(JSON.stringify(esito, null, 1)); guasti.forEach(g => console.log('  ✗ ' + g));
-if (ROSSO) { const ok = guasti.length >= 4; console.log(`[rosso] passaggi-3816: ${ok ? 'il difetto si vede (' + guasti.length + ' guasti)' : 'ROSSO KO'}`); process.exit(ok ? 0 : 1); }
+if (ROSSO) { const ok = guasti.length >= (PARTE === 'B' ? 3 : 4); console.log(`[rosso] passaggi-3816: ${ok ? 'il difetto si vede (' + guasti.length + ' guasti)' : 'ROSSO KO'}`); process.exit(ok ? 0 : 1); }
 console.log(`[verde] passaggi-3816: ${guasti.length ? 'ROSSO' : 'VERDE'}`); process.exit(guasti.length ? 1 : 0);
