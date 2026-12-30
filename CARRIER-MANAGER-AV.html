@@ -44537,6 +44537,8 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                   if(!_S598.tocco){if(ballArcActive&&_S598.taglio)_S598.m96=1;else if(_S598.m96){_S598.m96f=(_S598.m96f||0)+aDt;if(_S598.m96f>=0.12)_S598.tocco=true;}}
                   if(_S598.tocco&&!_S598.f96){_S598.f96=1;_P598._slideToX=_P598.position.x;_P598._slideToZ=_P598.position.z;/* dopo il tocco la guida 7.999.10 portava la RADICE sul punto del muro: col piede gia' sul pallone (3 u avanti nella clip) il corpo disteso scorreva oltre */
                     if(_CPM_TEST||_SIT_TEST||(typeof window!=='undefined'&&window.__CPM_REC)){try{(window.__CPM_G1596B=window.__CPM_G1596B||[]).push({k:P.hlSitKey,t:+oppActT.toFixed(2)});}catch(_e){}}}}
+                /* [giro 3832 PO-4059, rosso __CPM_NO_G3832] anche sul tiro del compagno: fatto il muro il corpo disteso resta dov'e'. Il rimbalzo torna verso chi ha tirato e la scivolata lo inseguiva per 5 u, passandogli dentro (seme 636 hl 1) */
+                if(!_S598.tocco&&!sr.current._b726&&_P598._src598&&_P598._src598[0]==='muro726'&&_P598._src598[1]===P.hlSitKey&&!(typeof window!=='undefined'&&window.__CPM_NO_G3832)){_S598.tocco=true;_P598._slideToX=_P598.position.x;_P598._slideToZ=_P598.position.z;}
                 if(!_S598.tocco){
                   _S598.taglio=!!(ballArcActive&&Math.hypot(_S598.ox-ballArcTgtX,_S598.oz-ballArcTgtZ)<1.5);
                   const _ar598=_S598.taglio&&Math.hypot(ball.position.x-ballArcTgtX,ball.position.z-ballArcTgtZ)<3;/* nell'ultimo tratto si va sul pallone vero: misurato, l'arco dell'intercetto si chiude fino a 0,8 u prima del suo bersaglio */let _cx598=(_S598.taglio&&!_ar598)?ballArcTgtX:ball.position.x,_cz598=(_S598.taglio&&!_ar598)?ballArcTgtZ:ball.position.z;
