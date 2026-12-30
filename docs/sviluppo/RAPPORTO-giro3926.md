@@ -5,3 +5,7 @@
 - **Fumetto.** Su 360×640 l'anello usciva dal riquadro quando la cosa era a metà fuori schermo: ora la si porta in vista e il riquadro si ferma sopra il fumetto.
 - **Banco.** `lib/harness.mjs` spegne la guida nelle carriere avviate (coprirebbe i tasti ai guardiani sui salvataggi): chi la prova scrive `__CPM_NO_G3926 = 0`.
 - **Prove.** `guida-avviate-3926` verde (volti, PC, 360×640, benvenuto) e rosso; `casa-guida-3772`, `guida-schermate-3781`, `volti-crea-3758`, `presidenti-volti`, `mappa-unica`, `design-system`, `test:logic`, `save-compat`, audit nomi verdi.
+
+## Seguito 30/12: la telecronaca dopo il debutto
+Antonio: «la donna di colore con i capelli lunghi in tutto il gioco». Dal secondo turno le voci della partita erano sorteggiate fra sei coppie (`pickTelecronisti`): da PC, accanto al commento tecnico, poteva comparire un'altra donna coi capelli corti (Wanda Trevisiol, volto 316), nel posto che la guida promette a Nadia. Ora le partite del giocatore hanno sempre Corrado e Nadia (src/15). Prova T di `guida-avviate-3926` (`CPM_SOLO=telecronaca`): verde Nadia, rosso un altro commentatore. Le altre cinque coppie restano nel codice (braccio rosso).
+Aperte anche tutte le pagine di tre carriere vecchie: nessun altro volto vecchio. Video della campagna e immagini della scheda Play: Nadia non compare.
