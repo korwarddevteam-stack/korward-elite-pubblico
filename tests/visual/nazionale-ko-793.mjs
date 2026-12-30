@@ -45,9 +45,14 @@ async function braccio(tipo) {
   const R = { tipo }; R.prima = await snap(page);
   R.step = await page.evaluate(() => { const C = window.__CPM_CAREER; C.dismiss && C.dismiss(); return String(C.step()); }); await sleep(800);
   R.apri = await page.evaluate(t => String(t === 'N' ? window.__CPM_CAREER.apriNC243() : window.__CPM_CAREER.apriNaz55()), tipo); await sleep(2500);
+  /* [giro 3797] si aspetta la partita montata (come il 768): a tempo fisso l'autoplay non c'era ancora su una pagina lenta */
+  for (let i = 0; i < 60; i++) { if (await page.evaluate(() => typeof window.__CPM_AUTOPLAY === 'function')) break; try { await page.locator('[data-cpm="festa942"]').click({ timeout: 800 }); } catch (e) {} await sleep(500); }
+  for (let i = 0; i < 20 && !(await page.getByText(/simula/i).count()); i++) await sleep(300);
   R.simula = await page.getByText(/simula/i).count();
   await page.evaluate(() => window.__CPM_AUTOPLAY(true, { seed: 7930, policy: 'seeded', tickMs: 150 }));
-  let ph = null, min = 0; for (let i = 0; i < 330; i++) { await sleep(1000); ph = await page.evaluate(() => (window.__CPM_PHASE && window.__CPM_PHASE()) || null); min = await page.evaluate(() => (window.__CPM_CLOCK && window.__CPM_CLOCK()) | 0); if (ph === 'ended') break; if (i % 20 === 0) console.error(tipo, 'fase', ph, 'min', min); }
+  /* [giro 3797] la serie dei rigori si guarda per 8 s e poi si salta col suo tasto, come fa il giocatore; anche la premiazione. Prima si aspettava tutto: su GitHub la finale
+     arrivava ai 330 s ancora in premiazione (rossa due volte su due, col gioco giusto) */
+  let ph = null, min = 0, soDa = 0; for (let i = 0; i < 450; i++) { if (ph === 'shootout' || ph === 'ceremony') { if (!soDa) soDa = Date.now(); if (Date.now() - soDa > 8000) { const b = page.getByRole('button', { name: /salta|continua|avanti/i }).last(); try { if (await b.isVisible()) { R.saltati = (R.saltati || 0) + 1; await b.click({ timeout: 1500 }); } } catch (e) {} } } await sleep(1000); ph = await page.evaluate(() => (window.__CPM_PHASE && window.__CPM_PHASE()) || null); min = await page.evaluate(() => (window.__CPM_CLOCK && window.__CPM_CLOCK()) | 0); if (ph === 'ended') break; if (i % 20 === 0) console.error(tipo, 'fase', ph, 'min', min); }
   R.fischio = { ph, min }; R.tab = await page.evaluate(() => window.__CPM_SCORE && window.__CPM_SCORE()); await page.evaluate(() => window.__CPM_AUTOPLAY(false));
   for (let i = 0; i < 14; i++) { const s = await page.evaluate(() => window.__CPM_CAREER.screen()); if (s !== 'match') break;
     const b = page.getByRole('button', { name: /avanti|continua|chiudi|torna|fine|salta/i }).last(); try { await b.click({ timeout: 3000 }); } catch (e) {} await sleep(900); }
@@ -55,7 +60,8 @@ async function braccio(tipo) {
   await ctx.close(); return R;
 }
 const ARMI = (process.env.CPM_ARMS || 'KFN').split(''); const nulla = t => ({ tipo: t, step: 'saltato', prima: {}, fischio: {}, tab: null, dopo: null });
-const K = ARMI.includes('K') ? await braccio('K') : nulla('K'); const F = ARMI.includes('F') ? await braccio('F') : nulla('F'); const N = ARMI.includes('N') ? await braccio('N') : nulla('N');
+/* [giro 3797] i tre bracci insieme, ognuno nella sua scheda: la prova sta in ogni rilascio */
+const [K, F, N] = await Promise.all(['K', 'F', 'N'].map(t => ARMI.includes(t) ? braccio(t) : nulla(t)));
 await browser.close(); srv.close();
 const comune = x => x.step === 'blocked:' + (x.tipo === 'N' ? 'nationsCup' : 'euroMondiale') && x.apri === 'true' && x.simula >= 1 && x.fischio.ph === 'ended' && x.tab && x.dopo
   && x.dopo.scr !== 'match' && x.dopo.w === 39 && x.dopo.club === x.prima.club && x.dopo.clubW === 0;
@@ -65,9 +71,10 @@ const okK = !!K.dopo && comune(K) && K.dopo.em.kr.length === 1 && K.dopo.em.kr[0
 const okF = !!F.dopo && comune(F) && F.dopo.em.kr.length === 4 && F.dopo.em.kr[3].phase === 'final' && gara(F.dopo.em.kr[3], F.tab)
   && F.dopo.em.champ === !!F.dopo.em.kr[3].won && (F.dopo.em.d || !F.dopo.em.a) && F.dopo.mem === 1;
 const okN = !!N.dopo && comune(N) && N.dopo.q.m.length === 4 && gara(N.dopo.q.m[3], N.tab) && N.dopo.q.m[3].opp === 'Germania' && (N.dopo.q.d || !N.dopo.q.a);
-const okE = errori.length === 0;
+const okE = errori.length === 0; const gioca = t => ARMI.includes(t);/* [giro 3797] con CPM_ARMS si giudicano solo i bracci chiesti */
 const rid = x => JSON.stringify({ step: x.step, apri: x.apri, simula: x.simula, fischio: x.fischio, tab: x.tab, scr: x.dopo && x.dopo.scr, w: x.dopo && x.dopo.w, clubW: x.dopo && x.dopo.clubW, em: x.dopo && x.dopo.em && { kp: x.dopo.em.kp, ko: x.dopo.em.ko, n: x.dopo.em.kr.length, ch: x.dopo.em.champ, el: x.dopo.em.elim, d: x.dopo.em.d }, q: x.dopo && x.dopo.q && { n: x.dopo.q.m.length, d: x.dopo.q.d } });
 console.log('K ' + rid(K)); console.log('F ' + rid(F)); console.log('N ' + rid(N));
-console.log(`K quarti giocati ${okK ? 'ok' : 'NO'} · F finale giocata ${okF ? 'ok' : 'NO'} · N finale Coppa Nazioni giocata ${okN ? 'ok' : 'NO'} · errori pagina ${errori.length}${errori.length ? ' ' + errori[0] : ''}`);
+console.log(`K quarti giocati ${okK ? 'ok' : gioca('K') ? 'NO' : 'saltato'} · F finale giocata ${okF ? 'ok' : gioca('F') ? 'NO' : 'saltato'} · N finale Coppa Nazioni giocata ${okN ? 'ok' : gioca('N') ? 'NO' : 'saltato'} · errori pagina ${errori.length}${errori.length ? ' ' + errori[0] : ''}`);
 if (RED) { const cade = !okK && !okF && !okN; console.log(cade ? '✅ il rosso (__CPM_NO_GSIMNAZ) fa cadere tutti e tre i bracci' : '❌ il rosso non si distingue'); process.exit(cade ? 0 : 1); }
-console.log(okK && okF && okN && okE ? '✅ Nazionale dal vivo nei turni a eliminazione e nella finale della Coppa' : '❌ Nazionale KO non conforme'); process.exit(okK && okF && okN && okE ? 0 : 1);
+const tutti = okE && ARMI.length > 0 && (okK || !gioca('K')) && (okF || !gioca('F')) && (okN || !gioca('N'));
+console.log(tutti ? '✅ Nazionale dal vivo nei turni a eliminazione e nella finale della Coppa' : '❌ Nazionale KO non conforme'); process.exit(tutti ? 0 : 1);
