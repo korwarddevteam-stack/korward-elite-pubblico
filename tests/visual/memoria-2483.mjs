@@ -83,7 +83,7 @@ if (PARTE.includes('B')) {
   await sleep(1500);
   const tasti = () => page.evaluate((stag) => [...document.querySelectorAll('button,[role=button]')].filter(e => { const r = e.getBoundingClientRect(), c = getComputedStyle(e); return r.width >= 8 && r.height >= 8 && c.visibility !== 'hidden' && c.display !== 'none' && !e.disabled
       && !(stag && r.top >= 0 && r.bottom <= innerHeight && (() => { const q = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return !(q && (q === e || e.contains(q) || q.contains(e))); })()); })/* [giro 3796] nella stagione intera i tasti coperti da una finestra non contano */
-    .map(e => (e.innerText || '').trim().replace(/\s+/g, ' ').slice(0, 60)).filter(t => t && !/^([\d,]+×|⏸|II|🔊|ℹ️ Crediti|HOME|RIVEDI INTRO|IMPORTA|OPZIONI|← Home|Fine st\.)$/.test(t)), STAG3796);/* [giro 2921] «Fine st.» apre la simulazione fino a fine stagione: non e' una partita giocata */
+    .map(e => (e.innerText || '').trim().replace(/\s+/g, ' ').slice(0, 60)).filter(t => t && !/^([\d,]+×|⏸|II|🔊|ℹ️ Crediti|HOME|RIVEDI INTRO|IMPORTA|OPZIONI|← Home|Fine st\.)$/.test(t)), true/* [dopo 3925] sempre: i tasti coperti da una finestra facevano girare il robot a vuoto per minuti */);/* [giro 2921] «Fine st.» apre la simulazione fino a fine stagione: non e' una partita giocata */
   const testo = () => page.evaluate(() => document.body.innerText.replace(/\s+/g, ' ').slice(0, 4000));
   const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   /* [giro 3085] la maniglia si libera a fine tocco: tenuta, la sonda stessa lascia vive le schermate chiuse (~5.000 nodi a partita) */
@@ -93,7 +93,8 @@ if (PARTE.includes('B')) {
     const cx = bb.x + bb.width / 2, cy = bb.y + bb.height / 2; const cop = await page.evaluate(([x, y, e]) => { const q = document.elementFromPoint(x, y); return !(q && (q === e || e.contains(q) || q.contains(e))); }, [cx, cy, el]).catch(() => true);
     if (cop) return false; await page.mouse.click(cx, cy); return true; };
   page.on('popup', p => p.close().catch(() => {}));/* [giro 3608] il robot puo' toccare un link esterno (sostieni): la finestra nuova metteva il gioco in pausa e la seconda partita non finiva mai */
-  const PRIO = [/Tocca per chiudere/i, /RISULTATI PROVINO|Torna alla Home/i, /^CONTINUA →/, /GIOCA VS|^VIVI LA SETTIMANA|Vivi la settimana|AVANZA SETTIMANA|AVANZA \(INFORTUNATO\)/i, /Rischio|Sicura|Poco rischio/i, /^(inizia|continua|avanti|conferma|ok|ho capito|capito|vai|salta|chiudi|firma|accetta)/i,
+  /* [dopo 3925] il tasto della gara viene prima di «Torna alla home», che ora sta nella stessa schermata: il robot rientrava nella Home e saltava la partita */
+  const PRIO = [/^gioca la partita/i, /Tocca per chiudere/i, /RISULTATI PROVINO|Torna alla Home/i, /^CONTINUA →/, /GIOCA VS|^VIVI LA SETTIMANA|Vivi la settimana|AVANZA SETTIMANA|AVANZA \(INFORTUNATO\)/i, /Rischio|Sicura|Poco rischio/i, /^(inizia|continua|avanti|conferma|ok|ho capito|capito|vai|salta|chiudi|firma|accetta)/i,
     /gioca la partita|vedi le formazioni|ingresso in campo|calcio d.inizio|fischio/i, /vai al prossimo momento|prossimo momento/i, /continua|prosegui|avanti|fine|torna|chiudi|ok|capito|saltare|salta/i];
   const cnt = {}; let settW = '', last = '', same = 0, partite = 0, ff = false, home = false, misure = [];
   for (let i = 0; i < +(process.env.CPM_PASSI2483 || (STAG3796 ? 9000 : 1400)) && misure.length < NM; i++) {
@@ -104,8 +105,10 @@ if (PARTE.includes('B')) {
     if (STAG3796) { const s = await page.evaluate(() => { try { const p = JSON.parse(localStorage.getItem('cpm-v3')).player; return [p.season | 0, p.week | 0]; } catch (e) { return null; } });
       if (s) { global.__st3796 = global.__st3796 || s[0]; if (s[0] > global.__st3796) { console.log(`  stagione finita (passo ${i}, ${misure.length} partite)`); break; } } }
     if (/Segnala un problema/.test(t)) { await page.keyboard.press('Escape').catch(() => {}); await tap('×'); await sleep(500); continue; }
-    if (/FISCHIO FINALE/.test(t) && !ff) { ff = true; partite++; home = true; console.log(`  fischio della ${partite}ª partita (passo ${i})`); } if (!/FISCHIO FINALE/.test(t)) ff = false;
-    if (home && (/GIOCA VS/.test(t) || /St\. \d+ · G\. \d+/.test(t)) && !/FISCHIO FINALE/.test(t)) { await sleep(1500);
+    /* [dopo 3925] con «Il filo» la fine gara e la Home non scrivono piu' «FISCHIO FINALE» e «GIOCA VS» in maiuscolo: il robot giocava una partita dopo l'altra senza mai misurare */
+    const fine25 = /FISCHIO FINALE/i.test(t) || /Tutti i dettagli ›/.test(t);
+    if (fine25 && !ff) { ff = true; partite++; home = true; console.log(`  fischio della ${partite}ª partita (passo ${i})`); } if (!fine25) ff = false;
+    if (home && (/GIOCA VS|VIVI LA SETTIMANA/i.test(t) || /St\. \d+ · G\. \d+/.test(t)) && !fine25) { await sleep(1500);
       /* [giro 3057] una scena 3D ancora APERTA sopra la Home (zona mista del giro 2048, istantanea: tenuta da __CPM_ZM2048, tolto solo alla chiusura) non e'
          una scena finita: il robot va avanti, e si misura quando nella pagina non c'e' piu' una tela WebGL. Tetto 60 passi, poi si misura comunque. */
       if ((global.__ap3057 = (global.__ap3057 | 0) + 1) <= 60 && await page.evaluate(() => [...document.querySelectorAll('canvas')].some(c => { if (c.closest('[data-pronta3441="attesa"]')) return false;/* [giro 3796] una scena preparata di nascosto non e' aperta */ const r = c.getBoundingClientRect(); if (r.width < 100 || r.height < 100) return false; try { return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } }))) { if (global.__ap3057 === 1) console.log('  scena 3D ancora aperta sopra la Home: si misura quando e\' chiusa'); }

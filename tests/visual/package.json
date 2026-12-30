@@ -1739,6 +1739,8 @@
     "monumenti-2817:rosso": "CPM_NO_G2817=1 node monumenti-2817.mjs",
     "presentazione-2559": "node presentazione-2559.mjs",
     "presentazione-3773": "node presentazione-3773.mjs",
+    "parete-3925": "node parete-3925.mjs",
+    "parete-3925:rosso": "ROSSO=1 node parete-3925.mjs",
     "tifosi-3907": "node tifosi-3907.mjs",
     "arrivo-2560": "node arrivo-2560.mjs",
     "speaker-2561": "node speaker-2561.mjs",
