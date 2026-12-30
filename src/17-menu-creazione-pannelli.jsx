@@ -4920,6 +4920,16 @@ function cap1426(t){t=String(t);return t.charAt(0).toUpperCase()+t.slice(1);}
 const _TC1480=[null,["gli ottavi di finale","agli ottavi di finale"],["i quarti di finale","ai quarti di finale"],["la semifinale","in semifinale"],["la finale","in finale"]];
 /* [giro 1482] la gara della Nazionale si gioca senza l'eroe se e' infortunato (rosso __CPM_NO_G1482 = di prima) */
 function assente1482(p){if(typeof window!=='undefined'&&window.__CPM_NO_G1482)return false;return !!(p&&p.injured&&(p.injuryWeeks||0)>0);}
+/* [bug carriera 29/12] L'ESTATE GUARISCE ANCHE L'EROE. I compagni (giro 914) recuperano 8 settimane al cambio di stagione; l'eroe no:
+   misurato (sonda settimana per settimana, 2 carriere su 5), infortunio di 3 settimane alla W.38, alla W.1 della stagione nuova ancora
+   2 settimane di stop e le prime due giornate saltate, dopo tutta l'estate. Ora al cambio di stagione l'infortunio dell'eroe scala delle
+   stesse 8 settimane dei compagni: uno stop corto e' guarito (niente malus del rientro: c'e' stata la preparazione), uno lungo continua con
+   le settimane che restano. Puro: {} se non c'e' nulla da cambiare. Rosso window.__CPM_NO_GESTATE = come prima. */
+const ESTATE_SETT_INF=8;
+function estateInfortunio(p){if((typeof window!=='undefined'&&window.__CPM_NO_GESTATE)||!p)return {};
+  if(p.injured&&(p.injuryWeeks||0)>0){const r=Math.max(0,(p.injuryWeeks||0)-ESTATE_SETT_INF);
+    return r>0?{injuryWeeks:r,returnPenaltyWeeks:0}:{injured:false,injuryWeeks:0,injuryType:null,justRecovered:false,returnPenaltyWeeks:0};}
+  return (p.returnPenaltyWeeks||0)>0?{returnPenaltyWeeks:0}:{};}
 function turnoCoppa1480(n,prep){const t=_TC1480[n|0];const _w=typeof window!=='undefined'?window:{};
   if(!t||_w.__CPM_NO_G1480){const N=["","Ottavi di Finale","Quarti di Finale","Semifinale","FINALE"][n|0]||"KO";return prep==="a"?"ai "+N:"i "+N;}
   return prep==="a"?t[1]:t[0];}
