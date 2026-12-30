@@ -43724,6 +43724,17 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
               let _ax390=a[0]+(b2[0]-a[0])*p,_ay390=a[1]+(b2[1]-a[1])*p;
               if(_du226&&!_du226.ai&&m===_du226.m&&id!=='HERO'){_ax390=_du226.gx;_ay390=_du226.gy;
                 m._ctx=G2X(_ax390);m._ctz=G2Z(_ay390);/* niente attesa di reazione: chi marca il portatore lo guarda gia' */}
+              /* [giro 3798 PO-4025 «la preparazione dei gesti in generale», rosso __CPM_NO_G3798] IL DIFENSORE SALTATO DALLA FINTA RESTA INDIETRO. MISURATO (partite vere, semi
+                 605 hl 1 e 7, 607 hl 5, 621 hl 6, «Doppio passo e cross»): finita la finta il copione portava il terzino dritto verso il fondo, davanti all'eroe che gli correva addosso;
+                 poi gli correva attaccato (1,2-1,3 u, un corpo dentro l'altro) fino al cross, come se la finta non fosse servita. Ora chi ha abboccato resta sul passo sbagliato
+                 finche' l'eroe non l'ha passato, poi si gira e insegue un passo e mezzo dietro, dal lato della porta. Pallone, tempi ed esito non cambiano. */
+              if(id!=='HERO'&&id[0]==='D'&&isResult&&/CROSS|CUTBACK/.test(String(P.hlPattern||''))&&P.hlOutcomeKind!=="blocked"&&P.hlOutcomeKind!=="intercepted"&&!(typeof window!=='undefined'&&window.__CPM_NO_G3798)){
+                const S9=sr.current,_f98=tlSeg.findIndex(q=>q&&q.tag==='feint');let _b=S9._b98;if(_b&&_b.k!==P.hlSitKey)_b=S9._b98=null;
+                if(_f98>=0&&bi>_f98&&bi<tlBuildN){
+                  if(!_b){const _dx=m.position.x-hero.position.x,_dz=m.position.z-hero.position.z;if(_dx>-1&&Math.hypot(_dx,_dz)<4)_b=S9._b98={k:P.hlSitKey,m,sd:hero.position.z>0?-1:1,x:m.position.x,z:m.position.z,via:0};}
+                  if(_b&&_b.m===m){if(!_b.via&&hero.position.x-m.position.x>-0.5)_b.via=1;
+                    const _X=_b.via?hero.position.x-2.6:_b.x-0.3,_Z=_b.via?hero.position.z+_b.sd*1.5:_b.z+_b.sd*1.1;
+                    _ax390=_X+50;_ay390=_Z/0.68+50;m._ctx=_X;m._ctz=_Z;}}}
               if(id==='HERO'&&(sg.kind==='pass'||sg.kind==='through')&&Math.hypot(b2[0]-a[0],b2[1]-a[1])<0.5&&sg.from){
                 /* [7.414.0 gi24/gi79, rosso del guardiano allargato: palla 27-31u, eroe 0,0u] CHI GIOCA IL
                    FILTRANTE SEGUE LA GIOCATA. Il passo del 7.390 copre chi RICEVE (viene incontro al pallone);
