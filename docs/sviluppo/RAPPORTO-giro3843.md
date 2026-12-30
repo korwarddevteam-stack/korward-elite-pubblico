@@ -25,3 +25,10 @@ Una lettura entro 60 MB dal tetto si ripete ogni 2 s per 20 s, e si stampano la 
 Il braccio rosso `CPM_ROSSO=3463` non cadeva più (uscita 0 anche col file di prima, sul codice della 820): dal giro 3719 la controluce veste copie dei materiali e il modello
 condiviso non porta più il legame con la scena (57 materiali guardati, 0 con il legame). Con anche `__CPM_NO_G3719` il legame torna: 1 scena ancora viva dopo 44 s, rosso.
 Il braccio ora accende tutti e due.
+
+Il robot, davanti alla finestra «Il seguito» (Impulso della settimana), girava le caselle del calendario per 45 passi e non arrivava alle due risposte, che erano libere e toccabili:
+ora le caselle si saltano. Era un limite del robot, non un blocco del gioco.
+
+## Controlli
+memoria-2483 parte A verde; parte B verde due volte; `CPM_ROSSO=1` (parte B) rosso; `memoria-3463:rosso` rosso tre volte su tre per la scena trattenuta; mappa-unica verde; bimbi-quadro-3842
+verde e rosso sopra la 820. Non girati: `CPM_ROSSO=1` parte A, le altre prove della mappa, il gate completo.
