@@ -7,3 +7,6 @@ Sotto le settimane della scheda Adesso compare una riga di Nadia Fracassi col su
 Le cose piccole non le dice due settimane di fila; i momenti grandi li dice sempre. Riletta settimana per settimana su tre stagioni salvate: 16 volte su 37, 16 su 37, 10 su 38.
 
 Codice: `fatto3956`, `nadia3956`, `Nadia3956` in src/17, montaggio in src/18 (`_sopra2794`). Guardiano `npm run nadia-3956`, rosso `__CPM_NO_G3956`.
+
+## Seguito: anche Corrado
+Antonio, 30/12: «per parcondicio metti ogni tanto anche corrado». Circa un commento su quattro (26 su 100 misurati) lo fa Corrado Bertelli, col suo ritratto e frasi sue per ogni fatto. Rosso `__CPM_NO_G3956C`; parti C del guardiano nadia-3956.
