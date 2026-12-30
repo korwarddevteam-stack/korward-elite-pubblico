@@ -4514,7 +4514,7 @@ function kitCG489(_hyperKitMaterialCache){
      banco): si puo' calcolare a parte, in due pezzi, prima di vestirlo. Il risultato va nelle stesse cache: il vestito che segue e' identico. */
   const _scalda720=(visual,parte)=>{try{if(!visual||(typeof window!=='undefined'&&(window.__CPM_NO_G573||window.__CPM_NO_G581)))return;visual.traverse(mesh=>{if(!mesh.isMesh||!mesh.material)return;const src=Array.isArray(mesh.material)?mesh.material:[mesh.material];
     if(src.some(m=>m&&(m.name||'')==='HyperShirt')||/^HyperShirtPattern/.test(mesh.name||'')){const g0=_shirtGeoMap(mesh.geometry,1024);if(parte&&g0)_liscia581(g0);}});}catch(_e){}};
-  return {_giaccaTex573,_abitoTex573,_applyHyperKit,_divisaG3736,_sotto3577,_hyperShirtTex,_vesti573,_vesti573g,_scalda720,_decal1588,_decalTex1588};}
+  return {_giaccaTex573,_abitoTex573,_applyHyperKit,_applyHyperKitG,_divisaG3736,_sotto3577,_hyperShirtTex,_vesti573,_vesti573g,_scalda720,_decal1588,_decalTex1588};}
 /* [giro 3034 · PO-3261, Antonio 26/12 «occhio ai tempi di caricamento delle scene 3D»] LA GIACCA SI DIPINGE UNA VOLTA SOLA. Misurato (carico-3033, banco x2): la trama
    di una giacca, di un giubbotto o di una felpa si dipinge pixel per pixel, 0,3-0,6 s l'una, e ogni scena ridipingeva le stesse a ogni apertura (autografi 3,3 s su 12,8).
    Ora la trama finita si conserva compressa (PNG, senza perdita) in memoria e sul telefono: la volta dopo, anche a gioco riaperto, si rilegge in qualche millesimo mentre la
