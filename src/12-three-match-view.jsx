@@ -9944,7 +9944,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
         const m=new THREE.PointsMaterial({color:col,size,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending});if(tx)m.map=tx;
         const o=new THREE.Points(g,m);o.frustumCulled=false;o.visible=false;o.renderOrder=8;(par||R).add(o);return{o,P,g,m,n,op};};
       const dGeo=new THREE.CircleGeometry(1,24);const disco=(col,par)=>{const m=new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending});if(tx)m.map=tx;const o=new THREE.Mesh(dGeo,m);o.visible=false;o.renderOrder=7;(par||R).add(o);return{o,m};};
-      const T=sr.current._tun46,O={big,fin,J:[],P:[],G:[],on:false,ok:!!(T&&isFinite(T.x)&&isFinite(T.z1)),T,c:[new THREE.Color(_tHCol),new THREE.Color(_hc2),new THREE.Color(0xffd36a)],S:[],e:[]};
+      const T=sr.current._tun46,O={big,fin,J:[],P:[],G:[],on:false,ok:!!(T&&isFinite(T.x)&&isFinite(T.z1)),T,c:(()=>{const a=new THREE.Color(_tHCol),b=new THREE.Color(_hc2),g=new THREE.Color(0xffc24a),h={};b.getHSL(h);return h.s>0.3&&h.l>0.15&&h.l<0.85?[a,g,b]:[a,g,a.clone().lerp(g,0.35)];})(),S:[],e:[]};/* il secondo colore bianco o nero faceva scoppi di cotone: allora rosso, oro e rosso dorato */
       if(O.ok){const jx=big?[-3.45,3.45,-6.4,6.4]:[-3.45,3.45];/* sui pilastri della bocca: piu' larghi uscivano dal quadro della camera bassa */
         for(let j=0;j<jx.length;j++)O.J.push({x:T.x+jx[j],z:T.z1+(Math.abs(jx[j])<5?0.5:0.35),k:j<2?0:1,h:big?(j<2?5.6:4.8)*(0.92+r()*0.16):2.6});
         const nj=O.J.length,pool=(kind,per,col,size,op,life)=>{const p=mk(nj*per,col,size,op);p.kind=kind;p.life=life;p.a=new Float32Array(p.n).fill(99);p.v=new Float32Array(p.n*3);p.ph=new Float32Array(p.n);for(let i=0;i<p.n;i++)p.ph[i]=r()*6.283;p.per=per;O.P.push(p);return p;};
@@ -9953,12 +9953,12 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
         for(let j=0;j<nj;j++){const d=disco(0xff7a30);d.o.position.set(O.J[j].x,big?2.2:1.3,T.z1+0.06);d.o.scale.set(big?2.6:1.3,big?3.2:1.6,1);d.J=j;d.op=big?0.42:0.24;O.G.push(d);}/* il calore sulla facciata, dietro ogni getto */
         {const d=disco(big?0xff7020:0xffe2b0);d.o.rotation.x=-Math.PI/2;d.o.position.set(T.x,0.04,T.z1+3.0);d.o.scale.set(big?8.5:4.5,big?4.2:2.4,1);d.op=big?0.5:0.22;O.G.push(d);O.rif=d;}/* il riflesso caldo sul prato davanti alla bocca */
         O.e=new Float32Array(nj);}
-      {const n=30*3;O.faro=mk(n,0xffc448,1.6,0.24);O.faroD=disco(0xffc040);O.faroD.o.rotation.x=-Math.PI/2;O.faroD.op=1;O.faroK=0;}/* il faro dorato dell'eroe */
+      {const n=30*3;O.faro=mk(n,0xffc448,1.6,0.24);O.faroD=disco(0xffc040);O.faroD.o.rotation.x=-Math.PI/2;O.faroD.op=0.7;O.faroK=0;}/* il faro dorato dell'eroe */
       if(tod!=='day'){const Fo=(sr.current.crowdMats||{}).folla129,po=Fo&&Fo.posti,S=[];
         if(po)for(const k of ['curvaSud','curvaNord','lati']){const A=po[k];if(!A)continue;const q=k==='lati'?300:150,st=4*Math.max(1,Math.floor(A.length/4/q));for(let i=0;i+3<A.length;i+=st){const x=A[i],z=A[i+2],l=Math.hypot(x,z)||1;S.push(x-x/l*0.9,A[i+1]+1.75,z-z/l*0.9);}}/* il telefono alzato sopra la testa, un passo verso il campo *//* ogni settore la sua parte */
         if(S.length<30)for(let i=0;i<400;i++){const h=i%2===0,t=0.1+0.8*r();S.push(_cxAt(t,h),_cyAt(t,h)+1.3,-24+48*r());}
         const n=(fin?360:big?260:140)*(tod==='dusk'?0.5:1)|0;O.L=mk(n,0xffffff,3.2,1,(po&&S.length>=30&&Fo.mesh&&Fo.mesh.parent)||R);/* i posti della folla stanno nel sistema del suo genitore, come i tamburini del giro 2675 */O.L.po=!!po&&S.length>=30;O.L.S=S;O.L.t=new Float32Array(n);O.L.v=new Float32Array(n);for(let i=0;i<n;i++)O.L.t[i]=-r()*1.4;}
-      if(big){const ns=fin?6:4,np=90;for(let s=0;s<ns;s++){const h=mk(np,0xffffff,3.2,1),tr=mk(np*2,0xffffff,1.6,0.6);O.S.push({h,tr,np,st:0,u:0,v:new Float32Array(np*3),x:new Float32Array(np*3),c:new THREE.Color(),q:[0,0,0],p0:[0,0,0]});}}
+      if(big){const ns=fin?6:4,np=110;for(let s=0;s<ns;s++){const h=mk(np,0xffffff,2.1,1),tr=mk(np*2,0xffffff,1.3,0.6);O.S.push({h,tr,np,st:0,u:0,v:new Float32Array(np*3),x:new Float32Array(np*3),c:new THREE.Color(),q:[0,0,0],p0:[0,0,0]});}}
       O.r=r;try{if(_CPM_TEST&&typeof window!=='undefined')window.__CPM_G3807={big,fin,getti:O.J.length,tipoGetti:big?'fuoco':'scintille',flash:O.L?O.L.n:0,posti:O.L?(O.L.po?'folla':'curve'):null,fiammeMax:0,scintilleMax:0,flashMax:0,faroMax:0,fuochi:0,fwNdc:[],cam:[]};}catch(_e){}return O;}
       catch(e){try{window.__CPM_G3807ERR=String(e&&e.message||e);}catch(_e){}return null;}})();
     const _box3807=(O)=>{if(O.B)return O.B;O.B=[];try{for(const g of (sr.current._stands127||[])){if(!g)continue;g.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(g);if(isFinite(b.max.y)&&b.max.y>3)O.B.push(b);}}catch(_e){}
@@ -9968,15 +9968,18 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
       const B=_box3807(O),c=(O._c=O._c||new THREE.Vector3()),q=(O._q=O._q||new THREE.Vector3()),d=(O._d=O._d||new THREE.Vector3());camera.updateMatrixWorld(true);camera.getWorldDirection(d);
       let best=null,bs=-2;for(const b of B){b.getCenter(c);const vx=c.x-camera.position.x,vz=c.z-camera.position.z,l=Math.hypot(vx,vz)||1;const sc=(vx*d.x+vz*d.z)/l/(Math.hypot(d.x,d.z)||1);if(sc>bs){bs=sc;best=b;}}
       const Dst=best?Math.max(30,Math.min(75,(best.getCenter(c),c.distanceTo(camera.position))*0.62)):55;
-      const RC=[];try{for(const m of ((_G206&&_G206.coreo)||[])){if(!m||!m.visible||!(m.material&&m.material.opacity>0.2))continue;const bb=new THREE.Box3().setFromObject(m);let x0=9,x1=-9,y0=9,y1=-9;for(let k=0;k<8;k++){q.set(k&1?bb.max.x:bb.min.x,k&2?bb.max.y:bb.min.y,k&4?bb.max.z:bb.min.z).project(camera);if(q.z>1)continue;x0=Math.min(x0,q.x);x1=Math.max(x1,q.x);y0=Math.min(y0,q.y);y1=Math.max(y1,q.y);}if(x1>x0)RC.push([x0,x1,y0,y1]);}}catch(_e){}
-      let px=0,py=0,pz=0,ok=false;for(let k=0;k<12&&!ok;k++){const nx=(O.r()-0.5)*1.2,ny=0.42+O.r()*0.4;if(RC.some(R=>nx>R[0]-0.28&&nx<R[1]+0.28&&ny>R[2]-0.22&&ny<R[3]+0.22))continue;
+      if(!O.CB){O.CB=[];try{const v=new THREE.Vector3();for(const m of ((_G206&&_G206.coreo)||[])){if(!m)continue;m.updateMatrixWorld(true);const bb=new THREE.Box3();/* le maglie giganti possono essere istanze della folla: il riquadro della geometria non dice dove stanno */
+          if(m.isInstancedMesh&&m.instanceMatrix){const A=m.instanceMatrix.array;for(let i=0;i<m.count;i+=Math.max(1,(m.count/400)|0)){v.set(A[i*16+12],A[i*16+13],A[i*16+14]).applyMatrix4(m.matrixWorld);bb.expandByPoint(v);}}else bb.setFromObject(m);if(isFinite(bb.min.x))O.CB.push([m,bb]);}}catch(_e){}}
+      const RC=[];for(const [m,bb] of O.CB){if(!m.visible||!(m.material&&m.material.opacity>0.05))continue;let x0=9,x1=-9,y0=9,y1=-9;for(let k=0;k<8;k++){q.set(k&1?bb.max.x:bb.min.x,k&2?bb.max.y:bb.min.y,k&4?bb.max.z:bb.min.z).project(camera);if(q.z>1)continue;x0=Math.min(x0,q.x);x1=Math.max(x1,q.x);y0=Math.min(y0,q.y);y1=Math.max(y1,q.y);}if(x1>x0)RC.push([x0,x1,y0,y1]);}
+      try{const W=window.__CPM_G3807;if(W){W.coreoR=Math.max(W.coreoR||0,RC.length);W.coreoB=O.CB.length;}}catch(_e){}
+      let px=0,py=0,pz=0,ok=false;for(let k=0;k<12&&!ok;k++){const nx=(O.r()-0.5)*1.2,ny=0.42+O.r()*0.4;if(RC.some(R=>nx>R[0]-0.38&&nx<R[1]+0.38&&ny>R[2]-0.3&&ny<R[3]+0.3))continue;/* margine = raggio dello scoppio sullo schermo */
         q.set(nx,ny,0.5).unproject(camera).sub(camera.position).normalize();px=camera.position.x+q.x*Dst;py=camera.position.y+q.y*Dst;pz=camera.position.z+q.z*Dst;if(py>=9)ok=true;}
       if(!ok)return false;
       s.q[0]=px;s.q[1]=py;s.q[2]=pz;s.p0[0]=px*0.97;s.p0[1]=Math.max(1,py-14);s.p0[2]=pz*0.97;s.st=1;s.u=0;s.c.copy(O.c[(O.nf=((O.nf|0)+1))%3]);
       try{const W=window.__CPM_G3807;if(W){W.fuochi++;if(W.fwNdc.length<30){q.set(px,py,pz).project(camera);W.fwNdc.push([+q.x.toFixed(2),+q.y.toFixed(2),+q.z.toFixed(3)]);}}}catch(_e){}return true;};
     const _tk3807=(dt,vivo,t,he)=>{const O=_sp3807;if(!O)return;
       if(!vivo){if(O.on){O.on=false;for(const p of O.P)p.o.visible=false;for(const g of O.G)g.o.visible=false;if(O.L)O.L.o.visible=false;if(O.faro){O.faro.o.visible=false;O.faroD.o.visible=false;}for(const s of O.S){s.st=0;s.h.o.visible=false;s.tr.o.visible=false;}}return;}
-      O.on=true;const W=(_CPM_TEST&&typeof window!=='undefined')?window.__CPM_G3807:null;const r=O.r;
+      O.on=true;const W=(_CPM_TEST&&typeof window!=='undefined')?window.__CPM_G3807:null;const r=O.r;const _t0=W?performance.now():0;
       if(O.ok&&O.J.length){/* tre vampate: prima i getti vicini alla bocca, poi i lontani, poi tutti; nelle partite normali le fontane per 2,8 s */
         const bt=O.big?[0.3,1.05,1.8,2.55]:[0.25],bl=O.big?0.7:2.6,nj=O.J.length;let em=0;
         for(let j=0;j<nj;j++){const J=O.J[j];let act=false;for(let b=0;b<bt.length;b++){if((b>=2||!O.big||(b%2)===J.k)&&t>=bt[b]&&t<bt[b]+bl)act=true;}J.act=act;const e0=O.e[j];O.e[j]=act?Math.min(1,e0+dt*10):Math.max(0,e0-dt*4);em=Math.max(em,O.e[j]);}
@@ -9999,7 +10002,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
           else if(tt>=0){if(L.v[i]===0){const s=(r()*ns|0)*3;L.P[i*3]=S[s];L.P[i*3+1]=S[s+1];L.P[i*3+2]=S[s+2];L.v[i]=1;}on++;}
           if(tt<0)L.v[i]=0;L.t[i]=tt;}
         L.g.attributes.position.needsUpdate=true;L.o.visible=on>0;L.m.opacity=on>0?1:0;if(W)W.flashMax=Math.max(W.flashMax,on);}
-      if(O.S.length&&camera){if(t>3.0){O.fw=(O.fw==null?0:O.fw)-dt;if(O.fw<=0){const s=O.S.find(x=>x.st===0);if(s){O.fw=_lancia3807(O,s)?(O.fin?0.32:0.5)+r()*(O.fin?0.3:0.45):0.2;}}}
+      if(O.S.length&&camera){if(t>3.0&&t<((sr.current._ing206&&sr.current._ing206.orb)||12)-0.8){/* solo nell'apertura sullo stadio: con la carrellata sulla fila la camera ci portava sopra la coreografia */O.fw=(O.fw==null?0:O.fw)-dt;if(O.fw<=0){const s=O.S.find(x=>x.st===0);if(s){O.fw=_lancia3807(O,s)?(O.fin?0.32:0.5)+r()*(O.fin?0.3:0.45):0.2;}}}
         for(const s of O.S){if(!s.st)continue;const np=s.np,H=s.h,Tr=s.tr;
           if(s.st===1){/* razzo: sale dal tetto con la sua scia */s.u+=dt/0.5;const u=Math.min(1,s.u),e=1-(1-u)*(1-u);const x=s.p0[0]+(s.q[0]-s.p0[0])*e,y=s.p0[1]+(s.q[1]-s.p0[1])*e,z=s.p0[2]+(s.q[2]-s.p0[2])*e;
             H.P.fill(-99);H.P[0]=x;H.P[1]=y;H.P[2]=z;Tr.P.fill(-99);for(let k=0;k<14;k++){const e2=Math.max(0,1-(1-Math.max(0,u-k*0.03))*(1-Math.max(0,u-k*0.03)));Tr.P[k*3]=s.p0[0]+(s.q[0]-s.p0[0])*e2;Tr.P[k*3+1]=s.p0[1]+(s.q[1]-s.p0[1])*e2;Tr.P[k*3+2]=s.p0[2]+(s.q[2]-s.p0[2])*e2;}
@@ -10008,10 +10011,11 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
           else{/* scoppio bianco che vira al colore, scie, caduta, scintillio */s.u+=dt;const u=s.u/2.1,dr=Math.exp(-1.6*dt);
             for(let i=0;i<np;i++){const b=i*3;s.v[b]*=dr;s.v[b+1]=s.v[b+1]*dr-4.2*dt;s.v[b+2]*=dr;s.x[b]+=s.v[b]*dt;s.x[b+1]+=s.v[b+1]*dt;s.x[b+2]+=s.v[b+2]*dt;
               const gl=u>0.62&&r()<0.45;H.P[b]=s.x[b];H.P[b+1]=gl?-99:s.x[b+1];H.P[b+2]=s.x[b+2];
-              for(let m=1;m<=2;m++){const tb=(i*2+m-1)*3,k=0.05*m;Tr.P[tb]=s.x[b]-s.v[b]*k;Tr.P[tb+1]=s.x[b+1]-s.v[b+1]*k;Tr.P[tb+2]=s.x[b+2]-s.v[b+2]*k;}}
-            const fl=Math.max(0,1-s.u/0.12);H.m.color.copy(s.c).lerp(O._w||(O._w=new THREE.Color(0xffffff)),fl*0.85);Tr.m.color.copy(s.c);H.m.size=3.2*(1+fl*1.6);H.m.opacity=Math.max(0,1-Math.pow(u,1.6));Tr.m.opacity=0.6*Math.max(0,1-u*1.25);
+              for(let m=1;m<=2;m++){const tb=(i*2+m-1)*3,k=0.065*m;Tr.P[tb]=s.x[b]-s.v[b]*k;Tr.P[tb+1]=s.x[b+1]-s.v[b+1]*k;Tr.P[tb+2]=s.x[b+2]-s.v[b+2]*k;}}
+            const fl=Math.max(0,1-s.u/0.12);H.m.color.copy(s.c).lerp(O._w||(O._w=new THREE.Color(0xffffff)),fl*0.85);Tr.m.color.copy(s.c);H.m.size=2.1*(1+fl*1.8);H.m.opacity=Math.max(0,1-Math.pow(u,1.6));Tr.m.opacity=0.6*Math.max(0,1-u*1.25);
             if(u>=1){s.st=0;H.o.visible=false;Tr.o.visible=false;}}
-          H.g.attributes.position.needsUpdate=true;Tr.g.attributes.position.needsUpdate=true;}}};
+          H.g.attributes.position.needsUpdate=true;Tr.g.attributes.position.needsUpdate=true;}}
+      if(W){W.ms=(W.ms||0)+performance.now()-_t0;W.nt=(W.nt||0)+1;W.msMax=Math.max(W.msMax||0,performance.now()-_t0);}/* costo del calcolo per fotogramma, solo sul banco */};
     // LT-1: anello contact point — pre-allocato, attivato sul kick/header
     const ctFlash=new THREE.Mesh(new THREE.RingGeometry(0.18,1.0,16),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));// 3DV-1: ring proporzionale a ball r=0.65
     ctFlash.rotation.x=-Math.PI/2;ctFlash.position.y=0.06;scene.add(ctFlash);

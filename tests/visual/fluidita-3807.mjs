@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* [giro 3807] SONDA, non giudica: fluidita' dell'ingresso a CPU rallentata (CDP Emulation.setCPUThrottlingRate, CPM_CPU, default 4),
    bracci alternati verde/rosso (__CPM_NO_G3807) sulla stessa macchina, CPM_N giri per braccio (default 2). Misura gli intervalli fra
-   fotogrammi (requestAnimationFrame, tempo vero) nei primi CPM_S secondi di ingresso (default 12): mediana, p95, quota sopra 100 ms. */
+   fotogrammi (requestAnimationFrame, tempo vero) nei CPM_S secondi (default 12) dopo CPM_WARM secondi di ingresso (default 4): mediana, p95, quota sopra 100 ms. */
 import fs from 'node:fs'; const E = process.env; if (!E.CPM_CHROME) E.CPM_CHROME = '/opt/pw-browsers/chromium';
 const { startServer, launchBrowser, installCdnRoutes, sleep } = await import('./lib/harness.mjs');
 const CPU = +(E.CPM_CPU || 4), N = +(E.CPM_N || 2), SEC = +(E.CPM_S || 12), TIPO = E.CPM_TIPO || 'big';
@@ -18,7 +18,7 @@ async function giro(rosso) {
   await p.waitForFunction(() => !!window.__CPM_CAREER, null, { timeout: 60000 }); await sleep(1200); await p.evaluate(() => { try { window.__CPM_CAREER.dismiss(); } catch (e) {} });
   await p.evaluate(() => window.__CPM_CAREER.playMatch()); const ph = () => p.evaluate(() => window.__CPM_PHASE && window.__CPM_PHASE()).catch(() => null);
   for (let k = 0; k < 70 && (await ph()) !== 'walkout'; k++) { await p.evaluate(() => { const x = [...document.querySelectorAll('button')].filter(b => b.offsetParent).find(b => /Vedi le formazioni|Ingresso in campo|Diplomatico|Siamo pronti|Continua/i.test(b.textContent || '') && !/Salta/i.test(b.textContent || '')); if (x) x.click(); }); await sleep(400); }
-  const cdp = await ctx.newCDPSession(p); await cdp.send('Emulation.setCPUThrottlingRate', { rate: CPU });
+  const cdp = await ctx.newCDPSession(p); await cdp.send('Emulation.setCPUThrottlingRate', { rate: CPU }); await sleep(+(E.CPM_WARM || 4) * 1000); /* i primi secondi del walkout portano le preparazioni della scena in entrambi i bracci: misura dopo */
   await p.evaluate(() => { window.__FR = []; let l = performance.now(); const f = () => { const n = performance.now(); window.__FR.push(n - l); l = n; if (window.__FR.length < 100000) requestAnimationFrame(f); }; requestAnimationFrame(f); });
   await sleep(SEC * 1000);
   const fr = await p.evaluate(() => window.__FR.slice(1)); const ph2 = await ph(); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 }); await ctx.close();
