@@ -6168,11 +6168,16 @@ function deriveHL(sit,act){
   }
   // ── PATTERN (raggruppamento tattico — backbone regia, consumato da CINE-5) ──
   let pattern="BUILDUP";
+  /* [giro 3855 PO-4082, rosso __CPM_NO_G3855, guardiano scatto-tira-3855] «SCATTO E TIRO» SCATTA. MISURATO (gi22 «Sprint e tiro», gi47 «Scatta e tira», eroe a 31 m dalla
+     porta, passo fisso): l'azione prendeva la regia del tiro dal limite, l'eroe faceva 1 u e calciava da 30 m quasi da fermo; con la conduzione (gi107 «Avanza tu stesso»)
+     dallo stesso punto corre 11 u palla al piede e tira da 20 m. Chi promette lo scatto col pallone gia' fra i piedi usa la conduzione. Restano fuori le azioni in cui il
+     pallone arriva da un altro (ricevi, ribattuta, triangolo, velo, scarico, rimorchio, taglio sul palo) e le finte, che hanno la loro regia. */
+  const _sc3855=type==="shot"&&!!act&&act.rew==="goal"&&ballState==="feet"&&/\bscatt[oa]\b|\bsprint\b|\bacceler/.test(lbl)&&!/ricev|ribatt|triangol|\bvelo\b|scaric|rimorchi|\bpalo\b|finta|step-?over|dribbl|virata|testa/.test(lbl)&&!(typeof window!=='undefined'&&window.__CPM_NO_G3855);/* la regola sta qui dentro: i controlli estraggono deriveHL da solo */
   if(type==="penalty")pattern="PENALTY";
   else if(type==="freekick")pattern="SET_PIECE";
   else if(type==="cross")pattern=variant==="cross_far_post"?"FAR_POST_CROSS":variant==="cross_cutback"?"CUTBACK":"NEAR_POST_CROSS";
   else if(type==="header")pattern="HEADER_ATTACK";
-  else if(type==="shot")pattern=cn.oneOnOne?"ONE_ON_ONE":isCarry?"BALL_CARRY":((/dribbl|finta|elastico|doppio passo|step-?over|sterzat|serpentin|sombrero|tunnel|rientr/.test(lbl)||(/roulette|ruleta|veronica|marsiglies|giravolta/.test(lbl)&&!(typeof window!=='undefined'&&window.__CPM_NO_FINTA39)))&&!/senza dribbl/.test(lbl))/* [7.999.39] anche la roulette e' un dribbling prima del tiro: prima «Roulette di classe» (#92) era un tiro dal limite senza nessun giro */?"DRIBBLE_SHOT":"EDGE_SHOT";// 5.42.0: un TIRO la cui LABEL descrive un dribbling ("doppio passo/elastico/finta/rientra e tira") usa il build-up DRIBBLE_SHOT (finta+accelerazione poi tiro) invece di EDGE_SHOT → il dribbling non si perde più nella regia. "senza dribblare" resta EDGE_SHOT. pattern da campo cine (1v1) ha priorità.
+  else if(type==="shot")pattern=cn.oneOnOne?"ONE_ON_ONE":(isCarry||_sc3855)?"BALL_CARRY":((/dribbl|finta|elastico|doppio passo|step-?over|sterzat|serpentin|sombrero|tunnel|rientr/.test(lbl)||(/roulette|ruleta|veronica|marsiglies|giravolta/.test(lbl)&&!(typeof window!=='undefined'&&window.__CPM_NO_FINTA39)))&&!/senza dribbl/.test(lbl))/* [7.999.39] anche la roulette e' un dribbling prima del tiro: prima «Roulette di classe» (#92) era un tiro dal limite senza nessun giro */?"DRIBBLE_SHOT":"EDGE_SHOT";// 5.42.0: un TIRO la cui LABEL descrive un dribbling ("doppio passo/elastico/finta/rientra e tira") usa il build-up DRIBBLE_SHOT (finta+accelerazione poi tiro) invece di EDGE_SHOT → il dribbling non si perde più nella regia. "senza dribblare" resta EDGE_SHOT. pattern da campo cine (1v1) ha priorità.
   else if(type==="dribble")pattern="DRIBBLE_SHOT";
   else if(type==="tackle")pattern="TACKLE";
   else if(type==="pass"){
