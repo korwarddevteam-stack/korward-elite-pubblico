@@ -1772,3 +1772,13 @@ Rimisurati e verdi: testa-insegue-3631, duello-davanti-2495, quadro-tiro-1804 (u
 Aperto: spalle-146, alzata della coppa, quota del collo -0,0468 contro il limite -0,045 (circa 3 mm) e un campione dell'eroe a 2,256 contro 2,30. Limiti non toccati.
 Guardate anche otto partite intere (semi 457-464): nessun difetto nuovo da correggere.
 Non girati: gate completo, partita-vera.
+
+## Dopo il 3787 (numero da assegnare) — dopo una modifica al gioco traduce una prova sola
+
+Difetto degli strumenti, gioco invariato. Dopo l'unione con la 816 due guardiani hanno aperto sei film insieme e ciascuno ha ritradotto la stessa pagina: circa 3 GB per processo durante la traduzione, tenuti fino a fine prova. Memoria finita (13 GB su 15), una ventina di prove scadute senza giudizio.
+
+- `lib/precompila-237.mjs`: il primo che arriva prende una serratura e traduce in un processo a parte, che uscendo libera la memoria; gli altri aspettano e leggono il risultato. Serratura di un processo morto o piu' vecchia di 4 minuti: si toglie. Se il figlio fallisce si torna alla strada di prima.
+- Guardiano `una-traduzione` (~35 s): verde 1 traduzione per tre processi, 58-75 MB l'uno; rosso (`CPM_NO_UNA_TRADUZIONE=1`) due traduzioni, 2984 e 2987 MB.
+- Stessa partenza a freddo di prima (contrasto-1978 e recupero-viso-2783 insieme): da scaduta dopo 456 s a verde in 107 s.
+- Provati anche parata-dritta-3786, avvio-1070, trenino-317, mappa-unica, test:logic 81/0. Sulla 816 riprovati 48 guardiani dei giri recenti: tutti verdi.
+- Guardate altre otto partite intere (semi 465-472): nessun difetto nuovo.
