@@ -10,6 +10,7 @@ const srv = await startServer(), b = await launchBrowser(), page = await (await 
 const pe = []; page.on('pageerror', e => pe.push(String(e.message).slice(0, 200)));
 await page.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 }); await page.waitForFunction(() => !!document.getElementById('root').children.length, null, { timeout: 90000 });
 const info = await page.evaluate(([X, s0]) => {
+  Object.assign(window, X.flags || {});/* braccio rosso: {"flags":{"__CPM_NO_G3927":1}} */
   window.__CPM_R2789_T = s0.t; window.__CPM_TIENI1095 = 1; window.__CPM_TETTO1050 = 90000; document.getElementById('root').style.display = 'none';
   const el = document.createElement('div'); el.style.cssText = 'position:fixed;inset:0;background:#000'; document.body.appendChild(el);
   const A = eval('CLUBS'), C = A.filter(c => c.lg === A[0].lg), me = { ...C[0], ...(X.casa ? { c: X.casa } : {}), ...(X.c2 ? { c2: X.c2 } : {}) }, o = C[X.opp || 3];
