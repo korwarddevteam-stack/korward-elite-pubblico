@@ -55,3 +55,12 @@ Altri controlli verdi: ritiro-vivi-3751, estate-2951, ritiro-1905, braccia-vita-
 - **Ritiro, volti**: due file sfalsate e larghe davanti al mister, il tuo giocatore al centro della prima fila, il preparatore al lato del semicerchio. Chi e' arrivato guarda il mister e si gira con calma; la testa gira al massimo a 180 gradi al secondo (cambiando sguardo dai tifosi al mister scattava di 10 gradi a fotogramma).
 - **Controlli**: passeggio-3819, ritiro-1905 (il mister di quinta e' escluso dai tagli, segnato `quinta3819`), ritiro-vivi-3751 (scatto massimo della testa nell'arrivo 6,7 gradi), estate-2951 verdi.
 - **Video**: giri/3819/estate-1-figlio5-v3-prima-dopo.mp4, ritiro-arrivo-v3-prima-dopo.mp4 (+ i due -v3-dopo).
+
+## Quarta passata (30/12, Antonio 09:05 Roma: «Ok quella con il figlio. Il ritiro è ancora innaturale, si muovono in maniera strana come robot»)
+
+Passeggiata col figlio APPROVATA. Nel ritiro, guardato fotogramma per fotogramma:
+- da fermi quasi tutti avevano le **mani giunte al petto** (la clip `rohr-clapping-and-agree` a cui `calmo701` porta l'«idle» per meta' delle maglie): ora chi arriva sta in `idle` vero (75%) o dondola piano le braccia (25%), ognuno col suo tempo e la sua velocita';
+- **sguardo fisso** sul mister per tutti: ora ognuno col suo ritmo (6-10 s) guarda il mister, poi il vicino (a volte gli parla, gesto piccolo 0,28: a 0,55 tre o quattro allargavano le braccia insieme), poi il pullman o i tifosi; il busto si sposta piano di qualche grado;
+- **arrivo a piena velocita' e frenata secca**: nell'ultimo metro e mezzo il passo rallenta e si accorcia.
+Guardiano `passeggio-3819` braccio A: anche chi e' fermo (almeno 3) non tiene le mani al petto. Verdi: passeggio-3819 (3 su 4: una volta il braccio B dell'estate e' uscito rosso senza che la riga si vedesse, poi tre verdi), ritiro-vivi-3751, ritiro-1905.
+Video: giri/3819/ritiro-arrivo-v4-prima-dopo.mp4 (scheda del gioco 412x480).

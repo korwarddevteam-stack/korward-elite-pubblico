@@ -6,6 +6,7 @@
    B estate «monti» col figlio di 5 anni: mentre camminano il padre ha le mani entro 0,06·H davanti al bacino
      e per almeno il 15% dei passi guarda il bimbo (viso girato in pianta di almeno 25 gradi dalla sua parte).
      3819b: e lo tiene per mano (polso sinistro del padre a meno di 20 cm dalle nocche del bimbo, misurato 14 cm a presa chiusa, per meta' dei passi).
+     3819d: in A chi e' arrivato al suo posto (almeno 3) non tiene le mani giunte al petto.
    Uscita 0 solo se il verde passa e il rosso cade su A e su B. */
 import { startServer, launchBrowser } from './lib/harness.mjs';
 import { apri } from './braccia-passi-1610.mjs';
@@ -16,7 +17,7 @@ const misuraMani = `const T=THREE;const BO=a=>a.B19=a.B19||(()=>{const o={};a.tr
 const mani=(av,r)=>{const B=BO(av),pe=B.pelvis,he=B.head;if(!pe||!B.hand_l||!B.hand_r||!he)return;const P=pe.getWorldPosition(new T.Vector3()),H=he.getWorldPosition(new T.Vector3()).y||1.8,f=new T.Vector3(Math.sin(av.rotation.y),0,Math.cos(av.rotation.y));
  for(const hb of [B.hand_l,B.hand_r]){const q=hb.getWorldPosition(new T.Vector3()).sub(P);r.a.push(q.dot(f)/H);r.y.push(q.y/H);}};`;
 const contaA = `const D=window.__CPM_R481_DBG;if(!D)return;const W=window.__G19=window.__G19||{};${misuraMani}
-for(const u of D.uomini){if(!u.av.visible)continue;const c=u.cur?u.cur.getClip().name:'-';if(!/walk/.test(c))continue;const k='u'+D.uomini.indexOf(u);const r=W[k]=W[k]||{a:[],y:[]};mani(u.av,r);}`;
+for(const u of D.uomini){if(!u.av.visible)continue;const c=u.cur?u.cur.getClip().name:'-';if(u._f19){const k='f'+D.uomini.indexOf(u);const r=W[k]=W[k]||{a:[],y:[],f:1};mani(u.av,r);continue;}if(!/walk/.test(c))continue;const k='u'+D.uomini.indexOf(u);const r=W[k]=W[k]||{a:[],y:[]};mani(u.av,r);}`;
 const contaB = `const D=window.__CPM_PALCO_DBG;if(!D)return;const W=window.__G19=window.__G19||{p:{a:[],y:[]},g:0,n:0};${misuraMani}
 const G=(D.S.gente||[]).filter(e=>e&&e.av&&e.av.visible);const e=G.find(x=>(x.ruolo||(x.o&&x.o.ruolo))==='eroe')||G.find(x=>!x.rig&&x.fig);let kid=null;D.scene.traverse(o=>{if(!kid&&o.isSkinnedMesh&&o.visible&&/kid|bimbo/i.test(o.name+(o.parent&&o.parent.name||'')))kid=o;});
 W.k=W.k||G.map(x=>Object.keys(x).join('.')+'|'+(x.ruolo||x.o&&x.o.ruolo)).join(' ; ');if(!e)return;const av=e.av,p=av.position;if(W.lx!=null&&Math.abs(p.x-W.lx)>0.004){mani(av,W.p);const B=BO(av);if(B.head){const h=B.head.getWorldPosition(new T.Vector3());let kt=null;
@@ -28,9 +29,10 @@ const med = a => a.length ? a.reduce((s, x) => s + x, 0) / a.length : NaN;
 const esito = {};
 for (const [br, fl] of [['verde', []], ['rosso', ['__CPM_NO_G3819']]]) {
   const A = await giro('ritiro', { modo: 'arrivo' }, contaA, fl, 8) || {};
-  const R = Object.values(A).filter(r => r.a.length > 40), av = med(R.map(r => med(r.a))), petto = R.filter(r => med(r.y) > 0.10).length;
-  const okA = R.length >= 3 && av <= 0.06 && petto === 0;
-  console.log(`${br} A ritiro arrivo: camminatori ${R.length} · mani avanti ${av.toFixed(3)} (<=0,06) · mani al petto ${petto} → ${okA ? 'ok' : 'NO'}`);
+  const R = Object.values(A).filter(r => !r.f && r.a.length > 40), av = med(R.map(r => med(r.a))), petto = R.filter(r => med(r.y) > 0.10).length;
+  const F = Object.values(A).filter(r => r.f && r.a.length > 40), pettoF = F.filter(r => med(r.y) > 0.10).length;/* 3819d: chi e' arrivato non sta con le mani giunte al petto */
+  const okA = R.length >= 3 && av <= 0.06 && petto === 0 && (br === 'rosso' || (F.length >= 3 && pettoF === 0));
+  console.log(`${br} A ritiro arrivo: camminatori ${R.length} · mani avanti ${av.toFixed(3)} (<=0,06) · mani al petto ${petto} · fermi ${F.length}, mani al petto da fermi ${pettoF} → ${okA ? 'ok' : 'NO'}`);
   const Bm = await giro('estate3819', {}, contaB, fl, 6) || {};
   const avB = med(Bm.p ? Bm.p.a : []), gq = Bm.n ? Bm.g / Bm.n : 0, mq = Bm.mn ? (Bm.mt || 0) / Bm.mn : 0, okB = (Bm.n || 0) >= 20 && avB <= 0.06 && gq >= 0.15 && mq >= 0.5;
   console.log(`${br} B estate monti col bimbo: passi ${Bm.n || 0} · mani del padre avanti ${avB.toFixed(3)} (<=0,06) · guarda il bimbo ${(gq * 100).toFixed(0)}% (>=15%) · per mano ${(mq * 100).toFixed(0)}% (>=50%, polso del padre a meno di 20 cm dalle nocche del bimbo) → ${okB ? 'ok' : 'NO'}`);
