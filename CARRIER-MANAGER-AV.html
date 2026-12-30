@@ -27467,6 +27467,7 @@ function _tiene1711(root,w,tg,q,dt){try{if(!(w>0)||!tg)return 0;const PB=_ossa10
   const k=tg._kind24==='euro'?'int':tg._kind24,sc=tg.scale.y,pi=k==='league';tg.getWorldQuaternion(V.q);tg.getWorldPosition(V.c);
   const alto=Math.max(0,Math.min(1,(V.c.y+(pi?0:0.45*sc)-V.m.y)/0.30));root.userData.a1711=alto>0.5?1:0;let n=0;
   V.a.set(1,0,0).applyQuaternion(V.q);const verso=V.a.dot(V.r)>=0?1:-1;/* quale manico va a destra del corpo */
+  const _n44=typeof window!=='undefined'&&!!window.__CPM_NO_G3944;
   for(const [lato,B,s] of [['l',BL,-1],['r',BR,1]]){let r;const sx=s*verso;
     if(pi){const an=-0.25-0.55*alto+(1-alto)*((q||0.45)>0.5?0.55:-0.12);V.p.set(sx*0.55*Math.cos(an),0.14+0.55*Math.sin(an),0);V.v.set(sx*Math.sin(-an),Math.cos(an),0);r=(alto>0.5?0.05:0.041)*sc;}
     else{r=_punto1711(k,0.21*alto+(q||0.45)*(1-alto),V.p,V.v)*sc;V.p.x*=sx;V.v.x*=sx;}
@@ -27474,8 +27475,8 @@ function _tiene1711(root,w,tg,q,dt){try{if(!(w>0)||!tg)return 0;const PB=_ossa10
     if(alto>0.5){V.N.copy(V.f);if(pi){V.N.set(0,0,1).applyQuaternion(V.q);if(V.N.dot(V.f)<0)V.N.negate();}}/* le dita stese dietro il piatto seguono il piatto, non il busto: prima lo bucavano */
     else{V.A.negate();V.N.copy(V.r).multiplyScalar(-s);}
     const _s14=_g1714()&&root.userData['s1714'+lato],_e14=_s14&&_s14.key&&performance.now()-_s14.fr<400?((_s14.key.slice(-1)==='A')===(alto>0.5)?(_s14.e==null?1:_s14.e):0):1,_wc=alto>0.5?_e14:1-_e14;/* la spalla sale col cambio, non prima */
-    if(B.C&&_wc>0.01&&typeof _clav1031==='function'){B.C.getWorldPosition(V.a);if(_g1715())V.po.copy(V.r).multiplyScalar(s*0.66).addScaledVector(V.up,0.38).addScaledVector(V.f,-0.50);else V.po.copy(V.r).multiplyScalar(s*0.88).addScaledVector(V.up,0.47);V.po.normalize().multiplyScalar(0.2).add(V.a);_clav1031(B,V.po,w*0.6*_wc);
-      if(_g1715()){const L=root.userData.c1583||(root.userData.c1583=[]),o={p:B.U,pi:B.U.position.clone()};B.U.position.multiplyScalar(1-0.04*w*_wc);o.po=B.U.position.clone();L.push(o);B.U.updateMatrixWorld(true);}}
+    if(B.C&&_wc>0.01&&typeof _clav1031==='function'){B.C.getWorldPosition(V.a);if(_g1715())V.po.copy(V.r).multiplyScalar(s*(_n44?0.66:0.60)).addScaledVector(V.up,_n44?0.38:0.12/* [giro 3944 PO-4171, rosso __CPM_NO_G3944, guardiano spalle-146] MISURATO: con la coppa in alto in meta' delle partenze il trapezio saliva a 0,046-0,047 della statura sopra il mento (tetto 0,045): la spalla sale un filo meno, le mani restano sui manici */).addScaledVector(V.f,-0.50);else V.po.copy(V.r).multiplyScalar(s*0.88).addScaledVector(V.up,0.47);V.po.normalize().multiplyScalar(0.2).add(V.a);_clav1031(B,V.po,w*0.6*_wc);
+      if(_g1715()){const L=root.userData.c1583||(root.userData.c1583=[]),o={p:B.U,pi:B.U.position.clone()};B.U.position.multiplyScalar(1-(_n44?0.04:0.06)*w*_wc);o.po=B.U.position.clone();L.push(o);B.U.updateMatrixWorld(true);}}
     V.po.copy(V.r).multiplyScalar(s).addScaledVector(V.up,alto>0.5?-0.3:-1).addScaledVector(V.f,alto>0.5?0.25:-0.1);
     n+=_impugna1711(root,lato,V.G,V.A,V.N,r,w,V.po,(k||'cup')+(alto>0.5?'A':'B'),pi,pi?null:()=>{const L=[];for(let i=0;i<=14;i++){const p=new T.Vector3(),v=new T.Vector3();_punto1711(k,i*0.05,p,v);p.x*=sx;L.push(p.multiplyScalar(sc).applyQuaternion(V.q).add(V.c));}return L;},dt);}
   return n;}catch(_e){if(typeof window!=='undefined')window.__CPM_E1711=String(_e&&_e.stack||_e);return 0;}}
