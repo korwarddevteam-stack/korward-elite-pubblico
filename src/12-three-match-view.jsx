@@ -19696,15 +19696,20 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
           if(_att40)_c9m=null;
           else if(!_c9m||!isResult||_c9.t>4.6){sr.current._carta9=null;_c9m=null;}}
         /* [giro 1975] nel finale sull'eroe che ha fatto fallo l'arbitro si mette di fianco e un passo dietro di lui, dalla parte libera: inquadrato, senza coprirlo e senza inseguire la camera che gira. */
-        const _arb75=vp=>{const O=sr.current._o1800;if(!O||!(O.t>=0)||O.off==null||!P.hlDef||P.hlSuccess!==false)return null;const a=O.psi+O.off,sx=Math.cos(a),sz=-Math.sin(a);
+        const _an17=O=>(O.c78&&O.c78.a!=null&&!(typeof window!=='undefined'&&window.__CPM_NO_G3917)?O.c78.a:O.psi)+O.off;/* [giro 3917] nel contrasto la camera sta sulla retta fra i due, O.psi segue il corpo dell'eroe che si rialza e gira */
+        const _arb75=vp=>{const O=sr.current._o1800;if(!O||!(O.t>=0)||O.off==null||!P.hlDef||P.hlSuccess!==false)return null;const a=_an17(O),sx=Math.cos(a),sz=-Math.sin(a);
           if(!O.la)O.la=vp&&(vp.x-hero.position.x)*sx+(vp.z-hero.position.z)*sz>0?-1:1;return[hero.position.x+sx*1.7*O.la-Math.sin(a)*1.6,hero.position.z+sz*1.7*O.la-Math.cos(a)*1.6];};
+        /* [giro 3917 PO-4144, rosso __CPM_NO_G3917, guardiano arbitro-lato-3917] E CI ARRIVA DAL SUO LATO. MISURATO (partita vera, seme 663 hl 1, «Scivolata netta» in fallo): partiva «da dietro il duello» visto dalla camera di quel
+           momento, che pero' sta ancora girando: a camera ferma era dalla parte di chi e' a terra, gli passava sopra e sfiorava l'eroe per andare dall'altra parte. E il punto d'arrivo girava con il corpo dell'eroe che si rialzava. Ora parte alle spalle del duello nell'inquadratura finale, gia' dalla parte libera. */
+        const _da17=()=>{const O=sr.current._o1800,C=O&&O.c78;if(!C||!O.la||C.a17||(typeof window!=='undefined'&&window.__CPM_NO_G3917))return;C.a17=1;const a=_an17(O);refMesh.position.x=hero.position.x+Math.cos(a)*3.4*O.la-Math.sin(a)*11;refMesh.position.z=hero.position.z-Math.sin(a)*3.4*O.la-Math.cos(a)*11;};
         if(_c9m){/* [7.999.9 CARTELLINO — Passo 4. Rosso __CPM_NO_CARTA9] l'arbitro raggiunge chi ha commesso il fallo, di fronte a lui dal lato
              della camera, e alza il braccio col cartellino (braccio e cartellino dopo il mixer, piu' sotto). Passo capato a 8 u/s: corre, non vola. */
           const _t9=(_c9.t<0?0:_c9.t);_c9.t=_t9+aDt;
           let _vx=camera.position.x-_c9m.position.x,_vz=camera.position.z-_c9m.position.z;const _vl=Math.hypot(_vx,_vz)||1;_vx/=_vl;_vz/=_vl;
           const _ca=Math.cos(1.4),_sa=Math.sin(1.4);const _ox=_vx*_ca-_vz*_sa,_oz=_vx*_sa+_vz*_ca;/* 80 gradi di lato: arbitro e colpevole affiancati nell'inquadratura (a 50 l'arbitro copriva il colpevole) */
-          const _a75=_c9m===hero?_arb75(null):null,_gx=_a75?_a75[0]:_c9m.position.x+_ox*2.4,_gz=_a75?_a75[1]:_c9m.position.z+_oz*2.4;
+          const _a75=_c9m===hero?_arb75(sr.current._vit1022&&sr.current._vit1022.mesh&&!(typeof window!=='undefined'&&window.__CPM_NO_G3917)?sr.current._vit1022.p:null):null,_gx=_a75?_a75[0]:_c9m.position.x+_ox*2.4,_gz=_a75?_a75[1]:_c9m.position.z+_oz*2.4;
           const _s78=sr.current._o1800&&sr.current._o1800.c78;/* [giro 1978] camera bassa sul contrasto: l'arbitro arriva da dietro il duello, non davanti all'obiettivo */if(_t9===0||(_s78&&!_s78.arb)){if(_s78)_s78.arb=1;refMesh.position.x=_c9m.position.x+(_s78?-_vx:_ox)*10;refMesh.position.z=_c9m.position.z+(_s78?-_vz:_oz)*10;}
+          if(_a75)_da17();
           let _dx9=_gx-refMesh.position.x,_dz9=_gz-refMesh.position.z;const _dl9=Math.hypot(_dx9,_dz9),_mx9=8*aDt;if(_dl9>_mx9){_dx9*=_mx9/_dl9;_dz9*=_mx9/_dl9;}
           refMesh.position.x+=_dx9;refMesh.position.z+=_dz9;
           if(typeof window!=='undefined'&&window.__CPM_CARTA9_REC){try{const W=(window.__CPM_CARTA9=window.__CPM_CARTA9||{fotogrammi:0});W.fotogrammi++;W.col=_c9.col;W.idx=_c9.idx;if(W.tx0==null){W.dalContrasto=!!_c9.dalContrasto;W.opp=oppActType||null;W.oppUguale=oppMesh===_c9m;W.oppDaEroe=oppMesh?+Math.hypot(oppMesh.position.x-hero.position.x,oppMesh.position.z-hero.position.z).toFixed(1):null;W.colpDaEroe=+Math.hypot(_c9m.position.x-hero.position.x,_c9m.position.z-hero.position.z).toFixed(1);W.tx0=+_c9m.position.x.toFixed(1);W.tz0=+_c9m.position.z.toFixed(1);}W.tx=+_c9m.position.x.toFixed(1);W.tz=+_c9m.position.z.toFixed(1);W.rx=+refMesh.position.x.toFixed(1);W.rz=+refMesh.position.z.toFixed(1);W.hx=+hero.position.x.toFixed(1);W.hz=+hero.position.z.toFixed(1);W.dist=+Math.hypot(refMesh.position.x-_c9m.position.x,refMesh.position.z-_c9m.position.z).toFixed(2);W.t=+_c9.t.toFixed(2);}catch(_e9){}}}
@@ -19718,6 +19723,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
           const _ca=Math.cos(1.4),_sa=Math.sin(1.4);const _ox=_vx*_ca-_vz*_sa,_oz=_vx*_sa+_vz*_ca;
           const _a75=_arb75(_vp),_gx=_a75?_a75[0]:_vp.x+_ox*3.6,_gz=_a75?_a75[1]:_vp.z+_oz*3.6;if(_a75&&!_F.r75){_F.r75=true;_F.ta=-1;}
           const _s78=sr.current._o1800&&sr.current._o1800.c78;if(!_F.on||(_s78&&!_s78.arb)){if(_s78)_s78.arb=1;/* [giro 1978] come il cartellino: da dietro il duello */refMesh.position.x=_vp.x+(_s78?-_vx:_ox)*11;refMesh.position.z=_vp.z+(_s78?-_vz:_oz)*11;_F.on=true;}
+          if(_a75)_da17();
           _F.t+=aDt;let _dxF=_gx-refMesh.position.x,_dzF=_gz-refMesh.position.z;const _dlF=Math.hypot(_dxF,_dzF),_mxF=7*aDt;if(_dlF>_mxF){_dxF*=_mxF/_dlF;_dzF*=_mxF/_dlF;}
           refMesh.position.x+=_dxF;refMesh.position.z+=_dzF;if(_a75){const ex=refMesh.position.x-hero.position.x,ez=refMesh.position.z-hero.position.z,el=Math.hypot(ex,ez)||1;if(el<1.4){refMesh.position.x=hero.position.x+ex/el*1.4;refMesh.position.z=hero.position.z+ez/el*1.4;}}/* gli gira attorno, non attraverso */if(_on1806)_via1806(refMesh);if(_F.ta<0&&_dlF<0.5)_F.ta=_F.t;}
         else if(isHL){sr.current._fis2112=null;
