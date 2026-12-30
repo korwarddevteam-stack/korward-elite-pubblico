@@ -128,6 +128,10 @@ export function misura(o) {
      un passo indietro. Su un tiro obliquo quella strada ha una parte di lato che non e' una spinta: `linea` = pendenza del volo × strada in x fatta
      dopo l'uscita (andata + ritorno). Pendenza dalla corda calcio → bersaglio, la stessa del testimone. */
   if (iX >= 0 && k0.atx - k0.bx > 0.5) { const xs = D.map(r => r.bx); let st = 0; for (let i = 1; i < xs.length; i++) st += Math.abs(xs[i] - xs[i - 1]); out.linea = +(Math.abs((k0.atz - k0.bz) / (k0.atx - k0.bx)) * Math.min(st, 3)).toFixed(2); }
+  /* [giro 3701] UNA SPINTA E' UN'ACCELERAZIONE DI LATO. La strada di lato dipende da dove cade il fotogramma della linea e dal rotolamento dopo il cartellone (gi1 volee: 1,2-1,6 m «oltre la linea» sul runner con un
+     pallone che va dritto). Velocita' di lato piu' alta dopo l'uscita contro la piu' alta negli ultimi 0,25 s di volo, m/s di scena. */
+  const vL = L => { let m = 0; for (let i = 1; i < L.length; i++) { const d = L[i].ck - L[i - 1].ck; if (d > 0.01) m = Math.max(m, Math.abs(L[i].bz - L[i - 1].bz) / d); } return +m.toFixed(1); };
+  if (A && iX >= 0) { out.vVolo = vL(T.slice(0, iA).filter(r => r.ck > A.ck - 0.25)); out.vDopo = vL(D); }
   /* [giro 3591] l'arrivo si legge a x = piano dei pali - 0,1, ma certi tiri (gi17 a giro da largo) hanno il bersaglio mezzo metro piu' in la' (x 49): su un tiro obliquo (3,4 u di lato per ogni u avanti)
      quel mezzo metro valeva 1,67 m di falso scarto. Il bersaglio si riporta sulla stessa x lungo la retta calcio-bersaglio. */
   const xA = GLX - 0.1, zA = k0.atx > xA && k0.atx - k0.bx > 0.5 ? k0.atz + (k0.atz - k0.bz) / (k0.atx - k0.bx) * (xA - k0.atx) : k0.atz;

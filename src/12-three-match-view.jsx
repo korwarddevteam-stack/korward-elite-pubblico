@@ -9954,6 +9954,94 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
     if(_g1810())fwMat.map=_punto1810(THREE);
     const fwPts=new THREE.Points(fwGeo,fwMat);fwPts.name='fuochi1810';scene.add(fwPts);
     let fwActive=false,fwT=0,fwHue=0.08;
+    /* [giro 3807 · PO-4034 — Antonio 30/12 «Più spettacolare», rosso __CPM_NO_G3807] SPETTACOLO DELL'INGRESSO IN CAMPO, senza allungarlo.
+       Secondo passaggio (la prima stesura era «palline sfocate vicino a terra e pochi puntini»): (1) gare di cartello (derby, coppe, finali,
+       Nazionale, tier >=2, importanza >=7): quattro COLONNE di fuoco ai lati della bocca, alte una volta e mezza l'arco (corpo arancio, cuore
+       giallo, lingua rossa in cima, scintille che ricadono), il calore sulla facciata e il riflesso caldo sul prato; (2) ogni partita: due
+       fontane di scintille fredde alla bocca e il FARO dorato sull'eroe che esce per primo (colonna di luce + cerchio sul prato); (3) sera e
+       notte: flash dei telefoni in tribuna; (4) gare di cartello, dopo l'uscita: fuochi GRANDI sopra il tetto della tribuna che la camera
+       guarda, coi colori del club (razzo con scia, scoppio bianco che vira al colore, scie, caduta e scintillio finale). Tutto Points additivi
+       con la trama dei fuochi (_punto1810) e due dischi MeshBasic: nessun corpo, nessuna luce, nessun programma nuovo. La regia della bocca
+       (camera piu' bassa e vicina che accompagna l'eroe) e' nel ramo prog===-2. Fuori dall'ingresso tutto nascosto. */
+    const _sp3807=(()=>{try{if(typeof window!=='undefined'&&window.__CPM_NO_G3807)return null;
+      const imp=props.matchImportance||5,fin=!!props.isFinal,big=fin||isDerby||_ctier>=2||imp>=7||!!_G206||!!props.seasonPresentation;
+      const tx=_g1810()?(fwMat.map||_punto1810(THREE)):null,R=sr.current.stadiumRoot||scene;let sd=((_adSeed44^0x3807)>>>0)||11;const r=()=>{sd=(sd*1664525+1013904223)>>>0;return sd/4294967296;};
+      const mk=(n,col,size,op,par)=>{const P=new Float32Array(n*3).fill(-99);const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P,3));
+        const m=new THREE.PointsMaterial({color:col,size,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending});if(tx)m.map=tx;
+        const o=new THREE.Points(g,m);o.frustumCulled=false;o.visible=false;o.renderOrder=8;(par||R).add(o);return{o,P,g,m,n,op};};
+      const dGeo=new THREE.CircleGeometry(1,24);const disco=(col,par)=>{const m=new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending});if(tx)m.map=tx;const o=new THREE.Mesh(dGeo,m);o.visible=false;o.renderOrder=7;(par||R).add(o);return{o,m};};
+      const T=sr.current._tun46,O={big,fin,J:[],P:[],G:[],on:false,ok:!!(T&&isFinite(T.x)&&isFinite(T.z1)),T,c:(()=>{const a=new THREE.Color(_tHCol),b=new THREE.Color(_hc2),g=new THREE.Color(0xffc24a),h={};b.getHSL(h);return h.s>0.3&&h.l>0.15&&h.l<0.85?[a,g,b]:[a,g,a.clone().lerp(g,0.35)];})(),S:[],e:[]};/* il secondo colore bianco o nero faceva scoppi di cotone: allora rosso, oro e rosso dorato */
+      if(O.ok){const jx=big?[-3.45,3.45,-6.4,6.4]:[-3.45,3.45];/* sui pilastri della bocca: piu' larghi uscivano dal quadro della camera bassa */
+        for(let j=0;j<jx.length;j++)O.J.push({x:T.x+jx[j],z:T.z1+(Math.abs(jx[j])<5?0.5:0.35),k:j<2?0:1,h:big?(j<2?5.6:4.8)*(0.92+r()*0.16):2.6});
+        const nj=O.J.length,pool=(kind,per,col,size,op,life)=>{const p=mk(nj*per,col,size,op);p.kind=kind;p.life=life;p.a=new Float32Array(p.n).fill(99);p.v=new Float32Array(p.n*3);p.ph=new Float32Array(p.n);for(let i=0;i<p.n;i++)p.ph[i]=r()*6.283;p.per=per;O.P.push(p);return p;};
+        if(big){pool('corpo',36,0xff4a0c,2.0,0.4,0.55);pool('cuore',18,0xffc65a,0.9,0.62,0.34);pool('lingua',30,0xff2c0a,1.55,0.42,0.8);/* tinte e densita' tarate sulla foto: con piu' punti sovrapposti l'additivo bruciava la colonna in bianco */pool('scintille',36,0xffcf70,0.34,1,1.05);}
+        else pool('fontana',48,0xfff2d6,0.3,1,0.9);
+        for(let j=0;j<nj;j++){const d=disco(0xff7a30);d.o.position.set(O.J[j].x,big?2.2:1.3,T.z1+0.06);d.o.scale.set(big?2.6:1.3,big?3.2:1.6,1);d.J=j;d.op=big?0.42:0.24;O.G.push(d);}/* il calore sulla facciata, dietro ogni getto */
+        {const d=disco(big?0xff7020:0xffe2b0);d.o.rotation.x=-Math.PI/2;d.o.position.set(T.x,0.04,T.z1+3.0);d.o.scale.set(big?8.5:4.5,big?4.2:2.4,1);d.op=big?0.5:0.22;O.G.push(d);O.rif=d;}/* il riflesso caldo sul prato davanti alla bocca */
+        O.e=new Float32Array(nj);}
+      {const n=30*3;O.faro=mk(n,0xffc448,1.6,0.24);O.faroD=disco(0xffc040);O.faroD.o.rotation.x=-Math.PI/2;O.faroD.op=0.7;O.faroK=0;}/* il faro dorato dell'eroe */
+      if(tod!=='day'){const Fo=(sr.current.crowdMats||{}).folla129,po=Fo&&Fo.posti,S=[];
+        if(po)for(const k of ['curvaSud','curvaNord','lati']){const A=po[k];if(!A)continue;const q=k==='lati'?300:150,st=4*Math.max(1,Math.floor(A.length/4/q));for(let i=0;i+3<A.length;i+=st){const x=A[i],z=A[i+2],l=Math.hypot(x,z)||1;S.push(x-x/l*0.9,A[i+1]+1.75,z-z/l*0.9);}}/* il telefono alzato sopra la testa, un passo verso il campo *//* ogni settore la sua parte */
+        if(S.length<30)for(let i=0;i<400;i++){const h=i%2===0,t=0.1+0.8*r();S.push(_cxAt(t,h),_cyAt(t,h)+1.3,-24+48*r());}
+        const n=(fin?360:big?260:140)*(tod==='dusk'?0.5:1)|0;O.L=mk(n,0xffffff,3.2,1,(po&&S.length>=30&&Fo.mesh&&Fo.mesh.parent)||R);/* i posti della folla stanno nel sistema del suo genitore, come i tamburini del giro 2675 */O.L.po=!!po&&S.length>=30;O.L.S=S;O.L.t=new Float32Array(n);O.L.v=new Float32Array(n);for(let i=0;i<n;i++)O.L.t[i]=-r()*1.4;}
+      if(big){const ns=fin?6:4,np=110;for(let s=0;s<ns;s++){const h=mk(np,0xffffff,2.1,1),tr=mk(np*2,0xffffff,1.3,0.6);O.S.push({h,tr,np,st:0,u:0,v:new Float32Array(np*3),x:new Float32Array(np*3),c:new THREE.Color(),q:[0,0,0],p0:[0,0,0]});}}
+      O.r=r;try{if(_CPM_TEST&&typeof window!=='undefined')window.__CPM_G3807={big,fin,getti:O.J.length,tipoGetti:big?'fuoco':'scintille',flash:O.L?O.L.n:0,posti:O.L?(O.L.po?'folla':'curve'):null,fiammeMax:0,scintilleMax:0,flashMax:0,faroMax:0,fuochi:0,fwNdc:[],cam:[]};}catch(_e){}return O;}
+      catch(e){try{window.__CPM_G3807ERR=String(e&&e.message||e);}catch(_e){}return null;}})();
+    const _box3807=(O)=>{if(O.B)return O.B;O.B=[];try{for(const g of (sr.current._stands127||[])){if(!g)continue;g.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(g);if(isFinite(b.max.y)&&b.max.y>3)O.B.push(b);}}catch(_e){}
+      if(!O.B.length)for(const [x,z,lx,lz] of [[0,-46,90,10],[0,46,90,10],[-64,0,10,60],[64,0,10,60]])O.B.push(new THREE.Box3(new THREE.Vector3(x-lx/2,0,z-lz/2),new THREE.Vector3(x+lx/2,20,z+lz/2)));return O.B;};
+    const _lancia3807=(O,s)=>{/* nel terzo alto del quadro, davanti o sopra la tribuna che la camera guarda, MAI sulla coreografia (il primo passaggio cercava
+         il cielo sopra il tetto: dall'orbita alta il tetto e' fuori quadro e i fuochi finivano tutti sopra lo schermo) */
+      const B=_box3807(O),c=(O._c=O._c||new THREE.Vector3()),q=(O._q=O._q||new THREE.Vector3()),d=(O._d=O._d||new THREE.Vector3());camera.updateMatrixWorld(true);camera.getWorldDirection(d);
+      let best=null,bs=-2;for(const b of B){b.getCenter(c);const vx=c.x-camera.position.x,vz=c.z-camera.position.z,l=Math.hypot(vx,vz)||1;const sc=(vx*d.x+vz*d.z)/l/(Math.hypot(d.x,d.z)||1);if(sc>bs){bs=sc;best=b;}}
+      const Dst=best?Math.max(30,Math.min(75,(best.getCenter(c),c.distanceTo(camera.position))*0.62)):55;
+      if(!O.CB){O.CB=[];try{const v=new THREE.Vector3();for(const m of ((_G206&&_G206.coreo)||[])){if(!m)continue;m.updateMatrixWorld(true);const bb=new THREE.Box3();/* le maglie giganti possono essere istanze della folla: il riquadro della geometria non dice dove stanno */
+          if(m.isInstancedMesh&&m.instanceMatrix){const A=m.instanceMatrix.array;for(let i=0;i<m.count;i+=Math.max(1,(m.count/400)|0)){v.set(A[i*16+12],A[i*16+13],A[i*16+14]).applyMatrix4(m.matrixWorld);bb.expandByPoint(v);}}else bb.setFromObject(m);if(isFinite(bb.min.x))O.CB.push([m,bb]);}}catch(_e){}}
+      const RC=[];for(const [m,bb] of O.CB){if(!m.visible||!(m.material&&m.material.opacity>0.05))continue;let x0=9,x1=-9,y0=9,y1=-9;for(let k=0;k<8;k++){q.set(k&1?bb.max.x:bb.min.x,k&2?bb.max.y:bb.min.y,k&4?bb.max.z:bb.min.z).project(camera);if(q.z>1)continue;x0=Math.min(x0,q.x);x1=Math.max(x1,q.x);y0=Math.min(y0,q.y);y1=Math.max(y1,q.y);}if(x1>x0)RC.push([x0,x1,y0,y1]);}
+      try{const W=window.__CPM_G3807;if(W){W.coreoR=Math.max(W.coreoR||0,RC.length);W.coreoB=O.CB.length;}}catch(_e){}
+      let px=0,py=0,pz=0,ok=false;for(let k=0;k<12&&!ok;k++){const nx=(O.r()-0.5)*1.2,ny=0.42+O.r()*0.4;if(RC.some(R=>nx>R[0]-0.38&&nx<R[1]+0.38&&ny>R[2]-0.3&&ny<R[3]+0.3))continue;/* margine = raggio dello scoppio sullo schermo */
+        q.set(nx,ny,0.5).unproject(camera).sub(camera.position).normalize();px=camera.position.x+q.x*Dst;py=camera.position.y+q.y*Dst;pz=camera.position.z+q.z*Dst;if(py>=9)ok=true;}
+      if(!ok)return false;
+      s.q[0]=px;s.q[1]=py;s.q[2]=pz;s.p0[0]=px*0.97;s.p0[1]=Math.max(1,py-14);s.p0[2]=pz*0.97;s.st=1;s.u=0;s.c.copy(O.c[(O.nf=((O.nf|0)+1))%3]);
+      try{const W=window.__CPM_G3807;if(W){W.fuochi++;if(W.fwNdc.length<30){q.set(px,py,pz).project(camera);W.fwNdc.push([+q.x.toFixed(2),+q.y.toFixed(2),+q.z.toFixed(3)]);}}}catch(_e){}return true;};
+    const _tk3807=(dt,vivo,t,he)=>{const O=_sp3807;if(!O)return;
+      if(!vivo){if(O.on){O.on=false;for(const p of O.P)p.o.visible=false;for(const g of O.G)g.o.visible=false;if(O.L)O.L.o.visible=false;if(O.faro){O.faro.o.visible=false;O.faroD.o.visible=false;}for(const s of O.S){s.st=0;s.h.o.visible=false;s.tr.o.visible=false;}}return;}
+      O.on=true;const W=(_CPM_TEST&&typeof window!=='undefined')?window.__CPM_G3807:null;const r=O.r;const _t0=W?performance.now():0;
+      if(O.ok&&O.J.length){/* tre vampate: prima i getti vicini alla bocca, poi i lontani, poi tutti; nelle partite normali le fontane per 2,8 s */
+        const bt=O.big?[0.3,1.05,1.8,2.55]:[0.25],bl=O.big?0.7:2.6,nj=O.J.length;let em=0;
+        for(let j=0;j<nj;j++){const J=O.J[j];let act=false;for(let b=0;b<bt.length;b++){if((b>=2||!O.big||(b%2)===J.k)&&t>=bt[b]&&t<bt[b]+bl)act=true;}J.act=act;const e0=O.e[j];O.e[j]=act?Math.min(1,e0+dt*10):Math.max(0,e0-dt*4);em=Math.max(em,O.e[j]);}
+        let nf=0,ns=0;for(const p of O.P){const per=p.per,L=p.life;let on=0;
+          for(let i=0;i<p.n;i++){const j=(i/per)|0,J=O.J[j];let a=p.a[i];
+            if(a>=L||a>50){a=J.act?(a>50?-r()*L:a-L):99;if(a<50&&(p.kind==='scintille'||p.kind==='fontana')){const up=p.kind==='fontana'?4.6+r()*2.4:7+r()*4.5,sp=p.kind==='fontana'?1.3:2.4;p.v[i*3]=(r()-0.5)*sp;p.v[i*3+1]=up;p.v[i*3+2]=(r()-0.5)*sp*0.7+0.5;p.P[i*3]=J.x;p.P[i*3+1]=p.kind==='fontana'?0.25:0.9;p.P[i*3+2]=J.z;}}
+            else a+=dt;p.a[i]=a;
+            if(a<0||a>=L){p.P[i*3+1]=-99;continue;}const u=a/L,ph=p.ph[i],H=J.h;on++;
+            if(p.kind==='scintille'||p.kind==='fontana'){p.v[i*3+1]-=9.8*dt;p.P[i*3]+=p.v[i*3]*dt;p.P[i*3+1]=Math.max(0.05,p.P[i*3+1]+p.v[i*3+1]*dt);p.P[i*3+2]+=p.v[i*3+2]*dt;continue;}
+            let y,rad,wb;if(p.kind==='corpo'){y=0.15+H*0.64*Math.pow(u,0.85);rad=0.55*(1-u)+0.12;wb=0.22*u;}else if(p.kind==='cuore'){y=0.1+H*0.36*Math.pow(u,0.9);rad=0.2*(1-u)+0.05;wb=0.06*u;}else{y=H*(0.45+0.55*u);rad=0.34*(1-u)+0.04;wb=0.4*u;}
+            const w=Math.sin(t*11+ph*3+u*5)*wb;p.P[i*3]=J.x+Math.cos(ph)*rad+w;p.P[i*3+1]=y;p.P[i*3+2]=J.z+Math.sin(ph)*rad*0.7+w*0.5;}
+          p.g.attributes.position.needsUpdate=true;p.o.visible=on>0;p.m.opacity=on>0?p.op*(0.85+0.15*Math.sin(t*23+p.per)):0;if(p.kind==='scintille'||p.kind==='fontana')ns+=on;else nf+=on;}
+        const fl=0.82+0.18*Math.sin(t*19)*Math.sin(t*7.3);for(const g of O.G){const e=g.J!=null?O.e[g.J]:em;g.o.visible=e>0.01;g.m.opacity=g.op*e*fl;}
+        if(W){W.fiammeMax=Math.max(W.fiammeMax,nf);W.scintilleMax=Math.max(W.scintilleMax,ns);}}
+      if(O.faro&&he){/* il faro sull'eroe appena fuori dalla bocca, fino all'apertura sullo stadio */const T=O.T,fuori=!O.ok||he.position.z>T.z1+0.25,want=fuori&&t<3.05?1:0;O.faroK+=(want-O.faroK)*Math.min(1,dt*(want?5:8));/* solo nella ripresa della bocca: visto dall'alto dell'orbita era una striscia sul prato */const k=O.faroK,F=O.faro;
+        if(k>0.01){const hx=he.position.x,hz=he.position.z;for(let l=0;l<30;l++){const y=0.35+l*0.33,rd=0.12+(1-y/10)*0.6;for(let m=0;m<3;m++){const i=(l*3+m)*3,an=m*2.094+t*0.6+l*0.4;F.P[i]=hx+Math.cos(an)*rd;F.P[i+1]=y;F.P[i+2]=hz+Math.sin(an)*rd;}}
+          F.g.attributes.position.needsUpdate=true;F.o.visible=true;F.m.opacity=F.op*k;O.faroD.o.visible=true;O.faroD.o.position.set(hx,0.05,hz);O.faroD.o.scale.set(1.25,1.25,1);O.faroD.m.opacity=O.faroD.op*k;if(W)W.faroMax=Math.max(W.faroMax,+k.toFixed(2));}
+        else{F.o.visible=false;O.faroD.o.visible=false;}}
+      if(O.L){const L=O.L,S=L.S,ns=S.length/3|0;let on=0;for(let i=0;i<L.n;i++){let tt=L.t[i]+dt;if(tt>0.1){tt=-(0.15+r()*1.3);L.P[i*3+1]=-99;}
+          else if(tt>=0){if(L.v[i]===0){const s=(r()*ns|0)*3;L.P[i*3]=S[s];L.P[i*3+1]=S[s+1];L.P[i*3+2]=S[s+2];L.v[i]=1;}on++;}
+          if(tt<0)L.v[i]=0;L.t[i]=tt;}
+        L.g.attributes.position.needsUpdate=true;L.o.visible=on>0;L.m.opacity=on>0?1:0;if(W)W.flashMax=Math.max(W.flashMax,on);}
+      if(O.S.length&&camera){if(t>3.0&&t<((sr.current._ing206&&sr.current._ing206.orb)||12)-0.8){/* solo nell'apertura sullo stadio: con la carrellata sulla fila la camera ci portava sopra la coreografia */O.fw=(O.fw==null?0:O.fw)-dt;if(O.fw<=0){const s=O.S.find(x=>x.st===0);if(s){O.fw=_lancia3807(O,s)?(O.fin?0.32:0.5)+r()*(O.fin?0.3:0.45):0.2;}}}
+        for(const s of O.S){if(!s.st)continue;const np=s.np,H=s.h,Tr=s.tr;
+          if(s.st===1){/* razzo: sale dal tetto con la sua scia */s.u+=dt/0.5;const u=Math.min(1,s.u),e=1-(1-u)*(1-u);const x=s.p0[0]+(s.q[0]-s.p0[0])*e,y=s.p0[1]+(s.q[1]-s.p0[1])*e,z=s.p0[2]+(s.q[2]-s.p0[2])*e;
+            H.P.fill(-99);H.P[0]=x;H.P[1]=y;H.P[2]=z;Tr.P.fill(-99);for(let k=0;k<14;k++){const e2=Math.max(0,1-(1-Math.max(0,u-k*0.03))*(1-Math.max(0,u-k*0.03)));Tr.P[k*3]=s.p0[0]+(s.q[0]-s.p0[0])*e2;Tr.P[k*3+1]=s.p0[1]+(s.q[1]-s.p0[1])*e2;Tr.P[k*3+2]=s.p0[2]+(s.q[2]-s.p0[2])*e2;}
+            H.m.color.set(0xfff1c8);Tr.m.color.set(0xffb060);H.m.size=1.4;H.m.opacity=1;Tr.m.opacity=0.5;H.o.visible=true;Tr.o.visible=true;
+            if(u>=1){s.st=2;s.u=0;const vv=14+r()*4;for(let i=0;i<np;i++){const th=r()*6.283,cp=2*r()-1,sp=Math.sqrt(1-cp*cp),v=vv*(0.85+r()*0.3);s.v[i*3]=sp*Math.cos(th)*v;s.v[i*3+1]=cp*v;s.v[i*3+2]=sp*Math.sin(th)*v;s.x[i*3]=s.q[0];s.x[i*3+1]=s.q[1];s.x[i*3+2]=s.q[2];}}}
+          else{/* scoppio bianco che vira al colore, scie, caduta, scintillio */s.u+=dt;const u=s.u/2.1,dr=Math.exp(-1.6*dt);
+            for(let i=0;i<np;i++){const b=i*3;s.v[b]*=dr;s.v[b+1]=s.v[b+1]*dr-4.2*dt;s.v[b+2]*=dr;s.x[b]+=s.v[b]*dt;s.x[b+1]+=s.v[b+1]*dt;s.x[b+2]+=s.v[b+2]*dt;
+              const gl=u>0.62&&r()<0.45;H.P[b]=s.x[b];H.P[b+1]=gl?-99:s.x[b+1];H.P[b+2]=s.x[b+2];
+              for(let m=1;m<=2;m++){const tb=(i*2+m-1)*3,k=0.065*m;Tr.P[tb]=s.x[b]-s.v[b]*k;Tr.P[tb+1]=s.x[b+1]-s.v[b+1]*k;Tr.P[tb+2]=s.x[b+2]-s.v[b+2]*k;}}
+            const fl=Math.max(0,1-s.u/0.12);H.m.color.copy(s.c).lerp(O._w||(O._w=new THREE.Color(0xffffff)),fl*0.85);Tr.m.color.copy(s.c);H.m.size=2.1*(1+fl*1.8);H.m.opacity=Math.max(0,1-Math.pow(u,1.6));Tr.m.opacity=0.6*Math.max(0,1-u*1.25);
+            if(u>=1){s.st=0;H.o.visible=false;Tr.o.visible=false;}}
+          H.g.attributes.position.needsUpdate=true;Tr.g.attributes.position.needsUpdate=true;}}
+      if(W){W.ms=(W.ms||0)+performance.now()-_t0;W.nt=(W.nt||0)+1;W.msMax=Math.max(W.msMax||0,performance.now()-_t0);}/* costo del calcolo per fotogramma, solo sul banco */};
     // LT-1: anello contact point — pre-allocato, attivato sul kick/header
     const ctFlash=new THREE.Mesh(new THREE.RingGeometry(0.18,1.0,16),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));// 3DV-1: ring proporzionale a ball r=0.65
     ctFlash.rotation.x=-Math.PI/2;ctFlash.position.y=0.06;scene.add(ctFlash);
@@ -16183,6 +16271,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
         walkT+=dt;
         if(!(typeof window!=='undefined'&&window.__CPM_NO_G245)&&typeof linRef1!=='undefined'&&linRef1)linRef1.position.x=7.5;/* [giro 245 PO-510] durante l'ingresso il guardalinee del lato panchine stava a (0, -34), cioe' davanti alla nuova bocca del tunnel (misurato: la prima fila ospite gli passava a 0,68u): aspetta di lato, oltre il varco; al fischio torna a seguire l'azione col suo passo */
         if(_G206)_tick206(walkT,WALK_DUR-((sr.current._ing206&&sr.current._ing206.inno)||0),WALK_DUR,dt,true);
+        _tk3807(dt,true,walkT-(sr.current._skip285||0),hero);/* [giro 3807] */
         if(_CPM_TEST&&typeof window!=='undefined'&&Array.isArray(window.__CPM_WALK245)&&window.__CPM_WALK245.length<4000){try{window.__CPM_WALK245.push({t:+walkT.toFixed(3),s:+(walkT-(sr.current._skip285||0)).toFixed(3),p:_mascots.filter(q=>q&&q.p).map(q=>[q.casa?1:0,+q.p.position.x.toFixed(2),+q.p.position.z.toFixed(2),+(q.p._wx??0).toFixed(2),+(q.p._wz??0).toFixed(2)])});}catch(_e245){}}/* [giro 19 PO-245] testimone test-only dell'ingresso: tempo di scena e posizioni dei calciatori accompagnati */
         // item 9: cerimonia — tappeto-logo a centrocampo + mascotte che camminano TENENDO PER MANO il giocatore (al fianco, stessa direzione)
         if(_ceremonyCarpet){const _was96=_ceremonyCarpet.visible;_ceremonyCarpet.visible=true;
@@ -19792,7 +19881,13 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
              cominciato (actT 0) e la palla e' oltre 5u, l'accumulo aspetta: la posa resta neutra
              (inviluppo a seno, u=0) e la scivolata scatta sul passaggio vero. Fallback 0,9s: se la
              palla non passa mai vicina, il gesto si gioca comunque — mai un eroe congelato. */
-          const _hold415=(actType==="tackle"&&P.hlDef&&actT===0&&Math.hypot(ball.position.x-hero.position.x,ball.position.z-hero.position.z)>5&&((sr.current._tkW415=(sr.current._tkW415||0)+aDt)<((typeof window!=='undefined'&&window.__CPM_NO_ATT220)?1.4:0.5)));/* [giro 16 PO-220, rosso __CPM_NO_ATT220] tetto dell'attesa 1,4 -> 0,5 s. MISURATO (difesa-220-misura, 8 partite S12 col gesto confinato alla scena): in 5 scene difensive su 26 l'eroe aspettava il pallone oltre 5 u fino alla fine dell'esito e il contrasto non partiva MAI dentro la sua scena (attese 0,4-1,3 s, prima finivano nell'hl_intro dopo). Oltre 8 u il gesto degrada gia' a pressing (7.440), quindi non e' una scivolata nel vuoto */
+          /* [giro 3802 PO-4029, rosso __CPM_NO_G3802, guardiano scivolata-parte-3802] LA SCIVOLATA COMINCIA QUANDO SI VEDE. MISURATO (partita vera, seme 628 hl 1, «Scivolata netta»): lo stacco nero verso la
+             camera del contrasto copriva tutto l'ingresso e alla prima immagine l'eroe era gia' a terra col piede sul pallone. Ora in scivolata il gesto aspetta che il nero si alzi (al massimo 0,4 s). */
+          const _hold3802=(()=>{if(!(actType==="tackle"&&P.hlDef&&P.hlDefGesto==='slide'&&actT===0&&P.matchPhase==='hl_result')||(typeof window!=='undefined'&&window.__CPM_NO_G3802))return false;
+            const S=sr.current,H=S._h3802&&S._h3802.k===P.hlSitKey?S._h3802:(S._h3802={k:P.hlSitKey,t:0,u:-1});H.t+=aDt;if(H.t>0.4||H.f)return false;
+            let u=-1;try{const e=document.querySelector('[data-cut758]'),a=e&&e.getAnimations&&e.getAnimations()[0],g=a&&a.effect&&a.effect.getTiming();if(g&&a.currentTime!=null)u=(+a.currentTime-(+g.delay||0))/(+g.duration||1);}catch(_e){}
+            if(u>=0&&u<0.55)return true;if(u<0&&H.t<0.08)return true;H.f=1;return false;})();
+          const _hold415=_hold3802||(actType==="tackle"&&P.hlDef&&actT===0&&Math.hypot(ball.position.x-hero.position.x,ball.position.z-hero.position.z)>5&&((sr.current._tkW415=(sr.current._tkW415||0)+aDt)<((typeof window!=='undefined'&&window.__CPM_NO_ATT220)?1.4:0.5)));/* [giro 16 PO-220, rosso __CPM_NO_ATT220] tetto dell'attesa 1,4 -> 0,5 s. MISURATO (difesa-220-misura, 8 partite S12 col gesto confinato alla scena): in 5 scene difensive su 26 l'eroe aspettava il pallone oltre 5 u fino alla fine dell'esito e il contrasto non partiva MAI dentro la sua scena (attese 0,4-1,3 s, prima finivano nell'hl_intro dopo). Oltre 8 u il gesto degrada gia' a pressing (7.440), quindi non e' una scivolata nel vuoto */
           /* [7.420.0 collaudo PO gi146 «scivolata disordinata nemmeno vicino al pallone» · gi168 «si
              tuffa in mezzo all'area»] LA SCIVOLATA VIAGGIA VERSO IL PALLONE. La posa del tackle e'
              solo rotazione: il corpo scivolava SUL POSTO, dove capitava, e la palla passava altrove.
@@ -20832,7 +20927,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
           if(ceremonyFwT<=0&&!fwActive){ceremonyFwT=0.9+Math.random()*0.8;
             const _fx=(Math.random()-0.5)*46,_fy=8+Math.random()*7,_fz=(Math.random()-0.5)*30;
             for(let i=0;i<FW_N;i++){const _th=Math.random()*Math.PI*2,_cph=2*Math.random()-1,_sph=Math.sqrt(1-_cph*_cph),_sp=4.5+Math.random()*4;fwPos[i*3]=_fx;fwPos[i*3+1]=_fy;fwPos[i*3+2]=_fz;fwVel[i*3]=_sph*Math.cos(_th)*_sp;fwVel[i*3+1]=_cph*_sp;fwVel[i*3+2]=_sph*Math.sin(_th)*_sp;}
-            fwGeo.attributes.position.needsUpdate=true;fwHue=(fwHue+0.27)%1;fwMat.color.setHSL(fwHue,0.9,0.62);fwMat.opacity=1;fwActive=true;fwT=0;}}
+            fwGeo.attributes.position.needsUpdate=true;fwHue=(fwHue+0.27)%1;if(_sp3807){const _c=_sp3807.c[(_sp3807.nf=((_sp3807.nf|0)+1))%3];fwMat.color.copy(_c);try{if(window.__CPM_G3807)window.__CPM_G3807.fuochi++;}catch(_e){}}else fwMat.color.setHSL(fwHue,0.9,0.62);/* [giro 3807] i fuochi dell'ingresso nei colori del club, alternati all'oro */fwMat.opacity=1;fwActive=true;fwT=0;}}
         if(P.ceremony&&P.ceremony.kind==="maglia"&&_g868()){
           /* [giro 868 PO-1011] LO SCAMBIO DI MAGLIA. Scena propria (non un beat della premiazione): incontro (0-1,3 s) · stretta di mano
              (1,3-2,7) · scambio (2,7-3,9, le divise passano da un corpo all'altro a 3,2) · abbraccio (3,9-5,6) · congedo (5,6-6,4).
@@ -22182,6 +22277,13 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
         } else if(prog===-2){
           const _s245=(typeof window!=='undefined'&&window.__CPM_NO_G245)?1:-1;/* [giro 245 PO-510] la camera sta dal lato x negativo della bocca · [giro 255] lo schieramento ora e' al centro (file a x -4 e +4): da quel lato la fila di casa passa davanti alla camera */tPx=_tn46.x+_s245*(8.5-((_g206&&_g206.regia==="tunnel")?2.0*Math.min(1,walkT/_T46):0));/* [giro 206] derby: lento avvicinamento alla bocca del tunnel */tPy=3.3;tPz=-27.2;tLx=_tn46.x+_s245*0.5;tLy=1.7;tLz=_tn46.z1-1.2;
           kp=Math.min(dt*2.2,1);kl=Math.min(dt*2.6,1);
+          if(_sp3807&&_sp3807.ok){/* [giro 3807 · PO-4034, rosso __CPM_NO_G3807] regia della bocca: camera BASSA (1,4 u, guarda in su: le colonne di fuoco
+             torreggiano) e piu' vicina all'uscita, che accompagna l'eroe col faro mentre esce per primo; la bocca resta nel quadro (tunnel-245),
+             lo sguardo prende l'eroe al massimo per il 40%. Poi l'orbita fa l'apertura sullo stadio come prima. */
+            const _k=Math.min(1,walkT/_T46),_dr=(_g206&&_g206.regia==="tunnel")?1.4:0.6;tPx=_tn46.x+_s245*(7.2-_dr*_k);tPy=1.4+0.3*_k;tPz=_tn46.z1+4.9-0.4*_k;
+            const _ho=hero.position.z>_tn46.z1+0.2,_w=_ho?0.4:0.12,_hz=Math.min(hero.position.z,_tn46.z1+3.2);
+            tLx=(_tn46.x+_s245*0.5)*(1-_w)+hero.position.x*_w;tLy=2.35;tLz=(_tn46.z1-0.6)*(1-_w)+_hz*_w;
+            try{const W=_CPM_TEST&&window.__CPM_G3807;if(W&&W.cam.length<60)W.cam.push([+walkT.toFixed(2),+hero.position.x.toFixed(2),+hero.position.z.toFixed(2)]);}catch(_e){}}
           try{if(typeof window!=='undefined'&&window.__CPM_REC)window.__CPM_CAMING246={kind:((sr.current._stad455||{}).kind)||null,tunnel:_tn46.stile,y:tPy};}catch(_e){}
         } else if(prog===-1&&sr.current._pad860&&(sr.current._s860||0)<2.8&&!(typeof window!=='undefined'&&window.__CPM_NO_G860)){/* [giro 860 · PO-1087] finito il giro dello stadio (alla prima inquadratura della fila, dopo lo stacco del giro 285), 2,8 s di scena sul padre nel palco VIP (sobrio: camera ferma, mezza figura, dal campo verso la tribuna), poi si stacca sulla fila */
           sr.current._s860=(sr.current._s860||0)+dt;
@@ -26139,6 +26241,7 @@ if(typeof window!=='undefined'&&window.__CPM_CAMJ42){try{(sr.current._tr42=sr.cu
         confMat.opacity*=(1-dt*1.4);confGeo.attributes.position.needsUpdate=true;
         if(confMat.opacity<0.02){confActive=false;confMat.opacity=0;}}
       // 5.49.23: fuochi d'artificio della cerimonia — esplosione radiale + gravità leggera + fade
+      if(_sp3807&&_sp3807.on&&(propsRef.current||{}).matchPhase!=='walkout')_tk3807(dt,false,0);/* [giro 3807] */
       if(fwActive){fwT+=dt;for(let i=0;i<FW_N;i++){fwPos[i*3]+=fwVel[i*3]*dt;fwPos[i*3+1]+=fwVel[i*3+1]*dt;fwVel[i*3+1]-=5.5*dt;fwPos[i*3+2]+=fwVel[i*3+2]*dt;}
         fwGeo.attributes.position.needsUpdate=true;fwMat.opacity=Math.max(0,1-fwT/1.3);
         if(fwMat.opacity<=0.01){fwActive=false;fwMat.opacity=0;}}

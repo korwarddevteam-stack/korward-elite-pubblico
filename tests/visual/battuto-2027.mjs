@@ -38,12 +38,12 @@ async function scena(gi, az, nome, lato, flag) {
         const av = window.__CPM_AV1029().filter(a => a && a._isGk && a.proc).sort((x, y) => y.root.position.x - x.root.position.x)[0]; if (!av) return;
         S.updateMatrixWorld(true); let os = null; (av.visualRoot || av.root).traverseVisible(o => { if (!os && o.isSkinnedMesh) os = o.skeleton.bones; }); if (!os) return;
         const P = re => { const q = os.find(x => re.test(x.name)); if (!q) return null; const e = q.matrixWorld.elements; return [e[12], e[13], e[14]]; };
-        const g = av._gAct && av._gName && av._gName !== 'gkReady' ? av._gAct.getClip().name : ''; if (g) M.gesto = M.gesto || g;
+        const g = av._gAct && av._gName && av._gName !== 'gkReady' ? av._gAct.getClip().name : ''; if (g) { M.gesto = M.gesto || g; if (/div/.test(g) && M.d0 == null) M.d0 = M.n; }
         M.fr.push({ g, pv: P(/^pelvis$|Hips$/), hd: P(/^head$|Head$/), hl: P(/^hand_l$|LeftHand$/), hr: P(/^hand_r$|RightHand$/), b: [B.x - 50, (B.y - 50) * 0.6] });
       } };
     });
     const t0 = Date.now(); let fine = 0;
-    while (Date.now() - t0 < 60000) { await sleep(500); const s = await page.evaluate(k => { const f = window.__CPM_PHASE(); if (f === 'hl_result') window.__R = 1; if (f !== 'hl_result' && !window.__R) window.__CPM_RESOLVE(k); return { f, n: window.__M2027.n }; }, az); if (s.f === 'hl_result') fine = 1; if (fine && (s.f !== 'hl_result' || s.n > 480)) break; }
+    while (Date.now() - t0 < 120000) { await sleep(500); const s = await page.evaluate(k => { const f = window.__CPM_PHASE(); if (f === 'hl_result') window.__R = 1; if (f !== 'hl_result' && !window.__R) window.__CPM_RESOLVE(k); const M = window.__M2027; return { f, n: M.n - (M.d0 == null ? (M.n < 900 ? M.n : 0) : M.d0) }; }, az); if (s.f === 'hl_result') fine = 1; if (fine && (s.f !== 'hl_result' || s.n > 480 /* [giro 3701] contati dal via del tuffo: se il pallone parte piano la finestra finiva prima delle mani alla testa (tuffo al fotogramma 279) */)) break; }
     const m = await page.evaluate(() => { const M = window.__M2027; return { gesto: M.gesto || null, fr: M.fr, err: M.err }; });
     const F = m.fr; delete m.fr; m.fotogrammi = F.length;
     const sg = Math.sign(lato), i0 = F.findIndex(f => f.b[0] >= f.pv[0]); m.lato = m.aria = null; m.scia = +Math.min(...F.slice(0, Math.max(1, i0)).map(f => Math.hypot(f.b[0] - f.pv[0], f.b[1] - f.pv[2]))).toFixed(2); m.mani = 0; m.terra = 0;
