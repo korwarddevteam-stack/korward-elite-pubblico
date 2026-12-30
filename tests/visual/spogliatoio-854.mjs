@@ -8,14 +8,14 @@
      5) TERRA     nessun corpo coi piedi staccati: scarto della suola corretto in ogni fotogramma (contatore G.piedi.n == 0 dopo la posa)
      6) SPALLE    la regola delle spalle (giro 146) gira sui corpi della scena (G.spalle > 0)
      7) SALTA     il tasto «Salta» e' visibile (dentro lo schermo, alto >= 44 px) in OGNI campione della scena
-     8) DURATA    la scena finisce da sola fra 10 e 15 s dalla scena pronta (orologio della pagina)
+     8) DURATA    la scena finisce da sola fra 10 e 16 s dalla scena pronta (orologio della pagina)
      9) SALTO     seconda apertura: clic su «Salta» a meta' scena -> fine «salta» entro 1,5 s
     10) QUANDO    contaSpogliatoio854: derby/finale/nazionale/debutto -> si'; partita normale e provino -> no
    PARTITA VERA (CPM_VERA=1, facoltativa, lenta): salvataggio save-190, __CPM_TIPO206='derby', formazioni -> «Ingresso in campo» ->
      lo spogliatoio compare -> «Salta» -> fase walkout.
    Rosso window.__CPM_NO_G854 = nessuno spogliatoio: deve uscire rosso (banco chiuso, QUANDO tutto «no»).
    [giro 858 · PO-975 pezzo 2] tre controlli in piu':
-    11) CAMMINA  dopo l'alzata l'eroe cammina verso la porta del tunnel: >= 4 m, a fine scena entro 0,8 m dalla porta, il nero arriva
+    11) CAMMINA  dopo l'alzata l'eroe cammina verso la porta del tunnel: >= 4 m ([giro 3959] col gruppo: >= 3,4 m dalla panchina, e a fine scena sono fuori in 4), a fine scena entro 0,8 m dalla porta, il nero arriva
                  con almeno il 75% della strada fatta, velocita' d'orologio <= 2,2 m/s, clip `walk`
     12) TESTE    mentre parla il mister (5-7 s) la testa piu' bassa dei due compagni chini sta sopra 0,89 m (giro 1096: era 1,0 coi corpi alti 1,126 volte; col giro 854: 0,62)
     13) EROE     pelle del viso dell'eroe entro la soglia 12 (testimone 240; era 12,8)
@@ -121,13 +121,13 @@ function giudica(o) {
   add('SPALLE', G.spalle > 0, `chiamate ${G.spalle}`);
   add('SALTA', o.campioni >= 10 && o.saltaVisibile === o.campioni, `${o.saltaVisibile}/${o.campioni}`);
   const d = o.fine && o.fine.come === 'fine' ? G.fine && G.fine.t : null;
-  add('DURATA', o.fine && o.fine.come === 'fine' && G.fineS >= 10 && G.fineS <= 15, `fine ${JSON.stringify(o.fine)} · secondi di scena ${G.fineS} · fotogrammi ${G.fot}`);
+  add('DURATA', o.fine && o.fine.come === 'fine' && G.fineS >= 10 && G.fineS <= 16,/* [giro 3959] la scena dura 15,0 s: prima 14,4 */ `fine ${JSON.stringify(o.fine)} · secondi di scena ${G.fineS} · fotogrammi ${G.fot}`);
   add('SALTO', o.salto && o.salto.come === 'salta' && o.salto.ms != null && o.salto.ms <= 1500, JSON.stringify(o.salto));
   { const P = o.pelle || {}, L = (P.corpi || []).map(c => ({ ...c, dE: +dE(c.viso, c.reso).toFixed(1) })), v = L.map(c => c.dE).sort((a, c) => a - c), med = v.length ? v[v.length >> 1] : null;
     const q = v.length ? v.filter(x => x <= DE_PELLE).length / v.length : 0;
     const cot = P.cotte || [0, 0];
     add('PELLE', v.length >= 4 && cot[0] === cot[1] && med <= DE_PELLE && q >= 0.6 && v[v.length - 1] <= DE_PELLE, `teste definitive ${cot[0]}/${cot[1]} · visi misurati ${v.length} · entro soglia ${(q * 100).toFixed(0)}% · dE mediana ${med} · massima ${v.length ? v[v.length - 1] : null} (soglia ${DE_PELLE}, giro 240) ${P.errore || ''} ${L.map(c => c.ruolo + ':' + c.dE + ' reso ' + c.reso + ' fig ' + c.viso).join(' | ')}`.slice(0, 700)); }
-  { const C = G.cammina; add('CAMMINA', !!C && C.clip === 'walk' && C.d >= 4 && C.dPorta != null && C.dPorta <= 0.8 && C.kNero != null && C.kNero >= 0.75 && C.vmax <= 2.2, JSON.stringify(C)); }
+  { const C = G.cammina; add('CAMMINA', !!C && C.clip === 'walk' && C.d >= (G.insieme ? 3.4 : 4) && (!G.insieme || G.insieme.escono >= 4) && C.dPorta != null && C.dPorta <= 0.8 && C.kNero != null && C.kNero >= (G.insieme ? 0.7 : 0.75) && C.vmax <= 2.2, JSON.stringify(C)); }
   { const v = (G.chini || []).filter(x => x[0] >= 5 && x[0] <= 7).map(x => x[1]), m = v.length ? Math.min(...v) : null; add('TESTE', m != null && m > 0.89,/* [giro 1096] 1,0 -> 0,89 (= 1,0 / 1,126, statura vera; misurato 0,995, rosso 858 ~0,55) */ `testa piu' bassa dei chini fra 5 e 7 s: ${m} m (${v.length} campioni)`); }
   { const e = ((o.pelle || {}).corpi || []).find(c => c.ruolo === 'eroe'), d = e ? +dE(e.viso, e.reso).toFixed(1) : null; add('EROE', d != null && d <= DE_PELLE, `dE viso dell'eroe ${d} (soglia ${DE_PELLE})`); }
   { const P = o.scuri || {}, L = (P.corpi || []).filter(c => c.ruolo === 'compagno').map(c => ({ ...c, dE: +dE(c.viso, c.reso).toFixed(1) })), cot = P.cotte || [0, 0];/* [giro 861] i visi scuri: tutti in soglia, tutte le teste definitive */
