@@ -25,3 +25,8 @@ Il tempo totale di apertura della festa resta uguale (21,6-23,1 s contro 23,1-23
 
 ## Guardiano
 `npm run sala-subito-3863`: C giocatori, P pezzo piu' lungo, S sala identica, V schermata d'attesa, X chiusa a meta', E errori. Rosso con `CPM_ROSSO=1`.
+
+## Controllo completo sopra la 823 (30/12)
+Catena `giro` 38/40. Le due rosse:
+- `festa-882`, punto SECCHIO: rosso anche sulla 823 senza questi giri (la pozza a terra e' 0, ne serve almeno 0,3). Non e' di questi giri; resta aperto.
+- `riunione-2789`: era il robot. Aspettava tutti i veli della pagina, ma mentre il mister parla la sala stampa si prepara dietro (giro 3505) e il suo velo resta giu'; e toccava «Avanti» mentre la riunione passava da sola all'ultimo momento, chiudendola. Stesso stato della pagina sulla 823 e qui (due veli aperti, uno alzato). Ora guarda il velo della sua tela e tocca «Avanti» solo prima dell'ultimo momento; l'attesa del tocco passa da 8 a 30 s. Verde intero, e 3 su 3 (parti A e B) con tre copie insieme.
