@@ -2973,6 +2973,7 @@
     "spalla-fisio-3315": "node spalla-fisio-3315.mjs",
     "ritiro-pose-3337": "node ritiro-pose-3337.mjs",
     "ritiro-vivi-3751": "node ritiro-vivi-3751.mjs",
+    "passeggio-3819": "node passeggio-3819.mjs",
     "ritiro-foto-3338": "node ritiro-foto-3338.mjs",
     "corsa-sguardo-3339": "node corsa-sguardo-3339.mjs",
     "alberi-terra-3340": "node alberi-terra-3340.mjs",

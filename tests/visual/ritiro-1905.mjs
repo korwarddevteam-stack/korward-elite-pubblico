@@ -12,7 +12,7 @@ import { apriRitiro, attendiPronta, clicca } from './misura-489.mjs';
 const OUT = new URL('./out/ritiro-1905/', import.meta.url).pathname; fs.mkdirSync(OUT, { recursive: true });
 const srv = await startServer(); const b = await launchBrowser();
 const tagliati = page => page.evaluate(() => { const D = window.__CPM_R481_DBG, T = window.THREE; if (!D || !D.cam || !T) return null; const cam = D.cam; cam.updateMatrixWorld(true); const out = [];
-  for (const u of D.uomini) { if (!u.av.visible) continue; const bx = new T.Box3().setFromObject(u.av); let x0 = 9, x1 = -9, y0 = 9, y1 = -9, die = false;
+  for (const u of D.uomini) { if (!u.av.visible || (u.o && u.o.quinta3819)) continue;/* [giro 3819c] il mister di quinta nell'arrivo e' tagliato apposta (a mezzo busto sul bordo) */ const bx = new T.Box3().setFromObject(u.av); let x0 = 9, x1 = -9, y0 = 9, y1 = -9, die = false;
     for (const X of [bx.min.x, bx.max.x]) for (const Y of [bx.min.y, bx.max.y]) for (const Z of [bx.min.z, bx.max.z]) { const v = new T.Vector3(X, Y, Z).project(cam); if (v.z > 1) die = true; x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y); }
     if (die || x1 < -1 || x0 > 1 || y1 < -1 || y0 > 1) continue; const h = (y1 - y0) / 2;
     const fx = (Math.max(0, -1 - x0) + Math.max(0, x1 - 1)) / Math.max(x1 - x0, 1e-6), fy = (Math.max(0, -1 - y0) + Math.max(0, y1 - 1)) / Math.max(y1 - y0, 1e-6);
