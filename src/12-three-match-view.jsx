@@ -5252,8 +5252,13 @@ function _spoglia2482(o,d){try{if(!o||typeof o!=='object'||(typeof window!=='und
     else if(ArrayBuffer.isView(v))continue;
     else if(d<3&&Object.getPrototypeOf(v)===Object.prototype){_spoglia2482(v,d+1);continue;}
     try{delete o[k];}catch(_e){}}}catch(_e){}return o;}
+/* [giro 3796 · PO-4023, rosso __CPM_NO_G3796] Questo involucro tiene la addEventListener che c'era quando src/12 si carica (a0), cioe' PRIMA che src/16
+   metta la sua: gli ascoltatori di trame, geometrie e materiali non passavano piu' dal registro per renderer (__regMF) e staccaRendererMF, che chiude
+   tutte le scene fuori partita, non li toglieva. Misurato in una stagione senza ricaricare: _TELA1741 (trama della stoffa, condivisa e mai rilasciata)
+   teneva vivi i contesti grafici di scene chiuse, con trame e programmi. Ora si chiama la funzione in vigore al momento della chiamata. */
 (function(){try{if(typeof THREE==='undefined'||typeof WeakRef==='undefined')return;for(const P of [THREE.BufferGeometry.prototype,THREE.Material.prototype,THREE.Texture.prototype]){const a0=P.addEventListener;if(!a0||a0._p2482)continue;
-  const a=function(t,l){if(t==='dispose'&&!_VISTI2482.has(this)){_VISTI2482.add(this);_REG2482.push(new WeakRef(this));}return a0.call(this,t,l);};a._p2482=1;P.addEventListener=a;}}catch(_e){}})();
+  const a=function(t,l){if(t==='dispose'&&!_VISTI2482.has(this)){_VISTI2482.add(this);_REG2482.push(new WeakRef(this));}
+    if(typeof window!=='undefined'&&window.__CPM_NO_G3796)return a0.call(this,t,l);return THREE.EventDispatcher.prototype.addEventListener.call(this,t,l);};a._p2482=1;P.addEventListener=a;}}catch(_e){}})();
 function _funzioni2482(scene){const C=[new Map(),new Map(),new Map()],V=new Set(),g=(o,k)=>{if(!o||V.has(o))return;V.add(o);const L=o._listeners&&o._listeners.dispose;if(L)for(const f of L)C[k].set(f,(C[k].get(f)||0)+1);};
   try{scene.traverse(o=>{g(o.geometry,0);const ms=o.material?(Array.isArray(o.material)?o.material:[o.material]):[];for(const m of ms){if(!m)continue;g(m,1);for(const k in m){const v=m[k];if(v&&v.isTexture)g(v,2);}}});}catch(_e){}
   const F=[];for(const M of C){let b=null,n=0;for(const [f,c] of M)if(c>n){n=c;b=f;}if(b&&n>=5)F.push(b);}return F;}
@@ -17970,17 +17975,24 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
              ma non dell'eroe che lo rincorre, e attraversava lo spazio di 1,6 u fra i due (corpo dentro corpo coi due). Finche' l'eroe e' entro 3,2 u da chi scappa, il compagno gira al largo della coppia intera. */
           const _hu=(hero.position.x-(o.hx==null?hero.position.x:o.hx))/aDt,_hw=(hero.position.z-(o.hz==null?hero.position.z:o.hz))/aDt;o.hx=hero.position.x;o.hz=hero.position.z;
           const _l23=Math.hypot(hero.position.x-c.position.x,hero.position.z-c.position.z),_g23=P.hlSuccess!==true&&_l23<3.2&&!(typeof window!=='undefined'&&window.__CPM_NO_G3723);
+          const _g33=_g23&&c!==hero&&!(typeof window!=='undefined'&&window.__CPM_NO_G3833);
           for(let i=0;i<_players.length;i++){const m=_players[i]&&_players[i].mesh;if(!m||m===hero||m===c||(all[i]&&all[i].gk))continue;const _b23=_g23&&all[i]&&all[i].team==='home',_px=_b23?(c.position.x+hero.position.x)/2:c.position.x,_pz=_b23?(c.position.z+hero.position.z)/2:c.position.z,_pu=_b23?(cu+_hu)/2:cu,_pw=_b23?(cw+_hw)/2:cw,_rg=_b23?1.4+_l23/2:1.6;let q=m._q3539;if(!q||q.k!==P.hlSitKey)q=m._q3539={k:P.hlSitKey,x:m.position.x,z:m.position.z,u:0,w:0,s:0,n:0};if(_b23&&++q.n>3)q.v23=1;
             const rx=m.position.x-_px,rz=m.position.z-_pz,d=Math.hypot(rx,rz),vx=(m.position.x-q.x)/aDt-_pu,vz=(m.position.z-q.z)/aDt-_pw,w=Math.hypot(vx,vz);let tu=0,tw=0;
             if(d<10&&w<30){const tc=w>1?-(rx*vx+rz*vz)/(w*w):-1;if(tc>-0.02&&tc<1){const ex=-vz/w,ez=vx/w,la=rx*ex+rz*ez;if(_b23){if(!q.v23||!q.s||la*q.s<-_rg){const h=(hero.position.x-_px)*ex+(hero.position.z-_pz)*ez;q.s=Math.abs(la)<_rg&&Math.abs(h)>0.15?(h<0?-1:1):la<0?-1:1;}}/* passa dietro all'eroe, non davanti a chi ha il pallone; la velocita' vera c'e' dal terzo fotogramma */else if(_h24&&(!q.s||la*q.s<-1)){const h=(camera.position.x-hero.position.x)*ex+(camera.position.z-hero.position.z)*ez;q.s=Math.abs(la)<1&&Math.abs(h)>1?(h<0?1:-1):la<0?-1:1;}/* nel dubbio passa dalla parte opposta alla camera */else if(!q.s||(la*q.s<-0.2&&!_h24))q.s=la<0?-1:1;const manca=_rg-la*q.s;if(manca>0){const t=Math.min(8,manca/Math.max(tc,0.12));tu=ex*q.s*t;tw=ez*q.s*t;}}else q.s=0;
               if(d<_rg-0.1&&d>0.01){const t=Math.min(8,(_rg-0.1-d)*14);tu+=rx/d*t;tw+=rz/d*t;}}
+            /* [giro 3833 PO-4060, rosso __CPM_NO_G3833, guardiano strada-libera-3833] CHI STA SULLA STRADA DI UN COMPAGNO CHE SCAPPA SI ALLARGA E LO LASCIA PASSARE. MISURATO (partita vera, seme 637 hl 2, «Chiusura immediata» persa): un avversario tornava indietro verso il
+               duello, finiva davanti al compagno col pallone e all'eroe che lo rincorreva e i tre correvano insieme, corpo dentro corpo (0,65-1,1 u per 0,7 s). Ora tiene 3 u di lato dalla coppia, dalla parte in cui gia' sta, finche' non sono passati. */
+            q.f33=0;if(_g33&&all[i]&&all[i].team!=='home'&&m!==oppMesh){const D=q.d33;
+              if(!D&&!q.no33){if(m.position.x<c.position.x-1&&d<9&&Math.abs(rz)<6&&!(m._rea42&&m._rea42.k===P.hlSitKey)){const sg=rz<0?-1:1;q.d33={k:P.hlSitKey,g49:1,g70:1,sg,x:clamp(m.position.x-0.5,-47,47),z:m.position.z};}else q.no33=1;}
+              else if(D){if(c.position.x<m.position.x-1.6&&hero.position.x<m.position.x-1){if(m._rea42===D)m._rea42=null;q.d33=null;q.no33=1;}
+                else{const z=D.sg*Math.max(D.sg*D.z,D.sg*c.position.z+3,_l23<3.2?D.sg*hero.position.z+2.6:-99);D.z=clamp(z,-31,31);m._rea42=D;m._ctx=D.x;m._ctz=D.z;q.f33=1;q.x33=0;q.z33=D.sg;tu=tw=0;}}}
             const du=tu-q.u,dw=tw-q.w,dl=Math.hypot(du,dw),a=45*aDt;if(dl>a){q.u+=du/dl*a;q.w+=dw/dl*a;}else{q.u=tu;q.w=tw;}
             /* [giro 3766 PO-3993, rosso __CPM_NO_G3766, guardiano compagno-largo-3766] E IL COMPAGNO CHE RINCORRE CON L'EROE GLI STA DI FIANCO, NON ADDOSSO. MISURATO (partita vera, seme 613 hl 1, «Chiusura immediata» persa): eroe e compagno inseguivano lo stesso uomo
                a 1,4 u l'uno dall'altro per un secondo e mezzo, i due corpi si coprivano. Il compagno affiancato (entro 2,2 u in lunghezza) tiene 2,6 u di lato, dalla parte in cui e' arrivato. */
             if(P.hlSuccess!==true&&c!==hero&&all[i]&&all[i].team==='home'&&!(typeof window!=='undefined'&&window.__CPM_NO_G3766)){const hl=Math.hypot(_hu,_hw),X=q.x66||(q.x66={s:0,v:0});let v=0;
               if(hl>1.5&&hl<16){const ex=-_hw/hl,ez=_hu/hl,ax=m.position.x-hero.position.x,az=m.position.z-hero.position.z,la=ax*ex+az*ez,lo=(ax*_hu+az*_hw)/hl;if(Math.abs(lo)<2.2&&Math.abs(la)<2.6){if(!X.s||la*X.s<-0.6)X.s=la<0?-1:1;/* nell'allungo l'eroe va al contrario: quando si gira il lato si rilegge */v=X.s*Math.min(5,(2.6-la*X.s)*5);}else if(Math.abs(la)>3.2)X.s=0;
                 X.v+=clamp(v-X.v,-25*aDt,25*aDt);m.position.x+=ex*X.v*aDt;m.position.z+=ez*X.v*aDt;}else X.v=0;}
-            m.position.x+=q.u*aDt;m.position.z+=q.w*aDt;{const ax=m.position.x-c.position.x,az=m.position.z-c.position.z,ad=Math.hypot(ax,az);if(ad<1.15&&ad>0.01&&!(typeof window!=='undefined'&&window.__CPM_NO_G3540)){const g=Math.min(1.15-ad,9*aDt);m.position.x+=ax/ad*g;m.position.z+=az/ad*g;}}/* [giro 3540] mai corpo dentro corpo */q.x=m.position.x;q.z=m.position.z;}}}
+            m.position.x+=q.u*aDt;m.position.z+=q.w*aDt;{const ax=m.position.x-c.position.x,az=m.position.z-c.position.z,ad=Math.hypot(ax,az);if(ad<1.15&&ad>0.01&&!(typeof window!=='undefined'&&window.__CPM_NO_G3540)){const g=Math.min(1.15-ad,9*aDt),n=q.f33?q.x33:ax/ad,o=q.f33?q.z33:az/ad;m.position.x+=n*g;m.position.z+=o*g;}}/* [giro 3540] mai corpo dentro corpo */q.x=m.position.x;q.z=m.position.z;}}}
         /* [giro 3255 PO-3482, rosso __CPM_NO_G3255, guardiano largo-eroe-3255] CHI CORRE DOPO IL CALCIO GIRA AL LARGO DELL'EROE. La separazione qui sopra non conta l'eroe: misurato (partite vere, semi 427-429, tre azioni su tre) un avversario in
            corsa gli passava a 0,55-0,6 u, spalla dentro spalla. Partito il pallone, chi arriverebbe a meno di 1,3 u entro 0,8 s allarga la corsa dal lato in cui gia' passa: spinta laterale al massimo di 4 u/s, che sale e scende di 20 u/s al secondo. */
         {const _S5=sr.current;let _o5=_S5._o3255;if(!isResult||P.hlDef||celebT>=0||_S5._coda3681/* [giro 3681] finita l'esultanza non ricomincia: allontanava a 6 u/s i compagni appena abbracciati */||P.ceremony||P.shootout){if(_o5)_S5._o3255=null;}
@@ -27998,10 +28010,11 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
 
       };const _p3_219=()=>{
       try{_stacca2482(_F2482);}catch(_e2482){}
+      try{if(typeof staccaRendererMF==='function'&&!window.__CPM_NO_G3796)staccaRendererMF(renderer);}catch(_e3796){}/* [giro 3796] il distacco esatto, oltre a quello a maggioranza */
       try{const L=window.__CPM_LUCE1676;if(L&&sr.current&&L.F===sr.current._lu1676)_spoglia2482(L);}catch(_e2482){}
       /* [giro 2482c · PO-2709] ogni testimone-oggetto nato durante questa partita (window.__CPM_*) resta ai soli valori semplici: il robot giocatore
          ha trovato la scena della partita finita viva fino alla partita dopo da window.__CPM_FOLLA129.corpi2705 (una funzione della folla, giro 2705) */
-      try{if(_F2482)for(const k of Object.keys(window)){if(!k.startsWith('__CPM_'))continue;const v=window[k];if(v&&typeof v==='object'&&!_primaO2482.has(v)&&_ora2797.has(v)&&Object.getPrototypeOf(v)===Object.prototype)_spoglia2482(v);}}catch(_e2482){}
+      try{if(_F2482)for(const k of Object.keys(window)){if(!k.startsWith('__CPM_'))continue;if(k==='__CPM_CAREER')continue;/* [giro 3797] gli handler della carriera (solo collaudo) non sono della partita: spogliati qui, le prove della Nazionale giocata cadevano al fischio (screen is not a function) */const v=window[k];if(v&&typeof v==='object'&&!_primaO2482.has(v)&&_ora2797.has(v)&&Object.getPrototypeOf(v)===Object.prototype)_spoglia2482(v);}}catch(_e2482){}
       try{if(_F2482&&typeof _lasciaGl2482==='function')_lasciaGl2482(renderer.getContext());}catch(_e2482){}
       try{renderer.forceContextLoss();}catch(e){}try{renderer.dispose();}catch(e){}// 5.69.3: rilascia il contesto WebGL della partita a fine match → non si accumula tra una partita e l'altra
       };
