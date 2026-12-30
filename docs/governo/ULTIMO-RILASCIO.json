@@ -1,10 +1,10 @@
 {
-  "versione": "7.999.816",
-  "precedente": "7.999.815",
+  "versione": "7.999.817",
+  "precedente": "7.999.816",
   "quando": "2026-12-30T01:00:00Z",
   "tag": null,
   "modo": "manuale-PO",
   "corsa_treno": "gate completo sul ramo",
-  "nota": "Il cross non passa più dentro un avversario e il raddoppio è fatto davvero in due (3768-3769); dopo una parata la porta resta nello schermo (3786); se una scena 3D a più passi si ferma la rete di sicurezza la chiude tutta (3793); la sala del preparatore atletico si apre in circa un secondo a processore lento (3740); nuove battute dei tifosi e scene del fantacalcio (3806); l'Europeo e il Mondiale non convocano più l'eroe svincolato e l'infortunio dell'eroe guarisce d'estate come quello dei compagni.",
+  "nota": "Chi si gira verso un pallone alto o cambia posa da fermo muove i piedi invece di scivolare (3763-3764); dopo la finta il difensore resta indietro e nel cross corre di fianco all'eroe (3798-3799); vinto il pallone la camera va subito al compagno che lo riceve (3800); se l'app si chiude in panchina o dopo una sostituzione la partita riprende al minuto lasciato (3794-3795); ingresso in campo più rapido (3719); le mani sulle gambe di chi è seduto e la veste delle scene costano meno su telefoni lenti (3789, 3791); rientro dal prestito raccontato, con presidente che ricorda i titoli e «Voglio andare via», mister del nuovo club al cambio (3814-3815); correzioni di carriera: scadenza contratto dopo il prestito, cartellini europei, Coppa delle Nazioni nel diario, possesso dei primi minuti, espulso nella simulata (bug carriera 30/12).",
   "data": "2026-12-21T12:10:00Z"
 }
