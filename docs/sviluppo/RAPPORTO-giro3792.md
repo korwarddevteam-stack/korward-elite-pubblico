@@ -30,3 +30,5 @@ Chi ha gia' le forme salvate le ricalcola una volta: la firma del conto e' cambi
 I tempi sono del banco, non del telefono.
 
 **Guardiano** `npm run maniche-3792` (P passi, T passo piu' lungo <= 1/4 di prima, I forme identiche); rosso `__CPM_NO_G3792` (`CPM_ROSSO=1`).
+
+**Controlli.** Catena `giro` 30 verdi su 30 sulla 816 (il suo guardiano, le maniche 2014/3307/3313/3385/3425, forme-3639, dietro-3736, prep-3740, veste-3791, mani-3789, corpi-3575, staff-2576 e le sentinelle). Dopo l unione con la 817 rifatti solo maniche-3792, dietro-3736 e mappa-unica: verdi.

@@ -1759,3 +1759,16 @@ Misura dopo: porta intera in tutte le scene di tiro del guardiano, pallone dentr
 ### Aggiunta ai giri 3785 e 3786, dopo l'unione con la 814
 - `applausi-bimbi-3408` era ancora instabile: abbinava il bambino alla mossa del tifoso più vicino e a volte ne prendeva un altro. Ora segue il legame vero (`userData.rig1108.kid`). Un bambino visto meno di 2 secondi deve battere almeno una volta, sopra i 2 secondi due. 12 prove su 12 verdi, anche a coppie.
 - Rifatti 32 controlli dei giri recenti: 30 verdi al primo colpo; `intercetto-quadro-3734` rosso una volta a computer carico (gi57 0,68 contro 0,70), poi verde due volte su due.
+
+## Giro 3787 · PO-4014 — tre controlli automatici tornati a vedere (solo prove, gioco invariato)
+
+Il braccio verde (il gioco) era a posto in tutti e tre; era il braccio rosso, quello che simula il difetto, a non separare piu'.
+
+- `contrasto-1978`: dal giro 3557 la camera si abbassa per conto suo vicino alla nostra porta. Nel rosso si spegne anche il 3557 (camera a 6,1 u contro 1,6). Partenza fissa `CPM_CASO`. Scarto di taglia del solo rosso 0,03 invece di 0,05 (gi133: 0,042-0,048 su cinque partenze). Limiti del verde invariati.
+- `recupero-viso-2783`: si giudica il giro della camera attorno all'eroe, che e' cio' che la regola toglie (0,46 contro 2,51 rad, uguale su tre partenze). Limite nuovo 1,2 anche per il verde; resta quello dei 6 fotogrammi di schiena.
+- `visi-spogliatoio-2939`: la ripresa coi compagni arriva ai passi 20-50 (si guardava da 80). Compagni 0,96 contro 1,13. Limite dell'eroe piu' severo, da 1,24 a 1,16 (1,11 contro 1,21).
+
+Rimisurati e verdi: testa-insegue-3631, duello-davanti-2495, quadro-tiro-1804 (una volta ciascuno).
+Aperto: spalle-146, alzata della coppa, quota del collo -0,0468 contro il limite -0,045 (circa 3 mm) e un campione dell'eroe a 2,256 contro 2,30. Limiti non toccati.
+Guardate anche otto partite intere (semi 457-464): nessun difetto nuovo da correggere.
+Non girati: gate completo, partita-vera.
