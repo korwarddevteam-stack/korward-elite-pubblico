@@ -1902,3 +1902,19 @@ Treno grande 52662671289 (commit 5295c43). Rifatti sul banco 58 controlli della 
 - **Non della partita, passati ad altri**: corpi-apertura-3553 (serata di presentazione e Primavera: al primo disegno nessuna persona), sparito-1938 (rosso cieco), corpo-eroe-1823 (calzettoni dell'eroe nello spogliatoio, 60 contro un limite di 22).
 - **Non finiti nel tempo dato, da rifare con piu' tempo**: deviazione-628/757/796, parata-710, campo2d-2198, salti-691, aereo-252, fallo-652, presa-tenuta-1681, testa-419, testa-380, scivolate-381, piede-598, rialzo-1698, recupero-1494 e altri lunghi.
 - Non girati: gate completo, partita-vera, telefono.
+
+## Giro 3943 · PO-4170 — due difetti piccoli del pallone e sette controlli riparati
+
+Richiesta: Antonio 30/12 «chiudi il prima possibile tutti i lavori, c'è bisogno di stabilizzazione». Solo controlli rossi della partita.
+
+Gioco (src/12, rosso `__CPM_NO_G3943`):
+- **Fine del cross** (aereo-252): se il pallone arrivava 0,51-0,62 u oltre il contatto usciva dalla tolleranza di 0,5 u e veniva riscritto 3 u indietro in un fotogramma (salto 3,6 u, misurato sulla gi6 anche senza interruttori). Tolleranza 2 u.
+- **Deviazione del difensore** (deviazione-757): col pallone che arriva in 0,26 s la portata del piede contava solo metà del fotogramma di margine (piede a 4,64 u, portata 4,71: pallone deviato a 1,27 u dal piede). Ora il margine vale per intero. Caso provocato sul banco, non misurato in partite vere.
+
+Controlli riparati, il gioco era giusto:
+- recupero-1494 e fallo-631 riscritti a passo fisso; esultanza-avversari-1414 spegne nel rosso anche le regole 3941 e 3167.
+- fallo-652: la sonda portava l'orologio al 92' e aspettava 0,3 s: il fischio finale arrivava PRIMA della scena forzata e la partita sembrava non finire mai. Minuto e scena ora nello stesso istante. Tre passate verdi su tre.
+- campo2d-2198: un foglio con due risposte copriva la Home e «Gioca» non riceveva il tocco; il segno della partita è la tela del campo, non la parola «possesso».
+- testa-380: conosce la clip con la frustata (`testa3296`, giro 3296) e le braccia al cielo subito dopo il colpo (giro 3423).
+
+Restano aperti: conduzione-1498 (piccolo), padrone-visibile-3487 (braccio rosso cieco), che aspettano il treno grande. laterale-1450 è rosso e non è della partita: le due strisce ora stanno sopra le voci del menu e la prova le vuole sotto.
