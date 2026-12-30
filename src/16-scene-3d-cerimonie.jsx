@@ -5759,6 +5759,21 @@ function _passoCorto3108(walk,idle,k){if(!walk||!idle||(typeof window!=='undefin
       const v=Array.from(t.values),n=t.getValueSize();for(let i=0;i<v.length;i+=n){if(!q)break;a.fromArray(r.values,0).normalize();b.fromArray(v,i).normalize();a.slerp(b,k).toArray(v,i);}
       return new t.constructor(t.name,Array.from(t.times),v);});
     const c=new T.AnimationClip(walk.name,walk.duration,tr);if(walk._root34)c._root34=walk._root34;return walk._c3108=c;}catch(_e){return walk;}}
+/* [giro 3819 · PO-4046, Antonio 30/12 «Nelle scene del ritiro sembrano zombie, camminano spaesati. Brutta anche la passeggiata con il bimbo, innaturale»]
+   LE BRACCIA DI CHI PASSEGGIA. MISURATO (sonda filma-passi-3819 + conto delle mani sul corpo vero, arrivo del ritiro): con la clip 'walk' le mani stanno in media
+   all'11% della statura DAVANTI al bacino per tutto il passo (20 cm: avambracci tenuti avanti, da chi marcia), e chi applaudiva camminando le teneva al petto (+20%).
+   Chi passeggia ha le braccia giu' lungo i fianchi e le fa oscillare appena. Qui ogni osso del braccio prende la posa media di una clip calma da fermo
+   (`rohr-swaying-arms`) e ci aggiunge l'oscillazione della camminata, ridotta a `s` (scarto dalla posa media della camminata). Gambe e busto restano quelli del passo.
+   Stesso nome di clip, cache per coppia di clip. Rosso window.__CPM_NO_G3819. */
+const _g3819=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3819);
+function _passeggio3819(walk,calm,s){if(!walk||!calm||!_g3819())return walk;const C=walk._c3819=walk._c3819||new Map();if(C.has(calm))return C.get(calm);
+  try{const T=THREE,tc={};calm.tracks.forEach(t=>{tc[t.name]=t;});const media=(v,n)=>{const m=new T.Quaternion(0,0,0,0),q=new T.Quaternion(),r=new T.Quaternion().fromArray(v,0);for(let i=0;i<v.length;i+=n){q.fromArray(v,i);if(q.dot(r)<0)q.set(-q.x,-q.y,-q.z,-q.w);m.x+=q.x;m.y+=q.y;m.z+=q.z;m.w+=q.w;}return m.normalize();};
+    const id=new T.Quaternion(),d=new T.Quaternion(),q=new T.Quaternion();
+    const tr=walk.tracks.map(t=>{const m=/([a-z_0-9]+)\.quaternion$/i.exec(t.name),r=tc[t.name];if(!m||!r||!/^(clavicle|upperarm|lowerarm|hand)_[lr]$/i.test(m[1]))return t;
+      const n=t.getValueSize(),v=Array.from(t.values),Mw=media(v,n),Mc=media(r.values,r.getValueSize()),iw=Mw.clone().invert(),k=/^lowerarm/i.test(m[1])?s*0.8:/^clavicle/i.test(m[1])?0.3:s;
+      for(let i=0;i<v.length;i+=n){q.fromArray(v,i).normalize();d.copy(iw).multiply(q);d.copy(id.clone().slerp(d,k));q.copy(Mc).multiply(d).normalize();q.toArray(v,i);}
+      return new t.constructor(t.name,Array.from(t.times),v);});
+    const c=new T.AnimationClip(walk.name,walk.duration,tr);if(walk._root34)c._root34=walk._root34;C.set(calm,c);return c;}catch(_e){return walk;}}
 function _passoClip1718(av,clip){try{const T=THREE,mx=new T.AnimationMixer(av),act=mx.clipAction(clip),v=new T.Vector3(),q=new T.Quaternion(),B=[];av.traverse(o=>{if(o.isBone&&/^ball_[lr]$/.test(o.name))B.push(o);});if(B.length<2)return 0;
   const ini=[];av.traverse(o=>{if(o.isBone)ini.push([o,o.quaternion.clone(),o.position.clone()]);});act.play();const K=40,tab=[];av.getWorldQuaternion(q).invert();const o0=av.getWorldPosition(new T.Vector3());
   for(let k=0;k<K;k++){act.time=clip.duration*k/K;mx.update(0);av.updateMatrixWorld(true);tab.push(B.map(b=>{b.getWorldPosition(v).sub(o0).applyQuaternion(q);return[v.y,v.z];}));}
@@ -12211,7 +12226,7 @@ function RitiroStage481({club=null,avatarId=0,plan=null,idea="tiri",modo="vivo",
     const _pr701=(_a518&&_g701()&&typeof loadGLB==='function'&&window.__CPM_GLB!==false)?loadGLB('./assets/cgtrader-clip-rohr.glb').catch(()=>null):Promise.resolve(null);/* [giro 701] clip calme e da tifoso */
     Promise.all([_pr,(a489&&typeof voltiPronti225==='function')?voltiPronti225(4000):null,_pr701]).then(([pkg,_v,rohr701])=>{if(!pkg||!alive)return;
       const clip0=(n)=>(pkg.animations||[]).find(c=>c&&c.name===n)||(rohr701&&(rohr701.animations||[]).find(c=>c&&c.name===n))||null;
-      clipDi=(n)=>n==='walk'&&_g3751()?_passoCorto3108(clip0('walk'),clip0('idle'),0.7):clip0(n);/* [giro 3751] chi cammina nel ritiro ha il passo di chi passeggia, non gli affondi di chi ha fretta */
+      clipDi=(n)=>n==='walk'&&_g3751()?_passeggio3819(_passoCorto3108(clip0('walk'),clip0('idle'),0.7),clip0('rohr-swaying-arms'),0.75):clip0(n);/* [giro 3751] chi cammina nel ritiro ha il passo di chi passeggia, non gli affondi di chi ha fretta */
       const num2229=numeriRosa2229(club,stagione,heroNum);
       const fai=(o)=>{const tuta=o.ruolo==='mister';
         if(a489){/* [giro 489] statura e corporatura dalla figurina (giro 412), l'eroe dal suo avatar (giro 431); capelli e pelle dalla figurina (giro 240) */
@@ -12331,12 +12346,12 @@ function RitiroStage481({club=null,avatarId=0,plan=null,idea="tiri",modo="vivo",
               u._c518=null;cl518(u,'walk',{t:R(4100+i+k)*0.96,vel:0.84*v+R(4090+i+k)*0.06,sfuma:0});}
             i+=n;j++;s+=1.6+R(4095+j)*3.4;}}
         fermo(mi,-17.4,30.5,-Math.PI/2);fermo(sf,-17.0,32.2,-Math.PI/2-0.4);sc.festa=true;
-        sc.upd=(dt)=>{for(let i=0;i<fila.length;i++){const u=fila[i];if(u._x701!=null){u._s+=dt*u._v701;const z=-16+(u._s%L);metti(u,u._x701+Math.sin(u._s*0.23+i)*0.08,0,z,u._r701*(0.5+0.5*Math.sin(el*0.7+i)));continue;}
+        sc.upd=(dt)=>{for(let i=0;i<fila.length;i++){const u=fila[i];if(u._x701!=null){u._s+=dt*u._v701;const z=-16+(u._s%L);metti(u,u._x701+Math.sin(u._s*0.23+i)*0.08,0,z,_g3819()?u._r701*0.18:u._r701*(0.5+0.5*Math.sin(el*0.7+i)));continue;}/* [giro 3819] il corpo va dove va il passo: girato fino a 15 gradi verso il vicino e dondolante, camminava di sbieco come uno spaesato; verso il compagno gira la testa (giro 3751) */
           u._s+=dt*1.25;const z=-16+(u._s%L);metti(u,-20.6+Math.sin(u._s*0.31+i)*0.14,0,z,0);}};
         /* [giro 3751] a coppie si parlano, qualcuno guarda e applaude i tifosi mentre passa; mister e preparatore guardano chi arriva */
         sc.mira51=(u,t)=>{const i=fila.indexOf(u);if(i<0){let m=null,d=99;for(const q of fila){const z=q.av.position.z,k=Math.abs(z-24);if(z<29&&k<d){d=k;m=q;}}return m?{a:m}:null;}
           const p=u.av.position,g=u._r701?fila.filter(q=>q!==u&&Math.abs(q.av.position.z-p.z)<1.4&&Math.abs(q.av.position.x-p.x)<1.8):[],P=5+R(8800+i)*3,f=(t+R(8820+i)*P)%P,parla=((t/4.4+R(8840+(i>>1)))|0)%2===i%2;
-          if(p.z>7&&p.z<24&&R(8860+i)<0.45)return {x:-25.2,y:1.45,z:p.z+1.6,batte:1};
+          if(p.z>7&&p.z<24&&R(8860+i)<0.45)return _g3819()?{x:-25.2,y:1.45,z:p.z+1.6}:{x:-25.2,y:1.45,z:p.z+1.6,batte:1};/* [giro 3819] chi cammina guarda i tifosi ma non applaude: le mani giunte al petto per tutto il passo erano il passo dello zombie */
           if(g.length&&f<P*0.6)return {a:g[0],parla:parla?0.62:0};
           return f>P*0.86?{x:-25.2,y:1.5,z:p.z+3}:null;};
         sc.cam={pos:[-12.6,2.3,27.5],look:[-22,1.1,14]};}
@@ -21371,7 +21386,7 @@ function Palco2570({nome,monta,durata=7000,sfondo="#a9d3ee",amb=null}){const ref
     let r;try{r=new T.WebGLRenderer({antialias:true,alpha:false});}catch(_e){return;}const W=()=>host.clientWidth||360,H=()=>host.clientHeight||640;r.setPixelRatio(Math.min(window.devicePixelRatio||1,1.6));r.setSize(W(),H());host.appendChild(r.domElement);r.domElement.style.cssText="position:absolute;inset:0;width:100%;height:100%;";
     const scene=new T.Scene();scene.userData.oriz1914=72;sviluppoColore178(r,scene,{luce:1.6,nome:'vita2570'});const cam=new T.PerspectiveCamera(40,W()/H(),0.1,260);const fov=()=>{const a=cam.aspect;cam.fov=a<0.62?Math.min(68,2*Math.atan(Math.tan(20*Math.PI/180)*0.62/a)*180/Math.PI):40;cam.updateProjectionMatrix();};fov();
     const lista=[],tela=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);return new T.CanvasTexture(c);};
-    const S={T,scene,cam,renderer:r,stato,lista,tela,vivo:()=>vivo,gente:[]};let M={camA:[0,1.8,8],camB:[0,1.7,5],guarda:[0,1.1,0]};try{const m=monta(S)||{};M=m.camA?m:Object.assign(M,m);/* [giro 2812] l'oggetto e' quello della scena: gli stacchi cambiano camera nel passo */}catch(e){stato.errore=String(e&&e.message||e).slice(0,160);if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)console.error('palco2570',e);}
+    const S={T,scene,cam,renderer:r,stato,lista,tela,vivo:()=>vivo,gente:[]};try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)window.__CPM_PALCO_DBG={S,cam,scene,renderer:r};}catch(_e){}/* [giro passeggiate] solo banco: la sonda dei filmati legge corpi e camera */let M={camA:[0,1.8,8],camB:[0,1.7,5],guarda:[0,1.1,0]};try{const m=monta(S)||{};M=m.camA?m:Object.assign(M,m);/* [giro 2812] l'oggetto e' quello della scena: gli stacchi cambiano camera nel passo */}catch(e){stato.errore=String(e&&e.message||e).slice(0,160);if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)console.error('palco2570',e);}
     const VL=_vl2055(),g=new T.Vector3();let tp=performance.now(),f=0;const ciclo=()=>{if(!vivo)return;raf=requestAnimationFrame(ciclo);if(_ferma3441(r)){_fermoVelo1029(VL);stato.t0=tp=performance.now();return;}/* [giro 3437] */const now=performance.now(),dt=Math.min(0.05,(now-tp)/1000);tp=now;f++;stato.t0+=_fermoVelo1029(VL);const t=typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_T2950!=null?+window.__CPM_T2950:Math.max(0,(now-stato.t0)/1000),k=Math.min(1,Math.max(0,t*1000-(stato.citta2602?1300:0))/durata)/* [giro 2602] un secondo in piu' sulla citta' */,e=k*k*(3-2*k);
       try{for(const u of S.gente)u.passo&&u.passo(dt,t);M.passo&&M.passo(dt,t);}catch(er){stato.errore=String(er&&er.message||er).slice(0,160);}
       const A=M.camA,B=M.camB,gA=M.guarda,gB=M.guardaB||gA;cam.position.set(A[0]+(B[0]-A[0])*e,A[1]+(B[1]-A[1])*e,A[2]+(B[2]-A[2])*e);g.set(gA[0]+(gB[0]-gA[0])*e,gA[1]+(gB[1]-gA[1])*e,gA[2]+(gB[2]-gA[2])*e);cam.lookAt(g);if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_CAM1234){const q=window.__CPM_CAM1234;cam.position.set(q.p[0],q.p[1],q.p[2]);cam.lookAt(q.g[0],q.g[1],q.g[2]);}
@@ -23165,9 +23180,14 @@ function montaEpisodio2951(S,{player,v,ep}){const {T,scene,stato}=S,E=EPISODI295
       if(!cammina&&E!=='gara')return;
       const corsa=E==='gara',L=corsa?[C.b||a,C.e,b].filter(Boolean):[C.b,C.e,C.p||a,b].filter(Boolean),nomi={v:corsa?'running':'walk',j:'jog'},V0=corsa?(C.b?3.1:4.4):C.b?1.05:1.25;
       if(C.d){const d=C.d,p1=d.passo;d.passo=(dt,t)=>{d.av.visible=t>=TA;p1(dt,t);};}
-      L.forEach((u,i)=>{const cl=C.q.clips.find(c=>c.name===nomi.v),cj=C.q.clips.find(c=>c.name==='jog'),bim=!!u.rig,vc=_passoClip1718(u.av,corsa&&bim?cj:cl)||(corsa?3.6:1.4);let x0,dz,vv=V0;
-        if(corsa){x0=-9.4+(i===0?0.55:i===1?0:-0.75);dz=i===0?0.05:i===1?-0.75:0.72;vv=V0*(C.b?(i===0?1.05:1.0):(i===1?1.06:1));}else{x0=-3.0+(bim?0.95:u===C.e?0.30:i===L.length-1&&b?-0.95:-0.42);dz=bim?0.10:u===C.e?0.22:i===L.length-1&&b?0.05:-0.26;}
-        const X=t=>x0+vv*t;attore2950(S,C.q,TA,u,nomi,t=>corsa&&bim?[['j',vv*t/vc+i*0.17,1]]:[['v',vv*t/vc+i*0.37,1]],(t,av)=>{const x=X(t),z=Z+dz;av.position.set(x,amb.suolo?amb.suolo(x,z):0,z);av.rotation.y=Math.PI/2;},t=>corsa?V(X(t)+5,1.5,Z+dz):u===C.e?V(X(t)+2.2,1.62,Z+(grande?0.6:-0.9)):bim?V(X(t)+3,1.1,Z+0.5):V(X(t)+1.6,1.66,Z+0.75),corsa&&amici?(i===1?'rohr-fist-up-cheering':'rohr-standing-clapping'):monti&&b&&u===b?'rohr-pointing-up-cheering':undefined);});}});
+      /* [giro 3819 · PO-4046] LA PASSEGGIATA COL BIMBO. Misurato: il padre faceva il passo lungo dell'adulto alla
+         velocita' del bambino (affondi lenti, braccia in avanti), il bimbo gli camminava davanti e nessuno dei due
+         guardava l'altro. Ora gli adulti hanno il passo corto e le braccia sciolte, il bimbo cammina al fianco del
+         padre (lato lontano, mezzo passo avanti, cosi' non lo copre) e a intervalli si guardano: lui abbassa lo sguardo, il bimbo lo alza. Rosso __CPM_NO_G3819. */
+      const c0=C.q.clips.find(c=>c.name===nomi.v),g19=!corsa&&_g3819(),w19=g19?_passeggio3819(_passoCorto3108(c0,C.q.clips.find(c=>c.name==='idle'),0.7),C.q.clips.find(c=>c.name==='rohr-swaying-arms'),0.75):c0,q19=w19!==c0?{...C.q,clips:C.q.clips.map(c=>c===c0?w19:c)}:C.q,fb19=g19&&C.b&&C.e,X19={},sg19=t=>Math.sin(t*1.15+0.4);
+      L.forEach((u,i)=>{const bim=!!u.rig,cl=bim?c0:w19,cj=C.q.clips.find(c=>c.name==='jog'),vc=_passoClip1718(u.av,corsa&&bim?cj:cl)||(corsa?3.6:1.4);let x0,dz,vv=V0;
+        if(corsa){x0=-9.4+(i===0?0.55:i===1?0:-0.75);dz=i===0?0.05:i===1?-0.75:0.72;vv=V0*(C.b?(i===0?1.05:1.0):(i===1?1.06:1));}else{x0=-3.0+(bim?(fb19?0.66:0.95):u===C.e?0.30:i===L.length-1&&b?-0.95:-0.42);dz=bim?(fb19?-0.22:0.10):u===C.e?0.22:i===L.length-1&&b?0.05:-0.26;}
+        const X=t=>x0+vv*t;if(fb19)X19[bim?'b':u===C.e?'e':'_']=[X,dz];attore2950(S,bim?C.q:q19,TA,u,nomi,t=>corsa&&bim?[['j',vv*t/vc+i*0.17,1]]:[['v',vv*t/vc+i*0.37,1]],(t,av)=>{const x=X(t),z=Z+dz;av.position.set(x,amb.suolo?amb.suolo(x,z):0,z);av.rotation.y=Math.PI/2;},t=>corsa?V(X(t)+5,1.5,Z+dz):fb19&&u===C.e&&sg19(t)>0.35&&X19.b?V(X19.b[0](t)+0.15,0.95,Z+X19.b[1]):fb19&&bim&&sg19(t-0.45)>0.35&&X19.e?V(X19.e[0](t)+0.05,1.62,Z+X19.e[1]):u===C.e?V(X(t)+2.2,1.62,Z+(grande?0.6:-0.9)):bim?V(X(t)+3,1.1,Z+0.5):V(X(t)+1.6,1.66,Z+0.75),corsa&&amici?(i===1?'rohr-fist-up-cheering':'rohr-standing-clapping'):monti&&b&&u===b?'rohr-pointing-up-cheering':undefined);});}});
   const e=(a,b,u)=>{const k=Math.max(0,Math.min(1,u));return a+(b-a)*k*k*(3-2*k);},P=(A,B,g,h,u)=>{M.camA=M.camB=A.map((x,i)=>e(x,B[i],u));M.guarda=M.guardaB=g.map((x,i)=>e(x,h[i],u));},cz=fam.bebe?1.1:0,gr=amici?0.55:E==='sfida'?0.4:0;
   M.passo=(dt,t)=>{amb.passo(dt,t);if(co.passo)co.passo(dt,t);if(co.cono)for(const m of co.cono)m.visible=t>=TA||!cammina;
     if(t<TA){if(porta){const {T1,T2}=T2950;if(t<T1)P([1.75,1.95,7.4],[1.6,1.8,6.9],[0.05,0.85,-2],[0,0.85,-2],t/T1);else P([1.25,1.45,5.6],[1.4,1.55,6.4],[-0.12,0.92,-3],[-0.05,0.95,-3],(t-T1)/(T2-T1));}
