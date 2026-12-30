@@ -14,3 +14,6 @@ gesto della disperazione già usato da chi spreca un'occasione. Usa il canale de
 **Prove riparate.** `salto-punto-3887` usciva «non giudicato» quasi sempre: nel verde, mentre lo scatto aspetta il nero, il pallone lontano viene
 portato sul punto dalla regola del velo (1565/2372) e la sonda non lo contava. Ora lo conta e si ferma al primo caso: 75 s invece di sette minuti.
 Quello spostamento, se sia coperto dal nero, lo giudica `velo-nero-2372`, non questa prova.
+
+`chiusura-99`, parte RIC: usciva 0/4 e sembrava un difetto (il compagno nominato non riceveva). Sul banco lo stacco d'apertura è spento: il nominato, un
+difensore, doveva attraversare mezzo campo a piedi in 1,5 s. Con lo stacco acceso, come in partita, 5/5 col verde e 3/5 col rosso, in mezzo minuto.
