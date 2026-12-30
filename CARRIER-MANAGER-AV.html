@@ -103725,6 +103725,47 @@ function Filo2794({player,chiave,onCalendario,destra}){
       <button type="button" onClick={onCalendario} className="cpm-press" style={{flexShrink:0,minHeight:44,background:"transparent",border:0,color:TINTE.oro,fontFamily:"inherit",fontSize:FS.small,fontWeight:FW.bold,cursor:"pointer"}}>Calendario ›</button>
     </div>}
   </section>);}
+/* [giro 3956 · PO-4183, Antonio 30/12 «Falla comparire più spesso, è figa»] NADIA COMMENTA LA TUA CARRIERA. Una riga sotto le settimane, solo quando c'e' un fatto vero e bello da dire:
+   si legge dal salvataggio (partita della settimana scorsa, serie, derby in arrivo, traguardi, club nuovo, fine stagione), non aggiunge campi, non si tocca e non copre niente. Dopo una
+   giornata storta tace. La frase dipende da nome, stagione e settimana: la stessa riapertura dice la stessa cosa e le cose piccole non le dice mai due settimane di fila. Rosso __CPM_NO_G3956. */
+function fatto3956(p){try{
+  const s=p.season||1,w=p.week||1,cl=p.club||{},H=(p.matchHistory||[]).filter(m=>m&&(m.season==null||m.season===s)),m=H[H.length-1],gio=x=>+x.rating>0,ora=m&&m.week>=w-1&&m.week<=w,io=ora&&gio(m)&&!p.injured,g=io?+m.goals||0:0,a=io?+m.assists||0:0,O=m&&m.opponent||"",con=O?artClub1426(O,"contro"):"",vinta=ora&&!!m.won;
+  const cal=(p.calendar||[]).filter(x=>x&&!x.type),arr=p.clubArrivo409,da=arr&&arr.s===s&&arr.id===cl.id?+arr.w||1:1,fatte=cal.filter(x=>x.played&&x.result&&x.week>=da).sort((x,y)=>x.week-y.week),coda=f=>{let n=0;for(let i=fatte.length-1;i>=0&&f(fatte[i].result);i--)n++;return n;},fresca=fatte.length&&fatte[fatte.length-1].week>=w-1;
+  const vinte=fresca?coda(r=>r.won):0,imb=fresca?coda(r=>r.won||r.drew):0,prox=cal.find(x=>!x.played&&x.week===w),nome=cl.n||cl.name||"",tg=p.totalGoals||0,tm=p.totalMatches||0,T=[...(p.standings||[])].sort((x,y)=>y.pts-x.pts),primo=T.length>1&&T[0].id===cl.id&&T[0].pts>T[1].pts,scarto=primo?T[0].pts-T[1].pts:0;
+  let serie=0;for(let i=H.length-1;i>=0;i--){if(!gio(H[i]))continue;if(!(H[i].goals>0))break;serie++;}
+  const idO=O&&(CLUBS.find(c=>c.n===O)||{}).id,dv=vinta&&idO&&isDerby(cl.id,idO),dp=prox&&!p.injured&&!p.isSuspended&&isDerby(cl.id,prox.opponentId),R=[],di=(k,...v)=>R.push({k,v});
+  const tr=[10,25,50,75,100,150,200,250,300,350,400,450,500].find(x=>g>0&&tg>=x&&tg-g<x),pr=[50,100,150,200,250,300,400,500].find(x=>io&&tm===x),gol=n=>n===1?"un gol":n+" gol";
+  if(w>=38&&fatte.length>5&&!cal.some(x=>!x.played)&&!p.contractExpired){const G=p.goals||0,A=p.assists||0,q=gol(G)+(A?" e "+(A===1?"un assist":A+" assist"):"");
+    if(primo)di("campioni","Campioni! Il titolo è vostro, e dentro ci sono anche i tuoi numeri: "+q+".","Primo posto e stagione da incorniciare. Ho raccontato ogni passo: che viaggio!");
+    else if(G>=5)di("fine","Si chiude la stagione: "+q+". Io me la rivedrei tutta da capo.","Titoli di coda su una bella annata: "+q+". E la prossima promette bene.");}
+  if(arr&&arr.s===s&&arr.id===cl.id&&tm>0&&w-da<=1&&w>=da&&!(m&&m.week>=da)){const gia=(p.history||[]).some(h=>h&&h.clubId===cl.id&&h.season<s);if(gia)di("ritorno","Di nuovo con la maglia "+artClub1426(nome,"di")+": certe storie meritano un altro capitolo.");else di("arrivo","Nuova maglia, nuova storia: "+nome+" ti aspetta. Non vedo l'ora di raccontarti qui.","Eccoti "+artClub1426(nome,"a")+"! Da oggi le tue giocate hanno colori nuovi. Ci divertiremo.");}
+  if(io&&tg===g&&g>0)di("primo-gol","Il primo gol non si scorda mai, e io c'ero! Segnato "+con+": mettilo in cornice.");
+  if(tr)di("traguardo","Gol numero "+tr+" in carriera! Lo hai segnato "+con+". Il prossimo traguardo lo stiamo già aspettando.",tr+" gol in carriera: numeri che cominciano a pesare. Io li ho contati tutti!");
+  if(g>=3)di("tripletta",(g===3?"Tripletta ":g+" gol ")+con+"! Il pallone te lo porti a casa, vero?",(g===3?"Tre":g)+" gol in una partita sola. In cabina siamo saltati in piedi!","Che partita: "+g+" gol "+con+". La riguardo appena finisco di lavorare.");
+  if(dv)di("derby-vinto",g>0?"Derby vinto, e c'è la tua firma! In città se ne parlerà per un pezzo.":"Derby vinto! Queste vittorie valgono doppio, chiedilo ai tifosi.",g>0?"Segnare nel derby e vincerlo: esiste un modo migliore di passare la settimana?":"Il derby è vostro. Stasera la città ha i vostri colori.");
+  if(pr)di("presenze",pr+" partite in carriera. Le prime sembrano ieri, e guarda quanta strada!");
+  if(serie>=3&&g>0)di("serie-gol","A segno da "+serie+" partite di fila: chi ti ferma più?",serie+" partite consecutive con gol. Io intanto scaldo la voce per la prossima!","Altro gol, e sono "+serie+" partite di fila. I difensori cominciano a studiarti.");
+  if(dp)di("derby",(dp.name?dp.name+": ":"È la settimana del derby: ")+"queste sono le partite per cui faccio questo mestiere.","La prossima "+artClub1426(prox.opponentName,"contro")+" è il derby. Tu pensa al campo, alla voce ci penso io.");
+  if(g===2)di("doppietta","Doppietta "+con+"! Il secondo me lo sono rivisto tre volte.","Due gol "+con+": quando sei così, il microfono si accende da solo.","Due gol in una partita. Ci stai prendendo gusto, eh?");
+  if(g===1&&vinta&&m.homeScore!=null&&Math.abs(m.homeScore-m.awayScore)===1)di("decisivo","Vinta di misura "+con+", e il tuo gol ha pesato eccome.","Un solo gol di scarto "+con+", e uno porta il tuo nome. Così si decidono le partite!","Partita stretta, gol tuo, vittoria. Il finale che preferisco.");
+  if(a>=2)di("assist",a+" assist "+con+": i compagni dovrebbero offrirti la cena.","Vedi passaggi che dalla cabina scopro solo al replay: "+a+" assist in una partita!");
+  if([3,5,7,10,13,16,20,25].includes(vinte))di("vittorie",vinte+" vittorie di fila in campionato. Si respira un'aria bellissima!","Un'altra vittoria, e fanno "+vinte+" consecutive. Io non cambierei niente, nemmeno i calzini.","Vincere sta diventando un'abitudine: "+vinte+" di fila. Bella abitudine!");
+  if(g===1)di("gol","A segno "+con+": bel modo di farsi ricordare.","Un altro gol da raccontare. Continua così e mi finisce la voce!","Gol "+con+"! L'ho chiamato un attimo prima che entrasse, giuro.","La palla in rete, il tuo nome al microfono: mi piace come suona.");
+  if(primo&&fatte.length>=5&&w%5===0)di("primi",scarto===1?"Primi in classifica con un punto di vantaggio. Da lassù la vista è bella!":"Primi in classifica, a +"+scarto+" sulla seconda. Da lassù la vista è bella!","In testa al campionato: guardali tutti dall'alto, ma senza fermarti.");
+  if(vinta&&a===1)di("un-assist","Assist e vittoria "+con+": il passaggio giusto vale quanto un gol.","Hai visto il compagno prima di tutti, me compresa. Bell'assist!");
+  if([5,8,12,16,20,25,30].includes(imb))di("imbattuti","Non perdete da "+imb+" partite di campionato: questa squadra ha carattere.",imb+" partite senza sconfitte. Battervi sta diventando un mestiere difficile.");
+  if(vinta&&io&&+m.rating>=7)di("bravo","Vittoria "+con+" e prestazione di sostanza: anche senza gol, ti sei visto.","Da "+String((+m.rating).toFixed(1)).replace(".",",")+" in pagella "+con+". Dalla cabina avrei dato qualcosina in più!","Partita piena, "+O+" battuto. Queste le noto, sai?");
+  if(!R.length)return null;const r=R[0];return {k:r.k,t:r.v[(hashStr((p.name||"")+r.k)%97+s+(r.v.length<3?w>>1:w))%r.v.length]};
+}catch(_e){return null;}}
+/* mai due settimane di fila per le cose piccole: se ha parlato la settimana scorsa tace. I momenti grandi li dice sempre. La settimana scorsa si rilegge dal salvataggio, senza campi nuovi */
+const GRANDI3956=["campioni","fine","arrivo","ritorno","primo-gol","traguardo","tripletta","derby-vinto","presenze"];
+function nadia3956(p){const r=fatto3956(p);if(!r||GRANDI3956.includes(r.k)||(p.week||1)<=2)return r;try{const w=p.week-1,via=(p.matchHistory||[]).filter(m=>m&&m.week>=w&&(m.season==null||m.season===(p.season||1))),som=k=>via.reduce((n,m)=>n+(+m[k]||0),0);
+  return nadia3956({...p,week:w,injured:false,isSuspended:false,matchHistory:(p.matchHistory||[]).filter(m=>via.indexOf(m)<0),totalGoals:(p.totalGoals||0)-som("goals"),goals:(p.goals||0)-som("goals"),totalMatches:(p.totalMatches||0)-via.filter(m=>+m.rating>0).length,calendar:(p.calendar||[]).map(m=>m&&m.week>=w&&m.played?{...m,played:false,result:null}:m)})?null:r;}catch(_e){return r;}}
+const _g3956=()=>_g3759()&&!(typeof window!=='undefined'&&window.__CPM_NO_G3956);
+function Nadia3956({player}){const r=React.useMemo(()=>_g3956()?nadia3956(player):null,[player]);if(!r)return null;
+  return(<section data-cpm="nadia3956" data-fatto={r.k} aria-label="Il commento di Nadia Fracassi" style={{display:"flex",alignItems:"flex-end",gap:12,marginBottom:_sb(SP.md),padding:"0 14px 0 10px",minHeight:72,borderRadius:RAD.lg,border:"1px solid "+TINTE.bordo,background:TINTE.sup,overflow:"hidden"}}>
+    <span style={{flexShrink:0,width:68,height:68,display:"block"}}><Volto2797 tipo="giornalista_f" chiave="Nadia Fracassi" h={68}/></span>
+    <span style={{flex:"1 1 0",minWidth:0,alignSelf:"center",padding:"9px 0"}}><span style={{display:"block",fontSize:FS.small,color:TINTE.sec,lineHeight:1.3}}>Nadia Fracassi</span><span data-cpm="nadia3956-testo" style={{display:"block",fontSize:FS.body,lineHeight:1.35,color:TINTE.testo}}>{r.t}</span></span></section>);}
 /* [giro 2797 · dopo la sesta prova al buio: «quasi solo rettangoli grigi, poche immagini»] CHI TI PARLA SI VEDE. Il ritratto della figurina, scontornato
    una volta sola (il fondo bianco se ne va partendo dai bordi) e con la maglia nel colore giusto: niente file nuovi. Se la foto non c'e' o non si puo'
    leggere non resta un buco: si torna all'icona. */
@@ -115008,7 +115049,7 @@ const getThisWeekMatchday=()=>{
     let ch=null;if(tab==="dashboard"){try{const p=_saltaPrev163(player);ch=p&&p.chiave&&p.chiave.w;}catch(_e){}}
     const su=_tabToContainer(tab),nomi={tu:"Tu",squadra:"Squadra",affari:"Affari"};
     DI2797.player=player;return(<><style>{_css2794()/* a ogni disegno: il testo grande si accende anche a gioco aperto */+":root{--f2797:"+fascia2797(c)+";--t2797:"+tinta2797(c.c)+";--v2940:radial-gradient(120% 420px at 50% 0,"+tinta2797(c.c)+"73,transparent 100%),"+TINTE.bg+"}.cpm-root:has([data-cpm=\"barra2794\"]){background:"+fondo2797(c)+"!important}"}</style><Spoglia2797/>{fig}
-      {tab==="dashboard"&&<Filo2794 player={player} chiave={ch} onCalendario={()=>goTab("calendar")} destra={_ingr2794()}/>}
+      {tab==="dashboard"&&<Filo2794 player={player} chiave={ch} onCalendario={()=>goTab("calendar")} destra={_ingr2794()}/>}{tab==="dashboard"&&<Nadia3956 player={player}/>}
       {tab==="tu"&&<Eroe2797 player={player} onApri={()=>setFigAperta23(true)} onAttributi={()=>_vai2810("attributi")} destra={_ingr2794()} sotto={[player.nation,player.position||"Attaccante",(player.age||18)+"\u00a0anni",player.contractExpired?"svincolato":{riserva:"riserva",rotazione:"in rotazione",titolare:"titolare",leader:"leader dello spogliatoio"}[player.squadRole]].filter(Boolean).join(" · ")}/>}{tab==="tu"&&<PrimaVisita3004 k="tu" player={player}/>}
       {tab==="squadra"&&<Testa2794 club={c} t={c.n||c.name||"Squadra"} s={[(player.proStatus||"u18")==="pro"?c.lg:"Primavera",player.coach&&player.coach.name].filter(Boolean).join(" · ")} destra={<><TeamBadge team={c} size={44}/>{_ingr2794()}</>}/>}{tab==="squadra"&&<PrimaVisita3004 k="squadra" player={player}/>}
       {tab==="squadra"&&<Classifica2794 player={player} onApri={()=>goTab("standings")}/>}
