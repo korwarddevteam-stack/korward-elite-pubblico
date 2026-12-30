@@ -1,0 +1,63 @@
+name: Prove del rilascio (giro 3797)
+# [giro 3797 PO-4024] A mano, sulla punta da rilasciare: Salerno a processore lento (3 volte), Nazionale giocata e le 17 sentinelle, divise per durata.
+#   gh api -X POST repos/<repo>/actions/workflows/prove-rilascio-3797.yml/dispatches -f ref=<ramo>
+# Sola lettura, non rilascia e non scrive niente: una casella rossa = un gruppo rosso, il motivo e' in fondo al suo registro. Un rosso si riprova una volta.
+# Massimo 4 macchine insieme, come il trenino del giro: il deploy tiene i suoi posti.
+on:
+  workflow_dispatch:
+  push:   # solo per provarla prima che sia su main
+    branches: [claude/project-thread-aqxl9a]
+    paths: ['.github/workflows/prove-rilascio-3797.yml']
+permissions:
+  contents: read
+concurrency:
+  group: prove-rilascio-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  prove:
+    name: ${{ matrix.nome }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - { nome: 'Salerno a processore lento, 3 volte', passi: 'salerno-3797 salerno-3797 salerno-3797' }
+          - { nome: 'Nazionale giocata', passi: 'nazionale-corta-3797 replay migrazione-194' }
+          - { nome: 'Sentinelle: battito', passi: 'battito-264' }
+          - { nome: 'Sentinelle: partita vera', passi: 'partita-vera' }
+          - { nome: 'Sentinelle: carriera', passi: 'career-critical' }
+          - { nome: 'Sentinelle: portiere e schermate', passi: 'gk-dive-sync schermate-97' }
+          - { nome: 'Sentinelle: grafica', passi: 'griglia-mobile tema-unico design-system mappa-unica' }
+          - { nome: 'Sentinelle: scene e Home', passi: 'tunnel-285 home-298 render-3d-023' }
+          - { nome: 'Sentinelle: pagina e salvataggi', passi: 'web-237 save-compat test:logic' }
+    defaults:
+      run:
+        working-directory: tests/visual
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Asset privati
+        uses: ./.github/actions/asset-privati
+        with:
+          token: ${{ secrets.ASSET_TOKEN }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - name: Python con numpy e Pillow, ffmpeg
+        run: |
+          python3 -c "import numpy, PIL" 2>/dev/null || python3 -m pip install --quiet --user --break-system-packages numpy pillow || true
+          command -v ffmpeg >/dev/null || sudo apt-get install -y -q ffmpeg
+      - name: Chromium
+        run: |
+          npx playwright install --with-deps chromium
+          chrome=$(node -e "import('playwright').then(m=>console.log(m.chromium.executablePath()))")
+          test -x "$chrome"
+          echo "CPM_CHROME=$chrome" >> "$GITHUB_ENV"
+      - name: Prove
+        env:
+          VISION_PROVIDER: none
+        run: node ci-runner.mjs solo ${{ matrix.passi }}

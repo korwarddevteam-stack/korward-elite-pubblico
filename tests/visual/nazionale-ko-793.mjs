@@ -69,9 +69,10 @@ const okK = !!K.dopo && comune(K) && K.dopo.em.kr.length === 1 && K.dopo.em.kr[0
 const okF = !!F.dopo && comune(F) && F.dopo.em.kr.length === 4 && F.dopo.em.kr[3].phase === 'final' && gara(F.dopo.em.kr[3], F.tab)
   && F.dopo.em.champ === !!F.dopo.em.kr[3].won && (F.dopo.em.d || !F.dopo.em.a) && F.dopo.mem === 1;
 const okN = !!N.dopo && comune(N) && N.dopo.q.m.length === 4 && gara(N.dopo.q.m[3], N.tab) && N.dopo.q.m[3].opp === 'Germania' && (N.dopo.q.d || !N.dopo.q.a);
-const okE = errori.length === 0;
+const okE = errori.length === 0; const gioca = t => ARMI.includes(t);/* [giro 3797] con CPM_ARMS si giudicano solo i bracci chiesti */
 const rid = x => JSON.stringify({ step: x.step, apri: x.apri, simula: x.simula, fischio: x.fischio, tab: x.tab, scr: x.dopo && x.dopo.scr, w: x.dopo && x.dopo.w, clubW: x.dopo && x.dopo.clubW, em: x.dopo && x.dopo.em && { kp: x.dopo.em.kp, ko: x.dopo.em.ko, n: x.dopo.em.kr.length, ch: x.dopo.em.champ, el: x.dopo.em.elim, d: x.dopo.em.d }, q: x.dopo && x.dopo.q && { n: x.dopo.q.m.length, d: x.dopo.q.d } });
 console.log('K ' + rid(K)); console.log('F ' + rid(F)); console.log('N ' + rid(N));
-console.log(`K quarti giocati ${okK ? 'ok' : 'NO'} · F finale giocata ${okF ? 'ok' : 'NO'} · N finale Coppa Nazioni giocata ${okN ? 'ok' : 'NO'} · errori pagina ${errori.length}${errori.length ? ' ' + errori[0] : ''}`);
+console.log(`K quarti giocati ${okK ? 'ok' : gioca('K') ? 'NO' : 'saltato'} · F finale giocata ${okF ? 'ok' : gioca('F') ? 'NO' : 'saltato'} · N finale Coppa Nazioni giocata ${okN ? 'ok' : gioca('N') ? 'NO' : 'saltato'} · errori pagina ${errori.length}${errori.length ? ' ' + errori[0] : ''}`);
 if (RED) { const cade = !okK && !okF && !okN; console.log(cade ? '✅ il rosso (__CPM_NO_GSIMNAZ) fa cadere tutti e tre i bracci' : '❌ il rosso non si distingue'); process.exit(cade ? 0 : 1); }
-console.log(okK && okF && okN && okE ? '✅ Nazionale dal vivo nei turni a eliminazione e nella finale della Coppa' : '❌ Nazionale KO non conforme'); process.exit(okK && okF && okN && okE ? 0 : 1);
+const tutti = okE && ARMI.length > 0 && (okK || !gioca('K')) && (okF || !gioca('F')) && (okN || !gioca('N'));
+console.log(tutti ? '✅ Nazionale dal vivo nei turni a eliminazione e nella finale della Coppa' : '❌ Nazionale KO non conforme'); process.exit(tutti ? 0 : 1);

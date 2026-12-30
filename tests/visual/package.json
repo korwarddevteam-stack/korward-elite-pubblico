@@ -2131,6 +2131,7 @@
     "festa-libera-1806": "node festa-libera-1806.mjs",
     "rete-nostra-1709": "node rete-nostra-1709.mjs",
     "salerno-3797": "node salerno-3797.mjs",
+    "nazionale-corta-3797": "node nazionale-corta-3797.mjs",
     "salerno-3797:rosso": "CPM_ROSSO=1 node salerno-3797.mjs",
     "tela-3796": "node tela-3796.mjs",
     "tela-3796:rosso": "node tela-3796.mjs --rosso",
