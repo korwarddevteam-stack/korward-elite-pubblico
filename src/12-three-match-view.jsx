@@ -2701,6 +2701,9 @@ function _scegliGesto23(a,want,ai,chiave,lbl,lato){
      sulla schiena. Sul muro si pesca fra le scivolate che finiscono di fianco a terra (mx-soccer-tackle-2): l'uomo si butta sulla linea,
      il pallone gli sbatte addosso, si rialza. Le altre scivolate (palla persa, fallo, cronaca) non cambiano. Testimone __CPM_G2429. */
   const _f2429=want==='tackle'&&a.proc&&a.proc._src598&&a.proc._src598[0]==='muro'&&a.proc._src598[1]===chiave;
+  /* [giro 3834 · PO-4061, rosso __CPM_NO_G3834, guardiano deviatore-gambe-3834] CHI DEVIA IL TIRO NON ROTOLA NELLE GAMBE DELL'EROE. Misurato (seme 642 hl 3): con mx-soccer-tackle-3
+     il difensore si tuffa e rotola con la testa a 0,20 u dalla gamba di chi ha tirato. Chi mette il piede sul tiro (_arma628) scivola a gamba distesa (mx-soccer-tackle-2). */
+  if(want==='tackle'&&a.proc&&a.proc._d3834===chiave&&!(typeof window!=='undefined'&&window.__CPM_NO_G3834)){const p=v.filter(x=>_nm(x)==='mx-soccer-tackle-2');if(p.length)v=p;}
   if(_f2429&&!(typeof window!=='undefined'&&window.__CPM_NO_G2429)){const p=v.filter(x=>_nm(x)==='mx-soccer-tackle-2');if(p.length)v=p;}
   /* [giro 3202 PO-3429, rosso __CPM_NO_G3202] L'EROE IN SCIVOLATA VA COL PIEDE SUL PALLONE. MISURATO (gi31 az.0, corpo dell'eroe): con mx-soccer-tackle-3 si tuffa e rotola coi piedi dietro (mai a meno di
      1,07 u dal pallone), con mx-soccer-tackle fa una capriola con la gamba a 0,6-0,9 u da terra; solo mx-soccer-tackle-2 distende la gamba bassa davanti (0,96 u, dal 22% al 60% della clip). */
@@ -10898,7 +10901,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
         if(!av||!av.root){rec({no:'corpo2'});return;}}
       const {s,dp,uP,dx,dz,tP,dist}=V;
       const r={k:String(P.hlSitKey),kind:P.hlOutcomeKind||null,uP:+uP.toFixed(2),s:+s.toFixed(2),dp:+dp.toFixed(1),dist:+dist.toFixed(1),tP:+tP.toFixed(2),pd757:V.pd757!=null?+V.pd757.toFixed(2):null,fd:null,ang:null,fine:null};
-      S._dev628={k:P.hlSitKey,m,av,uP,dx,dz,sx,sz,ii:(()=>{try{return sr.current.players.findIndex(pp=>pp&&pp.mesh===m);}catch(_e){return -1;}})()/* [giro 642] chi devia, per la cronaca */,tocco:false,cx:0,cz:0,cy:0,uC:0,fd:1e9,r:W!==undefined?r:null,mot796,altro796};if(r){r.mot796=mot796;r.altro796=altro796;}if(W!==undefined&&W.length<400)W.push(r);m._src598=["519",P.hlSitKey];return m;
+      S._dev628={k:P.hlSitKey,m,av,uP,dx,dz,sx,sz,ii:(()=>{try{return sr.current.players.findIndex(pp=>pp&&pp.mesh===m);}catch(_e){return -1;}})()/* [giro 642] chi devia, per la cronaca */,tocco:false,cx:0,cz:0,cy:0,uC:0,fd:1e9,r:W!==undefined?r:null,mot796,altro796};if(r){r.mot796=mot796;r.altro796=altro796;}if(W!==undefined&&W.length<400)W.push(r);m._src598=["519",P.hlSitKey];m._d3834=P.hlSitKey;/* [giro 3834] */return m;
     }catch(_e628){}return null;};
     /* [giro 675 PO-871] il piede si sceglie in TRE dimensioni contro un pallone a terra (quota 0,25): misurato (deviazione-628, 5 corse, 40 tocchi)
        tutti i tocchi oltre 0,55 u avevano il piede scelto ALZATO dalla scivolata (quota 0,89-1,25 u) e vicino in pianta al punto (0,08-0,14 u),
