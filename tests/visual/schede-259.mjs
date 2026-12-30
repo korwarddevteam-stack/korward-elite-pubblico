@@ -20,7 +20,10 @@ const fail = [];
 const OUT = path.join(ROOT, 'tests', 'visual', 'out', 'schede-259'); fs.mkdirSync(OUT, { recursive: true });
 const s14 = fs.readFileSync(path.join(ROOT, 'src', '14-motore-possesso.jsx'), 'utf8');
 const code = s14.slice(s14.indexOf('/* CMAV-SRC-HEADER-END */') + '/* CMAV-SRC-HEADER-END */'.length);
-const carica = (W) => Function('decideExecution', 'window', code + '\nreturn {crea:creaMotorePossesso,INT226,INT259:(typeof INT259!=="undefined"?INT259:null)};')(undefined, W);
+/* [giro 1325] i testi del motore usano al2797 (src/01): il pezzo estratto la porta con se' */
+const s01 = fs.readFileSync(path.join(ROOT, 'src', '01-bootstrap-tema-avatar.jsx'), 'utf8');
+const _i = s01.indexOf('function al2797('); const al2797Src = _i >= 0 ? s01.slice(_i, s01.indexOf('\n', _i)) : 'function al2797(n){return "al "+n;}';
+const carica = (W) => Function('decideExecution', 'window', al2797Src + '\n' + code + '\nreturn {crea:creaMotorePossesso,INT226,INT259:(typeof INT259!=="undefined"?INT259:null)};')(undefined, W);
 const CENS = !!process.env.CPM_CENSIMENTO;
 const haINT259 = !!carica({}).INT259;
 

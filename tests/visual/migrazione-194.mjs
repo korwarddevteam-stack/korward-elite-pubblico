@@ -28,6 +28,8 @@ async function carica(save, noMig = RED) {
   await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 60000 }); await sleep(1200);
   try { await page.getByText('Continua', { exact: false }).first().click({ timeout: 5000 }); } catch (e) {}
   await page.waitForFunction(() => !!window.__CPM_CAREER, null, { timeout: 20000 }).catch(() => {}); await sleep(1500);
+  /* [giro 3740] il recupero delle giornate va a pezzi (giri 1418 e 3621): su una macchina carica un braccio si leggeva a meta' e la lega risultava «toccata». Si aspetta il suo segnale di fine, poi il salvataggio */
+  await page.waitForFunction(() => !window.__CPM_REC1418, null, { timeout: 90000 }); await sleep(1500);
   const r = await page.evaluate(() => { let raw = null; try { raw = JSON.parse(localStorage.getItem('cpm-v3')); } catch (e) {} return { raw, w: window.__CPM_MIG194 || null }; });
   await ctx.close(); return r;
 }
