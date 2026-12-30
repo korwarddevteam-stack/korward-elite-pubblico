@@ -1323,6 +1323,7 @@
     "calendario-nazionale": "node calendario-nazionale-test.mjs",
     "career-nat-sim": "node career-nat-sim-test.mjs",
     "nazionale-155": "node nazionale-155.mjs",
+    "possesso-inizio": "node possesso-inizio.mjs && CPM_ROSSO=__CPM_NO_GPOSS node possesso-inizio.mjs",
     "cross-origine": "node cross-origine-test.mjs",
     "disappunto": "node disappunto-test.mjs",
     "esultanza-braccia": "node esultanza-braccia-test.mjs",
