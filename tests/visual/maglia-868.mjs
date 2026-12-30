@@ -35,7 +35,7 @@ const save = JSON.parse(fs.readFileSync(new URL('./fixtures/save-c177-s5w20.json
 
 async function scena(b, port, rosso, opz = {}) {
   const R = { ko: [], num: {} }; const no = m => R.ko.push(m);
-  const prepara = p => p.addInitScript(([r, c, n, v]) => { window.__CPM_GLB = true; window.__CPM_REC = true; window.__CPM_SI868 = 1; window.__CPM_FORZA868 = 1; window.__CPM_CER_HOLD = 1; if (r) window.__CPM_NO_G868 = 1; if (v) window.__CPM_NO_SCAMBIO_VERO = 1; if (c) window.__CPM_CAMPIONE874 = 1; if (n) window.__CPM_NO_G874 = 1; localStorage.setItem('cpm-match-speed', '2'); }, [rosso ? 1 : 0, opz.campione ? 1 : 0, opz.no874 ? 1 : 0, opz.vecchio ? 1 : 0]);
+  const prepara = p => p.addInitScript(([r, c, n, v]) => { window.__CPM_GLB = true; window.__CPM_REC = true; window.__CPM_SI868 = 1; window.__CPM_FORZA868 = 1; window.__CPM_NO_G3940 = 1;/* [giro 3940] gesti e tempi del giro 868; la scena di oggi la giudica scambio-3940 */ window.__CPM_CER_HOLD = 1; if (r) window.__CPM_NO_G868 = 1; if (v) window.__CPM_NO_SCAMBIO_VERO = 1; if (c) window.__CPM_CAMPIONE874 = 1; if (n) window.__CPM_NO_G874 = 1; localStorage.setItem('cpm-match-speed', '2'); }, [rosso ? 1 : 0, opz.campione ? 1 : 0, opz.no874 ? 1 : 0, opz.vecchio ? 1 : 0]);
   const tag = opz.tag ? '-' + opz.tag : '';
   const { page } = await apriPartita780(b, port, { skipLoadAll: true, name: 'Maglia868' }, { viewport: VP, prepara });
   try {
