@@ -1,0 +1,27 @@
+# Giro 3814 · PO-4041 — il rientro dal prestito raccontato
+
+Richiesta di Antonio (30/12 03:11): «Manca filo logico tra una stagione ed un'altra, sono tornato alla vecchia squadra perché è finito il prestito, ho vinto il campionato e coppa con la precedente ma nulla mi ritrovo all'Atletico senza spiegazione. Vorrei andare via». Poi: «Le stagioni vanno sfumate, come un deejay che mixa canzoni», «Diamo anima a questo gioco».
+
+## Misura prima
+Il rientro si vedeva in due posti: un avviso di 3 secondi e una riga di diario a settimana 38. Il presidente del club madre al colloquio non nominava il prestito (il ricordo del giro 3095 usciva solo se l'anno prima c'era stato un colloquio con lui). Titoli vinti col club del prestito mai più nominati. Per andarsene: Agente → Mercato → «Richiedi cessione», senza la scelta del club del prestito.
+
+## Cosa cambia (src/03 `fatti3814`/`rientro3814`/`sfuma3814`/`estate3814`, src/18, src/17)
+- **Settimane 34-38 in prestito:** il direttore del club del prestito dice come finirà (secco: «ti terremmo, ma il club madre ti rivuole»; opzione: presenze vere su 8; obbligo: presenze vere sulla soglia). Una volta, nel diario.
+- **Cambio di stagione:** `p.rientro3814 = {s, da, casa, tit, pres, tipo, w}` coi trofei veri della stagione col club del prestito.
+- **Estate:** una riga in «La tua estate»: «Il FC Hispalense ti ha salutato dopo il campionato e la Coppa Nazionale. A luglio ti aspetta l'AT Manzanares.»
+- **Colloquio col presidente:** apre con «Bentornato. Al … hai vinto …: me l'hanno raccontato. Adesso però sei di nuovo nostro. Che intenzioni hai?». Terza risposta «Voglio andare via»: richiesta di cessione verso il club del prestito (pref forza), rapporto −3, fiducia −5; la domanda dopo diventa «Finché la maglia è questa, però: …». Il club madre accetta più spesso (+0,35 in `richiesta1008`).
+- **Agente → Mercato → Richiedi cessione:** scelta in più «Torna al …» nella stagione del rientro.
+- **Giornate 2-4:** il compagno più legato della rosa vera ricorda il titolo (o le presenze), una volta.
+
+Nessuna schermata nuova. Campi facoltativi, nessun cambio di SAVE_VERSION.
+
+## Controlli
+- `npm run rientro-3814` (nuovo, verde + rosso `CPM_NO_G3814=1`: 12 guasti nel rosso).
+- `presidente-3087` verde+rosso, `test:logic` verde, `save-compat` 15/15, `career-critical` verde.
+- Non girati: gate completo, partita-vera, mappa intera (non toccano partita/3D).
+
+## Foto
+`/mnt/project-files/giri/3814/dopo-colloquio-0..3.png`
+
+## Restano (blocchi successivi, richiesta «Copri tutti gli scenari possibili»)
+Censimento degli altri passaggi di stagione: riscatto, trasferimento accettato mesi prima, svincolo, rinnovo rifiutato, Primavera→prima squadra/prestito, promozione/retrocessione, mister nuovo, infortunio d'estate, torneo in mezzo, fascia, ritiro; controllo automatico che fallisca se un cambio di club, ruolo o categoria resta senza spiegazione.
