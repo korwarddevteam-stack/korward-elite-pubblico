@@ -62,6 +62,8 @@ for (const [W, H] of DIM) for (const [noi, loro, casa] of CASI) {
   await page.getByText('GIOCA LA PARTITA', { exact: false }).first().click({ timeout: 8000 });
   await page.waitForFunction(() => window.__CPM_PHASE() === 'formations' && !!document.querySelector('[data-vero3838]'), null, { timeout: 20000 });
   await sleep(2500);
+  if (process.env.FOTO) { fs.mkdirSync(process.env.FOTO, { recursive: true }); const nm = `${process.env.FOTO}/${mob ? 'telefono' : 'pc'}-${W}-${noi}-${casa ? 'casa' : 'trasferta'}`; /* FOTO=dir: schermata ferma in cima e a fine pagina */
+    for (const pos of ['cima', 'fine']) { await page.evaluate(p => { let sc = document.querySelector('[data-tasti3838]'); while (sc && !(sc.scrollHeight > sc.clientHeight + 2 && /auto|scroll/.test(getComputedStyle(sc).overflowY))) sc = sc.parentElement; sc = sc || document.scrollingElement; sc.scrollTop = p === 'cima' ? 0 : sc.scrollHeight; }, pos); await sleep(700); fs.writeFileSync(`${nm}-${pos}.png`, await page.screenshot()); } }
   const extra = await controlli(page, casa, mob);
   const viste = [await leggi(page)];
   if (mob) { await page.locator('[role="tab"]').nth(1).click(); await sleep(1500); viste.push(await leggi(page)); }
