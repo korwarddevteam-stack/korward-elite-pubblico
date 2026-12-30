@@ -17,3 +17,13 @@ Antonio, 29/12: «ora spingi sul gioco!».
 **Guardiano.** `npm run mani-3789`: stesso corpo, cinque pose per parte alternate, 1440 cifre su 1440 uguali (nessuna tolleranza) e tempo <= 0,8 volte. Rosso `CPM_ROSSO=1`: cade solo il tempo.
 
 Sonda: `/mnt/project-files/misure/giro3789/_q89.mjs` (va copiata in `tests/visual`, vuole `node tools/build-dist.mjs --web`).
+
+## Controlli (sopra la 814)
+- `mani-svelte-3454` confrontava anche i dati che chi chiede solo il punto piu' basso adesso non riceve: li' si confrontano numero di punti e minimo. Verde: 358 misure, 0 diverse, 557 -> 135 ms.
+- Rossi che c'erano gia' sulla 813 senza questo giro (rifatti su un albero della 813): `mano-coscia-3314` (nello spogliatoio polpastrelli fino a 17-19 mm sopra la coscia), `discesa-mani-3488` (numeri identici), `riposo-2287` (una testa scatta di 9,6 gradi).
+- `riposo-2287` sulla 814 da' anche mani a 7,9-16,7 cm dal femore; sulla 813 erano 12,0-12,9. Con `__CPM_NO_G3789` acceso i numeri della 814 restano gli stessi: il cambio e' arrivato con la 814, non da qui. Causa non cercata.
+
+# Giro 3790 · PO-4017 · memoria-2483 non scambia per un avanzo una scena preparata
+
+Una scena preparata dietro la Home (giro 3441) e' viva apposta, ma il guardiano la contava come scena finita rimasta in memoria. Provato: dalla Home si prepara la parata -> 1 scena viva, nel registro `_PR3441`; si butta -> 0. Ora quelle scene si leggono dal registro, si contano a parte e si stampano per nome. Verde su due corse intere (scene di troppo 0; 189 e 191 MB dopo la seconda partita). Rosso `CPM_ROSSO=3463`: la scena di troppo resta 1 con nessuna preparata, quindi cade ancora. In una terza corsa, da tre partite, il robot si e' fermato sulla Home alla settimana 10: non so se sia il robot o il gioco, nelle altre non e' successo. Il gioco non e' stato toccato.
+Sonda: `/mnt/project-files/misure/giro3789/_pro.mjs`.
