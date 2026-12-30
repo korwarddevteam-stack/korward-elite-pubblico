@@ -3423,7 +3423,7 @@ function _atlante470(geo){const S=TESTE470.S,P=geo.attributes.position,N=geo.att
    cambiarlo farebbe ricuocere i volti a tutti. ⚠️ Chi cambia _atlante470, _liscio2186 o _tondo2186 cambia anche la gemella qui sotto: il guardiano testa-tratti-3446 le confronta
    bit per bit. Rosso __CPM_NO_G3446. */
 function _g3446(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G3446);}catch(_e){return true;}}
-function _aFette3446(g){return new Promise((ok,ko)=>{let pz=0,mx=0;const giro=()=>{const t0=_ora502(),F=(typeof _veloAttivo1029==='function'&&_veloAttivo1029())?40:10;let r;try{do{r=g.next();}while(!r.done&&_ora502()-t0<F);}catch(e){ko(e);return;}pz++;mx=Math.max(mx,_ora502()-t0);
+function _aFette3446(g){return new Promise((ok,ko)=>{let pz=0,mx=0;const giro=()=>{try{const t1=window.__CPM_INONDA3839;if(t1&&!window.__CPM_NO_G3839&&Date.now()-t1<20000){setTimeout(giro,150);return;}}catch(_e){}/* [giro 3838b] la regia delle formazioni e' in onda: si riprende dopo (tetto 20 s) */const t0=_ora502(),F=(typeof _veloAttivo1029==='function'&&_veloAttivo1029())?40:10;let r;try{do{r=g.next();}while(!r.done&&_ora502()-t0<F);}catch(e){ko(e);return;}pz++;mx=Math.max(mx,_ora502()-t0);
   if(!r.done){_dopo496(giro);return;}try{(window.__CPM_W3446=window.__CPM_W3446||[]).push([pz,Math.round(mx)]);}catch(_e){}ok(r.value);};_dopo496(giro);});}
 function* _atlante3446g(geo){const S=TESTE470.S,P=geo.attributes.position,N=geo.attributes.normal,U=geo.attributes.uv,Cc=geo.attributes.color,I=geo.index.array;
   const A={pos:new Float32Array(S*S*3),nor:new Float32Array(S*S*3),sc:new Float32Array(S*S),or:new Float32Array(S*S),cop:new Uint8Array(S*S),lista:null},U1=geo.attributes.uvPrima||null;if(U1)A.uv1=new Float32Array(S*S*2);
