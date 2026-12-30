@@ -7585,6 +7585,7 @@ function _nessunoInArrivo1073(){try{if(_AR1073.sempre||(typeof window!=='undefin
    corpi, stesso ordine, stessa scena finita. Intanto la scena resta sotto il velo dei volti (giro 1029): _TIENI1521 lo tiene su come un
    volto in arrivo, cosi' non si vede la scena a meta' (tetto del velo invariato, 10 s). Rosso __CPM_NO_G1521 = tutti i corpi in un colpo. */
 let _TIENI1521=0;
+function _g3918(){return !(typeof window!=='undefined'&&window.__CPM_NO_G3918);}/* [giro 3918] la squadra sul pullman della parata vestita a pezzi */
 function _g1521(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G1521);}catch(_e){return true;}}
 /* [giro 3017] pausa: finche' e' vera i pezzi aspettano (al massimo 4 s). Nella parata prima si vestono i volti di chi sta sul tetto, poi arriva la folla: misurato col
    processore quattro volte piu' lento, al tetto del velo 17 giocatori su 18 avevano ancora la faccia provvisoria pur coi volti gia' sul disco */
@@ -9390,6 +9391,8 @@ function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false,coachN
           const kitMi={shirt:'#232a35',shorts:'#171b22',socks:'#12141a',shoes:'#0b0b0d',pattern:'solid'},kitCasa={shirt:homeHex,shorts:awayHex,socks:homeHex,shoes:'#141418',pattern:(club&&club.kitPattern)||'solid',c2:awayHex,stemma:club};
           return _pezzi1521((function*(){const d=corpoCG23(pkg,{shirt:kitMi.shirt,shorts:kitMi.shorts,socks:kitMi.socks,altezza:(_mm&&_mm.h)||1.78});yield 1;if(d){K._sotto3577(d,kitMi);yield 1;yield* K._vesti573g(d,'tuta',kitCasa);}})(),()=>alive,'parata-mister').then(()=>A);}catch(_e){return A;}};
       Promise.all([_pr233,(!(typeof window!=='undefined'&&window.__CPM_NO_G192D))?loadGLB('./assets/cgtrader-clip-po.glb').catch(()=>null):Promise.resolve(null),_g705?loadGLB('./assets/cgtrader-clip-rohr.glb').catch(()=>null):Promise.resolve(null),(_g1163()&&typeof urlLod233==='function')?loadGLB(urlLod233('lod2')).catch(()=>null):Promise.resolve(null),(!(typeof window!=='undefined'&&window.__CPM_NO_G2155)&&typeof voltiPronti225==='function')?voltiPronti225(4000):null/* [giro 2155 · PO-2382] LE FIGURINE PRIMA DEI CORPI, come in ogni altra scena: era l'unica a non aspettarle, e a cache fredda figurina240 non trovava nessuno: pelle quasi bianca, tutti con la stessa testa. Rosso window.__CPM_NO_G2155. */]).then(_prima1521).then(([pkg,po192,rohr705,pkg63])=>{if(!alive)return;
+        /* [giro 3918] LA SQUADRA SUL TETTO SI VESTE A PEZZI: i sedici corpi si vestivano tutti nello stesso compito (vedi RAPPORTO-giro3918). Restano nascosti finche' non ci sono tutti, il velo aspetta (_TIENI1521). Rosso __CPM_NO_G3918. */
+        const G3918=_g3918()&&_g1521();let err3918=null;const squadra3918=[];const tetto3918=function*(){try{if(!alive)return;
         const _A=n=>pkg&&(pkg.animations||[]).find(c=>c&&c.name===n);const clip0=_A('throwin'),idle0=_A('idle');
         if(!pkg||!clip0||!idle0){placeMen(mkFallback);return;}
         /* la POSA: gambe e busto dall'idle (in piedi, fermi), BRACCIA dal throwin (sopra la testa). Le due clip sono filtrate per
@@ -9408,11 +9411,11 @@ function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false,coachN
           const _re208=(typeof window!=='undefined'&&window.__CPM_NO_G208)?/^Hyper(Shirt|Shorts|Socks)$/:/^HyperShirt$/;/* [giro 208 PO-469 — rosso __CPM_NO_G208] decisione PO 15/11: la correzione del colore vale SOLO per la maglia; pantaloncini e calzettoni tornano come prima del giro 204 (misurato pullman-204: pantaloncini bianchi luminosita' 0,890 col 204 contro 0,984 prima) */
           for(const c of L){if(!c||!_re208.test(c.name||'')||!c.color||c._k204)continue;c._k204=1;if(_g1615()&&/^HyperShirt$/.test(c.name||''))_maglia1615(c.color,_LUCE1615,c);else c.color.convertSRGBToLinear().multiplyScalar(_KIT204);if(c.emissive)c.emissive.convertSRGBToLinear().multiplyScalar(_KIT204);if('metalness' in c)c.metalness=0;c.needsUpdate=true;}});}catch(_e){}};
         const K2451=(_g2451()&&_g1615()&&!(typeof window!=='undefined'&&(window.__CPM_NO_G204||window.__CPM_NO_G208))&&typeof kitCG489==='function'&&typeof buildKit==='function')?kitCG489(new Map()):null,kit2451=K2451?kitParata2451(club,homeHex,awayHex,_LUCE1615):null;
-        let gk2452=null;/* [giro 2452] */const _veste2451=(av,i)=>{const q=i>0&&rosa&&rosa[i-1];let n=i===0?(heroNum||10):i+1;if(i>0&&n===(heroNum||10))n=NM+20;if(q&&q.num!=null)n=q.num;if(q&&q.gk&&!gk2452)gk2452=kitParata2451(club,_coloreGk2452(homeHex),awayHex,_LUCE1615,true);K2451._applyHyperKit(av,q&&q.gk?gk2452:kit2451,null,n,undefined,_nm3610(i===0?nome:q&&q.n));
+        let gk2452=null;/* [giro 2452] */const _veste2451=function*(av,i){const q=i>0&&rosa&&rosa[i-1];let n=i===0?(heroNum||10):i+1;if(i>0&&n===(heroNum||10))n=NM+20;if(q&&q.num!=null)n=q.num;if(q&&q.gk&&!gk2452)gk2452=kitParata2451(club,_coloreGk2452(homeHex),awayHex,_LUCE1615,true);{const A=[av,q&&q.gk?gk2452:kit2451,null,n,undefined,_nm3610(i===0?nome:q&&q.n)];if(G3918)yield* K2451._applyHyperKitG(...A);/* cede anche dentro la divisa: la prima dipinge calze e maglia per tutti */else K2451._applyHyperKit(...A);}
           av.traverse(m=>{if(!m.isMesh||!m.material)return;for(const c of (Array.isArray(m.material)?m.material:[m.material])){if(!c||c._k204||!/^HyperShirt$/.test(c.name||''))continue;c._k204=1;_opaca1615(c);if('metalness' in c)c.metalness=0;c.needsUpdate=true;}});};
         const _ce431=corpoEroe431(avatarId),_alt431=i=>(i===0&&!(typeof window!=='undefined'&&window.__CPM_NO_G431))?_ce431.height:1.78+R(i*31)*0.12;/* [giro 431 PO-685] l'eroe (davanti) con la statura della figurina */
-        const _G63=_g1163()&&_g705,_NC63=_G63?1+POSTI1163.length:NM;for(let i=0;i<_NC63;i++){const _P63=(_G63&&i>0)?POSTI1163[i-1]:null;/* [giro 1163] le quattro file dietro meta tetto (lontane dalle camere) col corpo leggero: misurato, il costo dei compagni in piu' e' il disegno (nascosti 5,3 -> 7,0 fps sul banco), non lo scheletro */
-          const av=corpoCG23((_P63&&_P63[1]<0&&pkg63)?pkg63:pkg,{shirt:homeHex,shorts:awayHex,socks:homeHex,altezza:_alt431(i)});if(!av)continue;if(kit2451)_veste2451(av,i);else _kit204(av);try{av.traverse(m=>{const b=m.material;if(m.isMesh&&b&&!Array.isArray(b)&&b.name==='HyperShirt'&&!b._st2451&&(b._st2451=1))_stemma1838(b,club,0.5);});}catch(_e1838){}
+        let eroe3918=null;const _schiera3918=()=>{for(const m of squadra3918){m.visible=true;men.push(m);}squadra3918.length=0;if(eroe3918)eroe23=eroe3918;};const _G63=_g1163()&&_g705,_NC63=_G63?1+POSTI1163.length:NM;for(let i=0;i<_NC63;i++){if(G3918&&i){yield 1;if(!alive)return;}const _P63=(_G63&&i>0)?POSTI1163[i-1]:null;/* [giro 1163] le quattro file dietro meta tetto (lontane dalle camere) col corpo leggero: misurato, il costo dei compagni in piu' e' il disegno (nascosti 5,3 -> 7,0 fps sul banco), non lo scheletro */
+          const av=corpoCG23((_P63&&_P63[1]<0&&pkg63)?pkg63:pkg,{shirt:homeHex,shorts:awayHex,socks:homeHex,altezza:_alt431(i)});if(!av)continue;if(kit2451)yield* _veste2451(av,i);else _kit204(av);try{av.traverse(m=>{const b=m.material;if(m.isMesh&&b&&!Array.isArray(b)&&b.name==='HyperShirt'&&!b._st2451&&(b._st2451=1))_stemma1838(b,club,0.5);});}catch(_e1838){}
           /* [giro 240 PO-500] pelle e capelli dalla figurina: l'eroe la sua; i compagni sul tetto hanno le chiavi della parata disegnata (ParataScena2D: «parata-<club>-<i>») */
           /* [giro 2664 · PO-2891] sul pullman la chiave dell'eroe era «eroe-<avatar>», che non ha una figurina: restava la testa generica del corpo 3D, uguale per tutti. In partita, nello spogliatoio e
              in tutte le altre scene la chiave e' il suo nome: ora anche qui. Senza nome (banco di prova) resta la chiave di prima. Rosso __CPM_NO_G2664. */
@@ -9425,12 +9428,12 @@ function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false,coachN
               if(hd&&hs.length===2){let best=-1e9;const va=new THREE.Vector3(),vb=new THREE.Vector3();
                 for(let k=0;k<=40;k++){const tt=clip.duration*k/40;act.time=tt;mx.update(0);av.updateMatrixWorld(true);hd.getWorldPosition(va);let m=1e9;for(const h of hs){h.getWorldPosition(vb);m=Math.min(m,vb.y-va.y);}if(m>best){best=m;apice=tt;}}
                 try{if(window.__CPM_PARATA)window.__CPM_PARATA.apice23=+(apice/clip.duration).toFixed(3);}catch(_e){}}}catch(_e){}}
-          av._cg23={mx,act,d:clip.duration,ph:R(i*11)*6.28,sp:1.6+R(i*5)*1.2,eroe};men.push(av);if(eroe)eroe23=av;
+          av._cg23={mx,act,d:clip.duration,ph:R(i*11)*6.28,sp:1.6+R(i*5)*1.2,eroe};squadra3918.push(av);if(G3918)av.visible=false;if(eroe)eroe3918=av;
           if(!eroe&&rohr705){try{const _F838=_g838?FESTA838:FESTA705,nm=_F838[(i-1+(((club&&club.id)||'x').length))%_F838.length],rc=(rohr705.animations||[]).find(c=>c&&c.name===nm);
             if(rc){act.stop();ia.stop();const ra=mx.clipAction(rc);ra.play();ra.time=R(i*17)*rc.duration;ra.timeScale=0.82+R(i*23)*0.3;mx.update(0);Object.assign(av._cg23,{act:ra,d:rc.duration,loop705:true,clip705:nm});}}catch(_e){}}/* [giro 705] un'esultanza vera, che scorre */
           if(eroe){av._alt192=_alt431(i);try{av.traverse(o=>{if(!o.isBone)return;if(o.name==='head')av._testa192=o;if(o.name==='upperarm_l')av._uaL=o;if(o.name==='upperarm_r')av._uaR=o;if(o.name==='lowerarm_l')av._laL=o;if(o.name==='lowerarm_r')av._laR=o;if(o.name==='hand_l')av._hdL=o;if(o.name==='hand_r')av._hdR=o;});}catch(_e){}}
           if(eroe&&po192){try{const _vc=(po192.animations||[]).find(c=>c&&c.name==='mx-victory');if(_vc){act.stop();ia.stop();const _va=mx.clipAction(_g705?new THREE.AnimationClip(_vc.name+'-705',_vc.duration,_vc.tracks.filter(t=>!/^root\./.test(t.name))):_vc);/* [giro 705] senza le tracce root.*: legate al corpo intero, lo portavano a quota 0 dentro il pullman */_va.play();_va.paused=true;_va.time=_vc.duration*0.45;mx.update(0);av._cg23.act=_va;av._cg23.d=_vc.duration;av._cg23.vit192=_vc.duration*0.45;}}catch(_e){}}}
-        if(_G63){try{/* [giro 1163] il MISTER in tuta del club, accanto all'eroe davanti, che applaude (clip rohr ferma su un tratto, come i compagni) */
+        if(G3918){yield 1;if(!alive)return;}if(_G63){try{/* [giro 1163] il MISTER in tuta del club, accanto all'eroe davanti, che applaude (clip rohr ferma su un tratto, come i compagni) */
           const _ch=String(coachName||('mister-'+((club&&club.id)||'x')));const _sf=(typeof staff553==='function')?staff553(_ch,null):null,_mm=_sf&&_sf.casaM;
           const kitMi={shirt:'#232a35',shorts:'#171b22',socks:'#12141a',shoes:'#0b0b0d',pattern:'solid'},kitCasa={shirt:homeHex,shorts:awayHex,socks:homeHex,shoes:'#141418',pattern:(club&&club.kitPattern)||'solid',c2:awayHex,stemma:club};
           const av=corpoCG23(pkg,{shirt:kitMi.shirt,shorts:kitMi.shorts,socks:kitMi.socks,altezza:(_mm&&_mm.h)||1.78});
@@ -9443,9 +9446,10 @@ function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false,coachN
             const rc=rohr705&&(rohr705.animations||[]).find(c=>c&&c.name==='rohr-standing-clapping');
             if(rc){a=mx.clipAction(rc);a.play();a.time=rc.duration*0.3;a.timeScale=0.85;mx.update(0);av._cg23={mx,act:a,d:rc.duration,ph:0,sp:1,eroe:false,loop705:true,clip705:'rohr-standing-clapping',mister:true};}
             else{const ia=mx.clipAction(idle);ia.play();ia.paused=true;mx.update(0);av._cg23={mx,act:ia,d:idle.duration,ph:0,sp:0,eroe:false,mister:true,fermo:true};}
-            av.userData.mister1163=true;men.push(av);}}catch(_e){}
-          for(const m of men){try{if(m._cg23&&m._cg23.mx)m._cg23.mx.update(0);_suola1163(m,bus);}catch(_e){}}
+            av.userData.mister1163=true;squadra3918.push(av);if(G3918)av.visible=false;}}catch(_e){}
+          _schiera3918();for(const m of men){try{if(m._cg23&&m._cg23.mx)m._cg23.mx.update(0);_suola1163(m,bus);}catch(_e){}}
           try{if(window.__CPM_PARATA)window.__CPM_PARATA.g1163={rosa:men.filter(m=>!m.userData.mister1163).length,mister:men.some(m=>m.userData.mister1163),suole:men.map(m=>m._s1163?+(m._s1163.suola0).toFixed(3):null)};}catch(_e){}}
+        _schiera3918();/* senza la rosa del 1163 */
         const autista3017=function*(){if(_g2450()&&_g705&&alive&&!autista2450)autista2450=yield* _autista2450g({T:THREE,parent:bus,pos:[1.35,2.24,6.45],k:1.35,pkg,club,scena:'parata',sole:9,ruolo:'tetto-sx',lontano:poi3017});},poi3017=_g3017()&&_g1521()&&_g705&&!!rohr705&&typeof urlLod233==='function';if(!poi3017)_drena720(autista3017());/* [giro 3017] l'autista, dietro al vetro, si veste dopo la squadra e prima della folla: la sua giacca costava quattro secondi prima dei volti della squadra (processore x4) */
         men.forEach(m=>{if(m._cg23)m._cg23.apice=(m._cg23.vit192!=null)?m._cg23.vit192:apice;});
         if(eroe23){try{const hs=[];eroe23.traverse(o=>{if(o.isBone&&/^hand_[lr]$/.test(o.name))hs.push(o);});eroe23._mani23=hs;}catch(_e){}
@@ -9485,6 +9489,9 @@ function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false,coachN
 });}
         else{try{if(window.__CPM_PARATA&&window.__CPM_PARATA.g705)window.__CPM_PARATA.g705.pronta=true;}catch(_e){}}
         try{if(window.__CPM_PARATA){window.__CPM_PARATA.glb=true;window.__CPM_PARATA.cg23=men.length;if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST){window.__CPM_PARATA.men23=men.filter(m=>!(m.userData&&m.userData.mister1163));window.__CPM_PARATA.tutti1163=men;}}}catch(_e){}/* [giro 204] men23: i corpi del tetto, solo collaudo (la sonda pullman-204 misura il colore delle maglie) */
+        }catch(e){err3918=e||new Error('3918');throw err3918;}};
+        if(!G3918){_drena720(tetto3918());return;}
+        veste3918=true;return _pezzi1521(tetto3918(),()=>alive,'parata-squadra',null,100).then(()=>{veste3918=false;if(err3918)throw err3918;});
       }).catch(()=>{placeMen(mkFallback);});
     } else if(!senzaCorpi&&window.__CPM_GLB!==false&&typeof loadGLB==="function"&&THREE.SkeletonUtils&&THREE.SkeletonUtils.clone){
       Promise.all([loadGLB('./assets/korward-regular-player.glb'),loadGLB('./assets/korward-regular-anims/regular-anim-idle.glb').catch(()=>null)]).then(([glb,idle])=>{
@@ -9560,10 +9567,10 @@ function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false,coachN
          l'eroe non superava 0,116 dell'altezza del quadro e su due era un omino fra gli altri; qui sta a ~0,3, il piu' grande del tetto, viso e trofeo leggibili */
     ];
     const SHOT_T=7.5,BLEND=1.6;const W1755=_g1755()&&_g705&&window.__CPM_PAR1755&&window.__CPM_PAR1755.copie2828?window.__CPM_PAR1755:null;const _v23a=new THREE.Vector3(),_v23b=new THREE.Vector3();/* vettori riusati: zero allocazioni per fotogramma */
-    let raf=0,alive=true,t0=performance.now(),tPrev=t0;
+    let veste3918=false;let raf=0,alive=true,t0=performance.now(),tPrev=t0;
     const cpos=new THREE.Vector3(...SHOTS[0].p),caim=new THREE.Vector3(...SHOTS[0].a);
     const CR1029=new Map();let _crN=0;/* [giro 1029] capelli a 1024 di questa scena */
-    const tick=()=>{if(!alive)return;raf=requestAnimationFrame(tick);if(_ferma3441(renderer)){t0=tPrev=performance.now();return;}/* [giro 3441] dietro la schermata l'orologio resta all'inizio */
+    const tick=()=>{if(!alive)return;raf=requestAnimationFrame(tick);if(_ferma3441(renderer)){t0=tPrev=performance.now();return;}/* [giro 3441] dietro la schermata l'orologio resta all'inizio */if(veste3918){const n=performance.now();t0+=n-tPrev;tPrev=n;return;}/* [giro 3918] mentre la squadra si veste, sotto il velo, non si disegna: ogni fotogramma allungava l'attesa */
       const now=performance.now(),el2=(now-t0)/1000,dt=Math.min(0.06,(now-tPrev)/1000);tPrev=now;
       if(mixers.length)mixers.forEach(m=>m.update(dt));
       if(el2<15||(_crN++)%30===0)_capelliRidotti1029(scene,CR1029,1024);/* ogni fotogramma finche' i corpi arrivano: la copia entra PRIMA del primo disegno, cosi' la trama a 2048 non sale mai sulla scheda */
