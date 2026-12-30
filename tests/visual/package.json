@@ -1959,6 +1959,8 @@
     "avvio-1200": "node avvio-1200.mjs && ! CPM_ROSSO=1 CPM_PARTITE=2 node avvio-1200.mjs",
     "attesa-1200c": "node attesa-1200c.mjs && CPM_ROSSO=1 node attesa-1200c.mjs",
     "attesa-1200": "CPM_SCENARI=campionato-notte CPM_SCENE=1 node tpose-196.mjs && ! CPM_SCENARI=campionato-notte CPM_SCENE=1 CPM_TMAX=90000 CPM_NO1200=1 node tpose-196.mjs",
+    "scoperta-3980": "node scoperta-3980-test.mjs && CPM_ROSSO=1 node scoperta-3980-test.mjs",
+    "slavato-3979": "node slavato-3979-test.mjs",
     "tpose-196": "node tpose-196.mjs && CPM_PROVA_ROSSO=1 CPM_SCENARI=campionato-notte node tpose-196.mjs",
     "gigante-212": "node gigante-212.mjs && CPM_PROVA_ROSSO=1 CPM_SCENARI=trasferta-tel node gigante-212.mjs && CPM_ROSSO_BIMBI=1 CPM_SCENARI=cerimonie-tel node gigante-212.mjs",
     "tunnel-285": "node tunnel-285.mjs && CPM_PROVA_ROSSO=1 node tunnel-285.mjs",
