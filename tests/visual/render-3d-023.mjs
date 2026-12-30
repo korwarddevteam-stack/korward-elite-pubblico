@@ -78,7 +78,10 @@ for (let k = 0; k < 60 && (await fase()) !== 'playing'; k++) await sleep(500);
 const fasePrima = await fase();
 const ds = await page.evaluate(win => new Promise(res => {
   const ds = []; let last = performance.now(); const t0 = last;
-  const tick = now => { ds.push(now - last); last = now; (now - t0 < win) ? requestAnimationFrame(tick) : res(ds); };
+  const F = () => { try { return window.__CPM_PHASE(); } catch (_e) { return '?'; } };
+  window.__L3865 = [];
+  /* [giro 3865] almeno 100 fotogrammi (tetto 40 s): sul runner in 6 s ne passavano 32 e il p95 era il secondo peggiore, cioe' un solo singhiozzo. Il limite non cambia */
+  const tick = now => { ds.push(now - last); if (now - last > 400) window.__L3865.push(Math.round(now - last) + ' ms a ' + ((now - t0) / 1000).toFixed(1) + ' s (' + F() + ')'); last = now; (now - t0 < win || (ds.length < 100 && now - t0 < 40000)) ? requestAnimationFrame(tick) : res(ds); };
   requestAnimationFrame(tick);
 }), FPS_MS);
 const s = ds.filter(d => d > 0).sort((a, b) => a - b); const n = s.length;
@@ -101,7 +104,8 @@ const mem = { heapMB: heaps, crescitaMB: crescita, pendenzaMBs: crescita != null
   texture: r0 && r1 ? [r0.tex, r1.tex] : null, geometrie: r0 && r1 ? [r0.geo, r1.geo] : null, chiamate: r1 ? r1.calls : null, triangoli: r1 ? r1.tri : null };
 
 console.log(`caricamento → home ${tHome} ms · corpi pronti ${tCorpi} ms dopo «Inizia il provino» (${corpi ? corpi.motivo : '?'}, corpi ${corpi && corpi.corpi != null ? corpi.corpi : '?'})`);
-console.log(`fps (${fps.fase}, ${FPS_MS} ms, ${fps.n} fotogrammi) → media ${fps.media} · p95 ${fps.p95ms} ms · 1% peggiore ${fps.basso1} fps`);
+{ const L = await page.evaluate(() => window.__L3865 || []); if (L.length) console.log('fotogrammi oltre 400 ms: ' + L.join(' · ')); }
+console.log(`fps (${fps.fase}, almeno ${FPS_MS} ms, ${fps.n} fotogrammi) → media ${fps.media} · p95 ${fps.p95ms} ms · 1% peggiore ${fps.basso1} fps`);
 console.log(`memoria → heap ${mem.heapMB.join(' → ')} MB · crescita ${mem.crescitaMB} MB in ${MEM_MS / 1000} s (${mem.pendenzaMBs} MB/s) · texture ${mem.texture} · geometrie ${mem.geometrie} · draw call ${mem.chiamate} · triangoli ${mem.triangoli}`);
 console.log(`three → REVISION ${three} · errori di pagina ${errori}`);
 
