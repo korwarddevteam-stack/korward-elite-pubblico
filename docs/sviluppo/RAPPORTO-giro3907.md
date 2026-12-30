@@ -14,3 +14,5 @@ Antonio 30/12: «Spettatori non conformi» (foto: arrivo a Manchester, mezzi bus
 **Misure sul banco** (412, 69.789 spettatori scritti): 22.322 tifosi, riempimento 0,936 contro 0,94 richiesto. Disegno 253 ms (prima, dipinti, 141); senza istanze 213. A 360: 205 contro 117. Il banco non ha scheda grafica: **telefono vero non misurato**.
 
 **Guardiano** `npm run tifosi-3907` (folla 3D · istanze non disegnate · lettura rotta · niente si disegna · rosso). Adattati: `presentazione-225` (braccio «ripiego»: dipinti solo col rosso) e il rosso di `presentazione-1313`.
+
+**Controlli sul banco.** Verdi: tifosi-3907, presentazione-1313 (verde e rosso), presentazione-225 (verde, ripiego), presentazione-1758, presentazione-3773, serata-314, folla-499, folla-1312, folla-1670, tifosi-giusti-2704, tifosi-1904, mappa-unica. Rossi sugli stessi punti già rossi prima: presentazione-2559 A (numero di spettatori), arrivo-2560 A (prestito 47). Non girati: partita-vera e la mappa intera.
