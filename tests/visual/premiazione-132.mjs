@@ -44,6 +44,9 @@ async function braccio(rosso, corpo, KINDS, rossoCap) {
     let w = null;
     for (const f of [0.55, 0.75]) {/* si tiene il tempo a meta' alzata e si lascia assestare la clip (avanza di aDt*1,4 a fotogramma) */
       await page.evaluate(t => { window.__CPM_CERT_SET = t; }, t0 + sc.beatsD[i] * f); await sleep(2500);
+      /* [giro 3944] a computer carico 2,5 s d'orologio non bastano (misurato: mani a -0,01 a meta' salita, da solo sempre 0,37): si aspettano 12 fotogrammi di scena in fila con le mani ferme, al piu' 25 s */
+      await page.evaluate(() => { window.__CPM_G132 = { fr: [] }; });
+      await page.waitForFunction(() => { const F = (window.__CPM_G132 || { fr: [] }).fr.filter(x => x.beat === 'lift' && x.eroe && x.eroe.maniSuTesta != null).slice(-12).map(x => x.eroe.maniSuTesta); return F.length >= 12 && Math.max(...F) - Math.min(...F) < 0.01; }, null, { timeout: 25000, polling: 200 }).catch(() => {});
       await page.evaluate(() => { window.__CPM_G132 = { fr: [] }; }); await sleep(1500);
       const F = (await page.evaluate(() => (window.__CPM_G132 || { fr: [] }).fr)).filter(x => x.beat === 'lift' && x.eroe && x.eroe.maniSuTesta != null && x.cmp && x.cmp.length);
       if (F.length) w = F[F.length - 1];

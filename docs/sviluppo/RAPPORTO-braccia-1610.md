@@ -1923,3 +1923,12 @@ Restano aperti: conduzione-1498 (piccolo), padrone-visibile-3487 (braccio rosso 
 Non girati: gate completo, partita-vera, telefono.
 
 **Aggiunta, deviazione-628.** A passo fisso di 1/60 il controllo ha mostrato un caso vero: 0,26 s di volo, difensore a 4,3 u, al tocco piede a 0,73 u dal punto e pallone a 0,61 u (limite 0,60). Il piede ammesso scende da 1,2 a 0,9 u più la corsa: 7 tocchi su 7 fra 0,05 e 0,23 u. I bracci verde e rosso girano ora a passo fisso su tre scene; il rosso spegne anche i giri 2313 e 2318 (dal 2318 chi non devia allunga la gamba in piedi) e misura 1,88-7,96 u. Prima della correzione, a passo variabile, il rosso del banco era 0,83 u.
+
+## Giro 3944 (PO-4171): gli ultimi tre controlli rossi della partita
+
+- **spalle-146, alzata della coppa** (gioco, src/12 `_tiene1711`, rosso `__CPM_NO_G3944`). Misurato: in circa metà delle partenze il trapezio stava 0,046-0,047 della statura sopra il mento (tetto 0,045). La clavicola di chi regge la coppa in alto sale meno (0,38 → 0,12), le mani restano sui manici. Dopo: 0,040 e 0,043 nelle due posizioni in cui l'alzata si ferma, spalle/anche 2,41-2,42. Quattro prove verdi su quattro, poi il guardiano intero coi rossi. Nessuna soglia toccata.
+- **conduzione-1498** (solo controllo). A passo fisso su gi130: l'eroe si ferma a 4,9 u dal battuto, poi il battuto si rialza e torna a pressarlo fino a 2,8 u. La distanza si leggeva solo alla fine. Ora: massima dopo l'arresto ≥ 3 u (limite di prima) e alla fine ≥ 2,5 u. Verde con tre partenze.
+- **padrone-visibile-3487** (solo controllo). Verde sempre al 100%. Il rosso era coperto dalla regola 3735 (camera più larga sul pallone vinto): spenta solo nel rosso, e il rosso si ripete fino a 5 volte perché il difetto dipende da quanto la camera passa vicino (0% o 100%). Con 3765 e 3735 spenti ma 3487 acceso resta al 100%, quindi conta lei.
+- Resta: in spalle-146 un campione del gesto negli highlight a 2,256 e uno a 2,296 (minimo 2,30), visti in alcune corse e non nelle ultime cinque; non corretto.
+- Non girati: gate completo, partita-vera, telefono.
+- premiazione-132: rosso una volta accanto ad altre prove (mani lette a metà salita), quattro volte verde da solo. Ora aspetta che le mani siano ferme per 12 fotogrammi.
