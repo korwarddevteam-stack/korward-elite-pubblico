@@ -35,7 +35,7 @@ async function verde() {
   const { page, R, err } = await carriera({ rosso: ROSSO });
   await page.waitForFunction(n => window.__CPM_G3450 && Object.keys(window.__CPM_G3450.fatti).length >= n, FILE.length, { timeout: ROSSO ? 25000 : 80000, polling: 500 }).catch(() => {});
   const n = FILE.map(f => conta(R, f)), ultimo = R.map(x => /\/pronte\//.test(x)).lastIndexOf(true), dopo = FILE.slice(3).every(f => R.findIndex(x => x.endsWith(f)) > ultimo), volti = R.filter(x => /\/pronte\//.test(x)).length;
-  dice(FILE.length === 6 && n.every(x => x === 1) && GALA.every(f => !conta(R, f)), `A sulla Home i file delle scene arrivano da soli: ${n.join(' ')} richieste (attese 1 ciascuno), gala ${GALA.map(f => conta(R, f)).join(' ')} (settimana normale: 0)`);
+  dice(FILE.length === 7 && n.every(x => x === 1) && GALA.every(f => !conta(R, f)), `A sulla Home i file delle scene arrivano da soli: ${n.join(' ')} richieste (attese 1 ciascuno), gala ${GALA.map(f => conta(R, f)).join(' ')} (settimana normale: 0)`);
   const aperti = await page.evaluate(L => L.filter(f => _glbCache['./' + f]), FILE);
   if (!ROSSO) dice(volti > 0 && dopo && !aperti.length, `B prima i ${volti} volti, poi bambini e giornalista; modelli aperti in memoria ${aperti.length} (attesi 0)`);
   const prima = R.length; await ospedale(page); const bimbo = FILE.find(f => /\/bimbo\.glb$/.test(f));
