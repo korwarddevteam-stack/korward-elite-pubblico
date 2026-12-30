@@ -102,7 +102,7 @@ const _BTN_SIZE={sm:{padding:"7px 12px",minHeight:36,get fontSize(){return FS.sm
 /* [giro 2985 · PO-3212] IL SECONDO TOCCO NON SCEGLIE SULLA SCHERMATA NUOVA. Vero se il tocco e' nato prima che la schermata si vedesse, o entro
    ATTESA2985 ms: si legge l'ora del TOCCO (timeStamp), non quella in cui il gestore gira, cosi' vale anche col telefono occupato a caricare.
    Tastiera e lettori di schermo (detail 0) passano sempre. Rosso window.__CPM_NO_G2985. Guardiano tocco-doppio-2985. */
-const ATTESA2985=700;
+const ATTESA2985=typeof window!=='undefined'&&window.__CPM_NO_G3891?700:350;/* [giro 3891 · PO-4118] era 700: chi tocca «Gioca» mezzo secondo dopo averlo visto non deve toccare due volte */
 /* da quando la schermata SI VEDE: il secondo fotogramma dopo il montaggio (su un telefono lento fra montaggio e disegno passa anche mezzo secondo); prima, ogni tocco e' ancora di quella vecchia */
 const vista2985=ref=>{ref.current=Infinity;let a=requestAnimationFrame(()=>{a=requestAnimationFrame(()=>{ref.current=performance.now();});});return()=>cancelAnimationFrame(a);};
 const tocco2985=(e,nata)=>{try{if(window.__CPM_NO_G2985||nata==null)return false;const n=(e&&e.nativeEvent)||e;if(!n||!n.detail)return false;return n.timeStamp-nata<ATTESA2985;}catch(_e){return false;}};
