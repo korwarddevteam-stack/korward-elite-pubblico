@@ -2684,6 +2684,7 @@
     "guida-corta-3004": "CPM_FILO=1 node guida-2655.mjs",
     "primi-passi-3000": "node primi-passi-3000.mjs && CPM_VP=360x640 node primi-passi-3000.mjs && CPM_ROSSO=1 node primi-passi-3000.mjs",
     "guida-schermate-3781": "node guida-schermate-3781.mjs && CPM_ROSSO=1 node guida-schermate-3781.mjs",
+    "guida-avviate-3926": "CPM_SOLO=volti node guida-avviate-3926.mjs && CPM_SOLO=pc node guida-avviate-3926.mjs && CPM_SOLO=piccolo node guida-avviate-3926.mjs && CPM_SOLO=benvenuto node guida-avviate-3926.mjs && CPM_SOLO=telecronaca node guida-avviate-3926.mjs && CPM_ROSSO=1 node guida-avviate-3926.mjs",
     "casa-guida-3772": "node casa-guida-3772.mjs && CPM_ROSSO=1 node casa-guida-3772.mjs",
     "volti-crea-3758": "node volti-crea-3758.mjs && CPM_ROSSO=1 node volti-crea-3758.mjs",
     "guida-2655": "node guida-2655.mjs && CPM_FILO=1 CPM_SOLO=salta node guida-2655.mjs && node guida-2655.mjs --rosso",
