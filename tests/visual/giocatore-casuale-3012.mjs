@@ -23,7 +23,7 @@ const NCAR = +(process.env.CPM_CARRIERE || 2), STAG = +(process.env.CPM_STAGIONI
 const MAXPASSI = +(process.env.CPM_MAXPASSI || 260 * STAG);
 const OUT = new URL(process.env.CPM_OUT || './out/casuale/r.json', import.meta.url); fs.mkdirSync(new URL('./', OUT), { recursive: true });
 const BAD = /undefined|\bNaN\b|\[object Object\]/;
-const PERICOLO = /ritir|elimina|cancell|reset|ricomin|nuova carriera|esci|slot|annulla carriera|dimetti|smetto|lascio il calcio|addio al calcio|sostieni|privacy|importa|esporta|misura prestazioni|informativa|termini|problemi e idee|segnala|gioca vs|gioca contro|entra in campo|scendi in campo|^\W*gioca\b/i;
+const PERICOLO = /ritir|elimina|cancell|reset|ricomin|nuova carriera|esci|slot|annulla carriera|dimetti|smetto|lascio il calcio|addio al calcio|sostieni|privacy|menu principale|importa|esporta|misura prestazioni|informativa|termini|problemi e idee|segnala|gioca vs|gioca contro|entra in campo|scendi in campo|^\W*gioca\b/i;
 const AVANTI = /vivi la settimana|vai al prossimo|gioca|simula|avanti|continua|prossim|chiudi la stagione|inizia|entra in campo|scendi in campo/i;
 
 const srv = await startServer(); const port = srv.address().port;
@@ -60,6 +60,11 @@ async function carriera(seme, idx) {
   const apri = async () => { await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 90000 }); await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 90000 }); await sleep(1000); };
   const entra = async () => { try { await page.getByText('CONTINUA', { exact: false }).first().click({ timeout: 6000 }); } catch (e) {} await page.waitForFunction(() => !!window.__CPM_CAREER, null, { timeout: 40000 }); await sleep(800); };
   await apri();
+  /* [sesto giro] CPM_SALVATAGGI=tutti|nome1,nome2 (file fixtures/save-*.json): la carriera parte da un salvataggio vecchio invece che dal profilo */
+  const SALV = process.env.CPM_SALVATAGGI ? (process.env.CPM_SALVATAGGI === 'tutti' ? fs.readdirSync(new URL('./fixtures/', import.meta.url).pathname).filter(f => /^save-.*\.json$/.test(f)).sort() : process.env.CPM_SALVATAGGI.split(',')) : null;
+  if (SALV) { const f = SALV[(seme * 3 + idx) % SALV.length], d = JSON.parse(fs.readFileSync(new URL('./fixtures/' + f, import.meta.url).pathname, 'utf8'));
+    C.profilo = { salvataggio: f }; const val = d['cpm-v3'] != null ? (typeof d['cpm-v3'] === 'string' ? d['cpm-v3'] : JSON.stringify(d['cpm-v3'])) : JSON.stringify(d.player ? d : { phase: 'career', player: d }); await page.evaluate(v => localStorage.setItem('cpm-v3', v), val); await apri(); await entra(); }
+  else {
   /* profilo dal seme: eta' 17-33, valore 50-88, club a caso del catalogo, contratto 1-4 anni */
   const eta = 17 + Math.floor(rnd() * 17), ovr = 50 + Math.floor(rnd() * 39), dur = 1 + Math.floor(rnd() * 4), ci = rnd(), ruolo = ['Attaccante', 'Centrocampista', 'Difensore', 'Ala'][Math.floor(rnd() * 4)];
   const cl = await page.evaluate((ci) => { const L = CLUBS.filter(c => c && !c.isU18 && !/-nt$/.test(String(c.id || ''))); return L[Math.floor(ci * L.length)]; }, ci);
@@ -69,7 +74,7 @@ async function carriera(seme, idx) {
     stats: st8(ovr), form: 70, coachTrust: 60, morale: 72, fatigue: 10, bankBalance: Math.floor(rnd() * 200000), contract: { duration: dur, wage: 3000 + ovr * 90, expiresAtSeason: dur } };
   C.profilo = { eta, ovr, dur, club: cl.n, lega: cl.lg, ruolo };
   await page.evaluate(p => localStorage.setItem('cpm-v3', JSON.stringify({ phase: 'career', player: p })), player);
-  await apri(); await entra();
+  await apri(); await entra(); }
   const get = () => page.evaluate(() => { const c = window.__CPM_CAREER; return c ? c.get() : null; }).catch(() => null);
   const snap = () => page.evaluate(() => { const c = window.__CPM_CAREER; try { return c ? c.snapshot() : null; } catch (e) { return null; } }).catch(() => null);
   const ids = new Set(await page.evaluate(() => CLUBS.map(c => c.id)).catch(() => []));
@@ -115,7 +120,7 @@ async function carriera(seme, idx) {
     const d = rnd();
     if (d < 0.10) { const t = await tocca('.cpm-nav-tabs button, [role=tab]'); if (t) { C.azioni.schede++; az('scheda:' + t); await sleep(500); } }
     else if (d < 0.22) { const t = await tocca('button'); if (t) { C.azioni.tocchi++; az('tocco:' + t); await sleep(500); const t2 = await tocca('SOPRA'); if (t2) { az('scelta:' + t2); C.azioni.scelte++; await sleep(400); } await page.evaluate(() => { try { window.__CPM_CAREER.dismiss(); } catch (e) {} }).catch(() => {}); } }
-    else if (d < 0.25 && g.week > 2) { const o = await page.evaluate(() => window.__CPM_CAREER.forceOffer()).catch(() => null); if (o === true) { C.azioni.offerte++; az('offerta'); await sleep(400);
+    else if (d < 0.25 && g.week > 2 && !(await page.evaluate(() => window.__CPM_CAREER.snapshot().proStatus === 'u18').catch(() => true))) { const o = await page.evaluate(() => window.__CPM_CAREER.forceOffer()).catch(() => null); if (o === true) { C.azioni.offerte++; az('offerta'); await sleep(400);
       const pre = await snap(); const a = rnd() < 0.4 ? await page.evaluate(() => { const x = [...document.querySelectorAll('button')].find(b => b.offsetParent && /^\W*accett/i.test((b.innerText || '').trim())); if (x) { x.click(); return true; } return false; }).catch(() => false) : false;
       az(a ? 'accetto' : 'lascio'); await sleep(700); await page.evaluate(() => { try { window.__CPM_CAREER.dismiss(); } catch (e) {} }).catch(() => {});
       if (a) { C.azioni.accettate++; const post = await snap(); if (pre && post) { if (post.club && pre.club && post.club.id === pre.club.id) await viol('trasferimento', `accettato ma club uguale (${pre.club.n})`, true);

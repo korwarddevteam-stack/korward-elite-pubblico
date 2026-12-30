@@ -10402,6 +10402,7 @@ const getThisWeekMatchday=()=>{
      confronto → verifica. Rosso __CPM_NO_G1130. */
   const _cerchio1130=_proc984&&!(typeof window!=='undefined'&&window.__CPM_NO_G1130);
   const _filaProc984=_g984?!!(careerMomentModal||misterDiscorsoModal||interviewModal||interviewFeedback||showMatchPrompt||negoModal||titleCeleb||jerseyPickModal||transferOffer||refuseEvent||(openingWiz&&(player.week||1)===1))&&!(typeof window!=='undefined'&&window.__CPM_NO_CODA23):_fila23;
+  if(_CPM_TEST&&typeof window!=='undefined')window.__CPM_MAGLIA3966=()=>setJerseyPickModal(true);/* [giro 3966] solo banco: apre la scelta del numero */
   if(_CPM_TEST&&typeof window!=='undefined')window.__CPM_FILA1130={careerMomentModal:!!careerMomentModal,misterDiscorsoModal:!!misterDiscorsoModal,interviewModal:!!interviewModal,interviewFeedback:!!interviewFeedback,showMatchPrompt:!!showMatchPrompt,negoModal:!!negoModal,titleCeleb:!!titleCeleb,jerseyPickModal:!!jerseyPickModal,transferOffer:!!transferOffer,refuseEvent:!!refuseEvent,openingWiz:!!openingWiz,weekLiveModal:!!weekLiveModal,monthlyReviewModal:!!monthlyReviewModal,nationsCupModal:!!nationsCupModal,salta163:salta163?salta163.fase||'?':null,ivCtx:interviewModal?interviewModal.matchCtx||'?':null,proc:_proc984,fila:_filaProc984};/* [giro 1130 PO-1361] testimone solo-collaudo: cosa tiene in coda il confronto del procuratore */
   guardia929Ref.current=screen==="dashboard"&&player.tutorialDone===true&&!guida922&&!openingWiz&&!_fila23&&!showSettings&&!milestoneModal;/* [giro 929] */
   /* [giro 3243 grafica] l'arrivo dell'ex compagno aspetta che le altre finestre di inizio stagione siano chiuse */
@@ -10579,7 +10580,8 @@ const getThisWeekMatchday=()=>{
                   </button>
                 ))}
               </div>
-              <div className="cin-piede" style={{display:"flex",gap:8}}>
+              {/* [giro 3966 · PO-4193] sotto i 900 px i tasti stavano in fondo alla griglia dei numeri, fuori dallo schermo: ora restano attaccati al fondo della finestra come gia' su PC. Rosso __CPM_NO_G3966, guardiano maglia-3966 */}
+              <div className="cin-piede" data-cpm="maglia-piede-3966" style={{display:"flex",gap:8,...(!(typeof window!=="undefined"&&window.__CPM_NO_G3966)?{position:"sticky",bottom:0,zIndex:4,background:TINTE.sup,padding:"10px 0",marginBottom:-10}:{})}}>
                 <Btn v="primary" fw disabled={pendingJerseyNum===null||pendingJerseyNum===(player.jerseyNum||10)} onClick={()=>{if(pendingJerseyNum!==null){setPlayer(p=>({...p,jerseyNum:pendingJerseyNum,jerseyNumSeason:p.season||1}));setPendingJerseyNum(null);setJerseyPickModal(false);notify(`👕 Numero #${pendingJerseyNum} confermato per la stagione!`,"#1d4ed8");}}} style={{fontSize:FS.small}}>✅ Conferma #{pendingJerseyNum||"–"}</Btn>
                 <Btn v="ghost" fw onClick={()=>{setPendingJerseyNum(null);setJerseyPickModal(false);}} style={{fontSize:FS.small}}>Annulla</Btn>
               </div>
