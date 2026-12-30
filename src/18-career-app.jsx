@@ -6808,6 +6808,20 @@ const getThisWeekMatchday=()=>{
     if(result.context==="euro_group"||result.context==="euro_ko"){
       const isGrp=result.context==="euro_group";
       setMatchContext("career");
+      /* [bug carriera 30/12] CARTELLINI DELLE GARE EUROPEE GIOCATE. Questo ramo esce prima del blocco dei cartellini (Sprint 75 / giro 310):
+         un rosso o il 5° giallo presi DAL VIVO in Europa non contavano, mentre la stessa gara simulata li conta (giro 311, punto E).
+         Misurato con fine2464: rosso → squalifica false, giallo dal 4° accumulato → 4. Ora le stesse regole della gara di campionato
+         (rosso = 1 giornata senza azzerare i gialli, 5 gialli = 1 giornata e conto a zero). Rosso window.__CPM_NO_GCARTEU. */
+      if(_g310E()&&!(typeof window!=='undefined'&&window.__CPM_NO_GCARTEU)&&(result.redCard||(result.yellowCards|0)>0)){
+        const _rE=!!result.redCard,_yE=result.yellowCards|0;
+        setPlayer(p=>{const sc=p.seasonCards||{y:0,r:0};let acc=p.yellAccum||0,susp=!!p.isSuspended;
+          if(_rE)susp=true;else{acc+=_yE;if(acc>=SOGLIA310){susp=true;acc=0;}}
+          return{...p,yellAccum:acc,isSuspended:susp,seasonCards:{y:(sc.y||0)+(_rE?0:_yE),r:(sc.r||0)+(_rE?1:0)}};});
+        const _accE=(player.yellAccum||0)+_yE;
+        if(_rE)setTimeout(()=>notify("🟥 Espulso in Europa: salti la prossima partita del club.","#dc2626"),2000);
+        else if(_accE>=SOGLIA310)setTimeout(()=>notify(`⛔ ${SOGLIA310}° giallo in Europa: SQUALIFICATO per la prossima partita del club.`,"#dc2626"),2000);
+        else setTimeout(()=>notify(`🟡 Cartellino giallo in Europa. Accumulo: ${_accE}/${SOGLIA310}.`,"#ca8a04"),2000);
+      }
       setPlayer(p=>{
         const md=(p.calendar||[]).find(m=>m.week===(p.week||1)&&(m.type==="euro_group"||m.type==="euro")&&!m.played);
         // [6.64.0 collaudo PO «mi ripropone la semifinale di UCL»] marca la gara giocata per MATCHDAY (preciso),

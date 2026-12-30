@@ -37,3 +37,49 @@ Metodo: sonda settimana per settimana sugli handler veri (`__CPM_CAREER.step`), 
 ## Controlli (sul banco, build di questo ramo)
 career-critical verde (compreso estate-2692 rosso atteso) · test:logic · save-compat · prestito-2383 · testi-1480 · testi-1963 · testi-1965 · pers-1388 · obiettivo-646 · cammini-950 · europa-717 · europa-725 · coppa-nazioni.
 Non girati: gate completo e partita-vera (la partita non è stata toccata).
+
+---
+
+# Terzo giro (30/12, notte): salvataggi già sbagliati, coppa, cartellini, simulate, soldi, ritiro, slot
+
+## D. Scadenza dopo il prestito, salvataggi già scritti (src/17, migrazione al caricamento)
+- La correzione A vale per i prestiti che finiscono da ora in poi. Chi aveva già la data sbagliata la teneva.
+- Ora si ripara al caricamento, ma solo quando il caso è certo, cioè quando valgono tutte queste condizioni:
+  - nessun prestito in corso;
+  - contratto valido con scadenza uguale a stagione + durata (una firma giusta dà sempre stagione + durata − 1, e il passaggio di stagione conserva la differenza);
+  - nel diario c'è la riga di fine prestito di una stagione passata («Fine del prestito…» o «Resti…», settimana 38, giro 1924).
+  Senza quella riga non si tocca niente.
+- Misura: salvataggio prodotto col difetto (obbligo scattato al Lens, S3) → al caricamento durata 2, scadenza 4 (era 5). Stesso salvataggio senza la riga del diario → resta 5. Il salvataggio col prestito ancora in corso → invariato.
+- Rosso `__CPM_NO_GSCAD`, lo stesso della correzione A.
+- Guardiano nuovo `npm run scadenza-3012`: verde + rosso. Fixture `fixtures/scadenza-prestito-3012.json`, eroe «Marco Prova».
+
+## E. Cartellini delle gare europee giocate (src/18, fine partita europea)
+- Il ramo di fine gara europea esce prima del blocco dei cartellini. Un rosso o il 5° giallo presi DAL VIVO in Europa non contavano, mentre la stessa gara simulata li conta (giro 311, punto E).
+- Riprodotto con `fine2464`, partendo da 4 gialli accumulati:
+  - rosso in campionato: squalificato;
+  - rosso nel girone europeo: niente;
+  - 5° giallo in campionato: squalificato, conto a zero;
+  - 5° giallo nel girone o nel turno a eliminazione: accumulo fermo a 4, niente squalifica.
+- Ora valgono le regole del campionato: il rosso vale una giornata senza azzerare i gialli, 5 gialli valgono una giornata e il conto torna a zero. C'è l'avviso «in Europa».
+- Rosso `__CPM_NO_GCARTEU`. Guardiano nuovo `npm run cartellini-europa-3012`: cinque casi, verde + rosso.
+
+## Aree battute senza difetti
+- **Rigori di coppa:** la serie in campo e l'esito in carriera usano lo stesso seme in tutte le competizioni a eliminazione (coppa, Europa, Europeo/Mondiale, Coppa delle Nazioni).
+- **Supplementari:** nel gioco non esistono, il pari va subito ai rigori. Non toccato: se va cambiato, lo decide Antonio.
+- **Simulate contro giocate:** gol, assist e presenze si contano allo stesso modo nel ramo europeo dal vivo e in quello simulato. La differenza era solo nei cartellini (E). Il tasto «Simula» dentro la partita usa sempre il percorso della carriera.
+- **Soldi:** in due stagioni il saldo cresce ogni settimana di stipendio + sponsor − 10% del procuratore (9.360 su 10.400). Un −150.000 in una sola corsa era l'«auto sportiva» dell'impulso settimanale, scelta dal robot: non è un difetto. Gli sponsor dell'eroe non scadono e nessun testo promette una durata: è previsto.
+- **Ritiro e nuova carriera:**
+  - «Inizia la carriera di tuo figlio» e «Nuova Partita+» usano lo slot del padre, come da scelta del giro 850;
+  - «Nuova carriera» azzera la ripresa della partita;
+  - la ripresa e il risultato in sospeso sono legati a nome e stagione, quindi due slot non se li scambiano.
+- **Sostituzioni dell'eroe:** i minuti sono giusti per cambio, panchina ed espulsione in una scena.
+
+## Visto nel codice, non riprodotto, non corretto
+- Se l'eroe viene espulso nel resto di partita simulato con «Simula» a metà gara (giro 215, `_continua215` in src/15), i minuti registrati restano 90. Il minuto dell'espulsione non viene salvato.
+- Effetti: fatica e rischio d'infortunio da partita intera, e 90' nello storico.
+- Non riprodotto: serve un'espulsione dentro il resto simulato, che non so provocare dal banco.
+
+## Controlli (build di questo ramo)
+- Verdi: career-critical (compreso il rosso atteso di estate-2692), test:logic, save-compat, prestito-2383, europa-717, europa-725, testi-1965, scadenza-3012 e cartellini-europa-3012 (verde + rosso).
+- `tripath-chokepoint-test.mjs` è rosso anche su questa base senza le mie modifiche («PATH NON TROVATO: doAdvanceWeek»): il controllo va aggiornato.
+- Non girati: gate completo e partita-vera.

@@ -4732,6 +4732,15 @@ function migratePlayer(player){if(typeof window!=="undefined"&&window.__CPM_NO_G
     if(!('jerseyNum' in newP)){newP={...newP,jerseyNum:(typeof numeroIniziale639==="function"?numeroIniziale639(newP):0)||10,jerseyNumSeason:0};changed=true;} // Sprint 74 · [giro 639 PO-823] numero iniziale dal ruolo, libero nel club (Antonio 05/12 14:32, questionario: «Uno libero dal ruolo»); chi ha gia' jerseyNum non cambia
     if(!('yellAccum' in newP)){newP={...newP,yellAccum:0,isSuspended:false,seasonCards:{y:0,r:0}};changed=true;} // Sprint 75
     if(!('leagueOverrides' in newP)){newP={...newP,leagueOverrides:{}};changed=true;} // Sprint 84
+    /* [bug carriera 30/12] SCADENZA DOPO IL PRESTITO, SALVATAGGI GIA' SCRITTI. Fino alla correzione del rientro/riscatto la scadenza veniva
+       scritta una stagione piu' in la' della durata. Si ripara SOLO se il caso e' certo: nessun prestito in corso, contratto valido con
+       scadenza = stagione + durata (ogni firma giusta da' stagione + durata - 1, e il passaggio di stagione conserva la differenza) e nel
+       diario c'e' la fine di un prestito (giro 1924: «Fine del prestito…» / «Resti…» a W38). Senza la riga nel diario non si tocca nulla.
+       Rosso window.__CPM_NO_GSCAD (insieme alla correzione del passaggio di stagione). */
+    try{const _c30=newP.contract,_sn30=newP.season||1;
+      if(!(typeof window!=='undefined'&&window.__CPM_NO_GSCAD)&&!newP.loan&&!newP.contractExpired&&_c30&&(_c30.duration|0)>=1&&_c30.expiresAtSeason===_sn30+(_c30.duration|0)
+        &&(newP.diary||[]).some(d=>d&&d.week===38&&d.type==="story"&&(d.season||0)<_sn30&&/^(Fine del prestito|Resti )/.test(String(d.headline||"")))){
+        newP={...newP,contract:{..._c30,expiresAtSeason:_c30.expiresAtSeason-1}};changed=true;}}catch(_e30){}
     // [7.0.2 collaudo PO «la Salernitana è ANCORA marrone, anche in partita»] REFRESH identità visiva del club:
     //   il save porta uno SNAPSHOT del club (copiato alla firma) → i colori sociali corretti in CLUBS (7.0.0)
     //   non arrivavano mai ai save esistenti. Risincronizza SOLO n/a/c/c2/nat per id — MAI lg (le promozioni
