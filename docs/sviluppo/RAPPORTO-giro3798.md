@@ -16,4 +16,8 @@
 
 **Verdi.** saltato-indietro-3798, cross-libero-3768, cross-corsa-3203, finta-passi-3485, doppio-piede-3349, sterzata-pallone-3633, scatti-2212, saltato-1288, un-nero-3642, porta-cross-2744, cross-vicino-1808, cross-finale-1802, dribbling-perso-3251, cross-camera-1261, compagno-cross-3582, cross-murato-1287, doppio-gesto-148, sfondo-1945, mappa-unica, test:logic. fasce-364: braccio verde passato, braccio rosso non finito (tempo scaduto).
 
-**Non girati.** Gate completo, partita-vera, career-critical, cross-area-1281, dribbling-226.
+**Dopo l'unione con la 7.999.814.** Verdi: saltato-indietro-3798, arrivo-tiro-1809, cross-libero-3768, raddoppio-compagno-3769, mappa-unica.
+
+**Interrotto.** dribbling-226: si è fermato a metà con un errore del programma. 19 righe verdi, una rossa: gi21 scelta 0 fallita (doppio passo e tiro murato, il pallone resta all'eroe). Non è una scena di cross, quindi questa modifica non la tocca; non confrontata con la versione prima.
+
+**Non girati.** Gate completo, partita-vera, career-critical, cross-area-1281.

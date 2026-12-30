@@ -13,7 +13,7 @@ const gira = (rosso, seme, hl) => new Promise(fine => { const dir = fs.mkdtempSy
     const F = S.filter(a => a.t >= 2.25 && a.t <= 2.6); if (F.length < 6) return fine(null);
     const d = F.map(a => Math.min(...a.c.map(c => Math.hypot(c[0] - a.h[0], c[1] - a.h[1])))).sort((x, y) => x - y);
     fine({ n: F.length, vicino: +d[d.length >> 1].toFixed(1) }); }); });
-const R = await Promise.all([gira(0, 621, 6), gira(1, 621, 6), gira(0, 605, 7), gira(1, 605, 7)]);
+const R = [...await Promise.all([gira(0, 621, 6), gira(1, 621, 6)]), ...await Promise.all([gira(0, 605, 7), gira(1, 605, 7)])]; /* due pagine alla volta: quattro finiscono la memoria */
 const g = []; [['621', R[0], R[1]], ['605', R[2], R[3]]].forEach(([n, v, r]) => { console.log(`${n}: verde ${JSON.stringify(v)} · rosso ${JSON.stringify(r)}`);
   if (!v || !r) g.push(n + ' non giudicato'); else { if (v.vicino < 3.5) g.push(`${n}: difensore saltato a ${v.vicino} u dall'eroe`); if (r.vicino > 2) g.push(n + ': il rosso non separa'); } });
 console.log(g.length ? '❌ saltato-indietro-3798 ROSSO: ' + g.join(' · ') : '✅ saltato-indietro-3798: chi e\' stato saltato resta indietro fino al cross'); process.exit(g.length ? 1 : 0);
