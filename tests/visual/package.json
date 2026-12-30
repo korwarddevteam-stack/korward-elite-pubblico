@@ -85,6 +85,7 @@
     "pronta-3545:rosso": "CPM_ROSSO=1 node pronta-3545.mjs",
     "pronta-3545:colore": "CPM_ROSSO=colore node pronta-3545.mjs",
     "fine-3538": "node fine-3538.mjs",
+    "ingresso-3807": "node ingresso-3807.mjs && ! CPM_ROSSO=1 node ingresso-3807.mjs",
     "ingresso-lento-3706": "node ingresso-lento-3706.mjs && CPM_ROSSO=1 node ingresso-lento-3706.mjs",
     "rete-lenta-3741": "node rete-lenta-3741.mjs && CPM_ROSSO=1 node rete-lenta-3741.mjs",
     "rete-tela-3707": "node rete-tela-3707.mjs && CPM_ROSSO=1 node rete-tela-3707.mjs",
