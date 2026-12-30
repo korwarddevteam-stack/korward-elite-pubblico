@@ -1773,7 +1773,7 @@ Aperto: spalle-146, alzata della coppa, quota del collo -0,0468 contro il limite
 Guardate anche otto partite intere (semi 457-464): nessun difetto nuovo da correggere.
 Non girati: gate completo, partita-vera.
 
-## Dopo il 3787 (numero da assegnare) — dopo una modifica al gioco traduce una prova sola
+## Giro 3845 · PO-4072 — dopo una modifica al gioco traduce una prova sola
 
 Difetto degli strumenti, gioco invariato. Dopo l'unione con la 816 due guardiani hanno aperto sei film insieme e ciascuno ha ritradotto la stessa pagina: circa 3 GB per processo durante la traduzione, tenuti fino a fine prova. Memoria finita (13 GB su 15), una ventina di prove scadute senza giudizio.
 
