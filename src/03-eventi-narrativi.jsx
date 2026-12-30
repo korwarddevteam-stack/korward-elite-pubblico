@@ -2908,11 +2908,17 @@ function colloquio3087(p){const S=p.season||1,u18=(p.proStatus||"u18")!=="pro",n
   const am=typeof ambizione337==="function"?ambizione337(p,(p.standings||[]).length):{usato:"",t:12},so=(p.seasonObjectives||[]).find(o=>o&&o.type==="standing"&&o.target);
   const vuole=u18?"Qui conta crescere, ma io le partite le voglio vincere.":am.usato==="titolo"?"Quest'anno voglio vincere il campionato.":am.usato==="europa"?(am.seconda?"Quest'anno voglio salire di categoria.":"Quest'anno voglio l'Europa."):am.usato==="meta"?"Voglio una stagione tranquilla, senza guardarci alle spalle.":am.usato==="salvezza"?"Quest'anno dobbiamo salvarci, e prima possibile.":"Voglio chiudere nei primi "+am.t+".";
   return{mem,t:so?so.target:am.t,scambi:[{k:"a",...A},
-    {k:"b",ob:true,q:vuole+" Da te mi aspetto questo: ci stai?",...(R14?{qVia:"Finché la maglia è questa, però: "+vuole.charAt(0).toLowerCase()+vuole.slice(1)+" Ci stai?"}:{}),/* [giro 3814] */r:[
+    {k:"b",ob:true,q:vuole+" Da te mi aspetto questo: ci stai?",...(R14?{qVia:"Se arriva l'offerta giusta ti lascio andare. Fino ad allora però sei un giocatore nostro, e "+vuole.charAt(0).toLowerCase()+vuole.slice(1)+" Come ti comporti?",rVia:[
+      {id:"pro3814",t:"Da professionista, fino all'ultimo giorno",re:"È l'unica risposta che volevo sentire. Se poi resti, conterà.",fx:{rap:3}},
+      {id:"campo3814",t:"Lo dimostro in campo: così valgo di più",re:"Ragioni da mercante. Ma se segni, va bene a tutti e due.",fx:{morale:2}},
+      {id:"testa3814",t:"Ho la testa altrove, non le prometto niente",re:"Allora il mister deciderà di conseguenza.",fx:{rap:-2,fid:-3}}]}:{}),/* [giro 3814] dopo «Voglio andare via» il resto del colloquio non fa finta che tu resti */r:[
       {id:"parola",t:"Ci sto. Ha la mia parola",re:"Mi basta. L'anno prossimo, qui, ne riparliamo.",fx:{rap:3}},
       {id:"piu",t:"Posso fare anche di più",re:"Me lo segno. Se non arriva, te lo ricorderò io.",fx:{rap:5}},
       {id:"pazienza",t:"È tanto: le chiedo pazienza",re:"La pazienza costa cara. Ma almeno me lo dici in faccia.",fx:{rap:-2,morale:3}}]},
-    {k:"c",q:"E tu? Che cosa chiedi a me?",r:[
+    {k:"c",q:"E tu? Che cosa chiedi a me?",...(R14?{rVia:[
+      {id:"traverso3814",t:"Di non mettersi di traverso con le offerte",re:"Non chiederò cifre assurde. Ma nemmeno ti regalo.",fx:{rap:1}},
+      {id:"chiaro3814",t:"Di dirmi la verità, se nessuno mi vuole",re:"Te la dirò in faccia. E tu dimmelo, se cambi idea.",fx:{morale:2}},
+      {id:"niente3814",t:"Niente. Parlerò sul campo",re:"Allora parlaci bene, finché ci sei.",fx:{rap:2}}]}:{}),r:[
       {id:"difesa",t:"Che mi difenda, quando andrà male",re:"Fuori da questa stanza sei uno dei miei. Sempre.",fx:{morale:3}},
       {id:"mister",t:"Una buona parola col mister",re:"Una sola, però. Il resto digliela coi piedi.",fx:{fid:2}},
       {id:"niente",t:"Niente. Parlerò sul campo",re:"Mi piaci. Allora ci vediamo in tribuna.",fx:{rap:2}}]}]};}
@@ -2923,16 +2929,18 @@ function effetti3087(p,fx){const f={...(fx||{})},pro=(p.proStatus||"u18")==="pro
     if(!ok){f.morale=(f.morale||0)+f.fid;delete f.fid;}}
   Object.keys(f).forEach(k=>{if(!f[k])delete f[k];});return f;}
 const testo3087=f=>Object.keys(NOMI3087).filter(k=>f&&f[k]).map(k=>NOMI3087[k]+" "+(f[k]>0?"+":"−")+Math.abs(f[k])).join(" · ");
+/* [giro 3814] lo scambio come lo vedi: dopo «Voglio andare via» (risposta a) domanda e risposte del ramo di chi se ne vuole andare */
+function scambio3814(x,ids){return x&&(ids||{}).a==="via"?{...x,q:x.qVia||x.q,r:x.rVia||x.r}:x;}
 /* il colloquio e' finito: p -> p con gli effetti sommati, il ricordo per l'anno dopo e una riga nel diario. ids = {a,b,c} */
 function chiudi3087(p,ids){const S=p.season||1,C=colloquio3087(p),som={};const add=f=>Object.keys(f).forEach(k=>{som[k]=(som[k]||0)+f[k];});
-  if(C.mem&&C.mem.d)add(effetti3087(p,{rap:C.mem.d}));const sc=C.scambi.map(x=>x.r.find(r=>r.id===(ids||{})[x.k])).filter(Boolean);sc.forEach(r=>add(effetti3087(p,r.fx)));
+  if(C.mem&&C.mem.d)add(effetti3087(p,{rap:C.mem.d}));const sc=C.scambi.map(x=>scambio3814(x,ids).r.find(r=>r.id===(ids||{})[x.k])).filter(Boolean);sc.forEach(r=>add(effetti3087(p,r.fx)));
   const q={...p,presidentModalSeason:S,pres3087:{s:S,cid:cid1008(p),imp:(ids||{}).b||null,t:C.t,q:(ids||{}).c||null}};
   if(som.morale)q.morale=clamp((p.morale==null?70:p.morale)+som.morale,0,100);if(som.fid)q.coachTrust=clamp((p.coachTrust==null?60:p.coachTrust)+som.fid,0,100);if(som.intesa)q.teamChemistry=clamp((p.teamChemistry==null?50:p.teamChemistry)+som.intesa,0,100);
   if(som.rap){const v=tocca1008(p,som.rap);if(v)q.pres870=v;}
   const R14=rientro3814(p);if(R14&&(ids||{}).a==="via"){/* [giro 3814] la risposta apre la richiesta di cessione, verso il club del prestito */
     q.transferRequest={season:S,week:p.week||1,status:"pending",pref:R14.da.id?{mode:"club",clubId:R14.da.id,forza:true}:null,club:(p.club&&p.club.id)||"",rientro3814:true};
 }
-  if(sc[1])q.diary=capDiary([...(p.diary||[]),{season:S,week:p.week||1,type:"story",e:"🏛️",headline:"A colloquio col presidente",body:"«"+C.scambi[1].q+"» Gli ho risposto: «"+sc[1].t+"».",color:TH.goldText}]);
+  if(sc[1])q.diary=capDiary([...(p.diary||[]),{season:S,week:p.week||1,type:"story",e:"🏛️",headline:"A colloquio col presidente",body:"«"+scambio3814(C.scambi[1],ids).q+"» Gli ho risposto: «"+sc[1].t+"».",color:TH.goldText}]);
   return q;}
 /* [giro 3814 · PO-4041 · Antonio 30/12 03:11 «Manca filo logico tra una stagione ed un'altra, sono tornato alla vecchia squadra perché è finito il
    prestito, ho vinto il campionato e coppa con la precedente ma nulla mi ritrovo all'Atletico senza spiegazione. Vorrei andare via» · 03:12 «Le

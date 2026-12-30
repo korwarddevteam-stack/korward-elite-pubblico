@@ -15,6 +15,10 @@ Il rientro si vedeva in due posti: un avviso di 3 secondi e una riga di diario a
 
 Nessuna schermata nuova. Campi facoltativi, nessun cambio di SAVE_VERSION.
 
+## Seguito (stesso ramo)
+- **Colloquio coerente:** dopo «Voglio andare via» seconda e terza domanda cambiano (`scambio3814`): «Se arriva l'offerta giusta ti lascio andare. Fino ad allora però sei un giocatore nostro… Come ti comporti?» e «Che cosa chiedi a me?» con «Di non mettersi di traverso con le offerte» / «Di dirmi la verità, se nessuno mi vuole» / «Niente». Sparite le frasi da chi resta («L'anno prossimo, qui, ne riparliamo», «Fuori da questa stanza sei uno dei miei»).
+- **Giro 3815 · PO-4042, mister al rientro:** cambiando club al passaggio di stagione restava il mister del club lasciato (tornavi all'Atletico col mister del club del prestito). Ora `coachDiClub23` del club in cui entri, con una riga nel diario («L'AT Manzanares: in panchina c'è …»). Rosso `__CPM_NO_G3815` (spento anche dal rosso del guardiano).
+
 ## Controlli
 - `npm run rientro-3814` (nuovo, verde + rosso `CPM_NO_G3814=1`: 12 guasti nel rosso).
 - `presidente-3087` verde+rosso, `test:logic` verde, `save-compat` 15/15, `career-critical` verde.

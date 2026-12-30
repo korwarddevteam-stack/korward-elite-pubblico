@@ -5542,7 +5542,7 @@ function chi2797(k,player){k=String(k||"");const p=player||{},c=p.club||{},ab="#
   if(/^(patto|saga)/.test(k))return null;return{tipo:"giocatore",chiave:p.name,tinta:c.c||"#8e1f33"};}
 /* [giro 3087 · PO-3314] il colloquio col presidente: una domanda alla volta, tre risposte, e la sua reazione prima della domanda dopo. I testi e gli
    effetti sono in src/03 (colloquio3087); qui solo il foglio. Se si chiude a meta' non succede niente: si ricomincia dalla prima domanda. */
-function Colloquio3087({player,onFine}){const C=React.useMemo(()=>colloquio3087(player),[]),[ids,setIds]=useState({}),n=Object.keys(ids).length,x=C.scambi[n]||null,pr=n?C.scambi[n-1]:null,sc=pr&&pr.r.find(r=>r.id===ids[pr.k]),chi=chi2797("presidente",player);
+function Colloquio3087({player,onFine}){const C=React.useMemo(()=>colloquio3087(player),[]),[ids,setIds]=useState({}),n=Object.keys(ids).length,x=scambio3814(C.scambi[n]||null,ids),pr=n?scambio3814(C.scambi[n-1],ids):null,sc=pr&&pr.r.find(r=>r.id===ids[pr.k]),chi=chi2797("presidente",player);
   const fx=sc?testo3087(effetti3087(player,sc.fx)):C.mem&&C.mem.d?testo3087(effetti3087(player,{rap:C.mem.d})):"",am=(player.proStatus||"u18")==="pro"&&_g337()?ambizione337(player,(player.standings||[]).length):null;
   React.useLayoutEffect(()=>{const e=document.querySelector(".cpm-pan150 [data-cpm='colloquio3087']");let g=e;while(g&&!(g.scrollHeight>g.clientHeight+2&&/auto|scroll/.test(getComputedStyle(g).overflowY)))g=g.parentElement;if(g)g.scrollTop=0;},[n]);
   const lui=t=><div className="cin-dice" style={{fontSize:FS.body,fontWeight:700,color:TH.text,lineHeight:1.4}}>«{t}»</div>;
@@ -5552,9 +5552,9 @@ function Colloquio3087({player,onFine}){const C=React.useMemo(()=>colloquio3087(
       <div className="col3087">
         {sc&&<div data-tu3087="1" style={{fontSize:FS.caption,color:TH.muted,lineHeight:1.35}}>Tu: «{sc.t}»</div>}
         {sc&&lui(sc.re)}
-        {!sc&&x&&lui((ids.a==="via"&&x.qVia)||x.q)}
+        {!sc&&x&&lui(x.q)}
         {fx&&<div data-cpm="fx3087" style={{fontSize:FS.caption,fontWeight:700,color:TH.goldText,lineHeight:1.35}}>{fx}</div>}
-        {sc&&x&&lui((ids.a==="via"&&x.qVia)||x.q)}
+        {sc&&x&&lui(x.q)}
         {x&&x.ob&&<div data-cpm="obiettivi3087" style={{fontSize:FS.caption,fontWeight:700,color:TH.text,lineHeight:1.4}}>{(player.seasonObjectives||[]).map(o=>o.label).join(" · ")}{am&&am.usato!=="posto"&&<span data-cpm="pres-ambizione337" data-amb337={am.usato} style={{color:TH.muted,fontWeight:400,display:"block"}}>Ambizione del club: {am.nome}</span>}</div>}
       </div></div>
     {x?<div className="cin-scelte" style={{display:"flex",flexDirection:"column",gap:SP.sm}}>{x.r.map(r=><Btn key={r.id} v="ghost" fw data-pres3087={r.id} onClick={()=>setIds(o=>({...o,[x.k]:r.id}))} style={{textAlign:"left",justifyContent:"flex-start",whiteSpace:"normal"}}>«{r.t}»</Btn>)}</div>

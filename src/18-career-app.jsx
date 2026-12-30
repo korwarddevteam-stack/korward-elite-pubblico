@@ -8537,6 +8537,11 @@ const getThisWeekMatchday=()=>{
         const cs=pick(COACH_STYLES);
         newCoach={name:(()=>{const _n=pick(COACH_NAMES);return misterLibero215("Mister "+_n,p,COACH_NAMES.indexOf(_n));})(),style:cs.style,trustMod:cs.trustMod};/* [7.999.135 PO-215] */
       }
+      /* [giro 3815 · PO-4042 · Antonio 30/12 «mi ritrovo all'Atletico senza spiegazione»] cambiando club al passaggio di stagione (rientro dal
+         prestito) il mister restava quello del club che lasciavi: tornavi all'Atletico col mister del club del prestito. Ora il mister e' quello del
+         club in cui entri (lo stesso di coachDiClub23 che mostra l'offerta), e la riga del diario lo dice. Rosso __CPM_NO_G3815. */
+      let _mister3815=null;
+      if(!(typeof window!=='undefined'&&window.__CPM_NO_G3815)&&nextClub84&&p.club&&((nextClub84.id||nextClub84.n)!==(p.club.id||p.club.n))){const _cd=coachDiClub23(nextClub84,newSeason,p);if(_cd){newCoach={name:_cd.name,style:_cd.style,trustMod:_cd.trustMod};_mister3815=`🧑‍💼 ${cap1426(artClub1426(nextClub84.n||"",""))}: in panchina c'è ${_cd.name} (${_cd.style}).`;}}
       // S11.3: emerging club every 5 seasons
       if(newSeason%5===0&&nT>0){
         const midClubs=sortedForShifts.filter((_,i)=>i>=4&&i<=nT-5);
@@ -8686,7 +8691,7 @@ const getThisWeekMatchday=()=>{
         }
         // UCL/UEL già assegnati: nessun cambio (coppa non declassa)
       }
-      const coachLog=coachChanged?`🧑‍💼 Nuovo allenatore: ${newCoach.name} (${newCoach.style})`:null;
+      const coachLog=_mister3815?_mister3815:coachChanged?`🧑‍💼 Nuovo allenatore: ${newCoach.name} (${newCoach.style})`:null;
       const phenomLog=isPhenomSeason?`⚡ Fenomeno generazionale annunciato!`:null;
       /* [giro 1786 · PO-2013] la promozione e la retrocessione del tuo club vanno nel diario. MISURATO (carriera vera in Lega B, cinque
          stagioni: su, giu', su, giu'): quattro cambi di lega e nel diario nessuna riga, solo una voce nel registro. Rosso window.__CPM_NO_G1786. */
