@@ -17,7 +17,7 @@ const gira = (c, rosso) => new Promise(fine => { const dir = fs.mkdtempSync(path
   p.on('exit', k => { let A = null; try { A = JSON.parse(fs.readFileSync(dir + '/array.json')); } catch (e) {} fs.rmSync(dir, { recursive: true, force: true }); if (k || !A) return fine(null);
     const D = A.filter(r => r[3]), u = D.length ? D[D.length - 1][0] : -1, F = D.filter(r => r[0] === u); if (F.length < 40) return fine(null);
     const te = F.map(r => r[2][0]), pie = F.map(r => Math.min(r[2][3], r[2][4])), t = F.map(r => r[1]), b = te[0], im = te.indexOf(Math.max(...te)); let st = im; while (st > 0 && pie[st - 1] - pie[0] > 0.06) st--;
-    let at = im; while (at < F.length - 1 && pie[at] - pie[0] > 0.06) at++; if (st < 5 || at > F.length - 6) return fine(null);
+    let at = im; while (at < F.length - 1 && pie[at] - pie[0] > 0.10) at++;/* [giro 3942] 0,10 e non 0,06: sul seme 469 l'eroe tocca terra e corre subito sulla ribattuta, il piede della corsa (0,07-0,16) spostava l'«atterraggio» 0,6 s dopo quello vero */ if (st < 5 || at > F.length - 6) return fine(null);
     const dopo = te.filter((_, i) => i >= at && t[i] <= t[at] + 0.5), prima = te.slice(0, st), mani = F.slice(0, st).filter(r => r[1] < 0.35).map(r => (r[2][1] + r[2][2]) / 2);
     fine({ stacco: +t[st].toFixed(2), attesa: +(Math.max(...mani) - mani[0]).toFixed(2), carico: +(b - Math.min(...prima)).toFixed(2), salto: +(te[im]).toFixed(3), terra: +t[at].toFixed(2), atterra: +(b - Math.min(...dopo)).toFixed(2) }); }); });
 const g = [];
