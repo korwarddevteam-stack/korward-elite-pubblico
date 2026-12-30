@@ -29,3 +29,21 @@ Altri controlli verdi: ritiro-vivi-3751, estate-2951, ritiro-1905, braccia-vita-
 - La vista di profilo (`CPM_VISTA=lato`) finisce dietro la recinzione: non usata.
 - Mano nella mano nella passeggiata d'estate non fatta (nell'addio c'è già).
 - Nella passeggiata d'estate il bimbo che cammina ha la coda, quello in posa no: già così prima, da guardare.
+
+## Seconda passata (30/12, dopo la nota del coordinatore «meno sbagliato, non ancora naturale»)
+
+**Passeggiata col bimbo (estate, monti):**
+- il bimbo piccolo (fino a 1,25 m) cammina **per mano** al fianco sinistro del padre, con la stessa presa dell'addio (`_filaGiu2150`/`_filaSu2150` + `tiene3389`, ripiego `mani2813`), alla distanza delle spalle dell'addio: niente piede del padre sul bimbo;
+- **un gesto**: fra 1,5 e 2,9 s il bimbo indica il lago col braccio libero, il padre si gira a guardare e poi guarda lui e sorride (`sorride2570`);
+- **stesso bimbo**: il figlio non prende piu' lo stile «coda» (`stile3460` scelto una volta in `bimbo2570`), quindi cammina e posa coi capelli corti;
+- camera di tre quarti davanti, un poco piu' alta: il bimbo non resta dietro il padre e sparisce l'angolo nero del cielo.
+
+**Ritiro, arrivo:**
+- il mister e il preparatore aspettano **nel quadro** (prima erano alle spalle della camera); la camera sta dietro al mister, piu' bassa;
+- **ognuno ha una meta**: chi scende dal pullman cammina verso il mister e si ferma a semicerchio davanti a lui, girato verso di lui (prima la fila sfilava accanto alla camera e usciva tagliata dal bordo);
+- **zaino in spalla** a circa meta' dei giocatori (agganciato alla schiena), saluto con la mano a chi passa davanti al mister, a coppie si parlano (giro 3751).
+- Le altre scene del ritiro le ho riguardate (mister, tifosi, tiri, partitella, scatti, stretching, riposo): li' ognuno ha gia' un compito; non ho toccato altro.
+
+**Controlli:** `passeggio-3819` verde e rosso colto, ora controlla anche la **mano nella mano** (polso del padre entro 20 cm dalle nocche del bimbo per meta' dei passi: misurato 14 cm a presa chiusa) e lo sguardo in pianta (il viso si gira di almeno 25 gradi dalla parte del bimbo: col bimbo a 0,7 m la testa non piega di 48 gradi). Verdi: ritiro-vivi-3751, ritiro-1905 (nessun corpo tagliato in 8 scene x 5 momenti), estate-2951, mano-figlio-3389, aspetto-bimbi-3460, posa-bimbi-3461, check-src. `braccia-vita-2570` rosso sul **ristorante** (gomito destro della compagna 5-7 cm dentro la spalla a 4,7 s) **anche sulla base 42dceb7f** e una volta anche su marecoppia: scena non toccata, controllo al limite; da guardare a parte.
+
+**Video:** /mnt/project-files/giri/3819/estate-1-figlio5-v2-prima-dopo.mp4 e ritiro-arrivo-v2-prima-dopo.mp4 (prima = `__CPM_NO_G3819`).

@@ -4,7 +4,8 @@
    A ritiro «arrivo»: chi cammina ha le mani in media entro 0,06 della statura davanti al bacino (prima 0,11)
      e nessuno cammina con le mani al petto (quota media delle mani oltre 0,10·H sopra il bacino: era l'applauso del 3751).
    B estate «monti» col figlio di 5 anni: mentre camminano il padre ha le mani entro 0,06·H davanti al bacino
-     e per almeno il 15% dei passi guarda il bimbo (naso rivolto entro 35 gradi verso la sua testa).
+     e per almeno il 15% dei passi guarda il bimbo (viso girato in pianta di almeno 25 gradi dalla sua parte).
+     3819b: e lo tiene per mano (polso sinistro del padre a meno di 20 cm dalle nocche del bimbo, misurato 14 cm a presa chiusa, per meta' dei passi).
    Uscita 0 solo se il verde passa e il rosso cade su A e su B. */
 import { startServer, launchBrowser } from './lib/harness.mjs';
 import { apri } from './braccia-passi-1610.mjs';
@@ -19,8 +20,8 @@ for(const u of D.uomini){if(!u.av.visible)continue;const c=u.cur?u.cur.getClip()
 const contaB = `const D=window.__CPM_PALCO_DBG;if(!D)return;const W=window.__G19=window.__G19||{p:{a:[],y:[]},g:0,n:0};${misuraMani}
 const G=(D.S.gente||[]).filter(e=>e&&e.av&&e.av.visible);const e=G.find(x=>(x.ruolo||(x.o&&x.o.ruolo))==='eroe')||G.find(x=>!x.rig&&x.fig);let kid=null;D.scene.traverse(o=>{if(!kid&&o.isSkinnedMesh&&o.visible&&/kid|bimbo/i.test(o.name+(o.parent&&o.parent.name||'')))kid=o;});
 W.k=W.k||G.map(x=>Object.keys(x).join('.')+'|'+(x.ruolo||x.o&&x.o.ruolo)).join(' ; ');if(!e)return;const av=e.av,p=av.position;if(W.lx!=null&&Math.abs(p.x-W.lx)>0.004){mani(av,W.p);const B=BO(av);if(B.head){const h=B.head.getWorldPosition(new T.Vector3());let kt=null;
- for(const x of D.S.gente||[])if(x&&x!==e&&x.rig&&x.rig.kid){kt=x.rig.kid.getWorldPosition(new T.Vector3());kt.y+=0.95;}
- if(!kt&&W.kid0)kt=W.kid0;if(kt){const q=B.head.getWorldQuaternion(new T.Quaternion()),AX=[[1,0,0],[0,1,0],[0,0,1],[-1,0,0],[0,-1,0],[0,0,-1]].map(a=>new T.Vector3(...a).applyQuaternion(q)),fw=new T.Vector3(Math.sin(av.rotation.y),0,Math.cos(av.rotation.y));W.ax=W.ax||[0,0,0,0,0,0];AX.forEach((d,i)=>W.ax[i]+=d.dot(fw));const dir=AX[4]/* il naso della testa e' il -y locale: misurato, 0,99 col passo dritto */,to=kt.clone().sub(h).normalize();W.n++;W.dirs=W.dirs||[];W.dirs.push(dir.toArray().map(v=>+v.toFixed(2)));if(Math.acos(Math.max(-1,Math.min(1,dir.dot(to))))<35*Math.PI/180)W.g++;}}}W.lx=p.x;`;
+ for(const x of D.S.gente||[])if(x&&x!==e&&x.rig&&x.rig.kid){kt=x.rig.kid.getWorldPosition(new T.Vector3());kt.y+=0.95;let km=null;x.rig.kid.traverse(o=>{if(!km&&o.isBone&&o.name==='R_Mid1')km=o;});const hl=B.hand_l;if(km&&hl){W.mn=(W.mn||0)+1;if(km.getWorldPosition(new T.Vector3()).distanceTo(hl.getWorldPosition(new T.Vector3()))<0.20)W.mt=(W.mt||0)+1;}}
+ if(!kt&&W.kid0)kt=W.kid0;if(kt){const q=B.head.getWorldQuaternion(new T.Quaternion()),AX=[[1,0,0],[0,1,0],[0,0,1],[-1,0,0],[0,-1,0],[0,0,-1]].map(a=>new T.Vector3(...a).applyQuaternion(q)),fw=new T.Vector3(Math.sin(av.rotation.y),0,Math.cos(av.rotation.y));W.ax=W.ax||[0,0,0,0,0,0];AX.forEach((d,i)=>W.ax[i]+=d.dot(fw));const dir=AX[4]/* il naso della testa e' il -y locale: misurato, 0,99 col passo dritto */,to=kt.clone().sub(h);to.y=0;to.normalize();dir.y=0;dir.normalize();/* 3819b: col bimbo per mano (0,6 m) la testa non piega di 48 gradi: si giudica il giro del viso in pianta */W.n++;W.dirs=W.dirs||[];W.dirs.push(dir.toArray().map(v=>+v.toFixed(2)));if(Math.acos(Math.max(-1,Math.min(1,dir.dot(fw))))>25*Math.PI/180&&dir.dot(to)>fw.dot(to)+0.15)W.g++;/* 3819b: il viso si gira di almeno 25 gradi DALLA PARTE del bimbo (misurato: ~40 gradi verso il bimbo a 0,7 m di lato) */}}}W.lx=p.x;`;
 const srv = await startServer(), b = await launchBrowser();
 const giro = async (caso, props, conta, fl, sec) => { let W; await apri(b, srv.address().port, caso, { props, sec, conta, flag: fl, pagina: async p => { const c = p.context(), k = c.close.bind(c); c.close = async () => { W = await p.evaluate(() => window.__G19); return k(); }; } }); return W; };
 const med = a => a.length ? a.reduce((s, x) => s + x, 0) / a.length : NaN;
@@ -31,8 +32,8 @@ for (const [br, fl] of [['verde', []], ['rosso', ['__CPM_NO_G3819']]]) {
   const okA = R.length >= 3 && av <= 0.06 && petto === 0;
   console.log(`${br} A ritiro arrivo: camminatori ${R.length} · mani avanti ${av.toFixed(3)} (<=0,06) · mani al petto ${petto} → ${okA ? 'ok' : 'NO'}`);
   const Bm = await giro('estate3819', {}, contaB, fl, 6) || {};
-  const avB = med(Bm.p ? Bm.p.a : []), gq = Bm.n ? Bm.g / Bm.n : 0, okB = (Bm.n || 0) >= 20 && avB <= 0.06 && gq >= 0.15;
-  console.log(`${br} B estate monti col bimbo: passi ${Bm.n || 0} · mani del padre avanti ${avB.toFixed(3)} (<=0,06) · guarda il bimbo ${(gq * 100).toFixed(0)}% (>=15%) → ${okB ? 'ok' : 'NO'}`);
+  const avB = med(Bm.p ? Bm.p.a : []), gq = Bm.n ? Bm.g / Bm.n : 0, mq = Bm.mn ? (Bm.mt || 0) / Bm.mn : 0, okB = (Bm.n || 0) >= 20 && avB <= 0.06 && gq >= 0.15 && mq >= 0.5;
+  console.log(`${br} B estate monti col bimbo: passi ${Bm.n || 0} · mani del padre avanti ${avB.toFixed(3)} (<=0,06) · guarda il bimbo ${(gq * 100).toFixed(0)}% (>=15%) · per mano ${(mq * 100).toFixed(0)}% (>=50%, polso del padre a meno di 20 cm dalle nocche del bimbo) → ${okB ? 'ok' : 'NO'}`);
   console.log('  assi ' + (Bm.ax || []).map(v => (v / (Bm.n || 1)).toFixed(2)).join(' '));
   if (!Bm.n) console.log('  gente: ' + (Bm.k || '-'));
   esito[br] = { A: okA, B: okB };
