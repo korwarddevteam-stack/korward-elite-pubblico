@@ -2652,6 +2652,7 @@
     "sparito-1938": "node sparito-1938.mjs && node sparito-1938.mjs --rosso",
     "avviso-1937": "node avviso-1937.mjs && node avviso-1937.mjs --rosso",
     "prossima-1936": "node prossima-1936.mjs && node prossima-1936.mjs --rosso",
+    "tocchi-3891": "node tocchi-3891.mjs && node tocchi-3891.mjs --rosso",
     "doppio-1935": "node doppio-1935.mjs && node doppio-1935.mjs --rosso",
     "fine-1931": "node fine-1931.mjs && node fine-1931.mjs --rosso",
     "coppe-1930": "node coppe-1930.mjs && node coppe-1930.mjs --rosso",
