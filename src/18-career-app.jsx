@@ -2583,6 +2583,7 @@ const getThisWeekMatchday=()=>{
     const t=setTimeout(()=>{try{const opp=avversarioDiGiornata(getLeagueClubs(player),md,player);if(!opp)return;const L=nomiPartita2356(player,opp,md.isHome!==false);
       if(L&&L.length){try{window.__CPM_N2356=L.map(x=>x&&typeof x==='object'?x.n:x);}catch(_e){}preparaTeste502(L,{casa:true});}}catch(_e){}},_sim3017?((+window.__CPM_MS2356)*2||8000):(+window.__CPM_MS2356)||3000);
     return()=>clearTimeout(t);}catch(_e){}},[screen,tab,player.week,player.season]);
+  const p3795=sn=>(sn&&sn.p3795&&!(typeof window!=='undefined'&&window.__CPM_NO_G3795))?sn.p3795:null;
   const startMatch=(resumeSnap=null)=>{
     if(_corsa1520Ref.current)return;/* [giro 1520] la Simula a pezzi sta finendo questa partita: «Gioca» non la riapre */
     soloHL166Ref.current=(resumeSnap&&resumeSnap.v)?!!resumeSnap.s166:!!soloChiesta166Ref.current;soloChiesta166Ref.current=false;
@@ -2603,11 +2604,11 @@ const getThisWeekMatchday=()=>{
       if(_c912){
         if(_c912.giocata){notify("🔝 Questa settimana hai giocato con la prima squadra: la Primavera gioca senza di te. Usa «Simula».",TH.warning);return;}
         _playingMdRef.current=null;matchTypeRef.current="primaSquadra912";
-        matchBenchStartRef.current=true;matchEntryMinuteRef.current=_c912.entryMinute||70;
+        const _p95=p3795(matchResumeRef.current);matchBenchStartRef.current=true;matchEntryMinuteRef.current=(_p95&&_p95.em)||_c912.entryMinute||70;
         setCoachDecision(null);setCurrentMatchDerby(null);
         setMatchOpp(_c912.opp);setMatchIsHome(!!_c912.isHome);setMatchContext("primaSquadra912");
         setPlayer(p=>({...p,matchStatus:"bench"}));
-        setTimeout(()=>notify(_c912.primo?`🌟 Prima convocazione in prima squadra: ${_c912.club.n} – ${_c912.opp.n}. Parti dalla panchina.`:`🔝 Con la prima squadra ${artNaz1426(_c912.opp.n,"contro")}: parti dalla panchina.`,TH.accent),50);
+        if(!_p95)setTimeout(()=>notify(_c912.primo?`🌟 Prima convocazione in prima squadra: ${_c912.club.n} – ${_c912.opp.n}. Parti dalla panchina.`:`🔝 Con la prima squadra ${artNaz1426(_c912.opp.n,"contro")}: parti dalla panchina.`,TH.accent),50);
         setScreen("match");return;
       }}
     _playingMdRef.current={season:player.season||1,matchday:md.matchday,euroPhase:md.euroPhase||null,type:md.type||null,oppId:md.opponentId||null,oppName:md.opponentName||null,isHome:!!md.isHome};// [6.73.0] traccia il matchday in gioco → onMatchEnd lo marca committato (anti re-serve) · [6.74.0 QA-28] +euroPhase · [7.0.5] +identità (avversario/sede) per la marcatura robusta
@@ -2639,7 +2640,9 @@ const getThisWeekMatchday=()=>{
     matchTypeRef.current=md.type||"league"; // Sprint 88
     setMatchOpp(opp);setMatchIsHome(md.isHome!==false);
     if(matchResumeRef.current){/* [7.150.0] RIPRESA: salta convocazione/discorsi/conferenza — si rientra in campo (LiveMatch legge resumeState) */
-      matchBenchStartRef.current=false;setPlayer(p=>({...p,matchStatus:"starter"}));setScreen("match");return;}
+      const _p95=p3795(matchResumeRef.current),_bs95=!!(_p95&&_p95.bs);/* [giro 3795] chi era partito dalla panchina resta partito dalla panchina: minuti, voto e testi */
+      if(_bs95)matchEntryMinuteRef.current=_p95.em||60;
+      matchBenchStartRef.current=_bs95;setPlayer(p=>({...p,matchStatus:_bs95?"bench":"starter"}));setScreen("match");return;}
     // Sprint 116/123 — coach decision locked at modal-open time (ref guarantees same value shown in UI)
     const mwForDecision=calcMatchWeight(player,opp.id||md.opponentId,player.standings||[],player.week||1);
     const _cd116=coachDecisionRef.current||coachDecision||calcCoachDecision(player,mwForDecision);
@@ -2725,36 +2728,47 @@ const getThisWeekMatchday=()=>{
       try{safeLS.set("cpm-match-resume","");}catch(_e2){}/* consuma subito: un solo tentativo */
       try{if(localStorage.getItem('cpm-pending-mr')){return;}}catch(_e3){}/* [7.163.0 LIVE-F5] esiste già il risultato al fischio (sidecar): NON rigiocare la partita — il recovery la committa */
       const snap=JSON.parse(raw);
-      if(snap&&snap.v===1&&typeof snap.clock==="number")setPendingResume(snap);
+      /* [giro 3794 · PO-4021] SE L'APP MUORE ANCORA MENTRE RIENTRA, LA PARTITA NON SI PERDE. Riprodotto: chiusa a meta' partita, riaperta e chiusa
+         di nuovo entro ~4 s (il telefono con poca memoria la chiude proprio mentre carica il campo), l'istantanea era gia' consumata e la gara
+         ripartiva dal primo minuto. Ora resta sul telefono col numero del tentativo: cinque rientri falliti di fila e si rinuncia (prima, passati
+         i 4 s, un crollo a ogni rientro si ripeteva senza fine). Rosso __CPM_NO_G3794, guardiano rientro-3794. */
+      if(snap&&snap.v===1&&typeof snap.clock==="number"){
+        if(!(typeof window!=="undefined"&&window.__CPM_NO_G3794)){const n=snap.t3794|0;if(n>=5)return;snap.t3794=n+1;safeLS.set("cpm-match-resume",JSON.stringify(snap));}
+        setPendingResume(snap);}
     }catch(_e){}
   },[]);// eslint-disable-line
+  const _tieni3794=sn=>{if(!(typeof window!=="undefined"&&window.__CPM_NO_G3794))safeLS.set("cpm-match-resume",JSON.stringify(sn));return sn;};
   useEffect(()=>{
     if(!pendingResume)return;
     /* [7.999.55] ripresa di una gara della NAZIONALE: la firma porta l'avversario, che si ricava dallo stato del torneo */
     if(/^(national|nationsCup|euroMondiale)/.test(pendingResume.context||"")&&!(typeof window!=="undefined"&&window.__CPM_NO_RIPRESA55)){
-      const snap=pendingResume;setPendingResume(null);
+      const snap=pendingResume;setPendingResume(null);safeLS.set("cpm-match-resume","");/* [giro 3794] si rimette solo se la gara e' davvero quella */
       const pre=(player.name||"")+"|"+(player.season||1)+"|"+(player.week||1)+"|";
       try{
         if(/^euroMondiale/.test(snap.context)){const em=player.euroMondiale;if(!em||!em.active||em.done)return;
           const ctx=em.phase==="qualificazioni"?"euroMondiale_qualif":em.phase==="group"?"euroMondiale_group":"euroMondiale_ko";
           const opp=em.phase==="qualificazioni"?((em.qualOpponents||[])[em.qualMatchIdx||0]||"Portogallo"):em.phase==="group"?((em.groupOpponents||[])[em.groupMatchIdx||0]||"Spagna"):(em.koOpponent||"Germania");
-          if(snap.sig!==pre+ctx+"|N:"+opp)return;startEuroMondialeMatch(snap);return;}
+          if(snap.sig!==pre+ctx+"|N:"+opp)return;startEuroMondialeMatch(_tieni3794(snap));return;}
         if(snap.context==="nationsCup"){const q=player.nationsCupQueue;if(!q||!q.active||q.done)return;
-          const opp=(q.opponents||[])[q.matchIdx||0]||"Avversario";if(snap.sig!==pre+"nationsCup|N:"+opp)return;startNationsCupMatch(snap);return;}
+          const opp=(q.opponents||[])[q.matchIdx||0]||"Avversario";if(snap.sig!==pre+"nationsCup|N:"+opp)return;startNationsCupMatch(_tieni3794(snap));return;}
         if(snap.context==="national"){let md=null;try{md=getThisWeekMatchday();}catch(_e){}if(!md||md.type!=="national")return;
           const opp=md.opponentName||"Avversario";if(snap.sig!==pre+"national|N:"+opp)return;
           setNationalCallupData({nation:player.nation||"Italia",isFirst:(player.nationalCaps||0)===0,newCaps:(player.nationalCaps||0)+1,opp,comp:compNaz1351(md,null)/* [giro 1351] */});
-          _resumeNat55.current=snap;return;}
+          _resumeNat55.current=_tieni3794(snap);return;}
       }catch(_e){}
       return;
     }
+    /* [giro 3795] la partita con la prima squadra (sempre dalla panchina): prima non aveva istantanea */
+    if(pendingResume.context==="primaSquadra912"){const snap=pendingResume,c=chiamata912(player);setPendingResume(null);safeLS.set("cpm-match-resume","");
+      if(c&&!c.giocata&&p3795(snap)&&snap.sig===(player.name||"")+"|"+(player.season||1)+"|"+(player.week||1)+"|primaSquadra912|"+(c.isHome?"H":"A"))startMatch(_tieni3794(snap));
+      return;}
     let md=null;try{md=getThisWeekMatchday();}catch(_e){}
     if(!md)return;/* calendario non ancora pronto → riprova al prossimo aggiornamento di player */
     const ctx=md.type==="cup"?"cup":md.type==="euro_group"?"euro_group":md.type==="euro"?"euro_ko":md.type==="national"?"national":"career";
     const expSig=(player.name||"")+"|"+(player.season||1)+"|"+(player.week||1)+"|"+ctx+"|"+(md.isHome!==false?"H":"A");/* [7.178.0 RC-2] specchio del writer */
-    const snap=pendingResume;setPendingResume(null);
+    const snap=pendingResume;setPendingResume(null);safeLS.set("cpm-match-resume","");/* [giro 3794] */
     if(snap.sig!==expSig)return;/* non è più la stessa gara → scarta (la fixture resta giocabile normalmente) */
-    startMatch(snap);
+    startMatch(_tieni3794(snap));
   },[player,pendingResume]);// eslint-disable-line
   useEffect(()=>{if(_resumeNat55.current&&nationalCallupData){const sn=_resumeNat55.current;_resumeNat55.current=null;startNationalMatch(sn);}},[nationalCallupData]);// eslint-disable-line  [7.999.55] amichevole della Nazionale: si rientra in campo appena la convocazione e' pronta
   const confirmMisterDiscorso=(responseKey)=>{
@@ -9693,7 +9707,7 @@ const getThisWeekMatchday=()=>{
             contribuiva allo scrollHeight → nessuno scroll possibile e CTA irraggiungibile. La classe lo rende
             pilotabile: l'effect per-fase di LiveMatch lo apre (overflow visible + flex auto) nelle fasi DOM. */}
         <div className="cpm-match-wrap" style={{flex:1,overflow:"hidden",display:"flex",flexDirection:"column"}}>
-          <MatchErrorBoundary key={`m|${matchContext||"career"}|${matchOpp?.id||matchOpp?.n||"x"}|${player.season||1}|${player.week||1}|${matchIsHome?"H":"A"}`}><LiveMatch player={(matchContext==="primaSquadra912")?giocatorePrima912(player):player} opponent={matchOpp} context={matchContext||"career"} onTip929={k=>setPlayer(p=>({...p,suggerimenti929:{...(p.suggerimenti929||{}),[k]:true}}))}/* [giro 929] */ onMatchEnd={onMatchEnd} onFine3506={preparaDopo3506} isMatchHome={matchIsHome} benchStart={matchBenchStartRef.current} benchReason={matchBenchStartRef.current?(coachDecision?.reason||""):""} entryMinute={matchEntryMinuteRef.current} titleStakes={(titleStakesRef.current=_titleStakes)} mdEuroPhase={_playingMdRef.current?.euroPhase||null} onQuit={()=>{try{safeLS.set("cpm-match-resume","");}catch(_e){}matchResumeRef.current=null;if(!(typeof window!=="undefined"&&window.__CPM_NO_P0_3))_playingMdRef.current=null;/* [P0 #3] tornare indietro dal pre-partita CHIUDE la gara: senza questo il riferimento restava carico e la prima partita di Nazionale successiva committava una giornata di campionato mai giocata */setScreen("dashboard");setTab("dashboard");}} onSimulateNat={()=>{const c=matchContext||"career";setScreen("dashboard");setTab("dashboard");setTimeout(()=>{try{if(c==="nationsCup")simulateNationsCupMatch();else if(c.indexOf("euroMondiale")===0)simulateEuroMondialeMatch();else if(c==="national")simulateAndAdvance();}catch(_e){}},80);}} onSimula209={()=>{/* [giro 209 PO-470] «Simula» dall'avviso «la partita in 3D non si carica»: si chiude la partita (nessun risultato dal vivo e' stato registrato: onMatchEnd non e' mai partito) e la si gioca col motore, con lo STESSO percorso e lo stesso avviso del risultato del tasto Simula. Una volta sola: la gara e' segnata giocata da quel percorso. */const c=matchContext||"career";try{safeLS.set("cpm-match-resume","");}catch(_e){}matchResumeRef.current=null;_playingMdRef.current=null;setScreen("dashboard");setTab("dashboard");setTimeout(()=>{try{if(c==="nationsCup")simulateNationsCupMatch();else if(c.indexOf("euroMondiale")===0)simulateEuroMondialeMatch();else simulateAndAdvance();}catch(_e){}},80);}} resumeState={matchResumeRef.current} modo903={_g903()?modo903Ref.current:null} onModo903={_g903()?(m=>{if(["intera","salta","solo"].includes(m))setPlayer(p=>p.modoPartita903===m?p:{...p,modoPartita903:m});}):null}/* [giro 903 · PO-454] */ soloHL={soloHL166Ref.current&&(_g229()||(matchContext||"career")==="career")/* [giro 229] in ogni competizione */&&!(typeof window!=='undefined'&&window.__CPM_NO_G166)}/* [7.150.0] ripresa dentro la partita · [7.14.0] onSimulateNat: Simula dal pre-partita di Nazionale */ /></MatchErrorBoundary>{/* [6.70.0] key per-partita: forza un remount PULITO di LiveMatch ad ogni cambio partita (contesto/avversario/settimana) → nessun carryover in memoria della partita precedente (collaudo PO «mantiene l'avversario precedente») */}
+          <MatchErrorBoundary key={`m|${matchContext||"career"}|${matchOpp?.id||matchOpp?.n||"x"}|${player.season||1}|${player.week||1}|${matchIsHome?"H":"A"}`}><LiveMatch player={(matchContext==="primaSquadra912")?giocatorePrima912(player):player} opponent={matchOpp} context={matchContext||"career"} onTip929={k=>setPlayer(p=>({...p,suggerimenti929:{...(p.suggerimenti929||{}),[k]:true}}))}/* [giro 929] */ onMatchEnd={onMatchEnd} onFine3506={preparaDopo3506} isMatchHome={matchIsHome} benchStart={matchBenchStartRef.current} benchReason={matchBenchStartRef.current?(coachDecision?.reason||(p3795(matchResumeRef.current)||{}).br||""):""} entryMinute={matchEntryMinuteRef.current} titleStakes={(titleStakesRef.current=_titleStakes)} mdEuroPhase={_playingMdRef.current?.euroPhase||null} onQuit={()=>{try{safeLS.set("cpm-match-resume","");}catch(_e){}matchResumeRef.current=null;if(!(typeof window!=="undefined"&&window.__CPM_NO_P0_3))_playingMdRef.current=null;/* [P0 #3] tornare indietro dal pre-partita CHIUDE la gara: senza questo il riferimento restava carico e la prima partita di Nazionale successiva committava una giornata di campionato mai giocata */setScreen("dashboard");setTab("dashboard");}} onSimulateNat={()=>{const c=matchContext||"career";setScreen("dashboard");setTab("dashboard");setTimeout(()=>{try{if(c==="nationsCup")simulateNationsCupMatch();else if(c.indexOf("euroMondiale")===0)simulateEuroMondialeMatch();else if(c==="national")simulateAndAdvance();}catch(_e){}},80);}} onSimula209={()=>{/* [giro 209 PO-470] «Simula» dall'avviso «la partita in 3D non si carica»: si chiude la partita (nessun risultato dal vivo e' stato registrato: onMatchEnd non e' mai partito) e la si gioca col motore, con lo STESSO percorso e lo stesso avviso del risultato del tasto Simula. Una volta sola: la gara e' segnata giocata da quel percorso. */const c=matchContext||"career";try{safeLS.set("cpm-match-resume","");}catch(_e){}matchResumeRef.current=null;_playingMdRef.current=null;setScreen("dashboard");setTab("dashboard");setTimeout(()=>{try{if(c==="nationsCup")simulateNationsCupMatch();else if(c.indexOf("euroMondiale")===0)simulateEuroMondialeMatch();else simulateAndAdvance();}catch(_e){}},80);}} resumeState={matchResumeRef.current} modo903={_g903()?modo903Ref.current:null} onModo903={_g903()?(m=>{if(["intera","salta","solo"].includes(m))setPlayer(p=>p.modoPartita903===m?p:{...p,modoPartita903:m});}):null}/* [giro 903 · PO-454] */ soloHL={soloHL166Ref.current&&(_g229()||(matchContext||"career")==="career")/* [giro 229] in ogni competizione */&&!(typeof window!=='undefined'&&window.__CPM_NO_G166)}/* [7.150.0] ripresa dentro la partita · [7.14.0] onSimulateNat: Simula dal pre-partita di Nazionale */ /></MatchErrorBoundary>{/* [6.70.0] key per-partita: forza un remount PULITO di LiveMatch ad ogni cambio partita (contesto/avversario/settimana) → nessun carryover in memoria della partita precedente (collaudo PO «mantiene l'avversario precedente») */}
         </div>
         {misterDiscorsoModal&&(
           <Modal open dismissable={false} width={400} quadro={quadroDisc(misterDiscorsoModal,player)}>{/* [7.993.0 PO «cerca gli altri» overlay fatti a mano] Modal standard */}
