@@ -29,3 +29,14 @@ Nessuna schermata nuova. Campi facoltativi, nessun cambio di SAVE_VERSION.
 
 ## Restano (blocchi successivi, richiesta «Copri tutti gli scenari possibili»)
 Censimento degli altri passaggi di stagione: riscatto, trasferimento accettato mesi prima, svincolo, rinnovo rifiutato, Primavera→prima squadra/prestito, promozione/retrocessione, mister nuovo, infortunio d'estate, torneo in mezzo, fascia, ritiro; controllo automatico che fallisca se un cambio di club, ruolo o categoria resta senza spiegazione.
+
+## Giro 3816 · PO-4043 — fascia, mister nuovo, riscatto (stesso ramo)
+Misura prima: tornando dal prestito da capitano restavi capitano del club madre (la fascia viaggiava col giocatore); il cambio panchina di fine stagione era solo un avviso di 3 secondi e toglieva la fascia senza dirlo; il riscatto (opzione o obbligo) non lo nominava nessuno.
+- Fascia: al cambio di club la fascia non viaggia (`captainReset` anche su cambio club).
+- `p.mister3816` (facoltativo): in settimana 2-3 il mister parla una volta. Fascia del club lasciato: «Al … eri il capitano, lo so. Qui la fascia ce l'ha un altro…». Mister nuovo: «La fascia la riassegno io…» o «Le gerarchie di prima non valgono…». Club nuovo: «Qui il posto si guadagna in settimana, non col nome.»
+- `p.riscatto3816`: il presidente apre il colloquio con «Abbiamo deciso di riscattarti: N presenze, e il mister ha garantito per te. Adesso sei nostro davvero.» (o l'obbligo scattato), tre risposte.
+- La riga del compagno del rientro passa alle giornate 3-5, per non uscire nella stessa settimana del mister.
+- Gancio solo collaudo `__CPM_MISTER3816` (forza il cambio panchina). Rosso `__CPM_NO_G3816`.
+- Guardiano `npm run passaggi-3816`: quattro fini stagione vere (rientro da capitano, riscatto, mister nuovo da capitano, nessun cambio); club, mister, fascia e lega di prima e dopo, ogni cambio deve avere la sua spiegazione e nessun racconto dove non cambia niente. Verde; rosso con 9 guasti.
+- Verdi anche rientro-3814, presidente-3087, test:logic, save-compat, career-critical.
+- Restano per i blocchi dopo: promozione/retrocessione dentro il guardiano (oggi solo avviso e riga di registro), trasferimento accettato a gennaio, svincolo, Primavera → prima squadra, tornei estivi, ritiro.
