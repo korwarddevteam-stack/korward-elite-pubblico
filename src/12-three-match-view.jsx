@@ -5245,8 +5245,13 @@ function _spoglia2482(o,d){try{if(!o||typeof o!=='object'||(typeof window!=='und
     else if(ArrayBuffer.isView(v))continue;
     else if(d<3&&Object.getPrototypeOf(v)===Object.prototype){_spoglia2482(v,d+1);continue;}
     try{delete o[k];}catch(_e){}}}catch(_e){}return o;}
+/* [giro 3796 · PO-4023, rosso __CPM_NO_G3796] Questo involucro tiene la addEventListener che c'era quando src/12 si carica (a0), cioe' PRIMA che src/16
+   metta la sua: gli ascoltatori di trame, geometrie e materiali non passavano piu' dal registro per renderer (__regMF) e staccaRendererMF, che chiude
+   tutte le scene fuori partita, non li toglieva. Misurato in una stagione senza ricaricare: _TELA1741 (trama della stoffa, condivisa e mai rilasciata)
+   teneva vivi i contesti grafici di scene chiuse, con trame e programmi. Ora si chiama la funzione in vigore al momento della chiamata. */
 (function(){try{if(typeof THREE==='undefined'||typeof WeakRef==='undefined')return;for(const P of [THREE.BufferGeometry.prototype,THREE.Material.prototype,THREE.Texture.prototype]){const a0=P.addEventListener;if(!a0||a0._p2482)continue;
-  const a=function(t,l){if(t==='dispose'&&!_VISTI2482.has(this)){_VISTI2482.add(this);_REG2482.push(new WeakRef(this));}return a0.call(this,t,l);};a._p2482=1;P.addEventListener=a;}}catch(_e){}})();
+  const a=function(t,l){if(t==='dispose'&&!_VISTI2482.has(this)){_VISTI2482.add(this);_REG2482.push(new WeakRef(this));}
+    if(typeof window!=='undefined'&&window.__CPM_NO_G3796)return a0.call(this,t,l);return THREE.EventDispatcher.prototype.addEventListener.call(this,t,l);};a._p2482=1;P.addEventListener=a;}}catch(_e){}})();
 function _funzioni2482(scene){const C=[new Map(),new Map(),new Map()],V=new Set(),g=(o,k)=>{if(!o||V.has(o))return;V.add(o);const L=o._listeners&&o._listeners.dispose;if(L)for(const f of L)C[k].set(f,(C[k].get(f)||0)+1);};
   try{scene.traverse(o=>{g(o.geometry,0);const ms=o.material?(Array.isArray(o.material)?o.material:[o.material]):[];for(const m of ms){if(!m)continue;g(m,1);for(const k in m){const v=m[k];if(v&&v.isTexture)g(v,2);}}});}catch(_e){}
   const F=[];for(const M of C){let b=null,n=0;for(const [f,c] of M)if(c>n){n=c;b=f;}if(b&&n>=5)F.push(b);}return F;}
@@ -27977,10 +27982,11 @@ if(!(typeof window!=='undefined'&&window.__CPM_NO_DAIEVAI92)){let _r92=sr.curren
 
       };const _p3_219=()=>{
       try{_stacca2482(_F2482);}catch(_e2482){}
+      try{if(typeof staccaRendererMF==='function'&&!window.__CPM_NO_G3796)staccaRendererMF(renderer);}catch(_e3796){}/* [giro 3796] il distacco esatto, oltre a quello a maggioranza */
       try{const L=window.__CPM_LUCE1676;if(L&&sr.current&&L.F===sr.current._lu1676)_spoglia2482(L);}catch(_e2482){}
       /* [giro 2482c · PO-2709] ogni testimone-oggetto nato durante questa partita (window.__CPM_*) resta ai soli valori semplici: il robot giocatore
          ha trovato la scena della partita finita viva fino alla partita dopo da window.__CPM_FOLLA129.corpi2705 (una funzione della folla, giro 2705) */
-      try{if(_F2482)for(const k of Object.keys(window)){if(!k.startsWith('__CPM_'))continue;const v=window[k];if(v&&typeof v==='object'&&!_primaO2482.has(v)&&_ora2797.has(v)&&Object.getPrototypeOf(v)===Object.prototype)_spoglia2482(v);}}catch(_e2482){}
+      try{if(_F2482)for(const k of Object.keys(window)){if(!k.startsWith('__CPM_'))continue;if(k==='__CPM_CAREER')continue;/* [giro 3797] gli handler della carriera (solo collaudo) non sono della partita: spogliati qui, le prove della Nazionale giocata cadevano al fischio (screen is not a function) */const v=window[k];if(v&&typeof v==='object'&&!_primaO2482.has(v)&&_ora2797.has(v)&&Object.getPrototypeOf(v)===Object.prototype)_spoglia2482(v);}}catch(_e2482){}
       try{if(_F2482&&typeof _lasciaGl2482==='function')_lasciaGl2482(renderer.getContext());}catch(_e2482){}
       try{renderer.forceContextLoss();}catch(e){}try{renderer.dispose();}catch(e){}// 5.69.3: rilascia il contesto WebGL della partita a fine match → non si accumula tra una partita e l'altra
       };

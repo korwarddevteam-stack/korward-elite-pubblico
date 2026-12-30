@@ -67,7 +67,7 @@ async function braccio(tipo) {
   }
   await ctx.close(); return R;
 }
-const G = await braccio('G'); const Q = await braccio('Q');
+const ARMI = (process.env.CPM_ARMS || 'GQ').split(''), nullo = t => ({ tipo: t, trovata: false }), [G, Q] = await Promise.all(['G', 'Q'].map(t => ARMI.includes(t) ? braccio(t) : nullo(t)));/* [giro 3797] insieme, ognuno nella sua scheda */
 await browser.close(); srv.close();
 const pt = (a, b) => a > b ? 3 : a === b ? 1 : 0;
 const tabOk = x => x.tab && x.dopo && x.dopo.em;
@@ -80,6 +80,7 @@ const okQ = Q.trovata && Q.prima.w === 9 && Q.prima.em.qi === 0 && Q.step === 'b
 const okE = errori.length === 0;
 const rid = x => JSON.stringify({ trovata: x.trovata, w: x.prima && x.prima.w, ph: x.prima && x.prima.em && x.prima.em.ph, step: x.step, apri: x.apri, fischio: x.fischio, tab: x.tab, scr: x.dopo && x.dopo.scr, wDopo: x.dopo && x.dopo.w, clubW: x.dopo && x.dopo.clubW, gi: x.dopo && x.dopo.em && x.dopo.em.gi, qi: x.dopo && x.dopo.em && x.dopo.em.qi, qp: x.dopo && x.dopo.em && x.dopo.em.qp, fine: x.fine });
 console.log('G ' + rid(G)); console.log('Q ' + rid(Q));
-console.log(`G girone giocato in estate ${okG ? 'ok' : 'NO'} · Q qualificazione giocata in sosta ${okQ ? 'ok' : 'NO'} · errori pagina ${errori.length}${errori.length ? ' ' + errori[0] : ''}`);
+console.log(`G girone giocato in estate ${okG ? 'ok' : ARMI.includes('G') ? 'NO' : 'saltato'} · Q qualificazione giocata in sosta ${okQ ? 'ok' : ARMI.includes('Q') ? 'NO' : 'saltato'} · errori pagina ${errori.length}${errori.length ? ' ' + errori[0] : ''}`);
 if (RED) { const cade = !okG || !okQ; console.log(cade ? '✅ il rosso (__CPM_NO_G723) fa cadere la prova' : '❌ il rosso non si distingue'); process.exit(cade ? 0 : 1); }
-console.log(okG && okQ && okE ? '✅ Nazionale giocata: estate e soste percorse dal vivo' : '❌ Nazionale giocata non conforme'); process.exit(okG && okQ && okE ? 0 : 1);
+const tutti = okE && ARMI.length > 0 && (okG || !ARMI.includes('G')) && (okQ || !ARMI.includes('Q'));
+console.log(tutti ? '✅ Nazionale giocata: estate e soste percorse dal vivo' : '❌ Nazionale giocata non conforme'); process.exit(tutti ? 0 : 1);
