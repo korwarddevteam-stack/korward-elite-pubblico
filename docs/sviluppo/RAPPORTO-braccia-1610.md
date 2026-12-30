@@ -1724,3 +1724,51 @@ Misura dopo: porta intera in tutte le scene di tiro del guardiano, pallone dentr
 - **Guardiano** `npm run volano-366` riscritto a passo fisso: 42 s invece di circa 235; verde, rosso 366 (0,188) e rosso 3750 tutti riconosciuti. La tolleranza passa da 0,06 (sei letture a orologio per scena) a 0,10 u, ma ora vale a ogni fotogramma e anche verso il basso.
 - **Vicini verdi:** 20 su gambe, piedi e difensori (`guardia-1683` dura 192 s).
 - **Non girati:** gate completo, partita-vera, telefono.
+
+## Giro 3783 · PO-4010 — festa sul pullman: niente braccio solo teso, teste dritte
+- **Difetto:** sul pullman scoperto un compagno di spalle teneva un braccio solo dritto in alto, fermo (si può fraintendere), un altro aveva la testa rovesciata all'indietro. Venivano da due clip del pacchetto rohr.
+- **Misura:** `rohr-pointing-up-cheering` braccio solo teso nel 35% dei passi; `rohr-hands-up-looking-up` testa a 108 gradi (le altre feste 32-43). Censite 25 esultanze a mano e le clip di tutti i pacchetti: nessun altro caso di festa. Resta il pugno chiuso che pompa (`rohr-fist-up-cheering`), voluto; i cartellini dell'arbitro non sono feste.
+- **Correzione:** `_festa3783` (src/11) al caricamento: la prima clip diventa due pugni al cielo alternati, la seconda raddrizza collo e testa di 64 gradi (ora 44). Vale in ogni scena. Rosso `__CPM_NO_G3783`.
+- **Guardiano:** `festa-pose-3783` (verde e rosso, 18 s).
+- **Controlli toccati:** `indice-2151` e `polsi-festa-2980` misurano la clip di prima, quindi girano con la 3783 spenta. `pugno-2021` era cieco dalla 812 (la scena si apre a pugno già alzato, lui scartava i primi 60 disegni): ora guarda da subito, soglie uguali.
+- **Verdi:** clip-180, gavettone-887, tifosi-parata-2830, parata-705/838/1029/1755, parata-gente-2534, braccia-festa-3268, festa-ferma-3267, festa-composta, festa-braccia-3114, autografi-883/1877/tutti-3222, volti-parata-2716; mappa-unica, test:logic 81/0.
+- **Non giudicato:** mani-parata-1680 supera 280 s. Non girati: gate completo, partita-vera, telefono.
+
+## Giro 3784 · PO-4011 — scuola calcio: nessun bambino si copre il viso col braccio
+- **Segnalazione:** l'avambraccio del bambino a destra sembra entrare nella testa (video 05-01).
+- **Misura:** non ci entra (almeno 5 cm fra l'asse del braccio e la testa; guardato di fronte, dall'alto, da dietro). Alzava il pugno col braccio dal lato della camera, che gli passava davanti al viso nel 66% dei campioni e, della stessa pelle, sembrava attraversarlo.
+- **Provato e scartato:** pugno al bambino di sinistra, col braccio lontano: in basso sembrava un saluto militare.
+- **Correzione:** i quattro bambini applaudono tutti, ognuno col suo ritmo (`clipB`, src/16). Rosso `__CPM_NO_G3784`. L'ospedale non cambia.
+- **Guardiano:** `viso-bimbi-3784` (10 s): viso coperto 0 0 0 0, rosso 0 0 66 0. `gambe-bimbi-3125`: il suo braccio rosso ora spegne anche la 3784.
+- **Verdi:** gambe-bimbi-3125, posa-bimbi-3461, striscione-scuola-3381, scuola-1172, scuola-1770, viso-impegni-2663, applausi-bimbi-3408 su scuola e ospedale; mappa-unica, test:logic 81/0.
+- **Rosso già sulla base:** applausi-bimbi-3408 sulla parata (batte un bambino su due). Non girati: gate completo, partita-vera, telefono.
+
+## Giro 3785 · PO-4012 — solo controllo: gli applausi dei bambini alla parata
+- **Rosso già sulla base:** `applausi-bimbi-3408` chiedeva due bambini che applaudono negli ultimi 2 secondi; ne passa uno solo. Il gioco non ha difetti: su otto bambini tre hanno una mossa d'applauso, gli altri ne hanno una diversa.
+- **Correzione (solo la prova):** 14 secondi di scena; ogni bambino con una mossa d'applauso che resta in vista almeno 1 secondo deve battere almeno due volte coi palmi di fronte, e almeno uno ci deve essere. Il minimo scende da due a uno, in cambio nessuno di loro può non battere.
+- **Prova:** parata verde e rosso giusti 3 volte su 3; scuola e ospedale invariati e verdi.
+
+## Giro 3786 · PO-4013 — dopo una parata la porta non esce più di lato
+- **Trovato** in partite vere (seme 451, highlight 5 e 7): nel finale la camera girava verso l'eroe, la porta usciva per metà dallo schermo, poi tornava indietro.
+- **Causa:** la regola 3731 (eroe e porta insieme) partiva solo 0,5 s dopo l'inizio del finale e con calma; prima lo sguardo stava tutto sull'eroe.
+- **Correzione (src/12, `_s86`, rosso `__CPM_NO_G3786`):** lo sguardo parte già fra eroe e porta. Il palo più lontano passa da 1,15-1,18 volte il bordo a 0,88-0,98.
+- **Guardiano:** `parata-dritta-3786` (30 s), verde e rosso giusti su tre partenze. 16 controlli vicini verdi, mappa-unica, test:logic 81/0.
+- **Limite:** se il pallone rotola via di lato la camera non lo segue: restano eroe e porta (scelta del 3731).
+- Foto: `parata-dritta-3786-prima-dopo.jpg` (sopra prima, sotto dopo). Non girati: gate completo, partita-vera, telefono.
+
+### Aggiunta ai giri 3785 e 3786, dopo l'unione con la 814
+- `applausi-bimbi-3408` era ancora instabile: abbinava il bambino alla mossa del tifoso più vicino e a volte ne prendeva un altro. Ora segue il legame vero (`userData.rig1108.kid`). Un bambino visto meno di 2 secondi deve battere almeno una volta, sopra i 2 secondi due. 12 prove su 12 verdi, anche a coppie.
+- Rifatti 32 controlli dei giri recenti: 30 verdi al primo colpo; `intercetto-quadro-3734` rosso una volta a computer carico (gi57 0,68 contro 0,70), poi verde due volte su due.
+
+## Giro 3787 · PO-4014 — tre controlli automatici tornati a vedere (solo prove, gioco invariato)
+
+Il braccio verde (il gioco) era a posto in tutti e tre; era il braccio rosso, quello che simula il difetto, a non separare piu'.
+
+- `contrasto-1978`: dal giro 3557 la camera si abbassa per conto suo vicino alla nostra porta. Nel rosso si spegne anche il 3557 (camera a 6,1 u contro 1,6). Partenza fissa `CPM_CASO`. Scarto di taglia del solo rosso 0,03 invece di 0,05 (gi133: 0,042-0,048 su cinque partenze). Limiti del verde invariati.
+- `recupero-viso-2783`: si giudica il giro della camera attorno all'eroe, che e' cio' che la regola toglie (0,46 contro 2,51 rad, uguale su tre partenze). Limite nuovo 1,2 anche per il verde; resta quello dei 6 fotogrammi di schiena.
+- `visi-spogliatoio-2939`: la ripresa coi compagni arriva ai passi 20-50 (si guardava da 80). Compagni 0,96 contro 1,13. Limite dell'eroe piu' severo, da 1,24 a 1,16 (1,11 contro 1,21).
+
+Rimisurati e verdi: testa-insegue-3631, duello-davanti-2495, quadro-tiro-1804 (una volta ciascuno).
+Aperto: spalle-146, alzata della coppa, quota del collo -0,0468 contro il limite -0,045 (circa 3 mm) e un campione dell'eroe a 2,256 contro 2,30. Limiti non toccati.
+Guardate anche otto partite intere (semi 457-464): nessun difetto nuovo da correggere.
+Non girati: gate completo, partita-vera.

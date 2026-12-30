@@ -31,9 +31,9 @@ function braccio(nome, x) {
   Object.entries(z.k).sort((a, b) => b[1].sk - a[1].sk).slice(0, 6).forEach(([k, w]) => console.log(`        ${k.padEnd(30)} ${w.c} · scivola ${(100 * w.sk / w.c).toFixed(1)}%`));
   return { ...z, p };
 }
-const V = braccio('verde', {}), R = braccio('rosso', { __CPM_NO_G1022C: 1, __CPM_NO_G1022D: 1 });
+const V = braccio('verde', {}), R = braccio('rosso', { __CPM_NO_G1022C: 1, __CPM_NO_G1022D: 1, __CPM_NO_G3763: 1, __CPM_NO_G3764: 1 });
 if (!V || !R || !V.c || !R.c) { console.log('❌ NON GIUDICATO: un braccio senza fotogrammi del gesto miss'); process.exit(2); }
 const c1 = R.p >= 1.5 * V.p && R.p >= 8, c2 = V.p <= 6;
-console.log(`  [${c1 ? 'ok' : 'NO'}] rosso __CPM_NO_G1022C+D: scivola ${R.p.toFixed(1)}% >= 8% e >= 1,5 x verde (il guardiano vede il difetto)`);
+console.log(`  [${c1 ? 'ok' : 'NO'}] rosso __CPM_NO_G1022C+D+3763+3764: scivola ${R.p.toFixed(1)}% >= 8% e >= 1,5 x verde (il guardiano vede il difetto)`);
 console.log(`  [${c2 ? 'ok' : 'NO'}] verde: scivola ${V.p.toFixed(1)}% <= 6%`);
 const ok = c1 && c2; console.log(ok ? '✅ piedi-1022 VERDE' : '❌ piedi-1022 ROSSO'); process.exit(ok ? 0 : 1);

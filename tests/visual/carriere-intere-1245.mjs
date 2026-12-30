@@ -97,11 +97,32 @@ async function giocaCarriera(nome, prof) {
   const snapP = () => page.evaluate(() => { const c = window.__CPM_CAREER; try { return c ? c.snapshot() : null; } catch (e) { return null; } }).catch(() => null);
   const ping = async (ms = 6000) => { const t = Date.now(); try { await Promise.race([page.evaluate(() => 1), new Promise((_, rj) => setTimeout(() => rj(new Error('timeout')), ms))]); return Date.now() - t; } catch (e) { return -1; } };
 
+  /* [giro 3794 · PO-4021] CPM_TEMPI=1: a ogni fine stagione peso del salvataggio (e chi lo fa crescere), memoria dopo la pulizia, tempo per scrivere
+     e rileggere, riapertura dell'app da zero fino alla Home della carriera, e i passi della settimana (mediana e massimo). */
+  const passi3794 = [];
+  const tempi3794 = async (sn) => {
+    const cdp = await ctx.newCDPSession(page);
+    const heap = async () => { await cdp.send('HeapProfiler.collectGarbage'); await sleep(200); await cdp.send('HeapProfiler.collectGarbage'); const h = await cdp.send('Runtime.getHeapUsage'); const d = await cdp.send('Memory.getDOMCounters'); return { mb: +(h.usedSize / 1048576).toFixed(1), nodi: d.nodes, ascolt: d.jsEventListeners }; };
+    const h0 = await heap();
+    const x = await page.evaluate(() => {
+      const L = {}; let tot = 0; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i), n = k.length + (localStorage.getItem(k) || '').length; tot += n; const g = k.replace(/^(cpm-t703|cpm-scena).*/, '$1*'); L[g] = (L[g] || 0) + n; }
+      const s = localStorage.getItem('cpm-v3') || '{}'; const med = f => { const t = []; for (let i = 0; i < 15; i++) { const a = performance.now(); f(); t.push(performance.now() - a); } return +t.sort((a, b) => a - b)[7].toFixed(2); };
+      const j = JSON.parse(s), c = Object.entries(j.player || {}).map(([k, v]) => [k, (JSON.stringify(v) || '').length]).sort((a, b) => b[1] - a[1]).slice(0, 14);
+      return { kb: +(s.length / 1024).toFixed(1), totKb: +(tot / 1024).toFixed(1), chiavi: Object.entries(L).sort((a, b) => b[1] - a[1]).slice(0, 6), campi: c, leggi: med(() => JSON.parse(localStorage.getItem('cpm-v3'))), scrivi: med(() => localStorage.setItem('cpm-prova3794', JSON.stringify(j))) + (localStorage.removeItem('cpm-prova3794'), 0) }; });
+    const P = passi3794.splice(0).sort((a, b) => a - b);
+    const t0 = Date.now(); await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'commit', timeout: 90000 });
+    await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0 && /CONTINUA/i.test(document.body.innerText); }, null, { timeout: 90000 }).catch(() => {}); const home = Date.now() - t0;
+    const t1 = Date.now(); await page.getByText('CONTINUA', { exact: false }).first().click({ timeout: 6000 }).catch(() => {}); await page.waitForFunction(() => !!window.__CPM_CAREER, null, { timeout: 40000 }).catch(() => {}); const carr = Date.now() - t1; await sleep(1500);
+    const h1 = await heap(); await cdp.detach().catch(() => {});
+    const r = { S: sn, ...x, passoMed: P[P.length >> 1], passoMax: P[P.length - 1], passi: P.length, home, carriera: carr, memFine: h0, memRiaperta: h1 };
+    (C.tempi3794 = C.tempi3794 || []).push(r); console.log('TEMPI', nome, JSON.stringify(r));
+  };
   let prev = null, fermo = 0, stagFatte = 0, eta0 = prof.eta, partiteVere = 0, ricaricato = false, ultimaStag = 1;
   const MAXPASSI = +(process.env.CPM_MAXPASSI || 1100);
   while (C.passi++ < MAXPASSI && stagFatte < prof.stag) {
     ctxLabel = 'passo' + C.passi;
-    const r = await page.evaluate(() => { const c = window.__CPM_CAREER; if (!c) return null; let res; try { res = c.step(); } catch (e) { res = 'error:' + e.message; } try { c.dismiss(); } catch (e) {} return res; }).catch(e => 'error:' + e.message);
+    const t3794 = Date.now(); const r = await page.evaluate(() => { const c = window.__CPM_CAREER; if (!c) return null; let res; try { res = c.step(); } catch (e) { res = 'error:' + e.message; } try { c.dismiss(); } catch (e) {} return res; }).catch(e => 'error:' + e.message);
+    if (process.env.CPM_TEMPI) { await page.evaluate(() => new Promise(f => requestAnimationFrame(() => setTimeout(f, 0)))).catch(() => {}); passi3794.push(Date.now() - t3794); }
     if (r == null) { dif('blocco', 'harness __CPM_CAREER sparito (pagina ricaricata o crollata)'); break; }
     await sleep(110);
     const st = await get(); if (!st) { if ((await ping()) < 0) { dif('blocco', 'pagina non risponde dopo ' + C.passi + ' passi'); break; } continue; }
@@ -172,6 +193,7 @@ async function giocaCarriera(nome, prof) {
         else if (p2 && (ls.season !== p2.season || ls.club !== (p2.club && p2.club.id) || ls.totalGoals !== p2.totalGoals || ls.name !== p2.name)) dif('salvataggio', `${where}: disco ≠ partita (stagione ${ls.season}/${p2.season}, club ${ls.club}/${p2.club && p2.club.id}, gol totali ${ls.totalGoals}/${p2.totalGoals})`);
         if (p.proStatus === 'pro' && prof.u18 && !C.passaggioPro) C.passaggioPro = stagFatte;
       }
+      if (process.env.CPM_TEMPI) await tempi3794(st.season + 1);
       if (scr === 'careerEnd') break;
       { const g3 = await get(); if (g3 && (g3.screen === 'careerEnd')) { C.fineCarriera = { stagione: st.season, eta: (await snapP() || {}).age }; console.log('FINE-CARRIERA', nome, JSON.stringify(C.fineCarriera)); break; } }
       prev = null; ultimaStag = st.season + 1; continue;
