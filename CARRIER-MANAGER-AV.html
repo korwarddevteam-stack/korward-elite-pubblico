@@ -43688,7 +43688,8 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                 for(const o of [0,1.6,-1.6,3.2,-3.2]){_z=clamp(z0+o,-29,29);if(!players.some(q=>q&&q.mesh&&q.mesh!==m&&Math.hypot(q.mesh.position.x-x0,q.mesh.position.z-_z)<1.4))break;}
                 m.position.x=m._px=m._ctx=x0;m.position.z=m._pz=m._ctz=_z;m._hvx=0;m._hvz=0;m.rotation.y=Math.atan2(hero.position.x-x0,hero.position.z-_z);
                 if(_CPM_TEST&&typeof window!=='undefined'&&Array.isArray(window.__CPM_G3643))window.__CPM_G3643.push({k:P.hlSitKey,posto:1});}}}
-            const _d42=(tlMap&&hero&&!P.hlDef&&isResult&&!(typeof window!=='undefined'&&(window.__CPM_NO_G3642||window.__CPM_NO_G226||window.__CPM_NO_G1491)))?sr.current:null;
+            const _s99=!!(isResult&&sr.current._g364&&sr.current._g364.k===P.hlSitKey&&P.hlOutcomeKind!=="blocked"&&tlSeg&&!tlSeg.some(q=>q&&q.tag==='feint')&&!(typeof window!=='undefined'&&window.__CPM_NO_G3799));/* [giro 3799] cross dalla fascia senza finta: niente duello, il terzino accompagna (regola nell'esecutore) */
+            const _d42=(tlMap&&hero&&!P.hlDef&&isResult&&!_s99&&!(typeof window!=='undefined'&&(window.__CPM_NO_G3642||window.__CPM_NO_G226||window.__CPM_NO_G1491)))?sr.current:null;
             const _eD42=_s=>!!_s&&(_s.fromId==='HERO'||_s.toId==='HERO')&&(_s.kind==='dribble'||_s.tag==='slow');
             if(_d42&&!_tn585d&&!_eD42(sg)){const S6=_d42;
               if((!S6._du226||S6._du226.k!==P.hlSitKey)&&_nero43()){
@@ -43701,7 +43702,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                     const _x6=clamp(_X+3.3,-47,47),_z6=clamp(_Z+_sd*0.6*0.68,-29,29);_bm.position.x=_x6;_bm.position.z=_z6;_bm._px=_x6;_bm._pz=_z6;_bm._hvx=0;_bm._hvz=0;_bm._ctx=_x6;_bm._ctz=_z6;_bm.rotation.y=Math.atan2(hero.position.x-_x6,hero.position.z-_z6);
                     S6._du226={k:P.hlSitKey,m:_bm,sd:_sd,bx:null,by:0,bi:_j,ai:_ai6,cx:_x6,cz:_z6,p42:_j,gx:_x6+50,gy:_z6/0.68+50};}}}
               const _D=S6._du226;if(_D&&_D.k===P.hlSitKey&&_D.p42>bi&&_D.m){_du226=_D;_D.fr=(S6._fr226|0);}}
-            if(tlMap&&hero&&!P.hlDef&&(sg.fromId==='HERO'||sg.toId==='HERO')&&(sg.kind==='dribble'||sg.tag==='slow'||(_tn585d&&sg.kind==='tunnel'))&&!(typeof window!=='undefined'&&window.__CPM_NO_G226)){const S6=sr.current;
+            if(tlMap&&hero&&!P.hlDef&&!_s99&&(sg.fromId==='HERO'||sg.toId==='HERO')&&(sg.kind==='dribble'||sg.tag==='slow'||(_tn585d&&sg.kind==='tunnel'))&&!(typeof window!=='undefined'&&window.__CPM_NO_G226)){const S6=sr.current;
               if(!S6._du226||S6._du226.k!==P.hlSitKey){let _bm=null,_bd=1e9,_ai6=0;
                 ['DEF1','DEF2','DEF3'].forEach(_id=>{const _mm=tlMap[_id];if(!_mm||_mm===hero||_mm===awayGkMesh||!sg.before[_id])return;const _d=Math.hypot(_mm.position.x-hero.position.x-2,_mm.position.z-hero.position.z);if(_d<_bd){_bd=_d;_bm=_mm;}});
                 /* se il copione non ha un difensore, o ce l'ha lontano, il duello lo fa l'avversario di movimento piu' vicino: lo si guida a parte (guardia a fine fotogramma) */
@@ -43768,6 +43769,12 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                   if(_b&&_b.m===m){if(!_b.via&&hero.position.x-m.position.x>-0.5)_b.via=1;
                     const _X=_b.via?hero.position.x-2.6:_b.x-0.3,_Z=_b.via?hero.position.z+_b.sd*1.5:_b.z+_b.sd*1.1;
                     _ax390=_X+50;_ay390=_Z/0.68+50;m._ctx=_X;m._ctz=_Z;}}}
+              /* [giro 3799 PO-4026, rosso __CPM_NO_G3799] CROSS SENZA FINTA: IL TERZINO ACCOMPAGNA DI FIANCO. MISURATO (partite vere, semi 622 hl 3 e 604 hl 5, «Cross sul primo palo»): nel tratto
+                 prima del cross il duello lo voleva 2,3 u davanti all'eroe e quasi sulla sua linea; l'eroe gli correva addosso e per 0,3-0,5 s i due corpi stavano a 1,3 u, uno dentro l'altro. Ora il
+                 suo punto resta almeno 2,2 u dalla parte della porta e mai piu' di 0,8 u davanti: corre con lui e gli lascia la fascia. Esclusi il cross murato e le scene con la finta (3798). */
+              if(_s99&&id[0]==='D'&&bi<tlBuildN){
+                const _hx=hero.position.x,_hz=hero.position.z,_sd=_hz>0?-1:1;let _X=G2X(_ax390),_Z=G2Z(_ay390);
+                if(Math.hypot(m.position.x-_hx,m.position.z-_hz)<5&&(_Z-_hz)*_sd<2.2&&_X-_hx>-2.5&&_X-_hx<5){_X=Math.min(_X,Math.max(_hx+0.8,m.position.x+0.8));_Z=_hz+_sd*2.2;_ax390=_X+50;_ay390=_Z/0.68+50;m._ctx=_X;m._ctz=_Z;}}
               if(id==='HERO'&&(sg.kind==='pass'||sg.kind==='through')&&Math.hypot(b2[0]-a[0],b2[1]-a[1])<0.5&&sg.from){
                 /* [7.414.0 gi24/gi79, rosso del guardiano allargato: palla 27-31u, eroe 0,0u] CHI GIOCA IL
                    FILTRANTE SEGUE LA GIOCATA. Il passo del 7.390 copre chi RICEVE (viene incontro al pallone);
