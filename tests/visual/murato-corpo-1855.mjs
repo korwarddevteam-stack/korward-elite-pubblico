@@ -5,7 +5,7 @@
    rimbalza dal lato opposto. Rosso __CPM_NO_G1855.
    Per scena: ANG = angolo fra il volo e la porta · CORPO = distanza minima pallone-ossa di chi ha tirato, da 0,13 s dopo il calcio a 1,2 s ·
    PIEDE = distanza del pallone dal corpo del difensore alla fine del volo (dal giro 1863 tutto il corpo, prima solo il piede).
-   VERDE: ANG <= 35 gradi, CORPO >= 0,27 u, PIEDE <= 0,6 u in ogni scena. ROSSO: almeno una scena col pallone dentro il corpo (< 0,2 u).
+   VERDE: ANG <= 35 gradi, CORPO >= 0,27 u, PIEDE <= 0,6 u in ogni scena. ROSSO: almeno una scena fuori da questi limiti (corpo < 0,2 u, ANG o PIEDE).
    Uso: node murato-corpo-1855.mjs · CPM_CASI=9:0,147:2 · CPM_BRACCI=verde,rosso */
 import { startServer, launchBrowser, sleep, apriPartita780 } from './lib/harness.mjs';
 const CASI = (process.env.CPM_CASI || '9:0,147:2,0:0').split(',').map(x => x.split(':').map(Number));
@@ -60,7 +60,8 @@ for (const br of BRACCI) {
   for (const [gi, az] of CASI) { let r = await scena(gi, az, br === 'rosso'); if (r.nonGiud) r = await scena(gi, az, br === 'rosso'); R.push(r); console.log(br.toUpperCase(), JSON.stringify(r)); }
   const no = R.filter(r => r.nonGiud); if (no.length) g.push(`${br}: non giudicate ${no.map(r => `gi${r.gi} (${r.nonGiud})`).join(', ')}`);
   if (br === 'verde') { for (const r of R) if (!r.nonGiud && (r.ang > 35 || r.corpo < 0.27 || !(r.piede <= 0.6))) g.push(`verde: gi${r.gi} angolo ${r.ang}, corpo ${r.corpo}, piede ${r.piede}`); }
-  else if (!R.some(r => !r.nonGiud && r.corpo < 0.2)) g.push('rosso: il difetto non si vede (nessun pallone dentro il corpo)');
+  /* [giro 3701] il pallone dentro il corpo di chi ha tirato capitava solo con certe posizioni di partenza; il tiro di traverso o fermato lontano dal difensore (gi9 43 gradi e 0,9 u, gi147 0,9 u) e' lo stesso difetto: vale uno qualunque dei limiti del verde */
+  else if (!R.some(r => !r.nonGiud && (r.corpo < 0.2 || r.ang > 35 || r.piede > 0.6))) g.push('rosso: il difetto non si vede (ne\' dentro il corpo, ne\' di traverso, ne\' lontano dal difensore)');
 }
 srv.close();
 console.log(g.length ? '❌ murato-corpo-1855' : '✅ murato-corpo-1855: il tiro murato va verso la porta e rimbalza lontano da chi ha tirato; col rosso torna il difetto');

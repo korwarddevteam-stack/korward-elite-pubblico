@@ -14,6 +14,7 @@ const save = JSON.parse(fs.readFileSync(new URL('./fixtures/save-190-s12-ovr93.j
 const srv = await startServer(); const b = await launchBrowser();
 const ctx = await b.newContext({ viewport: { width: 412, height: 915 } }); const page = await ctx.newPage(); await installCdnRoutes(page);
 const pe = []; page.on('pageerror', e => pe.push(String(e.message).slice(0, 160)));
+const PASSO = !!+(process.env.CPM_MIS_MIN || 0); if (PASSO) { await page.clock.install(); await page.addInitScript(() => { window.__CPM_NO_ESIT2112 = 1; }); }
 await page.addInitScript(([s, r, r2]) => { window.__CPM_GLB = true; window.__CPM_CINE = 1; if (r === 1) window.__CPM_NO_G1029P = 1; if (r === 2) window.__CPM_NO_G1501 = 1; window.__CPM_PRESENT = 1; window.__CPM_REALWAIT = 1; window.__CAD1029 = +(r2 || 0); try { localStorage.setItem('cpm-v3', s); localStorage.setItem('cpm-match-speed', '2'); } catch (e) {} }, [JSON.stringify(save), process.env.CPM_ROSSO_ARB ? 2 : process.env.CPM_ROSSO1029 ? 1 : 0, process.env.CPM_CAD1029 || 0]);
 await page.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 });
 await page.waitForFunction(() => !!document.getElementById('root').children.length, null, { timeout: 90000 }); await sleep(1000);
@@ -50,19 +51,28 @@ try { await page.getByText('Continua', { exact: false }).first().click({ timeout
 await page.waitForFunction(() => !!window.__CPM_CAREER, null, { timeout: 60000 });
 try { await page.evaluate(() => window.__CPM_CAREER.dismiss()); } catch (e) {}
 await page.evaluate(() => window.__CPM_CAREER.playMatch());
-let auto = false, fotoFatta = false; const t0 = Date.now(), fasi = []; let ult = '';
+let scelte = 0, auto = false, fotoFatta = false; const t0 = Date.now(), fasi = []; let ult = '';
 /* [rossi del treno 23/12, corsa 51283292527] SI ASPETTA LA MISURA, NON UN TEMPO: sul runner (due core, piu' pagine insieme) in secondi-corpo in scelta
    la sonda chiudeva con 0-26 s misurati dopo il suo tempo fisso, e il guardiano usciva non giudicato. Con CPM_MIS_MIN la partita continua
    oltre il tempo dato finche' la misura non e' arrivata, al piu' due volte quel tempo. */
 const MISMIN = +(process.env.CPM_MIS_MIN || 0);
 const misura0 = () => page.evaluate(() => { const P = window.__P1029; return P ? (P.tot.hl_choose||0) : 0; }).catch(() => 0);
-while (Date.now() - t0 < (MISMIN ? 2 * TMAX : TMAX)) {
-  if (MISMIN && Date.now() - t0 >= TMAX && await misura0() >= MISMIN) break;
+while (Date.now() - t0 < (MISMIN ? 4 * TMAX : TMAX)) {
+  if (MISMIN && !PASSO && Date.now() - t0 >= TMAX && await misura0() >= MISMIN) break;
   const ph = await page.evaluate(() => window.__CPM_PHASE ? window.__CPM_PHASE() : null).catch(() => null);
   if (ph !== ult) { fasi.push(`${Math.round((Date.now() - t0) / 1000)}s:${ph}`); ult = ph; }
   if (!auto && ph && await page.evaluate(() => typeof window.__CPM_AUTOPLAY === 'function').catch(() => false)) { await page.evaluate(() => window.__CPM_AUTOPLAY(true, { seed: 11, policy: 'mano', tickMs: 150 })).catch(() => {}); auto = true; }
+  /* [giro 3701] LA SCELTA SI MISURA A PASSO FISSO. Sul runner lento un fotogramma ogni 1-1,7 s azzerava le code: 5 secondi-corpo misurati su 60 in cinque minuti (corsa 52649445627).
+     Ora in scelta il pilota automatico si ferma e l'orologio della pagina va avanti di 50 ms per fotogramma, 5 s per scena (circa 200 secondi-corpo): stessa misura su ogni macchina. */
+  if (PASSO && ph === 'hl_choose') {
+    await page.evaluate(() => window.__CPM_AUTOPLAY(false)).catch(() => {});
+    for (let k = 0; k < 8; k++) { try { await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now()) + 100 + k * 300)); break; } catch { /* l'orologio e' andato avanti */ } }
+    for (let i = 0; i < 100 && (i % 20 || await page.evaluate(() => window.__CPM_PHASE()) === 'hl_choose'); i++) await page.clock.runFor(50);
+    scelte++; if (await misura0() >= MISMIN ) break;
+    await page.clock.resume(); await page.evaluate(() => window.__CPM_AUTOPLAY(true, { seed: 11, policy: 'mano', tickMs: 150 })).catch(() => {});
+    for (let i = 0; i < 100 && await page.evaluate(() => window.__CPM_PHASE()) === 'hl_choose'; i++) await sleep(300); continue; }
   if (ph === 'hl_choose' && !fotoFatta) { fotoFatta = true; await sleep(3500); await page.screenshot({ path: new URL(`scelta-${process.env.CPM_ROSSO_ARB ? 'arb' : process.env.CPM_ROSSO1029 ? 'rosso' : 'verde'}.jpg`, OUT).pathname, type: 'jpeg', quality: 82 }); }
-  if (ph === 'ended') break; await sleep(1000);
+  if (ph === 'ended') break; await sleep(PASSO ? 150 : 1000);
 }
 const R = await page.evaluate(() => { const P = window.__P1029; return { tot: P.tot, flag: P.flag, flagArb: P.flagArb || {}, totI: P.totI || {}, flagI: P.flagI || {}, strI: P.strI || {}, arbY: P.arbY || null, casi: P.casi }; });
 await page.screenshot({ path: new URL('partita-fine.jpg', OUT).pathname, type: 'jpeg', quality: 70 });
