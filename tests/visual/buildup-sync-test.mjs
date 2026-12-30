@@ -65,6 +65,10 @@ for (const gi of SCENE) {
     await sleep(2600);
     let fr = []; try { fr = await page.evaluate(() => window.__CPM_REC_DRAIN()); } catch (e) { }
 
+    /* [giro 3858 · PO-4085] LA RIMESSA IN VOLO NON E' COSTRUZIONE: dal giro 3634 chi sceglie col pallone in aria vede finire la rimessa e la sequenza aspetta (tl acceso, tempo fermo). Quei fotogrammi
+       si giudicavano come una conduzione («palla 13 u, eroe 0,2»): ora la costruzione comincia quando il pallone e' arrivato, e la registrazione dura altri 2,6 s. L'ingresso resta giudicato. */
+    if (fr.some(q => q.rim)) { await sleep(2600); try { fr.push(...await page.evaluate(() => window.__CPM_REC_DRAIN())); } catch (e) { } for (const q of fr) if (q.rim) q.tl = 0; }
+
     let n = 0, salto = 0, saltoCtx = null, camB = 0, camH = 0, guidato = 0, carB = 0, carH = 0, carN = 0;
     for (let i = 1; i < fr.length; i++) {
       const a = fr[i - 1], c = fr[i];

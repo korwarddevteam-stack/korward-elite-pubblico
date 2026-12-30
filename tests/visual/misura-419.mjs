@@ -18,7 +18,7 @@ export const CASI419 = [
 ];
 export async function caso419(b, port, caso, { lab = /Testa di potenza/, rosso = [], orig = true, foto = null, gira = +(process.env.CPM_GIRA || 0) } = {}) {
   const page = await b.newPage({ viewport: { width: 412, height: 915 }, deviceScaleFactor: foto ? 2 : 0.5 }); await installCdnRoutes(page);
-  await page.addInitScript(r => { window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; window.__CPM_GLB = true; window.__CPM_REC = 1; window.__CPM_REALWAIT = 1; for (const f of r) window[f] = 1; }, rosso);
+  await page.addInitScript(r => { window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; window.__CPM_GLB = true; window.__CPM_REC = 1; window.__CPM_REALWAIT = 1; window.__CPM_NO_ESIT2112 = 1;/* [giro 3858] su una macchina lenta scattava «Troppo tardi» prima della scelta della sonda e il colpo di testa non partiva */ for (const f of r) window[f] = 1; }, rosso);
   try {
     await openMatch(page, port, { skipLoadAll: true, name: 'Testa 419' }); await sleep(1500);
     await page.waitForFunction(() => (window.__CPM_MXCLIP | 0) > 0, null, { timeout: 90000 }).catch(() => {});
@@ -47,7 +47,7 @@ export async function caso419(b, port, caso, { lab = /Testa di potenza/, rosso =
     const T = await page.evaluate(() => ({ c121: (window.__CPM_CONT121 || []).slice(), c53: (window.__CPM_CONT53 || []).slice(), o26: (window.__CPM_ORIG26 || []).length }));
     const c = T.c121.find(x => x.act === 'header') || null; const c53 = T.c53.find(x => x.tipo) || T.c53[0] || null;
     return { k: caso.k, seed: pr.seed, lab: pr.lab, hl: pr.hl.type + '/' + pr.hl.variant, ang: c ? c.a : null, palla: c ? c.db : null, porta: c ? c.gx : null, x: c ? c.x : null, z: c ? c.z : null,
-      a53: c53 ? c53.a : null, x53: c53 ? c53.x : null, z53: c53 ? c53.z : null, gx53: c53 ? c53.gx : null, o26: T.o26, archi: T.c121.map(x => `${x.act}/${x.bg}:${x.a}`).join(' ') };
+      a53: c53 ? c53.a : null, x53: c53 ? c53.x : null, z53: c53 ? c53.z : null, gx53: c53 ? c53.gx : null, o26: T.o26, fase: await page.evaluate(() => window.__CPM_PHASE()).catch(() => ''), archi: T.c121.map(x => `${x.act}/${x.bg}:${x.a}`).join(' ') };
   } catch (e) { return { k: caso.k, err: String(e && e.message).slice(0, 120) }; } finally { await page.close().catch(() => {}); }
 }
 if (import.meta.url === `file://${process.argv[1]}`) {
