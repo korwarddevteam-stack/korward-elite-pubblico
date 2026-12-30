@@ -13,7 +13,7 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 const ROSSO = !!process.env.CPM_ROSSO, OUT = process.env.CPM_OUT || 'out/stop-1891' + (ROSSO ? '-rosso' : '');
-const r = spawnSync(process.execPath, ['misura-1887.mjs'], { stdio: 'inherit', env: { ...process.env, CPM_OUT: OUT, CPM_LISTA: process.env.CPM_LISTA || '187:0,52:2,188:1,111:0,141:2,113:2', CPM_ESITO: 'success', CPM_OGNI: '0', CPM_SEC: '5', CPM_FLAGS: ROSSO ? '__CPM_NO_G1891,__CPM_NO_G2708,__CPM_NO_G2710' : '' } });
+const r = spawnSync(process.execPath, ['misura-1887.mjs'], { stdio: 'inherit', env: { ...process.env, CPM_OUT: OUT, CPM_LISTA: process.env.CPM_LISTA || '187:0,52:2,188:1,111:0,141:2,113:2', CPM_ESITO: 'success', CPM_OGNI: '0', CPM_SEC: '5', CPM_FLAGS: ROSSO ? '__CPM_NO_G1891,__CPM_NO_G2708,__CPM_NO_G2710,__CPM_NO_G3914' : '__CPM_NO_G3914' /* [giro 3914] chi e' di spalle ora gira col pallone invece dello stop: spento nei due bracci */ } });
 if (r.status !== 0 || !fs.existsSync(OUT + '/scene.json')) { console.log('❌ SONDA FALLITA'); process.exit(2); }
 const d = JSON.parse(fs.readFileSync(OUT + '/scene.json', 'utf8'));
 const pos = b => [b.x - 50, (b.y - 50) * 0.68];
