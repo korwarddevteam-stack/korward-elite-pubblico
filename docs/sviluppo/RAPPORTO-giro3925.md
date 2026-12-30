@@ -21,3 +21,5 @@ Coordinatore 30/12: recuperare le immagini al secondo dei tifosi veri (giro 3907
 - `presentazione-1758` riparato: la foto partiva a tempo fisso e sul banco carico cadeva sul velo d'attesa (succede anche sulla base). Ora aspetta che il velo si alzi. Soglie invariate.
 - `presentazione-225` braccio verde ROSSO di misura: viso di Iván Olivares a 12,2 e 12,7 contro un limite di 12. La base senza questo giro sta a 12,0 e gli altri visi si muovono di 1-4 punti fra due corse nei due versi. Il disegno e' identico punto per punto: non e' di questo giro, ma e' al limite.
 - Non girati: partita-vera, mappa intera, bracci rosso, rosso240 e 256 di presentazione-225 (oltre i dieci minuti).
+
+**Azioni 3D della partita: misurato e lasciato.** Stesso metodo su tre azioni (14, 0, 50): ordinare dal vicino al lontano rende 5-15 ms su 80-150, con prove uguali che distano fino a 13 ms, e cambia da 40 a 940 punti dell'immagine (superfici alla stessa quota). Spostare in fondo solo terreno, prato o tribune: nessuna differenza chiara. In partita non c'e' una parete che copre lo stadio: non riprovare.
