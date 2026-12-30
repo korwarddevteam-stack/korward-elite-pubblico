@@ -5320,7 +5320,7 @@ function sfuma3814(p){try{if(!_g3814()||!p||(p.proStatus||"u18")!=="pro"||p.reti
     return{campi:{loan:{...l,w3814:S}},txt:"🤝 "+txt,diario:{season:S,week:W,type:"story",e:"🤝",headline:"Il prestito sta finendo",body:txt,color:"#6366f1"}};}
   /* [giro 3816 · PO-4043] chi siede in panchina e chi porta la fascia: il primo giorno lo dice il mister, non un avviso di 3 secondi */
   const M=p.mister3816;
-  if(!(typeof window!=="undefined"&&window.__CPM_NO_G3816)&&M&&M.s===S&&!M.fatto&&W>=2&&W<=3&&p.club&&(p.club.n||"")===M.club){
+  if(!(typeof window!=="undefined"&&window.__CPM_NO_G3816)&&M&&M.s===S&&!M.fatto&&W>=(M.w0||1)+1&&W<=(M.w0||1)+2&&p.club&&(p.club.n||"")===M.club){
     const mi=M.nome||"Il mister",cl=artClub1426(M.club,"a");
     const txt=M.fascia==="club"?mi+" ti prende da parte: «"+cap1426(artClub1426(M.daClub,"a"))+" eri il capitano, lo so. Qui la fascia ce l'ha un altro, e per toglierla a lui devi convincere me e lo spogliatoio.»"
       :M.fascia==="mister"?mi+", il nuovo mister, ti prende da parte: «La fascia la riassegno io, dopo avervi visti giocare. Da oggi si riparte da zero, anche per te.»"
@@ -5333,7 +5333,26 @@ function sfuma3814(p){try{if(!_g3814()||!p||(p.proStatus||"u18")!=="pro"||p.reti
     const txt=R.tit.length?chi+" ti aspetta all'uscita dello spogliatoio: «"+cap1426(artClub1426(R.da.n,"a"))+" avete vinto "+_elenco3814(R.tit)+". Qui lo sanno tutti: adesso fallo anche con noi.»"
       :chi+" ti aspetta all'uscita dello spogliatoio: «"+(R.pres>0?R.pres+(R.pres===1?" partita ":" partite ")+artClub1426(R.da.n,"a")+". Si vede che ti hanno fatto giocare":"Bentornato")+". Adesso il posto te lo devi prendere qui.»";
     return{campi:{rientro3814:{...R,w:{...(R.w||{}),c:1}}},txt:"💬 "+txt,diario:{season:S,week:W,type:"story",e:"💬",headline:"Di nuovo "+artClub1426(R.casa.n,"a"),body:txt,color:"#6366f1"}};}
+  /* [giro 3818 · PO-4045] il torneo d'estate con la Nazionale: al rientro al club qualcuno lo nomina (solo se l'hai giocato davvero) */
+  const T=torneo3818(p);
+  if(T&&W>=2&&W<=5){
+    const tm=(p.teammates||[]).filter(m=>m&&m.name).sort((a,b)=>(b.bond||0)-(a.bond||0)||String(a.name).localeCompare(String(b.name)))[R?1:0];
+    const chi=tm?tm.name:((p.coach&&p.coach.name)||"Un compagno"),dove=T.tipo==="Mondiale"?"al Mondiale":"all'Europeo",gol=T.gol>0?(T.gol===1?" E quel gol l'abbiamo visto tutti.":" E quei "+T.gol+" gol li abbiamo visti tutti."):"";
+    const txt=T.vinto?chi+" ti salta addosso appena entri nello spogliatoio: «Campione "+(T.tipo==="Mondiale"?"del mondo":"d'Europa")+"!"+gol+" Adesso però qui si riparte da zero.»"
+      :T.fase==="Finale"?chi+" ti aspetta al campo: «La finale persa "+dove+" brucia, lo so. Ma ci sei arrivato."+gol+" Adesso riportala qui, quella fame.»"
+      :chi+" ti viene incontro: «Ti ho visto "+dove+(T.fase==="Girone"?", fuori nel girone":", fuori "+(T.fase==="Semifinale"?"in semifinale":"agli "+T.fase.toLowerCase()).replace("agli quarti","ai quarti"))+"."+gol+" Brutta estate, ma qui nessuno te lo fa pesare: pensiamo al campionato.»";
+    return{campi:{torneo3818:{s:S,c:1}},txt:"🌍 "+txt,diario:{season:S,week:W,type:"story",e:"🌍",headline:"Di ritorno "+dove,body:txt,color:"#6366f1"}};}
   return null;}catch(_e){return null;}}
+/* [giro 3818 · PO-4045] il torneo della Nazionale giocato nell'estate appena finita (stagione S-1): tipo, fase piu' alta giocata, gol, titolo.
+   Solo le gare giocate davvero (natHistory senza «assente»); null se non l'hai giocato o se la riga e' gia' uscita. */
+function torneo3818(p){try{if(typeof window!=="undefined"&&window.__CPM_NO_G3818)return null;const S=p.season||1,P=S-1;
+  if(P<1||(p.torneo3818&&p.torneo3818.s===S))return null;
+  const ORD=["Girone","Ottavi","Quarti","Semifinale","Finale"];let tipo=null,fase=-1,gol=0,n=0;
+  (p.natHistory||[]).forEach(h=>{if(!h||(h.season||0)!==P||h.assente)return;const m=/^(Europeo|Mondiale) · (.+)$/.exec(String(h.comp||""));if(!m)return;
+    tipo=m[1];n++;gol+=h.goals||0;fase=Math.max(fase,ORD.indexOf(m[2]));});
+  if(!tipo||!n||fase<0)return null;
+  const vinto=(p.trophies||[]).some(t=>t&&t.type==="int"&&(t.season||0)===P&&t.league===tipo);
+  return{tipo,fase:ORD[fase],gol,partite:n,vinto};}catch(_e){return null;}}
 /* la riga dell'estate: chi ti ha salutato e chi ti aspetta */
 function estate3814(p){const R=rientro3814(p);if(!R)return null;return cap1426(artClub1426(R.da.n,""))+" ti ha salutato"+(R.tit.length?" dopo "+_elenco3814(R.tit):"")+". A luglio ti aspetta "+artClub1426(R.casa.n,"")+".";}
 function getPresidentOpeningQuote(player){
@@ -112754,7 +112773,8 @@ const getThisWeekMatchday=()=>{
         matchHistory:[],seasonCarry:_carry293,
         ...(((p.proStatus||"u18")==="pro"&&_g646())?{persBase646:{s:p.season||1,/* [giro 646] bersaglio personale pieno di PRIMA (al secondo trasferimento della stagione resta quello originale) */
           t:(p.persBase646&&p.persBase646.s===(p.season||1))?p.persBase646.t:_persBase646(p),r:clamp((38-(p.week||1))/38,0.2,1)}}:{}),
-        contract:_newContract98,coach:_newCoach98,coachTrust:50,...((()=>{/* [giro 94 D9 — rosso __CPM_NO_C3D9] la promessa dell'offerta entra in squadra: ruolo e fiducia del mister coerenti col minutaggio stimato che il giocatore ha letto prima di firmare */if(typeof window!=='undefined'&&window.__CPM_NO_C3D9)return {};const _m94=+tc.minutaggio||0;if(!(_m94>0))return {};const _r94=_m94>=70?'titolare':_m94>=45?'rotazione':'riserva';return {coachTrust:_r94==='titolare'?74:_r94==='rotazione'?60:50,squadRole:_r94,ruoloPromesso94:{r:_r94,s:p.season||1,min:_m94}};})()),loan:_newLoan,fitnessCoachRel:50,assistantCoachRel:50,teamChemistry:42,/* [7.325.0 collaudo PO con screenshot «appena arrivato nel nuovo club e' impossibile» — Preparatore 100, Vice-Mister 100, Chimica 100 il giorno dell'arrivo] i rapporti dello spogliatoio VECCHIO seguivano il giocatore nel trasloco: il mister ripartiva da 50, preparatore/vice/chimica no. Nel nuovo club preparatore e vice non ti conoscono (50 = neutro) e la chimica parte SOTTO il default 60 (42: sei il nuovo arrivato, il posto nello spogliatoio si guadagna). Stessa classe corretta anche su transizione pro e rientro dal prestito. */
+        contract:_newContract98,coach:_newCoach98,coachTrust:50,...((typeof window!=="undefined"&&window.__CPM_NO_G3817)?{}:{/* [giro 3817 · PO-4044] cambio maglia a stagione in corsa: la fascia del club lasciato non viaggia (isCaptain:false qui sopra, dal 7.282) e ora il mister nuovo lo dice lui nelle prime due settimane (stessa riga del 3816, con la settimana d'arrivo w0) */
+          mister3816:{s:p.season||1,w0:p.week||1,nome:_newCoach98.name,stile:_newCoach98.style,nuovo:false,club:newClub.n,cambioClub:true,fascia:p.isCaptain?"club":null,daClub:(p.club&&p.club.n)||"",fatto:false}}),...((()=>{/* [giro 94 D9 — rosso __CPM_NO_C3D9] la promessa dell'offerta entra in squadra: ruolo e fiducia del mister coerenti col minutaggio stimato che il giocatore ha letto prima di firmare */if(typeof window!=='undefined'&&window.__CPM_NO_C3D9)return {};const _m94=+tc.minutaggio||0;if(!(_m94>0))return {};const _r94=_m94>=70?'titolare':_m94>=45?'rotazione':'riserva';return {coachTrust:_r94==='titolare'?74:_r94==='rotazione'?60:50,squadRole:_r94,ruoloPromesso94:{r:_r94,s:p.season||1,min:_m94}};})()),loan:_newLoan,fitnessCoachRel:50,assistantCoachRel:50,teamChemistry:42,/* [7.325.0 collaudo PO con screenshot «appena arrivato nel nuovo club e' impossibile» — Preparatore 100, Vice-Mister 100, Chimica 100 il giorno dell'arrivo] i rapporti dello spogliatoio VECCHIO seguivano il giocatore nel trasloco: il mister ripartiva da 50, preparatore/vice/chimica no. Nel nuovo club preparatore e vice non ti conoscono (50 = neutro) e la chimica parte SOTTO il default 60 (42: sei il nuovo arrivato, il posto nello spogliatoio si guadagna). Stessa classe corretta anche su transizione pro e rientro dal prestito. */
         morale:clamp((p.morale||70)+(tc.moralBonus||10),0,100),growthBoost:(tc.growthBonus>0?{pct:tc.growthBonus,until:p.season||1}:p.growthBoost||null),/* [7.999.50] crescita dell'offerta fino a fine stagione */offerHistory:[...(p.offerHistory||[]),{club:tc.club.n,type:tc.type,season:p.season,accepted:true}],...((tc.salto323&&(p.proStatus||"u18")==="u18")?{/* [giro 323] salto a gennaio: riga di diario, Primavera contata a parte, decisione chiusa */
           diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:"🚀",headline:"Promosso a gennaio",body:tc.salto323.tipo==="promozione"?`La prima squadra ti chiama a metà stagione: lasci la Primavera dopo ${p.matches||0} presenze e ${p.goals||0} gol.`:`${tc.club.n} ti porta tra i professionisti a metà stagione: lasci la Primavera dopo ${p.matches||0} presenze e ${p.goals||0} gol.`,color:TH.goldText}]),
           primavera323:{s:p.season||1,club:(p.club&&p.club.n)||"",presenze:p.matches||0,gol:p.goals||0,assist:p.assists||0},
