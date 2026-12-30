@@ -38,7 +38,7 @@ export async function ritmo(b, porta, nome, { flag = [], foto = 0, eti = '', max
   if (st && chiusa != null) chiusa = +(st.vista / 1000).toFixed(2);/* [giro 2055] dove la scena scrive i suoi tempi si usano quelli: il ritardo con cui la sonda la vede aperta non conta */
   await ctx.close(); return { nome, su, chiusa, salta, pe, st }; }
 /* durata massima e minima (s dal velo alzato) nel verde; il rosso (__CPM_NO_G2051) deve durare almeno 1 s in piu'. Minima = resta il tempo di leggere */
-const ATTESE = { spogliatoio: [10, 13.2], pullman: [6, 7.4], aereo: [6, 7.4], sorteggio: [7, 8.6], firma: [9, 10.8], autografi: [7, 8.7], infermeria: [6, 7], spot: [6, 7.2], beneficenza: [6, 7.2] };
+/* [giro 3959] spogliatoio fino a 13,8 (era 13,2): l'uscita col gruppo dura 0,6 s in piu' */ const ATTESE = { spogliatoio: [10, 13.8], pullman: [6, 7.4], aereo: [6, 7.4], sorteggio: [7, 8.6], firma: [9, 10.8], autografi: [7, 8.7], infermeria: [6, 7], spot: [6, 7.2], beneficenza: [6, 7.2] };
 if (process.argv[1] && process.argv[1].endsWith('ritmo-2051.mjs')) { const E = process.env, srv = await startServer(), b = await launchBrowser(), p = srv.address().port; const no = [];
   const fl = (E.CPM_FLAG || '').split(',').filter(Boolean), scelte = (process.argv[2] || Object.keys(ATTESE).join(',')).split(',');
   if (E.CPM_PASSO) for (const n of scelte) { const r = await ritmo(b, p, n, { flag: fl, foto: +E.CPM_PASSO, eti: E.CPM_ETI || '' }); console.log(`${n}: ${r.su ? 'si chiude da sola dopo ' + r.chiusa + ' s' : 'MAI PRONTA'}`); }
