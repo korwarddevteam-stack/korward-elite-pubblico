@@ -1835,3 +1835,13 @@ Solo prove, gioco invariato.
 - **Guardiano** `chi-segna-3880` (gi181, tre partenze): verde salto 0,5 u e braccia su 1,0; rosso 10,7-13 u e 0.
 - Prima e dopo: `chi-segna-3880-prima.jpg`, `chi-segna-3880-dopo.jpg`.
 - Non girati: gate completo, partita-vera.
+
+## Giro 3881 · PO-4108 — l'assist porta il nome di chi ha battuto
+- Difetto (partita vera, seme 493 momento 6): angolo di Russell, gol dell'eroe, cartello «Assist Hughes». Causa: sul gol dell'eroe il nome usciva a sorte da tutta la rosa.
+- Correzione (`_r81` in src/15, rosso `__CPM_NO_G3881`): su cross e angolo il nome e' quello del crossatore della scena; negli altri casi resta a sorte, ma fra i compagni in campo.
+- Guardiano `assist-vero-3881` (nome letto dallo schermo): seme 493 angolo e seme 603 cross. Verde Russell e Spencer, rosso Hughes e nessuno. Due giri su due.
+- Verdi vicini: rigore-senza-assist-3641, marcatore-esulta-3423, chi-segna-3880, save-compat, una-traduzione, mappa-unica, test:logic 81/0. Foto assist-vero-3881-prima/dopo.jpg.
+
+## Giro 3882 · PO-4109 — largo-eroe-3255 riparato (solo prove)
+- Il braccio rosso non provava piu' il difetto sulle due scene vecchie (0,91 e 1,0 u contro 0,8). Quale regola nuova lo copra non e' stato trovato (dodici provate, nessuna). Aggiunta una terza scena, seme 436 momento 4: verde 1,11, rosso 0,62, uguale tre volte su tre. Soglie invariate.
+- Non girati: gate completo, partita-vera, telefono.
