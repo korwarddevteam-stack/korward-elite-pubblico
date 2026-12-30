@@ -1874,3 +1874,9 @@ Solo prove, gioco invariato.
 - **Misura** (guardiano `intercetto-svelto-3899`): pallone fuori al massimo 17 fotogrammi di fila (0,6 s), dentro negli ultimi 45; rosso 41. `intercetto-quadro-3734`: gi57 0,80, media 0,96.
 - **Gia' rosso prima di questo giro**: `intercetto-prato-2637` (11 fotogrammi contro 10, uguale sulla base 088e7788c). Non corretto qui.
 - Foto: `intercetto-svelto-3899-prima.jpg` / `-dopo.jpg`. Non girati: gate completo, partita-vera, telefono.
+
+## Giro 3900 · PO-4127 — Il pallone non riempie più lo schermo passando addosso alla camera
+Partita vera seme 508 hl 5 (cross alto, «Colpo di testa potente»): il cross arrivava da dietro la camera e le passava a 0,81 u; pallone largo il 70% dello schermo e poi la scia come un cono chiaro su mezzo quadro. Ora sotto 3,2 u dall'obiettivo (otto fotogrammi) pallone e alone non si disegnano e la scia svanisce fra 9 e 3,5 u: scia più vistosa da 0,108 a 0,013. Rosso `__CPM_NO_G3900`, guardiano `pallone-obiettivo-3900`.
+
+## Giro 3901 · PO-4128 — Passaggio di testa intercettato a centrocampo: si vede chi ha il pallone
+Banco gi108 k0 («Colpo di testa», «Passaggio intercettato», esito che il gioco dà da solo): la testa era esclusa dalle regole 3734 e 3899 (nate per i passaggi) e il pallone usciva di lato fino alla fine. Ora, con l'eroe a metà campo o più indietro (x <= 8), vale come gli altri passaggi: pallone nel quadro negli ultimi 30 fotogrammi da 0 a 0,87. Rosso `__CPM_NO_G3901`, guardiano `intercetto-testa-3901`; riparato `intercetto-prato-2637` (11 fotogrammi contro 10, ora 0).
