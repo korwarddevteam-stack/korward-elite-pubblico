@@ -16,7 +16,7 @@
    USCITA: 0 verde · 1 rosso · 2 non giudicato.                                                                                     */
 import fs from 'node:fs';
 import path from 'node:path';
-import { spawnSync } from 'node:child_process';
+import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(DIR, 'out', 'pattinamento-451');
@@ -24,11 +24,11 @@ const FAM = (process.env.CPM_FAM || 'tiro,piazzati,difesa').split(',');
 const SCENE = process.env.CPM_SCENE || '2';
 const q = (a, p) => { if (!a.length) return null; const s = [...a].sort((x, y) => x - y); return s[Math.min(s.length - 1, Math.floor(s.length * p))]; };
 const SCIV = /tackle|slide|scivol/i;
-function braccio(nome, env) {
+async function braccio(nome, env) {
   const A = { fr: 0, loco: 0, sul: 0, cont: 0, sk: 0, ep: [], epCorsa: [], cause: {}, fam: {} };
   for (const f of FAM) {
     const t0 = Date.now();
-    const r = spawnSync(process.execPath, [path.join(DIR, 'pattinamento-451.mjs'), f], { cwd: DIR, env: { ...process.env, ...env, CPM_SCENE: SCENE, CPM_TAG: 'g455-' + nome }, encoding: 'utf8', maxBuffer: 1 << 26 });
+    const r = await new Promise(fine => { let err = ''; const c = spawn(process.execPath, [path.join(DIR, 'pattinamento-451.mjs'), f], { cwd: DIR, env: { ...process.env, ...env, CPM_SCENE: SCENE, CPM_TAG: 'g455-' + nome }, stdio: ['ignore', 'ignore', 'pipe'] }); c.stderr.on('data', d => { err += d; }); c.on('close', status => fine({ status, stderr: err })); });
     const file = path.join(OUT, `${f}-cpu1-g455-${nome}.json`);
     if (r.status !== 0 || !fs.existsSync(file)) { console.log(`  ${nome} ${f}: sonda uscita ${r.status} ${(r.stderr || '').split('\n').filter(Boolean).slice(-2).join(' | ')}`); continue; }
     const j = JSON.parse(fs.readFileSync(file)); fs.unlinkSync(file);
@@ -37,15 +37,17 @@ function braccio(nome, env) {
       if (g) { A.fr += g.n; A.loco += g.loco; A.sul += (g.sul | 0); Ff.fr += g.n; Ff.sul += (g.sul | 0);
         for (const [k, z] of Object.entries(g.cause || {})) { if (SCIV.test(k)) continue; const c = A.cause[k] || (A.cause[k] = { c: 0, sk: 0, d: 0 }); c.c += z.c; c.sk += z.sk; c.d += z.d; } }
       for (const [k, B] of Object.entries(e.v.b)) if (k.endsWith('|ferma')) { A.cont += B.cont; A.sk += B.sk; Ff.cont += B.cont; Ff.sk += B.sk; }
-      for (const p of e.v.ep) { if (p[10] !== 'ferma' || SCIV.test(p[6] || '')) continue; A.ep.push(p[3]); if (p[11] != null && p[11] > 0.5 && p[12] != null && p[12] > 0.05) { A.epCorsa.push(p[3]); (A.epCD || (A.epCD = [])).push({ fam: f, gi: e.gi, out: e.out, hl: p[0], clip: p[1], fase: p[2], cm: p[3], gesto: p[6], lod: p[7], corsa: p[11], cad: p[12] }); } } }
+      for (const p of e.v.ep) { if (p[10] !== 'ferma' || SCIV.test(p[6] || '')) continue; A.ep.push(p[3]); if (p[11] != null && p[11] > 0.5 && p[12] != null && p[12] > 0.05 && !(p[9] / 100 / p[5] < 0.3)) { A.ripartiti = (A.ripartiti | 0) + 1; continue; }/* [giro 3887] il modo «ferma» si legge al PRIMO fotogramma dell'appoggio: un corpo che riparte subito percorre anche un metro, e quello e' il piede di chi corre (piedi-252, gambe-2208), non corsa sul posto. Si giudica l'appoggio in cui la radice resta ferma (media sotto 0,3 m/s); gli altri si contano e si dichiarano */
+        if (p[11] != null && p[11] > 0.5 && p[12] != null && p[12] > 0.05) { A.epCorsa.push(p[3]); (A.epCD || (A.epCD = [])).push({ fam: f, gi: e.gi, out: e.out, hl: p[0], clip: p[1], fase: p[2], cm: p[3], gesto: p[6], lod: p[7], corsa: p[11], cad: p[12] }); } } }
     console.log(`  ${nome.padEnd(5)} ${f.padEnd(9)} corpi-fotogrammi a radice ferma ${Ff.fr} · corsa sul posto ${Ff.fr ? (100 * Ff.sul / Ff.fr).toFixed(1) : '—'}% · scivola ${Ff.cont ? (100 * Ff.sk / Ff.cont).toFixed(1) : '—'}% (${((Date.now() - t0) / 1000).toFixed(0)} s)`);
   }
   return A;
 }
 const C469 = JSON.stringify({ __CPM_CAUSA469: 1 });
-const V = braccio('verde', { CPM_X455: C469 }), R = braccio('rosso', { CPM_NO_G455: '1', CPM_X455: C469 });
+/* [giro 3887] verde e rosso insieme (due pagine, come i bracci degli altri guardiani): dieci minuti invece di quindici; le finestre sono in tempo di scena */
+const [V, R] = await Promise.all([braccio('verde', { CPM_X455: C469 }), braccio('rosso', { CPM_NO_G455: '1', CPM_X455: C469 })]);
 /* [giro 469, PO-697] terzo braccio: rosso __CPM_NO_G469 (piedi della clip, nessuna presa ne' passo) sulle stesse scene */
-const R9 = process.env.CPM_SOLO455 === '1' ? null : braccio('r469', { CPM_X455: JSON.stringify({ __CPM_NO_G469: 1, __CPM_CAUSA469: 1 }) });
+const R9 = process.env.CPM_SOLO455 === '1' ? null : await braccio('r469', { CPM_X455: JSON.stringify({ __CPM_NO_G469: 1, __CPM_CAUSA469: 1 }) });
 const pct = (a, b) => b ? 100 * a / b : null, f1 = x => x == null ? '—' : (+x).toFixed(1);
 for (const [n, A] of [['verde', V], ['rosso', R], ...(R9 ? [['r469', R9]] : [])]) {
   console.log(`\n── ${n}: radice ferma ──  corpi-fotogrammi ${A.fr} · corsa sul posto ${f1(pct(A.sul, A.fr))}% · scivola ${f1(pct(A.sk, A.cont))}% · appoggi ${A.ep.length} mediana ${f1(q(A.ep, 0.5))} cm (p90 ${f1(q(A.ep, 0.9))}) · appoggi con la corsa accesa ${A.epCorsa.length} mediana ${f1(q(A.epCorsa, 0.5))} cm`);
@@ -62,7 +64,7 @@ console.log(`  [${c2 ? 'ok' : 'NO'}] rosso __CPM_NO_G455: corsa sul posto ${f1(s
 /* [giro 534] notte del 04/12: UN appoggio da 55 cm (su 192) e nessun dettaglio per cercarlo; sul banco 0 su 236/189/210 (CPU x1/x4/x6). Ora il
    guardiano stampa scena, clip, gesto e dettaglio di ogni appoggio con la corsa accesa del verde, cosi' il prossimo si puo' riprodurre. */
 if (V.epCD && V.epCD.length) V.epCD.slice(0, 8).forEach(d => console.log('  (verde, appoggio con la corsa accesa) ' + JSON.stringify(d)));
-console.log(`  [${c3 ? 'ok' : 'NO'}] verde: appoggi a radice ferma con la corsa accesa ${V.epCorsa.length}, mediana ${f1(medC)} cm < 5 cm`);
+console.log(`  [${c3 ? 'ok' : 'NO'}] verde: appoggi a radice ferma con la corsa accesa ${V.epCorsa.length}, mediana ${f1(medC)} cm < 5 cm (ripartiti durante l'appoggio, non giudicati qui: verde ${V.ripartiti | 0}, rosso ${R.ripartiti | 0}; nel rosso ne restano ${R.epCorsa.length})`);
 console.log(`  [${c4 ? 'ok' : 'NO'}] verde non peggiora: scivola a radice ferma ${f1(skV)}% <= rosso ${f1(skR)}% + 3`);
 console.log(`  (dichiarato, non giudicato: bersaglio PO «~2-3% e appoggio mediano < 5 cm» per TUTTE le cause — verde ${f1(skV)}% · ${f1(q(V.ep, 0.5))} cm)`);
 /* [giro 469] le cause nuove: piedi piantati e passi a radice ferma (GESTI esclusi: hanno la loro voce, dichiarata sotto) */
