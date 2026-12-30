@@ -536,7 +536,7 @@ const _STAFF_F23=new Set([8,16,44,116,130,144,216,230,316,416,430,444,516,530,54
    suo tipo: c cicciottello, r robusto, n normale, m magro, s slanciato. Il corpo 3D segue il ritratto (corpoPres in src/16). Dipende solo dal club: niente nel salvataggio, uguale in ogni scena e
    stagione; dentro un campionato non si ripete. Rosso window.__CPM_NO_PRES32 */
 const _g32pres=()=>!(typeof window!=='undefined'&&window.__CPM_NO_PRES32);
-const PRES_TIPI={1001:'c',1002:'s',1003:'r',1004:'n',1005:'c',1006:'m',1007:'r',1008:'s',1009:'c',1010:'n',1011:'r',1012:'m',1013:'c',1014:'s',1015:'n',1016:'r',1017:'c',1018:'m',1019:'n',1020:'c',1021:'s',1022:'r',1023:'m',1024:'c',1025:'n',1026:'r',1027:'s',1028:'c',1029:'m',1030:'n',1031:'c',1032:'s'};
+const PRES_TIPI={1001:'c',1002:'s',1003:'r',1004:'n',1005:'c',1006:'m',1007:'n',1008:'s',1009:'r',1010:'n',1011:'c',1012:'m',1013:'c',1014:'s',1015:'n',1016:'n',1017:'c',1018:'m',1019:'n',1020:'r',1021:'s',1022:'n',1023:'m',1024:'r',1025:'n',1026:'r',1027:'s',1028:'c',1029:'m',1030:'n',1031:'n',1032:'s'};
 const _PRES32={m:null};
 function voltoPres(sl){try{if(!_g32pres())return null;const N=Object.keys(PRES_TIPI).map(Number),id=String(sl).replace(/^presidente-/,'');
   if(!_PRES32.m&&typeof CLUBS!=='undefined'){const G={},M=_PRES32.m={};for(const c of CLUBS)(G[c.lg]=G[c.lg]||[]).push(_slugVolto(c.id));for(const l in G){const us=new Set();for(const k of G[l].sort()){let i=_hash23('pres/'+k)%N.length;if(us.size<N.length)while(us.has(i))i=(i+1)%N.length;us.add(i);if(!(k in M))M[k]=N[i];}}}
