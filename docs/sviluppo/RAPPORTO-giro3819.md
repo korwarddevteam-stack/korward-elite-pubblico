@@ -93,3 +93,11 @@ Video: giri/3819/ritiro-arrivo-v5-prima-dopo.mp4, ritiro-mister-v5-prima-dopo.mp
 - Tiri: camera a 24 e piu' bassa (1,75). Partitella: camera da 16,5 a 13,5, alta 3,5.
 - Rosso __CPM_NO_G3819G. Controlli: passeggio-3819, ritiro-1905, ritiro-vivi-3751, ritiro-pose-3337, tiratore-quadro-2290, pallone-ritiro-2286 verdi.
 - Video: giri/3819/ritiro-{arrivo,mister,tiri,partitella}-v7-prima-dopo.mp4.
+
+## Ottava passata (Antonio 30/12 11:43 «Tutti ok tranne partitella, fanno una passeggiata»)
+
+- Partitella (`partita2292`, rosso __CPM_NO_G3819H): era un torello su un cerchio che gira piano. Ora chi ha il pallone conduce verso la porticina avversaria scartando di lato e rallenta prima di passare; il piu' vicino degli avversari pressa (5,2 m/s, a 1 m dal pallone); i compagni si smarcano attorno al pallone con mete nuove ogni 1,1-1,9 s e uno alla volta scatta in profondita' (6 m/s); vicino alla porticina tornano a dare un appoggio dietro. Camera a 11,5 (era 13,5), piu' bassa, inseguimento piu' morbido.
+- Misura (bacino, 14 s, 8 corpi): velocita' mediana 1,51 → 2,23 m/s; chi corre (>3 m/s) 1% → 26%; al passo 82% → 39%.
+- Coni (rosso __CPM_NO_G3819G): camera da 19 a 13 m e piu' bassa. Lo stretching piu' vicino taglia il cerchio: lasciato com'era.
+- Controlli: partitella-2292, ritiro-1905, ritiro-pose-3337 verdi; passo-ritiro-2343 partitella 1 partenza secca (soglia 3). passo-ritiro-2343 resta rosso sugli SCATTI («salto 0.33 m»): identico con __CPM_NO_G3819 (tutto il giro spento), quindi non viene da questo giro.
+- Video: giri/3819/ritiro-partitella-v8-prima-dopo.mp4.
