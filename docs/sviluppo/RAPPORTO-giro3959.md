@@ -29,4 +29,12 @@ La media sale perché dove si vedeva l'eroe solo contro il muro ora c'è il grup
 - `spogliatoio-854`: CAMMINA chiedeva 4 m da solo; col gruppo chiede 3,4 m e quattro persone fuori. DURATA fino a 16 s.
 - `spogliatoio-svegli-3601`: FLUIDO salta i due soli fotogrammi di stacco dell'uscita (cambio d'inquadratura); fuori dagli stacchi i salti li misura `uscita-3959`.
 - `ritmo-2051`: durata attesa dello spogliatoio fino a 13,8 s (era 13,2), misurata 13,3.
-- Verdi: uscita-3959, spogliatoio-854, scene-spogliatoio, spogliatoio-1026, -2415, -svegli-3601, -vicino-3108, piedi-1716, ritmo-2051. Rifatti una volta: spogliatoio-854 (PELLE 16,4 su un compagno con altre prove in corsa, poi 8,3) e ritmo-2051 (firma e spot fuori tempo con altre prove in corsa, poi verdi come sulla base). Non girata qui: la catena completa (la gira il treno).
+- `spogliatoio-854`: il metro dei visi (PELLE, SCURI) poteva leggere lo stato della scena precedente e misurare con 1 testa pronta su 7; ora lo azzera. Confronto a coppie sulla stessa pagina, 4 volte: tinte uguali con e senza il giro (massimo 11,1 su 12). CAMMINA conta anche chi è uscito nel primo fotogramma della dissolvenza.
+
+## Seconda stesura (Antonio, 30/12 18:36: «Sì, l'idea è carina, ma deve sembrare meno stupido»)
+- L'eroe non allarga più le braccia sopra la testa: parla coi gesti misurati del capitano (`_parla884`) e, quando chiama tutti in piedi, alza le due mani a palmi in su fino al petto.
+- Guarda un compagno alla volta (testa entro 0,38 rad, mai china); nel tunnel un'occhiata al compagno di fianco, che la ricambia, poi avanti.
+- Il gruppo cammina con le braccia sciolte lungo il corpo (`walk59`), non tenute avanti.
+- Durate e pesi come nella tabella (picchi 79, 85 e 88 chiamate).
+
+Verdi sulla seconda stesura: uscita-3959, spogliatoio-854, scene-spogliatoio, spogliatoio-1026, -2415, -svegli-3601, -vicino-3108; piedi-1716 (presentazione e spogliatoio): altezza da terra come sulla base. ritmo-2051 verde sulla prima (durate invariate). Non girata qui la catena completa (la gira il treno).
