@@ -1,0 +1,61 @@
+name: Giocatore casuale (bug carriera 30/12)
+# [bug carriera 30/12 · quinto giro] molte carriere con semi diversi, scelte e tocchi a caso, regole controllate dopo ogni settimana.
+# Sonda, non guardiano: la corsa non fallisce per una violazione, l'esito sta nel riepilogo e negli artifact.
+# max-parallel 6: il treno ne usa fino a 18 su 20 e il deploy non deve aspettare (regola del giro 326).
+on:
+  workflow_dispatch:
+    inputs:
+      carriere:
+        description: 'carriere per seme'
+        default: '3'
+      stagioni:
+        description: 'stagioni per carriera'
+        default: '3'
+  push:
+    branches: [claude/project-thread-q3samk]
+    paths: [".github/workflows/giocatore-casuale-3012.yml", "tests/visual/giocatore-casuale-3012.mjs"]
+permissions:
+  contents: read
+jobs:
+  casuale:
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        seme: [11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Asset privati
+        uses: ./.github/actions/asset-privati
+        with:
+          token: ${{ secrets.ASSET_TOKEN }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Dipendenze
+        working-directory: tests/visual
+        run: npm install --no-audit --no-fund
+      - name: Chromium
+        working-directory: tests/visual
+        run: |
+          npx playwright install --with-deps chromium
+          chrome=$(node -e "import('playwright').then(m=>console.log(m.chromium.executablePath()))")
+          test -x "$chrome"
+          echo "CPM_CHROME=$chrome" >> "$GITHUB_ENV"
+      - name: Carriere a caso
+        working-directory: tests/visual
+        run: |
+          CPM_SEMI=${{ matrix.seme }} CPM_CARRIERE="${{ inputs.carriere || '3' }}" CPM_STAGIONI="${{ inputs.stagioni || '3' }}" CPM_OUT=out/casuale/r.json node giocatore-casuale-3012.mjs 2>&1 | tee ../../casuale.log
+      - name: Riepilogo
+        if: always()
+        run: |
+          { echo "### seme ${{ matrix.seme }}"; grep -E "^(VIOLAZIONE|PAGEERROR|CROLLO|CARRIERA|FINE)" casuale.log | cut -c1-400 | head -80 | sed 's/^/    /'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: casuale-${{ matrix.seme }}
+          path: |
+            casuale.log
+            tests/visual/out/casuale
