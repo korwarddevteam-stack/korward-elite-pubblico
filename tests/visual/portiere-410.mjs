@@ -34,7 +34,8 @@ function giudica(o) {
   if (o.err) return { ng: o.err };
   if (o.lat == null) return { ng: 'lato non calcolato dal gioco' };
   if (o.vis == null) return { ng: 'bacino visibile non letto' };
-  if (o.lat < SOGLIA) { const d = []; if (o.act === 'gk_dive') d.push('si tuffa'); if (o.vis > VIS_C) d.push(`pallone a ${o.vis} u dal bacino visibile (> ${VIS_C})`); if (o.by != null && o.by >= 0.6 && o.vy != null && o.vy < 0.45) d.push(`corpo steso sotto un pallone a mezz'altezza (bacino a ${o.vy}, pallone a ${o.by})`); if (o.ctC === 'block' && o.ctT != null && o.ctT > BLK) d.push(`riflesso gia' oltre la sua posa al contatto (clip ${o.ctT} s > ${BLK})`); return { br: 'C', dif: d }; }
+  const filo = Math.abs(o.lat - SOGLIA) <= 0.02;/* [giro 3825 PO-4052] sul filo della soglia (il lato stampato e' arrotondato: 1,998 diventa 2) il gioco sceglie giusto da una parte o dall'altra: vale il gesto armato */
+  if (filo ? o.act !== 'gk_dive' : o.lat < SOGLIA) { const d = []; if (o.act === 'gk_dive') d.push('si tuffa'); if (o.vis > VIS_C) d.push(`pallone a ${o.vis} u dal bacino visibile (> ${VIS_C})`); if (o.by != null && o.by >= 0.6 && o.vy != null && o.vy < 0.45) d.push(`corpo steso sotto un pallone a mezz'altezza (bacino a ${o.vy}, pallone a ${o.by})`); if (o.ctC === 'block' && o.ctT != null && o.ctT > BLK) d.push(`riflesso gia' oltre la sua posa al contatto (clip ${o.ctT} s > ${BLK})`); return { br: 'C', dif: d }; }
   const d = []; if (o.act !== 'gk_dive') d.push('non si tuffa (' + o.act + ')');
   else { if (o.terra) d.push(`gia' a terra al contatto (clip ${o.ctT})`); if (o.anticipo == null || o.anticipo < ANT) d.push(`stacco ${o.anticipo == null ? 'mai' : o.anticipo + ' s'} prima del contatto (< ${ANT})`); }
   if (o.vis > VIS_L) d.push(`pallone a ${o.vis} u dal bacino visibile (> ${VIS_L})`);

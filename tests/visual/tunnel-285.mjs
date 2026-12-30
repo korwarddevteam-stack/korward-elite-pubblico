@@ -38,15 +38,18 @@ const censimento = () => { const S = window.__SC285, T = window.THREE; if (!S) r
     return { col: '#' + [r, g, bl].map(v => ('0' + Math.round(Math.max(0, Math.min(1, v)) * 255).toString(16)).slice(-2)).join(''), l: +(0.2126 * r + 0.7152 * g + 0.0722 * bl).toFixed(3), op: m.opacity, tr: !!m.transparent }; };
   const dati = o => { bb.setFromObject(o); return { id: o.uuid, k: (o.userData && o.userData.ost245) || null, g: (o.geometry && o.geometry.type) || o.type, x: [+bb.min.x.toFixed(2), +bb.max.x.toFixed(2)], y: [+bb.min.y.toFixed(2), +bb.max.y.toFixed(2)], z: [+bb.min.z.toFixed(2), +bb.max.z.toFixed(2)], ...(lum(o) || {}) }; };
   S.updateMatrixWorld(true);
+  /* [giro 3865] il calore delle fiamme all'ingresso (giro 3807) e' luce additiva che si somma allo sfondo e non scrive la profondita': non puo' coprire ne' sembrare una fascia. Senza
+     questa riga il controllo era rosso ogni volta che due momenti coglievano la fiamma accesa. La fascia vera (nastro, piani, pannelli) non e' additiva e resta contata: lo prova il rosso */
+  const luce = o => { const m = Array.isArray(o.material) ? o.material[0] : o.material; return !!m && m.transparent && m.depthWrite === false && m.blending === T.AdditiveBlending; };
   /* la bocca e' la sua cornice: dove il tunnel non e' telescopico i due pilastri del portale sporgono di 0,25-0,35 oltre z -35,9.
      Il varco comincia 5 cm davanti alla faccia della cornice (pilastri e pareti etichettati «tunnel-…»), mai prima di -35,85. */
   S.traverse(o => { const k = o.userData && o.userData.ost245; if (!o.isMesh || !vis(o) || !k || k.indexOf('tunnel-') !== 0) return; bb.setFromObject(o); if (bb.max.z + 0.05 > Z0) Z0 = bb.max.z + 0.05; });
-  S.traverse(o => { if (!(o.isMesh || o.isSprite) || !vis(o) || corpo(o)) return; try { bb.setFromObject(o); } catch (e) { return; } if (bb.isEmpty()) return;
+  S.traverse(o => { if (!(o.isMesh || o.isSprite) || !vis(o) || corpo(o) || luce(o)) return; try { bb.setFromObject(o); } catch (e) { return; } if (bb.isEmpty()) return;
     if (o.userData && o.userData.ost245 === 'striscia-led' && bb.min.z < 0 && bb.max.x > tx - 9.5 && bb.min.x < tx + 9.5) led.push([+bb.min.x.toFixed(2), +bb.max.x.toFixed(2)]);
     if (bb.max.x - bb.min.x > 200 && bb.max.z - bb.min.z > 200) return;/* la volta del cielo e il terreno intorno allo stadio */
     if (bb.max.x <= X0 || bb.min.x >= X1 || bb.max.z <= Z0 || bb.min.z >= Z1 || bb.max.y <= Y0 || bb.min.y >= Y1) return; ogg.push(dati(o)); });
   /* dall'alto (solo mesh ferme o no, mai i corpi animati; gli sprite restano nel censimento) */
-  const cand = []; S.traverse(o => { if (o.isMesh && vis(o) && !corpo(o)) cand.push(o); });
+  const cand = []; S.traverse(o => { if (o.isMesh && vis(o) && !corpo(o) && !luce(o)) cand.push(o); });
   const rc = new T.Raycaster(), giu = new T.Vector3(0, -1, 0), da = new T.Vector3(); const celle = {}; let raggi = 0; const visti = {};
   for (let x = X0 + 0.1; x < X1; x += 0.2) for (let z = Z0 + 0.1; z < Z1; z += 0.2) { raggi++; da.set(x, Y1, z); rc.set(da, giu); rc.far = Y1 - Y0;
     const H = rc.intersectObjects(cand, false); for (const h of H) { const o = h.object; celle[x.toFixed(1) + '/' + z.toFixed(1)] = o.uuid; if (!visti[o.uuid]) visti[o.uuid] = dati(o); break; } }
