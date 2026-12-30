@@ -15,10 +15,10 @@ Robot che tocca lo schermo, dalla settimana 8 a fine stagione, 25 partite vere, 
 | 19 | 31 | 188 MB |
 | 25 | 38 | 188 MB |
 
-Scene 3D rimaste vive nella Home: 0, tranne una alla 6ª partita. Quattro partite (dalla 8ª alla 11ª) non misurate: la sonda scambiava per scena
+Scene 3D rimaste vive nella Home: 0, tranne una alla 6ª partita. Cinque partite (dalla 8ª alla 11ª e la 15ª) non misurate: la sonda scambiava per scena
 aperta una scena preparata di nascosto (la cena di Natale); ora non piu'.
 
-In tre misure su 21 la memoria segnava 270-274 MB, poi tornava sotto 190. Istantanea presa in uno di quei momenti, in una seconda prova: contenuto
+In tre misure su 20 la memoria segnava 270-274 MB, poi tornava sotto 190. Istantanea presa in uno di quei momenti, in una seconda prova: contenuto
 uguale a quello di una misura normale. Erano dati gia' liberi che il browser non aveva ancora ripreso, non una perdita.
 
 ## Difetto trovato
