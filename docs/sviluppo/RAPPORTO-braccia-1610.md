@@ -1810,3 +1810,13 @@ Solo prove, gioco invariato.
 - Correzione (src/12, `O9.i34`/`O9.k48`, rosso `__CPM_NO_G3848`): vale anche per la punizione messa in area e presa da loro; la camera parte subito dal lato del pallone.
 - Misura (gi13, gi51, due partenze, ultimi 2 s): pallone nel quadro da 0,02-0,05 a 0,82-0,88, eroe sempre dentro; giro massimo della camera non peggiore (gi51 108 -> 93 gradi al secondo rispetto alla prima stesura).
 - Guardiano `punizione-persa-3848` (68 s). Verdi anche punizione-larga-2494, intercetto-quadro-3734, cross-respinto-3749, parata-quadro-3731, parata-dritta-3786, murata-2118, punizione-ferma-3211. Non girati: gate completo, partita-vera, telefono.
+
+## Giro 3849 · PO-4076 — tiro del compagno murato: il pallone resta nel quadro
+
+- Sintomo (partita vera seme 482 hl 2, assist, anche 476 hl 6 e 478 hl 7): dopo il muro il pallone rotolava 11 u verso la camera ferma e usciva dal bordo basso; per 1,6 s restava il prato.
+- Correzione (src/12, blocco 1807, `_m49`, rosso `__CPM_NO_G3849`), solo col tiro del compagno murato: la camera arretra col pallone (al piu' 18 u), gira fino a 0,35 rad dalla sua parte se la respinta e' lunga e guarda a meta' fra chi ha tirato e il pallone. Difensore, muro ed esito invariati (giro 3832).
+- Misura (ultimi 2,5 s, pallone nello schermo, sette prove): verde 1,00 ovunque; rosso 0,00 in tre, 0,45-0,65 in tre, 1,00 in una.
+- Guardiano `murato-pallone-3849` (gi41, gi25, gi26; 94 s in coppia).
+- Verdi: muro-compagno-2143, compagno-1807, gol-compagno-2779, assist-fuori-2179, pallone-vista-2084, gol-compagno-fermo-3532, testa-fuori-2274, parata-tiratore-3571.
+- Rossi anche senza questa modifica (provati su 5decbf4dd): palo-compagno-2273 e muro-compagno-3832, in tutti e due e' il braccio rosso che non mostra piu' il difetto, il verde e' buono.
+- Non girati: gate completo, partita-vera, telefono.
