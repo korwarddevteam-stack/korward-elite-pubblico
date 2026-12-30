@@ -14,9 +14,8 @@ export async function falloFinale(b, port, min, x, y, rosso, attesa = 40000) {
   await openMatch(page, port, { skipLoadAll: true, name: 'Finale652' });
   await page.waitForFunction(() => window.__CPM_PHASE && window.__CPM_PHASE() === 'playing' && window.__CPM_MOTORE_OBJ && window.__CPM_MOTORE_OBJ(), null, { timeout: 60000 }).catch(() => {});
   await sleep(1200);
-  await page.evaluate(m => { window.__CPM_SALTA297(m); }, min);
-  await sleep(300);
-  await page.evaluate(([x, y]) => { window.__CPM_FORCE_SIT(150, true, { x, y }); }, [x, y]);
+  /* [giro 3943] minuto e scena nello stesso istante: coi 0,3 s di attesa di prima un battito del cronometro al 92' faceva fischiare la fine PRIMA della scena, e la fine vera poi non arrivava piu' (misurato: fischio in fase «playing», poi la scena forzata) */
+  await page.evaluate(([m, x, y]) => { window.__CPM_SALTA297(m); window.__CPM_FORCE_SIT(150, true, { x, y }); }, [min, x, y]);
   await page.waitForFunction(() => window.__CPM_PHASE() === 'hl_choose', null, { timeout: 30000 }).catch(() => {});
   await sleep(800);
   await page.evaluate(() => { const M = window.__CPM_MOTORE_OBJ(); const W = window.__W652 = [];

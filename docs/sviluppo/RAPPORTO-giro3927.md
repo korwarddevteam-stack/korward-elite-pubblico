@@ -47,3 +47,35 @@ Pacchetto git `giri/dettagli-scene/da-riprendere/gruppi-2-3.bundle` nei file di 
 
 ### Scene ancora da curare
 Autografi, bordo campo, ristorante e case, spot, infermeria e fisioterapia, convocazione nel salotto, addio e ritorno, estate, presentazione, gala, Natale e conforto. Montagna, lungomare, addio e ritiro vanno prima concordati col lavoro «Rendere naturali ritiro e passeggiata». Cena, formazioni prepartita, scambio maglia e ritiro estivo hanno gia' il loro lavoro.
+
+## Secondo gruppo: giri 3931-3934 (PO-4158-4161)
+
+- 3931 notte della finale, 3932 ultima notte di mercato: tende coi lacci, boiserie, quadri, luci da lettura, scarpe, scatole, contratto sul tavolino; nella notte di mercato l'eroe sta chinato e parla con le mani.
+- 3933 sala stampa: due telecamere vere (corpo, obiettivo, paraluce, monitorino, testa fluida, treppiede a due sezioni), bandiere del club, piante, caraffa, cuffie, fogli e cartelle, gradino della pedana. L'eroe muove la bocca e apre una mano, poi l'altra, sopra il tavolo.
+- 3934 zona mista: la stessa telecamera, porta degli spogliatoi, foto, bacheca, estintore, panca coi borsoni, tavolino dell'acqua, cartello appeso; sul campo comunale panchina di legno, borsone, borracce, cassetta. Chi chiede muove la bocca, l'eroe risponde con le mani.
+- Rossi: __CPM_NO_G3927 spegne tutto; __CPM_NO_G3933 e __CPM_NO_G3934 le due interviste.
+- Guardiano dettagli-3931: 8 scene su 8, braccio rosso 4 su 4. Costo: sala stampa livello 1 da 59 a 62 chiamate, zona mista livello 1 da 44 a 48 (36.750 -> 58.746 triangoli).
+- Sonda foto-interviste.mjs: foto ferme e filmato con l'orologio a mano (CPM_FILM). Tempi e memoria sul telefono non misurati.
+- Catena del giro 18/18 verde. Verdi anche mercato-2805, sala-1187, zona-mista-2048, zona-2237, viso-zona-2665 e notte-2804 (nove aperture, 19-19,5 MB per giro; le pose della notte erano state corrette perche' i polsi piegavano troppo).
+- Video `giri/dettagli-scene/secondo-gruppo.mp4`, tavola `secondo-gruppo-prima-e-dopo.jpg`.
+- I controlli dettagli-3927 e dettagli-3931 stavano nella riga della MAPPA della partita (src/12-13): spostati in quella delle cerimonie (src/16).
+
+## Correzioni: giri 3961-3964 (PO-4188-4191)
+Antonio, 30/12 16:41 UTC: «a tutte le scene 2D, 3D, alle schermate devono essere tutte super curate e di qualità». Guardate ingrandite tutte le scene 3D fuori dalla partita (esclusi bambini, uscita dallo spogliatoio, cena, formazioni, scambio maglia, ritiro, montagna, lungomare, addio: hanno il loro lavoro) e corretto quello che era brutto o sbagliato.
+- 3961 le invitate bionde avevano i capelli verde oliva e le rosse la pelle grigiastra (`_donna3927`).
+- 3962 al mare ombrellone, sdraio e cespugli avevano le gambe nell'acqua: riva spostata, dune ferme (`ambienteMare2570`).
+- 3963 nuvole della scuola calcio con l'orlo tagliato e due buchi; foglie seghettate in tutte le scene all'aperto con le fronde (`alphaToCoverage`).
+- 3964 tenuta: cipressi bucati a cavatappi, ora colonne piene; triangoli della scena da 443.989 a 249.509.
+- Rossi `__CPM_NO_G3961` .. `__CPM_NO_G3964`, uno per giro. Guardiano `npm run dettagli-3961`: verde 4 su 4, braccio rosso 0 su 4.
+- Controlli delle scene toccate: scuola-1770, scuola-1172, alberi-terra-3340, nozze-finestra-2575, braccia-vita-2570, vita-2570, nozze-2922 verdi (gli ultimi due rossi a banco carico, verdi da soli). casa-2356 ROSSO sul punto B (teste in memoria), rosso uguale sul main 823 senza questo lavoro. alberi-1756 ROSSO solo sui fotogrammi del bordo campo (26,7 su 32,1, soglia 0,85), rosso uguale sul main 823 senza questo lavoro (26,4 su 31,7): le foglie nuove non costano fotogrammi.
+- Tavola `giri/dettagli-scene/correzioni-prima-e-dopo.jpg`. Telefono vero non misurato.
+
+## Terzo gruppo: giri 3935-3938 (PO-4162-4165), le scene all'aperto
+Prima: cielo sfumato con ovali chiari, palle verdi per alberi, prato vuoto. Ora cielo dipinto con cumuli morbidi, colline, alberi con tronco e foglie, ciuffi d'erba e oggetti veri; niente luci in piu', la pelle non cambia.
+- 3935 campo del preparatore personale: porta, panchina, ostacoli, sagome, paracadute; il campo e' lungo quanto lo scatto (prima la corsa finiva oltre la rete).
+- 3936 accademia (anche vivaio, fantacalcio e contestazione, che stanno allo stesso cancello): siepi, aiuole fiorite, lampioni, bacheca, biciclette, gesso per terra; finiti gli applausi l'eroe posa la mano sulla spalla del ragazzo. I bambini non sono toccati.
+- 3937 murale: festoni, finestre fiorite, scala, secchi, bombolette, schizzi. 3938 campetto: alberi oltre il muro, canestro, fontanella, panni stesi.
+- Alleggerite prima della consegna: i fiori erano sfere da 252 triangoli. Accademia 184 -> 140 mila triangoli (88 prima dei dettagli), contestazione 236 -> 189 (157), murale 128 -> 119 (101), campetto 82 (72), preparatore fino a 115.
+- Apertura sul banco, con altri controlli in corso: in media 5,7 s contro 5,0 s (sette scene, una prova per braccio, prima dell'alleggerimento). Fotogrammi al secondo del banco: accademia 10 contro 12,5, le altre entro 1,7. Telefono vero non misurato.
+- Rossi `__CPM_NO_G3935` .. `__CPM_NO_G3938` (e `__CPM_NO_G3927` che spegne tutto). Guardiano `npm run dettagli-3935`: verde 8 su 8, braccio rosso 4 su 4 scene spoglie.
+- Verdi: accademia-981, trainer-288, campetto-2816, contesta-2808, fanta-3737, murale-piedi-2874, vivaio-piedi-2837, mani-attesa-3152, staff-2576, memoria-2576. mani-staff-2873 rosso a banco carico, braccio verde riuscito da solo (mediana 11,4, limite 12); il braccio rosso da solo non e' stato rifatto fino in fondo. murale-pronto-3257 e vivaio-stacco-2875 ROSSI, rossi uguali sul main 823 senza questo lavoro.

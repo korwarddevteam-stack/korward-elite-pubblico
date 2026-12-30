@@ -22,7 +22,9 @@ await openMatch(page, port, { skipLoadAll: true }); await sleep(700);
 let scene = 0; const t0 = Date.now();
 /* [giro 1238] il numero di ri-tagli per sei scene cambia da corsa a corsa (0-3): il verde usciva «cieco» (exit 2) e il braccio rosso senza SCOPERTI (exit 2 al posto di 1) per puro caso, su runner lento. Si continua oltre le sei scene finche' i ri-tagli giudicati sono 2 (la stessa soglia del verdetto), fino a 2x le scene e al budget. Soglie del verdetto invariate. */
 const rsOra = () => righe.filter(r => !r.ap && r.rs).length;
-while ((scene < TARGET || (rsOra() < 2 && scene < 2 * TARGET)) && Date.now() - t0 < BUDGET) {
+/* [giro 3889] CPM_PALLE=n: continua anche finche' non ha visto n spostamenti del pallone d'apertura (salto-punto-3887: quali scene capitano dipende dal carico) */
+const PALLE = +(process.env.CPM_PALLE || 0), palleOra = () => righe.filter(r => !r.ap && !r.rs && (process.env.CPM_PALLE_SCOP ? /(^|\+)scena(\+|$)/.test(r.src) && !(r.op >= 0.9) : /(^|\+)(scena|velo1565)(\+|$)/.test(r.src)) && r.d >= 2).length;/* CPM_PALLE_SCOP=1: conta solo gli scatti scoperti (braccio rosso) */
+while ((PALLE ? (palleOra() < PALLE || scene < +(process.env.CPM_SCENE_MIN || 1)) : (scene < TARGET || (rsOra() < 2 && scene < 2 * TARGET))) && Date.now() - t0 < BUDGET) {
   const ph = await matchPhase(page);
   if (ph === 'ended' || ph === 'ceremony' || ph === 'shootout' || ph == null) { await raccogli(); partita++; await openMatch(page, port, { skipLoadAll: true }); await sleep(700); continue; }
   if (ph === 'playing') await page.evaluate(() => { window.__CPM_QUEUE_REACTIVE && window.__CPM_QUEUE_REACTIVE(); });
@@ -46,7 +48,13 @@ await raccogli(); await b.close(); srv.close();
    tranne la prima immagine della scena (`ap`: il fotogramma prima non era a schermo). Coperto = opacita' >= 0,9. */
 const sc = righe.filter(r => !r.ap && (r.rs || (/(^|\+)scena(\+|$)/.test(r.src) && r.d >= 2)));
 let scop = 0;
-for (const r of sc) { const v = r.d < 0.5/* [giro 3305] un ri-taglio che non sposta nessuno (0 u) non ha niente da coprire: sul runner lento il nero non c'era e la prova usciva rossa su uno spostamento di 0 u */ || r.op != null && r.op >= 0.9; if (!v) scop++; console.log(`  p${r.p} sk ${r.pk} · ${r.rs ? 'ri-taglio corpi' : 'scatto pallone '} · ${String(r.d).padStart(5)} u · nero ${r.op} · stacco da ${String(r.cut).padStart(6)} ms (dur ${r.cd}) · ${v ? 'coperto' : 'SCOPERTO'} · dt ${r.dt}`); }
+/* [giro 3889] CPM_LENTO=1: sotto i 6 fotogrammi al secondo (almeno 160 ms fra due fotogrammi, misurati) il gioco, dopo aver atteso il nero, smette di aspettarlo (regole 1289 e 2372,
+   `_h1231.lento`): nessun fotogramma cade nel nero. Quello scatto si dichiara e non si giudica, ma solo se la scena aveva atteso almeno 0,8 s: uno scatto subito resta scoperto. */
+const lento = r => { if (!process.env.CPM_LENTO || r.rs) return 0; const S = righe.filter(q => q.p === r.p && q.pk === r.pk), i = S.indexOf(r); return i > 0 && r.t - S[i - 1].t >= 160 && r.t - S[0].t >= 800 ? r.t - S[i - 1].t : 0; };
+for (const r of sc) { const ms = r.op != null && r.op < 0.9 && r.d >= 0.5 ? lento(r) : 0; if (ms) { console.log(`  p${r.p} sk ${r.pk} · pallone, macchina lenta · ${r.d} u · nero ${r.op} · fotogramma di ${ms} ms, attesa finita: non giudicato`); continue; } const v = r.d < 0.5/* [giro 3305] un ri-taglio che non sposta nessuno (0 u) non ha niente da coprire: sul runner lento il nero non c'era e la prova usciva rossa su uno spostamento di 0 u */ || r.op != null && r.op >= 0.9; if (!v) scop++; console.log(`  p${r.p} sk ${r.pk} · ${r.rs ? 'ri-taglio corpi' : 'scatto pallone '} · ${String(r.d).padStart(5)} u · nero ${r.op} · stacco da ${String(r.cut).padStart(6)} ms (dur ${r.cd}) · ${v ? 'coperto' : 'SCOPERTO'} · dt ${r.dt}`); }
+/* [giro 3889] mentre lo scatto aspetta il nero, il pallone lontano ce lo porta la regola del velo (1565/2372): stesso nero, altro scrittore */
+const velo = righe.filter(r => !r.ap && !r.rs && /velo1565/.test(r.src) && r.d >= 2);
+if (PALLE) for (const r of velo) console.log(`  p${r.p} sk ${r.pk} · portato dal velo · ${r.d} u · nero ${r.op} · stacco da ${r.cut} ms (dur ${r.cd})`);
 if (attese.length) console.log(`attese del ri-taglio: ${attese.length} · ${attese.map(a => a.att + ' ms/' + a.r + (a.pieno ? '' : ' FORZATO')).join(' · ')}`);
 const nRs = sc.filter(r => r.rs).length, nBall = sc.length - nRs;
 console.log(`\nri-tagli dei corpi ${nRs} · scatti del pallone ${nBall} · SCOPERTI ${scop} · fotogrammi d'apertura ${righe.length} · scene ${scene} · partite ${partita}${NO ? ' · BRACCIO ROSSO' : ''}${DT ? ' · tempo di scena reale' : ''} · errori ${errs.length}`);

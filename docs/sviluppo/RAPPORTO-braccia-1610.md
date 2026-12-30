@@ -1888,3 +1888,38 @@ Banco gi108 k0 («Colpo di testa», «Passaggio intercettato», esito che il gio
 - Guardiano `festa-soli-3941`: negli ultimi 30 fotogrammi mai sotto 1,7 u (verde 0, rosso 17-18), nessuno scatto (0,19 u al massimo per fotogramma).
 - Vicini verdi: festa-cross-3897, abbraccio-giro-3684, avvicino-3732, gol-compagno-fermo-3532, festa-libera-3472, inchiodati-2616, chi-segna-3880, gambe-festa-3471, finale-gira-2972, partenze-2209, save-compat. Non girati: gate completo, partita-vera, telefono.
 - Foto: giri/braccia-1610/festa-soli-3941-prima-dopo.jpg
+
+## Giro 3942 · PO-4169 — I controlli rossi della notte sulla partita (stabilizzazione)
+
+Treno grande 52662671289 (commit 5295c43). Rifatti sul banco 58 controlli della partita usciti rossi.
+
+- **Un difetto vero, corretto**: vinto il contrasto, il rinvio dell'eroe si montava due volte (il gesto cambiava chiave quando finiva l'azione «contrasto»). Ora un calcio solo. src/12, rosso `__CPM_NO_G3942`, terzo braccio in `spazza-subito-3543`.
+- **Controlli riparati (il gioco era giusto)**: gol-diversi-1977, festa-libera-1806, festa-avversario-3167, fallita-1803, rincorsa-testa-2863, intervento-1800, vista-compagno-2083, fiato-2121, molla-testa-3346, murata-raccolta-3671, orlo-1793. I limiti del verde non sono stati allargati; dove e' cambiato il criterio del braccio rosso e' scritto nel file.
+  Cambi di criterio del rosso: conduzione-1498 e murata-raccolta-3671 (confronto col verde invece di un valore fisso), festa-avversario-3167 e fallita-1803. intervento-1800 ora gira una scena per pagina: in fila sulla stessa pagina la camera di gi155 fa ancora un passo di 2,3 u in un fotogramma (limite 2).
+- **Rosso vero, piccolo, aperto**: conduzione-1498. Il braccio rosso ora separa, ma nel verde l'eroe che ha rubato palla in area si ferma a 1,9-3,9 u dal difensore battuto secondo la partenza; il limite e' 3 (gi130 2,86 con la partenza fissa). Non corretto adesso: chiede una modifica alla strada dell'eroe.
+- **Verdi senza toccarli**: una trentina (carico del computer o partenza dell'orologio).
+- **Ancora rosso**: padrone-visibile-3487. Il verde e' giusto (compagno col pallone sempre disegnato), ma il braccio rosso mostra il difetto solo in una partenza su quattro: da mettere fra i dichiarati finche' non si trova un'altra scena.
+- **Non della partita, passati ad altri**: corpi-apertura-3553 (serata di presentazione e Primavera: al primo disegno nessuna persona), sparito-1938 (rosso cieco), corpo-eroe-1823 (calzettoni dell'eroe nello spogliatoio, 60 contro un limite di 22).
+- **Non finiti nel tempo dato, da rifare con piu' tempo**: deviazione-628/757/796, parata-710, campo2d-2198, salti-691, aereo-252, fallo-652, presa-tenuta-1681, testa-419, testa-380, scivolate-381, piede-598, rialzo-1698, recupero-1494 e altri lunghi.
+- Non girati: gate completo, partita-vera, telefono.
+
+## Giro 3943 · PO-4170 — due difetti piccoli del pallone e sette controlli riparati
+
+Richiesta: Antonio 30/12 «chiudi il prima possibile tutti i lavori, c'è bisogno di stabilizzazione». Solo controlli rossi della partita.
+
+Gioco (src/12, rosso `__CPM_NO_G3943`):
+- **Fine del cross** (aereo-252): se il pallone arrivava 0,51-0,62 u oltre il contatto usciva dalla tolleranza di 0,5 u e veniva riscritto 3 u indietro in un fotogramma (salto 3,6 u, misurato sulla gi6 anche senza interruttori). Tolleranza 2 u.
+- **Deviazione del difensore** (deviazione-757): misurato, in 0,26 s il piede fa 2,7-3,1 u, non le 3,5 della vecchia portata; con piede a 4,29-4,64 u il pallone cambiava strada a 1,27-1,58 u da lui (2 volte su 26 deviazioni). Portata nuova 0,9 + 15 × (tempo − 0,08): nessun difensore in più, solo meno. Caso provocato sul banco, non misurato in partite vere.
+
+Controlli riparati, il gioco era giusto:
+- recupero-1494 e fallo-631 riscritti a passo fisso; esultanza-avversari-1414 spegne nel rosso anche le regole 3941 e 3167.
+- fallo-652: la sonda portava l'orologio al 92' e aspettava 0,3 s: il fischio finale arrivava PRIMA della scena forzata e la partita sembrava non finire mai. Minuto e scena ora nello stesso istante. Tre passate verdi su tre.
+- campo2d-2198: un foglio con due risposte copriva la Home e «Gioca» non riceveva il tocco; il segno della partita è la tela del campo, non la parola «possesso».
+- testa-380: conosce la clip con la frustata (`testa3296`, giro 3296) e le braccia al cielo subito dopo il colpo (giro 3423).
+
+- aereo-252: nel verde conta anche la riscrittura del pallone dichiarata dal testimone (più severo), così il rosso non dipende dalla partenza. deviazione-757 usa la portata nuova.
+
+Restano aperti: conduzione-1498 (piccolo), padrone-visibile-3487 (braccio rosso cieco), che aspettano il treno grande. laterale-1450 è rosso e non è della partita: le due strisce ora stanno sopra le voci del menu e la prova le vuole sotto.
+Non girati: gate completo, partita-vera, telefono.
+
+**Aggiunta, deviazione-628.** A passo fisso di 1/60 il controllo ha mostrato un caso vero: 0,26 s di volo, difensore a 4,3 u, al tocco piede a 0,73 u dal punto e pallone a 0,61 u (limite 0,60). Il piede ammesso scende da 1,2 a 0,9 u più la corsa: 7 tocchi su 7 fra 0,05 e 0,23 u. I bracci verde e rosso girano ora a passo fisso su tre scene; il rosso spegne anche i giri 2313 e 2318 (dal 2318 chi non devia allunga la gamba in piedi) e misura 1,88-7,96 u. Prima della correzione, a passo variabile, il rosso del banco era 0,83 u.

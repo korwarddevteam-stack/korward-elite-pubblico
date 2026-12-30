@@ -16,6 +16,7 @@
         di 6 settimane, e lo stesso sorteggio due volte (_raro1031, hashStr).
    ROSSO (window.__CPM_NO_G1031, letto al caricamento: gesti, distanze, sagoma piatta e frequenza del giro 1025) deve fallire P, F, S e R.
    ROSSO1815 (__CPM_NO_G1815, giro 1815): la correzione del gomito si somma a ogni fotogramma e le braccia mulinano prima e durante la stretta: deve fallire F.
+   [giro 3912] S pretende anche che le due maglie siano quelle vere dei due; rosso __CPM_NO_G3912 (dentro ROSSO1818).
    ROSSO1818 (__CPM_NO_G1818, giro 1818): la maglia gia' sopra il capo resta in volo distesa per tre decimi: deve cadere «pende».
    CPM_SOLO=verde|rosso|rosso1815|rosso1818 per un braccio solo. Foto: out/misura-1025/{verde1031,rosso1031}-{3_7,4_65,7_8}-412.png. */
 import { startServer, launchBrowser } from './lib/harness.mjs';
@@ -53,9 +54,10 @@ function giudica(R) {
   if (st.length < 100) ko.push(`S: maglie di stoffa in ${st.length} fotogrammi (< 100: ${L.some(r => r[5] && r[5].tee1031) ? 'sagome piatte' : 'nessuna'})`);
   else { let pende = 9, piega = 0, onda = [0, 0]; const prev = [null, null];
     for (const r of st) r[5].st.forEach((c, i) => { const sp = [(c[0][0] + c[1][0]) / 2, (c[0][1] + c[1][1]) / 2, (c[0][2] + c[1][2]) / 2];
-      pende = Math.min(pende, sp[1] - c[2][1]); piega = Math.max(piega, ang(sub(c[5], sp), sub(c[2], c[5])));
+      const ap = typeof c[6] === 'number' ? c[6] : null; if (ap != null) N.vere = (N.vere || 0) + 1; if (ap == null || ap >= 0.98) { N.aperte = (N.aperte || 0) + 1; pende = Math.min(pende, sp[1] - c[2][1]); }/* [giro 3912] appena tolta e prima di infilarla e' raccolta fra le mani di proposito */ piega = Math.max(piega, ang(sub(c[5], sp), sub(c[2], c[5])));
       if (r[0] >= 4.35 && r[0] <= 4.95) { if (prev[i]) onda[i] += d3(c[2], prev[i]); prev[i] = c[2]; } });
     N.pende = +pende.toFixed(3); N.piega = +piega.toFixed(1); N.onda = onda.map(x => +x.toFixed(3));
+    if (N.vere !== 2 * st.length) ko.push(`S: ${N.vere || 0} maglie vere su ${2 * st.length} (nome, numero e sponsor di chi la portava)`); if (!(N.aperte >= 150)) ko.push(`S: maglie aperte in ${N.aperte} letture (min 150)`);
     if (!(pende >= PENDE_MIN)) ko.push(`S: la maglia non pende (orlo ${N.pende} sotto le spalle, min ${PENDE_MIN})`);
     if (!(piega >= PIEGA_MIN)) ko.push(`S: la maglia non si piega (${N.piega} gradi, min ${PIEGA_MIN})`);
     if (!(Math.min(...onda) >= ONDA_MIN)) ko.push(`S: la maglia non oscilla nel passaggio (orlo ${N.onda.join('/')} u, min ${ONDA_MIN})`); }
@@ -76,12 +78,12 @@ try {
   for (const braccio of ['verde', 'rosso', 'rosso1815', 'rosso1818']) {
     if (SOLO && SOLO !== braccio) continue;
     const rosso = braccio === 'rosso';
-    const R = await misuraScambio(b, port, { no1031: rosso, flag: /^rosso18/.test(braccio) ? ['__CPM_NO_G' + braccio.slice(5)] : [], fine: braccio === 'rosso1815' ? 2.4 : 9.2, tag: braccio + '1031', foto: braccio === 'rosso1815' ? [] : [3.7, 4.65, 7.8], raw: true, extra: raro });
+    const R = await misuraScambio(b, port, { no1031: rosso, flag: /^rosso18/.test(braccio) ? ['__CPM_NO_G' + braccio.slice(5), '__CPM_NO_G3912'] : [], fine: braccio === 'rosso1815' ? 2.4 : 9.2, tag: braccio + '1031', foto: braccio === 'rosso1815' ? [] : [3.7, 4.65, 7.8], raw: true, extra: raro });
     if (R.err) { console.log(`  ✗ ${braccio}: ${R.err}`); esito = false; continue; }
     const { ko, N } = giudica(R);
     console.log(braccio.toUpperCase(), JSON.stringify(N));
     if (braccio === 'rosso1815') { if (N.salto > SALTO_MAX) console.log(`  ✓ rosso1815 visto: braccia che mulinano, mano a ${N.salto} u/s`); else { esito = false; console.log(`  ✗ rosso1815 NON visto: mano a ${N.salto} u/s`); } continue; }
-    if (braccio === 'rosso1818') { if (N.pende < 0.3) console.log(`  ✓ rosso1818 visto: maglia distesa sopra la testa, pende ${N.pende}`); else { esito = false; console.log(`  ✗ rosso1818 NON visto: pende ${N.pende}`); } continue; }
+    if (braccio === 'rosso1818') { if (N.pende < 0.3 && !N.vere) console.log(`  ✓ rosso1818 visto: maglia distesa sopra la testa, pende ${N.pende}, nessuna maglia vera (__CPM_NO_G3912)`); else { esito = false; console.log(`  ✗ rosso1818 NON visto: pende ${N.pende}`); } continue; }
     if (!rosso) { if (ko.length) { esito = false; ko.forEach(k => console.log('  ✗ verde: ' + k)); } else console.log('  ✓ verde: piedi fermi, fluido, maglia di stoffa, corpo vivo, scambio raro'); }
     else { const visti = ['P', 'F', 'S', 'R'].filter(c => ko.some(k => k.startsWith(c + ':') && !/non giudicato/.test(k)));
       if (visti.length === 4) console.log(`  ✓ rosso visto: ${ko.length} difetti (${visti.join(' ')})`);

@@ -12,7 +12,7 @@ const srv = await startServer(); const port = srv.address().port; const b = awai
 const guasti = []; let fine = 0;
 for (const arm of ARMI) {
   const page = await b.newPage({ viewport: { width: 412, height: 915 } }); await installCdnRoutes(page);
-  await page.addInitScript((r) => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_TOD = 'night'; window.__CPM_G651W = {}; if (r) { window.__CPM_NO_G1414 = 1; window.__CPM_NO_G3472 = 1; /* [giro 3472] tiene libera anche la linea fra camera ed eroe: da sola copriva il difetto del rosso */ } }, arm === 'rosso');
+  await page.addInitScript((r) => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_TOD = 'night'; window.__CPM_G651W = {}; if (r) { window.__CPM_NO_G1414 = 1; window.__CPM_NO_G3472 = 1; window.__CPM_NO_G3941 = 1; window.__CPM_NO_G3167 = 1;/* [giro 3943] la regola 3941 gira i corpi attorno al gruppo: copriva anche lei, come la 3167, il difetto del rosso */ /* [giro 3472] tiene libera anche la linea fra camera ed eroe: da sola copriva il difetto del rosso */ } }, arm === 'rosso');
   await openMatch(page, port, { name: 'Cel2312' }); await sleep(1400);
   await page.waitForFunction(() => (window.__CPM_MXCLIP | 0) > 0, null, { timeout: 60000 }).catch(() => {});
   const gi = await page.evaluate(() => { const S = window.__CPM_SITS || []; for (let i = 0; i < S.length; i++) { const s = S[i]; if (s && s.actions && s.actions[0] && s.actions[0].rew === 'goal' && !s.def) return i; } return -1; });

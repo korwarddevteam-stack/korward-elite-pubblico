@@ -5,6 +5,12 @@ Le decisioni del PO non si richiedono e non si contraddicono: per cambiarle serv
 
 | Data | Decisione | Chi | Motivo / note | Alternative scartate |
 |---|---|---|---|---|
+| 30/12/2026 19:06 UTC | Auto aziendale prestata dal club (più bella nei club importanti) e auto sportiva portata a 250.000 € acquistabile solo dopo la prima stagione da professionista: «Sì, va bene.» | PO (Antonio) | dopo la produzione; giro 3973 / PO-4200 | prima senza 3D (scartata per ora) |
+| 30/12/2026 16:42 UTC | Calendario fino alla produzione: ultime modifiche di gioco la sera dell'1/1/2027, il 2/1 solo collaudo e correzione di difetti gravi, il 3/1 versione ferma per la richiesta di produzione. «Sì, concordo, hai ragione.» | PO (Antonio) | dopo «a tutte le scene 2D, 3D, alle schermate devono essere tutte super curate e di qualità… le modifiche saranno centellinate»; dopo la produzione modifiche molto più caute | — |
+| 30/12/2026 16:15 UTC | La parata sul pullman scoperto deve avere una chiusura vera dopo un giro completo di riprese (circa 30 s), con «Continua» sempre disponibile. «Sì, ok.» | PO (Antonio) | oggi va in loop finché non si preme «Continua»; giro 3957 / PO-4184, dopo la stabilizzazione | — |
+| 30/12/2026 07:58 UTC | Fiducia del mister per chi non entra: «Niente» (nessun effetto) | PO (Antonio) | giro 3884 / PO-4111 | — |
+| 30/12/2026 11:55 UTC | «Ok al nuovo lancio della maglietta.» (maglia lanciata alla curva, giro 3912) | PO (Antonio) | in produzione con la 7.999.824 | — |
+| 30/12/2026 12:54 UTC | Nadia e Corrado spiegano ogni schermata anche nelle carriere già avviate: «Sì, ovunque» | PO (Antonio) | giro 3926, in produzione con la 7.999.824 | — |
 | 29/12/2026 08:18 UTC | «Ok ai bambini»: i bambini nuovi (aspetto da bambini, giro 3461) vanno online | PO (Antonio) | approvati sulle foto nel thread «Dare ai bambini un aspetto da bambini»; PO-3688 | — |
 | 29/07/2026 | Le verifiche percettive (foto di gesti, pose, scene) si fanno **con i corpi GLB accesi** | PO | 26 bocciature nate da verifiche con GLB spento | verifiche GLB-off |
 | 16/09/2026 | Il motore della partita segue `docs/REAL-MATCH-ENGINE.md` (20 punti del PO) | PO | simulazione vera, highlight che rappresenta ciò che il motore ha deciso | highlight scriptati |
