@@ -32,3 +32,18 @@ Riunione: 96 -> 99 chiamate, 168k -> 184k triangoli. Fotogrammi al secondo del b
 `npm run dettagli-3927` (verde 12 scene: carte, ombre, luce, nessun arredo davanti alle teste, limiti di costo, mani che si muovono almeno 8 cm, almeno quattro posture diverse in riunione · rosso 4 scene spoglie). Nella MAPPA alla riga di src/16. Foto: `node foto-dettagli.mjs scena[,scena]` (ogni scena 3D fuori dalla partita, a velo alzato, tre schermi).
 Nota: nel laboratorio (prep 3) il tecnico al banco sta dietro la macchina anche col braccio rosso.
 Video a tempo fermo: `node film-dettagli.mjs uscita.mp4 '{"tipo":"mental","liv":2}' 10`.
+
+## Chiusura per la stabilizzazione (30/12, 14:21 UTC, Antonio: «chiudi il prima possibile tutti i lavori, c'è bisogno di stabilizzazione»)
+Si consegna SOLO questo primo gruppo (3927-3930).
+- Catena del giro 18/18 verde. `riunione-2789` verde. `memoria-2576` verde: 36 aperture, 36 chiusure, 24 MB e 409 oggetti fermi per tre giri.
+- `staff-2576` si aspettava l'eroe in piedi con le braccia a V; ora l'eroe esulta seduto, quindi il controllo misura le nocche che salgono (due pugni +28 cm, pugno tirato +13 cm) e poi tornano sulle gambe. Verde.
+- `prova-2579` ROSSO («dopo 18 settimane: il secondo test del preparatore (niente)»), ma e' rosso identico sul main 823 senza questo lavoro: non viene da qui. Da guardare nella stabilizzazione: il secondo test potrebbe non comparire piu'.
+- Tempi di apertura rifatti oggi su cinque scene, due prove per braccio, col banco occupato da altri controlli: in media 8,7 s contro 8,0 s. Con la macchina piu' libera (tabella sopra) la differenza era 0,3 s. Scheda grafica simulata, telefono vero non misurato. Se sul telefono si sentisse, `__CPM_NO_G3927` riporta le stanze di prima.
+
+### Pronto ma NON consegnato
+Pacchetto git `giri/dettagli-scene/da-riprendere/gruppi-2-3.bundle` nei file di progetto (parte da 1b45afc7):
+- 3931-3934: notte della finale, ultima notte di mercato, sala stampa, zona mista. Controllo `dettagli-3931` verde 8/8; mancano la catena e i controlli di sala stampa e zona mista.
+- 3935-3938: campo del preparatore personale, accademia (anche negli anni e contestazione), murale, campetto. Guardate solo in foto; mancano controllo, catena e alleggerimento (accademia 68 mila -> 129 mila triangoli, campo del preparatore 21 mila -> 73 mila, contestazione 236 mila).
+
+### Scene ancora da curare
+Autografi, bordo campo, ristorante e case, spot, infermeria e fisioterapia, convocazione nel salotto, addio e ritorno, estate, presentazione, gala, Natale e conforto. Montagna, lungomare, addio e ritiro vanno prima concordati col lavoro «Rendere naturali ritiro e passeggiata». Cena, formazioni prepartita, scambio maglia e ritiro estivo hanno gia' il loro lavoro.
