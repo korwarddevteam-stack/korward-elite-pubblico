@@ -48,7 +48,7 @@ async function braccio(rosso) {
   while (Date.now() - t0 < +(process.env.CPM_T1949 || 180000)) {
     inPartita = await page.evaluate(() => { const tx = document.body.innerText; return /POSSESSO/i.test(tx) && /\b\d{1,2}'/.test(tx); });
     if (inPartita) break;
-    let c = null; for (const re of [/^🤐|^Ignoro|^⏱/, /^×$/, /^⚽ Gioca/, /^Continua/, /Gioca la partita/, /Ingresso in campo/, /Salta l'ingresso|Salta ingresso/, /⚡ Vivi la Settimana/, /^(Avanti|Ho capito|Chiudi|Prosegui|Conferma|Inizia|OK|Ok)/]) { c = await clic(re); if (c) break; }
+    let c = null; for (const re of [/^🤐|^Ignoro|^⏱/, /^💛 La tengo per me/ /* [giro 1325] «Impulso della settimana»: il foglio con due risposte copre la Home */, /^×$/, /^⚽ Gioca/, /^Continua/, /Gioca la partita/, /Ingresso in campo/, /Salta l'ingresso|Salta ingresso/, /⚡ Vivi la Settimana/, /^(Avanti|Ho capito|Chiudi|Prosegui|Conferma|Inizia|OK|Ok)/]) { c = await clic(re); if (c) break; }
     if (c) passi.push(c); if (process.env.CPM_PASSI1949 && c) console.log('  tocco ' + Math.round((Date.now() - t0) / 1000) + ' s ' + c); await sleep(1200);
   }
   if (!inPartita && process.env.CPM_FOTO1949) { await page.screenshot({ path: process.env.CPM_FOTO1949 }); console.log('  bottoni: ' + (await page.evaluate(() => [...document.querySelectorAll('button,[role=button]')].filter(b => b.offsetParent !== null).map(b => (b.disabled ? '(off)' : '') + (b.textContent || '').trim().slice(0, 25)).join(' | '))).slice(0, 900)); }

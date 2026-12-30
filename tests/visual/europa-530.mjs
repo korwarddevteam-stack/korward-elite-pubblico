@@ -55,7 +55,8 @@ async function testata() { await page.evaluate(() => window.__CPM_CAREER.goTab('
   return page.evaluate(() => (document.querySelector('[data-cpm="vetta-v2"]') || {}).textContent || null); }
 async function club() { await page.evaluate(() => window.__CPM_CAREER.goTab('club')); await sleep(700);
   return page.evaluate(() => { const q = s => document.querySelector(s); const pos = q('[data-cpm="posizione337"]');
-    return { am: (q('[data-cpm="ambizione337"]') || {}).textContent || null, esito: pos ? pos.getAttribute('data-esito337') : null, riga: (q('[data-cpm="riga337"]') || {}).textContent || null }; }); }
+    const _ob = (q('[data-cpm="obiettivo337"]') || {}).textContent || ''; const _nm = /primi (\d+)/i.exec(_ob);/* [giro 1325] dal giro 2550 «Finire nei primi N» e «Finisci nei primi N» sono una riga sola (l'obiettivo): l'ambizione si legge da li' col suo numero */
+    return { am: (q('[data-cpm="ambizione337"]') || {}).textContent || (_nm ? '🎯 Finire nei primi ' + _nm[1] : null), esito: pos ? pos.getAttribute('data-esito337') : null, riga: (q('[data-cpm="riga337"]') || {}).textContent || null }; }); }
 async function home() { await page.evaluate(() => window.__CPM_CAREER.goTab('dashboard')); await sleep(700);
   await page.evaluate(() => { for (const b of document.querySelectorAll('button[aria-expanded="false"]')) if (/obiettivi della stagione|progetto del club/i.test(b.innerText || '')) b.click(); }); await sleep(500);
   return page.evaluate(() => ({ obj: [...document.querySelectorAll('[data-obj374]')].map(e => e.getAttribute('data-obj374') + '|' + norm0(e.textContent)),

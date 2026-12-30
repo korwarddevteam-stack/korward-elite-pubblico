@@ -3059,7 +3059,7 @@ function votiFid2437(p){try{if(typeof window!=='undefined'&&(window.__CPM_NO_G24
   if(!p||p.proStatus!=='pro')return p;const H=p.matchHistory||[];const s=p.season||1;const n=H.length;const f=p.fidN2437;
   if(!f||f.s!==s){return {...p,fidN2437:{s,n}};}
   if(f.n===n)return p;if(n<f.n)return {...p,fidN2437:{s,n}};
-  let d=0;for(let i=f.n;i<n;i++){const m=H[i];if(!m||m.rating==null||m.nonConvocato||m.squalificato||m.svincolato)continue;const r=+m.rating||0;
+  let d=0;for(let i=f.n;i<n;i++){const m=H[i];if(!m||m.rating==null||m.nonConvocato||m.squalificato||m.svincolato)continue;/* [giro 1325 · scelta di Antonio 30/12 «Niente»] chi resta in panchina tutta la gara (minuti 0, voto 0) non perde fiducia: sale o scende solo quando gioca. Prima il voto 0 contava come un 5 o meno (−1,2). Rosso __CPM_NO_G2437N */if(!(typeof window!=='undefined'&&window.__CPM_NO_G2437N)&&(m.minutesPlayed===0||!(+m.rating>0)))continue;const r=+m.rating||0;
     d+=r>=7.5?0.6:r>=7?0.25:r<=5?-1.2:r<=5.5?-0.8:r<=6?-0.3:0;/* [ritaratura 25/12: il voto neutro del guardiano difficolta-156 e' ~6,75 e non deve spostare nulla] */}
   const cur=+p.coachTrust||0;const v=Math.max(0,Math.min(100,Math.round((cur+d)*10)/10));
   return {...p,coachTrust:v,fidN2437:{s,n}};}
@@ -3668,7 +3668,7 @@ function fattiMister2263(p){const out=[];try{
   const g4=mh.filter(m=>m.rating!=null).slice(-4);
   if(p.position==="ATT"&&g4.length===4&&!g4.some(m=>(m.goals||0)>0))out.push("asciutto");
   if(pro&&(p.squadRole==="riserva"||p.squadRole==="rotazione"))out.push("panchina");
-  const st=[...(p.standings||[])].sort((a,b)=>(b.pts||0)-(a.pts||0)),mp=st.findIndex(t=>p.club&&(t.id===p.club.id));
+  const st=ordinaClassifica259([...(p.standings||[])],(a,b)=>(b.pts||0)-(a.pts||0)),mp=st.findIndex(t=>p.club&&(t.id===p.club.id));
   if(pro&&w>=10&&mp>=0&&st.length>6){if(mp<=1)out.push("vetta");else if(mp>=st.length-4)out.push("bassa");}
   if(w<=3)out.push("avvio");if(w>=34&&w<38)out.push("finale");
   return{c:out,A};}catch(_e){return{c:[],A:null};}}
