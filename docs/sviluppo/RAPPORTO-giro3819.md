@@ -84,3 +84,12 @@ Video: giri/3819/ritiro-arrivo-v5-prima-dopo.mp4, ritiro-mister-v5-prima-dopo.mp
 - Controlli: passeggio-3819 VERDE, ritiro-1905 VERDE, ritiro-vivi-3751 ok, ritiro-pose-3337 ok.
 - Video: giri/3819/ritiro-arrivo-v6-prima-dopo.mp4, ritiro-mister-v6-prima-dopo.mp4.
 - Tiri: camera da 26,5 a 24 dietro a chi calcia (a 22 tagliava i compagni sul bordo, ritiro-1905), palloni d'arredo sparsi (geometria loro, 20x14: pallone-ritiro-2286 conta solo quelli che si calciano), sacca con la rete, dischetti sull'arco, due borracce. tiratore-quadro-2290, pallone-ritiro-2286, ritiro-1905, ritiro-pose-3337 verdi. Video giri/3819/ritiro-tiri-v6-prima-dopo.mp4.
+
+## Settima passata (Antonio 30/12 11:03 «Il mister barcolla senza senso» + nota del coordinatore 10:02)
+
+- Mister: la clip da fermo spostava il bacino di 9 cm da un fianco all'altro ogni 2,6 s (misurato sul bacino, sonda di passaggio). Ora `fermoMister3819g`: idle al rallentatore 0,09 nell'arrivo e nel discorso, niente applauso a meta' discorso. Bacino: da 8,6 cm a meno di 1 cm in regime.
+- Arrivo: il seme dei borsoni era `Z.r` (uguale per tutti): tutti posavano allo stesso modo. Ora seme per giocatore; uno su cinque tiene il borsone in mano, degli altri uno su tre davanti, gli altri dietro i talloni o di fianco per lungo. Contatto coi piedi 1%.
+- Discorso: camera di quinta (il mister a sinistra del centro), preparatore tolto da questa pagina (copriva portiere o gruppo da ogni punto), cassa delle borracce accanto al mister, panca tolta.
+- Tiri: camera a 24 e piu' bassa (1,75). Partitella: camera da 16,5 a 13,5, alta 3,5.
+- Rosso __CPM_NO_G3819G. Controlli: passeggio-3819, ritiro-1905, ritiro-vivi-3751, ritiro-pose-3337, tiratore-quadro-2290, pallone-ritiro-2286 verdi.
+- Video: giri/3819/ritiro-{arrivo,mister,tiri,partitella}-v7-prima-dopo.mp4.
