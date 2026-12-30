@@ -44993,7 +44993,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
           else if(!_c9m||!isResult||_c9.t>4.6){sr.current._carta9=null;_c9m=null;}}
         /* [giro 1975] nel finale sull'eroe che ha fatto fallo l'arbitro si mette di fianco e un passo dietro di lui, dalla parte libera: inquadrato, senza coprirlo e senza inseguire la camera che gira. */
         const _an17=O=>(O.c78&&O.c78.a!=null&&!(typeof window!=='undefined'&&window.__CPM_NO_G3917)?O.c78.a:O.psi)+O.off;/* [giro 3917] nel contrasto la camera sta sulla retta fra i due, O.psi segue il corpo dell'eroe che si rialza e gira */
-        const _arb75=vp=>{const O=sr.current._o1800;if(!O||!(O.t>=0)||O.off==null||!P.hlDef||P.hlSuccess!==false)return null;const a=_an17(O),sx=Math.cos(a),sz=-Math.sin(a);
+        const _arb75=vp=>{const O=sr.current._o1800;if(!O||!(O.t>=0)||O.off==null||!P.hlDef||P.hlSuccess!==false&&!(P.hlDefTraj&&P.hlDefTraj.kind==='foul'&&!(typeof window!=='undefined'&&window.__CPM_NO_G3947)))return null;const a=_an17(O),sx=Math.cos(a),sz=-Math.sin(a);
           if(!O.la)O.la=vp&&(vp.x-hero.position.x)*sx+(vp.z-hero.position.z)*sz>0?-1:1;return[hero.position.x+sx*1.7*O.la-Math.sin(a)*1.6,hero.position.z+sz*1.7*O.la-Math.cos(a)*1.6];};
         /* [giro 3917 PO-4144, rosso __CPM_NO_G3917, guardiano arbitro-lato-3917] E CI ARRIVA DAL SUO LATO. MISURATO (partita vera, seme 663 hl 1, «Scivolata netta» in fallo): partiva «da dietro il duello» visto dalla camera di quel
            momento, che pero' sta ancora girando: a camera ferma era dalla parte di chi e' a terra, gli passava sopra e sfiorava l'eroe per andare dall'altra parte. E il punto d'arrivo girava con il corpo dell'eroe che si rialzava. Ora parte alle spalle del duello nell'inquadratura finale, gia' dalla parte libera. */
@@ -49261,7 +49261,10 @@ sr.current._c1272v=true;
          /* [giro 1975 PO-2202, rosso __CPM_NO_G1975, guardiano difesa-persa-1975] ANCHE L'INTERVENTO FALLITO (saltato, fallo) SI CHIUDE SULL'EROE. MISURATO (384x758, 5 s): camera a piombo o di spalle, eroe 0,09-0,16
             dell'immagine e il resto prato, fino a fine scena. Il gol subito ha gia' il suo finale (1708). */
          _cn59=_conta2178&&!(_aa9===3&&!_no9(3159)),/* [giro 3159 PO-3386, rosso __CPM_NO_G3159, guardiano parato-porta-3159] ASSIST PARATO: ANCHE NEI MOMENTI CHE CONTANO NIENTE STACCO SULL'EROE. MISURATO (partita vera seme 417 hl 6, 87'): a parata finita stacco nero e per l'ultimo secondo l'eroe di faccia, fermo, con le panchine dietro. Si resta sulla porta, come nei momenti normali */
-         _dp9=isResult&&P.hlDef&&P.hlSuccess===false&&P.hlOutcomeKind!=='goal_against'&&!S9._o1708&&!_no9(1801)&&!_no9(1975)?4:0,
+         /* [giro 3947 PO-4174, rosso __CPM_NO_G3947, guardiano tattico-vicino-3947] FALLO TATTICO RIUSCITO: SI VEDE COME GLI ALTRI FALLI. VISTO (banco, gi131, «Fallo intelligente in zona»): il fallo riuscito era
+            escluso sia dalla camera del contrasto sia dal finale: duello piccolo e lontano, l'eroe copriva chi era a terra, l'arbitro tagliato sul bordo. Ora la stessa camera e lo stesso arbitro del fallo da intervento fallito. */
+         _tt47=P.hlDef&&P.hlSuccess===true&&!!P.hlDefTraj&&P.hlDefTraj.kind==='foul'&&!_no9(3947),
+         _dp9=isResult&&P.hlDef&&(P.hlSuccess===false||_tt47)&&P.hlOutcomeKind!=='goal_against'&&!S9._o1708&&!_no9(1801)&&!_no9(1975)?4:0,
          _ok9=isResult&&(_aa9>0||_dp9>0||P.hlDef&&P.hlSuccess===true)&&hero&&hero.visible&&ball&&!P.ceremony&&!P.shootout&&(_dp9||!(P.hlDefTraj&&P.hlDefTraj.kind==='foul'))&&!_no9(1800)&&!(S9._st1999&&S9._st1999.ph<4)/* [giro 1999] durante lo stacco sul guardalinee il finale aspetta */,_at9=_aa9||_dp9;
        let O9=S9._o1800;if(O9&&(!_ok9||O9.k!==_k9))O9=S9._o1800=null;
        if(_ok9){if(!O9)O9=S9._o1800={k:_k9,arco:false,f:0,t:-1,hx:hero.position.x,hz:hero.position.z,vx:0,vz:0,psi:Math.PI/2,L:null};
