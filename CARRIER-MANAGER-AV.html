@@ -20811,7 +20811,7 @@ function buildFolla129(scene,planes,o){
        fino all'orizzonte e il quadro ne disegnava 3 da 350-540 tifosi (120 mila triangoli). Con o.binZ la folla si divide a tratti di via per
        lato (x<0 / x>=0): three scarta i tratti fuori dal quadro. Senza o.binZ: i 24 spicchi d'angolo di prima. */
     const _bz=o.binZ>0?+o.binZ:0;let _z0=0,_nz=0;if(_bz){let a=1e9,b=-1e9;for(let k=0;k<n;k++){const z=L[k].z;if(z<a)a=z;if(z>b)b=z;}_z0=a;_nz=Math.max(1,Math.ceil((b-a+1e-6)/_bz));}
-    const NB=_bz?2*_nz:24,bins=[];for(let b=0;b<NB+(o.prato3773?2:0);b++)bins.push([]);/* [giro 3773] chi sta alle transenne ha i suoi due gruppi: negli spicchi degli spalti li allargava fino al centro del campo e nessuno spicchio usciva piu' dal quadro */
+    const NB=_bz?2*_nz:o.spicchi3925>0?o.spicchi3925|0:24/* [giro 3925] nella presentazione spicchi piu' stretti: di piu' escono dal quadro o stanno dietro la parete */,bins=[];for(let b=0;b<NB+(o.prato3773?2:0);b++)bins.push([]);/* [giro 3773] chi sta alle transenne ha i suoi due gruppi: negli spicchi degli spalti li allargava fino al centro del campo e nessuno spicchio usciva piu' dal quadro */
     for(let k=0;k<n;k++){const e=L[k];if(e.p73){bins[NB+e.p73-1].push(k);continue;}if(_bz){bins[(e.x<0?0:_nz)+Math.min(_nz-1,Math.max(0,((e.z-_z0)/_bz)|0))].push(k);continue;}const a=Math.atan2(e.z,e.x)/(Math.PI*2)+0.5;bins[Math.min(NB-1,Math.max(0,(a*NB)|0))].push(k);}
     pezzi2538.length=0;const G=new THREE.Group();G.name="folla499";G.userData.forma499="3d";
     const sub=(arr,st,ids,T)=>{const o2=new T(ids.length*st);for(let i=0;i<ids.length;i++)for(let c=0;c<st;c++)o2[i*st+c]=arr[ids[i]*st+c];return o2;};
@@ -23038,7 +23038,7 @@ function* buildStadiumG3588(scene,homeHex,awayHex,stadCfg={prestige:65,style:0})
     let nM=0,tri=0,nT=0;scene.traverse(o=>{if(o.isMesh&&o.geometry){nM++;if(o.userData&&o.userData.t1048)nT++;const g=o.geometry,c=((g.index?g.index.count:(g.attributes.position?g.attributes.position.count:0))/3);tri+=o.isInstancedMesh?c*o.count:c;}});
     const w=(window.__CPM_STADI246=window.__CPM_STADI246||{});w.kind=K46;w.tpl=(T&&T.template)||null;w.cap=_capB;w.crown=_crown46;w.meshes=nM;w.tun1086=nT;w.tri=Math.round(tri);w.light=lightColor;}}catch(_e){}
   yield;/*3588*/let _folla129=null;
-  yield;/*3588*/if(_F129&&_f129Planes.length){try{_folla129=buildFolla129(scene,_f129Planes,{prato3773:(typeof stadCfg==='object'&&stadCfg&&stadCfg.prato3773)||null,lontani2559:(typeof stadCfg==='object'&&stadCfg&&stadCfg.lontani2559)||0,raccolta2560:(typeof stadCfg==='object'&&stadCfg&&stadCfg.raccolta2560)||0,escludi860:(typeof stadCfg==='object'&&stadCfg.padre860&&_vip860)?_vip860:null,/* [giro 860] i posti davanti al padre restano liberi */dens:_F129.dens,forma:_F129.forma,isMobile:isMob,meteo:crowd.meteo23||"",capacity:_capB||null,tifi2704:_tifi2704,fill:crowd.fill,awayFill:crowd.awayFill,tamburi:quanti2675(crowd),sciarpate:11/* [giro 1731] gruppi per curva a piena intensita' */});}
+  yield;/*3588*/if(_F129&&_f129Planes.length){try{_folla129=buildFolla129(scene,_f129Planes,{prato3773:(typeof stadCfg==='object'&&stadCfg&&stadCfg.prato3773)||null,spicchi3925:(typeof stadCfg==='object'&&stadCfg&&stadCfg.spicchi3925)||0,lontani2559:(typeof stadCfg==='object'&&stadCfg&&stadCfg.lontani2559)||0,raccolta2560:(typeof stadCfg==='object'&&stadCfg&&stadCfg.raccolta2560)||0,escludi860:(typeof stadCfg==='object'&&stadCfg.padre860&&_vip860)?_vip860:null,/* [giro 860] i posti davanti al padre restano liberi */dens:_F129.dens,forma:_F129.forma,isMobile:isMob,meteo:crowd.meteo23||"",capacity:_capB||null,tifi2704:_tifi2704,fill:crowd.fill,awayFill:crowd.awayFill,tamburi:quanti2675(crowd),sciarpate:11/* [giro 1731] gruppi per curva a piena intensita' */});}
     catch(e){try{if(typeof window!=='undefined')window.__CPM_FOLLA129_ERR=String(e&&e.message||e);}catch(_e){}}}
   return {sud458:(_sudStand&&_sudStand.g)||null,/* [giro 458] la Curva Sud costruita: il maxischermo si misura sulla sua sagoma vera */stands127:[_ovStand.g,_esStand.g,_sudStand.g,_nordStand.g].filter(Boolean),folla129:_folla129,homeMats,awayMats,goalNet:awayGoalNet,reti1701:_reti1701,crowdAnims,frontRows,idleMs,burstMs,curve:_curveGeo,endH,lvl:_lvl437,kind:K46,tunnel:_tun46info,vip860:_vip860};// materiali per il goal pulse · redraw animati · prime file 3D (LOD1) · geometria curve per il tifo · [7.455.0] +endH/lvl: l'altezza REALE della tribuna di fondo e il livello architettonico, perche' il maxischermo si appoggi a cio' che c'e' davvero dietro invece che a una quota fissa
 }
@@ -80351,7 +80351,7 @@ function allestisci2559(o){const {T,scene,tema,club,homeHex,awayHex,N,SP,posti,s
       g.fillStyle=b2;g.fillRect(0,h-u*.10,w,u*.10);g.fillRect(0,0,w,u*.05);});
     if(schermo){/* parete di schermi: la stessa grafica, accesa, con una luce che la attraversa e la giunta fra i moduli */const A=lin(b2),m=shader(new T.PlaneGeometry(BW,BH),0,'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}','varying vec2 u;uniform sampler2D m;uniform vec3 B;uniform vec2 d;void main(){vec2 p=u*d;vec3 c=sRGBToLinear(texture2D(m,u)).rgb;float s=(p.x+p.y*.55)*.16-t*.11,r=fract(s);c+=B*.16*smoothstep(.62,.80,r)*smoothstep(.98,.80,r);c*='+(tema.buio?'.55':'1.22')+'+.25*k;vec2 q=abs(fract(p*22.)-.5);float g=smoothstep(.5,.30,max(q.x,q.y)),f=clamp(1.2-fwidth(p.x)*22.*1.2,0.,1.);c*=mix(.86,.50+.62*g,f);vec2 j=abs(fract(p/vec2(.5,.5)+.5)-.5)*.5;c*=1.-.22*(1.-smoothstep(.003,.010,min(j.x,j.y)));gl_FragColor=vec4(pow(c,vec3(.4545)),1.);}'.replace('sRGBToLinear(','lin3(').replace('void main','vec4 lin3(vec4 v){return vec4(pow(v.rgb,vec3(2.2)),v.a);}void main'),'led2559',{scrive:1,vivo:1,u:{m:{value:arte},B:{value:new T.Vector3(A.r,A.g,A.b)},d:{value:new T.Vector2(BW,BH)}}});m.material.transparent=false;m.material.side=T.FrontSide;m.material.extensions={derivatives:true};m.position.set(0,Y0+BH/2,ZS);W.led=1;}
     else{const m=new T.Mesh(new T.PlaneGeometry(BW,BH),new T.MeshLambertMaterial({map:arte,emissive:0xffffff,emissiveMap:arte,emissiveIntensity:notte?.34:tema.ora==='dusk'?.22:.06}));m.position.set(0,Y0+BH/2,ZS);m.name='fondale3773';scene.add(m);}
-    W.fondale=[+BW.toFixed(2),BH,ZS];box(0,Y0+BH/2,ZS-.06,BW,BH,.08,'#23262c');
+    W.fondale=[+BW.toFixed(2),BH,ZS];box(0,Y0+BH/2,ZS-.06,BW,BH,.08,'#23262c');{const q=scene.children[scene.children.length-1];if(q&&q.isMesh&&q.geometry.type==='PlaneGeometry'&&q.position.z===ZS)q.userData.quinta3925=2;}/* [giro 3925] il telo appena messo: copre cio' che sta dietro */
     const camion=id==='furgone',gonfio=id==='merenda';
     /* tappeto del club sotto la squadra (il medio e il grande hanno gia' la passerella del giro 1758) */
     if(!lv){const a=BW+.6,b=5.6,t=tela(512,Math.round(512*b/a),(g,w,h)=>{const u=w/a;g.fillStyle=scuro(b1,.80);g.fillRect(0,0,w,h);for(let i=0;i<5200;i++){g.fillStyle=rn()<.5?'rgba(0,0,0,.09)':'rgba(255,255,255,.06)';g.fillRect(rn()*w,rn()*h,2,1);}g.strokeStyle=b2;g.lineWidth=u*.07;g.strokeRect(u*.22,u*.22,w-u*.44,h-u*.44);}),m=new T.Mesh(new T.PlaneGeometry(a,b),new T.MeshLambertMaterial({map:t,polygonOffset:true,polygonOffsetFactor:-1.5,polygonOffsetUnits:-2}));m.rotation.x=-Math.PI/2;m.position.set(0,.012,ZS+.25+b/2);m.name='tappeto3773';scene.add(m);}
@@ -80424,7 +80424,7 @@ function allestisci2559(o){const {T,scene,tema,club,homeHex,awayHex,N,SP,posti,s
     if(id==='droni')droni();
     if(id==='luci')telefoni();
     if(id==='palco'||id==='coriandoli'||id==='fumogeni'||id==='palloncini'){for(let i=0;i<9;i++){const x=(i-4)*larga/8.6;box(x,al-.42,z+.12,.3,.34,.3,'#16181c');LA.push([x,al-.52,z+.34,i%2?'#fff1d0':'#cfe0ff']);}}}
-  istanze(new T.BoxGeometry(1,1,1),BO,'scatole2559');istanze(new T.CylinderGeometry(1,1,1,G73?20:12),CI,'cilindri2559');istanze(new T.ConeGeometry(1,1,4),CO,'tetti2559');lampadine(id==='sagra'?.62:.95);
+  istanze(new T.BoxGeometry(1,1,1),BO,'scatole2559');{const q=scene.getObjectByName('scatole2559');if(q)q.userData.quinta3925=1;}istanze(new T.CylinderGeometry(1,1,1,G73?20:12),CI,'cilindri2559');istanze(new T.ConeGeometry(1,1,4),CO,'tetti2559');lampadine(id==='sagra'?.62:.95);
   /* il cono di luce sul chiamato, solo a stadio buio */
   let cono=null,fascio=null;if(tema.buio){const g=new T.CylinderGeometry(.35,2.1,26,28,1,true);g.translate(0,13,0);cono=shader(g,0,'varying vec3 vN,vV;varying float y;void main(){y=uv.y;vec4 p=modelViewMatrix*vec4(position,1.);vN=normalMatrix*normal;vV=-p.xyz;gl_Position=projectionMatrix*p;}','varying vec3 vN,vV;varying float y;void main(){float f=abs(dot(normalize(vN),normalize(vV)));gl_FragColor=vec4(.86,.92,1.,.34*pow(f,1.6)*(.35+.65*y));}','cono2559',{somma:1});cono.material.side=T.BackSide;cono.visible=false;/* solo la meta' dietro: davanti il velo ingrigiva l'uomo */fascio=new T.SpotLight(0xf2f6ff,0,40,.16,.5,0);fascio.position.set(0,24,16);scene.add(fascio);scene.add(fascio.target);}
   const u0=T0();W.tema=id;W.lv=lv;W.ora=tema.ora;W.spettatori=tema.spettatori;W.riemp=tema.riemp;W.scatole=BO.length;
@@ -80432,6 +80432,31 @@ function allestisci2559(o){const {T,scene,tema,club,homeHex,awayHex,N,SP,posti,s
   let kf=0;W.passo=(el,dt,fine,w,x,zc,chiama)=>{const t=T0();kf=fine?kf+dt:0;for(const u of tempo)u.t.value=t;for(const u of tempo)u.k.value=kf;for(const u of vivi)u.k.value=Math.max(w,Math.min(1,kf));if(mDroni)mDroni.material.uniforms.t0.value=mDroni.userData.q!=null?mDroni.userData.q:el;if(cono){cono.visible=!!chiama;cono.position.set(x,0,zc);fascio.intensity=chiama?1.5:0;fascio.position.x=x;fascio.target.position.set(x,1,zc);}};
   W.chiudi=()=>{tela2559.forEach(t=>t.dispose());};
   return W;}
+/* [giro 3925 · PO-4152, coordinatore 30/12: i tifosi veri costano immagini al secondo] LA PARETE DAVANTI ALLO STADIO. Dietro la parete dello sponsor lo stadio e i tifosi venivano
+   disegnati per intero e poi coperti. (1) Si disegnano prima gli uomini e la parete: cio' che sta dietro non si colora due volte (l'ordine di three guarda il materiale, non la distanza).
+   (2) Gli spicchi di folla che dall'occhio stanno per intero dietro la parete saltano il fotogramma. L'immagine e' la stessa punto per punto. Rosso __CPM_NO_G3925. */
+const _g3925=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3925);
+function _ordine3925(a,b){if(a.groupOrder!==b.groupOrder)return a.groupOrder-b.groupOrder;
+  const k=x=>x.object.userData.quinta3925?1:x.object.isSkinnedMesh&&x.renderOrder===0&&x.material.depthWrite&&x.material.depthTest?0:2,ka=k(a),kb=k(b);if(ka!==kb)return ka-kb;
+  if(a.renderOrder!==b.renderOrder)return a.renderOrder-b.renderOrder;if(a.program!==b.program&&a.program&&b.program)return a.program.id-b.program.id;
+  if(a.material.id!==b.material.id)return a.material.id-b.material.id;return a.z!==b.z?a.z-b.z:a.id-b.id;}
+/* q: il telo, opaco e visto da davanti; cam: l'occhio; gruppo: gli spicchi. Torna quelli spenti, da riaccendere dopo il disegno. */
+const _V3925=[],_M3925=typeof THREE!=='undefined'?new THREE.Matrix4():null;let _FR3925=null;function _dietro3925(q,cam,gruppo){const T=THREE,via=[];if(!q||!q.parent||!q.visible||!cam.isPerspectiveCamera||!gruppo||!gruppo.isGroup)return via;
+  while(_V3925.length<12)_V3925.push(new T.Vector3());const [e,o,n,p,q0,q1,q2,q3]=_V3925,P=q.geometry.parameters,x=P.width/2-.02,y=P.height/2-.02;
+  q.updateMatrixWorld(true);cam.updateMatrixWorld(true);e.setFromMatrixPosition(cam.matrixWorld);o.setFromMatrixPosition(q.matrixWorld);n.setFromMatrixColumn(q.matrixWorld,2).normalize();
+  if(p.copy(e).sub(o).dot(n)<.5)return via;/* da dietro, di taglio o attaccata all'occhio: niente */
+  const Q=[q0.set(-x,-y,0),q1.set(x,-y,0),q2.set(x,y,0),q3.set(-x,y,0)].map(v=>v.applyMatrix4(q.matrixWorld).sub(e)),L=[8,9,10,11].map((i,j)=>{const N=_V3925[i].copy(Q[j]).cross(Q[(j+1)%4]).normalize();p.copy(o).sub(e);if(N.dot(p)<0)N.negate();return N;});
+  /* una persona non si vede se sta tutta dietro il telo o tutta fuori dal quadro (sfera: braccia alzate, bandierina, salto): lo spicchio salta se vale per tutti i suoi */
+  _FR3925=_FR3925||new T.Frustum();_FR3925.setFromProjectionMatrix(_M3925.copy(cam.projectionMatrix).multiply(cam.matrixWorldInverse));const nd=n.dot(o),ex=e.x,ey=e.y,ez=e.z,PL=_FR3925.planes;
+  for(const m of gruppo.children){if(!m.visible||!m.isInstancedMesh||!_FR3925.intersectsObject(m))continue;const A=m.instanceMatrix.array,w=m.matrixWorld.elements;let ok=true;
+    for(let i=0;i<m.count&&ok;i++){const h=i*16,u=A[h+5]||1,ax=A[h+12],ay=A[h+13]+1.1*u,az=A[h+14],X=w[0]*ax+w[4]*ay+w[8]*az+w[12],Y=w[1]*ax+w[5]*ay+w[9]*az+w[13],Z=w[2]*ax+w[6]*ay+w[10]*az+w[14],R=2.6*u+.8;
+      let cop=n.x*X+n.y*Y+n.z*Z-nd<-R;for(let k=0;k<4&&cop;k++){const N=L[k];cop=N.x*(X-ex)+N.y*(Y-ey)+N.z*(Z-ez)>R;}
+      if(!cop){cop=false;for(let k=0;k<6&&!cop;k++){const N=PL[k];cop=N.normal.x*X+N.normal.y*Y+N.normal.z*Z+N.constant<-R;}}ok=cop;}
+    if(ok){m.visible=false;via.push(m);}}
+  return via;}
+function _disegna3925(r,scene,cam,gruppo){const G=_g3925(),U=scene.userData;if(G&&U.telo3925===undefined)U.telo3925=scene.children.find(x=>x.userData.quinta3925===2)||null;
+  const via=G?_dietro3925(U.telo3925,cam,gruppo):[];r.setOpaqueSort(G?_ordine3925:null);r.render(scene,cam);for(const m of via)m.visible=true;
+  if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&typeof window!=='undefined')window.__CPM_G3925W=via.length;return via.length;}
 function PresentationStage3D({club,beat=0,total=6,seed=7,youth=false,avatarId=0,heroNum=0,gkIdx=[],senzaCorpi=false,nomi=null,stagione=1,arrivo=null/* [giro 2560] il tema dell'arrivo: l'eroe da solo */}){
   /* [7.947 v3 — direttiva PO: «come scenografia puoi usare lo stadio cosi' com'e' nell'as is con
      sovrapposizione delle schermate 2D». Lo stadio non era il problema: lo erano i CH38. Con senzaCorpi
@@ -80525,7 +80550,7 @@ function PresentationStage3D({club,beat=0,total=6,seed=7,youth=false,avatarId=0,
          dopo i primi fotogrammi una prova di disegno (lo strato da solo su una tela 64x64) conta i pixel lasciati dalle istanze; se sono
          zero — il caso del telefono del giro 192, mai riprodotto qui — lo stadio si rifa' con la folla dipinta. Rosso __CPM_NO_G225. */
       const _sag225=_g225();
-      _cfg={..._cfg,noFolla129:_g192c&&!_sag225,cnt192:_cnt192,soloCasa314:!(typeof window!=='undefined'&&window.__CPM_NO_G314),fari492:!_no492,notte206:!giorno25&&(!_no492||!!_cfg.notte206)};/* [giro 492 · PO-715 «i riflettori si vedono male»] torre moderna con testata a volume e alone di notte (src/11) *//* [giro 314 · PO-601] la serata e' la festa del club: nessun settore ospiti, tutti i settori coi colori di casa e pieni come gli altri (src/11 buildStadium). Rosso __CPM_NO_G314 = la serata della 7.999.200. Guardiano npm run serata-314 */
+      _cfg={..._cfg,spicchi3925:_g3925()&&g73?72:0,noFolla129:_g192c&&!_sag225,cnt192:_cnt192,soloCasa314:!(typeof window!=='undefined'&&window.__CPM_NO_G314),fari492:!_no492,notte206:!giorno25&&(!_no492||!!_cfg.notte206)};/* [giro 492 · PO-715 «i riflettori si vedono male»] torre moderna con testata a volume e alone di notte (src/11) *//* [giro 314 · PO-601] la serata e' la festa del club: nessun settore ospiti, tutti i settori coi colori di casa e pieni come gli altri (src/11 buildStadium). Rosso __CPM_NO_G314 = la serata della 7.999.200. Guardiano npm run serata-314 */
       const _n0=scene.children.length;const _luci25=()=>{if(!tema25)return;const k=tema25.ora==='day'?.25:tema25.ora==='dusk'?.5:tema25.buio?.10:tema25.id==='droni'?.4:tema25.lv===0?.8:1;if(k!==1)scene.children.slice(_n0).forEach(g=>g.traverse(l=>{if(l.isLight)l.intensity*=k;}));};
       _cfg.casa2_2704=awayHex;/* [giro 2704] qui il secondo parametro e' il secondo colore del club */let _stad=buildStadium(scene,homeHex,awayHex,_cfg);_luci25();
       t225.folla=(_stad&&_stad.folla129)||null;t225.modo=t225.folla?'sagome':'dipinti';
@@ -81001,7 +81026,7 @@ function PresentationStage3D({club,beat=0,total=6,seed=7,youth=false,avatarId=0,
       }
       if(W25)W25.passo(el,dt,b>=tot-1&&_t144>1.1,_w144,hx,called&&men[pi]?men[pi].position.z:LZ,called);
       if(_omb1029)try{_omb1029.agg(line.children);}catch(_e){}/* [giro 1029 PO-1219] ombre di contatto */
-      _antiZ1241(scene,'presentazione',renderer);renderer.render(scene,cam);misuraCorpi212('presentazione',scene,cam);if(typeof window!=='undefined'&&window.__CPM_G240W)misuraPelle240('presentazione',renderer,scene,cam);/* [giro 212] testimone dei corpi, solo con __CPM_G212W */
+      _antiZ1241(scene,'presentazione',renderer);_disegna3925(renderer,scene,cam,t225.folla&&t225.folla.mesh);misuraCorpi212('presentazione',scene,cam);if(typeof window!=='undefined'&&window.__CPM_G240W)misuraPelle240('presentazione',renderer,scene,cam);/* [giro 212] testimone dei corpi, solo con __CPM_G212W */
       t225.fot++;
       if(_t225&&t225.fot===3&&!t225.prova){
         /* PROVA DI DISEGNO della folla a sagome: lo strato da solo, su una tela 64x64, da centrocampo verso la tribuna; zero pixel = lo strato non si disegna su questo dispositivo */
