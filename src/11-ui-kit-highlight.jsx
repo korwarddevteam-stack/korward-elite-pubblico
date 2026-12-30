@@ -4902,6 +4902,16 @@ function _idleCalmo1029(g,reg){if(typeof window!=='undefined'&&window.__CPM_NO_G
 function _gz1552(url){try{if(typeof window==='undefined'||window.__CPM_NO_G1552||typeof DecompressionStream!=='function'||typeof fetch!=='function')return null;
   const L=window.__CPM_GZ1552;if(!L||!L.length)return null;const n=u=>String(u).replace(/^\.\//,'');if(!_gz1552.s)_gz1552.s=new Set(L.map(n));
   return _gz1552.s.has(n(url))?url+'.gz':null;}catch(_e){return null;}}
+/* [giro 3860 · PO-4087, Antonio 29/12 «ora spingi sul gioco!»] I MODELLI SI LEGGONO A TRATTI. Il corpo con la maglia porta 33 animazioni e 7.425 canali: il lettore li costruiva tutti in un compito solo e, un secondo dopo
+   che «Continua» era apparso, la schermata restava ferma 0,34-0,40 s (sito, CPU x4). Ora le animazioni si costruiscono una dopo l'altra e ogni 12 ms il lettore lascia passare tocchi e disegno. Stesse animazioni,
+   stesso ordine, stessi numeri. Rosso __CPM_NO_G3860, guardiano modelli-3860. */
+let _MC3860=null;const _FILA3860=[];
+function _respiro3860(){return new Promise(r=>{try{if(!_MC3860&&typeof MessageChannel!=='undefined'){_MC3860=new MessageChannel();_MC3860.port1.onmessage=()=>{const f=_FILA3860.shift();if(f)f();};}if(_MC3860){_FILA3860.push(r);_MC3860.port2.postMessage(0);return;}}catch(_e){}setTimeout(r,0);});}
+function _tratti3860(ld){try{if(typeof window!=='undefined'&&window.__CPM_NO_G3860)return ld;ld.register(pr=>{const tutte=pr.getDependencies.bind(pr);let gia=null;
+  pr.getDependencies=tipo=>{const D=tipo==='animation'&&pr.json.animations;if(!D||D.length<4)return tutte(tipo);if(gia)return gia;
+    for(const d of D)for(const c of d.channels){const n=c.target.node!==undefined?c.target.node:c.target.id;if(n!==undefined)pr.getDependency('node',n);}/* i nodi si chiedono subito e nell'ordine di prima: da quello dipende l'ordine dei figli nell'albero */
+    return gia=(async()=>{const o=[];await _respiro3860();let t=performance.now();for(let i=0;i<D.length;i++){o.push(await pr.getDependency('animation',i));if(performance.now()-t>12){await _respiro3860();t=performance.now();}}return o;})();};
+  return {name:'tratti3860'};});}catch(_e){}return ld;}
 /* [giro 3869 · PO-4096, Antonio 29/12 «deve essere veloce, stabile e di qualità il gioco»] UN FILE SENZA RISPOSTA NON FERMA LA PARTITA. Riprodotto col robot: se alla prima apertura la rete lascia a meta'
    qualche modello (la richiesta parte e non risponde piu', ne' dati ne' errore: capita passando da una rete all'altra), la promessa resta in cache in attesa per sempre e il 3D non si apre piu',
    fermo su «Si va in campo» all'80%. Chi perdeva il file con un errore invece lo richiedeva gia' (7.8.1). Ora chi tace per MUTO3869 secondi si abbandona e si richiede, fino a due volte. Una rete solo
@@ -4917,7 +4927,7 @@ function _byte3869(url,onProg){let prova=0;const una=()=>new Promise((ok,ko)=>{c
       const giro=()=>rd.read().then(({done,value})=>{if(done)return new Blob(P);passo();P.push(value);n+=value.length;try{if(onProg)onProg({loaded:n,total:Math.max(tot,n)});}catch(_e){}return giro();});return giro();})
     .then(b=>{clearInterval(iv);ok(b);},e=>{clearInterval(iv);ko(e);});});
   const giro=()=>una().catch(e=>{if(!e||!e.muto||prova>=2)throw e;prova++;try{const W=window.__CPM_W3869||(window.__CPM_W3869={riprese:0,file:[]});W.riprese++;if(W.file.length<20)W.file.push(String(url).split('/').pop());}catch(_e){}return giro();});return giro();}
-function _carica1552(url,onLoad,onProg,onErr){const ld=new THREE.GLTFLoader();const gz=_gz1552(url),g38=_g3869();
+function _carica1552(url,onLoad,onProg,onErr){const ld=_tratti3860(new THREE.GLTFLoader());const gz=_gz1552(url),g38=_g3869();
   const intero=()=>{if(!g38){ld.load(url,onLoad,onProg,onErr);return;}_byte3869(url,onProg).then(b=>b.arrayBuffer()).then(ab=>{try{ld.parse(ab,THREE.LoaderUtils.extractUrlBase(url),onLoad,onErr);}catch(e){onErr(e);}},onErr);};
   if(!gz){intero();return;}
   (g38?_byte3869(gz,onProg):fetch(gz).then(r=>{if(!r.ok||!r.body)throw new Error('gz '+r.status);const tot=+r.headers.get('content-length')||0,rd=r.body.getReader(),P=[];let n=0;

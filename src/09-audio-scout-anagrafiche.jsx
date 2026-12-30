@@ -2155,7 +2155,18 @@ const _CAND947=new Map();
    ora la rosa si chiede senza. Le rose mostrate (club, Nazionale convocata) prendono i numeri come prima. Rosso __CPM_NO_G1236. */
 function _g1236(){return !(typeof window!=="undefined"&&window.__CPM_NO_G1236);}
 function _chiave3244(){let k=""+_PART878.length;for(const r of _PART878)if(r&&r.arr)k+=","+r.cl+r.slot+r.nome;return k;}
-function _candidati947(ss){const key=ss+"|"+(_EROE947||"")+"|"+_chiave3244();if(_CAND947.has(key))return _CAND947.get(key);
+/* [giro 3862 · PO-4089] MISURATO (pagina del sito, processore x4): il primo tocco su «Nazionale» fermava la pagina 0,42-0,61 s, 0,33 dei quali
+   qui dentro (le rose di tutti i club rifatte al momento del tocco). La passata ora e' un generatore, un passo per club: scaldaConv3862 la
+   porta avanti a tratti mentre la Home e' ferma; chi la vuole subito la finisce da dove e' arrivata. Stesso ordine, stessi candidati.
+   Rosso __CPM_NO_G3862. */
+let _INC3862=null;
+function _chiaveCand3862(ss){return ss+"|"+(_EROE947||"")+"|"+_chiave3244();}
+function _apri3862(ss,key){if(!_INC3862||_INC3862.key!==key)_INC3862={key,g:_candG3862(ss,key)};return _INC3862.g;}
+function _candidati947(ss){const key=_chiaveCand3862(ss);if(_CAND947.has(key))return _CAND947.get(key);
+  const g=_apri3862(ss,key);let r;do{r=g.next();}while(!r.done);_INC3862=null;return _CAND947.get(key);}
+function scaldaConv3862(season,ms){const ss=Math.max(1,season||1),key=_chiaveCand3862(ss);if(_CAND947.has(key))return true;
+  const g=_apri3862(ss,key),t=performance.now();for(;;){if(g.next().done){_INC3862=null;return true;}if(performance.now()-t>=ms)return false;}}
+function* _candG3862(ss,key){
   const per={},visti=new Set();
   for(const c of CLUBS){if(!c||c.isU18||/-nt$/.test(String(c.id||"")))continue;
     let R=null;try{R=generateTeamRoster(c,ss,_g1236());}catch(_e){R=null;}if(!Array.isArray(R))continue;
@@ -2163,7 +2174,7 @@ function _candidati947(ss){const key=ss+"|"+(_EROE947||"")+"|"+_chiave3244();if(
       if(i===10&&_EROE947&&String(c.id)===_EROE947)continue;/* lo slot dell'eroe */
       const fl=q.naz||c.nat;if(!fl)continue;const k=fl+"|"+q.name;if(visti.has(k))continue;visti.add(k);
       const jit=_mix886(hashStr("naz947|"+q.name+"|"+c.id+"|"+ss))%9;
-      ((per[fl]=per[fl]||[])).push({name:q.name,rep:_rep947(q.role),club:c.n,clubId:c.id,f:(c.p||60)+(i<=10?8:0)+jit});}}
+      ((per[fl]=per[fl]||[])).push({name:q.name,rep:_rep947(q.role),club:c.n,clubId:c.id,f:(c.p||60)+(i<=10?8:0)+jit});}yield;}
   if(_CAND947.size>6)_CAND947.clear();_CAND947.set(key,per);return per;}
 const _MAXCLUB947=7;/* mai piu' di sette convocati dallo stesso club: la Nazionale non e' la copia del club piu' forte */
 function convocati947(nt,season,gen){try{
