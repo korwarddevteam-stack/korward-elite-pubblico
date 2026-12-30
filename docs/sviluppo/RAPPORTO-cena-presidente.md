@@ -18,10 +18,10 @@ Richieste di Antonio, 30/12/2026: «Ok il primo migliora la scena della cena con
 - Sonda: `tests/visual/cena-presidente.mjs` (foto, ingrandimenti, video, misure).
 
 ## Alleggerimento (stesso aspetto)
-- Millisecondi per fotogramma sul banco, ai quattro momenti (sala, discorso, squadra, brindisi): scena vecchia 291/195/214/300; nuova prima dell'alleggerimento 373/264/347/424; dopo 376/257/331/412. Guadagno piccolo (0-5%); triangoli in scena 255.000 -> 240.000. Apertura invariata (5,1-5,9 s contro 5,3-5,6 s).
+- Millisecondi per fotogramma sul banco (grafica software, non un telefono), a 1 / 4 / 7,5 / 13 s: scena vecchia 291/195/214/300; nuova prima dell'alleggerimento 362-373/256-268/343-351/406-435; dopo 371-380/252-262/330-331/407-416. Guadagno piccolo (0-5%); triangoli a schermo 255.000 -> 240.000. Apertura circa invariata: 5,3-5,6 s contro 5,1-5,8 (scena vecchia 3,4-4,0).
 - Gia' vero dall'inizio: oggetti uniti in poche maglie, nessuna luce proietta ombre. I corpi costano quanto prima: il di piu' e' la stanza (pareti, tavola, vetri, aloni).
 - Tenuto: maglia a parte per la parete del banco (fuori quadro non si disegna), disegno in ordine tavola, persone, stanza; meno triangoli su borchie, petali e grani.
-- Scartato perche' NON fa guadagnare: luce calcolata sui vertici (Lambert) per mobili, piatti e figure; un materiale a due facce unico; le persone disegnate per prime (piu' lento di circa 40 ms: hanno la trasparenza a soglia).
+- Scartato perche' NON fa guadagnare: luce calcolata sui vertici (Lambert) per mobili, piatti e figure; un materiale a due facce unico; le persone disegnate per prime (insieme agli altri due tentativi: piu' lento di circa 40-50 ms).
 - Maniche del presidente: `snellisci3900` da 0,84 a 0,70.
 
 ## Non girato
