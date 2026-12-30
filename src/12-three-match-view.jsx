@@ -7366,6 +7366,10 @@ function ThreeMatchView(props){
           const _g1637=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G1637);
           try{if(!(typeof window!=='undefined'&&window.__CPM_NO_TEX16)&&sr.current&&!sr.current._tex16Iv){const _done16=new Set();
             sr.current._tex16Iv=setInterval(()=>{try{if(!sr.current||sr.current._tex16Stop||renderer.getContext().isContextLost()){clearInterval(sr.current&&sr.current._tex16Iv);return;}
+              /* [giro 3896 · PO-4123] SOTTO «SI ENTRA IN CAMPO» QUESTO GIRO ASPETTA. Ogni secondo ricompilava tutti i materiali perche' i corpi appena montati cambiavano la firma: 1,8 s (CPU x4)
+                 di lavoro che la preparazione (semina, compila, texture, prova) fa comunque prima di togliere l'attesa. Riparte da solo appena la preparazione dice «pronto». Rosso __CPM_NO_G3896 */
+              if(!(typeof window!=='undefined'&&window.__CPM_NO_G3896)&&window.__CPM_HYPER_COMPILED74!==true&&_sotto1237()){sr.current._rip3896=1;try{if(window.__CPM_W3896)window.__CPM_W3896.saltati++;}catch(_e){}return;}
+              if(sr.current._rip3896){sr.current._rip3896=0;sr.current._tex16N=3;}/* il primo giro dopo controlla subito, finche' l'attesa e' ancora a schermo */
               const _g219=!(typeof window!=='undefined'&&window.__CPM_NO_G219);
               if(_g219){try{const _T219=window.__CPM_TOCCO219;if(_T219&&performance.now()<_T219.fino)return;}catch(_e219){}}/* [giro 219] un tocco in corso passa prima: il giro si rifa' fra 250 ms */
               if(((sr.current._tex16N|0)&3)===0){const _mp3144=propsRef.current&&propsRef.current.matchPhase;_sfratta3144(renderer,_mp3144==='playing'||/^hl_/.test(_mp3144||''));}/* [giro 3144] ogni secondo: tele grandi non legate da 20 s fuori dalla scheda grafica (si ricaricano identiche al primo disegno) */
