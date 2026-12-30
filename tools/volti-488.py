@@ -14,7 +14,7 @@ from PIL import Image
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FUORI = os.path.join(BASE, 'assets', 'teste470', 'volti-488.json')
 # le figurine che la lettura rifiuta anche coi margini larghi: punti presi A MANO su un ingrandimento (giro 488, dichiarato). fonte 3.
-A_MANO = {30: [395, 394, 595, 394, 611], 123: [395, 391, 603, 391, 615], 617: [393, 376, 590, 376, 582], 699: [378, 361, 603, 361, 586]}
+A_MANO = {30: [395, 394, 595, 394, 611], 123: [395, 391, 603, 391, 615], 617: [393, 376, 590, 376, 582], 699: [378, 361, 603, 361, 586], 1018: [375, 367, 602, 364, 623]}
 _v = None
 def _mod():
     global _v

@@ -20,12 +20,13 @@ const ris = []; let nx = 0;
 await Promise.all(Array.from({ length: PAR }, async () => { while (nx < lavori.length) { const L = lavori[nx++];
   const opz = { kind: 'saved', bandiera: [L.arm === 'rosso' ? '__CPM_NO_G2112C' : null, L.sc.fam === 'rigore' ? '__CPM_PRESENT' : null].filter(Boolean).join(',') || null };/* [pezzo 5] sul rigore il portiere si giudica sulla linea: col teatro spento sul banco e' in viaggio dalla scena prima */
   let o = await tiro(null, port, L.sc, opz); if (o.skip && /^errore/.test(o.skip)) o = await tiro(null, port, L.sc, opz);
+  if (L.arm === 'verde' && o.m2112 && o.m2112.w < 1) o = await tiro(null, port, L.sc, opz);/* [giro 3761] misura presa mentre le mani arrivano (peso in salita, 0,25 s): si rifa' una volta. A regime sempre 0,17 (6 scene seguite per fotogramma) */
   const t = (o.testo || []).join(' | '), R = o.R || [], Z = R[R.length - 1] || null;
   const comodo = /comodo|parata facile/i.test(t);
   const d = Z && Z.gx != null ? Math.hypot(Z.bx - Z.gx, Z.bz - Z.gz) : null;
   const M = o.m2112 || null; const r = { arm: L.arm, sc: L.sc, M, skip: o.skip || (!o.glb ? 'corpi GLB non accesi' : null), t, comodo, d, by: Z ? Z.by : null, errs: o.errs || [] };
   ris.push(r);
-  console.log(`  ${L.arm.padEnd(5)} gi${L.sc.gi} a${L.sc.ai} ${L.sc.fam.padEnd(15)} ` + (r.skip ? 'NON GIUDICATO: ' + r.skip : `fine: pallone a ${d == null ? '—' : d.toFixed(2)} u dal portiere, quota ${Z ? (+Z.by).toFixed(2) : '—'}, mani ${M ? M.dl + '/' + M.dr : '—'}`) + ` · «${t.slice(0, 80)}»`);
+  console.log(`  ${L.arm.padEnd(5)} gi${L.sc.gi} a${L.sc.ai} ${L.sc.fam.padEnd(15)} ` + (r.skip ? 'NON GIUDICATO: ' + r.skip : `fine: pallone a ${d == null ? '—' : d.toFixed(2)} u dal portiere, quota ${Z ? (+Z.by).toFixed(2) : '—'}, mani ${M ? M.dl + '/' + M.dr + ' peso ' + M.w : '—'}`) + ` · «${t.slice(0, 80)}»`);
 } }));
 srv.close();
 const g = [];

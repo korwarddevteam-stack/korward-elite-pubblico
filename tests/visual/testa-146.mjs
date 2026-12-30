@@ -50,7 +50,8 @@ const BR = [['gioco', [], [6, 44], x => x <= 1.0], ['rete', ['__CPM_NO_TESTA76']
   ['info', ['__CPM_NO_TESTA76', '__CPM_NO_TESTA146'], SC, null]];
 const g = [];
 for (const [nome, fl, scene, ok] of BR) {
-  if (!ok) { const out = []; for (const gi of scene) out.push({ gi, lancio: await lancio(gi, fl) }); console.log('info  ' + JSON.stringify(out) + ' (rosso naturale, solo stampato)'); continue; } const out = []; for (const gi of scene) out.push({ gi, lancio: await lancio(gi, fl) });
+  if (!ok) { const out = []; for (const gi of scene) out.push({ gi, lancio: await lancio(gi, fl) }); console.log('info  ' + JSON.stringify(out) + ' (rosso naturale, solo stampato)'); continue; } const out = []; for (const gi of scene) { let l = await lancio(gi, fl); if (nome !== 'rosso' && l != null && l > 1 && l < 1.5) { const p1 = l, l2 = await lancio(gi, fl); if (l2 != null) l = Math.min(l, l2); console.log(`  ${nome} gi${gi}: ${p1} u, rifatta una volta: ${l2} u`); }
+    out.push({ gi, lancio: l }); }/* [giro 3699] sul runner lento il cross fa quasi 1 u per fotogramma: il lancio letto un fotogramma dopo dava 1,11. Fra 1 e 1,5 u la scena si rifa' una volta; il difetto vero sta a 3 */
   const giud = out.filter(x => x.lancio != null), buoni = giud.filter(x => ok(x.lancio));
   /* una scena non giudicata (testimone senza la riga del lancio, capita sotto carico) non decide; servono almeno 2 scene giudicate.
      Verdi: tutte le giudicate dentro. Rosso: almeno 2 scene oltre 2,5 (misurato 2,70-3,26 su gi6/gi7/gi55, un campione di gi1 a 1,7). */
