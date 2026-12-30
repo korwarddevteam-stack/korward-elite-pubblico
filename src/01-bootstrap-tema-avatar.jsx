@@ -784,8 +784,8 @@ function FigurinaKorward23({url,tipo,nome,ruolo,col,col2,w,h,titolo,style,rest,c
   const righe=[];
   if(w>=52&&!vecchia){
     const cogn=String(D.cognome||"").toUpperCase();
-    if(cogn){const f=_passoFS23(cogn,disp,[FS.subhead,FS.bodyLg,FS.body,FS.small,FS.caption],FW.black);/* [giro 3801] un cognome lungo («SETTECENTONOVE») non va piu' a capo spezzato a meta': resta su una riga e si stringe in larghezza (rosso __CPM_NO_G3801N) */
-      const _sx=!f&&!(typeof window!=='undefined'&&window.__CPM_NO_G3801N)?Math.max(0.55,disp/Math.max(1,_largTesto23(cogn,FS.caption,FW.black)+2)):0;
+    if(cogn){const f=_passoFS23(cogn,disp,[FS.subhead,FS.bodyLg,FS.body,FS.small,FS.caption],FW.black);/* [giro 3838] un cognome lungo («SETTECENTONOVE») non va piu' a capo spezzato a meta': resta su una riga e si stringe in larghezza (rosso __CPM_NO_G3838N) */
+      const _sx=!f&&!(typeof window!=='undefined'&&window.__CPM_NO_G3838N)?Math.max(0.55,disp/Math.max(1,_largTesto23(cogn,FS.caption,FW.black)+2)):0;
       righe.push({k:"cognome",t:cogn,fs:f||FS.caption,sx:_sx>0&&_sx<1?_sx:0,a:(f||_sx)?1:Math.ceil(_largTesto23(cogn,FS.caption,FW.black)/Math.max(1,disp))});}
     if(D.ruolo){let r=String(D.ruolo).toUpperCase();let f=_passoFS23(r,disp-12,[FS.small,FS.caption],FW.bold);if(!f&&r.indexOf(" · ")>0){r=r.split(" · ")[0];f=_passoFS23(r,disp-12,[FS.small,FS.caption],FW.bold);}if(f)righe.push({k:"ruolo",t:r,fs:f,a:1});}
     if(D.cm){const t=D.cm+" cm · "+D.kg+" kg";const f=_passoFS23(t,disp,[FS.small,FS.caption],FW.semibold);if(f)righe.push({k:"fisico",t,fs:f,a:1});}

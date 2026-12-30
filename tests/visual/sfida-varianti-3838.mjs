@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-/* Sonda: la «grande sfida» delle formazioni (giro 3801) disegnata con dati diversi, fuori dalla partita, sopra la pagina vera.
+/* Sonda: la «grande sfida» delle formazioni (giro 3838) disegnata con dati diversi, fuori dalla partita, sopra la pagina vera.
    Varianti: Nazionale in finale, derby, coppa europea, Primavera, eroe in panchina, eroe assente (infortunato), eroe portiere,
    eroe difensore, zero presenze, nomi di club lunghi. W,H,TESTO=1 (+30%), OUT dir. Esce 1 se una variante sfora di lato,
    copre il tasto o lancia errori. */
 import fs from 'node:fs';
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
 const SAVE = JSON.parse(fs.readFileSync(new URL('./fixtures/save-1540-partita-chiave.json', import.meta.url)));
-const W = +(process.env.W || 360), H = +(process.env.H || 640), OUT = process.env.OUT || 'out/sfida3801', TESTO = process.env.TESTO || '';
+const W = +(process.env.W || 360), H = +(process.env.H || 640), OUT = process.env.OUT || 'out/sfida3838', TESTO = process.env.TESTO || '';
 fs.mkdirSync(OUT, { recursive: true });
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser(); let esito = 0;
 try {
@@ -19,7 +19,7 @@ try {
   const VAR = ['nazionale-finale', 'derby', 'europea', 'primavera', 'panchina', 'infortunato', 'portiere', 'difensore', 'zero-presenze', 'nomi-lunghi'];
   for (const v of VAR) {
     const r = await page.evaluate(async (v) => {
-      document.getElementById('v3801')?.remove(); const host = document.createElement('div'); host.id = 'v3801';
+      document.getElementById('v3838')?.remove(); const host = document.createElement('div'); host.id = 'v3838';
       host.style.cssText = 'position:fixed;inset:0;overflow:auto;z-index:99999;background:#090c14;padding:8px;box-sizing:border-box';
       document.body.appendChild(host);
       const lega = CLUBS.filter(c => c.lg === CLUBS[0].lg);
@@ -36,11 +36,11 @@ try {
       let hRows = rows(hr); const aRows = rows(ar);
       if (v !== 'infortunato' && v !== 'panchina') { const R = hRows[ruolo === 0 ? hRows.length - 1 : ruolo === 1 ? hRows.length - 2 : 0]; R[0] = { ...R[0], name: pl.name, num: 10 }; }
       const root = ReactDOM.createRoot(host);
-      root.render(React.createElement(Scena3801, { tipo: 'b', homeTeam: home, awayTeam: away, player: pl, hRows, aRows, homeKit: home.c, awayKit: away.c, lbl, round, onContinue: () => {}, onSkip: () => {}, onBack: () => {}, tinta: null, panca: v === 'panchina' }));
+      root.render(React.createElement(Scena3838, { tipo: 'b', homeTeam: home, awayTeam: away, player: pl, hRows, aRows, homeKit: home.c, awayKit: away.c, lbl, round, onContinue: () => {}, onSkip: () => {}, onBack: () => {}, tinta: null, panca: v === 'panchina' }));
       await new Promise(r => setTimeout(r, 2600));
       const t = [...host.querySelectorAll('button')].find(x => /INGRESSO IN CAMPO/i.test(x.innerText)); const tr = t && t.getBoundingClientRect();
       const fuori = [...host.querySelectorAll('*')].filter(e => { const q = e.getBoundingClientRect(); return q.width > 0 && (q.right > innerWidth + 1 || q.left < -1); }).length;
-      return { v, sw: host.scrollWidth, cw: host.clientWidth, fuori, tasto: tr ? Math.round(tr.bottom) : -1, H: innerHeight, cornice: getComputedStyle(host.querySelector('[data-cpm="scontro3801"]')).boxShadow !== 'none', duello: !!host.querySelector('[data-cpm="duello3801"]') };
+      return { v, sw: host.scrollWidth, cw: host.clientWidth, fuori, tasto: tr ? Math.round(tr.bottom) : -1, H: innerHeight, cornice: getComputedStyle(host.querySelector('[data-cpm="scontro3838"]')).boxShadow !== 'none', duello: !!host.querySelector('[data-cpm="duello3838"]') };
     }, v);
     await sleep(1500);
     fs.writeFileSync(`${OUT}/${v}-${W}${TESTO ? '-t' + TESTO : ''}.png`, await page.screenshot());

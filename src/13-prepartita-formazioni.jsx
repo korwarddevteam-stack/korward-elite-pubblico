@@ -1038,39 +1038,39 @@ function rosterRows(roster){
   return[att,mid,def,gk].filter(r=>r.length>0);
 }
 
-/* [giro 3801 · Antonio 30/12 01:00 «Più spettacolare… intendo la schermata con le formazioni»] DUE BOZZE da far scegliere, accese solo con
-   ?formbozza=a|b (o window.__CPM_FORM3801): A = lo stadio di notte (un solo campo in prospettiva con le due squadre, riflettori e tifo nei
+/* [giro 3838 · Antonio 30/12 01:00 «Più spettacolare… intendo la schermata con le formazioni»] DUE BOZZE da far scegliere, accese solo con
+   ?formbozza=a|b (o window.__CPM_FORM3838): A = lo stadio di notte (un solo campo in prospettiva con le due squadre, riflettori e tifo nei
    colori dei club); B = la grande sfida (stemmi enormi, l'eroe col suo volto e i numeri veri della stagione contro il piu' forte di loro,
-   le formazioni coi volti, sul telefono una squadra alla volta). Spente: la schermata del giro 3800. Solo disegno, dati veri. */
-/* [giro 3801 · Antonio 30/12 01:17 scheda: «B, la grande sfida»] la B e' la schermata delle formazioni con l'interfaccia nuova, in ogni partita
-   (campionato, coppe, Nazionale). ?formbozza=a mostra ancora lo stadio di notte (solo prova). Rosso __CPM_NO_G3801 = schermata del giro 3800. */
-function _bozza3801(){try{if(typeof window==='undefined')return null;const q=(new URLSearchParams(location.search)).get('formbozza');const v=window.__CPM_FORM3801||q;if(v==="a"||v==="b")return v;
-  if(window.__CPM_NO_G3801)return null;return(typeof _F2794==='function'&&_F2794())?"b":null;}catch(_e){return null;}}
-function _cogn3801(n){try{return((typeof _surnBG==="function")?_surnBG(n||""):(n||"").split(" ").slice(-1)[0]).toUpperCase();}catch(_e){return String(n||"").toUpperCase();}}
+   le formazioni coi volti, sul telefono una squadra alla volta). Spente: la schermata del giro 3837. Solo disegno, dati veri. */
+/* [giro 3838 · Antonio 30/12 01:17 scheda: «B, la grande sfida»] la B e' la schermata delle formazioni con l'interfaccia nuova, in ogni partita
+   (campionato, coppe, Nazionale). ?formbozza=a mostra ancora lo stadio di notte (solo prova). Rosso __CPM_NO_G3838 = schermata del giro 3837. */
+function _bozza3838(){try{if(typeof window==='undefined')return null;const q=(new URLSearchParams(location.search)).get('formbozza');const v=window.__CPM_FORM3838||q;if(v==="a"||v==="b")return v;
+  if(window.__CPM_NO_G3838)return null;return(typeof _F2794==='function'&&_F2794())?"b":null;}catch(_e){return null;}}
+function _cogn3838(n){try{return((typeof _surnBG==="function")?_surnBG(n||""):(n||"").split(" ").slice(-1)[0]).toUpperCase();}catch(_e){return String(n||"").toUpperCase();}}
 /* numero leggibile sul fondo scuro: una maglia scura (nera, blu notte) presta il secondo colore del club, o il bianco */
-function _num3801(kit,team){try{const L=c=>{const q=hexToRgb(c);return (0.2126*q.r+0.7152*q.g+0.0722*q.b)/255;};if(L(kit)>=0.45)return kit;const c2=team&&team.c2;if(c2&&L(c2)>=0.45)return c2;}catch(e){}return TINTE.testo;}
-function _rgba3801(h,a){try{const c=hexToRgb(h);return "rgba("+c.r+","+c.g+","+c.b+","+a+")";}catch(e){return "rgba(255,255,255,"+a+")";}}
-const _CSS3801="@keyframes cpmCade3801{from{opacity:0;transform:translate(-50%,-140%) scale(.6)}to{opacity:1;transform:translate(-50%,-100%) scale(1)}}"
- +"@keyframes cpmFaro3801{0%,100%{opacity:.7}50%{opacity:1}}"
- +"@keyframes cpmSx3801{from{opacity:0;transform:translateX(-60px) scale(.7)}to{opacity:1;transform:none}}@keyframes cpmDx3801{from{opacity:0;transform:translateX(60px) scale(.7)}to{opacity:1;transform:none}}"
- +"@keyframes cpmVs3801{0%{opacity:0;transform:scale(2.4)}60%{opacity:1;transform:scale(.9)}100%{transform:scale(1)}}@keyframes cpmSu3801{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}@keyframes cpmCala3801{from{opacity:0;transform:translateY(-46px) scale(1.5)}to{opacity:1;transform:none}}@keyframes cpmCam3801{from{transform:scale(1.07) translateY(1.5%)}to{transform:scale(1) translateY(0)}}@keyframes cpmLuce3801{0%,100%{opacity:.55}50%{opacity:.9}}"
- +"@keyframes cpmRaggio3801{0%,100%{opacity:.55}50%{opacity:.8}}"
- +".cpm-m3801{animation:cpmCade3801 .42s cubic-bezier(.2,.9,.3,1.2) backwards}.cpm-m3801 svg{filter:drop-shadow(0 4px 3px rgba(0,0,0,.55))}"
- +"@media (prefers-reduced-motion:reduce){.cpm-m3801,.cpm-a3801{animation:none!important}}";
-function Scena3801({tipo,homeTeam,awayTeam,player,hRows,aRows,homeKit,awayKit,lbl,round,onContinue,onSkip,onBack,tinta,panca=false}){
+function _num3838(kit,team){try{const L=c=>{const q=hexToRgb(c);return (0.2126*q.r+0.7152*q.g+0.0722*q.b)/255;};if(L(kit)>=0.45)return kit;const c2=team&&team.c2;if(c2&&L(c2)>=0.45)return c2;}catch(e){}return TINTE.testo;}
+function _rgba3838(h,a){try{const c=hexToRgb(h);return "rgba("+c.r+","+c.g+","+c.b+","+a+")";}catch(e){return "rgba(255,255,255,"+a+")";}}
+const _CSS3838="@keyframes cpmCade3838{from{opacity:0;transform:translate(-50%,-140%) scale(.6)}to{opacity:1;transform:translate(-50%,-100%) scale(1)}}"
+ +"@keyframes cpmFaro3838{0%,100%{opacity:.7}50%{opacity:1}}"
+ +"@keyframes cpmSx3838{from{opacity:0;transform:translateX(-60px) scale(.7)}to{opacity:1;transform:none}}@keyframes cpmDx3838{from{opacity:0;transform:translateX(60px) scale(.7)}to{opacity:1;transform:none}}"
+ +"@keyframes cpmVs3838{0%{opacity:0;transform:scale(2.4)}60%{opacity:1;transform:scale(.9)}100%{transform:scale(1)}}@keyframes cpmSu3838{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}@keyframes cpmCala3838{from{opacity:0;transform:translateY(-46px) scale(1.5)}to{opacity:1;transform:none}}@keyframes cpmCam3838{from{transform:scale(1.07) translateY(1.5%)}to{transform:scale(1) translateY(0)}}@keyframes cpmLuce3838{0%,100%{opacity:.55}50%{opacity:.9}}"
+ +"@keyframes cpmRaggio3838{0%,100%{opacity:.55}50%{opacity:.8}}"
+ +".cpm-m3838{animation:cpmCade3838 .42s cubic-bezier(.2,.9,.3,1.2) backwards}.cpm-m3838 svg{filter:drop-shadow(0 4px 3px rgba(0,0,0,.55))}"
+ +"@media (prefers-reduced-motion:reduce){.cpm-m3838,.cpm-a3838{animation:none!important}}";
+function Scena3838({tipo,homeTeam,awayTeam,player,hRows,aRows,homeKit,awayKit,lbl,round,onContinue,onSkip,onBack,tinta,panca=false}){
   const W=typeof window!=='undefined'?window.innerWidth:360,H=typeof window!=='undefined'?window.innerHeight:640;
   const pc=W>=1100&&H>=600;
   const mov=!(()=>{try{return window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(_e){return false;}})();
   const t0=React.useRef(0);if(!t0.current)t0.current=Date.now();const da=Date.now()-t0.current;const anima=mov&&da<1500;
-  const _in3801=rs=>!!(player&&rs.some(r=>r.some(p=>p.name===player.name)));
+  const _in3838=rs=>!!(player&&rs.some(r=>r.some(p=>p.name===player.name)));
   /* in panchina l'eroe non sta negli undici: la sua squadra si riconosce dal club (prima veniva presa quella avversaria) */
-  const eroeCasa=_in3801(hRows)||(!_in3801(aRows)&&!(player&&player.club&&awayTeam&&player.club.id===awayTeam.id));
-  const nostri={team:eroeCasa?homeTeam:awayTeam,rows:eroeCasa?hRows:aRows,kit:eroeCasa?homeKit:awayKit};nostri.nc=_num3801(nostri.kit,nostri.team);
-  const loro={team:eroeCasa?awayTeam:homeTeam,rows:eroeCasa?aRows:hRows,kit:eroeCasa?awayKit:homeKit};loro.nc=_num3801(loro.kit,loro.team);
+  const eroeCasa=_in3838(hRows)||(!_in3838(aRows)&&!(player&&player.club&&awayTeam&&player.club.id===awayTeam.id));
+  const nostri={team:eroeCasa?homeTeam:awayTeam,rows:eroeCasa?hRows:aRows,kit:eroeCasa?homeKit:awayKit};nostri.nc=_num3838(nostri.kit,nostri.team);
+  const loro={team:eroeCasa?awayTeam:homeTeam,rows:eroeCasa?aRows:hRows,kit:eroeCasa?awayKit:homeKit};loro.nc=_num3838(loro.kit,loro.team);
   const cH=(homeTeam&&homeTeam.c)||"#334155",cA=(awayTeam&&awayTeam.c)||"#334155";
   const stadio=(()=>{try{return getStadiumName(homeTeam);}catch(_e){return "";}})();
-  const _dby3801=(()=>{try{return typeof isDerby==="function"?isDerby(homeTeam&&homeTeam.id,awayTeam&&awayTeam.id):null;}catch(_e){return null;}})();
-  const sub=[_dby3801&&_dby3801.name,lbl,round,stadio].filter(Boolean).join(" · ");
+  const _dby3838=(()=>{try{return typeof isDerby==="function"?isDerby(homeTeam&&homeTeam.id,awayTeam&&awayTeam.id):null;}catch(_e){return null;}})();
+  const sub=[_dby3838&&_dby3838.name,lbl,round,stadio].filter(Boolean).join(" · ");
   const tasti=(<div style={{display:"flex",gap:SP.sm,position:"sticky",bottom:0,zIndex:5,padding:`${SP.sm}px 0`,background:"linear-gradient(180deg,rgba(9,12,20,0),rgba(9,12,20,0.97) 22%)",paddingTop:SP.md}}>
     <Btn data-pesante213="" onClick={onSkip} v="ghost" style={{flex:"0 0 auto"}}>Salta l'ingresso</Btn>
     <Btn data-pesante213="" onClick={onContinue} v="primary" tinta235={tinta} size="lg" style={{flex:1}}>Ingresso in campo</Btn></div>);
@@ -1091,8 +1091,8 @@ function Scena3801({tipo,homeTeam,awayTeam,player,hRows,aRows,homeKit,awayKit,lb
       row.forEach((pl,pi)=>{const u=row.length===1?0.5:0.14+0.72*(pi/(row.length-1));const[x,y]=P(u,v);const sc=wv(v)/VW;
         const isP=!!player&&pl.name===player.name;const js=Math.round((pc?40:36)*(0.7+0.3*sc)*(pc?1:1.05));
         const d=(lato*160+(n-1-ri)*80+pi*30-da);
-        giocatori.push(<div key={lato+"-"+ri+"-"+pi} data-cpm={isP?"eroe339":undefined} className={anima?"cpm-m3801":undefined} style={{position:"absolute",left:(x/VW*100)+"%",top:(y/VH*100)+"%",transform:"translate(-50%,-100%)",animationDelay:d+"ms",zIndex:Math.round(y),display:"flex",flexDirection:"column",alignItems:"center",pointerEvents:"none"}}>
-          {isP&&<span aria-hidden="true" style={{position:"absolute",left:"50%",bottom:-14,width:js*2.6,height:js*0.9,transform:"translateX(-50%)",borderRadius:"50%",background:"radial-gradient(closest-side,rgba(253,214,99,.85),rgba(253,214,99,.25) 60%,transparent)",animation:mov?"cpmFaro3801 2.2s ease-in-out infinite":"none"}}/>}
+        giocatori.push(<div key={lato+"-"+ri+"-"+pi} data-cpm={isP?"eroe339":undefined} className={anima?"cpm-m3838":undefined} style={{position:"absolute",left:(x/VW*100)+"%",top:(y/VH*100)+"%",transform:"translate(-50%,-100%)",animationDelay:d+"ms",zIndex:Math.round(y),display:"flex",flexDirection:"column",alignItems:"center",pointerEvents:"none"}}>
+          {isP&&<span aria-hidden="true" style={{position:"absolute",left:"50%",bottom:-14,width:js*2.6,height:js*0.9,transform:"translateX(-50%)",borderRadius:"50%",background:"radial-gradient(closest-side,rgba(253,214,99,.85),rgba(253,214,99,.25) 60%,transparent)",animation:mov?"cpmFaro3838 2.2s ease-in-out infinite":"none"}}/>}
           {isP&&<span aria-hidden="true" style={{position:"absolute",left:"50%",bottom:0,width:2,height:9999,maxHeight:"40vh",transform:"translate(-50%,0) translateY(-100%)",background:"linear-gradient(0deg,rgba(253,230,138,.5),transparent)",filter:"blur(2px)"}}/>}
           <JerseyIcon color={kit} number={pl.num} name={pl.name} isPlayer={isP} divisa339={true} size={js} labelW={pc?96:Math.max(58,Math.round(70*sc))} pattern={kitPatternFor(team)} color2={team&&team.c2}/>
         </div>);});});};
@@ -1102,17 +1102,17 @@ function Scena3801({tipo,homeTeam,awayTeam,player,hRows,aRows,homeKit,awayKit,lb
       <div style={{display:"flex",flexDirection:"column",alignItems:"center"}}><span style={{fontFamily:FONT_TV,fontWeight:FW.black,fontSize:pc?FS.display:FS.h,color:TINTE.oro,letterSpacing:2,textShadow:"0 0 18px rgba(253,214,99,.6)"}}>VS</span></div>
       <div style={{display:"flex",alignItems:"center",gap:SP.sm,minWidth:0,justifyContent:"flex-end"}}><NomeSquadra182 as="span" team={awayTeam} style={{fontFamily:FONT_TV,fontWeight:FW.black,fontSize:pc?FS.h:FS.subhead,color:TINTE.testo,textTransform:"uppercase",textAlign:"right",minWidth:0,textShadow:"0 2px 8px rgba(0,0,0,.8)"}}/><TeamBadge team={awayTeam} size={pc?56:40}/></div>
       <div style={{gridColumn:"1 / -1",textAlign:"center",fontSize:FS.small,fontWeight:FW.bold,color:"rgba(255,255,255,0.72)",textTransform:"uppercase",letterSpacing:1}}>{sub}</div></div>);
-    return(<div data-cpm="formazioni23" data-bozza3801="a" style={{width:"100%",maxWidth:pc?1180:640,margin:"0 auto"}}><style>{_CSS3801}</style>
+    return(<div data-cpm="formazioni23" data-bozza3838="a" style={{width:"100%",maxWidth:pc?1180:640,margin:"0 auto"}}><style>{_CSS3838}</style>
       <div style={{position:"relative",overflow:"hidden",borderRadius:RAD.md,background:"radial-gradient(140% 60% at 50% 0%,#16203a 0%,#070a14 60%)",boxShadow:"0 20px 60px rgba(0,0,0,.6)"}}>
         {indietro}
         {/* tribune: due curve di tifo nei colori dei club, luci dei telefoni */}
-        <div aria-hidden="true" style={{position:"absolute",left:0,right:0,top:0,height:pc?"34%":"22%",background:`linear-gradient(90deg,${_rgba3801(cH,0.55)},transparent 45%,transparent 55%,${_rgba3801(cA,0.55)}),radial-gradient(circle at 20% 40%,rgba(255,255,255,.5) 0 1px,transparent 1.5px) 0 0/9px 7px,radial-gradient(circle at 60% 70%,rgba(255,255,255,.28) 0 1px,transparent 1.5px) 0 0/13px 9px,linear-gradient(180deg,#0d1220,#151c30)`,maskImage:"linear-gradient(180deg,#000 55%,transparent)",WebkitMaskImage:"linear-gradient(180deg,#000 55%,transparent)"}}/>
+        <div aria-hidden="true" style={{position:"absolute",left:0,right:0,top:0,height:pc?"34%":"22%",background:`linear-gradient(90deg,${_rgba3838(cH,0.55)},transparent 45%,transparent 55%,${_rgba3838(cA,0.55)}),radial-gradient(circle at 20% 40%,rgba(255,255,255,.5) 0 1px,transparent 1.5px) 0 0/9px 7px,radial-gradient(circle at 60% 70%,rgba(255,255,255,.28) 0 1px,transparent 1.5px) 0 0/13px 9px,linear-gradient(180deg,#0d1220,#151c30)`,maskImage:"linear-gradient(180deg,#000 55%,transparent)",WebkitMaskImage:"linear-gradient(180deg,#000 55%,transparent)"}}/>
         {/* riflettori */}
-        {[["-6%",cH,"rotate(24deg)"],["106%",cA,"rotate(-24deg)"]].map(([l,c,r],i)=>(<div key={i} aria-hidden="true" className="cpm-a3801" style={{position:"absolute",top:"-20%",left:l,width:"55%",height:"140%",transform:"translateX(-50%) "+r,transformOrigin:"50% 0",background:`linear-gradient(180deg,rgba(255,255,255,.30),${_rgba3801(c,0.10)} 45%,transparent 75%)`,clipPath:"polygon(46% 0,54% 0,100% 100%,0 100%)",mixBlendMode:"screen",animation:mov?`cpmRaggio3801 ${3+i}s ease-in-out infinite`:"none",pointerEvents:"none",zIndex:3}}/>))}
+        {[["-6%",cH,"rotate(24deg)"],["106%",cA,"rotate(-24deg)"]].map(([l,c,r],i)=>(<div key={i} aria-hidden="true" className="cpm-a3838" style={{position:"absolute",top:"-20%",left:l,width:"55%",height:"140%",transform:"translateX(-50%) "+r,transformOrigin:"50% 0",background:`linear-gradient(180deg,rgba(255,255,255,.30),${_rgba3838(c,0.10)} 45%,transparent 75%)`,clipPath:"polygon(46% 0,54% 0,100% 100%,0 100%)",mixBlendMode:"screen",animation:mov?`cpmRaggio3838 ${3+i}s ease-in-out infinite`:"none",pointerEvents:"none",zIndex:3}}/>))}
         {testata}
         <div style={{position:"relative",zIndex:2,width:"100%",aspectRatio:VW+" / "+VH,marginTop:pc?-24:0}}>
           <svg viewBox={`0 0 ${VW} ${VH}`} width="100%" height="100%" style={{position:"absolute",inset:0}} aria-hidden="true">
-            <defs><radialGradient id="ne3801" cx="50%" cy="60%" r="70%"><stop offset="55%" stopColor="#000" stopOpacity="0"/><stop offset="100%" stopColor="#000" stopOpacity=".55"/></radialGradient></defs>
+            <defs><radialGradient id="ne3838" cx="50%" cy="60%" r="70%"><stop offset="55%" stopColor="#000" stopOpacity="0"/><stop offset="100%" stopColor="#000" stopOpacity=".55"/></radialGradient></defs>
             <polygon points={rett(-0.04,1.04,-0.02,1.02)} fill="#1d4f22"/>
             {strisce}
             <polygon points={rett(0,1,0,1)} {...ln}/>
@@ -1122,7 +1122,7 @@ function Scena3801({tipo,homeTeam,awayTeam,player,hRows,aRows,homeKit,awayKit,lb
             <polygon points={rett(0.2,0.8,0.84,1)} {...ln}/><polygon points={rett(0.36,0.64,0.945,1)} {...ln}/>
             <polyline points={cerchio(0.5,0.16,0.07,20,160)} {...ln}/><polyline points={cerchio(0.5,0.84,0.07,200,340)} {...ln}/>
             <polygon points={rett(0.44,0.56,-0.012,0)} fill="rgba(255,255,255,.75)"/><polygon points={rett(0.44,0.56,1,1.012)} fill="rgba(255,255,255,.75)"/>
-            <polygon points={rett(-0.04,1.04,-0.02,1.02)} fill="url(#ne3801)"/>
+            <polygon points={rett(-0.04,1.04,-0.02,1.02)} fill="url(#ne3838)"/>
           </svg>
           {giocatori}
         </div>
@@ -1138,16 +1138,16 @@ function Scena3801({tipo,homeTeam,awayTeam,player,hRows,aRows,homeKit,awayKit,lb
   /* [Antonio 30/12 03:32 «Le formazioni più televisive»] REGIA: sigla della squadra col modulo, poi i reparti dal portiere
      all'attacco, il tuo giocatore per ultimo e piu' grande, il mister; poi l'altra squadra. ~10 s, saltabile in ogni momento
      (tasto o tocco sul campo), alla fine resta la schermata ferma. Niente regia con «riduci animazioni»; sul banco solo con
-     window.__CPM_REGIA3801 (i controlli guardano la schermata ferma). Rosso __CPM_NO_G3801R. */
-  const _regiaOk=mov&&!(typeof window!=="undefined"&&window.__CPM_NO_G3801R)&&(!_CPM_TEST||(typeof window!=="undefined"&&window.__CPM_REGIA3801));
-  const _seq3801=React.useMemo(()=>{const Q=[{si:0,f:"sfida",ms:2000}];[0,1].forEach(si=>{const side=si===0?nostri:loro;const n=side.rows.length;Q.push({si,f:"titolo",ms:1100});
+     window.__CPM_REGIA3838 (i controlli guardano la schermata ferma). Rosso __CPM_NO_G3838R. */
+  const _regiaOk=mov&&!(typeof window!=="undefined"&&window.__CPM_NO_G3838R)&&(!_CPM_TEST||(typeof window!=="undefined"&&window.__CPM_REGIA3838));
+  const _seq3838=React.useMemo(()=>{const Q=[{si:0,f:"sfida",ms:2000}];[0,1].forEach(si=>{const side=si===0?nostri:loro;const n=side.rows.length;Q.push({si,f:"titolo",ms:1100});
       for(let r=n-1;r>=0;r--)Q.push({si,f:"reparto",ri:r,ms:r===n-1?600:700});
       if(si===0&&player&&side.rows.some(row=>row.some(q=>q.name===player.name)))Q.push({si,f:"eroe",ms:1500});
       Q.push({si,f:"mister",ms:900});});return Q;},[]);
   const [passo,setPasso]=React.useState(_regiaOk?0:-1);
-  React.useEffect(()=>{if(passo<0)return;if(passo>=_seq3801.length){setPasso(-1);setVista(0);return;}
-    const P=_seq3801[passo];setVista(P.si);const t=setTimeout(()=>setPasso(x=>x<0?x:x+1),P.ms);return()=>clearTimeout(t);},[passo]);
-  const regia=passo>=0&&passo<_seq3801.length?_seq3801[passo]:null;
+  React.useEffect(()=>{if(passo<0)return;if(passo>=_seq3838.length){setPasso(-1);setVista(0);return;}
+    const P=_seq3838[passo];setVista(P.si);const t=setTimeout(()=>setPasso(x=>x<0?x:x+1),P.ms);return()=>clearTimeout(t);},[passo]);
+  const regia=passo>=0&&passo<_seq3838.length?_seq3838[passo]:null;
   const saltaRegia=()=>{setPasso(-1);setVista(0);};
   /* chi si vede sul campo durante la regia: la squadra gia' presentata tutta, quella in scena fino al reparto in onda */
   const visto=(si,ri,isP)=>{if(!regia)return true;if(regia.f==="sfida")return false;if(si<regia.si)return true;if(si>regia.si)return false;
@@ -1155,37 +1155,37 @@ function Scena3801({tipo,homeTeam,awayTeam,player,hRows,aRows,homeKit,awayKit,lb
   const _misterDi=(side)=>{try{if(side===nostri){const m=(typeof misterInPartita==="function")?misterInPartita(player,(side.team&&side.team.lg==="Nazionale")?"national":"career"):null;if(m&&m.name)return m.name;}
     const c=(typeof coachDiClub23==="function")?coachDiClub23(side.team,player&&player.season,player):null;return c&&c.name;}catch(_e){return null;}};
   const st=player?[[player.goals||0,"gol"],[player.assists||0,"assist"],[player.matches||0,"presenze"]]:[];
-  const scheda=(pl,tipoF,team,kit,titolo,righe,dx)=>pl&&(<div className={anima?"cpm-a3801":undefined} style={{flex:1,minWidth:0,display:"flex",flexDirection:dx?"row-reverse":"row",alignItems:"center",gap:SP.md,padding:SP.md,borderRadius:RAD.md,background:`linear-gradient(${dx?"270deg":"90deg"},${_rgba3801((team&&team.c)||"#334155",0.45)},rgba(5,7,15,0.4))`,border:"1px solid rgba(255,255,255,0.12)",animation:anima?`${dx?"cpmDx3801":"cpmSx3801"} .5s ease-out ${300-da}ms backwards`:"none"}}>
+  const scheda=(pl,tipoF,team,kit,titolo,righe,dx)=>pl&&(<div className={anima?"cpm-a3838":undefined} style={{flex:1,minWidth:0,display:"flex",flexDirection:dx?"row-reverse":"row",alignItems:"center",gap:SP.md,padding:SP.md,borderRadius:RAD.md,background:`linear-gradient(${dx?"270deg":"90deg"},${_rgba3838((team&&team.c)||"#334155",0.45)},rgba(5,7,15,0.4))`,border:"1px solid rgba(255,255,255,0.12)",animation:anima?`${dx?"cpmDx3838":"cpmSx3838"} .5s ease-out ${300-da}ms backwards`:"none"}}>
     {(()=>{try{return <Figurina tipo={tipoF} chiave={pl.name} larg={pc?120:72}/* a 96 px la fascia alta della cornice era piu bassa della scritta KORWARD, tagliata */ />;}catch(_e){return null;}})()}
     <div style={{minWidth:0,textAlign:dx?"right":"left"}}>
       <div style={{fontSize:FS.caption,fontWeight:FW.bold,color:dx?"rgba(255,255,255,0.7)":TINTE.oro,textTransform:"uppercase",letterSpacing:1}}>{titolo}</div>
-      <div style={{fontFamily:FONT_TV,fontWeight:FW.black,fontSize:pc?FS.display:FS.h,lineHeight:1,color:TINTE.testo,textTransform:"uppercase",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}><span style={{color:_num3801(kit,team)}}>{pl.num} </span>{_cogn3801(pl.name)}</div>
+      <div style={{fontFamily:FONT_TV,fontWeight:FW.black,fontSize:pc?FS.display:FS.h,lineHeight:1,color:TINTE.testo,textTransform:"uppercase",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}><span style={{color:_num3838(kit,team)}}>{pl.num} </span>{_cogn3838(pl.name)}</div>
       <div style={{display:"flex",gap:SP.md,marginTop:4,justifyContent:dx?"flex-end":"flex-start",flexWrap:"wrap"}}>{righe.map(([n,t],i)=>(<span key={i} style={{fontSize:FS.small,color:"rgba(255,255,255,0.75)"}}><b className="cpm-num" style={{fontFamily:FONT_TV,fontSize:FS.subhead,color:TINTE.testo}}>{n}</b> {t}</span>))}</div>
     </div></div>);
-  const _r3801=String(round||"");const grande=(/(^|[·\s])(semi)?finale(\s|$)/i.test(_r3801)&&!/di finale/i.test(_r3801))||!!_dby3801||(homeTeam&&homeTeam.lg==="Nazionale")||(awayTeam&&awayTeam.lg==="Nazionale");/* finali, derby e Nazionale: cornice d'oro */
-  const scontro=(<div data-cpm="scontro3801" style={{position:"relative",overflow:"hidden",borderRadius:RAD.md,boxShadow:grande?"0 0 0 2px rgba(253,214,99,.85),0 0 28px rgba(253,214,99,.35)":"none",padding:pc?`${SP.xxl}px ${SP.lg}px`:`52px ${SP.md}px ${SP.md}px`,background:`linear-gradient(105deg,${cH} 0 49.6%,#05070f 49.6% 50.4%,${cA} 50.4% 100%)`}}>
+  const _r3838=String(round||"");const grande=(/(^|[·\s])(semi)?finale(\s|$)/i.test(_r3838)&&!/di finale/i.test(_r3838))||!!_dby3838||(homeTeam&&homeTeam.lg==="Nazionale")||(awayTeam&&awayTeam.lg==="Nazionale");/* finali, derby e Nazionale: cornice d'oro */
+  const scontro=(<div data-cpm="scontro3838" style={{position:"relative",overflow:"hidden",borderRadius:RAD.md,boxShadow:grande?"0 0 0 2px rgba(253,214,99,.85),0 0 28px rgba(253,214,99,.35)":"none",padding:pc?`${SP.xxl}px ${SP.lg}px`:`52px ${SP.md}px ${SP.md}px`,background:`linear-gradient(105deg,${cH} 0 49.6%,#05070f 49.6% 50.4%,${cA} 50.4% 100%)`}}>
     <div aria-hidden="true" style={{position:"absolute",inset:0,background:"radial-gradient(80% 120% at 50% 50%,rgba(5,7,15,.15),rgba(5,7,15,.75))"}}/>
     {indietro}
     <div style={{position:"relative",display:"grid",gridTemplateColumns:"1fr auto 1fr",alignItems:"center",gap:SP.sm}}>
-      <div className={anima?"cpm-a3801":undefined} style={{display:"flex",flexDirection:"column",alignItems:"center",gap:SP.sm,minWidth:0,animation:anima?`cpmSx3801 .5s cubic-bezier(.2,.9,.3,1.2) ${-da}ms backwards`:"none"}}><TeamBadge team={homeTeam} size={pc?120:60}/><NomeSquadra182 as="span" team={homeTeam} style={{fontFamily:FONT_TV,fontWeight:FW.black,fontSize:pc?FS.displayLg:FS.title,lineHeight:1,color:TINTE.testo,textTransform:"uppercase",textAlign:"center",textShadow:"0 3px 12px rgba(0,0,0,.7)",maxWidth:"100%"}}/></div>
-      <span className={anima?"cpm-a3801":undefined} style={{fontFamily:FONT_TV,fontWeight:FW.black,fontSize:pc?FS.hero:FS.displayLg,color:TINTE.testo,textShadow:"0 0 24px rgba(255,255,255,.55),0 4px 10px rgba(0,0,0,.8)",animation:anima?`cpmVs3801 .55s ease-out ${250-da}ms backwards`:"none"}}>VS</span>
-      <div className={anima?"cpm-a3801":undefined} style={{display:"flex",flexDirection:"column",alignItems:"center",gap:SP.sm,minWidth:0,animation:anima?`cpmDx3801 .5s cubic-bezier(.2,.9,.3,1.2) ${-da}ms backwards`:"none"}}><TeamBadge team={awayTeam} size={pc?120:60}/><NomeSquadra182 as="span" team={awayTeam} style={{fontFamily:FONT_TV,fontWeight:FW.black,fontSize:pc?FS.displayLg:FS.title,lineHeight:1,color:TINTE.testo,textTransform:"uppercase",textAlign:"center",textShadow:"0 3px 12px rgba(0,0,0,.7)",maxWidth:"100%"}}/></div>
+      <div className={anima?"cpm-a3838":undefined} style={{display:"flex",flexDirection:"column",alignItems:"center",gap:SP.sm,minWidth:0,animation:anima?`cpmSx3838 .5s cubic-bezier(.2,.9,.3,1.2) ${-da}ms backwards`:"none"}}><TeamBadge team={homeTeam} size={pc?120:60}/><NomeSquadra182 as="span" team={homeTeam} style={{fontFamily:FONT_TV,fontWeight:FW.black,fontSize:pc?FS.displayLg:FS.title,lineHeight:1,color:TINTE.testo,textTransform:"uppercase",textAlign:"center",textShadow:"0 3px 12px rgba(0,0,0,.7)",maxWidth:"100%"}}/></div>
+      <span className={anima?"cpm-a3838":undefined} style={{fontFamily:FONT_TV,fontWeight:FW.black,fontSize:pc?FS.hero:FS.displayLg,color:TINTE.testo,textShadow:"0 0 24px rgba(255,255,255,.55),0 4px 10px rgba(0,0,0,.8)",animation:anima?`cpmVs3838 .55s ease-out ${250-da}ms backwards`:"none"}}>VS</span>
+      <div className={anima?"cpm-a3838":undefined} style={{display:"flex",flexDirection:"column",alignItems:"center",gap:SP.sm,minWidth:0,animation:anima?`cpmDx3838 .5s cubic-bezier(.2,.9,.3,1.2) ${-da}ms backwards`:"none"}}><TeamBadge team={awayTeam} size={pc?120:60}/><NomeSquadra182 as="span" team={awayTeam} style={{fontFamily:FONT_TV,fontWeight:FW.black,fontSize:pc?FS.displayLg:FS.title,lineHeight:1,color:TINTE.testo,textTransform:"uppercase",textAlign:"center",textShadow:"0 3px 12px rgba(0,0,0,.7)",maxWidth:"100%"}}/></div>
     </div>
     <div style={{position:"relative",textAlign:"center",marginTop:SP.md,fontSize:FS.small,fontWeight:FW.bold,color:"rgba(255,255,255,0.85)",textTransform:"uppercase",letterSpacing:1}}>{sub}</div>
   </div>);
-  const mini=(pl,tipoF,team,kit,titolo,righe,dx)=>pl&&(<div className={anima?"cpm-a3801":undefined} style={{flex:1,minWidth:0,display:"flex",flexDirection:"column",alignItems:dx?"flex-end":"flex-start",gap:4,animation:anima?`${dx?"cpmDx3801":"cpmSx3801"} .5s ease-out ${300-da}ms backwards`:"none"}}>
+  const mini=(pl,tipoF,team,kit,titolo,righe,dx)=>pl&&(<div className={anima?"cpm-a3838":undefined} style={{flex:1,minWidth:0,display:"flex",flexDirection:"column",alignItems:dx?"flex-end":"flex-start",gap:4,animation:anima?`${dx?"cpmDx3838":"cpmSx3838"} .5s ease-out ${300-da}ms backwards`:"none"}}>
     <div style={{display:"flex",flexDirection:dx?"row-reverse":"row",alignItems:"center",gap:SP.sm,minWidth:0,maxWidth:"100%"}}>
       {(()=>{try{return <Figurina tipo={tipoF} chiave={pl.name} larg={52}/>;}catch(_e){return null;}})()}
       <div style={{minWidth:0,textAlign:dx?"right":"left"}}><div style={{fontSize:FS.caption,fontWeight:FW.bold,color:dx?"rgba(255,255,255,0.7)":TINTE.oro,textTransform:"uppercase",letterSpacing:.5}}>{titolo}</div>
-        <div className="cpm-num" style={{fontFamily:FONT_TV,fontWeight:FW.black,fontSize:FS.title,color:_num3801(kit,team),lineHeight:1}}>{pl.num}</div></div></div>
-    <div style={{fontFamily:FONT_TV,fontWeight:FW.black,fontSize:FS.subhead,lineHeight:1.1,color:TINTE.testo,textTransform:"uppercase",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis",maxWidth:"100%"}}>{_cogn3801(pl.name)}</div>
+        <div className="cpm-num" style={{fontFamily:FONT_TV,fontWeight:FW.black,fontSize:FS.title,color:_num3838(kit,team),lineHeight:1}}>{pl.num}</div></div></div>
+    <div style={{fontFamily:FONT_TV,fontWeight:FW.black,fontSize:FS.subhead,lineHeight:1.1,color:TINTE.testo,textTransform:"uppercase",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis",maxWidth:"100%"}}>{_cogn3838(pl.name)}</div>
     {righe.length>0&&<div style={{display:"flex",gap:SP.sm,flexWrap:"wrap"}}>{righe.map(([n,t],i)=>(<span key={i} style={{fontSize:FS.caption,color:"rgba(255,255,255,0.75)"}}><b className="cpm-num" style={{fontFamily:FONT_TV,fontSize:FS.bodyLg,color:TINTE.testo}}>{n}</b> {t}</span>))}</div>}
   </div>);
-  const duelloTel=(<div data-cpm="duello3801" style={{display:"flex",gap:SP.sm,alignItems:"flex-start",padding:SP.md,borderRadius:RAD.md,background:`linear-gradient(90deg,${_rgba3801((nostri.team&&nostri.team.c)||"#334155",0.40)},rgba(5,7,15,0.5) 50%,${_rgba3801((loro.team&&loro.team.c)||"#334155",0.40)})`,border:"1px solid rgba(255,255,255,0.12)"}}>
+  const duelloTel=(<div data-cpm="duello3838" style={{display:"flex",gap:SP.sm,alignItems:"flex-start",padding:SP.md,borderRadius:RAD.md,background:`linear-gradient(90deg,${_rgba3838((nostri.team&&nostri.team.c)||"#334155",0.40)},rgba(5,7,15,0.5) 50%,${_rgba3838((loro.team&&loro.team.c)||"#334155",0.40)})`,border:"1px solid rgba(255,255,255,0.12)"}}>
     {mini(io,"giocatore",nostri.team,nostri.kit,panca?"Tu · panchina":"Tu",st,false)}
     <span aria-hidden="true" style={{alignSelf:"center",fontFamily:FONT_TV,fontWeight:FW.black,fontSize:FS.title,color:TINTE.oro}}>VS</span>
     {mini(rivale,"avversario",loro.team,loro.kit,"Il loro attaccante",[],true)}</div>);
-  const duello=!pc?duelloTel:(<div data-cpm="duello3801" style={{display:"flex",flexDirection:pc?"row":"column",gap:SP.sm,alignItems:"stretch"}}>
+  const duello=!pc?duelloTel:(<div data-cpm="duello3838" style={{display:"flex",flexDirection:pc?"row":"column",gap:SP.sm,alignItems:"stretch"}}>
     {scheda(io,"giocatore",nostri.team,nostri.kit,panca?"Tu · in panchina":"Tu, stagione",st,false)}
     
     {scheda(rivale,"avversario",loro.team,loro.kit,"Il loro attaccante",[],true)}
@@ -1194,30 +1194,30 @@ function Scena3801({tipo,homeTeam,awayTeam,player,hRows,aRows,homeKit,awayKit,lb
   /* [Antonio 30/12 03:30 «Puoi fare di meglio, non sembra una formazione»] gli undici SCHIERATI sul campo col loro modulo, in
      prospettiva (la proiezione della bozza A): telefono = una squadra per volta a tutto campo, PC = le due meta' una di fronte
      all'altra. Linee del modulo, modulo scritto, l'eroe in oro, entrata reparto per reparto. */
-  const modulo3801=rows=>rows.slice(0,-1).map(r=>r.length).reverse().join("-");
-  const _pr3801=(v,top,bot,k)=>top+(bot-top)*(v/(1+k-k*v));/* v 0 lontano .. 1 vicino */
+  const modulo3838=rows=>rows.slice(0,-1).map(r=>r.length).reverse().join("-");
+  const _pr3838=(v,top,bot,k)=>top+(bot-top)*(v/(1+k-k*v));/* v 0 lontano .. 1 vicino */
   const gettone=(pl,side,tipoF,X,Y,sc,ri,key,si,rr,fx)=>{const isP=!!player&&pl.name===player.name;if(!visto(si,rr,isP))return null;const fz=fx||Math.round((pc?46:40)*sc);const ent=anima||!!regia;
-    return(<div key={key} data-g3801="1" data-cpm={isP?"eroe339":undefined} style={{position:"absolute",left:X+"%",top:Y+"%",transform:"translate(-50%,-78%)",zIndex:Math.round(Y*10)+(isP?500:0),width:fx?Math.round(fx*1.55):(pc?96:Math.round(74*sc+6)),pointerEvents:"none"}}>
-      <div className={ent?"cpm-a3801":undefined} style={{display:"flex",flexDirection:"column",alignItems:"center",gap:2,animation:ent?(regia?`cpmCala3801 .55s cubic-bezier(.2,1.5,.35,1) ${(key.length%5)*45}ms backwards`:`cpmSu3801 .45s ease-out ${180+ri*150-da}ms backwards`):"none"}}>
+    return(<div key={key} data-g3838="1" data-cpm={isP?"eroe339":undefined} style={{position:"absolute",left:X+"%",top:Y+"%",transform:"translate(-50%,-78%)",zIndex:Math.round(Y*10)+(isP?500:0),width:fx?Math.round(fx*1.55):(pc?96:Math.round(74*sc+6)),pointerEvents:"none"}}>
+      <div className={ent?"cpm-a3838":undefined} style={{display:"flex",flexDirection:"column",alignItems:"center",gap:2,animation:ent?(regia?`cpmCala3838 .55s cubic-bezier(.2,1.5,.35,1) ${(key.length%5)*45}ms backwards`:`cpmSu3838 .45s ease-out ${180+ri*150-da}ms backwards`):"none"}}>
         <div style={{position:"relative",borderRadius:RAD.sm,boxShadow:isP?"0 0 0 2px "+TINTE.oro+",0 0 18px 4px rgba(253,214,99,.55)":"0 3px 8px rgba(0,0,0,.55)"}}>
           {(()=>{try{return <Figurina tipo={tipoF} chiave={pl.name} larg={fz}/>;}catch(_e){return null;}})()}
-          <span className="cpm-num" style={{position:"absolute",zIndex:3,left:-7,bottom:-5,minWidth:20,padding:"0 4px",borderRadius:RAD.xs,background:"rgba(5,8,16,.92)",border:"1px solid "+side.kit,color:_num3801(side.kit,side.team),fontFamily:FONT_TV,fontWeight:FW.black,fontSize:FS.caption,lineHeight:"16px",textAlign:"center",textShadow:"0 1px 2px rgba(0,0,0,.7)"}}>{pl.num}</span></div>
-        <span style={{maxWidth:"100%",padding:"1px 5px",borderRadius:RAD.xs,background:isP?"rgba(253,214,99,.92)":"rgba(5,8,16,.78)",color:isP?"#1a1405":TINTE.testo,fontFamily:FONT_TV,fontWeight:FW.black,fontSize:FS.caption,textTransform:"uppercase",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis",lineHeight:1.25}}>{_cogn3801(pl.name)}</span></div></div>);};
-  const chipModulo=(side,stile)=>(<div style={{position:"absolute",zIndex:900,display:"flex",alignItems:"center",gap:6,padding:"4px 10px 4px 4px",borderRadius:RAD.pill||999,background:"rgba(5,8,16,.78)",border:"1px solid rgba(255,255,255,.18)",...stile}}><TeamBadge team={side.team} size={22}/><span style={{fontFamily:FONT_TV,fontWeight:FW.black,fontSize:FS.subhead,color:TINTE.testo,letterSpacing:.5}}>{modulo3801(side.rows)}</span></div>);
-  const prato=(c1)=>({background:`repeating-linear-gradient(${pc?"90deg":"0deg"},rgba(255,255,255,.045) 0 ${pc?"6.25%":"8.33%"},transparent ${pc?"6.25%":"8.33%"} ${pc?"12.5%":"16.66%"}),radial-gradient(ellipse at 50% 0%,${_rgba3801(c1||"#1e7a3a",0.35)},transparent 60%),linear-gradient(180deg,#14532d,#166534 55%,#15803d)`});
+          <span className="cpm-num" style={{position:"absolute",zIndex:3,left:-7,bottom:-5,minWidth:20,padding:"0 4px",borderRadius:RAD.xs,background:"rgba(5,8,16,.92)",border:"1px solid "+side.kit,color:_num3838(side.kit,side.team),fontFamily:FONT_TV,fontWeight:FW.black,fontSize:FS.caption,lineHeight:"16px",textAlign:"center",textShadow:"0 1px 2px rgba(0,0,0,.7)"}}>{pl.num}</span></div>
+        <span style={{maxWidth:"100%",padding:"1px 5px",borderRadius:RAD.xs,background:isP?"rgba(253,214,99,.92)":"rgba(5,8,16,.78)",color:isP?"#1a1405":TINTE.testo,fontFamily:FONT_TV,fontWeight:FW.black,fontSize:FS.caption,textTransform:"uppercase",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis",lineHeight:1.25}}>{_cogn3838(pl.name)}</span></div></div>);};
+  const chipModulo=(side,stile)=>(<div style={{position:"absolute",zIndex:900,display:"flex",alignItems:"center",gap:6,padding:"4px 10px 4px 4px",borderRadius:RAD.pill||999,background:"rgba(5,8,16,.78)",border:"1px solid rgba(255,255,255,.18)",...stile}}><TeamBadge team={side.team} size={22}/><span style={{fontFamily:FONT_TV,fontWeight:FW.black,fontSize:FS.subhead,color:TINTE.testo,letterSpacing:.5}}>{modulo3838(side.rows)}</span></div>);
+  const prato=(c1)=>({background:`repeating-linear-gradient(${pc?"90deg":"0deg"},rgba(255,255,255,.045) 0 ${pc?"6.25%":"8.33%"},transparent ${pc?"6.25%":"8.33%"} ${pc?"12.5%":"16.66%"}),radial-gradient(ellipse at 50% 0%,${_rgba3838(c1||"#1e7a3a",0.35)},transparent 60%),linear-gradient(180deg,#14532d,#166534 55%,#15803d)`});
   /* telefono: una squadra in verticale, attacco in alto (lontano), portiere in basso (vicino) */
   const campoTel=(side,tipoF,pieno)=>{const VW=100,VH=100,k=.55,top=6,bot=92;const n=side.rows.length;const L=[];
     const W=v=>62+36*v;/* larghezza del prato alla profondita' v, in % */
     const vw=(typeof window!=="undefined"&&window.innerWidth)||384;
-    side.rows.forEach((row,ri)=>{const v=n>1?0.17+0.77*ri/(n-1):0.5;const Y=_pr3801(v,top,bot,k);const sc=0.82+0.22*v;
+    side.rows.forEach((row,ri)=>{const v=n>1?0.17+0.77*ri/(n-1):0.5;const Y=_pr3838(v,top,bot,k);const sc=0.82+0.22*v;
       /* a tutto schermo (regia) i volti prendono la larghezza della riga: reparto da 3 a 5 senza sovrapporsi */
       const nr=row.length,lw=pieno?Math.min(96,W(v)+8):W(v)*(nr>=4?1:0.82);const fx=pieno?Math.round(Math.max(44,Math.min(78,0.62*vw*lw/100/Math.max(nr,2.4))*(0.9+0.12*v))):0;
       row.forEach((pl,pi)=>{const u=pieno?(nr>1?(pi+0.5)/nr:0.5):(pi+1)/(nr+1);const X=50+(u-0.5)*lw;L.push(gettone(pl,side,tipoF,X,Y,sc,n-1-ri,ri+"-"+pi,side===nostri?0:1,ri,fx));});});
-    const P=(v,x)=>[50+(x-0.5)*W(v),_pr3801(v,top-2,bot+4,k)];const poly=pts=>pts.map(([v,x])=>P(v,x).join(",")).join(" ");
-    return(<div data-cpm="campo3801" onClick={regia?saltaRegia:undefined} style={{position:"relative",width:"100%",...(pieno?{height:"100%"}:{aspectRatio:"10/12.5",maxHeight:"70vh"}),borderRadius:RAD.md,overflow:"hidden",background:"#0a1a10"}}>
+    const P=(v,x)=>[50+(x-0.5)*W(v),_pr3838(v,top-2,bot+4,k)];const poly=pts=>pts.map(([v,x])=>P(v,x).join(",")).join(" ");
+    return(<div data-cpm="campo3838" onClick={regia?saltaRegia:undefined} style={{position:"relative",width:"100%",...(pieno?{height:"100%"}:{aspectRatio:"10/12.5",maxHeight:"70vh"}),borderRadius:RAD.md,overflow:"hidden",background:"#0a1a10"}}>
       <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" style={{position:"absolute",inset:0,width:"100%",height:"100%"}}>
-        <defs><linearGradient id="pr3801t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#14532d"/><stop offset="1" stopColor="#16803d"/></linearGradient></defs>
-        <polygon points={poly([[0,0],[0,1],[1,1],[1,0]])} fill="url(#pr3801t)"/>
+        <defs><linearGradient id="pr3838t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#14532d"/><stop offset="1" stopColor="#16803d"/></linearGradient></defs>
+        <polygon points={poly([[0,0],[0,1],[1,1],[1,0]])} fill="url(#pr3838t)"/>
         {[0,1,2,3,4,5,6,7,8,9].map(i=>i%2?null:<polygon key={i} points={poly([[i/10,0],[i/10,1],[(i+1)/10,1],[(i+1)/10,0]])} fill="rgba(255,255,255,.05)"/>)}
         <g fill="none" stroke="rgba(255,255,255,.55)" strokeWidth=".45" vectorEffect="non-scaling-stroke">
           <polygon points={poly([[0,0.02],[0,0.98],[1,0.98],[1,0.02]])}/>
@@ -1225,7 +1225,7 @@ function Scena3801({tipo,homeTeam,awayTeam,player,hRows,aRows,homeKit,awayKit,lb
           <polygon points={poly([[0.93,0.37],[0.93,0.63],[1,0.63],[1,0.37]])}/>
           <polyline points={poly([[0.02,0.02],[0.02,0.98]])}/>
         </g></svg>
-      <div aria-hidden="true" style={{position:"absolute",inset:0,background:`radial-gradient(ellipse at 50% -10%,${_rgba3801((side.team&&side.team.c)||"#ffffff",0.30)},transparent 55%),radial-gradient(ellipse at 50% 120%,rgba(0,0,0,.55),transparent 60%)`}}/>
+      <div aria-hidden="true" style={{position:"absolute",inset:0,background:`radial-gradient(ellipse at 50% -10%,${_rgba3838((side.team&&side.team.c)||"#ffffff",0.30)},transparent 55%),radial-gradient(ellipse at 50% 120%,rgba(0,0,0,.55),transparent 60%)`}}/>
       {chipModulo(side,{left:8,top:8})}
       {pieno&&luci}{L}{pieno&&sovra()}{pieno&&tastoSalta}</div>);};
   /* PC: le due meta' una di fronte all'altra, in orizzontale con un po' di prospettiva (il lato lontano e' piu' stretto) */
@@ -1233,15 +1233,15 @@ function Scena3801({tipo,homeTeam,awayTeam,player,hRows,aRows,homeKit,awayKit,lb
     const XS=(x,v)=>50+(x-50)*(0.80+0.20*v);
     [nostri,loro].forEach((side,si)=>{const n=side.rows.length;const tipoF=si===0?"giocatore":"avversario";
       side.rows.forEach((row,ri)=>{const prof=n>1?(n-1-ri)/(n-1):0;/* 0 portiere .. 1 attacco */const x=si===0?6+36*prof:94-36*prof;
-        row.forEach((pl,pi)=>{const v=(pi+1)/(row.length+1);const Y=_pr3801(v,top,bot,k);const vh=(typeof window!=="undefined"&&window.innerHeight)||900;const fx=pieno?Math.round(Math.min(74,0.5*(bot-top)/100*vh/(row.length+1))*(0.88+0.16*v)):0;L.push(gettone(pl,side,tipoF,XS(x,v),Y,(row.length>=5?0.74:0.86)+0.18*v,n-1-ri,si+"-"+ri+"-"+pi,si,ri,fx));});});});
-    const P=(x,v)=>[XS(x,v),_pr3801(v,top-6,bot+3,k)];const poly=pts=>pts.map(([x,v])=>P(x,v).join(",")).join(" ");
-    return(<div data-cpm="campo3801" onClick={regia?saltaRegia:undefined} style={{position:"relative",width:"100%",height:pieno?"100%":"clamp(460px,calc(100vh - 500px),680px)",borderRadius:RAD.md,overflow:"hidden",background:"#0a1a10",border:"1px solid rgba(255,255,255,.12)"}}>
+        row.forEach((pl,pi)=>{const v=(pi+1)/(row.length+1);const Y=_pr3838(v,top,bot,k);const vh=(typeof window!=="undefined"&&window.innerHeight)||900;const fx=pieno?Math.round(Math.min(74,0.5*(bot-top)/100*vh/(row.length+1))*(0.88+0.16*v)):0;L.push(gettone(pl,side,tipoF,XS(x,v),Y,(row.length>=5?0.74:0.86)+0.18*v,n-1-ri,si+"-"+ri+"-"+pi,si,ri,fx));});});});
+    const P=(x,v)=>[XS(x,v),_pr3838(v,top-6,bot+3,k)];const poly=pts=>pts.map(([x,v])=>P(x,v).join(",")).join(" ");
+    return(<div data-cpm="campo3838" onClick={regia?saltaRegia:undefined} style={{position:"relative",width:"100%",height:pieno?"100%":"clamp(460px,calc(100vh - 500px),680px)",borderRadius:RAD.md,overflow:"hidden",background:"#0a1a10",border:"1px solid rgba(255,255,255,.12)"}}>
       <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" style={{position:"absolute",inset:0,width:"100%",height:"100%"}}>
-        <defs><linearGradient id="pr3801p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#14532d"/><stop offset="1" stopColor="#16803d"/></linearGradient></defs>
-        <polygon points={poly([[0,0],[100,0],[100,1],[0,1]])} fill="url(#pr3801p)"/>
+        <defs><linearGradient id="pr3838p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#14532d"/><stop offset="1" stopColor="#16803d"/></linearGradient></defs>
+        <polygon points={poly([[0,0],[100,0],[100,1],[0,1]])} fill="url(#pr3838p)"/>
         {Array.from({length:16},(_,i)=>i%2?null:<polygon key={i} points={poly([[i*6.25,0],[(i+1)*6.25,0],[(i+1)*6.25,1],[i*6.25,1]])} fill="rgba(255,255,255,.05)"/>)}
-        <polygon points={poly([[0,0],[50,0],[50,1],[0,1]])} fill={_rgba3801((nostri.team&&nostri.team.c)||"#ffffff",0.10)}/>
-        <polygon points={poly([[50,0],[100,0],[100,1],[50,1]])} fill={_rgba3801((loro.team&&loro.team.c)||"#ffffff",0.10)}/>
+        <polygon points={poly([[0,0],[50,0],[50,1],[0,1]])} fill={_rgba3838((nostri.team&&nostri.team.c)||"#ffffff",0.10)}/>
+        <polygon points={poly([[50,0],[100,0],[100,1],[50,1]])} fill={_rgba3838((loro.team&&loro.team.c)||"#ffffff",0.10)}/>
         <g fill="none" stroke="rgba(255,255,255,.55)" strokeWidth=".45" vectorEffect="non-scaling-stroke">
           <polygon points={poly([[1,0.03],[99,0.03],[99,0.97],[1,0.97]])}/>
           <polyline points={poly([[50,0.03],[50,0.97]])}/>
@@ -1252,47 +1252,47 @@ function Scena3801({tipo,homeTeam,awayTeam,player,hRows,aRows,homeKit,awayKit,lb
       <div aria-hidden="true" style={{position:"absolute",inset:0,background:"radial-gradient(ellipse at 50% -20%,rgba(255,255,255,.14),transparent 55%),radial-gradient(ellipse at 50% 130%,rgba(0,0,0,.5),transparent 60%)"}}/>
       {chipModulo(nostri,{left:10,top:10})}{!regia&&chipModulo(loro,{right:10,top:10,flexDirection:"row-reverse",padding:"4px 4px 4px 10px"})}
       {pieno&&luci}{L}{pieno&&sovra()}{pieno&&tastoSalta}</div>);};
-  const _REP3801=(side,ri)=>{const n=side.rows.length;return ri===n-1?"Portiere":ri===0?"Attacco":ri===n-2?"Difesa":(n>=5&&ri===1)?"Trequarti":(n>=6&&ri===n-3)?"Mediana":"Centrocampo";};
+  const _REP3838=(side,ri)=>{const n=side.rows.length;return ri===n-1?"Portiere":ri===0?"Attacco":ri===n-2?"Difesa":(n>=5&&ri===1)?"Trequarti":(n>=6&&ri===n-3)?"Mediana":"Centrocampo";};
   const sovra=()=>{if(!regia)return null;const side=regia.si===0?nostri:loro;const c1=(side.team&&side.team.c)||"#334155",c2=(side.team&&side.team.c2)||"#ffffff";
-    const fascia=(fig,testa,corpo,grande)=>(<div key={passo} className="cpm-a3801" style={{position:"absolute",left:pc?"18%":8,right:pc?"18%":8,bottom:pc?16:10,zIndex:3000,display:"flex",alignItems:"center",gap:SP.md,padding:grande?SP.md:`${SP.sm}px ${SP.md}px`,borderRadius:RAD.md,background:`linear-gradient(100deg,${_rgba3801(c1,0.96)},${_rgba3801(c1,0.82)} 55%,rgba(5,8,16,.92))`,borderLeft:"6px solid "+c2,boxShadow:"0 10px 28px rgba(0,0,0,.6)",animation:"cpmSx3801 .32s ease-out backwards"}}>
+    const fascia=(fig,testa,corpo,grande)=>(<div key={passo} className="cpm-a3838" style={{position:"absolute",left:pc?"18%":8,right:pc?"18%":8,bottom:pc?16:10,zIndex:3000,display:"flex",alignItems:"center",gap:SP.md,padding:grande?SP.md:`${SP.sm}px ${SP.md}px`,borderRadius:RAD.md,background:`linear-gradient(100deg,${_rgba3838(c1,0.96)},${_rgba3838(c1,0.82)} 55%,rgba(5,8,16,.92))`,borderLeft:"6px solid "+c2,boxShadow:"0 10px 28px rgba(0,0,0,.6)",animation:"cpmSx3838 .32s ease-out backwards"}}>
       {fig}<div style={{minWidth:0,flex:1}}><div style={{fontSize:FS.caption,fontWeight:FW.bold,letterSpacing:1.5,textTransform:"uppercase",color:grande?TINTE.oro:"rgba(255,255,255,.8)"}}>{testa}</div>
       <div style={{fontFamily:FONT_TV,fontWeight:FW.black,fontSize:grande?(pc?FS.display:FS.h):FS.title,lineHeight:1.05,color:TINTE.testo,textTransform:"uppercase",whiteSpace:grande?"nowrap":"normal",overflow:"hidden",textOverflow:"ellipsis"}}>{corpo}</div></div></div>);
     if(regia.f==="sfida"){const fl=pc?230:Math.min(150,Math.round(((typeof window!=="undefined"&&window.innerWidth)||384)*0.38));
-      const fac=(pl,tipoF,team,tit,riga,dx)=>(<div className="cpm-a3801" style={{flex:1,minWidth:0,display:"flex",flexDirection:"column",alignItems:"center",gap:pc?10:6,animation:`${dx?"cpmDx3801":"cpmSx3801"} .5s ease-out backwards`}}>
+      const fac=(pl,tipoF,team,tit,riga,dx)=>(<div className="cpm-a3838" style={{flex:1,minWidth:0,display:"flex",flexDirection:"column",alignItems:"center",gap:pc?10:6,animation:`${dx?"cpmDx3838":"cpmSx3838"} .5s ease-out backwards`}}>
         <TeamBadge team={team} size={pc?96:52}/>
         <div style={{maxWidth:"100%",fontFamily:FONT_TV,fontWeight:FW.black,fontSize:pc?FS.h:FS.bodyLg,color:TINTE.testo,textTransform:"uppercase",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis",textShadow:"0 2px 8px rgba(0,0,0,.6)"}}>{(team&&(team.n||team.name))||""}</div>
         {pl&&(()=>{try{return <div style={{borderRadius:RAD.md,boxShadow:dx?"0 8px 28px rgba(0,0,0,.6)":"0 0 0 3px "+TINTE.oro+",0 0 30px 6px rgba(253,214,99,.45)"}}><Figurina tipo={tipoF} chiave={pl.name} larg={fl}/></div>;}catch(_e){return null;}})()}
         {pl&&<div style={{maxWidth:"100%",textAlign:"center"}}>
           <div style={{fontSize:FS.caption,fontWeight:FW.bold,letterSpacing:1.5,color:dx?"rgba(255,255,255,.8)":TINTE.oro,textTransform:"uppercase"}}>{tit}</div>
-          <div style={{fontFamily:FONT_TV,fontWeight:FW.black,fontSize:pc?FS.h:FS.subhead,color:TINTE.testo,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis",textTransform:"uppercase"}}>{pl.num!=null?pl.num+" ":""}{_cogn3801(pl.name)}</div>
+          <div style={{fontFamily:FONT_TV,fontWeight:FW.black,fontSize:pc?FS.h:FS.subhead,color:TINTE.testo,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis",textTransform:"uppercase"}}>{pl.num!=null?pl.num+" ":""}{_cogn3838(pl.name)}</div>
           {riga&&<div style={{fontSize:pc?FS.body:FS.caption,color:"rgba(255,255,255,.85)"}}>{riga}</div>}</div>}</div>);
       const gS=player?(player.goals||0):0;
-      return(<div key={passo} data-regia3801="sfida" style={{position:"absolute",inset:0,zIndex:3000,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:pc?24:12,padding:pc?"24px 40px":"12px 10px",background:`linear-gradient(115deg,${_rgba3801((nostri.team&&nostri.team.c)||"#334155",0.94)} 0 49%,rgba(5,8,16,.95) 49% 51%,${_rgba3801((loro.team&&loro.team.c)||"#334155",0.94)} 51%)`}}>
-        {sub&&<div className="cpm-a3801" style={{maxWidth:"100%",padding:"4px 12px",borderRadius:RAD.pill||999,background:"rgba(5,8,16,.7)",border:"1px solid rgba(255,255,255,.18)",fontSize:pc?FS.body:FS.caption,fontWeight:FW.bold,color:TINTE.testo,textAlign:"center",animation:"cpmSu3801 .45s ease-out backwards"}}>{sub}</div>}
+      return(<div key={passo} data-regia3838="sfida" style={{position:"absolute",inset:0,zIndex:3000,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:pc?24:12,padding:pc?"24px 40px":"12px 10px",background:`linear-gradient(115deg,${_rgba3838((nostri.team&&nostri.team.c)||"#334155",0.94)} 0 49%,rgba(5,8,16,.95) 49% 51%,${_rgba3838((loro.team&&loro.team.c)||"#334155",0.94)} 51%)`}}>
+        {sub&&<div className="cpm-a3838" style={{maxWidth:"100%",padding:"4px 12px",borderRadius:RAD.pill||999,background:"rgba(5,8,16,.7)",border:"1px solid rgba(255,255,255,.18)",fontSize:pc?FS.body:FS.caption,fontWeight:FW.bold,color:TINTE.testo,textAlign:"center",animation:"cpmSu3838 .45s ease-out backwards"}}>{sub}</div>}
         <div style={{width:"100%",maxWidth:pc?1000:undefined,display:"flex",alignItems:"center",justifyContent:"center",gap:pc?SP.xl||32:SP.sm}}>
           {fac(io,"giocatore",nostri.team,"Tu",gS+(gS===1?" gol":" gol")+" in stagione",false)}
-          <div className="cpm-a3801" style={{flexShrink:0,fontFamily:FONT_TV,fontWeight:FW.black,fontSize:pc?132:44,color:TINTE.oro,textShadow:"0 4px 20px rgba(0,0,0,.7)",animation:"cpmVs3801 .6s ease-out .15s backwards"}}>VS</div>
+          <div className="cpm-a3838" style={{flexShrink:0,fontFamily:FONT_TV,fontWeight:FW.black,fontSize:pc?132:44,color:TINTE.oro,textShadow:"0 4px 20px rgba(0,0,0,.7)",animation:"cpmVs3838 .6s ease-out .15s backwards"}}>VS</div>
           {fac(rivale,"avversario",loro.team,"Il loro attaccante",null,true)}</div></div>);}
-    if(regia.f==="titolo")return(<div key={passo} data-regia3801="titolo" style={{position:"absolute",inset:0,zIndex:3000,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:SP.sm,background:`linear-gradient(115deg,${_rgba3801(c1,0.92)} 0 48%,${_rgba3801(c2,0.85)} 48% 52%,${_rgba3801(c1,0.92)} 52%)`,animation:"cpmVs3801 .5s ease-out backwards"}}>
+    if(regia.f==="titolo")return(<div key={passo} data-regia3838="titolo" style={{position:"absolute",inset:0,zIndex:3000,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:SP.sm,background:`linear-gradient(115deg,${_rgba3838(c1,0.92)} 0 48%,${_rgba3838(c2,0.85)} 48% 52%,${_rgba3838(c1,0.92)} 52%)`,animation:"cpmVs3838 .5s ease-out backwards"}}>
       <TeamBadge team={side.team} size={pc?110:84}/><NomeSquadra182 as="div" team={side.team} style={{fontFamily:FONT_TV,fontWeight:FW.black,fontSize:pc?FS.display:FS.h,color:TINTE.testo,textTransform:"uppercase",textShadow:"0 3px 12px rgba(0,0,0,.6)",maxWidth:"92%",textAlign:"center"}}/>
-      <div style={{fontFamily:FONT_TV,fontWeight:FW.black,fontSize:FS.title,color:TINTE.testo,padding:"2px 14px",borderRadius:999,background:"rgba(5,8,16,.7)",letterSpacing:1}}>{regia.si===0?"La formazione":"Gli avversari"} · {modulo3801(side.rows)}</div></div>);
-    if(regia.f==="reparto"){const row=side.rows[regia.ri]||[];return <div data-regia3801="reparto">{fascia(null,_REP3801(side,regia.ri),row.filter(q=>!(player&&q.name===player.name)).map(q=>q.num+" "+_cogn3801(q.name)).join(" · ")||"—",false)}</div>;}
-    if(regia.f==="eroe"){const pl=tutti(side.rows).find(q=>player&&q.name===player.name)||{};return(<div key={passo} data-regia3801="eroe" style={{position:"absolute",inset:0,zIndex:3000,display:"flex",alignItems:"center",justifyContent:"center",background:"radial-gradient(circle at 50% 45%,rgba(253,214,99,.35),rgba(5,8,16,.75) 60%)"}}>
-      <div className="cpm-a3801" style={{display:"flex",flexDirection:"column",alignItems:"center",gap:SP.sm,animation:"cpmVs3801 .55s ease-out backwards"}}>
+      <div style={{fontFamily:FONT_TV,fontWeight:FW.black,fontSize:FS.title,color:TINTE.testo,padding:"2px 14px",borderRadius:999,background:"rgba(5,8,16,.7)",letterSpacing:1}}>{regia.si===0?"La formazione":"Gli avversari"} · {modulo3838(side.rows)}</div></div>);
+    if(regia.f==="reparto"){const row=side.rows[regia.ri]||[];return <div data-regia3838="reparto">{fascia(null,_REP3838(side,regia.ri),row.filter(q=>!(player&&q.name===player.name)).map(q=>q.num+" "+_cogn3838(q.name)).join(" · ")||"—",false)}</div>;}
+    if(regia.f==="eroe"){const pl=tutti(side.rows).find(q=>player&&q.name===player.name)||{};return(<div key={passo} data-regia3838="eroe" style={{position:"absolute",inset:0,zIndex:3000,display:"flex",alignItems:"center",justifyContent:"center",background:"radial-gradient(circle at 50% 45%,rgba(253,214,99,.35),rgba(5,8,16,.75) 60%)"}}>
+      <div className="cpm-a3838" style={{display:"flex",flexDirection:"column",alignItems:"center",gap:SP.sm,animation:"cpmVs3838 .55s ease-out backwards"}}>
         <div style={{borderRadius:RAD.md,boxShadow:"0 0 0 3px "+TINTE.oro+",0 0 40px 10px rgba(253,214,99,.5)"}}>{(()=>{try{return <Figurina tipo="giocatore" chiave={pl.name} larg={pc?170:130}/>;}catch(_e){return null;}})()}</div>
         <div style={{fontSize:FS.caption,fontWeight:FW.bold,letterSpacing:2,color:TINTE.oro,textTransform:"uppercase"}}>Numero {pl.num} · il tuo giocatore</div>
-        <div style={{fontFamily:FONT_TV,fontWeight:FW.black,fontSize:pc?FS.display:FS.h,color:TINTE.testo,textTransform:"uppercase",textShadow:"0 3px 12px rgba(0,0,0,.7)"}}>{_cogn3801(pl.name||"")}</div></div></div>);}
-    if(regia.f==="mister"){const m=_misterDi(side);return <div data-regia3801="mister">{fascia(null,regia.si===0?"In panchina":"Sulla loro panchina",m?("All. "+String(m).replace(/^(Mister|CT)\s+/,"")):"Il mister",false)}</div>;}
+        <div style={{fontFamily:FONT_TV,fontWeight:FW.black,fontSize:pc?FS.display:FS.h,color:TINTE.testo,textTransform:"uppercase",textShadow:"0 3px 12px rgba(0,0,0,.7)"}}>{_cogn3838(pl.name||"")}</div></div></div>);}
+    if(regia.f==="mister"){const m=_misterDi(side);return <div data-regia3838="mister">{fascia(null,regia.si===0?"In panchina":"Sulla loro panchina",m?("All. "+String(m).replace(/^(Mister|CT)\s+/,"")):"Il mister",false)}</div>;}
     return null;};
-  const luci=(<div aria-hidden="true" style={{position:"absolute",inset:0,pointerEvents:"none",zIndex:2,background:"radial-gradient(ellipse 40% 60% at 8% -8%,rgba(255,250,225,.42),transparent 70%),radial-gradient(ellipse 40% 60% at 92% -8%,rgba(255,250,225,.42),transparent 70%),radial-gradient(ellipse 70% 40% at 50% 112%,rgba(0,0,0,.55),transparent 70%)",animation:"cpmLuce3801 2.4s ease-in-out infinite"}}/>);
-  const tastoSalta=regia&&(<button data-cpm="salta-regia3801" onClick={saltaRegia} style={{position:"absolute",top:8,right:8,zIndex:3100,minHeight:44,padding:"0 14px",borderRadius:999,border:"1px solid rgba(255,255,255,.35)",background:"rgba(5,8,16,.8)",color:TINTE.testo,fontWeight:FW.bold,fontSize:FS.body,cursor:"pointer"}}>Salta ›</button>);
+  const luci=(<div aria-hidden="true" style={{position:"absolute",inset:0,pointerEvents:"none",zIndex:2,background:"radial-gradient(ellipse 40% 60% at 8% -8%,rgba(255,250,225,.42),transparent 70%),radial-gradient(ellipse 40% 60% at 92% -8%,rgba(255,250,225,.42),transparent 70%),radial-gradient(ellipse 70% 40% at 50% 112%,rgba(0,0,0,.55),transparent 70%)",animation:"cpmLuce3838 2.4s ease-in-out infinite"}}/>);
+  const tastoSalta=regia&&(<button data-cpm="salta-regia3838" onClick={saltaRegia} style={{position:"absolute",top:8,right:8,zIndex:3100,minHeight:44,padding:"0 14px",borderRadius:999,border:"1px solid rgba(255,255,255,.35)",background:"rgba(5,8,16,.8)",color:TINTE.testo,fontWeight:FW.bold,fontSize:FS.body,cursor:"pointer"}}>Salta ›</button>);
   const formazioni=pc?campoPc()
     :(<div style={{display:"flex",flexDirection:"column",gap:SP.sm}}>
-      <div role="tablist" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:6}}>{schede.map((s,i)=>{const c=(s.team&&s.team.c)||"#334155";const on=vista===i;return(<button key={i} role="tab" aria-selected={on} onClick={()=>{saltaRegia();setVista(i);}} style={{minHeight:44,display:"flex",alignItems:"center",justifyContent:"center",gap:6,borderRadius:RAD.sm,border:"1px solid "+(on?c:"rgba(255,255,255,0.12)"),background:on?_rgba3801(c,0.55):"transparent",color:TINTE.testo,fontFamily:FONT_TV,fontWeight:FW.black,fontSize:FS.body,textTransform:"uppercase",cursor:"pointer",padding:"0 6px",minWidth:0}}><TeamBadge team={s.team} size={22}/><span style={{overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{i===0?"La tua squadra":"Avversari"}</span></button>);})}</div>
+      <div role="tablist" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:6}}>{schede.map((s,i)=>{const c=(s.team&&s.team.c)||"#334155";const on=vista===i;return(<button key={i} role="tab" aria-selected={on} onClick={()=>{saltaRegia();setVista(i);}} style={{minHeight:44,display:"flex",alignItems:"center",justifyContent:"center",gap:6,borderRadius:RAD.sm,border:"1px solid "+(on?c:"rgba(255,255,255,0.12)"),background:on?_rgba3838(c,0.55):"transparent",color:TINTE.testo,fontFamily:FONT_TV,fontWeight:FW.black,fontSize:FS.body,textTransform:"uppercase",cursor:"pointer",padding:"0 6px",minWidth:0}}><TeamBadge team={s.team} size={22}/><span style={{overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{i===0?"La tua squadra":"Avversari"}</span></button>);})}</div>
       <div key={vista}>{campoTel(schede[vista],vista===0?"giocatore":"avversario")}</div></div>);
-  return(<div data-cpm="formazioni23" data-bozza3801="b" data-sfida3801="1" style={{width:"100%",maxWidth:pc?1180:640,margin:"0 auto",display:"flex",flexDirection:"column",gap:SP.sm}}><style>{_CSS3801}</style>
-    {regia&&(<div data-cpm="regia3801" style={{position:"fixed",inset:0,zIndex:4000,background:"#03060c",overflow:"hidden",padding:pc?"14px 28px":"8px"}}>
-      <div style={{position:"relative",width:"100%",height:"100%",animation:"cpmCam3801 11s ease-out both",transformOrigin:"50% 40%"}}>{pc?campoPc(true):campoTel(schede[vista],vista===0?"giocatore":"avversario",true)}</div></div>)}
+  return(<div data-cpm="formazioni23" data-bozza3838="b" data-sfida3838="1" style={{width:"100%",maxWidth:pc?1180:640,margin:"0 auto",display:"flex",flexDirection:"column",gap:SP.sm}}><style>{_CSS3838}</style>
+    {regia&&(<div data-cpm="regia3838" style={{position:"fixed",inset:0,zIndex:4000,background:"#03060c",overflow:"hidden",padding:pc?"14px 28px":"8px"}}>
+      <div style={{position:"relative",width:"100%",height:"100%",animation:"cpmCam3838 11s ease-out both",transformOrigin:"50% 40%"}}>{pc?campoPc(true):campoTel(schede[vista],vista===0?"giocatore":"avversario",true)}</div></div>)}
     {scontro}{panca&&<Card data-cpm="panchina2797" role="status"><b style={{display:"block",fontSize:FS.bodyLg,color:TINTE.oro}}>Parti dalla panchina</b><span style={{fontSize:FS.body,color:TH.text,lineHeight:1.4}}>Il mister ha scelto gli undici qui sotto. Entrerai a partita iniziata.</span></Card>}{duello}{formazioni}{tasti}</div>);
 }
 
@@ -1374,12 +1374,12 @@ function FormationView({homeTeam,awayTeam,player,homeRoster,awayRoster,onContinu
      token, l'ingresso in campo e' il primario del kit. Rosso __CPM_NO_FORMAZ23. */
   if(!(typeof window!=='undefined'&&window.__CPM_NO_FORMAZ23)){
     const _lbl=contextLabel||(_isEuro?_ecFull122:(homeTeam?.lg||"Campionato"));
-    {const _bz=_bozza3801();if(_bz){const _sq=(rigLato257==="away"?awayTeam:homeTeam)||{};const _t=(player&&player.club&&_sq.id&&_sq.id!==player.club.id&&typeof _sq.c==="string"&&_sq.c[0]==="#")?_sq.c:null;
-      return <Scena3801 tipo={_bz} homeTeam={homeTeam} awayTeam={awayTeam} player={player} hRows={rosterRows(_homeNums)} aRows={rosterRows(_awayNums)} homeKit={homeKitCol} awayKit={awayKitCol} lbl={_lbl} round={euroRound} onContinue={onContinue} onSkip={onSkip} onBack={onBack} tinta={_t} panca={!!panca2797}/>;}}
+    {const _bz=_bozza3838();if(_bz){const _sq=(rigLato257==="away"?awayTeam:homeTeam)||{};const _t=(player&&player.club&&_sq.id&&_sq.id!==player.club.id&&typeof _sq.c==="string"&&_sq.c[0]==="#")?_sq.c:null;
+      return <Scena3838 tipo={_bz} homeTeam={homeTeam} awayTeam={awayTeam} player={player} hRows={rosterRows(_homeNums)} aRows={rosterRows(_awayNums)} homeKit={homeKitCol} awayKit={awayKitCol} lbl={_lbl} round={euroRound} onContinue={onContinue} onSkip={onSkip} onBack={onBack} tinta={_t} panca={!!panca2797}/>;}}
     /* [7.998.0 PO «schermata strasborda, info pressione inutile»] via il riquadro del pressing, campi piu' bassi
        (maglie 34 -> 28 px, righe e margini stretti), i due bottoni affiancati: tutto entra in uno schermo da
        telefono. Sonda formazioni24.mjs. Rosso __CPM_NO_FORMAZ24. */
-    const _c24=!(typeof window!=='undefined'&&window.__CPM_NO_FORMAZ24),_js24=(_c24?28:34)+((()=>{try{return !window.__CPM_NO_G3800&&typeof _F2794==='function'&&_F2794()&&window.innerWidth>=1100&&window.innerHeight>=600;}catch(_e){return false;}})()?18:0);/* [giro 3800] su PC maglie piu' grandi */
+    const _c24=!(typeof window!=='undefined'&&window.__CPM_NO_FORMAZ24),_js24=(_c24?28:34)+((()=>{try{return !window.__CPM_NO_G3837&&typeof _F2794==='function'&&_F2794()&&window.innerWidth>=1100&&window.innerHeight>=600;}catch(_e){return false;}})()?18:0);/* [giro 3837] su PC maglie piu' grandi */
     /* [giro 1121 · Antonio 21/12 «Pulsante ingresso in campo con colore sbagliato»] come il «Gioca la partita» del giro 1120: quando si gioca per una squadra che NON e' il club del giocatore (Nazionale), il tasto prende il colore di quella squadra. Rosso __CPM_NO_G1121 */
     const _sq1121=(rigLato257==="away"?awayTeam:homeTeam)||{};const _t1121=(!(typeof window!=='undefined'&&window.__CPM_NO_G1121)&&player&&player.club&&_sq1121.id&&_sq1121.id!==player.club.id&&typeof _sq1121.c==="string"&&_sq1121.c[0]==="#")?_sq1121.c:null;
     /* [7.999.126 PO-204 collaudo PO 03/10 22:49 «Prenditi più spazio verticale per il disegno delle formazioni»] La 7.999.24 aveva
@@ -1389,7 +1389,7 @@ function FormationView({homeTeam,awayTeam,player,homeRoster,awayRoster,onContinu
     const ref204=React.useRef(null);const [gap204,setGap204]=React.useState(0);
     React.useLayoutEffect(()=>{if(typeof window==='undefined'||window.__CPM_NO_FORMAZ204)return;
       const mis=()=>{try{const el=ref204.current;if(!el)return;const r=el.getBoundingClientRect();
-        const righe=Math.max(1,_pc3800?Math.max(rosterRows(_homeNums).length,rosterRows(_awayNums).length):rosterRows(_homeNums).length+rosterRows(_awayNums).length);/* [giro 3800] su PC le due formazioni stanno affiancate */
+        const righe=Math.max(1,_pc3837?Math.max(rosterRows(_homeNums).length,rosterRows(_awayNums).length):rosterRows(_homeNums).length+rosterRows(_awayNums).length);/* [giro 3837] su PC le due formazioni stanno affiancate */
         const libero=window.innerHeight-r.bottom-12;setGap204(g=>{const n=clamp(Math.floor((libero+g*righe)/righe),0,36);return n===g?g:n;});}catch(_e){}};
       mis();window.addEventListener('resize',mis);return()=>window.removeEventListener('resize',mis);},[]);
     /* [giro 112b PO-314] UNA LINEA E' UNA RIGA. A 84 px d'etichetta su un telefono da 360 una riga da 4 maglie andava gia' a capo
@@ -1397,7 +1397,7 @@ function FormationView({homeTeam,awayTeam,player,homeRoster,awayRoster,onContinu
        da 5 (difesa a 5, centrocampo a 5) peggio ancora. L'etichetta si stringe quanto serve perche' n maglie + gli spazi entrino
        nella larghezza del campetto (il riquadro dell'eroe compreso), mai sotto 58 px: il cognome va coi puntini, la linea resta una.
        Dove c'e' spazio resta 84 px. Rosso __CPM_NO_G112 (84 fissi). */
-    const _lw112=(n)=>{if(typeof window!=='undefined'&&window.__CPM_NO_G112)return 84;try{const w0=(ref204.current&&ref204.current.getBoundingClientRect().width)||(window.innerWidth-32);const w=_pc3800?(w0-96)/2:w0;return clamp(Math.floor((w-14-3*(n-1))/n),58,84);}catch(_e){return 64;}};
+    const _lw112=(n)=>{if(typeof window!=='undefined'&&window.__CPM_NO_G112)return 84;try{const w0=(ref204.current&&ref204.current.getBoundingClientRect().width)||(window.innerWidth-32);const w=_pc3837?(w0-96)/2:w0;return clamp(Math.floor((w-14-3*(n-1))/n),58,84);}catch(_e){return 64;}};
     /* [giro 262 PO-513 — rosso window.__CPM_NO_G262] decisione PO 17/11: «Il rigorista nelle formazioni prima dell'ingresso in campo non deve
        essere specificato, al piu' il capitano». La «R» resta nella Rosa (src/18) e il motore continua a far calciare il designato (rig257 del live). */
     const _R257=(rr,pl)=>!!(typeof window!=='undefined'&&window.__CPM_NO_G262)&&!!rig257&&!!pl&&pl.name===rig257&&rr===(rigLato257==="away"?_awayNums:_homeNums);/* [giro 257] la «R» sul rigorista, solo nella squadra dell'eroe */
@@ -1406,34 +1406,34 @@ function FormationView({homeTeam,awayTeam,player,homeRoster,awayRoster,onContinu
        dei compagni (disegno e secondo colore) e lo distingue solo il nome in giallo; la testata mette il titolo al centro
        (Indietro a sinistra, giornata sotto il titolo). Guardiano npm run formazioni-339. */
     const _g339=!(typeof window!=='undefined'&&window.__CPM_NO_G339);
-    /* [giro 3800 · Antonio 29/12 «rendi spettacolare questa schermata»] LE FORMAZIONI COME UNA DIRETTA: prato vero (tagli d'erba larghi,
+    /* [giro 3837 · Antonio 29/12 «rendi spettacolare questa schermata»] LE FORMAZIONI COME UNA DIRETTA: prato vero (tagli d'erba larghi,
        luce dei riflettori dall'alto nel colore del club, bordi in ombra, linee del campo: meta' campo e cerchio in alto, area e porta in
        basso dove sta il portiere), maglie con l'ombra sul prato, l'eroe sotto un faro dorato (niente riquadro: PO-614), i titolari entrano
        in sequenza dal portiere alle punte (sotto 0,9 s, i tasti sono subito attivi, niente animazione con «riduci movimento»).
        Su PC (filo, da 1100x600 come la partita del giro 3048) le due formazioni stanno una di fronte all'altra con il VS al centro.
-       Solo disegno: niente cambia in rose, numeri, moduli o tasti. Rosso __CPM_NO_G3800 = schermata della 814. Guardiano formazioni-3800. */
-    const _g3800=!(typeof window!=='undefined'&&window.__CPM_NO_G3800);
-    const _pc3800=_g3800&&(()=>{try{return typeof _F2794==='function'&&_F2794()&&window.innerWidth>=1100&&window.innerHeight>=600;}catch(_e){return false;}})();
-    const _mov3800=_g3800&&!(()=>{try{return window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(_e){return false;}})();
+       Solo disegno: niente cambia in rose, numeri, moduli o tasti. Rosso __CPM_NO_G3837 = schermata della 814. Guardiano formazioni-3837. */
+    const _g3837=!(typeof window!=='undefined'&&window.__CPM_NO_G3837);
+    const _pc3837=_g3837&&(()=>{try{return typeof _F2794==='function'&&_F2794()&&window.innerWidth>=1100&&window.innerHeight>=600;}catch(_e){return false;}})();
+    const _mov3837=_g3837&&!(()=>{try{return window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(_e){return false;}})();
     /* i Pannelli si rimontano a ogni nuovo disegno della schermata (tattica avversaria in arrivo, misura gap204): il ritardo e' contato
        dal PRIMO disegno (ritardo negativo = l'animazione riprende dove era), e dopo 1,2 s nessuna maglia rientra piu' */
-    const t3800=React.useRef(0);if(!t3800.current)t3800.current=Date.now();const _da3800=Date.now()-t3800.current;
-    const _in3800=(el,k,ri,nr,pi,lato)=>{if(!(_mov3800&&_da3800<1200))return el;const d=(lato*110+(nr-1-ri)*70+pi*25-_da3800)+"ms";
+    const t3837=React.useRef(0);if(!t3837.current)t3837.current=Date.now();const _da3837=Date.now()-t3837.current;
+    const _in3837=(el,k,ri,nr,pi,lato)=>{if(!(_mov3837&&_da3837<1200))return el;const d=(lato*110+(nr-1-ri)*70+pi*25-_da3837)+"ms";
       /* l'eroe non prende un involucro in piu': il suo riquadro eroe339 resta figlio diretto della linea (lo legge formazioni-339) */
-      if(el&&el.props&&el.props["data-cpm"]==="eroe339")return React.cloneElement(el,{className:((el.props.className||"")+" cpm-in3800").trim(),style:{...(el.props.style||{}),animationDelay:d}});
-      return(<div key={k} className="cpm-in3800" style={{animationDelay:d}}>{el}</div>);};
-    const _linea3800="2px solid rgba(255,255,255,0.20)";
-    const _campo3800=(c)=>(<div aria-hidden="true" style={{position:"absolute",inset:0,pointerEvents:"none",zIndex:0}}>
+      if(el&&el.props&&el.props["data-cpm"]==="eroe339")return React.cloneElement(el,{className:((el.props.className||"")+" cpm-in3837").trim(),style:{...(el.props.style||{}),animationDelay:d}});
+      return(<div key={k} className="cpm-in3837" style={{animationDelay:d}}>{el}</div>);};
+    const _linea3837="2px solid rgba(255,255,255,0.20)";
+    const _campo3837=(c)=>(<div aria-hidden="true" style={{position:"absolute",inset:0,pointerEvents:"none",zIndex:0}}>
       <div style={{position:"absolute",inset:0,background:"radial-gradient(120% 70% at 50% -8%,"+_rgba(c||"#ffffff",0.30)+" 0%,rgba(255,255,255,0.06) 38%,transparent 62%)"}}/>
-      <div style={{position:"absolute",left:"50%",top:-1,width:"clamp(70px,26%,150px)",aspectRatio:"2 / 1",transform:"translateX(-50%)",border:_linea3800,borderTop:"none",borderRadius:"0 0 999px 999px"}}/>
+      <div style={{position:"absolute",left:"50%",top:-1,width:"clamp(70px,26%,150px)",aspectRatio:"2 / 1",transform:"translateX(-50%)",border:_linea3837,borderTop:"none",borderRadius:"0 0 999px 999px"}}/>
       <div style={{position:"absolute",left:"50%",top:-3,width:6,height:6,marginLeft:-3,borderRadius:"50%",background:"rgba(255,255,255,0.35)"}}/>
-      <div style={{position:"absolute",left:"20%",right:"20%",bottom:-1,height:"min(30%,96px)",border:_linea3800,borderBottom:"none"}}/>
-      <div style={{position:"absolute",left:"36%",right:"36%",bottom:-1,height:"min(11%,34px)",border:_linea3800,borderBottom:"none"}}/>
-      <div style={{position:"absolute",left:"50%",bottom:"calc(min(30%,96px) - 1px)",width:"clamp(40px,12%,70px)",aspectRatio:"2 / 1",transform:"translate(-50%,0) scaleY(-1)",border:_linea3800,borderTop:"none",borderRadius:"0 0 999px 999px",clipPath:"inset(0 0 0 0)"}}/>
+      <div style={{position:"absolute",left:"20%",right:"20%",bottom:-1,height:"min(30%,96px)",border:_linea3837,borderBottom:"none"}}/>
+      <div style={{position:"absolute",left:"36%",right:"36%",bottom:-1,height:"min(11%,34px)",border:_linea3837,borderBottom:"none"}}/>
+      <div style={{position:"absolute",left:"50%",bottom:"calc(min(30%,96px) - 1px)",width:"clamp(40px,12%,70px)",aspectRatio:"2 / 1",transform:"translate(-50%,0) scaleY(-1)",border:_linea3837,borderTop:"none",borderRadius:"0 0 999px 999px",clipPath:"inset(0 0 0 0)"}}/>
       <div style={{position:"absolute",left:"44%",right:"44%",bottom:-1,height:4,background:"rgba(255,255,255,0.45)",borderRadius:2}}/>
       <div style={{position:"absolute",inset:0,boxShadow:"inset 0 0 40px rgba(0,0,0,0.45)",background:"linear-gradient(180deg,transparent 70%,rgba(0,0,0,0.18))"}}/>
     </div>);
-    const Pannello=({team,rr,kit,lato=0})=>(<Card style={{padding:0,overflow:"hidden",..._pc3800?{display:"flex",flexDirection:"column",height:"100%"}:{}}}>
+    const Pannello=({team,rr,kit,lato=0})=>(<Card style={{padding:0,overflow:"hidden",..._pc3837?{display:"flex",flexDirection:"column",height:"100%"}:{}}}>
       {/* [giro 2010 / PO-2237 «la grafica della partita come una vera diretta»] LA TESTATA DI OGNI FORMAZIONE COME IN TV: fascia nel colore del club
           (secondo colore sul bordo, giro 1985), stemma al posto del pallino, nome in maiuscolo; il pallino della maglia resta accanto al modulo.
           Stessa altezza di prima (stemma 20 px dentro la riga). Rosso __CPM_NO_G2010 = testata di prima. */}
@@ -1447,12 +1447,12 @@ function FormationView({homeTeam,awayTeam,player,homeRoster,awayRoster,onContinu
         <span title="Maglia" style={{width:10,height:10,borderRadius:"50%",background:kit,flexShrink:0,boxShadow:"0 0 0 1.5px "+_k}}/>
         <span className="cpm-num" style={{fontSize:FS.caption,fontWeight:FW.bold,color:TINTE.testo,background:"rgba(9,12,20,0.72)",borderRadius:RAD.pill,padding:"2px 8px"}}>{_fmtOf(rr)}</span>
       </div>);})()}
-      <div data-cpm={_g3800?"campo3800":undefined} style={_g3800?{position:"relative",overflow:"hidden",background:"repeating-linear-gradient(0deg,#2a6a2e 0 34px,#317a36 34px 68px)",padding:_c24?"6px 2px 7px":"8px 2px 10px",..._pc3800?{flex:1,minHeight:"clamp(380px,calc(100vh - 360px),780px)",display:"flex",flexDirection:"column",justifyContent:"space-evenly"}:{}}:{background:"repeating-linear-gradient(0deg,#2c6a2f 0 22px,#2f7334 22px 44px)",padding:_c24?"4px 2px 5px":"8px 2px 10px"}}>
-        {_g3800&&_campo3800(team&&(team.c||team.col))}
+      <div data-cpm={_g3837?"campo3837":undefined} style={_g3837?{position:"relative",overflow:"hidden",background:"repeating-linear-gradient(0deg,#2a6a2e 0 34px,#317a36 34px 68px)",padding:_c24?"6px 2px 7px":"8px 2px 10px",..._pc3837?{flex:1,minHeight:"clamp(380px,calc(100vh - 360px),780px)",display:"flex",flexDirection:"column",justifyContent:"space-evenly"}:{}}:{background:"repeating-linear-gradient(0deg,#2c6a2f 0 22px,#2f7334 22px 44px)",padding:_c24?"4px 2px 5px":"8px 2px 10px"}}>
+        {_g3837&&_campo3837(team&&(team.c||team.col))}
         {rosterRows(rr).map((row,ri,_rows)=>(
-          <div key={ri} style={{display:"flex",justifyContent:"center",gap:3,flexWrap:"wrap",marginBottom:_c24?0:2,padding:gap204?`${Math.floor(gap204/2)}px 0 ${Math.ceil(gap204/2)}px`:0,...(_g3800?{position:"relative",zIndex:1}:{})}}>
-            {row.map((pl,pi)=>_in3800((()=>{const isP=!!player&&pl.name===player.name;const _r=_R257(rr,pl);return isP?(
-              _g339?(<div key={pi} data-cpm="eroe339" className={_g3800?"cpm-eroe3800":undefined} style={{position:"relative"}}>{_g3800&&<span aria-hidden="true" className="cpm-faro3800"/>}<JerseyIcon color={kit} number={pl.num} name={pl.name} isPlayer={true} divisa339={true} size={_js24} labelW={_lw112(row.length)} pattern={kitPatternFor(team)} color2={team&&team.c2}/>{_r&&<SegnoR257 abs/>}</div>):
+          <div key={ri} style={{display:"flex",justifyContent:"center",gap:3,flexWrap:"wrap",marginBottom:_c24?0:2,padding:gap204?`${Math.floor(gap204/2)}px 0 ${Math.ceil(gap204/2)}px`:0,...(_g3837?{position:"relative",zIndex:1}:{})}}>
+            {row.map((pl,pi)=>_in3837((()=>{const isP=!!player&&pl.name===player.name;const _r=_R257(rr,pl);return isP?(
+              _g339?(<div key={pi} data-cpm="eroe339" className={_g3837?"cpm-eroe3837":undefined} style={{position:"relative"}}>{_g3837&&<span aria-hidden="true" className="cpm-faro3837"/>}<JerseyIcon color={kit} number={pl.num} name={pl.name} isPlayer={true} divisa339={true} size={_js24} labelW={_lw112(row.length)} pattern={kitPatternFor(team)} color2={team&&team.c2}/>{_r&&<SegnoR257 abs/>}</div>):
               <div key={pi} data-cpm="eroe339" style={{boxShadow:"0 0 0 2px #ffffff",borderRadius:RAD.sm,padding:1,position:"relative"}}><JerseyIcon color={kit} number={pl.num} name={pl.name} isPlayer={true} size={_js24} labelW={_lw112(row.length)}/>{_r&&<SegnoR257 abs/>}</div>
             ):_r?(<div key={pi} style={{position:"relative"}}><JerseyIcon color={kit} number={pl.num} name={pl.name} isPlayer={false} size={_js24} labelW={_lw112(row.length)} pattern={kitPatternFor(team)} color2={team&&team.c2}/><SegnoR257 abs/></div>)
             :(<JerseyIcon key={pi} color={kit} number={pl.num} name={pl.name} isPlayer={false} size={_js24} labelW={_lw112(row.length)} pattern={kitPatternFor(team)} color2={team&&team.c2}/>);})(),pi,ri,_rows.length,pi,lato))}
@@ -1461,8 +1461,8 @@ function FormationView({homeTeam,awayTeam,player,homeRoster,awayRoster,onContinu
     </Card>);
     const pr=oppTactic?clamp(oppTactic.pressure||0,0,100):0,prC=pr>66?TH.danger:pr>40?TH.warning:TH.success;
     return(
-    <div data-cpm="formazioni23" ref={ref204} data-gap204={gap204} data-pc3800={_pc3800?"1":undefined} style={{width:"100%",maxWidth:_pc3800?1180:640,margin:"0 auto",display:"flex",flexDirection:"column",gap:_c24?SP.sm:SP.md}}>
-      {_g3800&&<style>{"@keyframes cpmIn3800{from{opacity:0;transform:translateY(14px) scale(.82)}to{opacity:1;transform:none}}.cpm-in3800{animation:cpmIn3800 .34s cubic-bezier(.2,.9,.3,1.25) backwards}.cpm-in3800 svg,[data-cpm=campo3800] svg{filter:drop-shadow(0 3px 2px rgba(0,0,0,.45))}.cpm-faro3800{position:absolute;left:50%;top:50%;width:150%;aspect-ratio:1;transform:translate(-50%,-55%);border-radius:50%;background:radial-gradient(circle,rgba(253,214,99,.70) 0%,rgba(253,214,99,.24) 40%,transparent 68%);pointer-events:none;z-index:-1;animation:cpmFaro3800 2.4s ease-in-out infinite}.cpm-eroe3800{isolation:isolate}@keyframes cpmFaro3800{0%,100%{opacity:.75}50%{opacity:1}}@media (prefers-reduced-motion:reduce){.cpm-faro3800{animation:none}}"}</style>}
+    <div data-cpm="formazioni23" ref={ref204} data-gap204={gap204} data-pc3837={_pc3837?"1":undefined} style={{width:"100%",maxWidth:_pc3837?1180:640,margin:"0 auto",display:"flex",flexDirection:"column",gap:_c24?SP.sm:SP.md}}>
+      {_g3837&&<style>{"@keyframes cpmIn3837{from{opacity:0;transform:translateY(14px) scale(.82)}to{opacity:1;transform:none}}.cpm-in3837{animation:cpmIn3837 .34s cubic-bezier(.2,.9,.3,1.25) backwards}.cpm-in3837 svg,[data-cpm=campo3837] svg{filter:drop-shadow(0 3px 2px rgba(0,0,0,.45))}.cpm-faro3837{position:absolute;left:50%;top:50%;width:150%;aspect-ratio:1;transform:translate(-50%,-55%);border-radius:50%;background:radial-gradient(circle,rgba(253,214,99,.70) 0%,rgba(253,214,99,.24) 40%,transparent 68%);pointer-events:none;z-index:-1;animation:cpmFaro3837 2.4s ease-in-out infinite}.cpm-eroe3837{isolation:isolate}@keyframes cpmFaro3837{0%,100%{opacity:.75}50%{opacity:1}}@media (prefers-reduced-motion:reduce){.cpm-faro3837{animation:none}}"}</style>}
       <Card style={{padding:`${SP.md}px ${SP.lg}px`}}>
         {/* le due colonne laterali hanno la stessa larghezza minima (a destra un gemello invisibile del tasto): il titolo resta al
             centro della testata e, se non ci sta, va a capo invece di passare sotto «Indietro» (etichette lunghe delle coppe a 360 px) */}
@@ -1491,7 +1491,7 @@ function FormationView({homeTeam,awayTeam,player,homeRoster,awayRoster,onContinu
       {/* [23/09 POC — collaudo PO «i cognomi vengono tagliati? hai molto spazio, sfruttalo!»] le due formazioni una sotto
           l'altra a tutta larghezza: ogni maglia ha ~85 px di etichetta invece di 38, i cognomi entrano interi */}
       {typeof _F2794==='function'&&_F2794()&&panca2797&&<Card data-cpm="panchina2797" role="status"><b style={{display:"block",fontSize:FS.bodyLg,color:TINTE.oro}}>Parti dalla panchina</b><span style={{fontSize:FS.body,color:TH.text,lineHeight:1.4}}>Il mister ha scelto gli undici qui sotto. Entrerai a partita iniziata.</span></Card>}
-      {_pc3800?(<div data-cpm="affiancate3800" style={{display:"grid",gridTemplateColumns:"1fr auto 1fr",alignItems:"stretch",gap:SP.md}}>
+      {_pc3837?(<div data-cpm="affiancate3837" style={{display:"grid",gridTemplateColumns:"1fr auto 1fr",alignItems:"stretch",gap:SP.md}}>
         <Pannello team={homeTeam} rr={_homeNums} kit={homeKitCol} lato={0}/>
         <div aria-hidden="true" style={{display:"flex",alignItems:"center",justifyContent:"center",width:56}}><span style={{width:56,height:56,borderRadius:"50%",display:"flex",alignItems:"center",justifyContent:"center",fontFamily:FONT_TV,fontWeight:FW.black,fontSize:FS.bodyLg,color:TINTE.testo,background:"linear-gradient(135deg,"+((homeTeam&&homeTeam.c)||"#334155")+" 0 50%,"+((awayTeam&&awayTeam.c)||"#334155")+" 50% 100%)",boxShadow:"0 0 0 3px rgba(9,12,20,0.9),0 6px 18px rgba(0,0,0,0.5)",textShadow:"0 1px 3px rgba(0,0,0,0.8)"}}>VS</span></div>
         <Pannello team={awayTeam} rr={_awayNums} kit={awayKitCol} lato={1}/>

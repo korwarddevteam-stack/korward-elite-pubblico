@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
 const SAVE = JSON.parse(fs.readFileSync(new URL('./fixtures/' + (process.env.SAVEF || 'save-1540-partita-chiave.json'), import.meta.url)));
-const W = +(process.env.W || 360), H = +(process.env.H || 780), OUT = process.env.OUT || 'out/formaz-3800.png', FL = process.env.FL || '';
+const W = +(process.env.W || 360), H = +(process.env.H || 780), OUT = process.env.OUT || 'out/formaz-3837.png', FL = process.env.FL || '';
 const MOB = W < 900;
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser();
 try {
