@@ -2359,7 +2359,7 @@ function buildFolla129(scene,planes,o){
        fino all'orizzonte e il quadro ne disegnava 3 da 350-540 tifosi (120 mila triangoli). Con o.binZ la folla si divide a tratti di via per
        lato (x<0 / x>=0): three scarta i tratti fuori dal quadro. Senza o.binZ: i 24 spicchi d'angolo di prima. */
     const _bz=o.binZ>0?+o.binZ:0;let _z0=0,_nz=0;if(_bz){let a=1e9,b=-1e9;for(let k=0;k<n;k++){const z=L[k].z;if(z<a)a=z;if(z>b)b=z;}_z0=a;_nz=Math.max(1,Math.ceil((b-a+1e-6)/_bz));}
-    const NB=_bz?2*_nz:24,bins=[];for(let b=0;b<NB+(o.prato3773?2:0);b++)bins.push([]);/* [giro 3773] chi sta alle transenne ha i suoi due gruppi: negli spicchi degli spalti li allargava fino al centro del campo e nessuno spicchio usciva piu' dal quadro */
+    const NB=_bz?2*_nz:o.spicchi3925>0?o.spicchi3925|0:24/* [giro 3925] nella presentazione spicchi piu' stretti: di piu' escono dal quadro o stanno dietro la parete */,bins=[];for(let b=0;b<NB+(o.prato3773?2:0);b++)bins.push([]);/* [giro 3773] chi sta alle transenne ha i suoi due gruppi: negli spicchi degli spalti li allargava fino al centro del campo e nessuno spicchio usciva piu' dal quadro */
     for(let k=0;k<n;k++){const e=L[k];if(e.p73){bins[NB+e.p73-1].push(k);continue;}if(_bz){bins[(e.x<0?0:_nz)+Math.min(_nz-1,Math.max(0,((e.z-_z0)/_bz)|0))].push(k);continue;}const a=Math.atan2(e.z,e.x)/(Math.PI*2)+0.5;bins[Math.min(NB-1,Math.max(0,(a*NB)|0))].push(k);}
     pezzi2538.length=0;const G=new THREE.Group();G.name="folla499";G.userData.forma499="3d";
     const sub=(arr,st,ids,T)=>{const o2=new T(ids.length*st);for(let i=0;i<ids.length;i++)for(let c=0;c<st;c++)o2[i*st+c]=arr[ids[i]*st+c];return o2;};
@@ -4586,7 +4586,7 @@ function* buildStadiumG3588(scene,homeHex,awayHex,stadCfg={prestige:65,style:0})
     let nM=0,tri=0,nT=0;scene.traverse(o=>{if(o.isMesh&&o.geometry){nM++;if(o.userData&&o.userData.t1048)nT++;const g=o.geometry,c=((g.index?g.index.count:(g.attributes.position?g.attributes.position.count:0))/3);tri+=o.isInstancedMesh?c*o.count:c;}});
     const w=(window.__CPM_STADI246=window.__CPM_STADI246||{});w.kind=K46;w.tpl=(T&&T.template)||null;w.cap=_capB;w.crown=_crown46;w.meshes=nM;w.tun1086=nT;w.tri=Math.round(tri);w.light=lightColor;}}catch(_e){}
   yield;/*3588*/let _folla129=null;
-  yield;/*3588*/if(_F129&&_f129Planes.length){try{_folla129=buildFolla129(scene,_f129Planes,{prato3773:(typeof stadCfg==='object'&&stadCfg&&stadCfg.prato3773)||null,lontani2559:(typeof stadCfg==='object'&&stadCfg&&stadCfg.lontani2559)||0,raccolta2560:(typeof stadCfg==='object'&&stadCfg&&stadCfg.raccolta2560)||0,escludi860:(typeof stadCfg==='object'&&stadCfg.padre860&&_vip860)?_vip860:null,/* [giro 860] i posti davanti al padre restano liberi */dens:_F129.dens,forma:_F129.forma,isMobile:isMob,meteo:crowd.meteo23||"",capacity:_capB||null,tifi2704:_tifi2704,fill:crowd.fill,awayFill:crowd.awayFill,tamburi:quanti2675(crowd),sciarpate:11/* [giro 1731] gruppi per curva a piena intensita' */});}
+  yield;/*3588*/if(_F129&&_f129Planes.length){try{_folla129=buildFolla129(scene,_f129Planes,{prato3773:(typeof stadCfg==='object'&&stadCfg&&stadCfg.prato3773)||null,spicchi3925:(typeof stadCfg==='object'&&stadCfg&&stadCfg.spicchi3925)||0,lontani2559:(typeof stadCfg==='object'&&stadCfg&&stadCfg.lontani2559)||0,raccolta2560:(typeof stadCfg==='object'&&stadCfg&&stadCfg.raccolta2560)||0,escludi860:(typeof stadCfg==='object'&&stadCfg.padre860&&_vip860)?_vip860:null,/* [giro 860] i posti davanti al padre restano liberi */dens:_F129.dens,forma:_F129.forma,isMobile:isMob,meteo:crowd.meteo23||"",capacity:_capB||null,tifi2704:_tifi2704,fill:crowd.fill,awayFill:crowd.awayFill,tamburi:quanti2675(crowd),sciarpate:11/* [giro 1731] gruppi per curva a piena intensita' */});}
     catch(e){try{if(typeof window!=='undefined')window.__CPM_FOLLA129_ERR=String(e&&e.message||e);}catch(_e){}}}
   return {sud458:(_sudStand&&_sudStand.g)||null,/* [giro 458] la Curva Sud costruita: il maxischermo si misura sulla sua sagoma vera */stands127:[_ovStand.g,_esStand.g,_sudStand.g,_nordStand.g].filter(Boolean),folla129:_folla129,homeMats,awayMats,goalNet:awayGoalNet,reti1701:_reti1701,crowdAnims,frontRows,idleMs,burstMs,curve:_curveGeo,endH,lvl:_lvl437,kind:K46,tunnel:_tun46info,vip860:_vip860};// materiali per il goal pulse · redraw animati · prime file 3D (LOD1) · geometria curve per il tifo · [7.455.0] +endH/lvl: l'altezza REALE della tribuna di fondo e il livello architettonico, perche' il maxischermo si appoggi a cio' che c'e' davvero dietro invece che a una quota fissa
 }
@@ -4902,6 +4902,16 @@ function _idleCalmo1029(g,reg){if(typeof window!=='undefined'&&window.__CPM_NO_G
 function _gz1552(url){try{if(typeof window==='undefined'||window.__CPM_NO_G1552||typeof DecompressionStream!=='function'||typeof fetch!=='function')return null;
   const L=window.__CPM_GZ1552;if(!L||!L.length)return null;const n=u=>String(u).replace(/^\.\//,'');if(!_gz1552.s)_gz1552.s=new Set(L.map(n));
   return _gz1552.s.has(n(url))?url+'.gz':null;}catch(_e){return null;}}
+/* [giro 3860 · PO-4087, Antonio 29/12 «ora spingi sul gioco!»] I MODELLI SI LEGGONO A TRATTI. Il corpo con la maglia porta 33 animazioni e 7.425 canali: il lettore li costruiva tutti in un compito solo e, un secondo dopo
+   che «Continua» era apparso, la schermata restava ferma 0,34-0,40 s (sito, CPU x4). Ora le animazioni si costruiscono una dopo l'altra e ogni 12 ms il lettore lascia passare tocchi e disegno. Stesse animazioni,
+   stesso ordine, stessi numeri. Rosso __CPM_NO_G3860, guardiano modelli-3860. */
+let _MC3860=null;const _FILA3860=[];
+function _respiro3860(){return new Promise(r=>{try{if(!_MC3860&&typeof MessageChannel!=='undefined'){_MC3860=new MessageChannel();_MC3860.port1.onmessage=()=>{const f=_FILA3860.shift();if(f)f();};}if(_MC3860){_FILA3860.push(r);_MC3860.port2.postMessage(0);return;}}catch(_e){}setTimeout(r,0);});}
+function _tratti3860(ld){try{if(typeof window!=='undefined'&&window.__CPM_NO_G3860)return ld;ld.register(pr=>{const tutte=pr.getDependencies.bind(pr);let gia=null;
+  pr.getDependencies=tipo=>{const D=tipo==='animation'&&pr.json.animations;if(!D||D.length<4)return tutte(tipo);if(gia)return gia;
+    for(const d of D)for(const c of d.channels){const n=c.target.node!==undefined?c.target.node:c.target.id;if(n!==undefined)pr.getDependency('node',n);}/* i nodi si chiedono subito e nell'ordine di prima: da quello dipende l'ordine dei figli nell'albero */
+    return gia=(async()=>{const o=[];await _respiro3860();let t=performance.now();for(let i=0;i<D.length;i++){o.push(await pr.getDependency('animation',i));if(performance.now()-t>12){await _respiro3860();t=performance.now();}}return o;})();};
+  return {name:'tratti3860'};});}catch(_e){}return ld;}
 /* [giro 3869 · PO-4096, Antonio 29/12 «deve essere veloce, stabile e di qualità il gioco»] UN FILE SENZA RISPOSTA NON FERMA LA PARTITA. Riprodotto col robot: se alla prima apertura la rete lascia a meta'
    qualche modello (la richiesta parte e non risponde piu', ne' dati ne' errore: capita passando da una rete all'altra), la promessa resta in cache in attesa per sempre e il 3D non si apre piu',
    fermo su «Si va in campo» all'80%. Chi perdeva il file con un errore invece lo richiedeva gia' (7.8.1). Ora chi tace per MUTO3869 secondi si abbandona e si richiede, fino a due volte. Una rete solo
@@ -4917,7 +4927,7 @@ function _byte3869(url,onProg){let prova=0;const una=()=>new Promise((ok,ko)=>{c
       const giro=()=>rd.read().then(({done,value})=>{if(done)return new Blob(P);passo();P.push(value);n+=value.length;try{if(onProg)onProg({loaded:n,total:Math.max(tot,n)});}catch(_e){}return giro();});return giro();})
     .then(b=>{clearInterval(iv);ok(b);},e=>{clearInterval(iv);ko(e);});});
   const giro=()=>una().catch(e=>{if(!e||!e.muto||prova>=2)throw e;prova++;try{const W=window.__CPM_W3869||(window.__CPM_W3869={riprese:0,file:[]});W.riprese++;if(W.file.length<20)W.file.push(String(url).split('/').pop());}catch(_e){}return giro();});return giro();}
-function _carica1552(url,onLoad,onProg,onErr){const ld=new THREE.GLTFLoader();const gz=_gz1552(url),g38=_g3869();
+function _carica1552(url,onLoad,onProg,onErr){const ld=_tratti3860(new THREE.GLTFLoader());const gz=_gz1552(url),g38=_g3869();
   const intero=()=>{if(!g38){ld.load(url,onLoad,onProg,onErr);return;}_byte3869(url,onProg).then(b=>b.arrayBuffer()).then(ab=>{try{ld.parse(ab,THREE.LoaderUtils.extractUrlBase(url),onLoad,onErr);}catch(e){onErr(e);}},onErr);};
   if(!gz){intero();return;}
   (g38?_byte3869(gz,onProg):fetch(gz).then(r=>{if(!r.ok||!r.body)throw new Error('gz '+r.status);const tot=+r.headers.get('content-length')||0,rd=r.body.getReader(),P=[];let n=0;

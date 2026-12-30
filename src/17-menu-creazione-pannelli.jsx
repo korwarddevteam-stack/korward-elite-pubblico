@@ -347,6 +347,9 @@ function sospesa3667(p){try{if(window.__CPM_NO_G3667||_via3667||!p)return;const 
   if(L.length){const t0=performance.now();clearInterval(_poi3667);_poi3667=setInterval(()=>{const W=(window.__CPM_W3441||{})[k];if(performance.now()-t0>60000||_PR3441.has(L[0][0])){clearInterval(_poi3667);return;}if(W&&W.pronta&&posto3559(L[0][0])&&!_davanti3526()&&!(_VELATI1029>0)){clearInterval(_poi3667);monta();}},400);}}catch(_e){}}
 function lascia3667(){_via3667=true;try{delete window.__CPM_SC201R;}catch(_e){}const via=()=>{const M=_mie3667;_mie3667=[];clearInterval(_poi3667);for(const [k,P] of M)if(_PR3441.get(k)===P&&!P.preso)buttaScena3441(k);};
   setTimeout(()=>{if(!window.__CPM_SC201R)via();},8000);setTimeout(via,90000);/* carriera con le domande riaperte: la seconda aspetta la risposta alla prima */}
+/* [giro 3861 · PO-4088] LA DATA DEL SALVATAGGIO SENZA IL DIZIONARIO DELLE LINGUE. La prima toLocaleDateString della sessione carica i dati di tutte le lingue: 70 ms (sito, CPU x4) dentro il primo
+   disegno della schermata d'avvio, prima che «Continua» compaia. Qui la stessa scritta «30/12/26, 06:51» composta a mano. Rosso __CPM_NO_G3861, guardiano data-3861. */
+function data3861(ts){const d=new Date(ts);if(isNaN(d))return d.toLocaleDateString("it-IT");const z=n=>String(n).padStart(2,"0");return z(d.getDate())+"/"+z(d.getMonth()+1)+"/"+z(d.getFullYear()%100)+", "+z(d.getHours())+":"+z(d.getMinutes());}
 let _fatto3473=false;
 function scaldaContinua3473(slots){try{if(_fatto3473||window.__CPM_NO_G3473)return;const v=(slots||[]).filter(s=>s&&!s.corrupted&&!s.error&&!s.retired).sort((a,b)=>(b.savedAt||0)-(a.savedAt||0))[0];if(!v)return;
   let vivo=true;const W=window.__CPM_W3473={audio:0,migra:0},idle=f=>{const g=()=>{if(vivo)f();};if(typeof requestIdleCallback==='function')requestIdleCallback(g,{timeout:1500});else setTimeout(g,60);};
@@ -375,7 +378,7 @@ function HomeScreen({onNew,onLoad,onDelete,onImport,slots}){
     const t=setTimeout(misura,350);const t2=setTimeout(misura,1500);return()=>{vivo=false;clearTimeout(t);clearTimeout(t2);};},[stretto1535,slots]);
   React.useEffect(()=>{const f=()=>setStretto1535(false);window.addEventListener("resize",f);return()=>window.removeEventListener("resize",f);},[]);
   const _s1535=stretto1535&&!window.__CPM_NO_G1535;
-  const fmtDate=ts=>ts?new Date(ts).toLocaleDateString("it-IT",{day:"2-digit",month:"2-digit",year:"2-digit",hour:"2-digit",minute:"2-digit"}):"–";
+  const fmtDate=ts=>ts?(!(typeof window!=="undefined"&&window.__CPM_NO_G3861)?data3861(ts):new Date(ts).toLocaleDateString("it-IT",{day:"2-digit",month:"2-digit",year:"2-digit",hour:"2-digit",minute:"2-digit"})):"–";
   useEffect(()=>{
     const onKey=e=>{
       if(_scrive386(e))return;/* [7.386.0] chi scrive tiene la tastiera */
@@ -5340,7 +5343,7 @@ function nadia3956(p){const r=fatto3956(p);if(!r||GRANDI3956.includes(r.k)||(p.w
 const _g3956=()=>_g3759()&&!(typeof window!=='undefined'&&window.__CPM_NO_G3956);
 function Nadia3956({player}){const r=React.useMemo(()=>_g3956()?nadia3956(player):null,[player]);if(!r)return null;const cor=r.chi==="c",nome=cor?"Corrado Bertelli":"Nadia Fracassi";
   return(<section data-cpm="nadia3956" data-fatto={r.k} data-chi={r.chi} aria-label={"Il commento di "+nome} style={{display:"flex",alignItems:"flex-end",gap:12,marginBottom:_sb(SP.md),padding:"0 14px 0 10px",minHeight:72,borderRadius:RAD.lg,border:"1px solid "+TINTE.bordo,background:TINTE.sup,overflow:"hidden"}}>
-    <span style={{flexShrink:0,width:68,height:68,display:"block"}}><Volto2797 tipo={cor?"giornalista":"giornalista_f"} chiave={nome} h={68}/></span>
+    <span style={{flexShrink:0,width:68,height:68,display:"block"}}><Volto2797 tipo={cor?"giornalista":"giornalista_f"} chiave={nome} h={cor?84:68}/* il suo ritratto ha piu' aria sopra la testa */ style={cor?{margin:"-16px 0 0 -8px"}:undefined}/></span>
     <span style={{flex:"1 1 0",minWidth:0,alignSelf:"center",padding:"9px 0"}}><span style={{display:"block",fontSize:FS.small,color:TINTE.sec,lineHeight:1.3}}>{nome}</span><span data-cpm="nadia3956-testo" style={{display:"block",fontSize:FS.body,lineHeight:1.35,color:TINTE.testo}}>{r.t}</span></span></section>);}
 /* [giro 2797 · dopo la sesta prova al buio: «quasi solo rettangoli grigi, poche immagini»] CHI TI PARLA SI VEDE. Il ritratto della figurina, scontornato
    una volta sola (il fondo bianco se ne va partendo dai bordi) e con la maglia nel colore giusto: niente file nuovi. Se la foto non c'e' o non si puo'

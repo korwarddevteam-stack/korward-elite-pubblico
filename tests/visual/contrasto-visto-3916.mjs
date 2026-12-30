@@ -1,0 +1,18 @@
+#!/usr/bin/env node
+/* [giro 3916 · PO-4143] CONTRASTO: LA CAMERA SUPERA CHI STA IN MEZZO. Partita vera a passo fisso, seme 659 hl 2 («Scivolata netta», fallo): il compagno Spencer parte fra l'eroe e il lato da cui gira la camera
+   (partenza fissata dalla sonda, senno' dipende dal carico). Misura, da 0,3 a 1,8 s dell'esito: secondi in cui un corpo che non e' nel contrasto sta fra la camera e l'eroe a meno di 1,2 u dalla linea; e la strada
+   fatta dal compagno. Soglie dalla prima misura. Rosso __CPM_NO_G3916. Si ripete al massimo una volta. ~1,5 min. */
+import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { spawn } from 'node:child_process';
+const LETTORE = `(()=>{window.__PP16=[];let sc=0,pf='',t0=0;const T=window.requestAnimationFrame;window.requestAnimationFrame=f=>T(t=>{const ph=window.__CPM_PHASE&&window.__CPM_PHASE(),n=performance.now();if(ph!==pf){if(ph==='hl_intro')sc++;t0=n;pf=ph;}const s=(n-t0)/1000,A=window.__CPM_AV1029?window.__CPM_AV1029():[];
+if(sc===2&&(ph==='hl_choose'||(ph==='hl_result'&&s<0.12)))for(const q of A){if(!q||!q.proc)continue;const P=/Spencer/.test(q.proc._nf||'')&&q._team!=='away'?[6.1,-3.45]:/Pearce/.test(q.proc._nf||'')?[5.05,-2.25]:null;if(P){q.proc.position.x=q.root.position.x=P[0];q.proc.position.z=q.root.position.z=P[1];}}
+const r=f(t);try{if(sc===2&&ph==='hl_result'){const G=window.__CPM_G96();const L=[];let e=null;for(const q of A){if(!q||!q.proc)continue;const p=[q.root.position.x,q.root.position.z,q.proc._nf||''];if(q.proc._isHero)e=p;else L.push(p);}window.__PP16.push([s,G.c[0],G.c[2],e,L]);}}catch(e){}return r;});})();`;
+const film = rosso => new Promise(fine => { const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pp3916-'));
+  const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: 'ignore', env: { ...process.env, CPM_INIT: LETTORE, CPM_OUT: dir, CPM_SEME: '659', CPM_HL: '2', CPM_POLITICA: '7', CPM_OGNI: '0', CPM_TETTO: '300000', CPM_ARRAY: '__PP16', CPM_FLAGS: rosso ? '__CPM_NO_G3916' : '' } });
+  p.on('exit', () => { let S = []; try { S = JSON.parse(fs.readFileSync(dir + '/array.json')); } catch (e) {} fs.rmSync(dir, { recursive: true, force: true });
+    let cop = 0, strada = 0, v = null, chi = {}; for (let i = 1; i < S.length; i++) { const [s, cx, cz, e, L] = S[i], dt = s - S[i - 1][0]; if (!e || s < 0.3 || s > 1.8 || dt > 0.2) continue;
+      const dx = e[0] - cx, dz = e[1] - cz, D = Math.hypot(dx, dz); let c = 0; for (const q of L) { if (/Mitchell/.test(q[2])) continue; const x = q[0] - cx, z = q[1] - cz, al = (x * dx + z * dz) / D, la = Math.abs(x * dz - z * dx) / D; if (al > 0.3 && al < D - 0.6 && la < 1.2) { c = 1; chi[q[2]] = +((chi[q[2]] || 0) + dt).toFixed(2); } if (/Spencer/.test(q[2])) { if (v) strada += Math.hypot(q[0] - v[0], q[1] - v[1]); v = q; } } if (c) cop += dt; }
+    fine({ n: S.length, coperto: +cop.toFixed(2), chi, strada: +strada.toFixed(1), lato: S.length ? +S[Math.floor(S.length * 0.6)][2].toFixed(1) : 0 }); }); });
+const giro = async () => { const [v, r] = await Promise.all([film(0), film(1)]); console.log(`verde ${JSON.stringify(v)} · rosso ${JSON.stringify(r)}`); const g = [];
+  if (v.n < 60 || r.n < 60) g.push('non giudicato'); else { if (v.coperto > 0.5) g.push(`contrasto coperto per ${v.coperto} s`); if (r.coperto < 0.7) g.push('il rosso non separa'); } return g; };
+let g = await giro(); if (g.length) { console.log('ripeto una volta: ' + g.join(' · ')); g = await giro(); }
+console.log(g.length ? '❌ contrasto-visto-3916 ROSSO: ' + g.join(' · ') : '✅ contrasto-visto-3916: la camera supera chi sta in mezzo e il contrasto si vede'); process.exit(g.length ? 1 : 0);

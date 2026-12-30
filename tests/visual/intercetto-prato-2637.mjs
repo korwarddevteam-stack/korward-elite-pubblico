@@ -9,9 +9,10 @@ import path from 'node:path';
 const GI = ['108'];
 const film = rosso => new Promise(ok => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'ip2637-'));
   const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: ['ignore', 'ignore', 'inherit'], env: { ...process.env, CPM_OUT: d, CPM_GI: GI.join(','), CPM_AZ: '0', CPM_ESITO: 'fail', CPM_SEC: '2.8', CPM_OGNI: '0',
-    CPM_W: '384', CPM_H: '758', CPM_INIT: "window.__CPM_FORCE_KIND='intercepted'", CPM_FLAGS: '__CPM_CONTA2178=0' + (rosso ? ',__CPM_NO_G2637' : '') } });
+    CPM_W: '384', CPM_H: '758', CPM_INIT: "window.__CPM_FORCE_KIND='intercepted'", CPM_FLAGS: '__CPM_CONTA2178=0' + (rosso ? ',__CPM_NO_G2637,__CPM_NO_G3901' : '') } });
   p.on('exit', () => { let S = {}; try { S = JSON.parse(fs.readFileSync(d + '/scene.json')); } catch (e) {} fs.rmSync(d, { recursive: true, force: true }); ok(S); }); });
 const misura = F => { const T = (F || []).filter(q => q.ph === 'hl_result' && q.hh); return T.length < 60 ? null : { n: T.length, alti: T.filter(q => q.hh[1] > 0.33).length }; };
+/* giro 3901: la regola nuova copre lo stesso caso (verde 0 fotogrammi), nel braccio rosso si spegne anche quella */
 let ko = 0; const no = m => { console.log('✗ ' + m); ko++; };
 const [V, R] = await Promise.all([film(0), film(1)]);
 for (const g of GI) { const v = misura(V[g]), r = misura(R[g]); console.log(`  gi${g} verde ${JSON.stringify(v)} · rosso ${JSON.stringify(r)}`);
