@@ -16098,7 +16098,7 @@ function stemmaTela1021(team,T,px,onOk){const c=document.createElement("canvas")
   const t=new T.CanvasTexture(c);t.anisotropy=8;
   /* [giro 3335 · PO-3562] LA SIGLA SI LEGGE ANCHE SULLE STRISCE: lo stesso disegno dello stemma sulle maglie (fascia scura dietro la sigla quando il club ha righe o fasce),
      fatto subito sulla tela invece di passare da un'immagine. Gli altri club restano com'erano. Rosso window.__CPM_NO_G3335. */
-  if(team&&typeof _disegna1838==='function'&&!(typeof window!=='undefined'&&window.__CPM_NO_G3335)){try{const ri=_righe2455((team.id&&typeof kitPatternFor==='function'&&kitPatternFor(team))||'solid',true),k=px/100*0.9;
+  if(team&&typeof _disegna1838==='function'&&!(typeof window!=='undefined'&&window.__CPM_NO_G3335)){try{const ri=_righe2455((team.id&&typeof kitPatternFor==='function'&&kitPatternFor(team,true))||'solid',true),k=px/100*0.9;
     if(ri){g.clearRect(0,0,c.width,c.height);g.save();g.setTransform(k,0,0,k,px*0.05,px*0.055);_disegna1838(g,team,true);g.restore();if(onOk)setTimeout(()=>{t.needsUpdate=true;onOk();},0);return t;}}catch(_e){try{g.restore();}catch(_e2){}}}
   try{if(typeof TeamBadge!=='function'||!team||typeof ReactDOM==='undefined'||!ReactDOM.createRoot)return t;
     const d=document.createElement("div");d.style.cssText="position:fixed;left:-4000px;top:0;width:10px;height:10px;overflow:hidden;pointer-events:none;";document.body.appendChild(d);
