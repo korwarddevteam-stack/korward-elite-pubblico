@@ -1,0 +1,40 @@
+#!/usr/bin/env node
+/* [giro 3773 · PO-4000/4001] GUARDIANO: la presentazione e' una scena raccolta, non quattro omini sparsi nel cerchio di centrocampo.
+   Antonio 29/12: «migliora le scene di presentazione, grossolana questa». Misure sui corpi e sulla camera della scena vera:
+   A gruppo   passo fra due uomini vicini <= 1,7 m; tutti davanti al fondale col nome del club;
+   B quadro   nella ripresa della squadra tutti interi dentro il quadro, alti almeno un quinto (telefono e PC), piedi sopra i tasti;
+              il chiamato alto almeno un terzo;
+   C camera   mai dietro il fondale mentre guarda la squadra;
+   D costo    triangoli <= +35%, trame <= +15% e disegni <= +20 rispetto al rosso nello stesso caso (prima nel quadro stretto c'era un uomo solo, ora tutta la squadra); mai piu' figure degli spettatori dichiarati.
+   ROSSO window.__CPM_NO_G3773 (scena del giro 2559): A e B devono fallire. CPM_CASI="club:stagione:tema[:youth]:LxH,..." CPM_FOTO=cartella */
+import fs from 'node:fs';
+import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
+const CASI = (process.env.CPM_CASI || 'sal:1:furgone:youth:1296x744,sal:2:merenda:youth:384x758,lec:1:fumogeni::384x758,bar:1:droni::1296x744').split(','), FOTO = process.env.CPM_FOTO || ''; if (FOTO) fs.mkdirSync(FOTO, { recursive: true });
+const srv = await startServer(), b = await launchBrowser(), KO = [], no = t => { KO.push(t); console.log('✗ ' + t); };
+async function misura(caso, rosso) {
+  const [id, st, tema, yt, wh] = caso.split(':'), [w, h] = wh.split('x').map(Number), ctx = await b.newContext({ viewport: { width: w, height: h }, serviceWorkers: 'block' }), p = await ctx.newPage(); await installCdnRoutes(p);
+  const err = []; p.on('pageerror', e => err.push(String(e.message).slice(0, 200))); p.on('console', m => { if (/pres2559|pres1758/.test(m.text())) err.push(m.text().slice(0, 300)); });
+  await p.addInitScript(([r, t]) => { window.__CPM_GLB = true; window.__CPM_TEMA2559 = t; if (r) window.__CPM_NO_G3773 = 1; }, [rosso, tema]);
+  await p.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 }); await p.waitForFunction(() => !!document.getElementById('root').children.length, null, { timeout: 90000 }); await sleep(400);
+  await p.evaluate(([id, sn, yt]) => {
+    const W = window.__R = { n: 0, calls: 0, tri: 0 }, O = THREE.WebGLRenderer, N = function (o) { const r = new O(o), f = r.render.bind(r); r.render = (s, c) => { const x = f(s, c); if (s && s.isScene) { W.n++; W.sc = s; W.calls = Math.max(W.calls, r.info.render.calls); W.tri = Math.max(W.tri, r.info.render.triangles); } return x; }; return r; }; N.prototype = O.prototype; THREE.WebGLRenderer = N;
+    const club = CLUBS.find(c => c.id === id), nc = yt ? 2 : 3, tt = nc + 3; document.getElementById('root').style.display = 'none'; const el = document.createElement('div'); el.style.cssText = 'position:fixed;inset:0;background:#000'; document.body.appendChild(el); const rt = ReactDOM.createRoot(el);
+    window.__beat = q => rt.render(React.createElement(PresentationStage3D, { club, stagione: +sn, beat: q === 5 ? tt - 1 : q, total: tt, seed: 7 + +sn, avatarId: 3, heroNum: 9, youth: !!yt, nomi: ['Marco Rossi', 'Luca Bianchi', 'Ivo Neri'].slice(0, nc).concat('Eroe Prova') })); window.__beat(0); }, [id, st, yt]);
+  await p.waitForFunction(() => window.__CPM_PRES200 && window.__R.n > 5 && (window.__CPM_PRES142 || {}).el > 2, null, { timeout: 90000 }).catch(() => err.push('la scena non parte'));
+  const R = { q: {} };
+  for (const q of [0, 1, 2]) { await p.evaluate(q => window.__beat(q), q); if (q < 2) { const e0 = await p.evaluate(() => window.__CPM_PRES142.el); await p.waitForFunction(([e0, s]) => window.__CPM_PRES142.el - e0 > s, [e0, q ? 4 : 1], { timeout: 60000 }).catch(() => err.push('scena ferma')); } else await p.waitForFunction(() => (window.__CPM_PRES142 || {}).t144 > 2.4, null, { timeout: 60000 }).catch(() => err.push('nessuno avanza'));
+    /* la camera arriva con una frenata: si misura quando e' ferma (meno di 1 cm in 0,3 s di scena), non dopo un tempo fisso */
+    if (q < 2) for (let k = 0, a = null; k < 40; k++) { const c = await p.evaluate(async () => { const P = window.__CPM_PRES142, e = P.el; while (window.__CPM_PRES142.el - e < .3) await new Promise(r => setTimeout(r, 40)); return window.__CPM_PRES142.cam.position.toArray(); }); if (a && Math.hypot(c[0] - a[0], c[1] - a[1], c[2] - a[2]) < .01) break; a = c; }
+    R.q[q] = await p.evaluate(() => { const P = window.__CPM_PRES142, c = P.cam, V = new THREE.Vector3(); c.updateMatrixWorld(true); return { cam: c.position.toArray().map(x => +x.toFixed(2)), men: P.men.map(m => { V.copy(m.position).project(c); const x = V.x, y0 = V.y; V.copy(m.position); V.y += 1.84; V.project(c); return { X: +m.position.x.toFixed(2), Z: +m.position.z.toFixed(2), x: +((x + 1) / 2).toFixed(3), piedi: +((y0 + 1) / 2).toFixed(3), testa: +((V.y + 1) / 2).toFixed(3) }; }) }; });
+    if (FOTO) await p.screenshot({ path: `${FOTO}/${caso.replace(/:/g, '-')}${rosso ? '-rosso' : ''}-${q}.jpg`, type: 'jpeg', quality: 85 }); }
+  Object.assign(R, await p.evaluate(() => { const tx = new Set(); let px = 0; window.__R.sc.traverse(o => { if (o.material) [].concat(o.material).forEach(m => { for (const k in m) if (m[k] && m[k].isTexture) tx.add(m[k]); }); }); tx.forEach(t => { const i = t.image; if (i && i.width) px += i.width * i.height / 1e6; }); const W = window.__CPM_PRES2559 || {}; return { calls: window.__R.calls, tri: window.__R.tri, mpx: +px.toFixed(2), fondale: W.fondale || null, spettatori: W.spettatori, folla: (window.__CPM_PRES225 || {}).sagome }; })); R.err = err; await ctx.close(); return R; }
+function giudica(R) { const e = [], Xs = R.q[1].men.map(m => m.X).sort((a, b) => a - b), passo = Math.max(...Xs.slice(1).map((x, i) => x - Xs[i])); R.passo = +passo.toFixed(2);
+  if (passo > 1.7) e.push(`A passo ${passo.toFixed(2)} m`); if (!R.fondale) e.push('A nessun fondale'); else if (R.q[1].men.some(m => m.Z < R.fondale[2] + .8 || Math.abs(m.X) > R.fondale[0] / 2)) e.push('A uomini fuori dal fondale');
+  const alt = R.q[1].men.map(m => m.testa - m.piedi); R.alt = +Math.min(...alt).toFixed(3); if (R.alt < .2) e.push(`B squadra alta ${R.alt}`); if (R.q[1].men.some(m => m.x < .03 || m.x > .97 || m.testa > .97 || m.piedi < .155)) e.push('B squadra tagliata o sotto i tasti');
+  const c = R.q[2].men.reduce((a, m) => m.Z > a.Z + .05 ? m : a); R.chiamato = +(c.testa - c.piedi).toFixed(3); if (R.chiamato < .33) e.push(`B chiamato alto ${R.chiamato}`);
+  if (R.fondale) for (const q of [0, 1, 2]) if (R.q[q].cam[2] < R.fondale[2] + .3) e.push(`C camera dietro il fondale (ripresa ${q})`); return e; }
+const uno = async caso => { const V = await misura(caso, false), E = giudica(V), r = await misura(caso, true), ER = giudica(r); console.log(caso, JSON.stringify({ passo: V.passo, alt: V.alt, chiamato: V.chiamato, calls: V.calls, tri: V.tri, mpx: V.mpx, folla: V.folla, spettatori: V.spettatori }), '· rosso', JSON.stringify({ passo: r.passo, alt: r.alt, chiamato: r.chiamato, calls: r.calls, tri: r.tri, mpx: r.mpx, folla: r.folla }), '·', ER.join(' | '));
+  for (const x of E) no(`${caso}: ${x}`); for (const x of [...V.err, ...r.err]) no(`${caso}: ${x}`); if (!ER.some(x => x[0] === 'A') || !ER.some(x => x[0] === 'B')) no(`${caso}: il rosso non separa (${ER.join(' | ')})`);
+  if (V.tri > r.tri * 1.35) no(`${caso}: D triangoli ${V.tri} contro ${r.tri}`); if (V.mpx > r.mpx * 1.15) no(`${caso}: D trame ${V.mpx} contro ${r.mpx}`); if (V.calls > r.calls + 20) no(`${caso}: D disegni ${V.calls} contro ${r.calls}`); if (V.folla > V.spettatori) no(`${caso}: D ${V.folla} figure per ${V.spettatori} spettatori`); };
+const coda = CASI.slice(); await Promise.all([0, 1].map(async () => { while (coda.length) await uno(coda.shift()).catch(e => no(String(e.message).slice(0, 200))); }));
+await b.close(); srv.close(); console.log(KO.length ? KO.join('\n') : ''); console.log('presentazione-3773: ' + (KO.length ? 'ROSSO' : 'VERDE')); process.exit(KO.length ? 1 : 0);

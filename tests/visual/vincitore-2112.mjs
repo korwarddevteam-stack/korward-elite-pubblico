@@ -6,7 +6,7 @@
    pallone al piede. Corpi accesi, teatro e costruzione accesi, pagina nuova, pallone dal testimone dello stato.
    Verde: il pallone resta con x logico >= 19 (fuori dall'area) per tutto l'esito, il vincitore e' fermo (testimone __CPM_VIN2112) e la
    corsa dalla presa e' <= 24 u (20 dal giro 3580 piu' la frenata, 16 per l'eroe). Stessa regola per l'eroe che vince il duello (gi31 «Chiusura» riuscita, prima da
-   x 46 a x 92 dentro l'area avversaria): pallone mai oltre x 72, fermo, corsa <= 16. Rosso (__CPM_NO_G2112L): il pallone scende sotto
+   x 46 a x 92 dentro l'area avversaria): pallone mai oltre x 78 (72 prima del giro 3831: l'eroe corre 24 u e non 12), fermo, corsa <= 28 (era 16). Rosso (__CPM_NO_G2112L): il pallone scende sotto
    x 15 su gi137 e passa x 80 su gi31. */
 import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
@@ -30,7 +30,7 @@ async function braccio(flag, gi = 137, ak = 1, esito = 'fail') {
 const V = await braccio(''), R = await braccio('__CPM_NO_G2112L');
 const VE = await braccio('', 31, 0, 'success'), RE = await braccio('__CPM_NO_G2112L', 31, 0, 'success');
 await b.close(); srv.close();
-const okV = V.minX >= 19 && V.minX < 1e8 && V.fermo === 1 && V.corsa != null && V.corsa <= 24 && VE.maxX <= 72 && VE.fermo === 1 && VE.corsa <= 16,
+const okV = V.minX >= 19 && V.minX < 1e8 && V.fermo === 1 && V.corsa != null && V.corsa <= 24 && VE.maxX <= 78 && VE.fermo === 1 && VE.corsa <= 28,
   okR = R.minX < 15 && RE.maxX > 80;
 console.log(okV && okR ? 'VINCITORE-2112 VERDE' : `VINCITORE-2112 ROSSO (verde ${okV} · rosso separa ${okR})`);
 process.exit(okV && okR ? 0 : 1);

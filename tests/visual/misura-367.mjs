@@ -64,9 +64,9 @@ export async function tiro(b, port, sc, { rosso = false, kind = 'wide', foto = n
       sc680 = await page.evaluate(() => { const C = window.__CPM_SC680; return { s: +C.s.toFixed(2), fps: +(C.fr / Math.max(0.001, (performance.now() - C.w0) / 1000)).toFixed(1) }; });
       await page.evaluate(a => window.__CPM_RESOLVE(a), +sc.ai);
     }
-    /* attesa in TEMPO DI SCENA: arco finito + 3,2 s di scena (il post-arco dura 2,5), tetto di parete 120 s */
+    /* attesa in TEMPO DI SCENA: arco finito + 3,2 s di scena (il post-arco dura 2,5), tetto di parete 240 s (giro 3761: con 120 s la prima pagina sul runner si fermava appena preso il pallone) */
     const t0 = Date.now(); let fotoFatta = null;
-    while (Date.now() - t0 < 120000) {
+    while (Date.now() - t0 < 240000) {
       await sleep(300);
       const st = await page.evaluate(() => { const R = window.__CPM_GK229 || []; const L = R[R.length - 1]; let iE = -1, armed = false;
         for (let i = 0; i < R.length; i++) { if (R[i].at && R[i].aT >= 0) armed = true; if (armed && !R[i].at) { iE = i; break; } }
@@ -121,11 +121,17 @@ export function misura(o) {
   /* L'ESITO NON CAMBIA: tipo dichiarato dal motore in ogni fotogramma, post-arco mai di rete o di legno, pallone mai dentro la porta */
   const tipi = [...new Set(T.map(r => r.ok))], post = [...new Set(T.map(r => r.pa).filter(Boolean))];
   const inRete = T.some(r => r.bx > GLX && Math.abs(r.bz) < HW && r.by < H);
-  const out = { tipi, post, inRete, GLX, HW, H, fondo: P.fondo, kx: k0.bx, kz: k0.bz, dist: +Math.hypot(GLX - k0.bx, k0.bz).toFixed(1), atx: k0.atx, atz: k0.atz, xMax, zMax, yMax, fx: L.bx, fz: L.bz, fy: L.by, n: T.length, ax: A ? A.bx : null, az: A ? A.bz : null, ay: A ? A.by : null, durArco: A ? +(A.ck - k0.ck).toFixed(2) : null, riposoLato: +Math.max(0, Math.abs(L.bz) - HW).toFixed(2), dopoLato: zMax == null ? null : +Math.max(0, zMax - HW).toFixed(2) };
+  /* [giro 3761] i fotogrammi dentro la porta e quello prima, da stampare: visto una volta su GitHub (gi17), mai rifatto qui in 40 tiri */
+  const iR = T.findIndex(r => r.bx > GLX && Math.abs(r.bz) < HW && r.by < H), dentro = iR < 0 ? null : T.slice(Math.max(0, iR - 2), iR + 3).map(r => [+(r.ck - k0.ck).toFixed(2), r.ph, r.at ? 'arco' : r.pa || '-', +r.bx.toFixed(2), +r.by.toFixed(2), +r.bz.toFixed(2)]);
+  const out = { dentro, tipi, post, inRete, GLX, HW, H, fondo: P.fondo, kx: k0.bx, kz: k0.bz, dist: +Math.hypot(GLX - k0.bx, k0.bz).toFixed(1), atx: k0.atx, atz: k0.atz, xMax, zMax, yMax, fx: L.bx, fz: L.bz, fy: L.by, n: T.length, ax: A ? A.bx : null, az: A ? A.bz : null, ay: A ? A.by : null, durArco: A ? +(A.ck - k0.ck).toFixed(2) : null, riposoLato: +Math.max(0, Math.abs(L.bz) - HW).toFixed(2), dopoLato: zMax == null ? null : +Math.max(0, zMax - HW).toFixed(2) };
   /* [giro 1621] dal giro 1165 il pallone di un tiro fuori NON si ferma sul fondo: prosegue sulla sua linea fino al cartellone (x ~49,95) e rimbalza di
      un passo indietro. Su un tiro obliquo quella strada ha una parte di lato che non e' una spinta: `linea` = pendenza del volo × strada in x fatta
      dopo l'uscita (andata + ritorno). Pendenza dalla corda calcio → bersaglio, la stessa del testimone. */
   if (iX >= 0 && k0.atx - k0.bx > 0.5) { const xs = D.map(r => r.bx); let st = 0; for (let i = 1; i < xs.length; i++) st += Math.abs(xs[i] - xs[i - 1]); out.linea = +(Math.abs((k0.atz - k0.bz) / (k0.atx - k0.bx)) * Math.min(st, 3)).toFixed(2); }
+  /* [giro 3701] UNA SPINTA E' UN'ACCELERAZIONE DI LATO. La strada di lato dipende da dove cade il fotogramma della linea e dal rotolamento dopo il cartellone (gi1 volee: 1,2-1,6 m «oltre la linea» sul runner con un
+     pallone che va dritto). Velocita' di lato piu' alta dopo l'uscita contro la piu' alta negli ultimi 0,25 s di volo, m/s di scena. */
+  const vL = L => { let m = 0; for (let i = 1; i < L.length; i++) { const d = L[i].ck - L[i - 1].ck; if (d > 0.01) m = Math.max(m, Math.abs(L[i].bz - L[i - 1].bz) / d); } return +m.toFixed(1); };
+  if (A && iX >= 0) { out.vVolo = vL(T.slice(0, iA).filter(r => r.ck > A.ck - 0.25)); out.vDopo = vL(D); }
   /* [giro 3591] l'arrivo si legge a x = piano dei pali - 0,1, ma certi tiri (gi17 a giro da largo) hanno il bersaglio mezzo metro piu' in la' (x 49): su un tiro obliquo (3,4 u di lato per ogni u avanti)
      quel mezzo metro valeva 1,67 m di falso scarto. Il bersaglio si riporta sulla stessa x lungo la retta calcio-bersaglio. */
   const xA = GLX - 0.1, zA = k0.atx > xA && k0.atx - k0.bx > 0.5 ? k0.atz + (k0.atz - k0.bz) / (k0.atx - k0.bx) * (xA - k0.atx) : k0.atz;

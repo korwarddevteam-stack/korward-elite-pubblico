@@ -29,9 +29,11 @@ const manca = R => R.sprechiInScena < 5 || ['wide', 'post', 'blocked'].some(e =>
 const somma = (a, b) => { if (typeof a === 'number' && typeof b === 'number') return a + b; if (Array.isArray(a)) return a.concat(b || []); if (a && typeof a === 'object') { const o = { ...a }; for (const k of Object.keys(b || {})) o[k] = k in o ? somma(o[k], b[k]) : b[k]; return o; } return a == null ? b : a; };
 const riep = r => { const l = r.out.split('\n').find(x => x.startsWith('RIEPILOGO ')); return l ? JSON.parse(l.slice(10)) : null; };
 async function corriArm(a) {
-  const r = await corri(a); if (a !== 'verde' || process.env.CPM_SEMI) return r;
+  const nr = x => x.out.split('\n').filter(l => /^  scena .*"v":"altro"/.test(l)), r = await corri(a); r.altro = nr(r); if (process.env.CPM_SEMI) return r;
   let R = riep(r); if (!R) return r;
-  for (const sd of [2021, 7, 57, 311]) { if (!manca(R)) break; const q = riep(await corri(a, String(sd))); if (q) { R = somma(R, q); console.log('  verde: altro seme ' + sd + ' → sprechi con esito ' + R.sprechiInScena); } }
+  /* [giro 3823] anche i bracci rossi continuano finche' hanno visto abbastanza: sul runner 2 tiri su 3 e 0 pali su 3 (corsa 52667415963), «non giudicato» col verde giusto 5 su 5 */
+  const pochi = { rosso: q => q.tiriInScena < 3, rosso741: q => q.perEsito.post.n < 3, rosso1126: q => q.perEsito.wide.n < 4 }[a] || manca;
+  for (const sd of [2021, 7, 57, 311]) { if (!pochi(R)) break; const y = await corri(a, String(sd)); r.altro.push(...nr(y)); const q = riep(y); if (q) { R = somma(R, q); console.log('  ' + a + ': altro seme ' + sd + ' → sprechi con esito ' + R.sprechiInScena + ', tiri ' + R.tiriInScena); } }
   r.out = 'RIEPILOGO ' + JSON.stringify(R); return r;
 }
 const RIS = []; if (process.env.CPM_PARALLELO) RIS.push(...await Promise.all(ARMI.map(corriArm))); else for (const a of ARMI) RIS.push(await corriArm(a));
@@ -39,6 +41,7 @@ for (const r of RIS) {
   const riga = r.out.split('\n').find(l => l.startsWith('RIEPILOGO '));
   if (!riga) { g.push(r.arm + ': sonda senza riepilogo (uscita ' + r.c + ') ' + r.err.slice(-300)); continue; }
   const R = JSON.parse(riga.slice(10)); const pe = R.perEsito;
+  if (r.arm === 'verde') for (const l of r.altro || []) console.log('  non riconosciuto' + l.slice(0, 1500));
   console.log(r.arm + ': provocati ' + R.provocati + ' · tiri del compagno in scena ' + R.tiriInScena + ' · senza esito ' + R.nessunEsito + ' · sprechi con esito ' + R.sprechiInScena + ' · mostrati come deciso ' + R.sprechiVisti + ' · per esito ' + JSON.stringify(pe) + ' · scena ' + JSON.stringify(R.scena));
   if (r.arm === 'verde') {
     if (R.sprechiInScena < 5 || ['wide', 'post', 'blocked'].some(e => pe[e].n < 1)) g.push('verde: copertura insufficiente (' + R.sprechiInScena + ' sprechi, servono 5 e uno per esito): non giudicato');

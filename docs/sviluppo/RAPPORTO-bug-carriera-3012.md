@@ -1,0 +1,164 @@
+# Rapporto · giro sulle altre aree della carriera (30/12)
+
+Ramo claude/project-thread-q3samk, sopra e1740097 (base main 7.999.814). Numeri di giro e PO: dal treno (marcatori provvisori «bug carriera 30/12»).
+Metodo: sonda settimana per settimana sugli handler veri (`__CPM_CAREER.step`), partendo dai salvataggi di prova in project-files/saves-test o da eroi creati; ogni difetto riprodotto prima di correggerlo, causa nel codice, rosso per tornare a prima.
+
+## Difetti corretti
+
+### A. Scadenza del contratto sbagliata al rientro e al riscatto dal prestito (src/18, passaggio di stagione)
+- Regola PO 11/11 (giro 159 B4): la scadenza scritta è stagione + durata − 1.
+- Riprodotto tre volte dal salvataggio del prestito al Lens (S2 W23), con i tre tipi di prestito:
+  - semplice, rientro al Caen in S3: durata 1, «scade a fine stagione 4», ma il contratto scadeva a fine S3;
+  - con opzione, opzione esercitata: durata 2, scadenza 5 invece di 4;
+  - con obbligo, obbligo scattato: durata 2, scadenza 5 invece di 4.
+- Effetto: la scheda Contratto e l'Agente dicevano una stagione in più, e il controllo «è l'ultimo anno» (`_scadeAg`, src/06) non lo riconosceva.
+- Dopo la correzione: 3, 4 e 4. Rosso `window.__CPM_NO_GSCAD`.
+- Non corretto: chi ha già un salvataggio con la scadenza sbagliata la tiene finché non firma di nuovo (nessuna migrazione).
+
+### B. La Coppa delle Nazioni non entrava nel diario (src/18, fine torneo)
+- Coppa vinta in S.1 (trofeo e finestra a fine torneo ci sono), nel diario niente. L'uscita dall'Europeo in S.2 invece c'era (giro 1780). Nel codice la fine della Coppa delle Nazioni scrive trofeo e memoria, ma non il diario.
+- Ora c'è una riga per vittoria, finale persa o uscita nel girone. Rosso `window.__CPM_NO_GNCD`.
+- Misura dopo: due carriere, «Coppa delle Nazioni VINTA! · Italia vince la finale con Francia, 2-2, poi i rigori.».
+- Riprodotto una volta giocando; il resto della prova viene dal codice (nessun ramo scrive il diario).
+
+### C. Obiettivo gol del primo anno da pro preso dalla Primavera (src/18, `_histPrima1480`)
+- La regola (7.40.0) dice che alla prima stagione da pro l'obiettivo gol nasce da quello del club. Dal giro 1480 invece si prendeva la stagione migliore dello storico, Primavera compresa.
+- Riprodotto due volte (salvataggio primavera-s1-w20 con due nomi): 13 e 15 gol in Primavera 2 → «Almeno 14 gol» e «Almeno 16 gol» da riserva in Lega B (stagione chiusa a 3 e 5).
+- Ora contano solo le stagioni da pro: «Prima stagione da pro: almeno 10 gol». Rosso `window.__CPM_NO_GPRIM`.
+
+## Aree battute senza difetti
+- Squalifiche fra competizioni: la squalifica si sconta alla gara di club successiva, anche di coppa o d'Europa. È la regola scritta (giro 310, decisione PO 21/11). La Nazionale ne è esclusa.
+- Rinnovi e clausole: nel gioco non ci sono clausole rescissorie. Se all'ultimo anno non si rinnova si resta svincolati nel club (S6→S7), ed è previsto.
+- Retrocessione e promozione: Salento in Lega A S1 → retrocesso, Lega B S2 → promosso, Lega A S3; lega, coppa e diario coerenti.
+- Dalla Primavera alla prima squadra: contratto da pro corretto (durata 2, scadenza 3 firmato in S2), presentazione al club, ruolo da riserva a rotazione.
+- Trasferimento a metà coppa europea: guardiani cammini-950, europa-717, europa-725 verdi.
+- Premi e record di fine stagione: record (gol, assist, OVR) e trofei coerenti con lo storico in tre carriere.
+
+## Controlli (sul banco, build di questo ramo)
+career-critical verde (compreso estate-2692 rosso atteso) · test:logic · save-compat · prestito-2383 · testi-1480 · testi-1963 · testi-1965 · pers-1388 · obiettivo-646 · cammini-950 · europa-717 · europa-725 · coppa-nazioni.
+Non girati: gate completo e partita-vera (la partita non è stata toccata).
+
+---
+
+# Terzo giro (30/12, notte): salvataggi già sbagliati, coppa, cartellini, simulate, soldi, ritiro, slot
+
+## D. Scadenza dopo il prestito, salvataggi già scritti (src/17, migrazione al caricamento)
+- La correzione A vale per i prestiti che finiscono da ora in poi. Chi aveva già la data sbagliata la teneva.
+- Ora si ripara al caricamento, ma solo quando il caso è certo, cioè quando valgono tutte queste condizioni:
+  - nessun prestito in corso;
+  - contratto valido con scadenza uguale a stagione + durata (una firma giusta dà sempre stagione + durata − 1, e il passaggio di stagione conserva la differenza);
+  - nel diario c'è la riga di fine prestito di una stagione passata («Fine del prestito…» o «Resti…», settimana 38, giro 1924).
+  Senza quella riga non si tocca niente.
+- Misura: salvataggio prodotto col difetto (obbligo scattato al Lens, S3) → al caricamento durata 2, scadenza 4 (era 5). Stesso salvataggio senza la riga del diario → resta 5. Il salvataggio col prestito ancora in corso → invariato.
+- Rosso `__CPM_NO_GSCAD`, lo stesso della correzione A.
+- Guardiano nuovo `npm run scadenza-3012`: verde + rosso. Fixture `fixtures/scadenza-prestito-3012.json`, eroe «Marco Prova».
+
+## E. Cartellini delle gare europee giocate (src/18, fine partita europea)
+- Il ramo di fine gara europea esce prima del blocco dei cartellini. Un rosso o il 5° giallo presi DAL VIVO in Europa non contavano, mentre la stessa gara simulata li conta (giro 311, punto E).
+- Riprodotto con `fine2464`, partendo da 4 gialli accumulati:
+  - rosso in campionato: squalificato;
+  - rosso nel girone europeo: niente;
+  - 5° giallo in campionato: squalificato, conto a zero;
+  - 5° giallo nel girone o nel turno a eliminazione: accumulo fermo a 4, niente squalifica.
+- Ora valgono le regole del campionato: il rosso vale una giornata senza azzerare i gialli, 5 gialli valgono una giornata e il conto torna a zero. C'è l'avviso «in Europa».
+- Rosso `__CPM_NO_GCARTEU`. Guardiano nuovo `npm run cartellini-europa-3012`: cinque casi, verde + rosso.
+
+## Aree battute senza difetti
+- **Rigori di coppa:** la serie in campo e l'esito in carriera usano lo stesso seme in tutte le competizioni a eliminazione (coppa, Europa, Europeo/Mondiale, Coppa delle Nazioni).
+- **Supplementari:** nel gioco non esistono, il pari va subito ai rigori. Non toccato: se va cambiato, lo decide Antonio.
+- **Simulate contro giocate:** gol, assist e presenze si contano allo stesso modo nel ramo europeo dal vivo e in quello simulato. La differenza era solo nei cartellini (E). Il tasto «Simula» dentro la partita usa sempre il percorso della carriera.
+- **Soldi:** in due stagioni il saldo cresce ogni settimana di stipendio + sponsor − 10% del procuratore (9.360 su 10.400). Un −150.000 in una sola corsa era l'«auto sportiva» dell'impulso settimanale, scelta dal robot: non è un difetto. Gli sponsor dell'eroe non scadono e nessun testo promette una durata: è previsto.
+- **Ritiro e nuova carriera:**
+  - «Inizia la carriera di tuo figlio» e «Nuova Partita+» usano lo slot del padre, come da scelta del giro 850;
+  - «Nuova carriera» azzera la ripresa della partita;
+  - la ripresa e il risultato in sospeso sono legati a nome e stagione, quindi due slot non se li scambiano.
+- **Sostituzioni dell'eroe:** i minuti sono giusti per cambio, panchina ed espulsione in una scena.
+
+## Visto nel codice, non riprodotto, non corretto
+- Se l'eroe viene espulso nel resto di partita simulato con «Simula» a metà gara (giro 215, `_continua215` in src/15), i minuti registrati restano 90. Il minuto dell'espulsione non viene salvato.
+- Effetti: fatica e rischio d'infortunio da partita intera, e 90' nello storico.
+- Non riprodotto: serve un'espulsione dentro il resto simulato, che non so provocare dal banco.
+
+## Controlli (build di questo ramo)
+- Verdi: career-critical (compreso il rosso atteso di estate-2692), test:logic, save-compat, prestito-2383, europa-717, europa-725, testi-1965, scadenza-3012 e cartellini-europa-3012 (verde + rosso).
+- `tripath-chokepoint-test.mjs` è rosso anche su questa base senza le mie modifiche («PATH NON TROVATO: doAdvanceWeek»): il controllo va aggiornato.
+- Non girati: gate completo e partita-vera.
+
+## Quarto giro (30/12): i gesti del giocatore
+
+Metodo: sonde Playwright con tocchi veri (mouse), telefono 412x915, salvataggi fissi di `saves-test/`. Un difetto si corregge solo se
+riprodotto due volte.
+
+### F. Espulso nel resto simulato: 90 minuti giocati (CORRETTO)
+- Riprodotto due volte (seme predefinito e seme 7): rosso all'eroe al 70' nel resto simulato con «Simula», a fine partita
+  `sent_off` ma minuti 90.
+- Causa: `_continua215` (src/15) segnava l'espulsione ma non il minuto d'uscita; il conto dei minuti leggeva solo le sostituzioni.
+- Correzione: il minuto del rosso (o del secondo giallo) diventa il minuto d'uscita. Misurato: 70.
+- Guardiano `npm run espulso-3012` (simula-215 con l'espulsione iniettata al 70'): verde 70, rosso `__CPM_NO_GESP215` 90.
+  simula-215 intero resta verde 21/21.
+
+### G. Doppio tocco (nessun difetto col dito)
+- Tocchi veri a 5, 60 e 90 ms su «Inizia stagione», «Firmo l'accordo» dello sponsor, «Accetta» del trasferimento, acquisti
+  dell'Ufficio, «Vivi la settimana» e scelte degli eventi: una sola applicazione in ogni caso.
+- Solo due chiamate nello STESSO istante (dal banco, impossibili col dito) raddoppiano sponsor o stagione: lasciato com'è
+  (una prima correzione sullo sponsor è stata tolta perché il difetto non si riproduce con tocchi veri).
+
+### H. Tasto Indietro (nessun difetto)
+- La guardia del giro 120/1570/2797 chiude la finestra in primo piano, mette in pausa la partita, avvisa prima di uscire e non
+  preme mai un tasto di firma, accetto o acquisto. indietro-1570, indietro-2797 e ripresa-background verdi.
+
+### I. App chiusa o ricaricata a metà (nessun difetto)
+- Ricarica 0, 0,4 e 2 s dopo «Inizia stagione»: si riapre a S.1 sett. 40 oppure a S.2 sett. 1 intera, mai a metà; saldo uguale,
+  nessun premio contato due volte.
+- Ricarica 0 e 0,6 s dopo «Accetta» del trasferimento: club e contratto nuovi, tre righe di diario una volta sola, saldo uguale.
+
+### L. Senza rete, memoria piena, rotazione (nessun difetto)
+- Senza rete: sw-cache-120 verde (terza apertura offline monta, rosso come atteso).
+- Memoria piena al salvataggio: backup-167 verde (durante il guasto lo slot e la riserva restano; tolto il guasto riparte).
+- Rotazione 412x915 ↔ 915x412 su bilancio di fine stagione e offerta di trasferimento: niente scorrimento orizzontale, tasti
+  «Inizia stagione» e «Accetta» visibili e non coperti, la schermata resta la stessa.
+
+### Controlli girati
+career-critical (estate-2692 rosso atteso), test:logic, save-compat, double-tap, simula-215, espulso-3012: verdi.
+Voce nuova: espulsione nel resto simulato conta i minuti fino al rosso (`__CPM_NO_GESP215`).
+
+## Quinto giro (30/12 mattina): un giocatore casuale
+
+Metodo: `tests/visual/giocatore-casuale-3012.mjs` (sonda, non guardiano). Ogni carriera nasce da un seme (età 17-33, OVR 50-88, club
+a caso di CLUBS, contratto 1-4 anni, saldo a caso) e gioca settimana dopo settimana scegliendo a caso: il dito vero su «Vivi la
+settimana» e sulle scelte della finestra in primo piano, oppure l'imbracatura (`step`), poi tocchi a caso su schede e tasti (mai quelli
+che cancellano: ritiro, elimina, reset, importa, informativa…) e offerte forzate accettate a caso. Dopo ogni settimana controlla le regole
+sempre vere: saldo finito e ≥ 0 e salti spiegati (riga di diario, registro o cambio di beni/sponsor/contratto/club), presenze e gol che non
+scendono e non crescono più della settimana, classifica coerente (gol fatti = subiti, giocate a ±2, club dell'eroe presente),
+calendario senza avversari vuoti, contratto e club validi, nessun «undefined»/«NaN» in stato o a video, sulla Home sempre un tasto per
+andare avanti o una finestra. Ogni violazione lascia foto e (da oggi) il salvataggio del momento, perché le scelte a caso dipendono dai
+tempi e il seme da solo non sempre rifà la stessa strada.
+Corse: in locale 13 carriere (507 settimane); su GitHub Actions (`.github/workflows/giocatore-casuale-3012.yml`, semi 11-22, 3 carriere
+da 3 stagioni ciascuno) 36 carriere, **3.982 settimane**, 0 errori di pagina, 0 testi rotti, 0 conti che non tornano.
+
+### M. «Torna al menu principale» perdeva l'ultima settimana (corretto)
+- Sintomo: dal pannello Opzioni, «Torna al menu principale» entro ~600 ms dalla fine di una settimana; con CONTINUA si riapriva la
+  settimana prima (partita da rigiocare, gol e 27.000 € spariti). Riprodotto a 50 e a 200 ms, due volte su due.
+- Causa: l'autosalvataggio di CareerApp aspetta 600 ms dall'ultima modifica; l'uscita smonta CareerApp, che cancella quel timer, e il
+  salvataggio di sicurezza c'è solo su `pagehide`.
+- Correzione (src/18, `onExitToMenu` del pannello Opzioni): l'uscita salva subito prima di lasciare la carriera. Rosso `__CPM_NO_GMENU`.
+- Guardiano `npm run menu-salva-3012` (verde: stessa settimana, presenze e saldo dopo CONTINUA; rosso: torna a sett. 31, una presenza e
+  27.000 € in meno).
+
+### N. Violazioni di Actions rifatte col loro seme (nessun difetto del gioco)
+- 6 «blocchi» (semi 11, 13, 16, 17, 22): tutti della sonda. Cinque sono il passo «addio» d'inizio stagione dei giocatori sopra i 34
+  anni, che l'imbracatura non sa rispondere (come già in `carriere-intere-1245`): ora risponde la sonda, e rifatti coi semi 11 e 16 le
+  carriere arrivano in fondo con 0 violazioni. Il sesto (seme 13) è il pannello Opzioni lasciato aperto sopra la settimana, con
+  «Informativa sulla privacy» e «Importa» toccati a caso: tolti dai tasti che la sonda può toccare, rifatto due volte, una carriera
+  intera senza violazioni (l'altra corsa ha toccato una pagina esterna prima della correzione).
+- 1 avviso «sulla Home nessun tasto per andare avanti» (seme 19, carriera 2, S.2 sett. 39, ultima settimana di un prestito): **non
+  riprodotto**. Col seme la strada cambia (due corse, nessun prestito); con un salvataggio in prestito (Lens, S.2 sett. 23) portato
+  fino alla 39 il tasto «Chiudi la stagione» c'è a ogni settimana. La carriera di Actions è andata avanti fino in fondo (117
+  settimane). Non toccato: se torna, la sonda ora lascia il salvataggio di quel momento.
+- Acquisti dagli eventi di vita (auto 150.000 €, casa 250.000 €) non scrivono una riga di diario: la sonda li conta come spiegati dal
+  cambio dei beni. Non è un difetto.
+- Il treno ha spostato `cartellini-europa-3012` e `scadenza-3012` nella riga `src/12-|src/13-` della mappa: lasciati lì.
+
+### Controlli girati
+career-critical (estate-2692 rosso atteso), test:logic, save-compat, menu-salva-3012 (verde + rosso): verdi.
+Voce nuova: «Torna al menu principale» salva subito (`__CPM_NO_GMENU`, guardiano menu-salva-3012).

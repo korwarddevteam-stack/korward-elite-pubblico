@@ -15,7 +15,7 @@ import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 const { startServer, launchBrowser, apriPartita780, sleep } = await import('./lib/harness.mjs');
 const CASI = [{ g: 6, o: 'fail', k: 'wide', n: 'If', ch: 130 }, { g: 1, o: 'fail', k: 'saved', n: 'Id' }, { g: 70, o: 'fail', k: 'wide', n: 'Ig' }, { g: 97, o: 'success', k: '', n: 'Ib' }, { g: 3, o: 'success', k: '', n: 'If' }];
-const ROSSI = ['2268', '2268B', '2269', '2270', '2271', '2271B', '2272', '2314', '2323', '2541', '2542'].map(x => '__CPM_NO_G' + x);
+const ROSSI = ['2268', '2268B', '2269', '2270', '2271', '2271B', '2272', '2314', '2323', '2541', '2542', '3763', '3764'].map(x => '__CPM_NO_G' + x);
 const srv = await startServer(), b = await launchBrowser();
 
 async function scena(c, rosso) {

@@ -47,8 +47,9 @@ export function contatti650(righe) {
     const palla = D(Math.atan2(k.bx - k.hx, k.bz - k.hz) - fh);
     const avv = k.cx != null ? D(Math.atan2(k.cx - k.hx, k.cz - k.hz) - fh) : null;
     const tergo = fc != null ? D(Math.atan2(k.hx - k.cx, k.hz - k.cz) - fc) : null;
+    const k0 = conClip.find(r => r.cx != null) || k, tergo0 = k0.cx != null ? D(Math.atan2(k0.hx - k0.cx, k0.hz - k0.cz) - corpo650(k0.csh, k0.chp, k0.cy)) : null;/* [giro 3801] all'ingresso: al contatto, su un intervento fallito, il portatore e' gia' passato o sta cadendo e il suo busto gira */
     const radPalla = D(Math.atan2(k.bx - k.hx, k.bz - k.hz) - k.hy);
-    out.push({ g, modo, clip: k.clip, dg: k.dg, act: k.act, palla: +palla.toFixed(0), radPalla: +radPalla.toFixed(0), avv: avv == null ? null : +avv.toFixed(0), tergo: tergo == null ? null : +tergo.toFixed(0),
+    out.push({ g, modo, clip: k.clip, dg: k.dg, act: k.act, palla: +palla.toFixed(0), radPalla: +radPalla.toFixed(0), avv: avv == null ? null : +avv.toFixed(0), tergo: tergo == null ? null : +tergo.toFixed(0), tergo0: tergo0 == null ? null : +tergo0.toFixed(0),
       dPalla: +Math.hypot(k.bx - k.hx, k.bz - k.hz).toFixed(2), dAvv: k.cx == null ? null : +Math.hypot(k.cx - k.hx, k.cz - k.hz).toFixed(2), pd: k.pd, n: L.length });
   }
   return out;

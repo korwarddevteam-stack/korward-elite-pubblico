@@ -401,6 +401,12 @@ html.cpm-t213 [data-scuoti221]{animation:cpmScuoti221 .32s ease-in-out 1;}
 @media(prefers-reduced-motion:reduce){html.cpm-t213 [data-scuoti221]{animation:cpmLampo221 .4s ease-out 1;}}
 @keyframes cpmLampo221{0%,45%{color:var(--lampo221,currentColor)}100%{}}
 .cpm-rotella213{position:fixed;z-index:2147483000;pointer-events:none;box-sizing:border-box;border-radius:50%;border:2.5px solid currentColor;border-right-color:transparent;opacity:.9;animation:cpmRot213 .7s linear infinite;}
+/* [giro 3773 · PO-4000] presentazione su schermo largo: chi viene chiamato si legge in basso a sinistra */
+@media(min-width:1150px) and (min-aspect-ratio:13/10){.velo3773{display:none;}
+.tv3773{top:auto!important;right:auto!important;left:3.2%!important;bottom:7%!important;padding:0!important;background:none!important;max-width:calc(46.8vw - 224px);}
+.fig3773{left:3.2%!important;bottom:calc(7% + 112px)!important;padding:4px!important;gap:0!important;transform:scale(2.3);transform-origin:0 100%;}.fig3773>:nth-child(n+2){display:none!important;}
+.tv3773>div{text-align:left!important;padding:14px 34px 14px 20px;border-left:6px solid var(--c3773,#fff);background:linear-gradient(90deg,rgba(5,8,16,.90) 0%,rgba(5,8,16,.74) 72%,rgba(5,8,16,.42) 100%);}
+.tv3773 [data-tv3773=nome]{font-size:34px!important;line-height:1.12;}}
 @keyframes cpmRot213{to{transform:rotate(360deg)}}
 /* [giro 234 PO-455 · G195-04] in partita niente zoom con due dita ne' doppio tocco (fuori dalla partita lo zoom e' libero) */
 html.cpm-partita234,html.cpm-partita234 body{touch-action:pan-x pan-y;}

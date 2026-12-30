@@ -1480,6 +1480,13 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-3932, PO-3936, PO-3953 | 29/12 | giri 3705, 3709, 3726: «Ci siamo quasi» sopra la partita, rete 3D con orologio fermo | giro (treno 29/12) | FATTO — sulla 7.999.810 (29/12) | — |
 | PO-3933, PO-3968, PO-3900-3901, PO-3948, PO-3958-3960, PO-3924-3925 | 29/12 | giri 3706, 3741, 3673-3674, 3721, 3731-3733, 3697-3698 | giro (treno 29/12) | FATTO — sulla 7.999.811 (29/12) | — |
 | PO-3938-3982, PO-3984-4002, PO-4009, PO-3224, PO-3812 | 29/12 | giri 3711-3717, 3722-3724, 3734-3737, 3742-3745, 3751-3757, 3758, 3771-3772, 3775, 3781-3782, 2997, 3585 | giro (treno 29/12) | FATTO — sulla 7.999.812 (29/12) | — |
+| PO-4060, PO-4068, PO-4044-4045, PO-4023-4024 | 30/12 | giri 3833, 3841, 3817-3818, 3796-3797 | giro (treno 30/12) | FATTO — sulla 7.999.820 (30/12) | — |
+| PO-4027-4028, PO-4058-4059, PO-4049-4051, PO-3923, PO-4053, PO-4039 | 30/12 | giri 3800-3801, 3831-3832, 3822-3824, 3696, 3826, 3812 | giro (treno 30/12) | FATTO — sulla 7.999.819 (30/12) | — |
+| PO-4034, PO-4029, PO-4043, PO-4019, PO-3928, PO-4028 | 30/12 | giri 3807, 3802, 3816, 3792, 3701, 3801 | giro (treno 30/12) | FATTO — sulla 7.999.818 (30/12) | — |
+| PO-3990-3991, PO-4025-4027, PO-4021-4022, PO-3946, PO-4016-4018, PO-4041-4042, bug carriera | 30/12 | giri 3763-3764, 3798-3800, 3794-3795, 3719, 3789-3791, 3814-3815, 3012 | giro (treno 30/12) | FATTO — sulla 7.999.817 (30/12) | — |
+| PO-3995-3996, PO-4013, PO-4020, PO-3967, PO-4033, PO-4030-4031 | 29/12 | giri 3768-3769, 3786, 3793, 3740, 3806, bug carriera | giro (treno 29/12) | FATTO — sulla 7.999.816 (30/12) | — |
+| PO-3989, PO-4010-4011 | 29/12 | giri 3762, 3783, 3784 | giro (treno 29/12) | IN CORSO — sulla 7.999.815 (29/12), gate in corso | — |
+| PO-3992-3994, PO-3966, PO-3975-3977, PO-4000-4001 | 29/12 | giri 3707B, 3739, 3748-3750, 3765-3767, 3773-3774, presidenti, finestre PC | giro (treno 29/12) | FATTO — sulla 7.999.814 (29/12) | — |
 | PO-3997 | 29/12 | giro 3770 | giro (treno 29/12) | FATTO — sulla 7.999.813 (29/12) | — |
 | PO-3688, PO-3557, PO-3885-3886, PO-3892, PO-3869-3870, PO-3874 e PO-3877 | 29/12 | giri 3461, 3330, 3658-3659, 3665, 3642-3643, 3647 e 3650: bimbi con aspetto da bambini, fascia statistiche 2D, telefoni da 2-4 GB, scene nascoste più leggere, scambio e cross, rientra e tira, gamba dopo il tiro | giro (treno 29/12) | FATTO — sulla 7.999.806 (29/12) | — |
 | PO-3831-3835, PO-3856, PO-3862-3866, PO-3872-3873 e PO-3827-3830/PO-3867-3868 | 29/12 | giri 3604-3608, 3629, 3638-3639, 3645-3646, 3655-3657, 3660-3662, 3602-3603 e 3640-3641: scene fuori partita preparate prima, aggiornamenti più leggeri, ripartenze dopo scivolata, camera e assist | giro (treno 29/12) | FATTO — sulla 7.999.805 (29/12) | — |

@@ -10,7 +10,7 @@ const braccio = fl => new Promise(ok => { const out = fs.mkdtempSync(path.join(o
     let S = {}; try { S = JSON.parse(fs.readFileSync(out + '/scene.json')); } catch (e) {}
     ok(GI.map(g => { const F = (S[g] || []).filter(x => x.ph === 'hl_result').slice(-60); return F.length < 60 ? null : { g, palla: F.filter(f => d(f.b)).length / 60, eroe: F.filter(f => d(f.hf) && d(f.hh)).length / 60 }; })); }); });
 const [V, R] = await Promise.all([braccio(''), braccio(',__CPM_NO_G3640')]);
-const C = await braccio(',__CPM_NO_G3735'), c35 = A => (A.find(x => x && x.g === 35) || { palla: 9 }).palla;
+const C = await braccio(',__CPM_NO_G3735,__CPM_NO_G3800')/* giro 3800: la camera che parte prima riporta il pallone nel quadro anche senza la previsione, nel terzo braccio si spegne anche lei */, c35 = A => (A.find(x => x && x.g === 35) || { palla: 9 }).palla;
 const m = (A, k) => A.reduce((s, x) => s + x[k], 0) / A.length, riga = A => A.map(x => x ? `gi${x.g} ${x.palla.toFixed(2)}` : 'manca').join(' · ');
 console.log('VERDE pallone', riga(V)); console.log('ROSSO pallone', riga(R));
 const letti = V.every(Boolean) && R.every(Boolean), ok = letti && m(V, 'palla') >= 0.9 && Math.min(...V.map(x => x.palla)) >= 0.7 && Math.min(...V.map(x => x.eroe)) >= 0.95, rosso = letti && m(R, 'palla') <= 0.75;
