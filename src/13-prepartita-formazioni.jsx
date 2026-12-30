@@ -1048,7 +1048,7 @@ function _bozza3801(){try{if(typeof window==='undefined')return null;const q=(ne
   if(window.__CPM_NO_G3801)return null;return(typeof _F2794==='function'&&_F2794())?"b":null;}catch(_e){return null;}}
 function _cogn3801(n){try{return((typeof _surnBG==="function")?_surnBG(n||""):(n||"").split(" ").slice(-1)[0]).toUpperCase();}catch(_e){return String(n||"").toUpperCase();}}
 /* numero leggibile sul fondo scuro: una maglia scura (nera, blu notte) presta il secondo colore del club, o il bianco */
-function _num3801(kit,team){try{const L=c=>{const q=hexToRgb(c);return (0.2126*q.r+0.7152*q.g+0.0722*q.b)/255;};if(L(kit)>=0.28)return kit;const c2=team&&team.c2;if(c2&&L(c2)>=0.28)return c2;}catch(e){}return TINTE.testo;}
+function _num3801(kit,team){try{const L=c=>{const q=hexToRgb(c);return (0.2126*q.r+0.7152*q.g+0.0722*q.b)/255;};if(L(kit)>=0.45)return kit;const c2=team&&team.c2;if(c2&&L(c2)>=0.45)return c2;}catch(e){}return TINTE.testo;}
 function _rgba3801(h,a){try{const c=hexToRgb(h);return "rgba("+c.r+","+c.g+","+c.b+","+a+")";}catch(e){return "rgba(255,255,255,"+a+")";}}
 const _CSS3801="@keyframes cpmCade3801{from{opacity:0;transform:translate(-50%,-140%) scale(.6)}to{opacity:1;transform:translate(-50%,-100%) scale(1)}}"
  +"@keyframes cpmFaro3801{0%,100%{opacity:.7}50%{opacity:1}}"
@@ -1136,11 +1136,11 @@ function Scena3801({tipo,homeTeam,awayTeam,player,hRows,aRows,homeKit,awayKit,lb
   const io=player?(tutti(nostri.rows).find(p=>p.name===player.name)||(panca?{name:player.name,num:player.jerseyNum||""}:null)):null;
   const [vista,setVista]=React.useState(0);
   const reparti=rows=>{const n=rows.length;return rows.map((row,i)=>({nome:i===n-1?"Portiere":i===0?"Attacco":i===n-2?"Difesa":"Centrocampo",row})).reverse();};
-  const lista=(side,tipoF)=>(<div style={{display:"flex",flexDirection:"column",gap:SP.sm}}>
+  const lista=(side,tipoF)=>(<div data-cpm="lista3801" style={{display:"flex",flexDirection:"column",gap:SP.sm}}>
     {reparti(side.rows).map((g,gi)=>(<div key={gi}>
       <div style={{fontSize:FS.caption,fontWeight:FW.bold,color:"rgba(255,255,255,0.6)",textTransform:"uppercase",letterSpacing:1,margin:"2px 0 4px"}}>{g.nome}</div>
       <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(150px,1fr))",gap:6}}>
-        {g.row.map((pl,pi)=>{const isP=!!player&&pl.name===player.name;return(<div key={pi} data-cpm={isP?"eroe339":undefined} className={anima?"cpm-a3801":undefined} style={{display:"flex",alignItems:"center",gap:SP.sm,padding:"2px 8px 2px 2px",borderRadius:RAD.sm,background:isP?"linear-gradient(90deg,rgba(253,214,99,.28),rgba(253,214,99,.06))":"rgba(255,255,255,0.05)",border:"1px solid "+(isP?"rgba(253,214,99,.6)":"rgba(255,255,255,0.08)"),animation:anima?`cpmSu3801 .35s ease-out ${gi*90+pi*30-da}ms backwards`:"none"}}>
+        {g.row.map((pl,pi)=>{const isP=!!player&&pl.name===player.name;return(<div key={pi} data-g3801="1" data-cpm={isP?"eroe339":undefined} className={anima?"cpm-a3801":undefined} style={{display:"flex",alignItems:"center",gap:SP.sm,padding:"2px 8px 2px 2px",borderRadius:RAD.sm,background:isP?"linear-gradient(90deg,rgba(253,214,99,.28),rgba(253,214,99,.06))":"rgba(255,255,255,0.05)",border:"1px solid "+(isP?"rgba(253,214,99,.6)":"rgba(255,255,255,0.08)"),animation:anima?`cpmSu3801 .35s ease-out ${gi*90+pi*30-da}ms backwards`:"none"}}>
           {(()=>{try{return <Figurina tipo={tipoF} chiave={pl.name} larg={pc?34:28}/>;}catch(_e){return null;}})()}
           <span className="cpm-num" style={{fontFamily:FONT_TV,fontWeight:FW.black,fontSize:FS.subhead,color:side.nc||side.kit,minWidth:22,textAlign:"right",textShadow:"0 1px 2px rgba(0,0,0,.6)"}}>{pl.num}</span>
           <span style={{fontWeight:FW.bold,fontSize:FS.body,color:isP?TINTE.oro:TINTE.testo,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis",minWidth:0}}>{_cogn3801(pl.name)}</span></div>);})}
@@ -1148,7 +1148,7 @@ function Scena3801({tipo,homeTeam,awayTeam,player,hRows,aRows,homeKit,awayKit,lb
   </div>);
   const st=player?[[player.goals||0,"gol"],[player.assists||0,"assist"],[player.matches||0,"presenze"]]:[];
   const scheda=(pl,tipoF,team,kit,titolo,righe,dx)=>pl&&(<div className={anima?"cpm-a3801":undefined} style={{flex:1,minWidth:0,display:"flex",flexDirection:dx?"row-reverse":"row",alignItems:"center",gap:SP.md,padding:SP.md,borderRadius:RAD.md,background:`linear-gradient(${dx?"270deg":"90deg"},${_rgba3801((team&&team.c)||"#334155",0.45)},rgba(5,7,15,0.4))`,border:"1px solid rgba(255,255,255,0.12)",animation:anima?`${dx?"cpmDx3801":"cpmSx3801"} .5s ease-out ${300-da}ms backwards`:"none"}}>
-    {(()=>{try{return <Figurina tipo={tipoF} chiave={pl.name} larg={pc?96:72}/>;}catch(_e){return null;}})()}
+    {(()=>{try{return <Figurina tipo={tipoF} chiave={pl.name} larg={pc?120:72}/* a 96 px la fascia alta della cornice era piu bassa della scritta KORWARD, tagliata */ />;}catch(_e){return null;}})()}
     <div style={{minWidth:0,textAlign:dx?"right":"left"}}>
       <div style={{fontSize:FS.caption,fontWeight:FW.bold,color:dx?"rgba(255,255,255,0.7)":TINTE.oro,textTransform:"uppercase",letterSpacing:1}}>{titolo}</div>
       <div style={{fontFamily:FONT_TV,fontWeight:FW.black,fontSize:pc?FS.display:FS.h,lineHeight:1,color:TINTE.testo,textTransform:"uppercase",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}><span style={{color:_num3801(kit,team)}}>{pl.num} </span>{_cogn3801(pl.name)}</div>
