@@ -40,3 +40,21 @@ Misura prima: tornando dal prestito da capitano restavi capitano del club madre 
 - Guardiano `npm run passaggi-3816`: cinque fini stagione vere (rientro da capitano, riscatto, mister nuovo da capitano, nessun cambio, retrocessione); club, mister, fascia e lega di prima e dopo, ogni cambio deve avere la sua spiegazione e nessun racconto dove non cambia niente. Verde; rosso con 9 guasti.
 - Verdi anche rientro-3814, presidente-3087, test:logic, save-compat, career-critical.
 - Retrocessione: gia spiegata (riga di registro + presidente), ora dentro il guardiano. Restano per i blocchi dopo: trasferimento accettato a gennaio, svincolo, Primavera → prima squadra, tornei estivi, ritiro.
+
+## Giro 3817 / PO-4044 — trasferimento a stagione in corso
+
+- Prima: firmando a gennaio la fascia spariva in silenzio (`isCaptain:false` dal 7.282) e il mister nuovo non diceva niente.
+- Ora: la firma scrive `mister3816` con la settimana d'arrivo `w0`; nelle due settimane dopo il mister nuovo ti prende da parte
+  («Al … eri il capitano, lo so. Qui la fascia ce l'ha un altro…», oppure l'accoglienza se non eri capitano). Una volta sola.
+- Rosso `__CPM_NO_G3817`. Guardiano `passaggi-3816` caso 6 (offerta vera, firma col tasto Accetta, due «Avanza»): verde; rosso 11 guasti.
+- Prove: passaggi-3816 verde+rosso, rientro-3814 verde+rosso, test:logic, save-compat 15/15, career-critical (uscita 0). Non girati: gate completo, partita-vera, mappa.
+
+## Giro 3818 / PO-4045 — il torneo d'estate con la Nazionale
+
+- Prima: tornavi al club dopo un Mondiale o un Europeo (vinto, finale persa, fuori ai quarti) e nessuno ne parlava.
+- Ora: fra la settimana 2 e la 5 il compagno con cui hai più legame (il secondo, se c'è già la riga del rientro dal prestito) lo nomina una volta,
+  coi fatti veri di `natHistory` della stagione prima (fase più alta giocata, gol) e il titolo da `trophies`. Gare da assente non contano.
+  Esempi misurati: «Ti ho visto al Mondiale, fuori ai quarti. E quei 2 gol li abbiamo visti tutti. Brutta estate, ma qui nessuno te lo fa pesare…»;
+  «Campione d'Europa! E quel gol l'abbiamo visto tutti. Adesso però qui si riparte da zero.»
+- `src/03` torneo3818 + ramo in sfuma3814; campo facoltativo `p.torneo3818`. Rosso `__CPM_NO_G3818`. Guardiano passaggi-3816 casi 7-9: verde; rosso 14 guasti.
+- Nel rosso il caso 5 una volta ha dato «stagione non cambiata» (lentezza del banco, nel verde passa): da tenere d'occhio.
