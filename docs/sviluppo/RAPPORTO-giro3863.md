@@ -7,7 +7,7 @@ Dietro la Home gala e festa si preparano gia' a pezzi (3736, 3739). Toccati prim
 
 ## Correzione (src/16)
 - `_monta3739` e la stanza di `Spogliatoio854`: tratti da 100 ms sotto la schermata d'attesa anche a scena aperta subito.
-- I giocatori di `Spogliatoio854` (festa, pre-partita, dopo partita, fascia) passano da `corpi3549`, come le altre scene dal giro 3791. Finche' si vestono la scena coperta non disegna e il suo orologio aspetta.
+- I giocatori di `Spogliatoio854` (festa, dopo partita, fascia; il pre-partita NON cambia: lo segue un altro lavoro) passano da `corpi3549`, come le altre scene dal giro 3791. Finche' si vestono la scena coperta non disegna e il suo orologio aspetta.
 - Rosso `__CPM_NO_G3863`.
 
 ## Misure (sito `dist-web`, processore x4, aperture alternate)
