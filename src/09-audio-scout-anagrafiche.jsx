@@ -262,13 +262,13 @@ const AudioMgr=(function(){
   /* [giro 3473] il contesto audio nasce mentre la schermata d'avvio aspetta (scaldaContinua3473, src/17): crearlo costa 40-60 ms a x4 e cadeva dentro
      il primo tocco. Resta in attesa e senza nodi: collegarlo, sbloccarlo e caricare i suoni e' ancora il primo tocco a farlo, come prima */
   let _pre3473=null;function prepara3473(){try{if(ctx||_pre3473||SILENT())return;const AC=window.AudioContext||window.webkitAudioContext;if(AC)_pre3473=new AC();}catch(_e){_pre3473=null;}}
-  /* [prima prova su iPhone vero, 30/12: «Ma audio non ne ha?» — rosso __CPM_NO_IPH_AUDIO] DUE CAUSE POSSIBILI SU SAFARI, tolte entrambe.
+  /* [giri 3969-3971 · PO-4196-4198 · prima prova su iPhone vero, 30/12: «Ma audio non ne ha?» — rosso __CPM_NO_G3970] DUE CAUSE POSSIBILI SU SAFARI, tolte entrambe.
      a. L'iPhone era in modalita' silenziosa: li' il Web Audio tace, a meno che la pagina dichiari la sessione «playback» (Audio Session
         API, Safari da iOS 17; WebKit bug 237322). Vale solo quando il gioco ha l'audio acceso: col muto del gioco si torna ad «ambient»,
         cosi' la musica di un'altra app non viene fermata per niente. Dove l'API non c'e' non succede nulla.
      b. Lo sblocco partiva solo al pointerdown, che col dito NON e' un gesto valido per far partire il suono (lo sono pointerup, touchend
         e click): `risveglia` riprova su quelli, e solo finche' il contesto non suona. */
-  const _iphA=()=>!(typeof window!=='undefined'&&window.__CPM_NO_IPH_AUDIO);
+  const _iphA=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3970);
   function _sessione(){try{const a=_iphA()&&typeof navigator!=='undefined'&&navigator.audioSession;if(!a)return;const t=cfg.mute?'ambient':'playback';if(a.type!==t)a.type=t;}catch(_e){}}
   function risveglia(){try{if(!_iphA()||!ctx||!unlocked||_sosp||document.hidden||ctx.state==='running'||ctx.state==='closed')return;_sessione();ctx.resume().catch(()=>{});}catch(_e){}}
   function ensureCtx(){

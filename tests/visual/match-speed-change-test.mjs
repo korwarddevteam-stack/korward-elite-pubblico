@@ -38,11 +38,13 @@ async function partita(cambi) {
     for (const c of cambi) {
       await sleep(c.dopo - atteso); atteso = c.dopo;
       /* si clicca il bottone VERO: cambiare la preferenza da fuori non esercita il percorso del giocatore */
-      const fatto = await page.evaluate(v => {
-        const et = v === 1.5 ? '1,5×' : v + '×';
-        const bs = [...document.querySelectorAll('button')].filter(x => x.textContent.trim() === et);
-        if (!bs.length) return false; bs[0].click(); return true;
-      }, c.v);
+      /* [giro 3972] i tre tasti sotto il campo (data-vel) o, sullo schermo largo, il tasto della testata che gira 1 → 1,5 → 2: prima si cercava
+         un tasto con la scritta della velocita' da raggiungere, che la testata non mostra mai, e la prova era rossa da prima */
+      let fatto = false; for (let k = 0; k < 60 && !fatto; k++) { fatto = await page.evaluate(v => {
+        const d = document.querySelector(`[data-cpm="vel3972"] [data-vel="${v}"]`); if (d) { d.click(); return true; }
+        const t = document.querySelector('[data-cpm="velocita475"]'); if (!t) return false;
+        if (t.textContent.trim() === (v === 1.5 ? '1,5×' : v + '×')) return true; t.click(); return false;
+      }, c.v); if (!fatto) await sleep(150); }
       if (!fatto) errs.push(`bottone ${c.v}× non trovato`);
     }
     await sleep(Math.max(0, FIN - atteso));
