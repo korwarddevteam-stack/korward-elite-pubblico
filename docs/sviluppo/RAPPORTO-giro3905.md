@@ -18,7 +18,7 @@ nuovi (`__CPM_NO_G3935..3938`), stesso codice e stessa macchina, giri alternati.
 - **Memoria:** 3,5-9 MB in piu' a scena aperta, che si liberano alla chiusura.
 
 ## Fatto (src/16, rosso `__CPM_NO_G3905`)
-Le masse delle chiome usano il programma grafico delle foglie e l'erba quello degli arredi: 1-2 programmi in meno in accademia, contestazione e campetto. Immagine identica (0 punti diversi su sette scene).
+Le masse delle chiome usano il programma grafico delle foglie e l'erba quello degli arredi: due programmi in meno in accademia, contestazione e campetto, uno nel preparatore. Immagine identica (0 punti diversi su sette scene).
 Accademia a freddo, x4: 28,2 -> 27,0 s, meglio in tutte e tre le coppie. Campetto: 8,23 -> 8,17 s, cioe' nessuna differenza misurabile.
 
 ## Provato e scartato

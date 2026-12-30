@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-/* [giro 2863 · PO-3090] SUL CROSS SI ARRIVA DI CORSA. Partite vere: colpo di testa (seme 826 h5) e volée da calcio d'angolo (seme 831 h5). Testimone __CPM_G2863: posizione dell'eroe
+/* [giro 2863 · PO-3090] SUL CROSS SI ARRIVA DI CORSA. Partite vere: colpo di testa e volée (semi 826 h5 e 833 h5; giro 3942: sul seme 831 h5 la volée da corner chiude il testimone quando la gamba parte, col pallone ancora a 11 u: gioco giusto, scena non piu' giudicabile). Testimone __CPM_G2863: posizione dell'eroe
    e del pallone per fotogramma mentre il cross vola. Verde: l'eroe percorre almeno 2,2 u, mai oltre 8 u/s, e alla fine del volo il pallone sta entro 1,3 u da lui (in pianta).
    Rosso (__CPM_NO_G2863): percorre meno di 0,6 u. Meno di 20 fotogrammi = non giudicato = rosso. CPM_CASI=seme:hl,… */
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-const CASI = (process.env.CPM_CASI || '826:5,831:5').split(',').map(x => x.split(':'));
+const CASI = (process.env.CPM_CASI || '826:5,833:5').split(',').map(x => x.split(':'));
 const gira = ([seme, hl], rosso) => new Promise(fine => { const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gv2863-'));
   const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: 'ignore', env: { ...process.env, CPM_OUT: dir, CPM_SEME: seme, CPM_HL: hl, CPM_POLITICA: 'shot', CPM_OGNI: '900', CPM_ARRAY: '__CPM_G2863', CPM_FLAGS: rosso ? '__CPM_NO_G2863' : '' } });
   p.on('exit', () => { let A = []; try { A = JSON.parse(fs.readFileSync(dir + '/array.json')) || []; } catch (e) {} fs.rmSync(dir, { recursive: true, force: true });

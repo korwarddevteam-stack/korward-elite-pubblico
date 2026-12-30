@@ -25,9 +25,11 @@ async function braccio(flag, gi, esito) {
   const R = await page.evaluate(() => window.__FI21 || []).catch(() => []); await page.close().catch(() => {});
   let iL = -1, f0 = false; for (let i = 0; i < R.length; i++) { if (R[i][1] === 'fiato577') f0 = true; if (f0 && /^(applauso|grinta|cielo)577$/.test(R[i][1])) break; if (R[i][1] === 'lift' || R[i][1] === 'miss' || /577$/.test(R[i][1]) && R[i][1] !== 'fiato577' && R[i][1] !== 'sconforto577') iL = i; }
   /* [giro 2678] dopo il fiato la festa continua verso il pubblico (festa-2678): qui si giudica il solo fiato, nel primo secondo e mezzo dopo l'esultanza */
-  const D0 = iL >= 0 ? R.slice(iL + 1) : [], D = D0.filter(x => x[0] - D0[0][0] <= 1.6);
+  const D0 = iL >= 0 ? R.slice(iL + 1) : [], D1 = D0.filter(x => x[0] - D0[0][0] <= 1.6);
+  /* [giro 3942] oggi il gol di gi64 si festeggia senza un gesto col nome (pugni e braccia al cielo della festa, visto nelle foto): senza segnaposto si giudica il secondo e mezzo prima che riparta la festa verso il pubblico */
+  const iF = R.findIndex(x => /^(applauso|grinta|cielo)577$/.test(x[1])), iH = R.map(x => x[1]).lastIndexOf('header'), D = iL >= 0 ? D1 : iF > 0 ? R.slice(0, iF).filter(x => R[iF][0] - x[0] <= 1.5) : iH > 0 ? R.filter(x => x[0] - R[iH][0] >= 3.5 && x[0] - R[iH][0] <= 5) : [];/* braccio rosso: nessuna ripresa col nome, stesso tratto contato dalla fine del colpo di testa */
   const fi = D.filter(x => x[1] === 'fiato577' || x[1] === 'sconforto577'/* giro 2981: dopo un errore il gesto ha il suo nome */), fw = fi.slice(Math.floor(fi.length / 3)).map(x => x[2]);
-  const r = { campioni: R.length, esultanza: iL >= 0, dopo_s: D.length ? +(D[D.length - 1][0] - D[0][0]).toFixed(2) : 0, fiato: D.length ? +(fi.length / D.length).toFixed(2) : 0, respiro_cm: fw.length ? +((Math.max(...fw) - Math.min(...fw)) * 100).toFixed(1) : 0 };
+  const r = { campioni: R.length, esultanza: iL >= 0 || iF > 0 || iH > 0, dopo_s: D.length ? +(D[D.length - 1][0] - D[0][0]).toFixed(2) : 0, fiato: D.length ? +(fi.length / D.length).toFixed(2) : 0, respiro_cm: fw.length ? +((Math.max(...fw) - Math.min(...fw)) * 100).toFixed(1) : 0 };
   console.log(`  gi${gi} ${esito} ${flag || 'verde'}: ${JSON.stringify(r)}`); return r;
 }
 const V = await braccio('', 64, 'success'), Rr = await braccio('__CPM_NO_G2121B', 64, 'success'), V2 = await braccio('', 5, 'fail'), R2 = await braccio('__CPM_NO_G2121B', 5, 'fail');

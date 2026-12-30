@@ -7,9 +7,9 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 const SCENE = process.env.CPM_SCENE || '31,133,155,189';
-const film = rosso => new Promise(ok => {
+const film = (rosso, gi) => new Promise(ok => {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), 'in1800-'));
-  const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: ['ignore', 'inherit', 'inherit'], env: { ...process.env, CPM_OUT: d, CPM_GI: SCENE, CPM_AZ: 0,
+  const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: ['ignore', 'inherit', 'inherit'], env: { CPM_CASO: '1', ...process.env, CPM_OUT: d, CPM_GI: gi, CPM_AZ: 0,
     CPM_ESITO: 'success', CPM_OGNI: 0, CPM_SEC: 4, CPM_FLAGS: '__CPM_NO_G1978' + (rosso ? ',__CPM_NO_G1800' : '')/* la vista da vicino del contrasto (giro 1978) ha il suo guardiano, contrasto-1978: qui si misura solo il finale */ } });
   p.on('exit', () => { let S = {}; try { S = JSON.parse(fs.readFileSync(d + '/scene.json')); } catch (e) {} fs.rmSync(d, { recursive: true, force: true }); ok(S); });
 });
@@ -19,7 +19,7 @@ const misura = F => { F = (F || []).filter(f => f.ph === 'hl_result' && f.hf && 
   return { n: F.length, taglia: +med(U.map(f => (f.hh[1] - f.hf[1]) / 2)).toFixed(3), alta: +med(U.map(f => f.c[1])).toFixed(2), busto: +med(U.map(f => (f.hh[1] + f.hf[1]) / 2)).toFixed(2),
     eroe: +(F.filter(f => dentro(f.hf) || dentro(f.hh)).length / F.length).toFixed(2), passo: +passo.toFixed(2), salto: +salto.toFixed(2) }; };
 let ko = 0; const no = m => { console.log('✗ ' + m); ko++; };
-const [V, R] = await Promise.all([film(false), film(true)]);
+const V = {}, R = {}; for (const gi of SCENE.split(',')) { const [v, r] = await Promise.all([film(false, gi), film(true, gi)]); Object.assign(V, v); Object.assign(R, r); }/* [giro 3942] una scena per pagina: in fila sulla stessa pagina la camera ripartiva dalla scena di prima (gi155 0,8 da sola, fino a 2,3 u in fila) */
 for (const gi of SCENE.split(',')) { const v = misura(V[gi]), r = misura(R[gi]); console.log(`  gi${gi} verde ${JSON.stringify(v)} · rosso ${JSON.stringify(r)}`);
   if (!v || !r) { no(`gi${gi}: non giudicato`); continue; }
   if (!(v.taglia >= 0.2 && v.taglia <= 0.3)) no(`gi${gi}: eroe alto ${v.taglia}`); if (v.alta > 2.8) no(`gi${gi}: camera a ${v.alta} u`); if (!(v.busto >= -0.5 && v.busto <= 0.2)) no(`gi${gi}: busto a ${v.busto}`);
