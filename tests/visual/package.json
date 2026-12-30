@@ -400,6 +400,7 @@
     "quadro-1859": "node quadro-1859.mjs",
     "scatto-1860": "node scatto-1860.mjs",
     "consegna-1861": "node consegna-1861.mjs",
+    "rimessa-volo-3858": "node rimessa-volo-3858.mjs",
     "scatto-tira-3855": "node scatto-tira-3855.mjs",
     "solo-portiere-3824": "node solo-portiere-3824.mjs",
     "muro-tocca-1863": "node muro-tocca-1863.mjs",

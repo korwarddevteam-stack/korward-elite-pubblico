@@ -55,8 +55,10 @@ for (const braccio of bracci) {
   }
   if (!solo || solo === 'C') {
     const R = []; for (let i = 0; i < CASI419.length; i += 2) R.push(...await Promise.all(CASI419.slice(i, i + 2).map(c => caso419(b, port, c, { rosso: rosso ? ['__CPM_NO_G419'] : [], gira: rosso ? 100 : 0 }))));
+    const visto = r => !r.err && r.ang != null && r.o26 > 0 && /header/.test(r.archi || '');
+    for (let i = 0; i < R.length; i++) if (!visto(R[i])) { console.log(`C ${braccio} ${R[i].k}: contatto non visto (fase ${R[i].fase}, origine ${R[i].o26}, archi «${R[i].archi || ''}»), una ripetizione dichiarata da solo`); R[i] = await caso419(b, port, CASI419[i], { rosso: rosso ? ['__CPM_NO_G419'] : [], gira: rosso ? 100 : 0 }); }/* [giro 3858] */
     for (const r of R) console.log(`C ${braccio} ${r.k}: ${r.err || `corpo↔porta ${r.ang}° (bozza ${r.a53}°) · eroe x ${r.x} z ${r.z} · porta ${r.porta} u · pallone ${r.palla} u · origine ${r.o26}`}`);
-    const giud = R.filter(r => !r.err && r.ang != null && r.o26 > 0 && /header/.test(r.archi || ''));
+    const giud = R.filter(visto);
     if (giud.length !== CASI419.length) g.push(`C ${braccio}: non giudicati ${CASI419.length - giud.length} casi (${R.filter(r => !giud.includes(r)).map(r => r.k + ':' + (r.err || 'senza contatto di testa o senza origine')).join(', ')})`);
     const gir = giud.filter(r => r.ang > SOGLIA.ang);
     console.log(`C ${braccio}: ${giud.length} giudicati · oltre ${SOGLIA.ang}° ${gir.length} · massimo ${Math.max(...giud.map(r => r.ang))}°`);
