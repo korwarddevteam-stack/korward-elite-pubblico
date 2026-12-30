@@ -4732,6 +4732,15 @@ function migratePlayer(player){if(typeof window!=="undefined"&&window.__CPM_NO_G
     if(!('jerseyNum' in newP)){newP={...newP,jerseyNum:(typeof numeroIniziale639==="function"?numeroIniziale639(newP):0)||10,jerseyNumSeason:0};changed=true;} // Sprint 74 · [giro 639 PO-823] numero iniziale dal ruolo, libero nel club (Antonio 05/12 14:32, questionario: «Uno libero dal ruolo»); chi ha gia' jerseyNum non cambia
     if(!('yellAccum' in newP)){newP={...newP,yellAccum:0,isSuspended:false,seasonCards:{y:0,r:0}};changed=true;} // Sprint 75
     if(!('leagueOverrides' in newP)){newP={...newP,leagueOverrides:{}};changed=true;} // Sprint 84
+    /* [bug carriera 30/12] SCADENZA DOPO IL PRESTITO, SALVATAGGI GIA' SCRITTI. Fino alla correzione del rientro/riscatto la scadenza veniva
+       scritta una stagione piu' in la' della durata. Si ripara SOLO se il caso e' certo: nessun prestito in corso, contratto valido con
+       scadenza = stagione + durata (ogni firma giusta da' stagione + durata - 1, e il passaggio di stagione conserva la differenza) e nel
+       diario c'e' la fine di un prestito (giro 1924: «Fine del prestito…» / «Resti…» a W38). Senza la riga nel diario non si tocca nulla.
+       Rosso window.__CPM_NO_GSCAD (insieme alla correzione del passaggio di stagione). */
+    try{const _c30=newP.contract,_sn30=newP.season||1;
+      if(!(typeof window!=='undefined'&&window.__CPM_NO_GSCAD)&&!newP.loan&&!newP.contractExpired&&_c30&&(_c30.duration|0)>=1&&_c30.expiresAtSeason===_sn30+(_c30.duration|0)
+        &&(newP.diary||[]).some(d=>d&&d.week===38&&d.type==="story"&&(d.season||0)<_sn30&&/^(Fine del prestito|Resti )/.test(String(d.headline||"")))){
+        newP={...newP,contract:{..._c30,expiresAtSeason:_c30.expiresAtSeason-1}};changed=true;}}catch(_e30){}
     // [7.0.2 collaudo PO «la Salernitana è ANCORA marrone, anche in partita»] REFRESH identità visiva del club:
     //   il save porta uno SNAPSHOT del club (copiato alla firma) → i colori sociali corretti in CLUBS (7.0.0)
     //   non arrivavano mai ai save esistenti. Risincronizza SOLO n/a/c/c2/nat per id — MAI lg (le promozioni
@@ -4920,6 +4929,16 @@ function cap1426(t){t=String(t);return t.charAt(0).toUpperCase()+t.slice(1);}
 const _TC1480=[null,["gli ottavi di finale","agli ottavi di finale"],["i quarti di finale","ai quarti di finale"],["la semifinale","in semifinale"],["la finale","in finale"]];
 /* [giro 1482] la gara della Nazionale si gioca senza l'eroe se e' infortunato (rosso __CPM_NO_G1482 = di prima) */
 function assente1482(p){if(typeof window!=='undefined'&&window.__CPM_NO_G1482)return false;return !!(p&&p.injured&&(p.injuryWeeks||0)>0);}
+/* [bug carriera 29/12] L'ESTATE GUARISCE ANCHE L'EROE. I compagni (giro 914) recuperano 8 settimane al cambio di stagione; l'eroe no:
+   misurato (sonda settimana per settimana, 2 carriere su 5), infortunio di 3 settimane alla W.38, alla W.1 della stagione nuova ancora
+   2 settimane di stop e le prime due giornate saltate, dopo tutta l'estate. Ora al cambio di stagione l'infortunio dell'eroe scala delle
+   stesse 8 settimane dei compagni: uno stop corto e' guarito (niente malus del rientro: c'e' stata la preparazione), uno lungo continua con
+   le settimane che restano. Puro: {} se non c'e' nulla da cambiare. Rosso window.__CPM_NO_GESTATE = come prima. */
+const ESTATE_SETT_INF=8;
+function estateInfortunio(p){if((typeof window!=='undefined'&&window.__CPM_NO_GESTATE)||!p)return {};
+  if(p.injured&&(p.injuryWeeks||0)>0){const r=Math.max(0,(p.injuryWeeks||0)-ESTATE_SETT_INF);
+    return r>0?{injuryWeeks:r,returnPenaltyWeeks:0}:{injured:false,injuryWeeks:0,injuryType:null,justRecovered:false,returnPenaltyWeeks:0};}
+  return (p.returnPenaltyWeeks||0)>0?{returnPenaltyWeeks:0}:{};}
 function turnoCoppa1480(n,prep){const t=_TC1480[n|0];const _w=typeof window!=='undefined'?window:{};
   if(!t||_w.__CPM_NO_G1480){const N=["","Ottavi di Finale","Quarti di Finale","Semifinale","FINALE"][n|0]||"KO";return prep==="a"?"ai "+N:"i "+N;}
   return prep==="a"?t[1]:t[0];}
@@ -5532,7 +5551,7 @@ function chi2797(k,player){k=String(k||"");const p=player||{},c=p.club||{},ab="#
   if(/^(patto|saga)/.test(k))return null;return{tipo:"giocatore",chiave:p.name,tinta:c.c||"#8e1f33"};}
 /* [giro 3087 · PO-3314] il colloquio col presidente: una domanda alla volta, tre risposte, e la sua reazione prima della domanda dopo. I testi e gli
    effetti sono in src/03 (colloquio3087); qui solo il foglio. Se si chiude a meta' non succede niente: si ricomincia dalla prima domanda. */
-function Colloquio3087({player,onFine}){const C=React.useMemo(()=>colloquio3087(player),[]),[ids,setIds]=useState({}),n=Object.keys(ids).length,x=C.scambi[n]||null,pr=n?C.scambi[n-1]:null,sc=pr&&pr.r.find(r=>r.id===ids[pr.k]),chi=chi2797("presidente",player);
+function Colloquio3087({player,onFine}){const C=React.useMemo(()=>colloquio3087(player),[]),[ids,setIds]=useState({}),n=Object.keys(ids).length,x=scambio3814(C.scambi[n]||null,ids),pr=n?scambio3814(C.scambi[n-1],ids):null,sc=pr&&pr.r.find(r=>r.id===ids[pr.k]),chi=chi2797("presidente",player);
   const fx=sc?testo3087(effetti3087(player,sc.fx)):C.mem&&C.mem.d?testo3087(effetti3087(player,{rap:C.mem.d})):"",am=(player.proStatus||"u18")==="pro"&&_g337()?ambizione337(player,(player.standings||[]).length):null;
   React.useLayoutEffect(()=>{const e=document.querySelector(".cpm-pan150 [data-cpm='colloquio3087']");let g=e;while(g&&!(g.scrollHeight>g.clientHeight+2&&/auto|scroll/.test(getComputedStyle(g).overflowY)))g=g.parentElement;if(g)g.scrollTop=0;},[n]);
   const lui=t=><div className="cin-dice" style={{fontSize:FS.body,fontWeight:700,color:TH.text,lineHeight:1.4}}>«{t}»</div>;

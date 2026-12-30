@@ -23,7 +23,7 @@ try {
       await page.addInitScript(([d, t, r]) => { window.__CPM_GLB = false; if (r) window.__CPM_NO_G1644 = 1;
         if (!sessionStorage.getItem('p1644')) { localStorage.clear(); for (const k in d) localStorage.setItem(k, d[k]); if (t) localStorage.setItem('cpm-testo-grande', t); sessionStorage.setItem('p1644', '1'); } }, [INIT, sc.t, braccio === 'rosso']);
       await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html`, { waitUntil: 'load', timeout: 90000 });
-      await page.waitForSelector('[data-cpm="prossima-v2"]', { timeout: 90000 }); await sleep(2500);
+      await page.waitForSelector('[data-cpm="prossima-v2"]', { timeout: 90000 }); await sleep(2500); await page.evaluate(()=>{const b=[...document.querySelectorAll('[data-cpm="bentornato-383"] button')].find(x=>/riprendi da qui/i.test(x.innerText));if(b)b.click();}).catch(()=>{}); await sleep(600); /* [giro 1325] il «Bentornato» del 383 copre la Home se il salvataggio e' vecchio: si chiude come fa il giocatore */
       const m = await page.evaluate(() => {
         const b = [...document.querySelectorAll('[data-cpm="prossima-v2"] button')].find(x => /avvia stagione/i.test(x.innerText)); if (!b) return null;
         const r = b.getBoundingClientRect(); const cx = r.left + r.width / 2, cy = r.top + r.height / 2;

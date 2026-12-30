@@ -17,7 +17,7 @@ await page.waitForFunction(() => window.React && window.THREE && document.getEle
 if (process.env.CPM_GUASTO === '1') await page.evaluate(() => { const f = _elenco3454; _elenco3454 = (...a) => { const E = f(...a); if (E.I.length > 9 && !E.rotto) { E.rotto = 1; E.Q[0] += 0.2; } return E; }; });
 await page.evaluate(() => { const f = _pelleMano1882; window.__MIS = null; let k = 0; _pelleMano1882 = (...a) => { const M = window.__MIS; if (!M) return f(...a);
   const fai = r => { window.__CPM_NO_G3454 = r; const t = performance.now(), v = f(...a); M[r ? 'p' : 'o'] += performance.now() - t; window.__CPM_NO_G3454 = 0; return v; };
-  let v, w; if (k++ % 2) { v = fai(0); w = fai(1); } else { w = fai(1); v = fai(0); } M.n++; if (v && v.n > 20) M.piene++; if (JSON.stringify(v) !== JSON.stringify(w)) { M.diversi++; M.es = M.es || JSON.stringify([v, w]); } return v; }; });
+  let v, w; if (k++ % 2) { v = fai(0); w = fai(1); } else { w = fai(1); v = fai(0); } M.n++; if (v && v.n > 20) M.piene++; const st = q => q && a[4] ? JSON.stringify([q.n, q.min]) : JSON.stringify(q);/* [giro 3789] chi chiede solo il punto piu' basso (quinto dato) non riceve altro: li' si confrontano punti e minimo */ if (st(v) !== st(w)) { M.diversi++; M.es = M.es || JSON.stringify([v, w]); } return v; }; });
 let o = 0, pr = 0; for (const n of ['spogliatoiopiccolo', 'natale2', 'grazie2']) {
   const r = await page.evaluate(async ([comp, props]) => { const M = window.__MIS = { n: 0, piene: 0, diversi: 0, o: 0, p: 0 }, W = window.__CPM_G3454; W.elenchi = W.ripresi = 0;
     const dt = ms => new Promise(k => setTimeout(k, ms)), el = document.createElement('div'); el.style.cssText = 'position:fixed;inset:0;background:#000;z-index:99999'; document.body.appendChild(el);

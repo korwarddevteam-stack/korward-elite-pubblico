@@ -17,8 +17,12 @@ const g = [];
 for (const arm of ARMI) {
   const js = `/tmp/parata-948-${arm}-${process.pid}.json`;
   const env = { ...process.env, CPM_PARATA: '1', CPM_GLB: '1', CPM_JSON: js, CPM_SEMI: process.env.CPM_SEMI || '1234,99', CPM_FLAG: arm === 'rosso' ? '__CPM_NO_G948,__CPM_NO_G1807'/* [giro 2658] dal giro 1807 sul tiro del compagno stringe anche la sua camera: col solo 948 spento la parata restava vicina */ : '' };
+  const viste = o => (o || []).reduce((n, q) => n + q.W.filter(S => S.ok === 'chance' && !(S.m298 && S.m298 !== 'saved') && S.f.some(x => x[1] !== 'assist_shot')).length, 0);
   const r = spawnSync(process.execPath, [new URL('./misura-710.mjs', import.meta.url).pathname], { env, encoding: 'utf8', maxBuffer: 64 << 20 });
   let out = null; try { out = JSON.parse(fs.readFileSync(js, 'utf8')); fs.unlinkSync(js); } catch (e) {}
+  /* [giro 3762] sul runner nelle due partite capitano a volte solo 2 parate del compagno: se ne gioca una terza (seme 7), una volta sola */
+  if (out && viste(out) < 3 && !process.env.CPM_SEMI) { const j2 = js + '.2'; spawnSync(process.execPath, [new URL('./misura-710.mjs', import.meta.url).pathname], { env: { ...env, CPM_JSON: j2, CPM_SEMI: '7' }, encoding: 'utf8', maxBuffer: 64 << 20 });
+    try { out = out.concat(JSON.parse(fs.readFileSync(j2, 'utf8'))); fs.unlinkSync(j2); console.log(arm + ': terza partita giocata (seme 7)'); } catch (e) {} }
   if (!out) { g.push(arm + ': sonda senza dati (uscita ' + r.status + ') ' + String(r.stderr || '').slice(-300)); continue; }
   const H = [], fuori = [], torna = []; let n = 0;
   for (const o of out) for (const S of o.W) {
