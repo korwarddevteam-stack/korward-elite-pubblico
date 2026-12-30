@@ -7,10 +7,13 @@
    dall'ultima volta che supera 2,5 u dal punto di partenza del portatore. Da li' si misurano, sul punto guidato del portatore:
      corsa    distanza dal punto di partenza a fine film;
      ritardo  tempo di scena fino a 0,6 u di strada;
-     vicino   distanza minima dall'eroe dopo il primo passo.
+     vicino   distanza minima dall'eroe da quando il portatore si e' mosso di 0,6 u dal suo punto (giro 3835: prima si guardava solo da quando il pallone se n'era andato,
+              e l'incrocio fra i due corpi, a 1-1,1 s, restava fuori).
    VERDE, ogni seme: corsa fra 3 e 8,3 u, ritardo <= 0,8 s, vicino >= 1 u.
    ROSSO __CPM_NO_G1594: corsa <= 1,5 u dopo la partenza del pallone, ogni seme.
-   ROSSO __CPM_NO_G3431: in almeno un seme l'eroe che riparte lo sfiora (vicino < 1 u).
+   [giro 3835 PO-4062] IL BRACCIO ROSSO __CPM_NO_G3431 E' TOLTO. Le regole arrivate dopo (3725 e 3765: il battuto passa di slancio o parte subito dal lato lontano dalla camera) tengono libera la
+   strada dell'eroe anche a 3431 spento: misurato su gi31 az. 0, 1 e 2, gi133, gi138 e gi155 az. 1, spegnendo anche la 3765, distanza minima uguale entro 0,05 u. Il verde continua a pretendere
+   almeno 1 u; per quella sola misura non c'e' piu' una prova del rosso.
    [giro 3431] il massimo della corsa passa da 7 a 8,3: ai 6 u della rincorsa si aggiunge lo scarto di lato (fino a 2,3 u) con cui lascia passare l'eroe. Il rosso
    passa da 1 a 1,5: anche fermo lo sposta di circa 1 u la regola che libera la vista della camera (giro 1806). La distanza dall'eroe chiesta sale da 0,8 a 1.
    USO: CPM_SEMI=3,8 node perde-palla-1594.mjs   USCITA 0 verde · 1 rosso · 2 non giudicato */
@@ -38,11 +41,12 @@ function misura(A) {
   const P = f => { const q = f[4].find(x => x[0] === oi); return [q[1], q[2]]; }, p0 = P(R[0]);
   let j = R.length; while (j > 1 && d2(p0, R[j - 1][2]) > 2.5) j--; if (j >= R.length) return null;
   const v = P(R[j]), t0 = R[j][1]; let passo = null, vicino = 99; for (let k = j; k < R.length; k++) { if (passo == null && d2(P(R[k]), v) > 0.6) passo = R[k][1] - t0; if (passo != null) vicino = Math.min(vicino, d2(P(R[k]), R[k][3])); }
+  { let mosso = false; for (const f of R) { if (!mosso && d2(P(f), p0) > 0.6) mosso = true; if (mosso) vicino = Math.min(vicino, d2(P(f), f[3])); } }
   const L = P(R[R.length - 1]); return { portatore: oi, via: +(t0 - R[0][1]).toFixed(2), corsa: +d2(L, p0).toFixed(2), corsaDopo: +d2(L, v).toFixed(2), ritardo: passo == null ? null : +passo.toFixed(2), vicino: +vicino.toFixed(2), campioni: R.length };
 }
-const BR = ['', '__CPM_NO_G1594', '__CPM_NO_G3431'], LAV = SEMI.flatMap(s => BR.map(f => [s, f])), M = {};
+const BR = ['', '__CPM_NO_G1594'], LAV = SEMI.flatMap(s => BR.map(f => [s, f])), M = {};
 { let q = 0; const corri = async () => { while (q < LAV.length) { const [s, f] = LAV[q++]; const A = await film(s, f); M[s + f] = A && misura(A); console.log(`  seme ${s} ${f || 'verde'}: ${JSON.stringify(M[s + f])}`); } }; await Promise.all([corri(), corri(), corri()]); }
 if (LAV.some(([s, f]) => !M[s + f])) { console.log('PERDE-PALLA-1594 NON GIUDICATO'); process.exit(2); }
-const V = SEMI.map(s => M[s]), okV = V.every(v => v.corsa >= 3 && v.corsa <= 8.3 && v.ritardo != null && v.ritardo <= 0.8 && v.vicino >= 1), okR = SEMI.every(s => M[s + '__CPM_NO_G1594'].corsaDopo <= 1.5), okL = Math.min(...SEMI.map(s => M[s + '__CPM_NO_G3431'].vicino)) < 1;
-console.log(okV && okR && okL ? 'PERDE-PALLA-1594 VERDE' : `PERDE-PALLA-1594 ROSSO (verde ${okV} · rosso 1594 separa ${okR} · rosso 3431 separa ${okL})`);
-process.exit(okV && okR && okL ? 0 : 1);
+const V = SEMI.map(s => M[s]), okV = V.every(v => v.corsa >= 3 && v.corsa <= 8.3 && v.ritardo != null && v.ritardo <= 0.8 && v.vicino >= 1), okR = SEMI.every(s => M[s + '__CPM_NO_G1594'].corsaDopo <= 1.5);
+console.log(okV && okR ? 'PERDE-PALLA-1594 VERDE' : `PERDE-PALLA-1594 ROSSO (verde ${okV} · rosso 1594 separa ${okR})`);
+process.exit(okV && okR ? 0 : 1);

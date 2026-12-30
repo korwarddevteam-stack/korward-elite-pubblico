@@ -116,7 +116,10 @@ async function partita(nome, schermo, mobile) {
   const PC = []; for (let i = 0; i < 16; i++) { PC.push(await pg.evaluate(() => { const e = document.querySelector('[data-cpm="avanzamento233"]'); if (!e) return null; const b = e.getBoundingClientRect(); return { pct: +e.getAttribute('data-pct'), vis: getComputedStyle(e).display !== 'none' && b.width > 40 && b.top >= 0 && b.right <= innerWidth + 1, testo: e.innerText.trim() }; }).catch(() => null)); await sleep(250); }
   if (FOTO) await pg.screenshot({ path: `${FOTO}/${ROSSO ? 'rosso' : 'verde'}-${nome}-carriera-pillola.png` });
   const pilC = PC.filter(p => p && p.vis), pctC = [...new Set(pilC.map(p => p.pct))];
-  const prima = rete.L.filter(x => x.tappa === 'menu').length; rete.tappa = 'partita';
+  /* dal giro 3627 (PO-3854), con una carriera salvata, il menu scalda APPOSTA il solo corpo della prima scena (3,7 MB, una volta): e' l'unico file ammesso,
+     una richiesta sola; qualunque altro modello, o lo stesso due volte, resta rosso. Senza salvataggi (parte 1) i modelli ammessi restano zero. */
+  const CALDO3627 = '/cgtrader-review-lod1-kit-adapter.glb', sulMenu = rete.L.filter(x => x.tappa === 'menu'), caldi = sulMenu.filter(x => x.u.endsWith(CALDO3627)).length;
+  const diTroppo = sulMenu.filter((x, i) => !(x.u.endsWith(CALDO3627) && sulMenu.findIndex(y => y.u === x.u) === i)); const prima = diTroppo.length; rete.tappa = 'partita';
   for (let a = 0; a < 16; a++) { if (await pg.evaluate(() => typeof window.__CPM_PHASE === 'function')) break; await pg.evaluate(() => { const C = window.__CPM_CAREER; C.dismiss(); if (C.playMatch() === true) return; C.step(); }); await sleep(1500); }
   await pg.evaluate(() => window.__CPM_AUTOPLAY && window.__CPM_AUTOPLAY(true, { seed: 9090, policy: 'seeded', tickMs: 300 }));
   const C = []; const t0 = Date.now(); let nPronti = 0, fotoA = false;
@@ -130,7 +133,7 @@ async function partita(nome, schermo, mobile) {
   const pctA = [...new Set(C.filter(c => c.att && c.pct != null).map(c => c.pct))], pctP = [...new Set(C.filter(c => c.pilVis && c.pil != null).map(c => c.pil))]; const visto = C.filter(c => c.att || c.pilVis).length;
   const Lp = rete.L.filter(x => x.tappa !== 'menu'); const byte = Lp.reduce((s, x) => s + x.b, 0); const nomi = rete.L.map(x => x.u.split('/').pop());
   console.log(`  [${nome}] fasi: ${C.filter((c, i) => i === 0 || c.ph !== C[i - 1].ph || c.att !== C[i - 1].att || c.pr !== C[i - 1].pr).map(c => `${(c.t / 1000).toFixed(0)}s ${c.ph}${c.att ? ' ATTESA ' + c.pct + '%' : ''} ${c.pr || ''}`).join(' → ').slice(0, 600)}`);
-  g(3, prima === 0, `${nome}: modelli chiesti restando sul menu: ${prima}${prima ? ' (' + rete.L.filter(x => x.tappa === 'menu').slice(0, 3).map(x => x.u.split('/').pop()).join(', ') + '…)' : ''}`);
+  g(3, prima === 0, `${nome}: modelli chiesti restando sul menu, oltre al corpo scaldato dal giro 3627 (${caldi}): ${prima}${prima ? ' (' + diTroppo.slice(0, 3).map(x => x.u.split('/').pop()).join(', ') + '…)' : ''}`);
   g(3, Lp.filter(x => /\.glb$/.test(x.u)).length >= 5, `${nome}: modelli chiesti dall'ingresso in carriera in poi: ${Lp.length} file, ${MB(byte)} MB (${rete.L.filter(x => x.tappa === 'carriera').length} in carriera, ${rete.L.filter(x => x.tappa === 'partita').length} all'apertura della partita)`);
   g(3, pilC.length >= 3 && pctC.length >= 2 && pctC[pctC.length - 1] > pctC[0] && /giocatori/i.test(pilC[0].testo), `${nome}: in carriera la pillola d'avanzamento e' in vista ${pilC.length}/16 campioni, percentuale ${pctC.join('→') || '-'}${pilC[0] ? ' · «' + pilC[0].testo + '»' : ''}`);
   g(3, in3D.length >= 12 && nudi.length === 0, `${nome}: scena 3D in vista senza corpi pronti: ${nudi.length} campioni su ${in3D.length}${nudi[0] ? ' (primo: ' + nudi[0].ph + ' ' + nudi[0].pr + ')' : ''}`);
