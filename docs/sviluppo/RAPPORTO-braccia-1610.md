@@ -1853,3 +1853,24 @@ Solo prove, gioco invariato.
 - Misure: porta nel quadro 100% (rosso 17%), pallone e ricevente in volo 100%, passo della camera al massimo 0,42 u a fotogramma.
 - Guardiano `cross-porta-3883` (una sola scena: in otto partite cercate non ne sono uscite altre). Bracci rossi di marcatore-rete-3155 e secondo-palo-2780: spengono anche il 3883. Verdi 13 controlli sui cross e sul tiro del compagno.
 - Rosso gia' prima di questo giro: respinta-lunga-2275 (braccio di confronto, 0,85 contro 0,5). Non girati: gate completo, partita-vera, telefono, cross-area-1281 e fasce-364 (lenti, al treno).
+
+## Giro 3897 · PO-4124 — Gol del compagno sul cross: la camera resta su chi ha segnato
+
+- **Difetto** (partite intere, semi 497 e 500): dopo il gol su cross dell'eroe, circa 1 s dopo la rete la camera saltava sull'eroe da solo, di viso sul prato, e chi aveva segnato finiva tagliato dal bordo.
+- **Correzione** (`src/12`, regola 3166): l'attesa sul marcatore vale anche per la camera del cross (blocco 1281), se chi ha segnato resta nel quadro. Se esce dal quadro vale il ripiego del 2203. Rosso `__CPM_NO_G3897`.
+- **Misura** (guardiano `festa-cross-3897`, 2 scene): fotogrammi dopo la rete con porta e marcatore 124-125, eroe nel quadro a fine scena 100%; rosso 52 e 0%.
+- Foto: `festa-cross-3897-prima.jpg` / `-dopo.jpg` (cartella del progetto).
+
+## Giro 3898 · PO-4125 — Tre controlli riparati (solo prove)
+
+- `respinta-lunga-2275` e `assist-marcatore-3166`: partenza dell'orologio fissa (`CPM_CASO 1`), il braccio rosso cambiava da un giro all'altro. `assist-marcatore-3166` misura anche quanto lo sguardo si allontana da quello del gol (verde 0,02 rad, limite 0,15; rosso 0,53-0,83, limite 0,3).
+- `assist-subito-2203`: spenti nei due bracci anche 3883 e 3897, che tengono il marcatore nel quadro: il controllo giudica solo il ripiego. Senza spegnerli il caso non si presenta in quella scena.
+- Non girati: gate completo, partita-vera, telefono.
+
+## Giro 3899 · PO-4126 — Passaggio intercettato: la camera va subito da chi ha preso il pallone
+
+- **Difetto** (partita vera, seme 503 hl 2, uno-due): per oltre un secondo la camera inseguiva il pallone da un lato, poi il finale la portava dall'altro girando dietro l'eroe: 41-43 fotogrammi di fila (1,4 s) senza pallone sullo schermo.
+- **Correzione** (`src/12`, finale 1800): col passaggio intercettato (`_i99`) il finale parte appena l'avversario ha il pallone, senza aspettare il riquadro, e gira subito dal lato giusto (`k48`); vicino alla linea laterale, dove la camera non puo' arretrare, si mira un po' piu' in basso. Rosso `__CPM_NO_G3899`.
+- **Misura** (guardiano `intercetto-svelto-3899`): pallone fuori al massimo 17 fotogrammi di fila (0,6 s), dentro negli ultimi 45; rosso 41. `intercetto-quadro-3734`: gi57 0,80, media 0,96.
+- **Gia' rosso prima di questo giro**: `intercetto-prato-2637` (11 fotogrammi contro 10, uguale sulla base 088e7788c). Non corretto qui.
+- Foto: `intercetto-svelto-3899-prima.jpg` / `-dopo.jpg`. Non girati: gate completo, partita-vera, telefono.

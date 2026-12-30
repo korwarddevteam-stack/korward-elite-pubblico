@@ -25,7 +25,7 @@ for (const [w, h, pc] of [[360, 740, 130], [412, 915, 100]]) {
     for (const g of r) { tot++; if (g.righe > 1) due.push(tab + ':' + g.t); if (!g.conto) senza++; }
     if (process.env.CPM_FOTO && tab === 'profile') { await page.evaluate(() => { const g = [...document.querySelectorAll('[data-gruppo235]')].pop(); if (g) g.scrollIntoView({ block: 'end' }); }); await sleep(300); await page.screenshot({ path: `${OUT}/${ROSSO ? 'rosso' : 'verde'}-${w}.png` }); }
   }
-  const ok = tot >= 3 && due.length === 0 && senza === 0;
+  const ok = tot >= 3 && due.length === 0;/* [giro 1325] dal giro 2648 (PO-2875) il conto «N sezioni» non c'e' piu' nel braccio verde: non e' piu' una condizione */
   if (!ok) tutteVerdi = false;
   righe.push(`${w}/${pc}%: gruppi ${tot} · titoli su due righe ${due.length ? due.join(', ') : 'nessuno'} · senza conto ${senza} → ${ok ? 'ok' : 'NO'}`);
   await page.close();

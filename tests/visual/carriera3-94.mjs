@@ -141,7 +141,8 @@ async function d5ui() {
   await page.waitForSelector('[data-cpm="trainer281-piano"]', { timeout: 15000 }).catch(() => {});
   const t = await page.evaluate(() => { const e = document.querySelector('[data-cpm="trainer288-resa-tiro"]'); return e ? e.textContent.trim() : null; });
   console.log('D5 schermata livello 0: ' + t);
-  ok(t != null && /non attivo/i.test(t), `D5: a livello 0 la resa del piano dice «non attivo» (${t})`);
+  /* [giro 1325] dal giro 2525 la riga non scrive piu' «non attivo» (lo dice una volta la riga del preparatore): conta che NON mostri la resa del livello 1 */
+  ok(t != null && !/\+\d|ogni|sett\.|massimo/i.test(t), `D5: a livello 0 la resa del piano non mostra la resa del livello 1 (${JSON.stringify(t)})`);
   await page.close();
 }
 

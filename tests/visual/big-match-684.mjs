@@ -59,7 +59,7 @@ async function gioca(b, port, sc, rosso) {
       await sleep(400);
     }
     rec.fine = ph; rec.cerimonia = vistaCer;
-    Object.assign(rec, await page.evaluate(() => ({ score: window.__CPM_SCORE && window.__CPM_SCORE(), f537: window.__CPM_FESTA537 || null, d: window.__CPM_FESTA942 || null })).catch(() => ({})));
+    Object.assign(rec, await page.evaluate(() => ({ score: window.__CPM_SCORE && window.__CPM_SCORE(), f537: window.__CPM_FESTA537 || null, d: window.__CPM_FESTA942 || null, cur: window.__CPM_CUR2583 || null })).catch(() => ({})));
   } catch (e) { rec.err = String(e.message).slice(0, 200); }
   rec.s = Math.round((Date.now() - t0) / 1000);
   await ctx.close().catch(() => {});
@@ -76,7 +76,8 @@ function giudica(r) {
   const vinta = r.score.home > r.score.away; const ramo = r.f537.ramo; const out = { risultato: vinta ? 'vinta' : r.score.home === r.score.away ? 'pari' : 'persa', ramo };
   if (r.f537.late) return { ...out, esito: 'verde', nota: 'titolo gia\' deciso: ramo non giudicato, peso giudicato' };
   if (vinta) {
-    if (r.inizio.mw >= 9 && !['bigwin', 'titolo'].includes(ramo)) return { ...out, esito: 'rosso', perche: `vinta con peso ${r.inizio.mw} ma ramo «${ramo}» (atteso bigwin)` };
+    /* [giro 1325] dal giro 2583 il big match vinto va sotto la curva: il ramo e' «festa» con __CPM_CUR2583 di tipo festa */
+    if (r.inizio.mw >= 9 && !['bigwin', 'titolo'].includes(ramo) && !(ramo === 'festa' && /^festa/.test(r.cur || ''))) return { ...out, esito: 'rosso', perche: `vinta con peso ${r.inizio.mw} ma ramo «${ramo}» (atteso bigwin)` };
     if (!r.cerimonia) return { ...out, esito: 'rosso', perche: `vinta con peso ${r.inizio.mw} (partita importante) ma nessuna cerimonia a schermo` };
   } else if (ramo === 'bigwin') return { ...out, esito: 'rosso', perche: `big win su una partita ${out.risultato}` };
   return { ...out, esito: 'verde' };

@@ -227,14 +227,14 @@ function useGuida2655(pronte,scena,dati){
 const _g3772=()=>_g2655()&&_corta3004()&&_g3000(3018)&&_F2794()&&!window.__CPM_NO_G3772;
 const CASA3772={
   dashboard:[
-    {id:"gioca",chi:0,rit:900,sel:'[data-cpm="gioca2794"]',t:"Eccoti a casa! Questo tasto è la tua prossima mossa: prima vivi la settimana, poi giochi la partita."},
+    {id:"gioca",chi:0,rit:900,sel:'[data-cpm="gioca2794"]',t:"Eccoti a casa! Questo tasto è la tua prossima mossa: prima vivi la settimana, poi giochi la partita.",avv:"Bentornato! Siamo Corrado e Nadia: la prima volta che apri una pagina, te la spieghiamo noi. Questo tasto è la tua prossima mossa."},
     {id:"salta",chi:1,sel:'[data-cpm="freccia2794"]',t:"Questo invece corre: scegli quante settimane saltare e il gioco le fa da solo. Si ferma quando tocca a te decidere."},
     {id:"settimane",chi:0,sel:'.f2794-filo',t:"La tua stagione: ogni casella è una settimana, con la sigla dell'avversario. Toccane una per i dettagli."},
     {id:"gara",chi:1,sel:'.f2794-gara > *',t:"Il prossimo avversario: quanto è forte (il prestigio) e chi parte favorito."},
     {id:"opzioni",chi:1,sel:'[data-cpm="filo2794"] [aria-label="Opzioni"]',t:"L'ingranaggio apre le opzioni: audio, testo più grande, salvataggi. Da lì rivedi anche questa guida."},
     {id:"notizie",chi:0,sel:'[data-cpm="altre2794"]',t:"Qui dentro ci sono le notizie e le voci della settimana. Aprilo quando vuoi sapere che aria tira."},
     {id:"menu",chi:1,sel:'.cpm-nav-tabs',t:"Il menù ha quattro voci.\nAdesso: la settimana e le scelte da fare.\nTu: attributi, storia e trofei.\nSquadra: classifica, calendario, compagni.\nAffari: contratto, procuratore, offerte."},
-    {id:"saluto",sel:'[data-cpm="gioca2794"]',t:"Se non sai cosa fare, premi sempre questo. Da qui cammini da solo: noi ci ritroviamo in telecronaca. Buona carriera!"}],
+    {id:"saluto",sel:'[data-cpm="gioca2794"]',t:"Se non sai cosa fare, premi sempre questo. Da qui cammini da solo: noi ci ritroviamo in telecronaca. Buona carriera!",avv:"Se non sai cosa fare, premi sempre questo. Noi ci ritroviamo nelle altre pagine, quando le apri. Buona partita!"}],
   tu:[
     {id:"tu-valore",chi:0,rit:700,sel:'[data-eroe2797]',t:"Questo sei tu. Il numero grande è quanto vali oggi: cresce con gli allenamenti e con le partite."},
     {id:"tu-fiducia",chi:1,sel:'[data-cpm="gradini235-home"] > *:first-child',t:"Questa è la fiducia del mister. Più è alta, più spesso giochi dall'inizio."},
@@ -283,15 +283,19 @@ const SCHERMATE3781=(()=>{const u=(t,chi,sel)=>[[t,chi,sel]],G={
 /* dove si trova il giocatore, col nome che usa la guida */
 const qui3781=(tab,pro,clu,aff)=>!_g3781()?tab:tab==="profile"?"p."+(pro||"storia"):tab==="club"?"c."+(clu||"club"):["agente","ufficio","coppe"].includes(tab)?"a."+(/^s-/.test(aff)?"s":aff):tab;
 const arrivo3772=p=>p.tutorialDone===true||!_g3772()?p.casa3772:{};/* solo chi arriva adesso nel suo primo club */
-const casaViva3772=p=>{const c=p&&p.casa3772;return _g3772()&&!!c&&typeof c==="object"&&!c.basta&&(_g3781()/* si apre quando ci entri, anche se succede alla terza stagione */||!!c.riv||((p.season||1)===1&&(p.week||1)<=8));};
+/* [giro 3926 · PO-4153, scelta di Antonio 30/12 «Sì, ovunque»] LA GUIDA ANCHE NELLE CARRIERE GIA' AVVIATE. Nadia e Corrado parlavano solo a chi nasceva col giro 3772: una carriera di prima non li
+   vedeva mai. Ora anche li' ogni pagina si spiega la prima volta che si apre (`avv` = carriera gia' avviata: due battute diverse), sempre con Salta. Rosso __CPM_NO_G3926. */
+const _g3926=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3926);
+const casaDi3926=p=>p&&(p.casa3772||(_g3926()&&_g3772()&&_g3781()&&p.tutorialDone===true?{avv:1}:undefined));
+const casaViva3772=p=>{const c=casaDi3926(p);return _g3772()&&!!c&&typeof c==="object"&&!c.basta&&(_g3781()/* si apre quando ci entri, anche se succede alla terza stagione */||!!c.riv||((p.season||1)===1&&(p.week||1)<=8));};
 function useCasa3772(player,setPlayer,tab,libera,onFine){
   const [bene,setBene]=React.useState(null);React.useEffect(()=>{if(!bene)return;const t=setTimeout(()=>setBene(null),1800);return()=>clearTimeout(t);},[bene]);
-  const viva=casaViva3772(player),L=(CASA3772[tab]||(_g3781()&&SCHERMATE3781[tab])||[]).filter(x=>!x.se||x.se(player)),i=viva?(player.casa3772[tab]|0):0,l=viva&&libera?L[i]:null;
+  const viva=casaViva3772(player),L=(CASA3772[tab]||(_g3781()&&SCHERMATE3781[tab])||[]).filter(x=>!x.se||x.se(player)),mem=casaDi3926(player)||{},i=viva?(mem[tab]|0):0,l=viva&&libera?L[i]:null;
   const torna=()=>{const s=document.querySelector('.cpm-scroll');if(s)s.scrollTo({top:0,behavior:"smooth"});};
-  const vai=()=>{setPlayer(p=>({...p,casa3772:{...(p.casa3772||{}),[tab]:i+1}}));if(i+1>=L.length)torna();if(l.id==="saluto"){setBene("Buona carriera!");onFine();}};
-  const pagina=()=>{setPlayer(p=>({...p,casa3772:{...(p.casa3772||{}),[tab]:99}}));torna();if(tab==="dashboard")onFine();};/* [giro 3781] solo questa schermata: le altre si presentano quando ci entri */
+  const vai=()=>{setPlayer(p=>({...p,casa3772:{...(casaDi3926(p)||{}),[tab]:i+1}}));if(i+1>=L.length)torna();if(l.id==="saluto"){if(!mem.avv)setBene("Buona carriera!");onFine();}};
+  const pagina=()=>{setPlayer(p=>({...p,casa3772:{...(casaDi3926(p)||{}),[tab]:99}}));torna();if(tab==="dashboard")onFine();};/* [giro 3781] solo questa schermata: le altre si presentano quando ci entri */
   const basta=()=>{setPlayer(p=>({...p,casa3772:{basta:1}}));torna();setBene("Guida saltata. La ritrovi nelle Opzioni.");onFine();};
-  return {k:l?l.id:null,nodo:<>{l&&<Guida2655 key={"casa"+l.id} l={{...l,casa:1,porta:true,attende:true,testo:()=>l.t}} n={i+1} tot={L.length} dati={{}} onMostrata={()=>{}} onAssente={vai} onAvanti={vai} onSalta={basta} onPagina={pagina}/>}
+  return {k:l?l.id:null,nodo:<>{l&&<Guida2655 key={"casa"+l.id} l={{...l,casa:1,porta:true,attende:true,testo:()=>mem.avv&&l.avv||l.t}} n={i+1} tot={L.length} dati={{}} onMostrata={()=>{}} onAssente={vai} onAvanti={vai} onSalta={basta} onPagina={pagina}/>}
     {bene&&<div data-cpm="bene3772" role="status" style={{position:"fixed",top:"calc(14px + env(safe-area-inset-top,0px))",left:0,right:0,zIndex:99991,display:"flex",justifyContent:"center",pointerEvents:"none",padding:"0 16px"}}>
       <div style={{background:TINTE.testo,color:TINTE.bg,fontSize:FS.bodyLg,fontWeight:FW.black,borderRadius:RAD.pill,padding:"9px 18px",boxShadow:TH.shadow,textAlign:"center"}}>{bene}</div></div>}</>};
 }
@@ -313,7 +317,7 @@ const Guida2655=({l,n,tot,dati,onMostrata,onAssente,onAvanti,onSalta,onPagina})=
       if(!mostrata.current){
         let libero=false;if(e&&eta>=(l.rit||250)){const r=rett(e),y=Math.min(Math.max((Math.max(0,r.top)+Math.min(innerHeight,r.bottom))/2,1),innerHeight-2);
           const h=document.elementFromPoint(r.left+r.width/2,y);libero=!!h&&(h===e||e.contains(h)||h.contains(e)||(getComputedStyle(e).pointerEvents==="none"&&!!e.parentElement&&e.parentElement.contains(h)));}
-        if(!libero&&l.casa&&e&&!portata.current&&eta>900&&e.closest('.cpm-scroll')){portata.current=true;e.scrollIntoView({block:"center"});return;}/* mezza sotto la barra: la si porta in vista */
+        if((!libero&&eta>900||libero&&_g3926()&&rett(e).top<0&&rett(e).height<innerHeight*0.6/* [giro 3926] il pezzo di sopra era fuori dallo schermo */)&&l.casa&&e&&!portata.current&&e.closest('.cpm-scroll')){portata.current=true;e.scrollIntoView({block:"center"});return;}/* mezza sotto la barra: la si porta in vista */
         if(!libero){if((!l.attende||(e&&e.dataset.cpm==="solo-166-velo"))/* le altre non fermano il tempo: si aspetta */&&eta>(l.rit||0)+(e?6000:1500)){vivo=false;onAssente();}return;}
         mostrata.current=true;testo.current=l.testo(dati);onMostrata();try{(window.__CPM_G2655=window.__CPM_G2655||[]).push({id:l.id,testo:testo.current,t:Date.now()});}catch(_e){}
       }
@@ -324,8 +328,8 @@ const Guida2655=({l,n,tot,dati,onMostrata,onAssente,onAvanti,onSalta,onPagina})=
       const sopra=y1,sotto=H-y2;const g=v=>Math.min(14,(v-h)/2),y=sopra>=h+4&&(sopra>=sotto||sotto<h+4)?y1-h-g(sopra):sotto>=h+4?y2+g(sotto):Math.max(4,H-h-8);
       if(l.casa&&alza.current<3&&nuvola.current&&y<y2&&y+h>y1){const sc=e.closest('.cpm-scroll');alza.current++;if(sc)sc.scrollTop+=(y2+h+18-H)*z;}/* schermo basso: la scheda sale quanto serve al fumetto per starle sotto */
       let lx=null,ly=y;if(l.casa&&W>=900)lx=Math.min(Math.max(8,(x1+x2)/2-200),W-408);if(l.casa&&W>=900&&x2<W*0.4){lx=x2+16;ly=Math.min(Math.max(8,y1),H-h-8);}/* PC: il menu' sta a sinistra, il fumetto gli sta accanto */
-      const ax=Math.max(0,(a.left-o.left)/z-5),ay=Math.max(0,(a.top-o.top)/z-4),aw=Math.min(W-ax,a.width/z+10),ah=Math.min(H-ay,a.height/z+8);
-      setB(q=>q&&Math.abs(q.ax-ax)+Math.abs(q.ay-ay)+Math.abs(q.aw-aw)+Math.abs(q.ah-ah)+Math.abs(q.x1-x1)+Math.abs(q.y1-y1)+Math.abs(q.x2-x2)+Math.abs(q.y2-y2)+Math.abs(q.y-ly)<2?q:{x1,y1,x2,y2,y:ly,lx,ax,ay,aw,ah});
+      const ax=Math.max(0,(a.left-o.left)/z-5),ay=Math.max(0,(a.top-o.top)/z-4),aw=Math.min(W-ax,a.width/z+10),taglia=l.casa&&_g3926()&&W<900&&ly<y2&&ly>y1+80?ly-10:H/* [giro 3926] con piu' righe il riquadro arriva fin sopra al fumetto, non dietro */,ah=Math.min(taglia-ay,(_g3926()?(a.bottom-o.top)/z+4-ay:a.height/z+8));
+      setB(q=>q&&Math.abs(q.ax-ax)+Math.abs(q.ay-ay)+Math.abs(q.aw-aw)+Math.abs(q.ah-ah)+Math.abs(q.x1-x1)+Math.abs(q.y1-y1)+Math.abs(q.x2-x2)+Math.abs(q.y2-Math.min(y2,taglia))+Math.abs(q.y-ly)<2?q:{x1,y1,x2,y2:Math.min(y2,taglia),y:ly,lx,ax,ay,aw,ah});
     };
     giro();const iv=setInterval(giro,120);window.addEventListener("resize",giro);
     return()=>{vivo=false;clearInterval(iv);window.removeEventListener("resize",giro);if(torna.current)torna.current[0].scrollTo({top:torna.current[1],behavior:"smooth"});};},[]);// eslint-disable-line
@@ -1380,7 +1384,7 @@ function makeCrowdTex(spec){
       if(!occ){seats.push({empty:true,aisle:!vip&&_isAisle(_u),bx,by,cW,rH,col:cl,ri:_ri129,band,seatCol:_shade(_seatFor(_ri129,cl),(0.72+rnd()*0.2)*dk)});continue;}
       const isAwayFan=!spec.soloCasa314&&(spec.isAway||inWedge);/* [giro 314] nella serata nessun tifoso e' ospite */
       const teamCol=_tf2704[isAwayFan?'osp':'casa'][0];
-      const team=rnd()<(S.team!=null?S.team:0.6);
+      const team=rnd()<(spec.soloCasa314&&_g3907()?Math.max(0.88,S.team||0):S.team!=null?S.team:0.6);/* [giro 3907] all'arrivo e alla presentazione si viene in maglia, come in curva: la tribuna davanti alla camera ne aveva il 58% */
       const clBase=vip?"#23262e":(team?teamCol:_vst2704[isAwayFan?1:0][(rnd()*CLOTHES.length)|0]);
       const fam=!vip&&!!S.families&&rnd()<S.families;
       seats.push({empty:false,bx,by,cW,rH,col:cl,ri:_ri129,band,vip,fam,depth,dk,team:team&&!vip,nudo2704:clBase,/* [giro 1670] chi veste il club */
@@ -1520,6 +1524,9 @@ if(typeof window!=='undefined')window.__CPM_makeCrowdTex=makeCrowdTex;// esposto
    4. localStorage 'cpm-folla-forma' = '3d' (FORZATA: niente declassamento) | 'sagome';
    5. automatico: corpi 3D, salvo che una partita li abbia gia' declassati (localStorage 'cpm-folla-decl'='1').
    `auto` dice se il declassamento in partita e' armato (src/12). */
+/* [giro 3907 · PO-4134, Antonio 30/12 «I tifosi devono essere uguali a quelli della partita»] il posto 0 della scheda grafica va ai vertici e non a un dato per
+   tifoso: alcune schede dei telefoni, col posto 0 occupato da un dato d'istanza, non disegnano nulla, e a chi tocca lo decide la scheda programma per programma. */
+const _g3907=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3907);
 const FPS_DECL499=22;/* [giro 499] soglia del declassamento automatico (fps dei fotogrammi 3D disegnati, due finestre di 5 s di fila) */
 function formaFolla499(){
   const W=typeof window!=='undefined'?window:null;
@@ -1611,8 +1618,9 @@ function _folla129Atlas(){
   if(_F129_ATLAS&&(!_g1312()||_vivo1312(_F129_ATLAS)))return _F129_ATLAS;
   if(_F129_ATLAS)try{if(typeof window!=='undefined')window.__CPM_RIDISEGNI1312=(window.__CPM_RIDISEGNI1312|0)+1;}catch(_e){}
   const CW=64,CH=128,NV=32,NP=4,W=CW*NV,H=CH*NP;
-  const cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d");
-  const mk=document.createElement("canvas");mk.width=W;mk.height=H;const m=mk.getContext("2d");
+  const _cpu=_g3907()?{willReadFrequently:true}:undefined;/* [giro 3907] tela tenuta in memoria e non sulla scheda grafica: il telefono non puo' piu' svuotarla (giro 1082) */
+  const cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d",_cpu);
+  const mk=document.createElement("canvas");mk.width=W;mk.height=H;const m=mk.getContext("2d",_cpu);
   m.fillStyle="#000";m.fillRect(0,0,W,H);
   const SH="#ff0000",SK="#00ff00",HA="#ffff00",AU="#0000ff",BA="#000000";
   /* paint: stessa forma sulle due tele; sulla maschera il colore della regione (nero = colore vero, non si tinge) */
@@ -2207,7 +2215,7 @@ function buildFolla129(scene,planes,o){
   const mkSagome=()=>{_biU2704=_biU2704||_bi2704();AT=AT||_folla129Atlas();
   const geo=new THREE.PlaneGeometry(1.0,2.0);geo.translate(0,0.94,0);
   const tc=new THREE.CanvasTexture(AT.cv),tm=new THREE.CanvasTexture(AT.mk);tc.anisotropy=4;
-  const mat=new THREE.MeshLambertMaterial({map:tc,alphaTest:0.3,side:THREE.DoubleSide});mat.trame3081=[tc,tm];/* la maschera sta solo in un uniform: chi carica le trame prima del disegno la trova qui */
+  const mat=new THREE.MeshLambertMaterial({map:tc,alphaTest:0.3,side:THREE.DoubleSide});if(_g3907())mat.index0AttributeName="position";mat.trame3081=[tc,tm];/* la maschera sta solo in un uniform: chi carica le trame prima del disegno la trova qui */
   mat.onBeforeCompile=sh=>{
     sh.uniforms.uT=U.uT;sh.uniforms.uEx=U.uEx;sh.uniforms.uGs=U.uGs;sh.uniforms.uRH=U.uRH;sh.uniforms.uR=U.uR;sh.uniforms.uG=U.uG;sh.uniforms.uQ=U.uQ;sh.uniforms.uCo=U.uCo;sh.uniforms.uTe=U.uTe;sh.uniforms.uTs=U.uTs;sh.uniforms.uMask={value:tm};
     sh.vertexShader="attribute vec4 iA;attribute vec4 iB;attribute vec4 iC;attribute vec3 cSh;attribute vec3 cSk;attribute vec3 cHa;attribute vec3 cAu;\nuniform float uT;uniform float uEx;uniform float uGs;uniform float uRH;uniform vec4 uR;uniform vec3 uG;uniform vec2 uQ;uniform vec4 uCo;uniform vec4 uTe;uniform vec3 uTs;\nvarying vec2 vAtl;varying vec3 vSh;varying vec3 vSk;varying vec3 vHa;varying vec3 vAu;\n"+sh.vertexShader.replace("#include <begin_vertex>",[
@@ -2256,7 +2264,7 @@ function buildFolla129(scene,planes,o){
      e' la stessa logica, solo che le quattro pose dell'atlante qui sono angoli delle braccia. Nessuna texture: i colori sono per
      vertice (regione) x per istanza. Una draw call. */
   const mk3d=()=>{const G36=G16&&_g2536(),G37=G36&&_g2537(),G72=G37&&_R2471&&_g2672(),base=_folla499Geo(false),baseA=_folla499Geo(true);
-    const mat=new THREE.MeshLambertMaterial({side:THREE.FrontSide});if(G36)mat.extensions={derivatives:true};
+    const mat=new THREE.MeshLambertMaterial({side:THREE.FrontSide});if(_g3907())mat.index0AttributeName="position";if(G36)mat.extensions={derivatives:true};
     mat.onBeforeCompile=sh=>{
       sh.uniforms.uT=U.uT;sh.uniforms.uEx=U.uEx;sh.uniforms.uGs=U.uGs;sh.uniforms.uRH=U.uRH;sh.uniforms.uR=U.uR;sh.uniforms.uG=U.uG;sh.uniforms.uQ=U.uQ;sh.uniforms.uCo=U.uCo;sh.uniforms.uTe=U.uTe;sh.uniforms.uTs=U.uTs;if(G75){sh.uniforms.uB75=U.uB75;sh.uniforms.uK75=U.uK75;}
       sh.vertexShader="attribute vec4 iA;attribute vec4 iB;attribute vec4 iC;attribute vec3 cSh;attribute vec3 cSk;attribute vec3 cHa;attribute vec3 cAu;attribute float aReg;attribute vec3 aArm;\nuniform float uT;uniform float uEx;uniform float uGs;uniform float uRH;uniform vec4 uR;uniform vec3 uG;uniform vec2 uQ;uniform vec4 uCo;uniform vec4 uTe;uniform vec3 uTs;\nvarying vec3 vCol499;\n"+(G16?"varying vec4 vP1670;varying vec3 vAu1670;varying float vTy1670;\n":"")+(G36?"varying vec4 vHa36;varying float vBo36;\n":"")+
@@ -2408,12 +2416,25 @@ function buildFolla129(scene,planes,o){
   info.tamburini2675=tamburini.length;const res={mesh:im,U,info,sciarpate,tamburini,posti,impugna2538,mat:cur.im.material||cur.mat};/* mat: il materiale da tingere (la serata lo scurisce, K_FOLLA225) */
   /* [giro 499] DECLASSAMENTO: i corpi 3D lasciano il posto alle sagome sugli STESSI posti, con le STESSE uniform (chi tiene U non se ne
      accorge) e lo stesso fattore di colore; la mesh 3D si smonta subito (geometria e materiale). Una volta sola. */
-  res.aSagome=()=>{if(res.mesh.userData.forma499!=="3d")return false;const old=res.mesh;const nu=mkSagome();
+  res.aSagome=(nuove)=>{if(res.mesh.userData.forma499!=="3d"&&!nuove)return false;if(nuove){_F129_ATLAS=null;AT=null;}/* [giro 3907] atlante ridisegnato da capo */const old=res.mesh;const nu=mkSagome();
     try{nu.im.material.color.copy(cur.mat.color);}catch(_e){}/* sagome nate dal declassamento: stessa tinta dei corpi */
     if(old.parent)old.parent.add(nu.im);else scene.add(nu.im);if(old.parent)old.parent.remove(old);
     try{old.traverse(x=>{if(x.geometry)x.geometry.dispose();});cur.mat.dispose();}catch(_e){}
     res.mesh=nu.im;res.mat=nu.im.material;info.forma="sagome";info.declassata=true;info.triIst=2;info.tri=n*2;info.atlas=AT.cv.width+"x"+AT.cv.height;
     try{if(typeof window!=='undefined')window.__CPM_FOLLA129=info;}catch(_e){}return true;};
+  /* [giro 3907 · PO-4134] LA STESSA FOLLA SENZA ISTANZE: per il telefono che, fuori dalla partita, non disegna gli strati a istanze (serata, src/16). Stessi posti,
+     stesse persone, stesso atlante, stesse uniform: ogni tifoso porta nei suoi quattro vertici i dati che prima stavano nell'istanza. Un disegno, ~8 MB su 19 mila. */
+  res.aIntera=()=>{if(res.mesh.userData.intera3907||!n)return false;const old=res.mesh,s=mkSagome(),g0=s.im.geometry,m0=s.im.material,g=new THREE.BufferGeometry();
+    const pos=g0.attributes.position.array,nor=g0.attributes.normal.array,uv=g0.attributes.uv.array,ix=g0.index.array;
+    const rip=(st,T,f)=>{const o=new T(n*4*st);for(let k=0;k<n;k++)for(let v=0;v<4;v++)f(o,(k*4+v)*st,k,v);return o;},cop=(A,st)=>rip(st,A.constructor,(o,i,k)=>{for(let c=0;c<st;c++)o[i+c]=A[k*st+c];}),dav=(A,st)=>rip(st,Float32Array,(o,i,k,v)=>{for(let c=0;c<st;c++)o[i+c]=A[v*st+c];});
+    g.setAttribute("position",new THREE.BufferAttribute(dav(pos,3),3));g.setAttribute("normal",new THREE.BufferAttribute(dav(nor,3),3));g.setAttribute("uv",new THREE.BufferAttribute(dav(uv,2),2));
+    for(const [q,a] of [["iA",iA],["iB",iB],["iC",iC]])g.setAttribute(q,new THREE.BufferAttribute(cop(a,4),4));for(const [q,a] of [["cSh",cSh],["cSk",cSk],["cHa",cHa],["cAu",cAu]])g.setAttribute(q,new THREE.BufferAttribute(cop(a,3),3,true));
+    g.setAttribute("mIa",new THREE.BufferAttribute(rip(4,Float32Array,(o,i,k)=>{o[i]=MAT[k*16+12];o[i+1]=MAT[k*16+13];o[i+2]=MAT[k*16+14];o[i+3]=MAT[k*16+5];}),4));g.setAttribute("mIb",new THREE.BufferAttribute(rip(2,Float32Array,(o,i,k)=>{o[i]=MAT[k*16];o[i+1]=MAT[k*16+8];}),2));
+    const I=new Uint32Array(n*ix.length);for(let k=0;k<n;k++)for(let j=0;j<ix.length;j++)I[k*ix.length+j]=k*4+ix[j];g.setIndex(new THREE.BufferAttribute(I,1));
+    const f0=m0.onBeforeCompile,k0=m0.customProgramCacheKey();m0.onBeforeCompile=sh=>{f0(sh);sh.vertexShader="#define USE_INSTANCING\nattribute vec4 mIa;attribute vec2 mIb;\n#define instanceMatrix mat4(vec4(mIb.x,0.0,-mIb.y,0.0),vec4(0.0,mIa.w,0.0,0.0),vec4(mIb.y,0.0,mIb.x,0.0),vec4(mIa.xyz,1.0))\n"+sh.vertexShader;};m0.customProgramCacheKey=()=>k0+"x";
+    try{m0.color.copy(res.mat.color);}catch(_e){}const m=new THREE.Mesh(g,m0);m.frustumCulled=false;m.name="folla129";m.userData.forma499="sagome";m.userData.intera3907=true;g0.dispose();
+    const pa=old.parent||scene;pa.add(m);pa.remove(old);try{old.traverse(x=>{if(x.geometry)x.geometry.dispose();});res.mat.dispose();}catch(_e){}
+    res.mesh=m;res.mat=m0;info.forma="sagome";info.intera3907=true;info.triIst=2;info.tri=n*2;return true;};
   try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&typeof window!=='undefined')window.__CPM_FOLLA499_RES=res;}catch(_e){}/* solo banco: la sonda accende/spegne la folla */
   return res;
 }
