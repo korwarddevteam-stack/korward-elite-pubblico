@@ -763,9 +763,12 @@ function _aPassi3236(host,g,S,via){let att=null;const segna=document.createEleme
 /* [giro 3739 · PO-3966, Antonio 29/12 «ora spingi sul gioco!»] IL MONTAGGIO DI UNA SCENA PUO' ESSERE UN GENERATORE. Preparata dietro un'altra schermata si costruisce a pezzi e la schermata davanti risponde; aperta subito
    si costruisce d'un fiato, come prima. Il gala di fine stagione era un colpo solo da 1,5-1,9 s (CPU x4) con la Home davanti. Chi chiude la scena a meta' la finisce e la smonta intera: niente contesti grafici persi.
    Rosso window.__CPM_NO_G3739. */
+/* [giro 3863 · PO-4090] ANCHE APERTA SUBITO, LA SALA SI MONTA A PEZZI. Toccata prima che fosse pronta, la sala (gala, ufficio, riunione, spogliatoio) si costruiva in un colpo: il caricamento restava immobile e «Salta» non
+   rispondeva. Ora cede ogni 100 ms, con la schermata d'attesa su fino all'ultimo pezzo, come fanno gia' i vestiti (giro 3791). Stessa sala. Rosso window.__CPM_NO_G3863, guardiano sala-subito-3863. */
+function _g3863(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G3863);}catch(_e){return true;}}
 function _monta3739(g,host,togli){let val=null,finita=false,chiusa=false;let q36=null;const G={next(){const t0=performance.now(),r=g.next();if(r.done){finita=true;val=r.value;}try{const W=typeof window!=='undefined'&&window.__CPM_M3836;if(W){if(!q36){const S=window.__CPM_S2576;W.push(q36={tipo:S&&S.t0>=t0?S.tipo:'',ms:[]});}q36.ms.push(performance.now()-t0);}}catch(_e){}/* solo collaudo: quanto dura ogni pezzo del montaggio */return r;}};
-  if((typeof window!=='undefined'&&window.__CPM_NO_G3739)||!_g1521()||!_attesa3441(host)){_drena720(G);return {att:false,fine:val};}
-  _pezzi1521(G,()=>!chiusa,'monta-scena').then(()=>setTimeout(togli,0));
+  const no39=(typeof window!=='undefined'&&window.__CPM_NO_G3739)||!_g1521(),sub=!no39&&!_attesa3441(host);if(no39||sub&&!_g3863()){_drena720(G);return {att:false,fine:val};}
+  if(sub)_VESTE3791++;_pezzi1521(G,()=>!chiusa,'monta-scena',null,sub?100:0).then(()=>{if(sub)_VESTE3791--;setTimeout(togli,0);});
   return {att:true,fine:()=>{chiusa=true;if(!finita)try{_drena720(G);}catch(_e){}if(typeof val==='function')val();}};}
 function _useScena3474(ref,monta,deps,diretto){React.useEffect(()=>{const W=window.__CPM_S3474||(window.__CPM_S3474={dopo:0,subito:0,annullate:0});
   if(diretto||window.__CPM_NO_G3474){W.subito++;const r=monta();return r&&typeof r.next==='function'?_drena720(r):r;}
@@ -13618,7 +13621,7 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
     const host=ref.current;const G={tipo,dopo:!!D,festa:!!F,stile,frase,scena:F?V.fe:D?(D.f434?'fascia':'sconfitta'):V.pre,pronta:false,corpi:0,figurine:0,maglie:[],targhe:[],beat:0,t0:performance.now(),tScena:0,eroe:[],piedi:{max:0,n:0},spalle:0,ceduti:0,errore:null,fine:null,gambe1026:_g1026()?{}:null};/* [giro 1026] chi ha le gambe ferme e con quale clip */
     try{window.__CPM_G854=G;}catch(_e){}
     let mus3525=false;const musica3525=()=>{if(!F||mus3525)return;mus3525=true;try{AudioMgr.festa882(true);G.musica=true;}catch(_e){G.musica=false;}};if(!(host&&host.closest('[data-pronta3441="attesa"]')))musica3525();/* [giro 3525] preparata dietro la Home resta muta finche' non si apre *//* [giro 882] la musica della festa (si spegne a fine scena o all'uscita) */
-    let alive=true,raf=0,tPronta=-1;let tAvvio=performance.now();let vNow1040=tAvvio;const VL1029=_vl2055();const c858=_g858(),scP=(!D&&!F&&c858)?V.pre:'mister',scF=F?V.fe:null,TT=D?(D.f434?TEMPI434:TEMPI879):F?((_gVar()&&TEMPI_FESTA[scF])||TEMPI882):(scP==='cerchio'?TEMPI_CER:scP==='capitano'?TEMPI_CAP:(c858?TEMPI858:TEMPI854));/* [Voce nuova · scene che cambiano] */
+    let alive=true,raf=0,tPronta=-1;let tAvvio=performance.now();let vNow1040=tAvvio;const veste63={};const VL1029=_vl2055();const c858=_g858(),scP=(!D&&!F&&c858)?V.pre:'mister',scF=F?V.fe:null,TT=D?(D.f434?TEMPI434:TEMPI879):F?((_gVar()&&TEMPI_FESTA[scF])||TEMPI882):(scP==='cerchio'?TEMPI_CER:scP==='capitano'?TEMPI_CAP:(c858?TEMPI858:TEMPI854));/* [Voce nuova · scene che cambiano] */
     const LASCIA=(F&&scF==='gavettone'&&_gVar())?TT.mister-0.1:GAV887.lascia;/* il secchio si posa a camera girata sul mister *//* [giro 858] *//* [giro 879] */
     const ritmo=()=>{/* la cronologia: avanza anche senza 3D (WebGL assente: si resta sul fondo con la frase) */
       if(renderer&&_attesa3441(renderer.domElement)){_fermoVelo1029(VL1029);tAvvio=vNow1040=performance.now();tPronta=-1;return -1;}/* [giro 3444] dietro le formazioni l'orologio resta all'inizio */musica3525();
@@ -13718,7 +13721,7 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
     yield 1;if(_g1177()){try{yield* _spogliatoio1177g({T,scene,homeHex,awayHex,club,posti,SEDE,sf2:_gSF2(),R,lv:lv2415});}catch(_e){try{console.warn('spogliatoio1177',_e);}catch(_e2){}}}
     /* [giro 2415] la vetrina coi trofei del club, sul muro verso il tunnel (dopo l'unione: ha i suoi materiali) */
     const VT=trofei2413(trofei,club);G.g2415.trofei=VT.length;yield 1;if(VT.length&&!F)try{vet2415=vetrina2413(T,{trofei:VT,liv:lv2415,c:homeHex,base:0.8,vetro:false});vet2415.position.set(5.52,0,-2.1);vet2415.rotation.y=-Math.PI/2;scene.add(vet2415);G.g2415.vetrina={...vet2415.userData.vetrina2413,env:undefined};}catch(_e){G.errore=G.errore||'vetrina';}
-    };const pr3736=dietro3736?_pezzi1521(stanza3736(),()=>alive,'stanza-spogliatoio'):(_drena720(stanza3736()),null);
+    };const pr3736=dietro3736?_pezzi1521(stanza3736(),()=>alive,'stanza-spogliatoio'):_g3863()&&_g1521()?_pezzi1521(stanza3736(),()=>alive,'stanza-spogliatoio',null,100):(_drena720(stanza3736()),null);
     /* ── i corpi ── */
     const uomini=[];let clipDi=()=>null;const S={};
     const ce431=(typeof corpoEroe431==='function')?corpoEroe431(avatarId):{height:1.86,girth:1};
@@ -13817,7 +13820,7 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
       if(F&&S.mister){/* [giro 882] il mister davanti al gruppo, di lato: applaude, poi ride */const m=S.mister.av;m.position.set(MIS882.x,0,MIS882.z);m.rotation.y=(Math.atan2(C882.x-MIS882.x,C882.z-MIS882.z)+Math.atan2(CAMM882.x-MIS882.x,CAMM882.z-MIS882.z))/2;/* guarda fra il gruppo e la camera: il viso resta in quadro */S.mister.casa={x:MIS882.x,z:MIS882.z};suona(S.mister,'rohr-standing-clapping',{t:R(520)*2,vel:0.9,sfuma:0});}
       for(const u of uomini)u.mx.update(0);
       G.corpi=uomini.length;G.pronta=true;try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)window.__CPM_G854_DBG={uomini,S,scene,cam,renderer};}catch(_e){}
-      };if(_attesa3441(renderer.domElement)&&!(typeof window!=='undefined'&&window.__CPM_NO_G3525))return _pezzi1521(monta(),()=>alive,'spogliatoio');for(const _x of monta());
+      };if(_attesa3441(renderer.domElement)&&!(typeof window!=='undefined'&&window.__CPM_NO_G3525))return _pezzi1521(monta(),()=>alive,'spogliatoio');if(_g3863()&&_g1521())return corpi3549(renderer.domElement,monta(),()=>alive,'spogliatoio',veste63);/* [giro 3863] aperta subito: un tratto alla volta sotto l'attesa */for(const _x of monta());
     }).catch(e=>{G.errore='caricamento: '+String(e&&e.message||e).slice(0,80);});
     /* la suola a terra (giro 366: il bacino della clip e' inchiodato, seduti salgono i piedi) */
     const _v=new T.Vector3();
@@ -14237,7 +14240,7 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
     /* camera: tre inquadrature col respiro lento */
     const cp=new T.Vector3(3.6,1.75,3.0),cg=new T.Vector3(-0.3,1.0,-2.3),_tp=new T.Vector3(),_tg=new T.Vector3();let fot=0,applauso=false,alzato=false,clap=false;
     const clock=new T.Clock();
-    const tick=()=>{if(!alive)return;raf=requestAnimationFrame(tick);if(_ferma3441(renderer)){ritmo();clock.getDelta();return;}/* [giro 3444] */
+    const tick=()=>{if(!alive)return;raf=requestAnimationFrame(tick);if(_ferma3441(renderer)){ritmo();clock.getDelta();return;}/* [giro 3444] */if(_veste3791(veste63,renderer.domElement)){_fermoVelo1029(VL1029);tAvvio=vNow1040=performance.now();clock.getDelta();return;}/* [giro 3863] mentre si vestono la scena non disegna e l'orologio aspetta */
       try{const t9=window.__CPM_TOCCO219;if(!window.__CPM_NO_G219&&t9&&(t9.n>0||t9.tieni)&&performance.now()<t9.fino){if(t9.n>0)t9.n--;G.ceduti++;clock.getDelta();return;}}catch(_e){}/* [giro 219] un tocco passa prima del disegno */
       const dt=_passo1040()||Math.min(0.05,clock.getDelta());if(_passo1040())clock.getDelta();fot++;G.fot=fot;const s=ritmo();
       if(G.pronta){
