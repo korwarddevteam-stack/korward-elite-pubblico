@@ -21,6 +21,7 @@ for (const r of await Promise.all(ARMI.map(corri))) {
   const presto = [...F.uGk, ...Pa.uGk].filter(u => u <= 0.2).length, prestoPalo = Pa.uGk.filter(u => u < 0.4).length + Pa.uGw.filter(u => u < 0.4).length;
   const visti = R.perEsito.wide.visti + R.perEsito.post.visti, nv = R.perEsito.wide.n + R.perEsito.post.n;
   console.log(r.arm + ': fuori ' + F.n + ' (col tuffo ' + F.conTuffo + ') · palo ' + Pa.n + ' (col tuffo ' + Pa.conTuffo + ', primo u del tuffo ' + JSON.stringify(Pa.uGk) + ') · tuffo a inizio volo ' + presto + ' · armamenti ' + JSON.stringify([...F.tag, ...Pa.tag]) + ' · mostrati come deciso ' + visti + ' su ' + nv);
+  if (visti < nv) for (const l of L.filter(q => q.startsWith('  scena '))) { const q = JSON.parse(l.slice(8)); if ((q.m298 === 'wide' && q.v !== 'fuori') || (q.m298 === 'post' && q.v !== 'palo')) console.log('    ' + r.arm + ' non torna: ' + l.trim().slice(0, 300)); } /* [giro 3857] dice QUALE tiro non torna */
   if (r.arm === 'verde') {
     if (n < 4 || F.n < 1 || Pa.n < 1) g.push('verde: tiri in scena fuori ' + F.n + ' palo ' + Pa.n + ' (servono 4, almeno uno per esito): non giudicato');
     else {
