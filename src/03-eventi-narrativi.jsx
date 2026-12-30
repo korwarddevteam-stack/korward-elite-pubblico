@@ -1799,6 +1799,57 @@ const ORA_2594=["anniversario","bestia","bestia_vinta","vittima","sempre_pari","
 function raro2594(p,veloce){try{if(_no2594()||!puo2593(p,"raro",{ogni:veloce?16:8,dist:0}).si)return null;const c=RARI_2594.filter(im=>im.cond(p));if(!c.length)return null;
   const o=c.filter(im=>ORA_2594.indexOf(im.id)>=0),q=o.length?o:puo2593(p,"raro",{ogni:veloce?24:16,dist:0}).si?c:[];return !q.length?null:q[Math.abs(hashStr(String(p.name||"x")+"|raro|"+(p.season||1)+"|"+(p.week||1)))%q.length];}catch(_e){return null;}}
 if(typeof window!=='undefined'){try{window.__CPM_P2594={RARI:RARI_2594,raro:raro2594,dati:dati2594};}catch(_e){}}
+/* ══ [giro 3737 · PO-3964, Antonio 29/12 «aggiungi pure i tifosi o le persone che fermano l'eroe dicendogli che l'hanno preso al fantacalcio»] IL FANTA ══
+   Qualcuno ferma l'eroe per strada e gli parla della sua fantasquadra. Ogni battuta nasce da un FATTO VERO (gol, assist, panchina, rientro, gialli, club nuovo,
+   digiuno, popolarita'): senza il fatto non esce. Una volta sola in carriera ciascuna, almeno 12 settimane fra una e l'altra (24 con «Vai al prossimo momento»),
+   e solo una settimana su tre fra quelle buone, cosi' non arriva a orologeria. Prende il posto della scelta della settimana, non aggiunge finestre.
+   Riga: [chiave, testo di scheda, (dati)=>testo|false, scelte, scena|null]. scena = {l:0 cancelli del centro sportivo|1 bar, u:'festa'|'supplica', tx:[titolo,riga]}:
+   si apre con la PRIMA scelta (AMB2576.fanta, src/16). MAI la parola «fantacalcio»: e' un marchio registrato; qui si dice «il fanta», «fantasquadra», «asta».
+   Rosso window.__CPM_NO_G3737. Guardiano npm run fanta-3737. */
+const _no3737=()=>{try{return !_g2593()||(typeof window!=="undefined"&&!!window.__CPM_NO_G3737);}catch(_e){return false;}};
+function dati3737(p){try{
+  if(p.injured||p.contractExpired||(p.week||1)<2)return null;
+  const S=p.season||1,W=p.week||1,ora=absW154(p),pro=(p.proStatus||"u18")==="pro",dt=m=>ora-(((m.season||1)-1)*38+(m.week||1));
+  const T=(p.matchHistory||[]).filter(m=>m&&m.opponent&&!m.cup&&!m.euro&&!m.national&&(m.season||1)===S);/* il fanta conta solo il campionato */
+  const mh=T.filter(m=>m.rating!=null&&!m.injured),u=mh[mh.length-1]||null,f=u&&dt(u)>=0&&dt(u)<=2?u:null;let secco=0;for(let i=mh.length-1;i>=0&&!(mh[i].goals>0);i--)secco++;
+  const g=(p.calendar||[]).find(m=>m&&m.week===W&&!m.played&&m.type!=="national"&&m.opponentName)||null,a=typeof arrivoClub409==="function"?arrivoClub409(p):null,H=p.history||[];
+  const nuovo=a&&a.w?ora-((a.s-1)*38+a.w):-1,ex=nuovo>=0&&nuovo<=10?[...H].reverse().find(h=>h&&h.club&&h.clubId&&h.clubId!==(p.club&&p.club.id)):null;
+  return{p,S,W,pro,mh,f,secco,g,ex,pop:p.popularity||0,gol:mh.reduce((n,m)=>n+(m.goals||0),0),att:!/portiere|difens|terzin/i.test(p.position||"Attaccante"),nome:String(p.name||"").trim().split(/\s+/).pop()};}catch(_e){return null;}}
+const FANTA_3737=[
+  ["doppietta","Qualcuno ti aveva messo capitano.",d=>!!d.f&&(d.f.goals||0)>=2&&`Ai cancelli del centro sportivo un uomo ti corre incontro col telefono in mano. «Ti avevo messo capitano! ${d.f.goals===2?"Due gol":d.f.goals===3?"Tre gol":"Una valanga di gol"} contro ${d.f.opponent}, e la fascia vale doppio. Sono primo in classifica: l'ultima volta andavo alle elementari».`,[
+    {txt:"📱 «Fammi vedere la squadra»",ef:{morale:4,popularity:2}},{txt:"😄 «Il capitano lo offre, il caffè»",ef:{morale:3,popularity:2}}],{l:0,u:"festa",tx:["Capitano due volte","Nella sua squadra la fascia è tua. Non si discute."]}],
+  ["gol","Un tuo gol ha deciso una cena di famiglia.",d=>!!d.f&&d.f.goals===1&&`Davanti al bar un tizio posa il cornetto e ti ferma. «Il tuo gol contro ${d.f.opponent}! Ho vinto di mezzo punto contro mio cognato. Mezzo punto! Domenica veniva a pranzo, ha detto che ha la febbre».`,[
+    {txt:"📱 «Fammi vedere la squadra»",ef:{morale:4,popularity:1}},{txt:"😂 «Salutami tuo cognato»",ef:{morale:4}}],{l:1,u:"festa",tx:["Mezzo punto","Il cognato ha chiesto di rifare i conti. Due volte."]}],
+  ["assist","Al fanta anche l'assist fa punti.",d=>!!d.f&&!(d.f.goals>0)&&(d.f.assists||0)>0&&`Dal barbiere, col rasoio a mezz'aria. «Bellissimo l'assist contro ${d.f.opponent}, dico davvero. Però vale uno. Se tiravi tu e segnavi, valeva tre. Io non voglio insegnarti il mestiere». Il rasoio è ancora lì.`,[
+    {txt:"🤝 «Il compagno era messo meglio»",ef:{chem:4,morale:1}},{txt:"✂️ «La prossima tiro. Ora finisci, piano»",ef:{form:2,morale:2}}],null],
+  ["panchina","Ti avevano schierato titolare.",d=>!!d.f&&d.f.minutesPlayed!=null&&d.f.minutesPlayed>0&&d.f.minutesPlayed<=30&&!(d.f.goals>0)&&`Al bar, uno col caffè ormai freddo. «${_pl2456(d.f.minutesPlayed,"minuto","minuti")} contro ${d.f.opponent}. Io ti avevo schierato titolare! In panchina avevo uno che ha fatto doppietta. Dillo al mister, che qui c'è gente che ci mette il cuore».`,[
+    {txt:"🙏 «Tienimi. Il posto me lo riprendo»",ef:{form:3,morale:1}},{txt:"🪑 «In panchina ci siamo stati in due»",ef:{morale:3}}],{l:1,u:"supplica",tx:["Titolare, almeno per lui","Non ti toglie nemmeno se glielo chiede il mister."]}],
+  ["rientro","Qualcuno ti ha aspettato per tutto l'infortunio.",d=>d.pro&&(d.p.returnPenaltyWeeks||0)>0&&"Ai cancelli del centro sportivo un signore ti guarda la gamba, prima ancora della faccia. «Allora cammini! Ti ho tenuto in rosa tutto questo tempo. Gli altri mi scrivevano: taglialo. Io ho cambiato il portiere, ma te no».",[
+    {txt:"💚 «Adesso ti ripago»",ef:{morale:4,form:1}},{txt:"🦵 «Fidati, la gamba è nuova»",ef:{morale:3,popularity:1}}],null],
+  ["diffidato","Un giallo di troppo e salta tutto.",d=>d.pro&&(d.p.yellAccum||0)===4&&!d.p.isSuspended&&"Ai cancelli del centro sportivo un ragazzo ti sbarra la strada, la mano sul cuore. «Sei diffidato. Se prendi un altro giallo salti la gara dopo, e io quella settimana ho la finale di lega. Ti prego: se perdi palla, lasciala. È solo una palla».",[
+    {txt:"🧘 «Ci provo, giuro»",ef:{morale:2,coachTrust:1}},{txt:"😤 «Una palla non è mai solo una palla»",ef:{form:3}}],{l:0,u:"supplica",tx:["Un favore personale","Nessuno aveva mai pregato così per un cartellino non preso."]}],
+  ["squalifica","Al fanta il rosso pesa anche la domenica dopo.",d=>d.pro&&!!d.p.isSuspended&&"Alla cassa del supermercato quello dietro di te sospira forte, finché non ti giri. «Il cartellino me lo sono tolto dal voto. Ma domenica non ci sei, e io in attacco ho solo te. Gioco in dieci». Sul nastro ha una pizza surgelata. Una sola.",[
+    {txt:"🍕 Gli pago la spesa",ef:{popularity:3,morale:2}},{txt:"🙇 «Hai ragione, ho sbagliato io»",ef:{morale:1,coachTrust:2}}],null],
+  ["exclub","Un tifoso nuovo, una famiglia divisa.",d=>d.pro&&!!d.ex&&`Ai cancelli del centro sportivo un uomo abbassa la voce. «Ti ho in squadra da quando avevi la maglia ${d.ex.club}. Mia moglie tifa per loro. Adesso, a ogni tuo gol, io esulto in balcone e lei cambia stanza».`,[
+    {txt:"📱 «Fammi vedere la squadra»",ef:{morale:3,popularity:2}},{txt:"💐 «Portale dei fiori da parte mia»",ef:{popularity:4}}],null],
+  ["digiuno","Ti hanno pagato caro, e non segni.",d=>d.pro&&d.att&&!!d.f&&d.secco>=5&&`Al bar un padre ti mostra il telefono come fosse una multa. «Ti ho pagato metà del budget. Non segni da ${d.secco} partite. Mia figlia ha preso un difensore a uno e mi sta davanti di nove punti. Ha otto anni».`,[
+    {txt:"⚽ «Dille di godersela finché dura»",ef:{form:4}},{txt:"😅 «Consigliami il difensore»",ef:{morale:4}}],null],
+  ["avversario","Un tifoso dell'altra squadra con un problema.",d=>d.pro&&d.pop>=45&&!!d.g&&d.gol>0&&`Dal benzinaio, uno con la sciarpa ${d.g.opponentName} al collo. «Questa settimana ci affronti, e io ti ho in squadra. Ho fatto i conti: devi segnare, ma dovete perdere tre a uno. Si può fare?».`,[
+    {txt:"😏 «La prima parte te la garantisco»",ef:{form:3,popularity:1}},{txt:"⛽ «Fai il pieno, ne hai di strada»",ef:{morale:3,popularity:1}}],null],
+  ["asta","Tutti i soldi su di te.",d=>d.pro&&d.pop>=80&&d.W<=8&&"Ai cancelli del centro sportivo un uomo ti stringe la mano e non la molla. «All'asta ho speso trecento crediti per te. Con quello che restava ho preso dieci giocatori da uno. Due credo si siano ritirati. Quindi, senza fretta: conto su di te».",[
+    {txt:"📱 «Fammi vedere gli altri dieci»",ef:{morale:4,popularity:1}},{txt:"💪 «Trecento? Ti è andata bene»",ef:{form:3,popularity:1}}],null],
+  ["ultimo","Sei stato la sua ultima scelta.",d=>d.pro&&d.pop<35&&"Al bar un ragazzo ti fissa, poi controlla il telefono, poi ti fissa ancora. «Sei tu! Ti ho preso per ultimo, a un credito. Mi mancava un nome per chiudere la rosa». Se ne accorge da solo. «Cioè. Ci credevo solo io».",[
+    {txt:"📱 «Un credito? Fammi vedere»",ef:{morale:2,form:2}},{txt:"📈 «L'anno prossimo costo di più»",ef:{form:3}}],null],
+  ["primavera","Uno che ti ha cercato nella lista.",d=>!d.pro&&d.gol>=3&&`Il signore che apre il campo della Primavera scorre il telefono con un dito solo. «Volevo prenderti al fanta, ma nella lista non ci sei. Ho cercato pure per cognome: esce un ${d.nome} che fa il portiere, e ha quarant'anni». Ti dà una pacca. «Sbrigati ad arrivarci».`,[
+    {txt:"✍️ «Tienimi un posto»",ef:{morale:3,form:1}},{txt:"🧤 «Prendi l'altro, è esperto»",ef:{morale:4}}],null],
+  ["vicina","La vicina di casa ha un metodo tutto suo.",d=>d.pro&&d.att&&d.S>=2&&d.pop>=40&&d.gol>0&&"La vicina bussa con una torta di mele. «Ho fatto la squadra con le amiche del burraco. Tu mi stai simpatico, allora ti ho messo in porta: così ti stanchi meno». È seconda in classifica. Nessuno sa spiegare come.",[
+    {txt:"🍰 La ringrazio e taglio la torta",ef:{morale:4}},{txt:"🧤 «In porta sono fortissimo»",ef:{morale:3,popularity:1}}],null]
+].map(([k,txt,f,choices,sc])=>({id:"wi_fanta_"+k,fanta3737:true,once:true,cat:"fanta",txt,choices,sc3737:sc,cond:p=>{if(_no3737()||(p.impulseSeen||{})["wi_fanta_"+k])return false;const d=dati3737(p);return !!(d&&f(d));},f2457:p=>{const d=dati3737(p);return (d&&f(d))||txt;}}));
+/* la persona del fanta di questa settimana, o nessuno: prima chi parla della gara appena giocata o di un fatto che dura poco (l'elenco e' in quest'ordine) */
+const ORA_3737=["doppietta","gol","assist","panchina","rientro","diffidato","squalifica","exclub","digiuno","asta"].map(k=>"wi_fanta_"+k);
+function fanta3737(p,veloce){try{if(_no3737()||!puo2593(p,"fanta",{ogni:veloce?24:12,dist:0}).si)return null;const h=Math.abs(hashStr(String(p.name||"x")+"|fanta|"+(p.season||1)+"|"+(p.week||1)));if(h%3)return null;
+  const c=FANTA_3737.filter(im=>im.cond(p));if(!c.length)return null;const o=c.filter(im=>ORA_3737.indexOf(im.id)>=0),q=o.length?o:c;return q[(h/3|0)%q.length];}catch(_e){return null;}}
+if(typeof window!=='undefined'){try{window.__CPM_P3737={FANTA:FANTA_3737,fanta:fanta3737,dati:dati3737};}catch(_e){}}
 /* ══ [giro 2595 · PO-2822] LE PRIME VOLTE ══ gli eventi rari arrivano dalla terza stagione; chi comincia ha le sue «prime»: prime quattro
    stagioni, Primavera compresa, una volta sola, al massimo una ogni 5 settimane (la busta paga anche dopo 3; 14 con «Vai al prossimo momento»). Prendono il posto della
    scelta della settimana, non aggiungono finestre. Il fatto e' la PRIMA gara che lo mostra, e vale cinque settimane: in un salvataggio vecchio non

@@ -24,10 +24,10 @@ try {
     await page.addInitScript(([d, r]) => { window.__CPM_GLB = false; if (r) window.__CPM_NO_G2254 = 1;
       if (!sessionStorage.getItem('p2254')) { localStorage.clear(); for (const k in d) localStorage.setItem(k, d[k]); sessionStorage.setItem('p2254', '1'); } }, [INIT, ROSSO]);
     await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html`, { waitUntil: 'load', timeout: 90000 });
-    await page.waitForSelector('[data-cpm="prossima-v2"]', { timeout: 90000 }); await sleep(2500);
+    await page.waitForSelector('[data-cpm="prossima-v2"]', { timeout: 90000 }); await sleep(2500); await page.evaluate(()=>{const b=[...document.querySelectorAll('[data-cpm="bentornato-383"] button')].find(x=>/riprendi da qui/i.test(x.innerText));if(b)b.click();}).catch(()=>{}); await sleep(600); /* [giro 1325] il «Bentornato» del 383 copre la Home se il salvataggio e' vecchio: si chiude come fa il giocatore */
     mis[nome] = await page.evaluate(() => {
       const vis = e => { if (!e) return false; const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
-      const salta = vis(document.querySelector('[data-cpm="salta163"]'));
+      const salta = vis(document.querySelector('[data-cpm="salta163"]')) || vis(document.querySelector('[data-cpm^="freccia2760"]'));/* [giro 1325] dai giri 2760/2794 il salto puo' essere la freccia */
       const gioca = [...document.querySelectorAll('button')].some(b => vis(b) && /GIOCA VS|VIVI LA SETTIMANA/i.test(b.innerText || ''));
       return { salta, gioca }; });
     mis[nome].err = err.length;
