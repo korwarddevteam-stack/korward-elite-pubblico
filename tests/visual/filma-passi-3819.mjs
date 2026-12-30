@@ -15,7 +15,7 @@ const BASE = { name: 'Probe Uno', nation: 'Italia', avatarId: 3, season: 6, week
 const V = (st, s) => ({ life: { stage: st, name: 'Giulia', since: { s, w: 1 } } });
 const CHI = { amici: {}, padre: { famiglia: { padre: { nome: 'Carlo Uno' } } }, figlio2: V('genitore', 4), figlio5: V('genitore', 1), figlio11: { ...V('genitore', 1), season: 12 } };
 const caso = c => { const [k, a, b] = c.split(':');
-  if (k === 'ritiro') return ['ritiro', { modo: a }];
+  if (k === 'ritiro') { if (E.CPM_ALTO) { SCENE.ritiro3819 = [SCENE.ritiro[0], SCENE.ritiro[1], +E.CPM_ALTO]; return ['ritiro3819', { modo: a }]; } return ['ritiro', { modo: a }]; }/* CPM_ALTO=480: la forma della scheda del gioco (412x480), non tutto schermo */
   if (k === 'estate') { SCENE['estate' + a + (b || '')] = ['EstateStage2950', { player: { ...BASE, ...(CHI[b || 'figlio5'] || {}) }, k: 'vacanza', ep: +a, v: 0 }, 915]; return ['estate' + a + (b || ''), {}]; }
   if (k === 'addio') { const an = +(a || 5); SCENE['addio' + an] = ['AddioStage2813', { ora: 'day', club: CLUB, player: { name: 'Marco Ferrante', nation: 'Italia', avatarId: 3, season: 1 + an, week: 30, age: 33, jerseyNum: 9, club: CLUB, life: { stage: 'genitore', name: 'Giulia', since: { s: 1, w: 1 }, kidS: 1 } } }, 915]; return ['addio' + an, {}]; }
   if (SCENE[k]) return [k, {}]; throw new Error('caso sconosciuto ' + c); };

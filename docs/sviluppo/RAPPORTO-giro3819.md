@@ -47,3 +47,11 @@ Altri controlli verdi: ritiro-vivi-3751, estate-2951, ritiro-1905, braccia-vita-
 **Controlli:** `passeggio-3819` verde e rosso colto, ora controlla anche la **mano nella mano** (polso del padre entro 20 cm dalle nocche del bimbo per meta' dei passi: misurato 14 cm a presa chiusa) e lo sguardo in pianta (il viso si gira di almeno 25 gradi dalla parte del bimbo: col bimbo a 0,7 m la testa non piega di 48 gradi). Verdi: ritiro-vivi-3751, ritiro-1905 (nessun corpo tagliato in 8 scene x 5 momenti), estate-2951, mano-figlio-3389, aspetto-bimbi-3460, posa-bimbi-3461, check-src. `braccia-vita-2570` rosso sul **ristorante** (gomito destro della compagna 5-7 cm dentro la spalla a 4,7 s) **anche sulla base 42dceb7f** e una volta anche su marecoppia: scena non toccata, controllo al limite; da guardare a parte.
 
 **Video:** /mnt/project-files/giri/3819/estate-1-figlio5-v2-prima-dopo.mp4 e ritiro-arrivo-v2-prima-dopo.mp4 (prima = `__CPM_NO_G3819`).
+
+## Terza passata (30/12, note del coordinatore sulla v2)
+
+- **Passeggiata, angolo nero**: la camera di tre quarti guardava oltre il bordo del piano del cielo (largo 190 a 104 di distanza). Con il giro acceso il cielo e' 2,6 volte piu' largo e la trama si ripete invece di stirarsi (monti e mare). Controllate tutte e sette le estati (mare, monti, lungomare, falo', gara, ruoli, sfida): nessun nero nella meta' alta dopo il caricamento (la notte del falo' e' il cielo di sera).
+- **Ritiro, inquadratura**: camera vicina al gruppo (scheda del gioco 412x480, non tutto schermo: `CPM_ALTO=480` nella sonda), mister di quinta a mezzo busto sul bordo sinistro, dondolio della camera ridotto da 0,1 a 0,025 rad (`oscilla`).
+- **Ritiro, volti**: due file sfalsate e larghe davanti al mister, il tuo giocatore al centro della prima fila, il preparatore al lato del semicerchio. Chi e' arrivato guarda il mister e si gira con calma; la testa gira al massimo a 180 gradi al secondo (cambiando sguardo dai tifosi al mister scattava di 10 gradi a fotogramma).
+- **Controlli**: passeggio-3819, ritiro-1905 (il mister di quinta e' escluso dai tagli, segnato `quinta3819`), ritiro-vivi-3751 (scatto massimo della testa nell'arrivo 6,7 gradi), estate-2951 verdi.
+- **Video**: giri/3819/estate-1-figlio5-v3-prima-dopo.mp4, ritiro-arrivo-v3-prima-dopo.mp4 (+ i due -v3-dopo).
