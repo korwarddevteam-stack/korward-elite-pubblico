@@ -4616,12 +4616,12 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
     /* il motore smette di aspettare la scena e gioca da solo */
     M._cfg.brainLive=false;M._cfg.occasioniV2=true;
     if(S){if(S.scena){S.scena=false;S._scenaAuto138=null;}if(S.richieste){S.richieste.scenaEroe=false;S.richieste.scenaTipo=null;}}
-    const B=22;let yc=0,rc=false,tiriN=0,tiriL=0;const mom=[];/* i momenti chiave dei minuti simulati, con i testi del gioco fluido */const ing=onBenchRef.current&&!subbedOffRef.current?(benchMinute||60):null;let entrato=false;
+    const B=22;let mRc=null;/* [bug carriera 30/12] minuto dell'espulsione dell'eroe nel resto simulato */let yc=0,rc=false,tiriN=0,tiriL=0;const mom=[];/* i momenti chiave dei minuti simulati, con i testi del gioco fluido */const ing=onBenchRef.current&&!subbedOffRef.current?(benchMinute||60):null;let entrato=false;
     const gioca=(m)=>{if(ing!=null&&!entrato&&m>=ing){entrato=true;try{M.chiedi.eroe(true);}catch(_e){}}
       for(let b=0;b<B;b++){const ev=M.tick({min:Math.min(m,90),dt:1/B,dec:true})||[];
         for(const e of ev){if(!e)continue;if(e.t==='tiro'){if((e.lato||(e.chi&&e.chi.team))==='home')tiriN++;else tiriL++;}
           if(e.t==='gol'&&mom.length<12){const n0=String((e.chi&&e.chi.nome)||'').split(' ').slice(-1)[0];const n=n0?n0.charAt(0).toUpperCase()+n0.slice(1).toLowerCase():'';/* stesso aspetto dei cognomi del gioco fluido */mom.push({m:Math.min(m,90),k:(e.chi&&e.chi.eroe)?"player_goal":((e.lato||(e.chi&&e.chi.team))==='home'?"goal":"opp_goal"),n});}
-          if(e.chi&&e.chi.eroe){if(e.t==='ammonizione'){yc++;mom.push({m:Math.min(m,90),k:"yellow"});}if(e.t==='espulsione'){rc=true;mom.push({m:Math.min(m,90),k:"red"});}}}}};
+          if(e.chi&&e.chi.eroe){if(e.t==='ammonizione'){yc++;mom.push({m:Math.min(m,90),k:"yellow"});}if(e.t==='espulsione'){if(!rc)mRc=Math.min(m,90);rc=true;mom.push({m:Math.min(m,90),k:"red"});}if(e.t==='ammonizione'&&mRc==null&&(yc0+yc)>=2)mRc=Math.min(m,90);}}}};
     if(!halfFiredRef.current){for(let m=m0+1;m<=45;m++)gioca(m);halfFiredRef.current=true;try{M.chiedi.riprendi({centro:true,lato:(isMatchHome?"away":"home")});}catch(_e){}}
     for(let m=Math.max(m0+1,46);m<=93;m++)gioca(m);
     const T1=M.tabellino();const E1=(M.pagelle()||[]).find(x=>x&&x.eroe)||{gol:0,assist:0};
@@ -4630,6 +4630,10 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
     /* gli eventi gia' decisi e in coda sono contati sopra: non si narrano piu' e il fischio non li toglie dal tabellino */
     evAcc898Ref.current=(evAcc898Ref.current||[]).filter(e=>!(e&&e.t==='gol'));pendingGoalRef.current=null;golCoda645.current=[];
     heroYellowsRef.current=yc0+yc;if(rc||(yc0+yc)>=2){heroRedRef.current=true;sentOffRef.current=true;}
+    /* [bug carriera 30/12] ESPULSO NEL RESTO SIMULATO: i minuti erano 90. Misurato (rosso forzato al 70' dopo «Simula» al 22'): voce
+       «sent_off» con minutesPlayed 90. Ora esce dal campo al minuto dell'espulsione, come nelle scene (subOffMinRef, src/15 ~12257).
+       Rosso window.__CPM_NO_GESP215. */
+    if(mRc!=null&&!subbedOffRef.current&&!onBenchRef.current&&!(typeof window!=='undefined'&&window.__CPM_NO_GESP215)){subbedOffRef.current=true;subOffMinRef.current=mRc;}
     if(entrato){onBenchRef.current=false;}
     avviso209Ref.current=null;fine215Ref.current=true;
     try{window.__CPM_AVV209=null;window.__CPM_ATT196=false;window.__CPM_S215={min0:m0,parziale:sc0,motore0:{home:T0.home.gol|0,away:T0.away.gol|0},motore1:{home:T1.home.gol|0,away:T1.away.gol|0},finale:fin,eroe:{gol0:ms0.goals,gol:gF,assist0:ms0.assists,assist:aF,gialli0:yc0,gialli:yc0+yc,rosso0:rc0,rosso:!!heroRedRef.current,ingresso:ing,entrato}};}catch(_e){}

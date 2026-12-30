@@ -2239,6 +2239,7 @@
     "panchina-2385": "node panchina-2385.mjs",
     "prestito-2383": "node prestito-2383.mjs",
     "cartellini-europa-3012": "node cartellini-europa-3012.mjs && ! CPM_ROSSO=1 node cartellini-europa-3012.mjs",
+    "espulso-3012": "CPM_ESP=1 CPM_CASI=titolare CPM_PARTE=verde node simula-215.mjs && ! CPM_ESP=1 CPM_ESPROSSO=1 CPM_CASI=titolare CPM_PARTE=verde node simula-215.mjs",
     "scadenza-3012": "node scadenza-3012.mjs && ! CPM_ROSSO=1 node scadenza-3012.mjs",
     "agente-1007": "node agente-1007.mjs",
     "home-199": "node home-199.mjs",

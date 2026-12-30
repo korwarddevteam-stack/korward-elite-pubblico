@@ -83,3 +83,41 @@ Non girati: gate completo e partita-vera (la partita non è stata toccata).
 - Verdi: career-critical (compreso il rosso atteso di estate-2692), test:logic, save-compat, prestito-2383, europa-717, europa-725, testi-1965, scadenza-3012 e cartellini-europa-3012 (verde + rosso).
 - `tripath-chokepoint-test.mjs` è rosso anche su questa base senza le mie modifiche («PATH NON TROVATO: doAdvanceWeek»): il controllo va aggiornato.
 - Non girati: gate completo e partita-vera.
+
+## Quarto giro (30/12): i gesti del giocatore
+
+Metodo: sonde Playwright con tocchi veri (mouse), telefono 412x915, salvataggi fissi di `saves-test/`. Un difetto si corregge solo se
+riprodotto due volte.
+
+### F. Espulso nel resto simulato: 90 minuti giocati (CORRETTO)
+- Riprodotto due volte (seme predefinito e seme 7): rosso all'eroe al 70' nel resto simulato con «Simula», a fine partita
+  `sent_off` ma minuti 90.
+- Causa: `_continua215` (src/15) segnava l'espulsione ma non il minuto d'uscita; il conto dei minuti leggeva solo le sostituzioni.
+- Correzione: il minuto del rosso (o del secondo giallo) diventa il minuto d'uscita. Misurato: 70.
+- Guardiano `npm run espulso-3012` (simula-215 con l'espulsione iniettata al 70'): verde 70, rosso `__CPM_NO_GESP215` 90.
+  simula-215 intero resta verde 21/21.
+
+### G. Doppio tocco (nessun difetto col dito)
+- Tocchi veri a 5, 60 e 90 ms su «Inizia stagione», «Firmo l'accordo» dello sponsor, «Accetta» del trasferimento, acquisti
+  dell'Ufficio, «Vivi la settimana» e scelte degli eventi: una sola applicazione in ogni caso.
+- Solo due chiamate nello STESSO istante (dal banco, impossibili col dito) raddoppiano sponsor o stagione: lasciato com'è
+  (una prima correzione sullo sponsor è stata tolta perché il difetto non si riproduce con tocchi veri).
+
+### H. Tasto Indietro (nessun difetto)
+- La guardia del giro 120/1570/2797 chiude la finestra in primo piano, mette in pausa la partita, avvisa prima di uscire e non
+  preme mai un tasto di firma, accetto o acquisto. indietro-1570, indietro-2797 e ripresa-background verdi.
+
+### I. App chiusa o ricaricata a metà (nessun difetto)
+- Ricarica 0, 0,4 e 2 s dopo «Inizia stagione»: si riapre a S.1 sett. 40 oppure a S.2 sett. 1 intera, mai a metà; saldo uguale,
+  nessun premio contato due volte.
+- Ricarica 0 e 0,6 s dopo «Accetta» del trasferimento: club e contratto nuovi, tre righe di diario una volta sola, saldo uguale.
+
+### L. Senza rete, memoria piena, rotazione (nessun difetto)
+- Senza rete: sw-cache-120 verde (terza apertura offline monta, rosso come atteso).
+- Memoria piena al salvataggio: backup-167 verde (durante il guasto lo slot e la riserva restano; tolto il guasto riparte).
+- Rotazione 412x915 ↔ 915x412 su bilancio di fine stagione e offerta di trasferimento: niente scorrimento orizzontale, tasti
+  «Inizia stagione» e «Accetta» visibili e non coperti, la schermata resta la stessa.
+
+### Controlli girati
+career-critical (estate-2692 rosso atteso), test:logic, save-compat, double-tap, simula-215, espulso-3012: verdi.
+Voce nuova: espulsione nel resto simulato conta i minuti fino al rosso (`__CPM_NO_GESP215`).
