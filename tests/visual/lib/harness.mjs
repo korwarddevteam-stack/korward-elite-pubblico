@@ -103,7 +103,9 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.
    servita, prima del gioco, cosi' vale anche per chi ha le sue rotte. Chi prova il filo scrive __CPM_G2794 = 1 o apre con ?filo=1; CPM_FILO=1 lascia
    decidere il gioco. */
 const _SEGNO2797 = Buffer.from('<script>if(window.__CPM_G2794==null&&!/[?&]filo=1/.test(location.search))window.__CPM_G2794=0;</script>');
-function _filo2797(d) { if (process.env.CPM_FILO === '1') return d; const b = Buffer.isBuffer(d) ? d : Buffer.from(d); const i = b.indexOf('<head>'); return i < 0 ? b : Buffer.concat([b.subarray(0, i + 6), _SEGNO2797, b.subarray(i + 6)]); }
+/* [giro 3926] la guida dei cronisti nelle carriere gia' avviate coprirebbe i tasti a centinaia di guardiani che aprono salvataggi: sul banco e' spenta. Chi la prova scrive __CPM_NO_G3926 = 0 */
+const _SEGNO3926 = Buffer.from('<script>if(window.__CPM_NO_G3926==null)window.__CPM_NO_G3926=1;</script>');
+function _filo2797(d) { const b = Buffer.isBuffer(d) ? d : Buffer.from(d); const i = b.indexOf('<head>'); return i < 0 ? b : Buffer.concat([b.subarray(0, i + 6), _SEGNO3926, ...(process.env.CPM_FILO === '1' ? [] : [_SEGNO2797]), b.subarray(i + 6)]); }
 export function startServer(root = ROOT) {
   return new Promise(resolve => {
     const srv = http.createServer((req, res) => {
@@ -179,6 +181,7 @@ const _CDN_MAP = [
 export async function installCdnRoutes(page) {
   /* [giro 2797] i guardiani vecchi misurano l'interfaccia a sei schede anche quando «Il filo» e' acceso per tutti (ACCESO2794 in src/17): chi prova il filo
      scrive __CPM_G2794 = 1 di suo o apre con ?filo=1; CPM_FILO=1 lascia decidere il gioco */
+  await page.addInitScript(() => { if (window.__CPM_NO_G3926 == null) window.__CPM_NO_G3926 = 1; });
   if (process.env.CPM_FILO !== '1') await page.addInitScript(() => { if (window.__CPM_G2794 == null && !/[?&]filo=1/.test(location.search)) window.__CPM_G2794 = 0; });
   await page.route(/^https?:\/\/(cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net)\//, route => {
     const url = route.request().url();
