@@ -1802,3 +1802,11 @@ Solo prove, gioco invariato.
 - `muro-70`: andava a orologio e non imponeva l'esito (un braccio giocava un intercetto a x 17, l'altro un pallone a x 49: verde e rosso a caso, anche sulla base). Riscritto a passo fisso su gi49 e gi110, due partenze, esito «murato», momento del muro = tocco sul corpo. Verde 0-0,4 u, rosso 3,4-6,6 u; da 220 a 41 s.
 - `muro-compagno-2143`: gi22 oggi non finisce piu' col tiro del compagno (non giudicato, anche sulla base). Ora gi180 e gi41 (due partenze): verde 0,4-1,3 u, rosso 4,3-5,9 u. Limiti invariati.
 - `dribbling-suo-3294`: nella partita del seme 452 non c'e' piu' un compagno vicino, il rosso non mostrava il difetto. Ora si provoca al banco (gi120, compagno a 0,3 u dal pallone): verde pallone 1,0 u e strada 11,8 u, rosso 3,4 e 3,8. Limiti invariati; da 80 a 19 s.
+
+## Giro 3848 · PO-4075 — punizione in area persa: si vede chi porta via il pallone
+
+- Sintomo (partita vera seme 486 hl 8, «Ti portano via il pallone»): la camera stringeva sull'eroe con le mani in testa, pallone e avversario fuori dallo schermo per 2,6 s.
+- Causa: la regola del giro 3734 (eroe e pallone insieme nel quadro) escludeva le punizioni.
+- Correzione (src/12, `O9.i34`/`O9.k48`, rosso `__CPM_NO_G3848`): vale anche per la punizione messa in area e presa da loro; la camera parte subito dal lato del pallone.
+- Misura (gi13, gi51, due partenze, ultimi 2 s): pallone nel quadro da 0,02-0,05 a 0,82-0,88, eroe sempre dentro; giro massimo della camera non peggiore (gi51 108 -> 93 gradi al secondo rispetto alla prima stesura).
+- Guardiano `punizione-persa-3848` (68 s). Verdi anche punizione-larga-2494, intercetto-quadro-3734, cross-respinto-3749, parata-quadro-3731, parata-dritta-3786, murata-2118, punizione-ferma-3211. Non girati: gate completo, partita-vera, telefono.
