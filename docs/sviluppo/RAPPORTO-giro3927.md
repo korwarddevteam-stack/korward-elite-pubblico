@@ -69,3 +69,13 @@ Antonio, 30/12 16:41 UTC: «a tutte le scene 2D, 3D, alle schermate devono esser
 - Rossi `__CPM_NO_G3961` .. `__CPM_NO_G3964`, uno per giro. Guardiano `npm run dettagli-3961`: verde 4 su 4, braccio rosso 0 su 4.
 - Controlli delle scene toccate: scuola-1770, scuola-1172, alberi-terra-3340, nozze-finestra-2575, braccia-vita-2570, vita-2570, nozze-2922 verdi (gli ultimi due rossi a banco carico, verdi da soli). casa-2356 ROSSO sul punto B (teste in memoria), rosso uguale sul main 823 senza questo lavoro. alberi-1756 ROSSO solo sui fotogrammi del bordo campo (26,7 su 32,1, soglia 0,85), rosso uguale sul main 823 senza questo lavoro (26,4 su 31,7): le foglie nuove non costano fotogrammi.
 - Tavola `giri/dettagli-scene/correzioni-prima-e-dopo.jpg`. Telefono vero non misurato.
+
+## Terzo gruppo: giri 3935-3938 (PO-4162-4165), le scene all'aperto
+Prima: cielo sfumato con ovali chiari, palle verdi per alberi, prato vuoto. Ora cielo dipinto con cumuli morbidi, colline, alberi con tronco e foglie, ciuffi d'erba e oggetti veri; niente luci in piu', la pelle non cambia.
+- 3935 campo del preparatore personale: porta, panchina, ostacoli, sagome, paracadute; il campo e' lungo quanto lo scatto (prima la corsa finiva oltre la rete).
+- 3936 accademia (anche vivaio, fantacalcio e contestazione, che stanno allo stesso cancello): siepi, aiuole fiorite, lampioni, bacheca, biciclette, gesso per terra; finiti gli applausi l'eroe posa la mano sulla spalla del ragazzo. I bambini non sono toccati.
+- 3937 murale: festoni, finestre fiorite, scala, secchi, bombolette, schizzi. 3938 campetto: alberi oltre il muro, canestro, fontanella, panni stesi.
+- Alleggerite prima della consegna: i fiori erano sfere da 252 triangoli. Accademia 184 -> 140 mila triangoli (88 prima dei dettagli), contestazione 236 -> 189 (157), murale 128 -> 119 (101), campetto 82 (72), preparatore fino a 115.
+- Apertura sul banco, con altri controlli in corso: in media 5,7 s contro 5,1 s (sette scene, una prova per braccio, prima dell'alleggerimento). Fotogrammi al secondo del banco: accademia 10 contro 12,5, le altre entro 1,7. Telefono vero non misurato.
+- Rossi `__CPM_NO_G3935` .. `__CPM_NO_G3938` (e `__CPM_NO_G3927` che spegne tutto). Guardiano `npm run dettagli-3935`: verde 8 su 8, braccio rosso 4 su 4 scene spoglie.
+- Verdi: accademia-981, trainer-288, campetto-2816, contesta-2808, fanta-3737, murale-piedi-2874, vivaio-piedi-2837, mani-attesa-3152, staff-2576, memoria-2576. mani-staff-2873 rosso a banco carico, braccio verde riuscito da solo (mediana 11,4, limite 12); il braccio rosso da solo non e' stato rifatto fino in fondo. murale-pronto-3257 e vivaio-stacco-2875 ROSSI, rossi uguali sul main 823 senza questo lavoro.
