@@ -24,6 +24,15 @@ Richieste di Antonio, 30/12/2026: «Ok il primo migliora la scena della cena con
 - Scartato perche' NON fa guadagnare: luce calcolata sui vertici (Lambert) per mobili, piatti e figure; un materiale a due facce unico; le persone disegnate per prime (insieme agli altri due tentativi: piu' lento di circa 40-50 ms).
 - Maniche del presidente: `snellisci3900` da 0,84 a 0,70.
 
+## Preparata dietro la Home, a pezzi
+Voce nuova: sala della cena costruita a pezzi mentre il giocatore e' nella Home.
+- I 5,3-5,6 s d'apertura scritti sopra sono la scena montata A FREDDO, senza passare dalla Home. In carriera la cena si prepara gia' di nascosto (giro 3489, chiave `presidente`): dal tocco si vede in 0,5-0,7 s, come la scena vecchia (0,5-0,6). A freddo si apre solo se si tocca nei primi 8-11 s dalla comparsa della card (la scena vecchia era pronta in 7-9).
+- Restava il montaggio della sala in un colpo solo: 148-178 ms. Ora `DiscorsoStage2588` e `apparecchia3900` sono generatori (`_monta3739`): 27 pezzi, il piu' lungo 18-28 ms. I pezzi cedono solo prima che partano i corpi.
+- Fermo piu' lungo della Home durante tutta la preparazione, CPU x4: 0,69-0,79 s, uguale alla scena vecchia (0,74): e' la prima resa sulla grafica simulata del banco, non la costruzione della sala.
+- Memoria: tre cene preparate, viste e chiuse: 33 / 33 / 34 MB, nessuna sala piena rimasta.
+- `presidente-2588` verde 8/8. `pronta-3489` intera: una corsa interrotta al caso K (tocco sulla card scaduto dopo 20 s, causa non trovata), la corsa successiva tutta verde, e verde anche la versione di prima.
+- Guardiano `npm run cena-dietro` (T tempo, P passo, S sala identica, X buttata a meta', M memoria); braccio rosso `__CPM_NO_G3739`.
+
 ## Non girato
 `fluida-2588`, catena generale (al treno). Il costo sul telefono non e' misurato: il disegno pesa di piu', da provare su un dispositivo vero.
 
