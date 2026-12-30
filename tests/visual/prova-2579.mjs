@@ -16,7 +16,11 @@ await page.addInitScript(() => { window.__CPM_GLB = true; }); const pe = []; pag
 await page.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 }); await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 90000 }); await sleep(1200);
 try { await page.getByText('Continua', { exact: false }).first().click({ timeout: 8000 }); } catch (_e) {}
 await page.waitForFunction(() => !!window.__CPM_CAREER, null, { timeout: 40000 }); await sleep(900);
-const libera = async () => { try { await page.evaluate(() => window.__CPM_CAREER.dismiss()); } catch (_e) {} try { await page.getByText('Ho capito').first().click({ timeout: 1500 }); } catch (_e) {} await sleep(500); };
+const libera = async () => { try { await page.evaluate(() => window.__CPM_CAREER.dismiss()); } catch (_e) {} try { await page.getByText('Ho capito').first().click({ timeout: 1500 }); } catch (_e) {}
+  /* [bug carriera 30/12 · sesto giro] un evento a scelta della settimana («Un momento che ricorderai») resta davanti e la scena del preparatore, gia' pronta, aspetta dietro
+     (giusto: giro 3598). Il giocatore risponde: qui la prima risposta, al massimo tre finestre. */
+  for (let i = 0; i < 3; i++) { const ok3 = await page.evaluate(() => { const d = [...document.querySelectorAll('[role=dialog]')].find(x => x.getBoundingClientRect().width > 0 && /MOMENTO CHE RICORDERAI/i.test(x.innerText || '')); const t = d && d.querySelector('button'); if (t) t.click(); return !!t; }).catch(() => false); if (!ok3) break; await sleep(900); }
+  await sleep(500); };
 const get = async () => { await sleep(1500); await attendiSalvataggio543(page, { motivo: 'valori salvati' }); return page.evaluate(() => { const v = JSON.parse(localStorage.getItem('cpm-v3') || '{}'), p = v.player || v; return { week: p.week, season: p.season, prove: p.prove2579 || null, stats: { ...p.stats }, forma: p.form, fatica: p.fatigue }; }); };
 const patch = async o => { await page.evaluate(o => window.__CPM_CAREER.patch(o), o); await sleep(900); await libera(); };
 const scena = async ms => { const c = await page.waitForSelector('[data-cpm="scelta2569"]', { timeout: ms }).catch(() => null); if (!c) return null; await page.waitForFunction(() => window.__CPM_S2576 && (window.__CPM_S2576.pronta || window.__CPM_S2576.err), null, { timeout: 90000 }).catch(() => {}); await sleep(process.env.CPM_FOTO ? 6000 : 2500);

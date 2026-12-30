@@ -314,6 +314,10 @@ const Guida2655=({l,n,tot,dati,onMostrata,onAssente,onAvanti,onSalta,onPagina})=
         if(f&&(!sc||(sc.contains(h)&&![...document.querySelectorAll('[role="dialog"]')].some(x=>x.offsetWidth)))){portata.current=true;if(l.id==="fiducia"&&sc)torna.current=[sc,sc.scrollTop];f.scrollIntoView({block:"center"});t0.current=Date.now();return;}}
       if(l.casa&&!e){const a=document.querySelector('[data-cpm="barra2794"]'),r=a&&a.getBoundingClientRect(),h=r&&document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);/* la schermata e' libera e l'elemento non c'e': si passa oltre */
         if(mostrata.current||h&&a.contains(h)){if(++manca.current>12){vivo=false;onAssente();return;}}}else manca.current=0;
+      /* [giro 3965 · PO-4192] una scena si apre SOPRA la pagina dopo che la guida e' comparsa (riunione tecnica del big match): il foro restava dove sta il tasto,
+         cioe' sul testo del mister, e il fumetto copriva la scena. Ora la guida si ritira e riaspetta che il tasto torni libero. Rosso __CPM_NO_GCOPRE, guardiano guida-riunione-3965 */
+      if(l.casa&&mostrata.current&&e&&!window.__CPM_NO_GCOPRE){const r=rett(e),h=(document.elementsFromPoint(r.left+r.width/2,Math.min(Math.max((Math.max(0,r.top)+Math.min(innerHeight,r.bottom))/2,1),innerHeight-2))||[]).find(x=>!R.contains(x));
+        if(h&&!(h===e||e.contains(h)||h.contains(e))&&h.closest('[role="dialog"]')){mostrata.current=false;portata.current=true;t0.current=Date.now();setB(null);return;}}
       if(!mostrata.current){
         let libero=false;if(e&&eta>=(l.rit||250)){const r=rett(e),y=Math.min(Math.max((Math.max(0,r.top)+Math.min(innerHeight,r.bottom))/2,1),innerHeight-2);
           const h=document.elementFromPoint(r.left+r.width/2,y);libero=!!h&&(h===e||e.contains(h)||h.contains(e)||(getComputedStyle(e).pointerEvents==="none"&&!!e.parentElement&&e.parentElement.contains(h)));}

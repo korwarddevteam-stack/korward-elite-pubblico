@@ -162,3 +162,40 @@ da 3 stagioni ciascuno) 36 carriere, **3.982 settimane**, 0 errori di pagina, 0 
 ### Controlli girati
 career-critical (estate-2692 rosso atteso), test:logic, save-compat, menu-salva-3012 (verde + rosso): verdi.
 Voce nuova: «Torna al menu principale» salva subito (`__CPM_NO_GMENU`, guardiano menu-salva-3012).
+
+## Sesto giro (30/12 sera, base 7.999.825)
+
+Correzioni (numeri dal treno: 3965-3967 / PO-4192-4194):
+
+- **3965 / PO-4192 — guida «Bentornato» sopra la riunione tecnica.** In una carriera già avviata la guida dei tasti
+  compariva, poi si apriva la scena del mister (partita grossa) sopra la pagina: il foro restava dove sta «Gioca», cioè
+  sul testo del mister, e il fumetto copriva la scena. Ora, se sopra il tasto c'è una finestra, la guida si ritira e
+  riaspetta che il tasto torni libero (src/11, Guida2655). Rosso `__CPM_NO_GCOPRE`, guardiano `guida-riunione-3965`.
+- **3966 / PO-4193 — «Conferma» del numero di maglia fuori schermo sotto i 900 px.** Solo su PC i tasti restavano
+  attaccati al fondo della finestra; sul telefono stavano sotto 66 numeri. Ora restano in vista anche lì (src/18).
+  Rosso `__CPM_NO_G3966`, guardiano `maglia-3966` (384×758 e 360×640, filo acceso e spento; Conferma salva davvero).
+- **3967 / PO-4194 — trattino in fondo alla scheda del salvataggio.** Un salvataggio senza data (importato) mostrava
+  una riga con «–» e basta: la riga ora compare solo con la data (src/17). Rosso `__CPM_NO_G3967`, guardiano `copertina-3967`.
+- **Voce nuova: punto in fondo all'intestazione della scheda «Tu»** («Italia · Attaccante ·» quando la riga va a capo):
+  ogni voce porta il suo punto davanti e quello di inizio riga resta fuori dal bordo (src/17, Eroe2797). Rosso
+  `__CPM_NO_GTU825`, guardiano `tu-825` (360, 384, 412; misura carattere per carattere).
+
+Non toccato, con il perché:
+
+- **Avviso «Girone di qualificazione…» sopra la testata (360×640) o la riga «Notizia» (412×915).** È la regola dei
+  giri 1937/2759: l'avviso sale in alto quando in basso coprirebbe «Gioca». A 360 non c'è un posto libero e l'avviso
+  copre per 4 s una parte senza tasti. Cambiarlo vuol dire cambiare dove vanno tutti gli avvisi: va deciso, non è una correzione.
+
+Prove senza difetti di gioco:
+
+- `prova-2579` (secondo test del preparatore dopo 18 settimane): la scena era pronta dietro l'evento «La fascia a un
+  altro»; la prova ora risponde fino a tre eventi davanti. Verde 13/13, il rosso trova 2 problemi.
+- 23 salvataggi del repo giocati 1-2 stagioni ciascuno (~1000 settimane), sonda `giocatore-casuale-3012`
+  con `CPM_SALVATAGGI=tutti`: nessuna violazione.
+- Sei carriere nuove su Actions (corsa 52798928409, semi 51-56, 5 stagioni ciascuna): 1.170 settimane, 0 violazioni,
+  con cambi di club, prestiti e salti di settimana.
+- Rossi del treno rifatti sul banco: `nazionale-ko-793`, `europa-530`, `acquisti-281`, `premio-3521` verdi.
+  `scelte-1646` (il braccio rosso esce verde) e `chiusura-99` (RIC «servito = nominato 0/4") sono della partita, non di quest'area.
+
+Catena grafica sul ramo: `test:logic`, `save-compat` 15/15, `design-system`, `griglia-mobile` 14×5 verdi; i quattro
+guardiani nuovi verdi e rossi.
