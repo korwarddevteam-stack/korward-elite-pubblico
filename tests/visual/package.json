@@ -3057,6 +3057,7 @@
     "murato-pallone-3849": "node murato-pallone-3849.mjs",
     "chi-segna-3880": "node chi-segna-3880.mjs",
     "assist-vero-3881": "node assist-vero-3881.mjs",
+    "cross-porta-3883": "node cross-porta-3883.mjs",
     "autografi-1877": "node autografi-1877.mjs",
     "sfarfallio-1974": "node sfarfallio-1974.mjs",
     "barra-1985": "node barra-1985.mjs && FL=__CPM_NO_G1985 node barra-1985.mjs",

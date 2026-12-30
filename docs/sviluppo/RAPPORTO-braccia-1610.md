@@ -1845,3 +1845,11 @@ Solo prove, gioco invariato.
 ## Giro 3882 · PO-4109 — largo-eroe-3255 riparato (solo prove)
 - Il braccio rosso non provava piu' il difetto sulle due scene vecchie (0,91 e 1,0 u contro 0,8). Quale regola nuova lo copra non e' stato trovato (dodici provate, nessuna). Aggiunta una terza scena, seme 436 momento 4: verde 1,11, rosso 0,62, uguale tre volte su tre. Soglie invariate.
 - Non girati: gate completo, partita-vera, telefono.
+
+## Giro 3883 · PO-4110 — cross sul secondo palo, tiro e parata con la porta davanti
+- Difetto (partita vera, seme 495 momento 4, «Cross servito · parato»): camera quasi sulla linea di fondo, porta fuori dallo schermo per l'83% del tempo dopo il tiro.
+- Causa: la camera del cross (1281/2780) si orientava sul bersaglio dell'arco, che sul cross riuscito e' piu' lontano del punto di caduta vero (1/0,85, giro 364).
+- Correzione (src/12, `_g364.arr`, `A.r83`, rosso `__CPM_NO_G3883`): punto di caduta vero; la camera parte dall'angolo piu' vicino alla porta che tiene pallone e ricevente nel quadro e gira mentre il cross vola; lo sguardo resta fra i due fino al colpo.
+- Misure: porta nel quadro 100% (rosso 17%), pallone e ricevente in volo 100%, passo della camera al massimo 0,42 u a fotogramma.
+- Guardiano `cross-porta-3883` (una sola scena: in otto partite cercate non ne sono uscite altre). Bracci rossi di marcatore-rete-3155 e secondo-palo-2780: spengono anche il 3883. Verdi 13 controlli sui cross e sul tiro del compagno.
+- Rosso gia' prima di questo giro: respinta-lunga-2275 (braccio di confronto, 0,85 contro 0,5). Non girati: gate completo, partita-vera, telefono, cross-area-1281 e fasce-364 (lenti, al treno).
