@@ -8,13 +8,17 @@
        veri, senza ?cpmtest, a 2x; nella Home dopo ogni partita nessuna scena viva e heap sotto CPM_MB2483 MB (predefinito 260).
    Rosso: CPM_ROSSO=1 accende window.__CPM_NO_G2482 (testimoni non spogliati, ascoltatori non staccati): il guardiano deve cadere.
          CPM_ROSSO=3463 (parte B) accende window.__CPM_NO_G3463: il modello condiviso tiene la scena della partita.
-   CPM_PARTE2483=A|B per una parte sola. */
+   CPM_PARTE2483=A|B per una parte sola.
+   [giro 3796] CPM_STAGIONE2483=1 (parte B, sonda): si gioca senza mai ricaricare finche' non cambia la stagione (tetto CPM_PASSI2483 passi), si
+   stampano anche nodi, ascoltatori e memoria del processo; CPM_SOLO2483=1 partite a soli salienti. */
+const STAG3796 = !!process.env.CPM_STAGIONE2483;
 import fs from 'fs';
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
 const ROSSO = process.env.CPM_ROSSO === '3463' ? 3463 : process.env.CPM_ROSSO === '1', PARTE = process.env.CPM_PARTE2483 || 'AB';
-const ATT = +(process.env.CPM_ATTESA2483 || 20000), KMAX = +(process.env.CPM_CHIAVI2483 || 2), NM = +(process.env.CPM_PARTITE2483 || 2), MB = +(process.env.CPM_MB2483 || 260);
+const ATT = +(process.env.CPM_ATTESA2483 || 20000), KMAX = +(process.env.CPM_CHIAVI2483 || 2), NM = +(process.env.CPM_PARTITE2483 || (process.env.CPM_STAGIONE2483 ? 60 : 2)), MB = +(process.env.CPM_MB2483 || 260);
 const guai = []; const ok = (c, t) => { console.log((c ? '  ok   ' : '  ROSSO ') + t); if (!c) guai.push(t); };
-const SAVE = fs.readFileSync(new URL('./fixtures/carriera-2483.json', import.meta.url), 'utf8');
+let SAVE = fs.readFileSync(new URL('./fixtures/carriera-2483.json', import.meta.url), 'utf8');
+if (process.env.CPM_SOLO2483) { const o = JSON.parse(SAVE); (o.player || o).modoPartita903 = 'solo'; SAVE = JSON.stringify(o); }
 const srv = await startServer(), b = await launchBrowser(), port = srv.address().port;
 async function pagina(url) {
   const ctx = await b.newContext({ viewport: { width: 384, height: 758 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
@@ -76,8 +80,9 @@ if (PARTE.includes('B')) {
   console.log('B · percorso vero, ' + NM + ' partite' + (ROSSO ? ' (rosso)' : ''));
   const { ctx, page, pe, mis } = await pagina('');
   await sleep(1500);
-  const tasti = () => page.evaluate(() => [...document.querySelectorAll('button,[role=button]')].filter(e => { const r = e.getBoundingClientRect(), c = getComputedStyle(e); return r.width >= 8 && r.height >= 8 && c.visibility !== 'hidden' && c.display !== 'none' && !e.disabled; })
-    .map(e => (e.innerText || '').trim().replace(/\s+/g, ' ').slice(0, 60)).filter(t => t && !/^([\d,]+×|⏸|II|🔊|ℹ️ Crediti|HOME|RIVEDI INTRO|IMPORTA|OPZIONI|← Home|Fine st\.)$/.test(t)));/* [giro 2921] «Fine st.» apre la simulazione fino a fine stagione: non e' una partita giocata */
+  const tasti = () => page.evaluate((stag) => [...document.querySelectorAll('button,[role=button]')].filter(e => { const r = e.getBoundingClientRect(), c = getComputedStyle(e); return r.width >= 8 && r.height >= 8 && c.visibility !== 'hidden' && c.display !== 'none' && !e.disabled
+      && !(stag && r.top >= 0 && r.bottom <= innerHeight && (() => { const q = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return !(q && (q === e || e.contains(q) || q.contains(e))); })()); })/* [giro 3796] nella stagione intera i tasti coperti da una finestra non contano */
+    .map(e => (e.innerText || '').trim().replace(/\s+/g, ' ').slice(0, 60)).filter(t => t && !/^([\d,]+×|⏸|II|🔊|ℹ️ Crediti|HOME|RIVEDI INTRO|IMPORTA|OPZIONI|← Home|Fine st\.)$/.test(t)), STAG3796);/* [giro 2921] «Fine st.» apre la simulazione fino a fine stagione: non e' una partita giocata */
   const testo = () => page.evaluate(() => document.body.innerText.replace(/\s+/g, ' ').slice(0, 4000));
   const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   /* [giro 3085] la maniglia si libera a fine tocco: tenuta, la sonda stessa lascia vive le schermate chiuse (~5.000 nodi a partita) */
@@ -90,17 +95,19 @@ if (PARTE.includes('B')) {
   const PRIO = [/Tocca per chiudere/i, /RISULTATI PROVINO|Torna alla Home/i, /^CONTINUA →/, /GIOCA VS|^VIVI LA SETTIMANA|Vivi la settimana|AVANZA SETTIMANA|AVANZA \(INFORTUNATO\)/i, /Rischio|Sicura|Poco rischio/i, /^(inizia|continua|avanti|conferma|ok|ho capito|capito|vai|salta|chiudi|firma|accetta)/i,
     /gioca la partita|vedi le formazioni|ingresso in campo|calcio d.inizio|fischio/i, /vai al prossimo momento|prossimo momento/i, /continua|prosegui|avanti|fine|torna|chiudi|ok|capito|saltare|salta/i];
   const cnt = {}; let settW = '', last = '', same = 0, partite = 0, ff = false, home = false, misure = [];
-  for (let i = 0; i < 1400 && misure.length < NM; i++) {
+  for (let i = 0; i < +(process.env.CPM_PASSI2483 || (STAG3796 ? 9000 : 1400)) && misure.length < NM; i++) {
     const t = await testo(), sig = t.slice(0, 160); if (sig === last) same++; else { same = 0; last = sig; }
     { const w = (t.match(/Sett\. \d+|G\. \d+\/\d+/g) || []).join(); if (w && w !== settW) { settW = w; for (const k in cnt) delete cnt[k]; } }/* [giro 2923] i tocchi si contano per settimana: contati su tutta la corsa, dopo qualche settimana i tasti della Home erano esauriti e il robot si fermava (azzerarli a ogni schermata lo faceva rimbalzare fra due schermate) */
     /* [giro 3465] la figurina aperta dal tasto col ruolo («67 ATT») copre la Home e si chiude toccandola: non e' un tasto, il robot restava fermo li' */
     if (/Tocca per chiudere/i.test(t)) { const c = await page.evaluate(() => { const e = [...document.querySelectorAll('div,span,p')].filter(x => /^Tocca per chiudere$/i.test((x.innerText || '').trim())).pop(); if (!e) return null; const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }); if (c) { await page.mouse.click(c[0], c[1]); await sleep(900); if (same < 8) continue; } }
+    if (STAG3796) { const s = await page.evaluate(() => { try { const p = JSON.parse(localStorage.getItem('cpm-v3')).player; return [p.season | 0, p.week | 0]; } catch (e) { return null; } });
+      if (s) { global.__st3796 = global.__st3796 || s[0]; if (s[0] > global.__st3796) { console.log(`  stagione finita (passo ${i}, ${misure.length} partite)`); break; } } }
     if (/Segnala un problema/.test(t)) { await page.keyboard.press('Escape').catch(() => {}); await tap('×'); await sleep(500); continue; }
     if (/FISCHIO FINALE/.test(t) && !ff) { ff = true; partite++; home = true; console.log(`  fischio della ${partite}ª partita (passo ${i})`); } if (!/FISCHIO FINALE/.test(t)) ff = false;
     if (home && (/GIOCA VS/.test(t) || /St\. \d+ · G\. \d+/.test(t)) && !/FISCHIO FINALE/.test(t)) { await sleep(1500);
       /* [giro 3057] una scena 3D ancora APERTA sopra la Home (zona mista del giro 2048, istantanea: tenuta da __CPM_ZM2048, tolto solo alla chiusura) non e'
          una scena finita: il robot va avanti, e si misura quando nella pagina non c'e' piu' una tela WebGL. Tetto 60 passi, poi si misura comunque. */
-      if ((global.__ap3057 = (global.__ap3057 | 0) + 1) <= 60 && await page.evaluate(() => [...document.querySelectorAll('canvas')].some(c => { const r = c.getBoundingClientRect(); if (r.width < 100 || r.height < 100) return false; try { return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } }))) { if (global.__ap3057 === 1) console.log('  scena 3D ancora aperta sopra la Home: si misura quando e\' chiusa'); }
+      if ((global.__ap3057 = (global.__ap3057 | 0) + 1) <= 60 && await page.evaluate(() => [...document.querySelectorAll('canvas')].some(c => { if (c.closest('[data-pronta3441="attesa"]')) return false;/* [giro 3796] una scena preparata di nascosto non e' aperta */ const r = c.getBoundingClientRect(); if (r.width < 100 || r.height < 100) return false; try { return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } }))) { if (global.__ap3057 === 1) console.log('  scena 3D ancora aperta sopra la Home: si misura quando e\' chiusa'); }
       else { home = false; global.__ap3057 = 0;
       /* lo smontaggio della partita e' rimandato a passi (giro 219, __CPM_SMONTA219): si aspetta che finisca, al massimo 30 s, e si dice quanto */
       const tS = Date.now(); while (Date.now() - tS < 30000 && await page.evaluate(() => typeof window.__CPM_SMONTA219 === 'function')) await sleep(250);
@@ -116,7 +123,11 @@ if (PARTE.includes('B')) {
       const vive = () => page.evaluate(() => { const P = typeof _PR3441 === 'undefined' ? [] : [..._PR3441].filter(([, q]) => !q.preso && q.el && q.el.querySelector('canvas'));
         return { pronte: P.map(x => x[0]), aperte: [...document.querySelectorAll('[data-cpm-scena]')].filter(e => e.isConnected && e.querySelector('canvas') && !P.some(([, q]) => q.el.contains(e))).map(e => e.dataset.cpmScena) }; });
       let m = { ...await mis(), ...await vive() }; const t63 = Date.now(); while (m.sc > m.aperte.length + m.pronte.length && Date.now() - t63 < 40000) { await sleep(5000); m = { ...await mis(), ...await vive() }; } if (Date.now() - t63 > 1000) console.log(`  scene di troppo alla prima misura: ${m.sc > m.aperte.length + m.pronte.length ? 'restano' : 'liberate'} dopo ${((Date.now() - t63) / 1000).toFixed(0)} s`);
-      misure.push(m); console.log(`  Home dopo la ${partite}ª partita: ${m.mb} MB · scene ${m.sc} · renderer ${m.rn} · scene a schermo ${m.aperte.join(',') || 'nessuna'} · preparate dietro la Home ${m.pronte.join(',') || 'nessuna'} · «${sig.slice(0, 70)}»`);
+      misure.push(m); m.tela = await page.evaluate(() => { try { return ((_TELA1741 && _TELA1741._listeners && _TELA1741._listeners.dispose) || []).length; } catch (e) { return -1; } }); if (STAG3796) { const c = await page.context().newCDPSession(page); await c.send('Performance.enable'); const M = Object.fromEntries((await c.send('Performance.getMetrics')).metrics.map(x => [x.name, x.value])); await c.detach();
+        const { execSync } = await import('child_process'); let rss = 0; try { rss = Math.round(+execSync("ps -eo rss,args | grep -- '--type=renderer' | grep -v grep | sort -rn | head -1 | awk '{print $1}'").toString() / 1024); } catch (e) {}
+        const st = await page.evaluate(() => { try { const p = JSON.parse(localStorage.getItem('cpm-v3')).player; return `S${p.season} W${p.week}`; } catch (e) { return '?'; } });
+        console.log(`  [3796] ${partite}\t${st}\t${m.mb} MB\tscene ${m.sc}\tappesi ${m.tela}\tnodi ${M.Nodes}\tascoltatori ${M.JSEventListeners}\tprocesso ${rss} MB\t${Math.round(process.uptime() / 60)} min`); }
+      console.log(`  Home dopo la ${partite}ª partita: ${m.mb} MB · scene ${m.sc} · renderer ${m.rn} · scene a schermo ${m.aperte.join(',') || 'nessuna'} · preparate dietro la Home ${m.pronte.join(',') || 'nessuna'} · «${sig.slice(0, 70)}»`);
       if (process.env.SNAPB2483 && m.sc > 0 && !global.__snb) { global.__snb = 1; const c = await page.context().newCDPSession(page); const ws = fs.createWriteStream(process.env.SNAPB2483);
         c.on('HeapProfiler.addHeapSnapshotChunk', e => ws.write(e.chunk)); await c.send('HeapProfiler.takeHeapSnapshot', { reportProgress: false }); await new Promise(r => ws.end(r)); console.log('  istantanea scritta'); } } }
     /* [giro 2921] il foglio «Avanti nel tempo» (Simula fino a fine stagione) lo apre il robot stesso quando tocca «Fine st.» senza tasti in priorita':
@@ -124,7 +135,10 @@ if (PARTE.includes('B')) {
     if (await page.evaluate(() => !!document.querySelector('[data-cpm="foglio2760"]'))) { if (!(await tap('Annulla')) && !(await tap('×'))) await page.keyboard.press('Escape').catch(() => {}); await sleep(800); continue; }
     const ts = await tasti(); let fatto = false, scelto = '';
     for (const re of PRIO) { const m = ts.find(x => re.test(x) && (cnt[x] || 0) < 4); if (m && await tap(m)) { fatto = true; scelto = m; break; } }
-    if (!fatto && ts.length) { const c = ts.filter(x => (cnt[x] || 0) < 2), pool = c.length ? c : ts; const m = pool[(same + i) % pool.length]; if (await tap(m)) scelto = m; }
+    /* [giro 3797] finito in una scheda senza un tasto noto (Ufficio: «HOME» non e' fra i tasti del robot) ci restava a girare per 45 passi: come il giocatore, torna alla Home */
+    if (!fatto && same > 6 && same % 5 === 2 && await page.evaluate(() => { const h = [...document.querySelectorAll('button,[role=button]')].find(e => /^HOME$/i.test((e.innerText || '').trim())); if (!h) return null; const r = h.getBoundingClientRect(), q = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return q && (h === q || h.contains(q)) ? [r.x + r.width / 2, r.y + r.height / 2] : null; }).then(async q => { if (!q) return false; await page.mouse.click(q[0], q[1]); return true; })) {
+      fatto = true; for (const k in cnt) if (/AVANZA|VIVI|SESSIONE|GIOCA/i.test(k)) delete cnt[k]; }
+    if (!fatto && ts.length) { const c = ts.filter(x => (cnt[x] || 0) < 2), pool = c.length ? c : ts; const m = pool[i % pool.length]/* [giro 3797] same + i cresceva di 2 a passo: con un numero pari di tasti meta' non veniva mai toccata (818: ferma 45 passi davanti a «Una stretta di mano», che il giocatore chiude al primo tocco) */; if (await tap(m)) scelto = m; }
     if (scelto) cnt[scelto] = (cnt[scelto] || 0) + 1;
     if (same > 45) { console.log('  schermata ferma 45 passi: ' + sig.slice(0, 80) + ' · tasti: ' + ts.slice(0, 12).join(' | '));
       /* [giro 2921] chi copre i tasti: per ognuno, l'elemento che sta davvero sotto il suo centro */
@@ -132,7 +146,7 @@ if (PARTE.includes('B')) {
       break; }
     await sleep(1400);
   }
-  ok(misure.length >= NM, `partite giocate fino alla Home: ${misure.length} su ${NM}`);
+  if (!STAG3796) ok(misure.length >= NM, `partite giocate fino alla Home: ${misure.length} su ${NM}`);
   misure.forEach((m, j) => { ok(m.sc <= m.aperte.length + m.pronte.length, `Home dopo la ${j + 1}ª partita: scene vive ${m.sc}, a schermo ${m.aperte.length}, preparate ${m.pronte.length}`); ok(m.mb <= MB, `Home dopo la ${j + 1}ª partita: ${m.mb} MB (tetto ${MB})`); });
   await ctx.close();
 }
