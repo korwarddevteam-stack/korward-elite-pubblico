@@ -1,10 +1,10 @@
 {
-  "versione": "7.999.819",
-  "precedente": "7.999.818",
+  "versione": "7.999.820",
+  "precedente": "7.999.819",
   "quando": "2026-12-30T01:00:00Z",
   "tag": null,
   "modo": "manuale-PO",
   "corsa_treno": "gate completo sul ramo",
-  "nota": "Vinto il pallone la camera segue il compagno che lo riceve e l'eroe non si pianta più in mezzo al campo (3831); il difensore che mura un tiro non attraversa chi ha calciato (3832); dopo un colpo di testa fuori il portiere resta in porta e in «Solo davanti al portiere» il tiro sbagliato lo para lui (3822-3824); con la pioggia il fermo prima delle formazioni passa da 1,8 a 0,4 s (3696); dopo «Continua» la Home non si ferma mentre prepara l'eroe a sedere (3826); «Torna al menu principale» subito dopo la fine di una settimana non fa più perdere i progressi (bug carriera 30/12); più controlli sul giocatore a caso e sulle prove.",
+  "nota": "Chi scappa col pallone non attraversa più il compagno (3833); l'ingresso in campo parte senza fermo perché i bambini accanto ai calciatori sono pronti prima (3841); a gennaio il mister nuovo ti spiega che la fascia da capitano resta al club lasciato (3817) e dopo un Mondiale o un Europeo un compagno ti nomina con i fatti veri (3818); la pulizia delle scene chiuse libera davvero la memoria (3796-3797).",
   "data": "2026-12-21T12:10:00Z"
 }

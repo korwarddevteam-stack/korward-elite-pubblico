@@ -7680,7 +7680,7 @@ function _lascia3398(S){if(!S||!S.size)return 0;let tolti=0,nodi=0;const visti=n
   const gira=(o,d,nuovo)=>{if(visti.has(o)||nodi++>20000)return;visti.add(o);const arr=Array.isArray(o);if(!arr&&Object.getPrototypeOf(o)!==Object.prototype)return;
     for(const k of Object.keys(o)){let v;try{const p=Object.getOwnPropertyDescriptor(o,k);if(!p||!('value' in p))continue;v=p.value;}catch(_e){continue;}if(nuovo&&typeof v==='function'){try{o[k]=null;tolti++;}catch(_e){}continue;}if(!v||typeof v!=='object')continue;
       if(v.isObject3D){if(suo(v)){try{o[k]=null;tolti++;}catch(_e){}}}else if(ospita(v)){try{o[k]=null;tolti++;}catch(_e){}}else if(d<5)gira(v,d+1,nuovo);}};
-  for(const k of Object.keys(window)){if(!k.startsWith('__CPM_'))continue;try{const v=window[k];if(!v||typeof v!=='object')continue;if(v.isObject3D){if(suo(v)){window[k]=null;tolti++;}}else gira(v,0,!!FUN3398[k]&&!_busVivo3660());}catch(_e){}}
+  for(const k of Object.keys(window)){if(!k.startsWith('__CPM_')||k==='__CPM_CAREER')continue;try{const v=window[k];if(!v||typeof v!=='object')continue;if(v.isObject3D){if(suo(v)){window[k]=null;tolti++;}}else gira(v,0,!!FUN3398[k]&&!_busVivo3660());}catch(_e){}}
   return tolti;}
 function _g3398(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G3398);}catch(_e){return true;}}
 let _N3397=0;
