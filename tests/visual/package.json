@@ -633,6 +633,7 @@
     "disegno-1957": "node disegno-1957.mjs && CPM_ROSSO1957=1 node disegno-1957.mjs",
     "gelo-1958": "node gelo-1958.mjs && CPM_ROSSO1958=1 node gelo-1958.mjs",
     "texture-2193": "node texture-2193.mjs && CPM_ROSSO2193=1 node texture-2193.mjs",
+    "varianti-3719": "node varianti-3719.mjs && CPM_ROSSO=1 node varianti-3719.mjs",
     "programmi-2194": "node programmi-2194.mjs && CPM_ROSSO2194=1 node programmi-2194.mjs",
     "elenco-2195": "node elenco-2195.mjs && CPM_ROSSO2195=1 node elenco-2195.mjs",
     "neutro-2196": "node neutro-2196.mjs && CPM_ROSSO2196=1 node neutro-2196.mjs",
