@@ -37,7 +37,7 @@ def visoB(n,sop=.46):
     # occhi: piu' luminosi, occhiaie leggere
     out=base.copy()
     out=out*(1-occ[...,None])+(cor*.93+base*.07)*occ[...,None]
-    b2=cor.copy();b2[...,1]-=.5;b2[...,0]=b2[...,0]*.85+.15*(med[0]-8);out=out*(1-bo[...,None])+b2*bo[...,None]
+    b2=cor.copy();b2[...,1]=med[1]+(b2[...,1]-med[1])*.55;b2[...,2]=med[2]+(b2[...,2]-med[2])*.75;b2[...,0]=b2[...,0]*.80+.20*(med[0]-5);out=out*(1-bo[...,None])+b2*bo[...,None]
     out=out*(1-nar[...,None]*.8)+(cor*.6+base*.4)*nar[...,None]*.8
     s2=base+(cor-base)*(1-sop);so1=so*(1-occ);out=out*(1-(so*occ)[...,None])+(out*.6+s2*.4)*(so*occ)[...,None];out=out*(1-so1[...,None])+s2*so1[...,None]
     v=np.clip(cv2.cvtColor(out.astype(np.float32),cv2.COLOR_LAB2BGR),0,1);return v,med,(occ,bo,so,nar)
@@ -56,7 +56,7 @@ def trama(n,capelli=None,**k):
     p=np.clip(cv2.cvtColor(pl.astype(np.float32),cv2.COLOR_LAB2BGR),0,1);t=f*w[...,None]+p*(1-w[...,None]);b=tid<0
     if b.any():t[b]=np.clip(cv2.cvtColor(med[None,None].astype(np.float32),cv2.COLOR_LAB2BGR)[0,0],0,1)
     # il taglio della bocca: dove la maglia non copre si vede l'ombra fra le labbra
-    mb=cv2.dilate(cv2.remap(masch(L,LAB,1,2).astype(np.float32),X,Y,cv2.INTER_LINEAR)*(tid>=0),np.ones((13,13)))>.5;q=g((mb&(tid<0)).astype(np.float32),1.3);q=np.clip(q*2.2,0,1)[...,None];t=t*(1-q)+np.clip(cv2.cvtColor(med[None,None].astype(np.float32),cv2.COLOR_LAB2BGR)[0,0],0,1)*np.array([.22,.20,.34])*q
+    mb=cv2.dilate(cv2.remap(masch(L,LAB,1,2).astype(np.float32),X,Y,cv2.INTER_LINEAR)*(tid>=0),np.ones((13,13)))>.5;q=g((mb&(tid<0)).astype(np.float32),1.3);q=np.clip(q*2.2,0,1)[...,None];t=t*(1-q)+np.clip(cv2.cvtColor(med[None,None].astype(np.float32),cv2.COLOR_LAB2BGR)[0,0],0,1)*np.array([.25,.25,.33])*q
     return t,med
 # orecchie: fuori dalla larghezza del cranio
 ORE=.0

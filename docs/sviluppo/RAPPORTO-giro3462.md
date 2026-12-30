@@ -29,3 +29,10 @@ Un bambino da vicino circa 21.900 triangoli e 8 disegni (prima 16.200 e 14).
 - Un controllo sulla testa di riserva spegne la testa nuova in tutti e due i bracci, altrimenti misura una cosa che non c'e' piu'.
 - Un bambino da lontano deve stare sotto i 5.000 triangoli (`bimbo-1109`).
 - I primi piani stretti (l'abbraccio) mostrano difetti che le scene larghe nascondono: riguardare il filmato ingrandito fino all'ultimo fotogramma.
+
+## Ritocchi del 30/12 sera
+
+- Girocollo: il bordo era seghettato. Tre cause: triangoli della maglia a cavallo del bordino (ora i loro vertici rientrano sotto), bordino troppo vicino al collo (staccato di piu') e ogni tratto del bordino legato alle ossa per conto suo (ora i pesi sono mediati sui vicini). Guardato ingrandito sui cinque bambini, di fronte e di tre quarti. Restano righe sottili un pixel solo a forte ingrandimento.
+- Labbra: meno rosse, in `tools/bimbi-3462/pelle.py`; rigenerati i dodici visi in `assets/bimbi/`.
+- `visi-2047` rifatto da solo a macchina libera: tempi a posto in tutte le scene. Resta rosso «firma C» (viso del presidente alla firma, colore 137,97,66), identico in due corse sulla versione 825 senza questi bambini: non dipende da questo giro.
+- Non girati: gate completo, partita-vera, memoria, telefono vero.
