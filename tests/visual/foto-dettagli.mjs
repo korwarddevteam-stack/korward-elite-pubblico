@@ -8,7 +8,7 @@ import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harne
 const src = fs.readFileSync(new URL('./censimento-scene-1029.mjs', import.meta.url), 'utf8'), pezzo = src.slice(src.indexOf('const CLUB ='), src.indexOf('/* [giro 2508 · PO-2735]'));
 const { SCENE, CLUB } = await import('data:text/javascript;base64,' + Buffer.from(pezzo + '\nexport {SCENE,CLUB};').toString('base64'));
 const OUT = process.env.CPM_OUT || new URL('./out/foto-dettagli/', import.meta.url).pathname; fs.mkdirSync(OUT, { recursive: true });
-const VAL = { vel: 74, fis: 71, forma: 68, fatica: 22, bpm: 170, riposo: 55, num: 9, insegna: 'Accademia Ferrante', inv: { amt: 200000, gain: 58400 } };
+const VAL = { vel: 74, fis: 71, forma: 68, fatica: 22, bpm: 170, riposo: 55, num: 9, insegna: 'Accademia Ferrante', inv: { amt: 200000, gain: +(process.env.CPM_GAIN || 58400) } };
 const vp = s => { const [w, h] = s.split('x').map(Number); return { width: w, height: h }; }, VP = process.env.CPM_VP || '412x915', T = (process.env.CPM_T || '1,5').split(',').map(Number);
 const srv = await startServer(), b = await launchBrowser();
 for (const nome of process.argv[2].split(',')) {
@@ -23,6 +23,9 @@ for (const nome of process.argv[2].split(',')) {
   const t0 = Date.now(), ms = await page.evaluate(() => Math.round(performance.now() - window.__D.t0)); let costo = null;
   for (const t of T) { const a = t * 1000 - (Date.now() - t0); if (a > 0) await sleep(a); await page.screenshot({ path: `${OUT}/${f}-${t}.jpg`, type: 'jpeg', quality: 86 });
     if (!costo) costo = await page.evaluate(async () => { const W = window.__D; if (!W.r) return null; const n = W.n, i = W.r.info; await new Promise(r => setTimeout(r, 1200)); let ogg = 0; W.s.traverse(() => ogg++); return { fps: +((W.n - n) / 1.2).toFixed(1), ogg, ch: i.render.calls, tri: i.render.triangles, geo: i.memory.geometries, tex: i.memory.textures, heapMB: Math.round(performance.memory.usedJSHeapSize / 1048576) }; }); }
+  /* CPM_SCATTI='[{"t":2,"c":[x,y,z,mx,my,mz]}]': scena ferma a t secondi vista da c (solo StaffStage2576) */
+  for (const [i, q] of JSON.parse(process.env.CPM_SCATTI || '[]').entries()) { await page.evaluate(q => { window.__CPM_S2576_T = q.t; window.__CPM_S2576_C = q.c || null; }, q); await sleep(1500); await page.screenshot({ path: `${OUT}/${f}-s${i}.jpg`, type: 'jpeg', quality: 90 }); }
+  const er = await page.evaluate(() => { const s = window.__CPM_S2576; return s ? Object.keys(s).filter(k => /^err/.test(k) && s[k]).map(k => k + ': ' + s[k]).join(' | ') : ''; }); if (er) pe.push(er);
   if (process.env.CPM_TRE) for (const v of ['360x800', '1280x720']) { await page.setViewportSize(vp(v)); await sleep(900); await page.screenshot({ path: `${OUT}/${f}-${v}.jpg`, type: 'jpeg', quality: 84 }); }
   console.log(nome, ms + 'ms', JSON.stringify(costo), pe.join(' | ')); await ctx.close();
 }
