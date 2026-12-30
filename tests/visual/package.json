@@ -63,6 +63,7 @@
     "pronta-3629:rosso": "CPM_ROSSO=1 node pronta-3629.mjs",
     "pronta-3563": "node pronta-3563.mjs",
     "pronta-3563:rosso": "CPM_ROSSO=1 node pronta-3563.mjs",
+    "impegno-firma-3776": "CPM_CASO=impegno node pronta-3562.mjs && CPM_CASO=impegno CPM_ROSSO=1 CPM_GIRO=3776 node pronta-3562.mjs",
     "pronta-3562": "node pronta-3562.mjs",
     "pronta-3562:rosso": "CPM_ROSSO=1 node pronta-3562.mjs",
     "pronta-3561": "node pronta-3561.mjs",
