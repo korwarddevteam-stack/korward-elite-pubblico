@@ -106835,7 +106835,11 @@ const getThisWeekMatchday=()=>{
   const _histPrima1480=(p)=>{const h=p.history||[];if(typeof window!=='undefined'&&window.__CPM_NO_G1480)return h.slice(-1)[0];
     /* e' la stagione MIGLIORE fra quelle chiuse (coordinatore 23/12: «fai valere la stagione migliore, e' quello che il giocatore
        legge»); a pari gol la piu' recente */
-    const sn=p.season||1;let b=null;for(const x of h){if(x&&(x.season||0)<sn&&(!b||(x.goals||0)>=(b.goals||0)))b=x;}return b||undefined;};
+    /* [bug carriera 30/12] solo le stagioni DA PRO: alla prima stagione nei grandi il bersaglio prendeva i gol della Primavera
+       (carriera di prova: 13 gol in Primavera 2 → «Almeno 14 gol» da riserva in Lega B, chiusa a 3). La regola scritta qui sotto (7.40.0)
+       e' «alla 1a stagione pro deriva dall'obiettivo gol del club». Rosso window.__CPM_NO_GPRIM = come prima. */
+    const _giov=(x)=>!(typeof window!=='undefined'&&window.__CPM_NO_GPRIM)&&/Primavera|U18|U-18/i.test(String((x&&x.league)||"")+" "+String((x&&x.club)||""));
+    const sn=p.season||1;let b=null;for(const x of h){if(x&&!_giov(x)&&(x.season||0)<sn&&(!b||(x.goals||0)>=(b.goals||0)))b=x;}return b||undefined;};
   const _persBase646=(p)=>{const hist=_histPrima1480(p);
     const clubGoalT=((p.seasonObjectives||[]).find(o=>o.type==="goals")||{}).target||8;
     return hist?Math.max(4,(hist.goals||0)+1):Math.max(4,clubGoalT-2);};
@@ -109446,7 +109450,14 @@ const getThisWeekMatchday=()=>{
             const ncTrophies=trophyWon?[...(p.trophies||[]),{season:p.season||1,club:p.nation||"Italia",league:"Coppa delle Nazioni",isNational:true}]:(p.trophies||[]);
             const ncMoraleB=trophyWon?18:isFinalStage?6:qualified?10:0;/* finale persa: comunque una cavalcata */
             const ncPopB=trophyWon?20:isFinalStage?9:qualified?10:3;
-            return{...p,morale:clamp((p.morale||70)+ncMoraleB,0,100),popularity:clamp((p.popularity||20)+ncPopB,0,100),worldMemory:ncMem,trophies:ncTrophies,nationsCupQueue:{...p.nationsCupQueue,done:true,active:false,...((typeof window!=='undefined'&&window.__CPM_NO_G373B)?{}:{trophyWon,qualified})}};/* [giro 373 PO-463] l'esito anche nella coda: la scheda «Coppa delle Nazioni S.x» (bordo, colore) lo legge da li'. Campi facoltativi, nessun SAVE. Rosso __CPM_NO_G373B */
+            /* [bug carriera 30/12, come il giro 1780 per l'Europeo] LA COPPA DELLE NAZIONI ENTRA NEL DIARIO. Vinta, finale persa o fuori nel girone:
+               restava solo la finestra di fine torneo, il diario non ne parlava (carriera di prova: coppa vinta in S.1, nel diario nulla, mentre
+               l'uscita dall'Europeo in S.2 c'era). Rosso window.__CPM_NO_GNCD = come prima. */
+            const _nN=p.nation||"Italia";const _ncD=(typeof window!=='undefined'&&window.__CPM_NO_GNCD)||(!isFinalStage&&qualified)?[]:[trophyWon
+              ?{season:p.season||1,week:p.week||1,type:"nations_cup",e:"🏆",headline:"Coppa delle Nazioni VINTA!",body:`${_nN} vince la finale con ${result.opponent||"l'avversaria"}, ${result.homeScore}-${result.awayScore}${result.drew?", poi i rigori":""}.`}
+              :isFinalStage?{season:p.season||1,week:p.week||1,type:"nations_cup",e:"🥈",headline:"Coppa delle Nazioni: finale persa",body:`La finale con ${result.opponent||"l'avversaria"} finisce ${result.homeScore}-${result.awayScore}${result.drew?", poi i rigori":""}.`}
+              :{season:p.season||1,week:p.week||1,type:"nations_cup",e:"😔",headline:"Coppa delle Nazioni: fuori nel girone",body:`${_nN} chiude il girone con ${groupPts|0} punt${(groupPts|0)===1?"o":"i"}: non basta per la finale.`}];
+            return{...p,morale:clamp((p.morale||70)+ncMoraleB,0,100),popularity:clamp((p.popularity||20)+ncPopB,0,100),worldMemory:ncMem,diary:capDiary([...(p.diary||[]),..._ncD]),trophies:ncTrophies,nationsCupQueue:{...p.nationsCupQueue,done:true,active:false,...((typeof window!=='undefined'&&window.__CPM_NO_G373B)?{}:{trophyWon,qualified})}};/* [giro 373 PO-463] l'esito anche nella coda: la scheda «Coppa delle Nazioni S.x» (bordo, colore) lo legge da li'. Campi facoltativi, nessun SAVE. Rosso __CPM_NO_G373B */
           });
           setTimeout(()=>setNationsCupModal({myNat:player.nation||"Italia",season:player.season||1,matches:allMatches,pts:groupPts,qualified,trophyWon,final:isFinalStage?{opp:result.opponent,won:trophyWon,pen:!!result.drew,hs:result.homeScore,as:result.awayScore}:null}),500);
           if(trophyWon)setTimeout(()=>notify(_finPen?"🏆 Coppa delle Nazioni VINTA AI RIGORI! Leggenda nazionale!":"🏆 Coppa delle Nazioni VINTA IN FINALE! Leggenda nazionale!","#f59e0b"),1200);
@@ -110948,6 +110959,7 @@ const getThisWeekMatchday=()=>{
       }
       // E-3: resolve expiring loan before computing nextClub84
       let _loanE3=p.loan||null;
+      const _gScad=()=>!(typeof window!=='undefined'&&window.__CPM_NO_GSCAD);/* [bug carriera 30/12] vedi sotto, newContract */
       let _loanReturnClub=null;
       let _loanStayClub=null;
       let _loanRestC=null,_loanNewDeal=null,_loanDiary1924=null;/* [5.98.0 EC-4] contratto al rientro/riscatto: prima OGNI prestito finiva in svincolo (duration 1→0) */// §9.5: prestito convertito in acquisto definitivo → normalizza transferType
@@ -110966,7 +110978,7 @@ const getThisWeekMatchday=()=>{
              intera (la soglia di 8 e la fiducia 50 non cambiano; ora sono scritte sulla scheda e nello Stato Prestito). Rosso __CPM_NO_G1965. */
           if(((typeof window!=='undefined'&&window.__CPM_NO_G1965)?(p.matches||0):_pres1963(p,_loanE3))>=OPZ_MIN_1965&&(p.coachTrust||60)>=OPZ_FID_1965){
             _loanStayClub={...(p.club||{}),transferType:"trasferimento definitivo"};
-            _loanNewDeal={duration:2,wage:Math.round(((p.contract&&p.contract.wage)||600)*1.10),expiresAtSeason:newSeason+2};
+            _loanNewDeal={duration:2,wage:Math.round(((p.contract&&p.contract.wage)||600)*1.10),expiresAtSeason:newSeason+(_gScad()?1:2)};
             setTimeout(()=>notify(`💰 Opzione esercitata — rimani ${artClub1426(p.club?.n||"club","a")} a titolo definitivo!`,"#16a34a"),400);
           }else{
             _loanReturnClub=_loanE3.parentClub;_loanRestC=_loanE3.parentContract||null;
@@ -110978,7 +110990,7 @@ const getThisWeekMatchday=()=>{
              tolgono le presenze che avevi alla firma (`matches1963`; un salvataggio senza il campo resta come prima). Rosso __CPM_NO_G1963. */
           if(_pres1963(p,_loanE3)>=(_loanE3.minMatches||10)){
             _loanStayClub={...(p.club||{}),transferType:"trasferimento definitivo"};
-            _loanNewDeal={duration:2,wage:Math.round(((p.contract&&p.contract.wage)||600)*1.10),expiresAtSeason:newSeason+2};
+            _loanNewDeal={duration:2,wage:Math.round(((p.contract&&p.contract.wage)||600)*1.10),expiresAtSeason:newSeason+(_gScad()?1:2)};
             setTimeout(()=>notify(`💰 Obbligo scattato — rimani ${artClub1426(p.club?.n||"club","a")} a titolo definitivo!`,"#16a34a"),400);
           }else{
             _loanReturnClub=_loanE3.parentClub;_loanRestC=_loanE3.parentContract||null;
@@ -111006,7 +111018,12 @@ const getThisWeekMatchday=()=>{
       const newStandings=initStandings(lc);
       const seed=(newSeason*7919+newSeason*newSeason*31)%2147483647+hashStr(nextClub84?.id||nextClub84?.n||"u18")*17;
       let newCalendar=generateSeasonCalendar(nextClub84||{id:"u18",n:"U18"},lc,seed);
-      const newContract=_loanNewDeal?_loanNewDeal:_loanRestC?{..._loanRestC,duration:Math.max(1,(_loanRestC.duration||1)-1),expiresAtSeason:Math.max(newSeason+1,_loanRestC.expiresAtSeason||newSeason+1)}:{...p.contract,duration:Math.max(0,(p.contract?.duration||1)-1),expiresAtSeason:p.contract?.expiresAtSeason||newSeason+1}; /* [5.98.0 EC-4] riscatto→biennale · rientro→contratto madre (≥1 anno) · Sprint 104: floor at 0 */
+      /* [bug carriera 30/12 · regola PO 11/11 giro 159 B4 «scadenza = stagione + durata - 1»] AL RIENTRO E AL RISCATTO LA SCADENZA DETTA ERA UNA
+         STAGIONE IN PIU'. Riprodotto tre volte dal salvataggio di prova del prestito al Lens (S2 W23): rientro al club madre in S3 con durata 1
+         e «scade a fine stagione 4» (scadeva a fine S3, senza il rinnovo dell'ultimo anno), opzione e obbligo di riscatto in S3 con durata 2 e
+         scadenza 5 (vale fino a fine S4). Ora la scadenza segue la durata, come in ogni altro contratto. Rosso window.__CPM_NO_GSCAD = come prima. */
+      const _rDur30=_loanRestC?Math.max(1,(_loanRestC.duration||1)-1):0;
+      const newContract=_loanNewDeal?_loanNewDeal:_loanRestC?{..._loanRestC,duration:_rDur30,expiresAtSeason:_gScad()?newSeason+_rDur30-1:Math.max(newSeason+1,_loanRestC.expiresAtSeason||newSeason+1)}:{...p.contract,duration:Math.max(0,(p.contract?.duration||1)-1),expiresAtSeason:p.contract?.expiresAtSeason||newSeason+1}; /* [5.98.0 EC-4] riscatto→biennale · rientro→contratto madre (≥1 anno) · Sprint 104: floor at 0 */
       const contractExpired=newContract.duration<=0;
       let agedStats={...p.stats};
       // Sprint 102: age-based passive growth (applied BEFORE decay)
