@@ -23,3 +23,5 @@ Coordinatore 30/12: recuperare le immagini al secondo dei tifosi veri (giro 3907
 - Non girati: partita-vera, mappa intera, bracci rosso, rosso240 e 256 di presentazione-225 (oltre i dieci minuti).
 
 **Azioni 3D della partita: misurato e lasciato.** Stesso metodo su tre azioni (14, 0, 50): ordinare dal vicino al lontano rende 5-15 ms su 80-150, con prove uguali che distano fino a 13 ms, e cambia da 40 a 940 punti dell'immagine (superfici alla stessa quota). Spostare in fondo solo terreno, prato o tribune: nessuna differenza chiara. In partita non c'e' una parete che copre lo stadio: non riprovare.
+
+**Prova `memoria-2483`, parte B, riparata (solo la prova).** Con l'interfaccia «Il filo» il robot non arrivava mai a una misura: dopo 23 minuti nessuna partita. Tre cause: «Torna alla home» sta ora nella stessa schermata di «Gioca la partita» e veniva toccato prima; i tasti coperti da una finestra contavano come toccabili; la Home e il fischio si riconoscevano da scritte in maiuscolo che non ci sono piu'. Ora tre partite durano circa 10 minuti. Tetti e controlli invariati.
