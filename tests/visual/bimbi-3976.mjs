@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-/* [giri 3973-3974 · PO-4200/4201, Antonio 30/12 «Le scene con i bambini vanno migliorate, in una escono dal muro!»] GUARDIANO, a tempo di scena fermo (niente orologio di parete).
+/* [giri 3974 e 3976 · PO-4203/4201, Antonio 30/12 «Le scene con i bambini vanno migliorate, in una escono dal muro!»] GUARDIANO, a tempo di scena fermo (niente orologio di parete).
    A · campetto (giorno e sera): chi passa il piano del muro di fondo lo passa SOLO dentro l'apertura del cancelletto, con 12 cm di spalla liberi per parte.
    B · accademia (tre livelli): dal cancello allo stacco e dopo, nessuna testa di bambino tagliata dal bordo del quadro ne' a meno di 3 m dalla camera; allo stacco i bambini sono fermi.
-   Uso: node bimbi-3973.mjs → braccio verde e braccio rosso (__CPM_NO_G3973 / __CPM_NO_G3974), che deve essere bocciato su tutte e due. */
+   Uso: node bimbi-3976.mjs → braccio verde e braccio rosso (__CPM_NO_G3976 / __CPM_NO_G3974), che deve essere bocciato su tutte e due. */
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
 const srv = await startServer(), b = await launchBrowser();
 const caso = async (tipo, liv, variante, flags, tempi) => {
@@ -18,7 +18,7 @@ const caso = async (tipo, liv, variante, flags, tempi) => {
       s.traverse(o => { if (!(o.userData && o.userData.chi240 && o.userData.chi240.ruolo === 'bambino')) return; const w = o.getWorldPosition(new THREE.Vector3()); if (Math.abs(w.x) > 12 || w.y < -1) return; let h = null; const R = o.userData.rig1108, a = (R && R.kid) || o; a.updateMatrixWorld(true); a.traverse(q => { if (!h && q.isBone && /^head$/i.test(q.name || '')) h = q; });
         if (h) h.getWorldPosition(v); else v.set(w.x, 1.2, w.z); const d = v.distanceTo(c.position); /* la testa: centro e i suoi 14 cm attorno */ let fuori = 0; const c0 = v.clone(); c0.y += 0.08; const dr = new THREE.Vector3().setFromMatrixColumn(c.matrixWorld, 0); for (const [i, j] of [[-1, 0], [1, 0], [0, 1], [0, -1]]) { const q = c0.clone().addScaledVector(dr, i * 0.09); q.y += j * 0.12; q.project(c); if (Math.abs(q.x) > 1 || Math.abs(q.y) > 1) fuori++; }
         k.push({ x: +w.x.toFixed(3), z: +w.z.toFixed(3), d: +d.toFixed(2), fuori }); }); out.push({ t, k }); }
-    return { out, varco: window.__CPM_S2576.varco3973 || null }; }, tempi); await ctx.close(); if (pe.length) throw new Error(pe[0]); return R; };
+    return { out, varco: window.__CPM_S2576.varco3976 || null }; }, tempi); await ctx.close(); if (pe.length) throw new Error(pe[0]); return R; };
 const passi = (a, z, d) => { const r = []; for (let t = a; t <= z + 1e-6; t += d) r.push(+t.toFixed(3)); return r; }, ZM = -6.6, SP = 0.12;
 const muro = async (variante, flags) => { const { out, varco } = await caso('campetto', 1, variante, flags, passi(0, 2.6, 0.05)), mal = []; let pass = 0; const n = out[0].k.length;
   for (let i = 1; i < out.length; i++) for (let j = 0; j < n; j++) { const a = out[i - 1].k[j], q = out[i].k[j]; if (!a || !q || (a.z - ZM) * (q.z - ZM) > 0 || a.z === q.z) continue; pass++; const x = a.x + (q.x - a.x) * (ZM - a.z) / (q.z - a.z); if (!varco || x - SP < varco[0] || x + SP > varco[1]) mal.push(`${out[i].t}s x ${x.toFixed(2)}`); }
@@ -30,6 +30,6 @@ const teste = async (liv, flags) => { const { out } = await caso('accademia', li
 let ko = 0; const di = (n, r, att) => { const bene = r.ok === att; if (!bene) ko++; console.log(`${bene ? '✓' : '✗'} ${n}: ${r.d}${att ? '' : r.ok ? ' — IL ROSSO E\' PASSATO' : ' — bocciato, come deve'}`); };
 try {
   di('campetto di giorno', await muro(0, {}), true); di('campetto di sera', await muro(1, {}), true); for (const l of [1, 2, 3]) di('accademia livello ' + l, await teste(l, {}), true);
-  di('ROSSO campetto', await muro(0, { __CPM_NO_G3973: 1 }), false); di('ROSSO accademia', await teste(2, { __CPM_NO_G3974: 1 }), false);
+  di('ROSSO campetto', await muro(0, { __CPM_NO_G3976: 1 }), false); di('ROSSO accademia', await teste(2, { __CPM_NO_G3974: 1 }), false);
 } catch (e) { ko++; console.log('✗ errore: ' + String(e && e.message || e).slice(0, 300)); }
 await b.close(); srv.close(); console.log(ko ? `ESITO: ROSSO (${ko})` : 'ESITO: VERDE'); process.exit(ko ? 1 : 0);

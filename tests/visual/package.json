@@ -3172,7 +3172,7 @@
     "riunione-2789": "node riunione-2789.mjs",
     "stanze-3904": "node stanze-3904.mjs && CPM_ROSSO=1 node stanze-3904.mjs",
     "dettagli-3927": "node dettagli-3927.mjs && CPM_ROSSO=1 node dettagli-3927.mjs",
-    "bimbi-3973": "node bimbi-3973.mjs",
+    "bimbi-3976": "node bimbi-3976.mjs",
     "dettagli-3961": "node dettagli-3961.mjs",
     "dettagli-3935": "node dettagli-3935.mjs",
     "dettagli-3931": "node dettagli-3931.mjs && CPM_ROSSO=1 node dettagli-3931.mjs",
