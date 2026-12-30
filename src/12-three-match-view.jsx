@@ -2486,7 +2486,7 @@ function _mira20(a,px,pz,tx,tz,goalX,eroe){if(!a||a._tgt517==null)return null;co
    «Grande parata», il campo mostrava un contrasto e il portiere restava fermo (3 parate su 3). Vero se l'azione e' una conclusione
    (premio gol, etichetta da tiro) e l'esito e' uno dei tiri sbagliati. */
 function _tiro242(P,t){try{if(typeof window!=='undefined'&&window.__CPM_NO_COND242)return false;if(!P||P.hlReward!=="goal"||t==="dribble")return false;
-  return /\btir[aoi]|conclu/i.test(String(P.hlActLbl||''))&&/^(saved|save|wide|out|post|blocked)$/.test(String(P.hlOutcomeKind||''));}catch(_e){return false;}}
+  return (/\btir[aoi]|conclu/i.test(String(P.hlActLbl||''))||(P.hlPattern==="BALL_CARRY"&&/\bscatt[oa]\b|\bsprint\b|\bacceler/i.test(String(P.hlActLbl||''))&&!window.__CPM_NO_G3855)/* [giro 3855] «Accelera e batti il portiere»: parato o fuori resta un tiro */)&&/^(saved|save|wide|out|post|blocked)$/.test(String(P.hlOutcomeKind||''));}catch(_e){return false;}}
 /* [23/09 POC] la frase dell'esito dice che il portiere si tuffa? (decisione PO: il gesto segue il testo) */
 /* [giro 2146 · PO-2373, rosso __CPM_NO_G2146] SUL DUELLO PERSO IN ATTACCO IL DIFENSORE SCIVOLA SOLO SE IL TESTO LO DICE. Test critico
    (7.999.700, partite vere): 4 duelli persi su 4 col difensore in scivolata e disteso, anche con «legge il cambio di passo e ti porta via il
@@ -18207,7 +18207,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
         //   NON fa più la "corsa sul posto" (il run-cycle delle gambe è annullato). Il tuffo (gk_dive) lo controlla quando attivo.
         __w266c('G');
         sr.current._fr295=(sr.current._fr295|0)+1;/* [giro 295 PO-518] contatore di fotogramma: chi ha gia' guidato il portiere in QUESTO fotogramma */
-        if(_CPM_TEST&&awayGkMesh&&isResult&&typeof window!=='undefined'&&window.__CPM_V2867&&hero&&P.hlType==='shot'&&actType==='shot'&&!P.hlDef&&!P.hlSetPiece&&ballArcT<=0&&window.__CPM_V2867.length<4000)window.__CPM_V2867.push([P.hlSitKey,+(awayGkMesh.position.z-hero.position.z*(GOAL_LINE_X-awayGkMesh.position.x)/Math.max(4,GOAL_LINE_X-hero.position.x)).toFixed(2),+awayGkMesh.position.z.toFixed(2),+hero.position.z.toFixed(2)]);/* [giro 2867] testimone: prima del calcio, quanto il portiere sta lontano di lato dalla linea fra chi tira e il centro della porta */
+        if(_CPM_TEST&&awayGkMesh&&isResult&&typeof window!=='undefined'&&window.__CPM_V2867&&hero&&P.hlType==='shot'&&actType==='shot'&&!P.hlDef&&!P.hlSetPiece&&ballArcT<=0&&window.__CPM_V2867.length<4000)window.__CPM_V2867.push([P.hlSitKey,+(awayGkMesh.position.z-clamp(hero.position.z*(GOAL_LINE_X-awayGkMesh.position.x)/Math.max(4,GOAL_LINE_X-hero.position.x),-2.9,2.9)/* [giro 3856] come la regola: oltre 2,9 il portiere sta gia' sul palo */).toFixed(2),+awayGkMesh.position.z.toFixed(2),+hero.position.z.toFixed(2)]);/* [giro 2867] testimone: prima del calcio, quanto il portiere sta lontano di lato dalla linea fra chi tira e il centro della porta */
         for(let i=0;i<_players.length&&!P.ceremony&&!P.shootout;i++){const t=_tg[i],pp=_players[i];if(!t||!pp||!t.gk)continue;if(oppActType&&pp.mesh===oppMesh)continue;/* [7.2.0] portieri fermi ai pali durante la premiazione */
           const gm=pp.mesh;
           /* [giro 1051 PO-1254, SOLO SONDE ?cpmtest=1] la geometria di prova del giro 145 (__CPM_G145GEO) mette il portiere di lato al pallone
