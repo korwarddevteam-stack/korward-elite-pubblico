@@ -54030,7 +54030,7 @@ function Scena3801({tipo,homeTeam,awayTeam,player,hRows,aRows,homeKit,awayKit,lb
   const rivale=(()=>{const r=loro.rows[0];return(r&&r[0])||null;})();/* la rosa non porta una valutazione: si mostra il loro attaccante, detto per quello che e' */
   const io=player?(tutti(nostri.rows).find(p=>p.name===player.name)||(panca?{name:player.name,num:player.jerseyNum||""}:null)):null;
   const [vista,setVista]=React.useState(0);
-  const reparti=rows=>{const n=rows.length;return rows.map((row,i)=>({nome:i===n-1?"Portiere":i===0?"Attacco":i===n-2?"Difesa":"Centrocampo",row})).reverse();};
+  const reparti=rows=>{const n=rows.length;return rows.map((row,i)=>({nome:i===n-1?"Portiere":i===0?"Attacco":i===n-2?"Difesa":/* piu' linee di mezzo (4-2-3-1, 4-1-2-1-2): la piu' alta e' la trequarti, la piu' bassa la mediana */(n>=5&&i===1)?"Trequarti":(n>=6&&i===n-3)?"Mediana":"Centrocampo",row})).reverse();};
   const lista=(side,tipoF)=>(<div data-cpm="lista3801" style={{display:"flex",flexDirection:"column",gap:SP.sm}}>
     {reparti(side.rows).map((g,gi)=>(<div key={gi}>
       <div style={{fontSize:FS.caption,fontWeight:FW.bold,color:"rgba(255,255,255,0.6)",textTransform:"uppercase",letterSpacing:1,margin:"2px 0 4px"}}>{g.nome}</div>
