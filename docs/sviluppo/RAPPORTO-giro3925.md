@@ -25,3 +25,9 @@ Coordinatore 30/12: recuperare le immagini al secondo dei tifosi veri (giro 3907
 **Azioni 3D della partita: misurato e lasciato.** Stesso metodo su tre azioni (14, 0, 50): ordinare dal vicino al lontano rende 5-15 ms su 80-150, con prove uguali che distano fino a 13 ms, e cambia da 40 a 940 punti dell'immagine (superfici alla stessa quota). Spostare in fondo solo terreno, prato o tribune: nessuna differenza chiara. In partita non c'e' una parete che copre lo stadio: non riprovare.
 
 **Prova `memoria-2483`, parte B, riparata (solo la prova).** Con l'interfaccia «Il filo» il robot non arrivava mai a una misura: dopo 23 minuti nessuna partita. Tre cause: «Torna alla home» sta ora nella stessa schermata di «Gioca la partita» e veniva toccato prima; i tasti coperti da una finestra contavano come toccabili; la Home e il fischio si riconoscevano da scritte in maiuscolo che non ci sono piu'. Ora tre partite durano circa 10 minuti. Tetti e controlli invariati.
+
+## 823 contro 822, seconda parte (30/12 pomeriggio, CPU x4, tre giri alternati)
+- **Memoria** dopo la 1a, 2a, 3a partita: 822 159-165-174 MB, 823 152-167-175 MB. Pari, nessuna scena resta viva.
+- **Partitella del ritiro**: apertura 18,8-32,9 s contro 24,4-27,9; una immagine 256-378 ms contro 264-316. Pari dentro il rumore.
+- **Arrivo del ritiro**: una immagine 339-433 ms contro 256-310, tre giri su tre. Causa: l'inquadratura del giro 3819 e' piu' vicina (mister di quinta, giocatori grandi), voluta. Spegnendo il 3819 si torna a 298. Il lavoro del processore e' lo stesso (7 contro 6 ms): la differenza e' tutta nel colorare i punti dei corpi, che sul banco fa la grafica software. Su un telefono non e' misurato.
+- **Provato e lasciato**: saltare pieghe, stemma e scritte della maglia dove non ci sono (meno di 10 ms su 260); ombre e corpi fuori quadro gia' non costano; corpi prima del resto, circa 20 ms su 245, stesso rischio di punti cambiati delle azioni di partita.
