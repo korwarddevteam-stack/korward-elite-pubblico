@@ -4004,7 +4004,7 @@ const _TELE1838=new Map();
 const _righe2455=(pat,giro)=>!!giro&&/^(stripes|stripesw|hoops)$/.test(pat)&&!(typeof window!=='undefined'&&window.__CPM_NO_G2455);
 /* il disegno, su una tela gia' scalata a 100 x 110 (lo usano anche il quadro della firma e i sedili di bordocampo) */
 function scuro2455(a,b){const L=[a,b].map(x=>{const m=/^#?([0-9a-f]{6})/i.exec(String(x)),n=m?parseInt(m[1],16):0x444444,R=[n>>16&255,n>>8&255,n&255];return {R,l:(0.299*R[0]+0.587*R[1]+0.114*R[2])/255};}).sort((p,q)=>p.l-q.l)[0],f=Math.min(0.62,0.13/Math.max(L.l,0.02));return 'rgb('+L.R.map(v=>Math.round(v*f)).join(',')+')';}
-function _disegna1838(g,q,giro){const c=q.col||q.c||'#2563eb',c2=q.col2||q.c2||'#ffffff',ab=String(q.abbr||q.a||'??').substring(0,3),id=q.id||q.n||'x',pat=(q.id&&typeof kitPatternFor==='function'&&kitPatternFor(q))||'solid',
+function _disegna1838(g,q,giro){const c=q.col||q.c||'#2563eb',c2=q.col2||q.c2||'#ffffff',ab=String(q.abbr||q.a||'??').substring(0,3),id=q.id||q.n||'x',pat=(q.id&&typeof kitPatternFor==='function'&&kitPatternFor(q,true))||'solid',
     n=(x=>x?parseInt(x[1],16):0x444444)(/^#?([0-9a-f]{6})/i.exec(String(c))),R=[n>>16&255,n>>8&255,n&255],lu=(0.299*R[0]+0.587*R[1]+0.114*R[2])/255,
     rgb=f=>'rgb('+R.map(v=>Math.round(f<=1?v*f:v+(255-v)*(f-1))).join(',')+')',forma=Math.abs(hashStr(id+'_bdg'))%3,scudo=forma<2?new Path2D(forma?'M50 4 Q74 4 92 12 L92 58 Q92 90 50 106 Q8 90 8 58 L8 12 Q26 4 50 4 Z':'M50 4 L92 16 L92 56 Q92 88 50 106 Q8 88 8 56 L8 16 Z'):null,
     ov=(a,b)=>{const p=new Path2D();p.ellipse(50,55,a,b,0,0,Math.PI*2);return p;},F=scudo||ov(43,48),box=(col,x,y,w,h)=>{g.fillStyle=col;g.fillRect(x,y,w,h);};
@@ -7460,10 +7460,10 @@ function ThreeMatchView(props){
       // [7.8.3] pattern maglia per ENTRAMBE le squadre (eroe + avversario): base = colore indossato, accento = c2 sociale.
       //   L'eroe usa heroClub (il 3D lo rende «home»), l'avversario oppClub → l'Inter in trasferta ha ORA le strisce.
       const _kpFor=(typeof kitPatternFor==='function')?kitPatternFor:(()=>null);
-      const _homePat=(heroClub&&_kpFor(heroClub))||(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_FORCE_KITPAT)||null;
+      const _homePat=(heroClub&&_kpFor(heroClub,false,_homeShirt))||(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_FORCE_KITPAT)||null;
       try{_homeKit.sponsor=sponsorMaglia1090(heroClub)||'';_awayKit.sponsor=sponsorMaglia1090(oppClub)||'';}catch(_e1090){}_homeKit.stemma=heroClub||null;_awayKit.stemma=oppClub||null;/* [giro 1090] marchio sul petto, casa e ospiti */
       if(_homePat){_homeKit.pattern=_homePat;_homeKit.c2=(heroClub&&heroClub.c2)||'#f0f0f0';}
-      const _awayPat=(oppClub&&_kpFor(oppClub))||null;
+      const _awayPat=(oppClub&&_kpFor(oppClub,false,_awayShirt))||null;
       if(_awayPat){_awayKit.pattern=_awayPat;_awayKit.c2=(oppClub&&oppClub.c2)||'#f0f0f0';}
       /* [PO-061 giro 48] solo collaudo (cpmtest): __CPM_KITPAT061={home,away} forza i motivi di entrambe le squadre, per il censimento fotografico */
       try{const _f61=_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_KITPAT061;if(_f61){if(_f61.home){_homeKit.pattern=_f61.home;_homeKit.c2=_f61.homeC2||_homeKit.c2||'#f0f0f0';}if(_f61.away){_awayKit.pattern=_f61.away;_awayKit.c2=_f61.awayC2||_awayKit.c2||'#f0f0f0';}}}catch(_e61){}

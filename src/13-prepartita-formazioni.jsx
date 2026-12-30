@@ -915,9 +915,23 @@ const _KIT_SOLID_IDS={napoli:1,roma:1,lazio:1,fio:1,tor:1,rma:1,liv:1,mcy:1,che:
 /* [7.8.0] pattern maglia per QUALSIASI club: reale se curato, tinta unita se club storicamente liscio,
    altrimenti DERIVATO in modo deterministico dai suoi 2 colori sociali (solo se distinti) → ogni squadra ha
    un kit coerente e stabile, senza forzare disegni su chi è mono-colore. */
-const kitPatternFor=(club)=>{
+/* [giro 3939] DIVISE DELLE NAZIONALI (coordinatore 30/12, dalla foto di Italia-Francia: gli ospiti a righe bianche e scure coi calzettoni verdi).
+   Il motivo si derivava dal nome anche per le Nazionali (Francia a bande, Italia a strisce...) e la terza maglia era una tinta a caso della
+   tavolozza: contro un'altra maglia blu la Francia usciva verde scuro a bande bianche. Ora la Nazionale veste tinta unita (l'Argentina a
+   strisce, solo con la prima maglia) e ha la sua seconda e terza maglia: [seconda, terza]. Una Nazionale nuova in NAT_CLUB_DATA aggiunge qui la sua riga.
+   `stemma`: gli stemmi restano com'erano. `indosso`: il colore che ha addosso. Rosso __CPM_NO_G3939. Guardiano divise-nazionali. */
+const NAZ_DIVISE={"it-nt":["#f2f1ec","#0b5d3b"],"es-nt":["#f2f1ec","#13204a"],"fr-nt":["#f2f1ec","#c8102e"],"de-nt":["#f2f1ec","#c8102e"],"en-nt":["#f2f1ec","#c8102e"],
+  "pt-nt":["#f2f1ec","#b3122a"],"br-nt":["#ffdf00","#1d3fa8"],"ar-nt":["#14204d","#f2f1ec"],"nl-nt":["#f2f1ec","#12337a"],"be-nt":["#c8102e","#f2f1ec"],
+  "uru-nt":["#f2f1ec","#15151c"],"cro-nt":["#12337a","#f2f1ec"],"mex-nt":["#f2f1ec","#15151c"],"col-nt":["#12337a","#c8102e"],"sui-nt":["#f2f1ec","#15151c"],
+  "den-nt":["#f2f1ec","#15151c"],"mar-nt":["#f2f1ec","#006233"],"sen-nt":["#f2f1ec","#fdef42"],"jpn-nt":["#f2f1ec","#c8102e"],"usa-nt":["#f2f1ec","#c8102e"],
+  "srb-nt":["#f2f1ec","#12337a"],"pol-nt":["#dc143c","#12337a"],"swe-nt":["#12477f","#f2f1ec"],"tur-nt":["#f2f1ec","#15151c"],"kor-nt":["#f2f1ec","#15151c"],
+  "nga-nt":["#f2f1ec","#15151c"],"chi-nt":["#f2f1ec","#12337a"],"aus-nt":["#00573a","#12337a"],"cmr-nt":["#fcd116","#c8102e"],"egy-nt":["#f2f1ec","#15151c"],
+  "gha-nt":["#c8102e","#fcd116"],"can-nt":["#f2f1ec","#15151c"]};
+const _naz3939=club=>!!(club&&/-nt$/.test(String(club.id||""))&&!(typeof window!=='undefined'&&window.__CPM_NO_G3939));
+const kitPatternFor=(club,stemma,indosso)=>{
   if(!club)return null;
   const id=club.id||club.n||"";
+  if(!stemma&&_naz3939(club))return id==="ar-nt"&&(!indosso||String(indosso).toLowerCase()===String(club.c||"").toLowerCase())?"stripes":null;
   if(KIT_PATTERN[id])return KIT_PATTERN[id];
   if(_KIT_SOLID_IDS[id])return null;
   const c=club.c,c2=club.c2;if(!c||!c2)return null;
@@ -1120,7 +1134,7 @@ function Scena3838({tipo,homeTeam,awayTeam,player,hRows,aRows,homeKit,awayKit,lb
         giocatori.push(<div key={lato+"-"+ri+"-"+pi} data-cpm={isP?"eroe339":undefined} className={anima?"cpm-m3838":undefined} style={{position:"absolute",left:(x/VW*100)+"%",top:(y/VH*100)+"%",transform:"translate(-50%,-100%)",animationDelay:d+"ms",zIndex:Math.round(y),display:"flex",flexDirection:"column",alignItems:"center",pointerEvents:"none"}}>
           {isP&&<span aria-hidden="true" style={{position:"absolute",left:"50%",bottom:-14,width:js*2.6,height:js*0.9,transform:"translateX(-50%)",borderRadius:"50%",background:"radial-gradient(closest-side,rgba(253,214,99,.85),rgba(253,214,99,.25) 60%,transparent)",animation:mov?"cpmFaro3838 2.2s ease-in-out infinite":"none"}}/>}
           {isP&&<span aria-hidden="true" style={{position:"absolute",left:"50%",bottom:0,width:2,height:9999,maxHeight:"40vh",transform:"translate(-50%,0) translateY(-100%)",background:"linear-gradient(0deg,rgba(253,230,138,.5),transparent)",filter:"blur(2px)"}}/>}
-          <JerseyIcon color={kit} number={pl.num} name={pl.name} isPlayer={isP} divisa339={true} size={js} labelW={pc?96:Math.max(58,Math.round(70*sc))} pattern={kitPatternFor(team)} color2={team&&team.c2}/>
+          <JerseyIcon color={kit} number={pl.num} name={pl.name} isPlayer={isP} divisa339={true} size={js} labelW={pc?96:Math.max(58,Math.round(70*sc))} pattern={kitPatternFor(team,false,kit)} color2={team&&team.c2}/>
         </div>);});});};
     metti(loro.rows,loro.team,loro.kit,false,1);metti(nostri.rows,nostri.team,nostri.kit,true,0);
     const testata=(<div style={{position:"relative",zIndex:4,display:"grid",gridTemplateColumns:"1fr auto 1fr",alignItems:"center",gap:SP.sm,padding:pc?`60px ${SP.xxl}px ${SP.sm}px`:`56px ${SP.md}px ${SP.sm}px`}}>
@@ -1512,7 +1526,7 @@ function FormationView({homeTeam,awayTeam,player,homeRoster,awayRoster,onContinu
           <div key={ri} style={{display:"flex",justifyContent:"center",gap:3,flexWrap:"wrap",marginBottom:2}}>
             {row.map((pl,pi)=>{const isP=!!player&&pl.name===player.name;return isP?(
               <div key={pi} style={{boxShadow:"0 0 0 2px "+ACC+",0 0 10px rgba(245,158,11,0.55)",borderRadius:RAD.sm,padding:1}}><JerseyIcon color={kit} number={pl.num} name={pl.name} isPlayer={true} size={30}/></div>
-            ):(<JerseyIcon key={pi} color={kit} number={pl.num} name={pl.name} isPlayer={false} size={30} pattern={kitPatternFor(team)} color2={team&&team.c2}/>);})}
+            ):(<JerseyIcon key={pi} color={kit} number={pl.num} name={pl.name} isPlayer={false} size={30} pattern={kitPatternFor(team,false,kit)} color2={team&&team.c2}/>);})}
           </div>
         ))}
       </div>
@@ -1603,10 +1617,10 @@ function FormationView({homeTeam,awayTeam,player,homeRoster,awayRoster,onContinu
         {rosterRows(rr).map((row,ri,_rows)=>(
           <div key={ri} style={{display:"flex",justifyContent:"center",gap:3,flexWrap:"wrap",marginBottom:_c24?0:2,padding:gap204?`${Math.floor(gap204/2)}px 0 ${Math.ceil(gap204/2)}px`:0,...(_g3837?{position:"relative",zIndex:1}:{})}}>
             {row.map((pl,pi)=>_in3837((()=>{const isP=!!player&&pl.name===player.name;const _r=_R257(rr,pl);return isP?(
-              _g339?(<div key={pi} data-cpm="eroe339" className={_g3837?"cpm-eroe3837":undefined} style={{position:"relative"}}>{_g3837&&<span aria-hidden="true" className="cpm-faro3837"/>}<JerseyIcon color={kit} number={pl.num} name={pl.name} isPlayer={true} divisa339={true} size={_js24} labelW={_lw112(row.length)} pattern={kitPatternFor(team)} color2={team&&team.c2}/>{_r&&<SegnoR257 abs/>}</div>):
+              _g339?(<div key={pi} data-cpm="eroe339" className={_g3837?"cpm-eroe3837":undefined} style={{position:"relative"}}>{_g3837&&<span aria-hidden="true" className="cpm-faro3837"/>}<JerseyIcon color={kit} number={pl.num} name={pl.name} isPlayer={true} divisa339={true} size={_js24} labelW={_lw112(row.length)} pattern={kitPatternFor(team,false,kit)} color2={team&&team.c2}/>{_r&&<SegnoR257 abs/>}</div>):
               <div key={pi} data-cpm="eroe339" style={{boxShadow:"0 0 0 2px #ffffff",borderRadius:RAD.sm,padding:1,position:"relative"}}><JerseyIcon color={kit} number={pl.num} name={pl.name} isPlayer={true} size={_js24} labelW={_lw112(row.length)}/>{_r&&<SegnoR257 abs/>}</div>
-            ):_r?(<div key={pi} style={{position:"relative"}}><JerseyIcon color={kit} number={pl.num} name={pl.name} isPlayer={false} size={_js24} labelW={_lw112(row.length)} pattern={kitPatternFor(team)} color2={team&&team.c2}/><SegnoR257 abs/></div>)
-            :(<JerseyIcon key={pi} color={kit} number={pl.num} name={pl.name} isPlayer={false} size={_js24} labelW={_lw112(row.length)} pattern={kitPatternFor(team)} color2={team&&team.c2}/>);})(),pi,ri,_rows.length,pi,lato))}
+            ):_r?(<div key={pi} style={{position:"relative"}}><JerseyIcon color={kit} number={pl.num} name={pl.name} isPlayer={false} size={_js24} labelW={_lw112(row.length)} pattern={kitPatternFor(team,false,kit)} color2={team&&team.c2}/><SegnoR257 abs/></div>)
+            :(<JerseyIcon key={pi} color={kit} number={pl.num} name={pl.name} isPlayer={false} size={_js24} labelW={_lw112(row.length)} pattern={kitPatternFor(team,false,kit)} color2={team&&team.c2}/>);})(),pi,ri,_rows.length,pi,lato))}
           </div>))}
       </div>
     </Card>);
@@ -1849,6 +1863,7 @@ if(typeof window!=='undefined'&&!window.__CPM_STORE_BUILD){window.__CPM_kitPatte
 const KIT_PALETTE=['#f6c90e','#ff7a1a','#7c3aed','#84cc16','#e91e63','#16a34a','#7f1d1d','#0b2e6b','#f5efe0','#243b2f','#c2410c','#94a3b8','#4a044e'];
 const _mixHex=(a,b,t)=>{const A=hexToRgb(a),B=hexToRgb(b),c=v=>Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,'0');return '#'+c(A.r+(B.r-A.r)*t)+c(A.g+(B.g-A.g)*t)+c(A.b+(B.b-A.b)*t);};
 const clubKits=(club)=>{
+  if(_naz3939(club)&&NAZ_DIVISE[club.id]){const d=NAZ_DIVISE[club.id];return {home:{shirt:club.c,accent:club.c2||'#ffffff',name:'Home'},away:{shirt:d[0],accent:club.c,name:'Away'},third:{shirt:d[1],accent:club.c,name:'Third'}};}
   const c=(club&&club.c)||'#2563eb',c2=(club&&club.c2)||'#ffffff',key=String((club&&(club.id||club.n))||c);
   const _neu=hexLum(c)<0.5?'#f2f1ec':'#15151c';
   const _awT=0.08+(hashStr(key+':aw')%5)*0.02; /* velatura hash-variata: club con gli stessi colori sociali → sfumature diverse */
@@ -1889,12 +1904,12 @@ const selectMatchKits=(homeClub,awayClub)=>{
   const _hp=(typeof kitPatternFor==='function')?kitPatternFor(homeClub):null;
   const _ap=(typeof kitPatternFor==='function')?kitPatternFor(awayClub):null;
   const homePerc=kitPerceived(homeShirt,hk.home.accent,_hp);
-  const _perc=(k,i)=>kitPerceived(k.shirt,k.accent,i<3?_ap:null);/* le divise d'emergenza sono tinta unita */
+  const _perc=(k,i)=>kitPerceived(k.shirt,k.accent,i<(_naz3939(awayClub)?1:3)?_ap:null);/* le divise d'emergenza sono tinta unita */
   /* [7.302.0] e senza regalare all'ospite un AZZURRO che non e' suo: prima passata escludendo le tinte
      ciano/azzurre non sociali (la vecchia trappola del resolver pre-6.2), seconda passata senza vincolo. */
   const _cyan=(h)=>{try{const H=_hueOf(h);return H>=168&&H<=215&&_satOf(h)>0.3;}catch(_e){return false;}};
   const _awayIsCyan=_cyan(awayClub&&awayClub.c)||_cyan(awayClub&&awayClub.c2);
-  let pick=cands.find((k,i)=>!kitsClash(homePerc,_perc(k,i))&&(_awayIsCyan||!_cyan(k.shirt)));
+  let pick=cands.find((k,i)=>!kitsClash(homePerc,_perc(k,i))&&(_awayIsCyan||!_cyan(k.shirt))&&!(_naz3939(awayClub)&&kitsClash(homeShirt,k.shirt)));/* Nazionali: anche il colore di base, o il 3D la cambierebbe di nuovo */
   if(!pick)pick=cands.find((k,i)=>!kitsClash(homePerc,_perc(k,i)));
   if(!pick)pick=cands.reduce((b,k,i)=>colorDist(homePerc,_perc(k,i))>colorDist(homePerc,_perc(b,cands.indexOf(b)))?k:b,cands[0]);
   return {homeShirt,homeAccent:hk.home.accent,awayShirt:pick.shirt,awayAccent:pick.accent,awayKitName:pick.name};
