@@ -4500,7 +4500,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
     if(bus1020)return;/* [giro 1020] col pullman a schermo la scena della partita aspetta che finisca */
     if(phase==="matchday"&&_vuole1020())return;/* [giro 1251] il pullman arrivera' all'uscita: si aspetta le formazioni */
     if(pre714)return;/* [giro 1251] gia' montata sul pre-partita: resta */
-    const t=setTimeout(()=>{if(avv714Ref.current)return;/* clic gia' arrivato: la scena la monta il clic */setPre714(true);try{window.__CPM_PRE714V={via:performance.now()};}catch(_e){}},(typeof window!=='undefined'&&+window.__CPM_PRE714MS)||700);/* prima le formazioni si disegnano e si leggono */
+    const t=setTimeout(()=>{if(avv714Ref.current)return;/* clic gia' arrivato: la scena la monta il clic */_nuova3866();setPre714(true);try{window.__CPM_PRE714V={via:performance.now()};}catch(_e){}},(typeof window!=='undefined'&&+window.__CPM_PRE714MS)||700);/* prima le formazioni si disegnano e si leggono */
     return()=>clearTimeout(t);},[phase,!!bus1020]);
   const _pre714v=pre714&&_fasePre1251(phase);pre714Ref.current=_pre714v;
   /* [giro 854 · PO-975] LO SPOGLIATOIO PRIMA DELLA PARTITA: nelle partite che contano «Ingresso in campo» passa prima dalla scena dello
@@ -4558,6 +4558,10 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
   const _on854=()=>{try{if(typeof window==='undefined'||window.__CPM_NO_G854)return false;if(_CPM_TEST&&!window.__CPM_SPOG854)return false;return typeof contaSpogliatoio854==='function';}catch(_e){return false;}};
   const [rit2812,setRit2812]=useState(false);/* [giro 2812 · PO-3039] il ritorno dopo l'infortunio lungo: prima dell'ingresso, al posto dello spogliatoio */
   const dest2812Ref=useRef("walkout");/* [giro 2814 · PO-3041] momenti unici: si vedono in ogni modo di giocare, anche con «Salta l'ingresso» e «Salta formazioni e ingresso»; finita la scena si va dove il giocatore aveva scelto. Rosso __CPM_NO_G2814 */
+  /* [giro 3866 · PO-4093, Antonio 29/12 «deve essere veloce, stabile e di qualità il gioco»] IL SEGNALE «CAMPO PRONTO» E' DI QUESTA PARTITA. __CPM_HYPER_COMPILED74 restava acceso dalla
+     partita prima e si azzerava solo dentro il montaggio della scena. In trasferta col pullman in arrivo (giro 1251) la scena non si prepara prima: chi saltava subito l'ingresso vedeva
+     «Si entra in campo» togliersi dopo 0,4 s, a montaggio non cominciato; seguivano «Ci siamo quasi» e il fermo alla prima azione. Rosso __CPM_NO_G3866 */
+  const _nuova3866=()=>{try{if(typeof window!=='undefined'&&!window.__CPM_NO_G3866)window.__CPM_HYPER_COMPILED74=false;}catch(_e){}};
   const _avvia703=(dest)=>{if(dest==="walkout"&&spog854){setSpog854(null);}/* Invio durante lo spogliatoio = salta */
     if(rit2812){setRit2812(false);dest=dest2812Ref.current;}/* Invio durante la scena = salta */
     const _ap2814=dest==="walkout"||(dest==="playing"&&!(typeof window!=='undefined'&&window.__CPM_NO_G2814));
@@ -4566,6 +4570,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
     if(dest==="walkout"&&!visto854Ref.current&&_on854()){visto854Ref.current=true;let tp=null;try{tp=contaSpogliatoio854({context,ingresso:ing854Ref.current,player});}catch(_e){}if(tp){nota2593('spogliatoio.'+tp);setSpog854(tp);return;}}
     if(avv714Ref.current&&_on714())return;avv714Ref.current=true;/* [giro 714 PO-937] Invio arriva da due ascoltatori: un solo avvio */
     if(pre714Ref.current&&dest==="playing"){try{window.__CPM_SKIPWALK277=true;}catch(_e){}dest="walkout";}/* [giro 714] scena gia' montata per l'ingresso: «Salta l'ingresso» passa dal salto dell'ingresso (giro 54), che porta tutti al loro posto nello stesso fotogramma */
+    if(!pre714Ref.current)_nuova3866();
     if(!_on703()){setPhase(dest);return;}let L=[];try{L=curiosita703(player,opponent,context,isMatchHome);}catch(_e){}let i0=0;try{i0=(+localStorage.getItem('cpm-curio703')|0);localStorage.setItem('cpm-curio703',String(i0+1));}catch(_e){}
     setAtt703({t0:Date.now(),L,i0,dest});setAtt703T(0);try{av3024Ref.current={max:0};}catch(_e){}/* [giro 3025] ogni attesa riparte da zero */try{window.__CPM_ATT703V={clic:performance.now(),dest};}catch(_e){}
     /* due fotogrammi: l'attesa deve essere DISEGNATA prima che il montaggio della scena occupi il filo principale */
@@ -13802,7 +13807,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
   const _velDopo475=(()=>{const _i=MATCH_SPEEDS.indexOf(matchSpeed);const _n=MATCH_SPEEDS[(_i<0?0:(_i+1)%MATCH_SPEEDS.length)];return _n===1.5?"1,5×":_n+"×";})();
   const _tPausa475=<button className="cpm-t475" data-cpm="pausa475" data-pausa417ok="" onClick={()=>setPaused(v=>!v)} aria-pressed={paused?"true":"false"} aria-label={paused?"Partita in pausa. Riprendi (P)":"Metti in pausa (P)"} title={paused?"Riprendi (P)":"Pausa (P)"} style={_sty475(paused)}>
     {paused?_ico475(<path d="M8 5.5v13l10-6.5z" fill="currentColor"/>):_ico475(<><rect x="6.5" y="5" width="3.6" height="14" rx="1" fill="currentColor" stroke="none"/><rect x="13.9" y="5" width="3.6" height="14" rx="1" fill="currentColor" stroke="none"/></>)}</button>;
-  const _tVel475=<button className="cpm-t475" data-cpm="velocita475" onClick={()=>{const _i=MATCH_SPEEDS.indexOf(matchSpeed);const _n=MATCH_SPEEDS[(_i<0?0:(_i+1)%MATCH_SPEEDS.length)];setMatchSpeed(_n);try{localStorage.setItem("cpm-match-speed",String(_n));}catch(_e){}}}
+  const _tVel475=<button className="cpm-t475" data-cpm="velocita475" data-ripeti3891="" onClick={()=>{const _i=MATCH_SPEEDS.indexOf(matchSpeed);const _n=MATCH_SPEEDS[(_i<0?0:(_i+1)%MATCH_SPEEDS.length)];setMatchSpeed(_n);try{localStorage.setItem("cpm-match-speed",String(_n));}catch(_e){}}}
     aria-label={"Velocità della partita: "+_vel475+". Tocca per passare a "+_velDopo475+"."} title={"Velocità della partita — tocca per passare a "+_velDopo475} style={{..._sty475(matchSpeed!==1),fontSize:matchSpeed===1.5?FS.caption:FS.body,letterSpacing:matchSpeed===1.5?-.3:0}}>{_vel475}</button>;
   const _tAudio475=<button className="cpm-t475" data-cpm="audio-partita" data-pausa417ok="" onClick={_apriAudio172} aria-pressed={_muto475?"true":"false"} aria-label={_muto475?"Audio della partita spento. Apri le impostazioni audio":"Audio della partita acceso. Apri le impostazioni audio"} title="Audio (mette in pausa)" style={_sty475(_muto475)}>
     {_ico475(<><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/>{_muto475?<><path d="M16 9.5l5 5"/><path d="M21 9.5l-5 5"/></>:<><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18.2 6.5a7.5 7.5 0 0 1 0 11"/></>}</>)}</button>;
@@ -13928,7 +13933,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                       stretti, quindi il pollice ha piu' bersaglio di prima, non meno. La scrittura della
                       preferenza e' la STESSA riga di prima: nessun cambio al modello, solo al comando. */
                   <button
-                    onClick={()=>{const _i=MATCH_SPEEDS.indexOf(matchSpeed);const _n=MATCH_SPEEDS[(_i<0?0:(_i+1)%MATCH_SPEEDS.length)];setMatchSpeed(_n);try{localStorage.setItem("cpm-match-speed",String(_n));}catch(_e){}}}
+                    data-ripeti3891="" onClick={()=>{const _i=MATCH_SPEEDS.indexOf(matchSpeed);const _n=MATCH_SPEEDS[(_i<0?0:(_i+1)%MATCH_SPEEDS.length)];setMatchSpeed(_n);try{localStorage.setItem("cpm-match-speed",String(_n));}catch(_e){}}}
                     title={"Velocità della partita — tocca per passare a "+((()=>{const _i=MATCH_SPEEDS.indexOf(matchSpeed);const _n=MATCH_SPEEDS[(_i<0?0:(_i+1)%MATCH_SPEEDS.length)];return _n===1.5?"1,5×":_n+"×";})())}
                     aria-label={"Velocità della partita: "+(matchSpeed===1.5?"1,5×":matchSpeed+"×")+". Tocca per cambiare."}
                     style={{background:"rgba(255,255,255,0.16)",border:"none",borderRadius:RAD.sm,cursor:"pointer",marginLeft:2,
@@ -14031,7 +14036,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                   )}
                   {!_g475&&["playing","hl_intro","hl_move","hl_choose","hl_result"].includes(phase)&&!_sh173/* [giro 173] */&&(
                     <button className="cpm-t40m"
-                      onClick={()=>{const _i=MATCH_SPEEDS.indexOf(matchSpeed);const _n=MATCH_SPEEDS[(_i<0?0:(_i+1)%MATCH_SPEEDS.length)];setMatchSpeed(_n);try{localStorage.setItem("cpm-match-speed",String(_n));}catch(_e){}}}
+                      data-ripeti3891="" onClick={()=>{const _i=MATCH_SPEEDS.indexOf(matchSpeed);const _n=MATCH_SPEEDS[(_i<0?0:(_i+1)%MATCH_SPEEDS.length)];setMatchSpeed(_n);try{localStorage.setItem("cpm-match-speed",String(_n));}catch(_e){}}}
                       title={"Velocità della partita — tocca per passare a "+((()=>{const _i=MATCH_SPEEDS.indexOf(matchSpeed);const _n=MATCH_SPEEDS[(_i<0?0:(_i+1)%MATCH_SPEEDS.length)];return _n===1.5?"1,5×":_n+"×";})())}
                       aria-label={"Velocità della partita: "+(matchSpeed===1.5?"1,5×":matchSpeed+"×")+". Tocca per cambiare."}
                       style={{background:TINTE.tasto,border:"none",borderRadius:RAD.xs,cursor:"pointer",fontSize:FS.caption,fontWeight:900,letterSpacing:.2,padding:"4px 4px",minWidth:22,lineHeight:1,fontFamily:"inherit",color:"#f1f5f9",fontVariantNumeric:"tabular-nums",...(_hbV2108?{..._hbV2108,margin:"-14px 0"}:{}),...(_t40m108?{marginRight:devToolsOn()?(_no108("13")?20:24):0}:{})}}>
