@@ -2994,6 +2994,13 @@ function sfuma3814(p){try{if(!_g3814()||!p||(p.proStatus||"u18")!=="pro"||p.reti
     const txt=R.tit.length?chi+" ti aspetta all'uscita dello spogliatoio: «"+cap1426(artClub1426(R.da.n,"a"))+" avete vinto "+_elenco3814(R.tit)+". Qui lo sanno tutti: adesso fallo anche con noi.»"
       :chi+" ti aspetta all'uscita dello spogliatoio: «"+(R.pres>0?R.pres+(R.pres===1?" partita ":" partite ")+artClub1426(R.da.n,"a")+". Si vede che ti hanno fatto giocare":"Bentornato")+". Adesso il posto te lo devi prendere qui.»";
     return{campi:{rientro3814:{...R,w:{...(R.w||{}),c:1}}},txt:"💬 "+txt,diario:{season:S,week:W,type:"story",e:"💬",headline:"Di nuovo "+artClub1426(R.casa.n,"a"),body:txt,color:"#6366f1"}};}
+  /* [giro 3870 · PO-4097] l'estate passata a curarsi: alla ripresa il medico dice com'e' andata (guarito, o quante settimane restano) */
+  const I=p.estateInf3870;
+  if(!(typeof window!=="undefined"&&window.__CPM_NO_G3870)&&I&&I.s===S&&!I.fatto&&W>=2&&W<=5){
+    const rr=p.injured?(p.injuryWeeks||0):0;/* le settimane di adesso, non quelle del primo giorno d'estate */
+    const txt=rr>0?"Il medico ti ferma prima dell'allenamento: «L'estate non è bastata. Ancora "+rr+(rr===1?" settimana":" settimane")+" di lavoro a parte, poi torni col gruppo. Niente fretta: la stagione è lunga.»"
+      :"Il medico ti fa l'ultimo controllo: «L'infortunio è alle spalle. Hai passato l'estate a lavorare per questo: da oggi ti alleni col gruppo.»";
+    return{campi:{estateInf3870:{...I,fatto:true}},txt:"🩺 "+txt,diario:{season:S,week:W,type:"story",e:"🩺",headline:rr>0?"Ancora fermo":"Di nuovo in gruppo",body:txt,color:"#6366f1"}};}
   /* [giro 3818 · PO-4045] il torneo d'estate con la Nazionale: al rientro al club qualcuno lo nomina (solo se l'hai giocato davvero) */
   const T=torneo3818(p);
   if(T&&W>=2&&W<=5){

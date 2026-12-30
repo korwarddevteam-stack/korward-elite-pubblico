@@ -58,3 +58,7 @@ jobs:
         env:
           VISION_PROVIDER: none
         run: node ci-runner.mjs solo ${{ matrix.passi }}
+      - name: Motivo per intero dei rossi
+        if: failure()
+        run: for f in tests/visual/out/ci-rossi/*.log; do echo "== $f"; cut -c1-600 "$f" | tail -60; done
+        working-directory: .
