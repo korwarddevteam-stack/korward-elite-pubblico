@@ -15,7 +15,7 @@
    Uso: node lettori-962.mjs   (CPM_SOLO962=statico salta le partite) */
 import fs from 'node:fs'; import path from 'node:path'; import { pathToFileURL } from 'node:url';
 const D = path.dirname(new URL(import.meta.url).pathname); const ROSSO = process.env.CPM_NO_G962 === '1';
-const CENSITE = 45; /* 3 base23/pal84 (una e' il testimone) · 4 strumenti (__CPM_MP, __CPM_SPOT073, __CPM_POS959) e testimoni sotto __CPM_REC · nomi/gk · 21 morti del 830 · _mp813 · nascita del motore */
+const CENSITE = 48; /* [giro 3855] 3 del giro 2199: sono lo scrittore stesso (setMatchPlayers aggiorna lo specchio e _d2199.flush lo consegna a React), non lettori di scena · 3 base23/pal84 (una e' il testimone) · 4 strumenti (__CPM_MP, __CPM_SPOT073, __CPM_POS959) e testimoni sotto __CPM_REC · nomi/gk · 21 morti del 830 · _mp813 · nascita del motore */
 let src = fs.readFileSync(path.join(D, '../../src/15-live-match.jsx'), 'utf8');
 if (ROSSO) src += '\nconst _x962=(matchPlayersRef.current||[])[0];';
 const letture = (src.match(/matchPlayersRef\.current(?!\s*=[^=])/g) || []).length;

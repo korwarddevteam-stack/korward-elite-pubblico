@@ -1,0 +1,15 @@
+/* [giro 3846 · PO-4073] Chi mura il tiro gira attorno all'eroe, non gli passa dentro.
+   Difetto misurato in partita vera (seme 479, «Murato dalla difesa») e al banco (gi0): se il difensore del muro parte da dietro, la scivolata passava dentro l'eroe (0,28 u fra i centri)
+   e la separazione dei corpi lo spingeva dall'altra parte in un fotogramma: 1,3 u, 25-43 u/s, compariva di colpo davanti al tiratore.
+   Film a passo fisso (film-1700) di gi0 col tiro respinto, azione 0 e azione 1. Sul corpo disegnato di chi mura: passo piu' lungo in un fotogramma e distanza minima dall'eroe.
+   Verde: sotto 16 u/s e sopra 0,55 u in tutte e due. Rosso (window.__CPM_NO_G3846): sopra 20 u/s e sotto 0,5 u in tutte e due. */
+import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { execFile } from 'node:child_process';
+if (!process.env.CPM_CHROME) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
+const SONDA = `window.__CPM_FORCE_KIND='blocked';window.__G46=[];(function(){function step(){requestAnimationFrame(step);try{if(window.__CPM_PHASE()!=='hl_result')return;let h=null,m=null;for(const a of window.__CPM_AV1029()){if(!a||!a.root||!a.proc)continue;const p=[a.root.position.x,a.root.position.z];if(a.proc._isHero)h=p;else if(a._team==='away'&&a.root.visible&&(a.proc._src598||[])[0]==='muro')m=p;}if(h&&m)window.__G46.push([+window.__CPM_SCENET,window.__CPM_CUTLIVE()?1:0,m,h]);}catch(e){}}requestAnimationFrame(step);})();`;
+const film = (az, flag) => new Promise(ok => { const out = fs.mkdtempSync(path.join(os.tmpdir(), 'g3846-')); execFile('node', ['film-1700.mjs'], { cwd: new URL('.', import.meta.url), env: { ...process.env, CPM_OUT: out, CPM_SEME: '52', CPM_CASO: String(az + 1), CPM_GI: '0', CPM_AZ: String(az), CPM_ESITO: 'fail', CPM_SEC: '3', CPM_OGNI: '0', CPM_INIT: SONDA, CPM_ARRAY: '__G46', CPM_FLAGS: '__CPM_NO_G2986=0,__CPM_CONTA2178=0' + (flag ? ',' + flag : '') }, timeout: 170000 }, () => {
+  let A = []; try { A = JSON.parse(fs.readFileSync(out + '/array.json')); } catch (e) {} fs.rmSync(out, { recursive: true, force: true });
+  const r = { az, n: 0, v: 0, d: 9 }; let p = null; for (const f of A) { const dt = p ? f[0] - p[0] : 0; if (p && !f[1] && !p[1] && dt > .005 && dt < .1) { r.n++; r.v = Math.max(r.v, Math.hypot(f[2][0] - p[2][0], f[2][1] - p[2][1]) / dt); r.d = Math.min(r.d, Math.hypot(f[2][0] - f[3][0], f[2][1] - f[3][1])); } p = f; } ok(r); }); });
+const esegui = f => Promise.all([film(0, f), film(1, f)]), dice = (n, R) => console.log(n + ': ' + R.map(r => `azione ${r.az} passo ${r.v.toFixed(1)} u/s, distanza ${r.d.toFixed(2)} u (${r.n} fotogrammi)`).join(' · '));
+const v = await esegui(''), r = await esegui('__CPM_NO_G3846'); dice('verde', v); dice('rosso', r); const E = [];
+if ([...v, ...r].some(x => x.n < 40)) E.push('non giudicato'); else { if (v.some(x => x.v > 16)) E.push('verde: chi mura salta'); if (v.some(x => x.d < .55)) E.push("verde: passa dentro l'eroe"); if (r.some(x => x.v < 20 || x.d > .5)) E.push('rosso: CIECO'); }
+console.log(E.length ? '❌ muro-aggira-3846: ' + E.join(' · ') : '✅ muro-aggira-3846'); process.exit(E.length ? 1 : 0);
