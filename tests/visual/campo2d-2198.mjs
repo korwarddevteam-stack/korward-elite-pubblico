@@ -36,20 +36,24 @@ async function prova() {
   const clic = (re) => page.evaluate((s) => { const re = new RegExp(s); const x = [...document.querySelectorAll('button,[role=button]')].filter(b => b.offsetParent !== null && !b.disabled && re.test((b.textContent || '').trim()))[0]; if (x) { x.click(); return (x.textContent || '').trim().slice(0, 30); } return null; }, re.source);
   const passi = []; const t0 = Date.now(); let inPartita = false;
   while (Date.now() - t0 < 180000) {
-    inPartita = await page.evaluate(() => { const tx = document.body.innerText; return /POSSESSO/i.test(tx) && /\b\d{1,2}'/.test(tx); });
+    inPartita = await page.evaluate(() => { const tx = document.body.innerText; return !!document.querySelector('canvas[data-cpm=campo2d]') && /\b\d{1,2}'/.test(tx); });/* [giro 3943] il segno della partita e' la tela del campo, non la parola «possesso»: nei primi minuti la riga non c'e' piu' */
     if (inPartita) break;
+    /* [giro 3943] un foglio dal basso (il capitano, un impulso, una lettera…) copre la Home e «Gioca» sotto non riceve niente: si risponde al foglio.
+       Si riconosce da cio' che sta davvero sopra al centro in basso dello schermo, senza elenchi di testi da aggiornare */
+    const foglio = await page.evaluate(() => { let e = document.elementFromPoint(innerWidth / 2, innerHeight - 40), f = null; while (e && e !== document.body) { const c = getComputedStyle(e), q = e.getBoundingClientRect(); if (c.position === 'fixed' && q.width >= innerWidth - 2 && q.height >= innerHeight - 2) { f = e; break; } e = e.parentElement; }
+      if (!f || f.querySelector('canvas')) return null; const bt = [...f.querySelectorAll('button')].filter(b => b.offsetParent !== null && !b.disabled).pop(); if (!bt) return null; const t = (bt.textContent || '').trim(); if (/Gioca|Ingresso|Continua|campo/i.test(t)) return null; bt.click(); return 'foglio: ' + t.slice(0, 30); });
+    if (foglio) { passi.push(foglio); await sleep(1200); continue; }
     let c = null; for (const re of [/^🤐|^Ignoro/, /^⚽ Gioca/, /^Continua/, /Gioca la partita/, /Ingresso in campo/, /Salta l'ingresso|Salta ingresso/, /⚡ Vivi la Settimana/, /^(Avanti|Ho capito|Chiudi|Prosegui|Conferma|Inizia|OK|Ok)/]) { c = await clic(re); if (c) break; }
     if (c) passi.push(c); await sleep(1200);
   }
-  if (!inPartita) { await ctx.close(); return { inPartita }; }
-  if (!inPartita) { await ctx.close(); return { inPartita }; }
+  if (!inPartita) { const testo = await page.evaluate(() => document.body.innerText.slice(0, 300)); await ctx.close(); return { inPartita, passi, testo }; }
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
   await page.evaluate(() => { window.__CPM_R939 = { n: 0, ms: 0 }; window.__L2198 = 0; const cv = document.querySelector('canvas[data-cpm=campo2d], [data-cpm=campo2d] canvas');
     for (const p of ['clientWidth', 'clientHeight']) { const d = Object.getOwnPropertyDescriptor(Element.prototype, p); Object.defineProperty(HTMLCanvasElement.prototype, p, { configurable: true, get() { if (this.__c2198) window.__L2198++; return d.get.call(this); } }); } });
   const marca = await page.evaluate(() => { const c = document.querySelector('canvas[data-cpm=campo2d]'); if (c) c.__c2198 = true; return !!c; });
   const fin = async (rosso) => { await page.evaluate(() => { const c = document.querySelector('canvas[data-cpm=campo2d]'); if (c) c.__c2198 = true; }); await page.evaluate(r => { window.__CPM_NO_G2198 = r ? 1 : 0; delete window.__CPM_CAMPO19; }, rosso); await sleep(400);
     const a = await page.evaluate(() => ({ n: window.__CPM_R939.n, l: window.__L2198 })); await sleep(3000);
-    const b2 = await page.evaluate(() => ({ n: window.__CPM_R939.n, l: window.__L2198, t: !!window.__CPM_CAMPO19, gioco: /POSSESSO/i.test(document.body.innerText) && !document.querySelector('[data-cpm=scelta-v2] button, [data-cpm=scelte] button') }));
+    const b2 = await page.evaluate(() => ({ n: window.__CPM_R939.n, l: window.__L2198, t: !!window.__CPM_CAMPO19, gioco: !!document.querySelector('canvas[data-cpm=campo2d]') && !document.querySelector('[data-cpm=scelta-v2] button, [data-cpm=scelte] button') }));
     return { disegni: b2.n - a.n, letture: b2.l - a.l, testimone: b2.t, gioco: b2.gioco }; };
   const V = [], Rr = []; for (let w = 0; w < 6; w++) { const x = await fin(w % 2 === 1); if (!x.gioco) { await page.evaluate(() => { const q = document.querySelector('[data-cpm=scelta-v2] button, [data-cpm=scelte] button'); q && q.click(); }); await sleep(2000); continue; } (w % 2 ? Rr : V).push(x); }
   await page.evaluate(() => { window.__CPM_NO_G2198 = 0; });
