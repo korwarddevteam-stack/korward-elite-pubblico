@@ -17,7 +17,9 @@ Richiesta di Antonio, 28/12: «Spingi tanto sull'ottimizzazione delle scene 3D p
 Quattro coppie alternate, chi ha già giocato, processore x4, dal tocco al campo: verde 24,7 · 28,7 · 26,5 · 31,7 s (media 27,9); rosso 33,1 · 35,7 · 34,7 · 39,3 (media 35,7). Il verde vince in tutte e quattro. La quarta coppia aveva un'altra sonda accesa. Le coppie sono state fatte prima della correzione 3.
 A velocità normale la differenza è dentro il rumore: 16,5-17,5 contro 17,0 s (prove singole).
 
-**Non misurato:** seconda partita nella stessa sessione, telefono vero.
+**Seconda partita nella stessa sessione** (percorso vero, velocità normale, due corse): prima partita 13,0 e 11,8 s, seconda 10,3 e 9,3 s. Dei 9,3 s, 5,7 sono l'attesa che la scheda grafica finisca i disegni di prova (`readPixels`): sul banco la grafica è software. Il lavoro del gioco è circa 3 s, diviso in voci da 0,1-0,6 s: nessuna voce grossa da accorciare. A CPU x4 la seconda partita non è stata misurata.
+
+**Non misurato:** telefono vero.
 
 ## Regola
 Sotto l'attesa niente `setState` di LiveMatch per far avanzare qualcosa: si passa da `_tic3896()`.
