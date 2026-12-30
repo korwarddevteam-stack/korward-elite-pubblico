@@ -89,7 +89,7 @@ async function banco(NO) {
       if (c.fine) { out.fine = c.fine; break; }
       await sleep(250);
     }
-    out.G = await page.evaluate(() => { const G = window.__CPM_G854 || {}; return { pronta: G.pronta, corpi: G.corpi, figurine: G.figurine, maglie: G.maglie, targhe: (G.targhe || []).length, frase: G.frase, stile: G.stile, eroe: G.eroe, piedi: G.piedi, spalle: G.spalle, errore: G.errore, fine: G.fine, fineS: G.fineS, fot: G.fot, ceduti: G.ceduti, cammina: G.cammina || null, chini: G.chini || [] }; });
+    out.G = await page.evaluate(() => { const G = window.__CPM_G854 || {}; return { pronta: G.pronta, corpi: G.corpi, figurine: G.figurine, maglie: G.maglie, targhe: (G.targhe || []).length, frase: G.frase, stile: G.stile, eroe: G.eroe, piedi: G.piedi, spalle: G.spalle, errore: G.errore, fine: G.fine, fineS: G.fineS, fot: G.fot, ceduti: G.ceduti, cammina: G.cammina || null, insieme: G.insieme || null, chini: G.chini || [] }; });
     /* PELLE (giro 240; metro rifatto nel giro 861): scena ferma a 6 s con TUTTE le teste definitive pronte (in partita le prepara
        preparaTeste502 nelle formazioni), testimone dei visi col metro di pelle-240 (riquadro 0,18 del giro 331, ritratto ridisegnato sugli
        stessi pixel per le teste cotte, giro 630). Poi la stessa misura con una rosa di visi scuri (SCURI, giro 861). */
