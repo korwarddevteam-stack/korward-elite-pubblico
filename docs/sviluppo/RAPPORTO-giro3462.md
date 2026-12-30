@@ -36,3 +36,11 @@ Un bambino da vicino circa 21.900 triangoli e 8 disegni (prima 16.200 e 14).
 - Labbra: meno rosse, in `tools/bimbi-3462/pelle.py`; rigenerati i dodici visi in `assets/bimbi/`.
 - `visi-2047` rifatto da solo a macchina libera: tempi a posto in tutte le scene. Resta rosso «firma C» (viso del presidente alla firma, colore 137,97,66), identico in due corse sulla versione 825 senza questi bambini: non dipende da questo giro.
 - Non girati: gate completo, partita-vera, memoria, telefono vero.
+
+## Proporzioni del corpo (30/12, ore 19:27, Antonio: «ok i volti, ma mi raccomando alle proporzioni del corpo»)
+
+- Misurati i corpi delle scene da 2 a 11 anni e confrontati con le tabelle ASTM D5826-95 (bambini 2-7 anni, corpo nudo; lette in una copia in rete con testo in parte sporco; oltre i 7 anni e' una prosecuzione, non un dato di tabella).
+- Giuste gia' prima: anca, ginocchio, piede, gambe nude. Braccia lasciate com'erano (Antonio le voleva piu' corte il 29/12).
+- Sbagliate: torace 0,47-0,49 dell'altezza con la maglia (in tabella circa 0,53-0,57 nudo) → 0,54-0,55; distanza fra le spalle 0,18 → 0,19-0,20; pantalone lungo a tubo, ginocchio 0,33 → 0,30 e caviglia 0,27 → 0,23 a 5 anni.
+- Codice: `ETA3462` dentro `_corpo3461`, curva del pantalone in `_pigiama2053`; rosso `__CPM_NO_G3462C`; guardiano `bimbi-corpo-3462`.
+- Verdi: i guardiani dei bambini, `salotto-3246` (gruppo A, abbracci), `mano-figlio-3389`, `abbraccio-mano-3358`, `estate-2950/2951`, `ritorno-addio-2812`, `figlio-2575`, `calzoni-figlio-3126`, `orlo-pigiama-3288`, `visi-2047 parata`. `passeggio-3819` rosso solo sulla parte A (borse degli adulti al ritiro), identico sul commit precedente.
