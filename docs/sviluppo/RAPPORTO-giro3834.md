@@ -17,3 +17,5 @@
 **Verdi.** deviatore-gambe-3834, deviazione-628 (bracci verde e rosso675, giocati separati), muro-capriola-2429, fallo-763, strada-libera-3833, tiro-passato-2318 (rosso una volta accanto a un altro guardiano, verde da solo; verde anche prima), angolo-642, mappa-unica, test:logic.
 
 **Non girati.** Gate completo, partita-vera, career-critical; bracci rosso e verde675 di deviazione-628.
+
+**Dopo l'unione con la 7.999.819.** Verdi: deviatore-gambe-3834, muro-compagno-3832, continua-corsa-3831, mappa-unica. strada-libera-3833 e' uscito rosso una volta (una prova verde a 1,18 u contro 1,6 chiesti); in altre 34 prove del solo braccio verde, anche a macchina carica, sempre 4,2 u o piu'. Causa della prova isolata non trovata; soglia invariata.
