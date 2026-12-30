@@ -35,3 +35,7 @@ Anche `pelle-240` (solo la parata: visi piu' chiari del ritratto) e `budget-1631
 
 **Girati verdi:** varianti-3719, arbitro-1790, fascia-2713, fascia-1748, banda-2714, compila-1637, bacino-2183, collo-puntini-2960, fianco-2454, grembo-2869, inguine-3287, lod-testa-1749, maglia-puntini-2825, occhi-1796, orlo-ombra-2667, scalette-2826, spalla-fascia-2827, volti-neri-3182, semina-3716, ingresso-lento-3706, attesa-3024, attesa-3025, nascosti-2920, montaggio-3587, ingresso-3075, ingresso-3624, guardalinee-222, partita-vera, mappa-unica.
 **Non girati:** validate-situations, catena completa.
+
+**Sulla versione unita alla 816** rifatti verdi: varianti-3719, semina-3716, attesa-3024, arbitro-1790, fascia-1748, mappa-unica.
+Memoria (`memoria-2483` parte B, Home dopo la 2ª partita): 164 · 164 MB col giro, 165 MB senza. Prima dell'unione una prova aveva dato 248 MB (tetto 260, nessuna scena viva): sulla 816 non si e' ripetuto, causa non cercata.
+Le tre parti complete di `memoria-2483` insieme superano i 25 minuti: la terza (rosso 3463) non e' arrivata in fondo. `partita-vera` e' stata girata prima dell'unione, non dopo.
