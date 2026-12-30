@@ -16,28 +16,22 @@
      Meno di 4 scivolate del fallo misurate: NON GIUDICATO = rosso.
    [giro 672 — PO-866] attese in SECONDI DI SCENA come piede-598 (giro 663): sul banco il gioco gira a 4-7 fps, la scena rallenta sotto carico
    e le attese di parete tagliavano l'esito. Una scena che non raggiunge i suoi secondi di scena e' NON GIUDICATA. Soglie invariate. CPM_NO_G672=1 = attese di parete.
+   [giro 3943] A PASSO FISSO (film-1700, scena 150 riuscita, una pagina per clip, CPM_CASO=1). A orologio, a 5 fotogrammi al secondo la scivolata durava tre o quattro fotogrammi: il tocco si perdeva su
+   3 clip su 4 (piede-gambe 0,33-2,26 u alla caduta) mentre a 30 fotogrammi il difensore colpisce le gambe ed e' giusto (rivisto nelle foto). Alla caduta stesse soglie; la minima della scivolata si legge dallo stesso testimone del gioco.
+   Meno di otto minuti, ora ~3.
    Uso: node fallo-631.mjs · CPM_SOLO=verde|rosso */
-import { startServer, launchBrowser } from './lib/harness.mjs';
-import { falli631, CLIP631 } from './misura-631.mjs';
-const SOLO = process.env.CPM_SOLO || '';
-const NO672 = !!process.env.CPM_NO_G672; /* [giro 672 PO-866] attese in secondi di scena (misura-598, giro 663) */
-const f = (x, n = 2) => x == null ? '—' : (+x).toFixed(n);
-const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser(); let esito = 0; const righe = [];
-for (const nome of ['verde', 'rosso']) { if (SOLO && SOLO !== nome) continue; const rosso = nome === 'rosso'; const motivi = [];
-  const R = await falli631(b, port, { flags: rosso ? '__CPM_NO_G631' : '', clip: CLIP631, tempoScena: !NO672 });
-  for (const x of R.righe) console.log(`[${nome}] ${x.forzata.padEnd(19)} suonata ${String(x.clip).padEnd(19)} alla caduta piede-gambe ${x.cadutaRec && x.cadutaGioco == null ? 'nessuna scivolata ancora' : f(x.cadutaGioco) + ' u'} (gioco; sonda ${f(x.pgCaduta)}) · minima ${f(x.gmin)} u · tocco ${x.tocchi.length ? 'si' : 'no'}`);
-  const mis = R.righe.filter(x => x.n >= 5 && x.cadutaRec);
-  if (!R.glb) motivi.push('corpi GLB non accesi: non giudicato');
-  if (R.errori.length) motivi.push('errori di pagina: ' + R.errori[0]);
-  if ((R.tetti || []).length) motivi.push(`scene senza i loro secondi di scena: ${R.tetti.join(' ')} (non giudicato)`);
-  console.log(`[${nome}] fps ${(R.fps || []).join(' ') || '—'}`);
-  if (mis.length < CLIP631.length) motivi.push(`non giudicato: ${mis.length} scivolate del fallo misurate (servono ${CLIP631.length})`);
-  else if (!rosso) { const lont = mis.filter(x => x.cadutaGioco == null || x.cadutaGioco > 0.5), sen = mis.filter(x => !x.tocchi.length), vic = mis.filter(x => x.gmin != null && x.gmin <= 0.3);
-    if (lont.length) motivi.push(`alla caduta il piede e' lontano dalle gambe: ${lont.map(x => x.forzata + ' ' + f(x.cadutaGioco)).join(', ')}`);
-    if (sen.length) motivi.push(`nessun tocco: ${sen.map(x => x.forzata).join(', ')}`);
-    if (vic.length < 3) motivi.push(`minima <= 0,3 u solo su ${vic.length}/4`); }
-  else { const lont = mis.filter(x => x.cadutaGioco == null || x.cadutaGioco >= 2.0); if (lont.length < 3) motivi.push(`il rosso non riproduce: piede lontano alla caduta solo su ${lont.length}/4`); }
-  righe.push(motivi.length ? `✗ braccio ${nome}: ${motivi.join(' · ')}` : `✓ braccio ${nome}: ${rosso ? "senza la riparazione l'eroe cade col difensore lontano dalle sue gambe" : "il piede della scivolata arriva sulle gambe dell'eroe e l'eroe cade al tocco"}`);
-  if (motivi.length) esito = 1; }
-console.log('\n' + righe.join('\n')); console.log(esito ? '\n❌ fallo-631 ROSSO' : '\n✅ fallo-631 VERDE (verde + rosso)');
-await Promise.race([b.close(), new Promise(r => setTimeout(r, 5000))]); srv.close(); setTimeout(() => process.exit(esito), 200);
+import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { spawn } from 'node:child_process';
+const SOLO = process.env.CPM_SOLO || '', CLIP = ['slide-tackle', 'mx-soccer-tackle', 'mx-soccer-tackle-2', 'mx-soccer-tackle-3'];
+const film = (rosso, clip) => new Promise(ok => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'fa631-'));
+  const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: 'ignore', env: { CPM_CASO: '1', ...process.env, CPM_OUT: d, CPM_INIT: `window.__CPM_G631=[];window.__CPM_VAR23_FORZA={tackle:'${clip}',slideTackle:'${clip}'};`, CPM_GI: '150', CPM_AZ: '0', CPM_ESITO: 'success', CPM_SEC: '4', CPM_OGNI: '0', CPM_W: '384', CPM_H: '758', CPM_ARRAY: '__CPM_G631', CPM_FLAGS: rosso ? '__CPM_NO_G631' : '' } });
+  p.on('exit', () => { let A = null; try { A = JSON.parse(fs.readFileSync(d + '/array.json')); } catch (e) {} fs.rmSync(d, { recursive: true, force: true }); if (!A) return ok(null);
+    const cad = A.filter(x => x.caduta), viva = cad.filter(x => x.pg != null).pop() || null; ok({ clip: viva && viva.clip, pg: viva ? viva.pg : null, tocco: A.some(x => x.t != null), cadute: cad.length }); }); });
+let esito = 0;
+for (const nome of ['verde', 'rosso']) { if (SOLO && SOLO !== nome) continue; const rosso = nome === 'rosso', R = [];
+  for (let i = 0; i < CLIP.length; i += 2) R.push(...await Promise.all(CLIP.slice(i, i + 2).map(c => film(rosso, c))));
+  R.forEach((x, i) => console.log(`[${nome}] ${CLIP[i].padEnd(19)} ${x ? `suonata ${x.clip || 'nessuna'} · alla caduta piede-gambe ${x.pg == null ? 'nessuna scivolata ancora' : x.pg + ' u'} · tocco ${x.tocco ? 'si' : 'no'}` : 'scena non giocata'}`));
+  const male = []; if (R.some(x => !x || !x.cadute)) male.push('non giudicato: una scena senza caduta');
+  else if (!rosso) { R.forEach((x, i) => { if (!x.tocco) male.push(CLIP[i] + ': nessun tocco'); if (!(x.pg != null && x.pg <= 0.5)) male.push(`${CLIP[i]}: alla caduta ${x.pg} u`); if (x.clip !== CLIP[i]) male.push(`${CLIP[i]}: ha suonato ${x.clip}`); }); if (R.filter(x => x.pg != null && x.pg <= 0.3).length < 3) male.push('entro 0,3 u su meno di 3 clip'); }
+  else if (R.filter(x => x.pg == null || x.pg >= 2).length < 3) male.push('il rosso non si vede');
+  if (male.length) esito = 1; console.log((male.length ? '✗ ' : '✓ ') + nome + (male.length ? ': ' + male.join(' · ') : '')); }
+console.log(esito ? '❌ fallo-631 ROSSO' : '✅ fallo-631 VERDE'); process.exit(esito);
