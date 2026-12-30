@@ -23337,12 +23337,29 @@ function _idleCalmo1029(g,reg){if(typeof window!=='undefined'&&window.__CPM_NO_G
 function _gz1552(url){try{if(typeof window==='undefined'||window.__CPM_NO_G1552||typeof DecompressionStream!=='function'||typeof fetch!=='function')return null;
   const L=window.__CPM_GZ1552;if(!L||!L.length)return null;const n=u=>String(u).replace(/^\.\//,'');if(!_gz1552.s)_gz1552.s=new Set(L.map(n));
   return _gz1552.s.has(n(url))?url+'.gz':null;}catch(_e){return null;}}
-function _carica1552(url,onLoad,onProg,onErr){const ld=new THREE.GLTFLoader();const gz=_gz1552(url);if(!gz){ld.load(url,onLoad,onProg,onErr);return;}
-  fetch(gz).then(r=>{if(!r.ok||!r.body)throw new Error('gz '+r.status);const tot=+r.headers.get('content-length')||0,rd=r.body.getReader(),P=[];let n=0;
+/* [giro 3869 · PO-4096, Antonio 29/12 «deve essere veloce, stabile e di qualità il gioco»] UN FILE SENZA RISPOSTA NON FERMA LA PARTITA. Riprodotto col robot: se alla prima apertura la rete lascia a meta'
+   qualche modello (la richiesta parte e non risponde piu', ne' dati ne' errore: capita passando da una rete all'altra), la promessa resta in cache in attesa per sempre e il 3D non si apre piu',
+   fermo su «Si va in campo» all'80%. Chi perdeva il file con un errore invece lo richiedeva gia' (7.8.1). Ora chi tace per MUTO3869 secondi si abbandona e si richiede, fino a due volte. Una rete solo
+   lenta non c'entra: ogni pezzo arrivato azzera il conto, e finche' arrivano altri file si aspetta fino a 25 s. Il conto va a battiti e non a orologio: un telefono fermo o l'app in secondo piano
+   non lo fanno scattare. Rosso window.__CPM_NO_G3869, guardiano rete-muta-3869, testimone __CPM_W3869. */
+const MUTO3869=6,_RETE3869={k:0};
+function _g3869(){try{return typeof window!=='undefined'&&!window.__CPM_NO_G3869&&typeof fetch==='function'&&typeof AbortController==='function'&&/^https?:$/.test(location.protocol);}catch(_e){return false;}}
+function _byte3869(url,onProg){let prova=0;const una=()=>new Promise((ok,ko)=>{const c=new AbortController();let mio=0,visto=0,zitto=0,k=_RETE3869.k,tutti=0;
+    const iv=setInterval(()=>{if(document.hidden)return;if(mio!==visto){visto=mio;zitto=0;}else zitto++;if(k!==_RETE3869.k){k=_RETE3869.k;tutti=0;}else tutti++;
+      if(zitto>=MUTO3869&&(tutti>=3||zitto>=25)){clearInterval(iv);const e=new Error('nessuna risposta: '+url);e.muto=true;ko(e);try{c.abort();}catch(_e){}}},1000);
+    const passo=()=>{mio++;_RETE3869.k++;};
+    fetch(url,prova?{signal:c.signal,cache:'no-store'}:{signal:c.signal}).then(r=>{passo();if(!r.ok)throw new Error('rete '+r.status+' '+url);if(!r.body)return r.blob();const tot=+r.headers.get('content-length')||0,rd=r.body.getReader(),P=[];let n=0;
+      const giro=()=>rd.read().then(({done,value})=>{if(done)return new Blob(P);passo();P.push(value);n+=value.length;try{if(onProg)onProg({loaded:n,total:Math.max(tot,n)});}catch(_e){}return giro();});return giro();})
+    .then(b=>{clearInterval(iv);ok(b);},e=>{clearInterval(iv);ko(e);});});
+  const giro=()=>una().catch(e=>{if(!e||!e.muto||prova>=2)throw e;prova++;try{const W=window.__CPM_W3869||(window.__CPM_W3869={riprese:0,file:[]});W.riprese++;if(W.file.length<20)W.file.push(String(url).split('/').pop());}catch(_e){}return giro();});return giro();}
+function _carica1552(url,onLoad,onProg,onErr){const ld=new THREE.GLTFLoader();const gz=_gz1552(url),g38=_g3869();
+  const intero=()=>{if(!g38){ld.load(url,onLoad,onProg,onErr);return;}_byte3869(url,onProg).then(b=>b.arrayBuffer()).then(ab=>{try{ld.parse(ab,THREE.LoaderUtils.extractUrlBase(url),onLoad,onErr);}catch(e){onErr(e);}},onErr);};
+  if(!gz){intero();return;}
+  (g38?_byte3869(gz,onProg):fetch(gz).then(r=>{if(!r.ok||!r.body)throw new Error('gz '+r.status);const tot=+r.headers.get('content-length')||0,rd=r.body.getReader(),P=[];let n=0;
     const giro=()=>rd.read().then(({done,value})=>{if(done)return;P.push(value);n+=value.length;try{if(onProg)onProg({loaded:n,total:Math.max(tot,n)});}catch(_e){}return giro();});
-    return giro().then(()=>new Blob(P));})
+    return giro().then(()=>new Blob(P));}))
   .then(b=>b.slice(0,2).arrayBuffer().then(h=>{const u=new Uint8Array(h);return (u[0]===0x1f&&u[1]===0x8b)?new Response(b.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer():b.arrayBuffer();}))
-  .then(ab=>ab,()=>null).then(ab=>{if(!ab){ld.load(url,onLoad,onProg,onErr);return;}
+  .then(ab=>ab,()=>null).then(ab=>{if(!ab){intero();return;}
     try{(window.__CPM_GZ1552N=window.__CPM_GZ1552N||{})[url]=ab.byteLength;}catch(_e){}
     try{ld.parse(ab,THREE.LoaderUtils.extractUrlBase(url),onLoad,onErr);}catch(e){onErr(e);}});}
 /* [giro 1611 · PO-1838, Antonio 23/12 «al movimento del braccio... in molte scene sembrano contorcersi»] LA CORSA NON SI FERMA A OGNI PASSO.
@@ -77270,7 +77287,10 @@ function _n470(x,y,z){const ix=Math.floor(x),iy=Math.floor(y),iz=Math.floor(z);l
     if(!(k[s*3]===ix&&k[s*3+1]===iy&&k[s*3+2]===iz)){const o=s*8;v[o]=_h470(ix,iy,iz);v[o+1]=_h470(ix+1,iy,iz);v[o+2]=_h470(ix,iy+1,iz);v[o+3]=_h470(ix+1,iy+1,iz);v[o+4]=_h470(ix,iy,iz+1);v[o+5]=_h470(ix+1,iy,iz+1);v[o+6]=_h470(ix,iy+1,iz+1);v[o+7]=_h470(ix+1,iy+1,iz+1);k[s*3]=ix;k[s*3+1]=iy;k[s*3+2]=iz;}
     const o=s*8;a=v[o];b=v[o+1];c=v[o+2];d=v[o+3];e=v[o+4];f=v[o+5];g=v[o+6];h=v[o+7];}
   return (a+(b-a)*fx)*(1-fy)*(1-fz)+(c+(d-c)*fx)*fy*(1-fz)+(e+(f-e)*fx)*(1-fy)*fz+(g+(h-g)*fx)*fy*fz;}
-function _img470(url,lato){return new Promise((ok,ko)=>{const im=new Image();im.onload=()=>{try{const cv=document.createElement('canvas');cv.width=cv.height=lato;const g=cv.getContext('2d');g.drawImage(im,0,0,lato,lato);ok(g.getImageData(0,0,lato,lato));}catch(e){ko(e);}};im.onerror=()=>ko(new Error('immagine '+url));im.src=url;});}
+/* [giro 3869] anche i dati e la pelle dei volti si richiedono se la rete tace */
+function _c3869(){return typeof _byte3869==='function'&&_g3869();}
+function _json3869(u){return _c3869()?_byte3869(u).then(b=>b.text()).then(t=>JSON.parse(t)):fetch(u).then(r=>r.json());}
+function _img470(url,lato){return new Promise((ok,ko)=>{const im=new Image();let ob='';im.onload=()=>{if(ob)setTimeout(()=>URL.revokeObjectURL(ob),0);try{const cv=document.createElement('canvas');cv.width=cv.height=lato;const g=cv.getContext('2d');g.drawImage(im,0,0,lato,lato);ok(g.getImageData(0,0,lato,lato));}catch(e){ko(e);}};im.onerror=()=>ko(new Error('immagine '+url));if(_c3869())_byte3869(url).then(b=>{im.src=ob=URL.createObjectURL(b);},ko);else im.src=url;});}
 function _glb470(url){return new Promise((ok,ko)=>{try{(_g3450()?_carica1552:(u,f,q,e)=>new THREE.GLTFLoader().load(u,f,q,e))/* [giro 3450] la copia compressa, la stessa che prepara la Home */(url,g=>{try{(window.__CPM_FATTI233=window.__CPM_FATTI233||{})[url]=1;}catch(_e508){}/* [giro 508] registro dei GLB arrivati (giro 233): le teste lo saltavano e peso-403 le dava «chieste e mai caricate» */let m=null;g.scene.traverse(o=>{if(o.isMesh&&!m)m=o;});if(m&&_v488()&&m.geometry.attributes.uv2){/* [giro 488] seconda impaginazione: volto a 0,73 mm per texel invece di 1,00 (tools/teste-470.py, impagina488) */m.geometry.setAttribute('uvPrima',m.geometry.attributes.uv);m.geometry.setAttribute('uv',m.geometry.attributes.uv2);m.geometry.deleteAttribute('uv2');}m?ok(m.geometry):ko(new Error('maglia '+url));},undefined,ko);}catch(e){ko(e);}});}
 function _base470(){return (typeof window!=='undefined'&&window.__CPM_BASE470)||'./';}
 /* vertici doppi (bordo delle isole UV) → rappresentante: serve a ricalcolare normali SENZA cucitura dopo lo spostamento della chioma */
@@ -77327,7 +77347,7 @@ function* _tondo3446g(geo,lod){if(!_g2186()||!geo.index||!geo.attributes.color)r
 function* _testa3446g(geo,W){const S=TESTE470;S.atl=yield* _atlante3446g(geo);yield;if(_g2186()){_neutro474(geo);yield;const c=_cuoio2186(geo);S.file2186=geo;S.cuoio2186=c;yield;}const g0=yield* _tondo3446g(geo,'lod0');S.geo.lod0=g0;yield;
   if(S.atl.uv1){const N=S.S,d=S.pelle,o=new Uint8ClampedArray(N*N*4),A=S.atl;for(let a=0;a<A.lista.length;a++){if(a%4096===4095)yield;const i=A.lista[a],fx=Math.min(W-1.001,Math.max(0,A.uv1[i*2]*W-0.5)),fy=Math.min(W-1.001,Math.max(0,A.uv1[i*2+1]*W-0.5)),x=fx|0,y=fy|0,u=fx-x,v=fy-y,j=(y*W+x)*4;for(let k=0;k<4;k++)o[i*4+k]=(d[j+k]*(1-u)+d[j+4+k]*u)*(1-v)+(d[j+W*4+k]*(1-u)+d[j+W*4+4+k]*u)*v;}S.pelle=o;A.uv1=null;}}
 function _prep470(poi){const S=TESTE470;if(S.stato===2){poi();return;}S.attese.push(poi);if(S.stato===1)return;S.stato=1;const b=_base470();
-  Promise.all([fetch(b+'assets/teste470/figurine.json').then(r=>r.json()),_img470(b+'assets/teste470/pelle.webp',_v488()?1024:S.S),_glb470(b+'assets/teste470/testa-lod0.glb'),_v488()?fetch(b+'assets/teste470/volti-488.json').then(r=>r.json()).catch(()=>null):Promise.resolve(null),_v491()?fetch(b+'assets/teste470/visi-491.json').then(r=>r.json()).catch(()=>null):Promise.resolve(null),_v493()?fetch(b+'assets/teste470/visi-493.json').then(r=>r.json()).catch(()=>null):Promise.resolve(null)])
+  Promise.all([_json3869(b+'assets/teste470/figurine.json'),_img470(b+'assets/teste470/pelle.webp',_v488()?1024:S.S),_glb470(b+'assets/teste470/testa-lod0.glb'),_v488()?_json3869(b+'assets/teste470/volti-488.json').catch(()=>null):Promise.resolve(null),_v491()?_json3869(b+'assets/teste470/visi-491.json').catch(()=>null):Promise.resolve(null),_v493()?_json3869(b+'assets/teste470/visi-493.json').catch(()=>null):Promise.resolve(null)])
     .then(([j,pelle,geo,volti,visi,visi493])=>{if(visi493&&visi493.t){S.visi493=visi493.t;S.visi493m=visi493.mediana;}S.dati=j;S.volti=(volti&&volti.t)||null;S.visi=(visi&&visi.t)||null;S.pelle=pelle.data;const pronta=()=>{S.stato=2;S.attese.splice(0).forEach(f=>{try{f();}catch(_e){}});};if(_g3446())return _aFette3446(_testa3446g(geo,pelle.width)).then(pronta);S.atl=_atlante470(geo);if(_g2186()){S.file2186=geo;S.cuoio2186=_cuoio2186(geo);}S.geo.lod0=_tondo2186(geo,'lod0');
       if(S.atl.uv1){/* pelle.webp e' disegnata nella PRIMA impaginazione: si riporta nella seconda, texel per texel (bilineare sul 1024²) */const N=S.S,W=pelle.width,d=pelle.data,o=new Uint8ClampedArray(N*N*4),A=S.atl;for(let a=0;a<A.lista.length;a++){const i=A.lista[a],fx=Math.min(W-1.001,Math.max(0,A.uv1[i*2]*W-0.5)),fy=Math.min(W-1.001,Math.max(0,A.uv1[i*2+1]*W-0.5)),x=fx|0,y=fy|0,u=fx-x,v=fy-y,j=(y*W+x)*4;for(let k=0;k<4;k++)o[i*4+k]=(d[j+k]*(1-u)+d[j+4+k]*u)*(1-v)+(d[j+W*4+k]*(1-u)+d[j+W*4+4+k]*u)*v;}S.pelle=o;A.uv1=null;}pronta();})
     .then(()=>{S.t3227=0;},e=>{try{window.__CPM_ERR470=String(e&&e.stack||e);}catch(_e){}if(_g3227()&&(S.t3227=(S.t3227|0)+1)<=4){setTimeout(()=>{S.stato=0;_prep470(()=>{});},500*Math.pow(2,S.t3227));return;}/* [giro 3227] chi aspetta resta in lista: prima un file perso toglieva il volto a tutta la scena */S.t3227=0;S.stato=0;S.attese.length=0;});}
