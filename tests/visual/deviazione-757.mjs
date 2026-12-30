@@ -18,7 +18,9 @@ import { scene598 } from './misura-598.mjs';
 const SOLO = process.env.CPM_SOLO || '';
 const SCENE = (process.env.CPM_SCENE || '2,22,62,72,145').split(',').map(Number);
 const f = (x, n = 2) => x == null ? '—' : (+x).toFixed(n);
-const fuori = d => d.pd757 != null && d.tP != null && d.pd757 > 1.2 + 13.5 * d.tP;
+/* [giro 3943] la portata vera del piede (la stessa della regola del gioco): 0,08 s vanno nella partenza */
+const port757 = t => 0.9 + Math.min(13.5 * t, 15 * Math.max(0, t - 0.08));
+const fuori = d => d.pd757 != null && d.tP != null && d.pd757 > port757(d.tP) + 0.01;
 const srv = await startServer(); const port = srv.address().port; const b = await launchBrowser(); let esito = 0; const righe = [];
 for (const nome of ['verde', 'rosso']) { if (SOLO && SOLO !== nome) continue; const rosso = nome === 'rosso'; const motivi = [];
   const gioca = () => scene598(b, port, { flags: '__CPM_DEV642_LARGO' + (rosso ? ',__CPM_NO_G757' : ''), scene: SCENE, esiti: ['success', 'fail'], nome: 'Dev628verde', tempoScena: true });
@@ -28,7 +30,7 @@ for (const nome of ['verde', 'rosso']) { if (SOLO && SOLO !== nome) continue; co
   if ((!rosso && !scarti(R).length) || (rosso && !presi(R).length)) { console.log(`\n[${nome}] ripetizione dichiarata: ${rosso ? 'nessun difensore fuori portata scelto' : 'nessuno scarto'}, seconda pagina con le stesse scene`); R = unisci(R, await gioca()); }
   const T = R.dev628.filter(d => !d.no && d.fd != null);
   console.log(`\n[${nome}] scene: ${R.giri.join(' ')} · corpi accesi ${R.glb} · errori ${R.errori.length} · fps ${R.fps ?? '—'}`);
-  for (const d of R.dev628) console.log(`[${nome}]   ${String(d.k).padEnd(7)} ${String(d.kind).padEnd(7)} ${d.no ? 'nessuna deviazione: ' + d.no + (d.pd757 != null ? ` (piede a ${d.pd757} u, portata ${f(1.2 + 13.5 * d.tP)} u)` : '') : `piede al punto all'armo ${f(d.pd757)} u (portata ${f(1.2 + 13.5 * d.tP)}) · al tocco ${f(d.dd)} u · piede-pallone ${f(d.fd)} u`}`);
+  for (const d of R.dev628) console.log(`[${nome}]   ${String(d.k).padEnd(7)} ${String(d.kind).padEnd(7)} ${d.no ? 'nessuna deviazione: ' + d.no + (d.pd757 != null ? ` (piede a ${d.pd757} u, portata ${f(port757(d.tP))} u)` : '') : `piede al punto all'armo ${f(d.pd757)} u (portata ${f(port757(d.tP))}) · al tocco ${f(d.dd)} u · piede-pallone ${f(d.fd)} u`}`);
   if (!R.glb) motivi.push('corpi GLB non accesi: non giudicato');
   if (R.errori.length) motivi.push('errori di pagina: ' + R.errori[0]);
   if (R.err) motivi.push('testimone: ' + R.err);
