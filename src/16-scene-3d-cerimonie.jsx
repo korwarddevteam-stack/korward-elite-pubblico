@@ -763,7 +763,7 @@ function _aPassi3236(host,g,S,via){let att=null;const segna=document.createEleme
 /* [giro 3739 · PO-3966, Antonio 29/12 «ora spingi sul gioco!»] IL MONTAGGIO DI UNA SCENA PUO' ESSERE UN GENERATORE. Preparata dietro un'altra schermata si costruisce a pezzi e la schermata davanti risponde; aperta subito
    si costruisce d'un fiato, come prima. Il gala di fine stagione era un colpo solo da 1,5-1,9 s (CPU x4) con la Home davanti. Chi chiude la scena a meta' la finisce e la smonta intera: niente contesti grafici persi.
    Rosso window.__CPM_NO_G3739. */
-function _monta3739(g,host,togli){let val=null,finita=false,chiusa=false;const G={next(){const r=g.next();if(r.done){finita=true;val=r.value;}return r;}};
+function _monta3739(g,host,togli){let val=null,finita=false,chiusa=false;let q36=null;const G={next(){const t0=performance.now(),r=g.next();if(r.done){finita=true;val=r.value;}try{const W=typeof window!=='undefined'&&window.__CPM_M3836;if(W){if(!q36){const S=window.__CPM_S2576;W.push(q36={tipo:S&&S.t0>=t0?S.tipo:'',ms:[]});}q36.ms.push(performance.now()-t0);}}catch(_e){}/* solo collaudo: quanto dura ogni pezzo del montaggio */return r;}};
   if((typeof window!=='undefined'&&window.__CPM_NO_G3739)||!_g1521()||!_attesa3441(host)){_drena720(G);return {att:false,fine:val};}
   _pezzi1521(G,()=>!chiusa,'monta-scena').then(()=>setTimeout(togli,0));
   return {att:true,fine:()=>{chiusa=true;if(!finita)try{_drena720(G);}catch(_e){}if(typeof val==='function')val();}};}
@@ -4760,7 +4760,8 @@ const FILI2111={S:[0.85,0.25],D:[0.85,0.35],W:[0.8,1],L:[0.85,0.25],F:[0.8,0.8],
    dei capelli vale 0, e il filtro la sfuma sui bordi: li' i capelli prendevano la luce della pelle. Il bordo allargato c'era solo per lisci e rasati (giri 2111 e 2309): ora per tutti. Rosso __CPM_NO_G2741. */
 function _g2741(){return !(typeof window!=='undefined'&&window.__CPM_NO_G2741);}
 function _orlo2111(cov){const S=TESTE470,A=S.atl,N=S.S;if(!A||!A.cop)return cov;let Q=A.orlo2111;if(!Q){const f=A.cop.slice(),V=[-1,1,-N,N,-N-1,-N+1,N-1,N+1],q=[];
-    for(let g=0;g<4;g++){const nu=[];for(let y=1;y<N-1;y++)for(let x=1;x<N-1;x++){const i=y*N+x;if(f[i])continue;for(let v=0;v<8;v++)if(f[i+V[v]]){nu.push(i,i+V[v]);break;}}for(let k=0;k<nu.length;k+=2)f[nu[k]]=1;for(const k of nu)q.push(k);}Q=A.orlo2111=Int32Array.from(q);}
+    if(_g3827()){let nuovi=[];for(let i=0;i<f.length;i++)if(f[i])nuovi.push(i);for(let g=0;g<4;g++){const B=_bordo3827(nuovi,f,N,1);for(const i of B)for(let v=0;v<8;v++)if(f[i+V[v]]){q.push(i,i+V[v]);break;}for(const i of B)f[i]=1;nuovi=B;}}
+    else for(let g=0;g<4;g++){const nu=[];for(let y=1;y<N-1;y++)for(let x=1;x<N-1;x++){const i=y*N+x;if(f[i])continue;for(let v=0;v<8;v++)if(f[i+V[v]]){nu.push(i,i+V[v]);break;}}for(let k=0;k<nu.length;k+=2)f[nu[k]]=1;for(const k of nu)q.push(k);}Q=A.orlo2111=Int32Array.from(q);}
   const o=cov.slice();for(let k=0;k<Q.length;k+=2)o[Q[k]]=o[Q[k+1]];return o;}
 const _GLSL2111='float h2111(vec2 p){p=fract(p*vec2(0.1031,0.1137));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.y*17.13);}\n'+
   'float n2111(float a,float N,float e){float x=fract(a)*N,i=floor(x),f=x-i,j=floor(e),g=e-j;f=f*f*(3.0-2.0*f);g=g*g*(3.0-2.0*g);float k=i+1.0<N?i+1.0:0.0;return mix(mix(h2111(vec2(i,j)),h2111(vec2(k,j)),f),mix(h2111(vec2(i,j+1.0)),h2111(vec2(k,j+1.0)),f),g);}\n'+
@@ -4879,8 +4880,24 @@ function _ciocca2090(g,ox,oy,h,tipo,verso,a0){const giri=tipo<2?0.62+0.22*h(1):(
   for(let i=0;i<44;i+=2)seg(0,i,lar((i+1)/44)*0.86,164);
   const nf=8;for(let f=0;f<nf;f++){const u=(f+0.5)/nf-0.5,luce=184+30*Math.cos(u*3.1416)+(_g2740()?110:30)*(h(10+f)-0.5);for(let i=0;i<44;i+=2){const t=i/44,l=Math.max(_g2740()?105:150,Math.min(255,luce*(0.90+0.16*Math.sin(t*3.1416)+0.08*(h(20+f*5+(i>>2))-0.5))))|0;seg(u,i,Math.max(0.8,lar(t)/nf*0.88),l);}}}
 /* i punti vuoti prendono la tinta dei pieni piu' vicini (allargamento a giri), poi la media: nessun nero sotto il filtro */
+/* [giro 3827 · PO-4054, Antonio 29/12 «ora spingi sul gioco!»] IL PRIMO VOLTO NON PAGA PER TUTTI. Vestire un volto gia' cotto fermava la Home 0,36-0,56 s (sito, CPU x4) ogni volta che gli toccava un lavoro
+   che si fa una volta sola per tutti: gli atlanti delle ciocche e dei ricci, l'orlo della trama, collo e colletto della testa comune. (1) atlanti e orlo guardano solo il bordo che cresce, non tutta l'immagine a
+   ogni giro; (2) ciascuno di quei lavori e' un compito suo (_prima3827), il volto si indossa dopo. Stesse trame e stesse forme. Rosso __CPM_NO_G3827, guardiano volti-3827 */
+const _FATTI3827=typeof WeakSet!=='undefined'?new WeakSet():null,_COLL3827=new WeakMap();function _g3827(){return !(typeof window!=='undefined'&&window.__CPM_NO_G3827);}
+/* i pixel vuoti accanto a quelli appena riempiti, in ordine */
+function _bordo3827(nuovi,ok,N,b){const S=new Set();for(const i of nuovi){const x=i%N,y=(i-x)/N;for(let q=-1;q<=1;q++)for(let p=-1;p<=1;p++){const X=x+p,Y=y+q;if(X<b||Y<b||X>=N-b||Y>=N-b)continue;const j=Y*N+X;if(!ok[j])S.add(j);}}return Int32Array.from(S).sort();}
+/* il prossimo lavoro da fare una volta sola che questo volto pagherebbe indossandosi, o null */
+function _prima3827(av,U,R){const S=TESTE470,F=_FATTI3827,M=R&&R.mod;if(!F||!M||!R.tex)return null;if(S.atl&&S.atl.cop&&!S.atl.orlo2111)return ()=>_orlo2111(S.atl.cop);let f=null,te=[];
+  av.traverse(m=>{if(!m.isMesh||!m.material)return;for(const b of Array.isArray(m.material)?m.material:[m.material])if(b&&((b.userData&&b.userData.base225)||(/^KorwardNativeHair_/.test(b.name)?'Material.002':b.name))==='Material.002'){te.push(m);break;}});
+  for(const m of te){const lod=_lod470(m.userData.geo0_470||m.geometry),g=lod&&S.geo[lod];if(!g||!g.isBufferGeometry)continue;
+    if(!F.has(g)&&typeof _COL1740!=='undefined'&&_COL1740.sc&&!g.userData.sotto1740){F.add(g);return ()=>_collo3070(g);}
+    if(typeof _colletto1817==='function'&&!g.userData.colletto1817&&(_COLL3827.get(g)|0)<2&&(g.userData.sotto1740||F.has(g))){_COLL3827.set(g,(_COLL3827.get(g)|0)+1);return ()=>_colletto1817(av,g,m);}/* due tentativi per testa comune, non uno per corpo: chi non ha ancora la maglia non riesce, e ventidue corpi passavano tutti dalla coda */
+    if(lod!=='lod2'&&!S.atl2764&&_g2764()&&_v488x()&&(TAGLI2764[M.cls]||M.cls==='L'||M.cls==='K'))f=f||_atl2764;
+    if(!S.atl478&&_v478()&&M.V&&M.V[3]>=0.9)f=f||_atl478;}
+  return f;}
 function _pieno2090(cv,N){const d=cv.getContext('2d').getImageData(0,0,N,N).data,o=new Uint8Array(d),n=N*N;let ok=new Uint8Array(n),sm=0,k=0;for(let i=0;i<n;i++)if(d[i*4+3]>200){ok[i]=1;sm+=d[i*4];k++;}const md=k?Math.round(sm/k):180;
-  for(let giro=0;giro<10;giro++){const nu=ok.slice();for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x;if(ok[i])continue;let a=0,c=0;for(let q=-1;q<=1;q++)for(let p=-1;p<=1;p++){const X=x+p,Y=y+q;if(X<0||Y<0||X>=N||Y>=N)continue;const j=Y*N+X;if(ok[j]){a+=o[j*4];c++;}}if(c){const v=Math.round(a/c);o[i*4]=o[i*4+1]=o[i*4+2]=v;nu[i]=1;}}ok=nu;}
+  if(_g3827()){let nuovi=[];for(let i=0;i<n;i++)if(ok[i])nuovi.push(i);for(let giro=0;giro<10;giro++){const B=_bordo3827(nuovi,ok,N,0);for(const i of B){const x=i%N,y=(i-x)/N;let a=0,c=0;for(let q=-1;q<=1;q++)for(let p=-1;p<=1;p++){const X=x+p,Y=y+q;if(X<0||Y<0||X>=N||Y>=N)continue;const j=Y*N+X;if(ok[j]){a+=o[j*4];c++;}}const v=Math.round(a/c);o[i*4]=o[i*4+1]=o[i*4+2]=v;}for(const i of B)ok[i]=1;nuovi=B;}}
+  else for(let giro=0;giro<10;giro++){const nu=ok.slice();for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x;if(ok[i])continue;let a=0,c=0;for(let q=-1;q<=1;q++)for(let p=-1;p<=1;p++){const X=x+p,Y=y+q;if(X<0||Y<0||X>=N||Y>=N)continue;const j=Y*N+X;if(ok[j]){a+=o[j*4];c++;}}if(c){const v=Math.round(a/c);o[i*4]=o[i*4+1]=o[i*4+2]=v;nu[i]=1;}}ok=nu;}
   for(let i=0;i<n;i++)if(!ok[i])o[i*4]=o[i*4+1]=o[i*4+2]=md;return o;}
 function _atl478(){const S=TESTE470;if(S.atl478)return S.atl478;const v2090=_v2090(),T=THREE,N=256,C=64,cv=document.createElement('canvas');cv.width=cv.height=N;const g=cv.getContext('2d');g.clearRect(0,0,N,N);g.lineCap='round';g.lineJoin='round';
   /* 16 disegni: ricciolo chiuso (spirale), ricciolo aperto (arco a C), onda a S. Ogni ciocca = un corpo in ombra + 3-5 fili chiari che
@@ -5231,7 +5248,7 @@ function _testim502(){try{if(typeof window==='undefined')return;const D=_DB502;w
 /* [giro 502] IL CORPO NON ASPETTA LA FILA. Misurato col telefono simulato (CPU x4): all'ingresso in campo le 7 teste gia' cotte non si
    vedevano (0/66) perche' i 66 lavori dei corpi stavano in fila DIETRO alle 14 pre-cotture ancora da fare (~5 s l'una). Ora: testa gia' cotta
    → il corpo la indossa in un compito suo, senza fila; testa in pre-cottura → il corpo aspetta QUELLA e la indossa appena e' pronta; altrimenti la fila. */
-function _indossa502(av,U,R,tc){if(av.userData.testa470!==U)return;try{U.rit=R;if(!R.mod)R.mod=_modello470(R);U.mod=R.mod;_lru496(U.n,R);U.tex=R.tex;const tv=_ora502();_veste470(av);U.pronta=true;try{const W=window.__CPM_T502;if(W)W.push([Math.round(tc),-1,Math.round(tv-tc),Math.round(_ora502()-tv),U.n,R.disco502?1:0]);}catch(_e){}}catch(e){try{window.__CPM_ERR470=String(e&&e.stack||e);}catch(_e){}}}
+function _indossa502(av,U,R,tc,poi){if(av.userData.testa470!==U||poi&&(U.pronta||!R.tex))return;try{if(!R.mod)R.mod=_modello470(R);if(_g3827()&&!(typeof window!=='undefined'&&window.__CPM_IN_PARTITA923)){/* in partita un volto pronto si mette subito: rimandarlo lasciava 6-16 volti su 73 al loro posto al fischio (teste-502 P e D) */let L=null;try{L=_prima3827(av,U,R);}catch(_e){}if(L){_dopo496(()=>{try{L();}catch(_e){}_dopo496(()=>_indossa502(av,U,R,tc,1));});return;}}U.rit=R;U.mod=R.mod;_lru496(U.n,R);U.tex=R.tex;const tv=_ora502();_veste470(av);U.pronta=true;try{const W=window.__CPM_T502;if(W)W.push([Math.round(tc),-1,Math.round(tv-tc),Math.round(_ora502()-tv),U.n,R.disco502?1:0]);}catch(_e){}}catch(e){try{window.__CPM_ERR470=String(e&&e.stack||e);}catch(_e){}}}
 function _subito502(wav,U,n,tc,coda){try{if(!_v502())return false;const S=TESTE470,k=n+'',pronta=R=>S.stato===2&&R&&R.ok&&R.tex;
   const lavoro=fatto=>{const av=wav.deref();if(!av){_salto1222();fatto();return;}const R=S.rit[k];if(pronta(R)){_indossa502(av,U,R,tc);fatto();}else{fatto();if(av.userData.testa470===U)coda();}};
   /* vestire una testa gia' cotta non passa dalla fila (che resta occupata per tutta una lettura+cottura: ~5 s col telefono simulato): un compito suo */
@@ -17574,7 +17591,15 @@ function _scuola1770(o){const {T,scene,S,ag,M,tela,pallaTex}=o,W=window.__CPM_SC
   [[-0.1,3.87,0.17,0.14],[1.07,1.92,0.17,0.14],[-0.64,2.52,0.42,0.36],[3.4,-8.35,1.5,0.5]].forEach(a=>O.push(a));for(let i=0;i<5;i++)O.push([2.32+(i%2)*0.25,-1.38-i*0.85,0.2,0.16]);
   scene.add(_ombre1770(T,tela,O,0.0085,0.42));W.ombre=O.length;}
 /* pezzi fermi a tinta unita fusi in una maglia sola: L=[geometria, colore, x,y,z, rx,ry,rz, scala|[sx,sy,sz]] */
-function _unisci1772(T,L,mat){const P=[],N=[],C=[],c=new T.Color(),m=new T.Matrix4(),q=new T.Quaternion();
+/* [giro 3829 · PO-4056] L'ARREDO UNITO IN UN PEZZO SOLO COSTA MENO. Ogni mobile era prima sciolto in triangoli (tre punti nuovi per triangolo), poi spostato punto per punto e ricopiato in tre elenchi che crescevano
+   a ogni numero. Ora si spostano i punti veri, una volta l'uno, e si copiano in tabelle gia' della misura giusta. Stessi conti: forma identica cifra per cifra. Rosso window.__CPM_NO_G3829. Testimone __CPM_U3829 (solo collaudo). */
+function _g3829(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G3829);}catch(_e){return true;}}
+function _unisci1772(T,L,mat){const P=[],N=[],C=[],c=new T.Color(),m=new T.Matrix4(),q=new T.Quaternion();try{const W=typeof window!=='undefined'&&window.__CPM_U3829;if(W)W.push(L);}catch(_e){}
+  if(_g3829()&&L.length&&L.every(a=>{const A=a[0]&&a[0].attributes;return A&&A.position&&A.normal&&A.position.array instanceof Float32Array&&A.normal.array instanceof Float32Array&&A.position.itemSize===3&&A.normal.itemSize===3&&!A.position.isInterleavedBufferAttribute&&!A.normal.isInterleavedBufferAttribute;})){
+    let tot=0;for(const a of L)tot+=a[0].index?a[0].index.count:a[0].attributes.position.count;const p3=new Float32Array(3*tot),n3=new Float32Array(3*tot),c3=new Float32Array(3*tot);let o=0;
+    for(const [g0,col,x,y,z,rx,ry,rz,k] of L){const S=Array.isArray(k)?new T.Vector3(k[0],k[1],k[2]):new T.Vector3(k||1,k||1,k||1),p=g0.attributes.position.clone(),n=g0.attributes.normal.clone();q.setFromEuler(new T.Euler(rx||0,ry||0,rz||0));m.compose(new T.Vector3(x,y,z),q,S);p.applyMatrix4(m);n.applyNormalMatrix(new T.Matrix3().getNormalMatrix(m));c.set(col);
+      const A=p.array,B=n.array,I=g0.index?g0.index.array:null,cnt=I?g0.index.count:p.count,r=c.r,g=c.g,b=c.b;for(let i=0;i<cnt;i++,o+=3){const v=3*(I?I[i]:i);p3[o]=A[v];p3[o+1]=A[v+1];p3[o+2]=A[v+2];n3[o]=B[v];n3[o+1]=B[v+1];n3[o+2]=B[v+2];c3[o]=r;c3[o+1]=g;c3[o+2]=b;}}
+    new Set(L.map(a=>a[0])).forEach(g=>g.dispose());const G=new T.BufferGeometry();G.setAttribute('position',new T.BufferAttribute(p3,3));G.setAttribute('normal',new T.BufferAttribute(n3,3));G.setAttribute('color',new T.BufferAttribute(c3,3));return new T.Mesh(G,mat||new T.MeshLambertMaterial({vertexColors:true}));}
   for(const [g0,col,x,y,z,rx,ry,rz,k] of L){const g=g0.index?g0.toNonIndexed():g0.clone(),S=Array.isArray(k)?new T.Vector3(k[0],k[1],k[2]):new T.Vector3(k||1,k||1,k||1);q.setFromEuler(new T.Euler(rx||0,ry||0,rz||0));g.applyMatrix4(m.compose(new T.Vector3(x,y,z),q,S));c.set(col);
     const p=g.attributes.position,n=g.attributes.normal;for(let i=0;i<p.count;i++){P.push(p.getX(i),p.getY(i),p.getZ(i));N.push(n.getX(i),n.getY(i),n.getZ(i));C.push(c.r,c.g,c.b);}g.dispose();}
   new Set(L.map(a=>a[0])).forEach(g=>g.dispose());const G=new T.BufferGeometry();G.setAttribute('position',new T.Float32BufferAttribute(P,3));G.setAttribute('normal',new T.Float32BufferAttribute(N,3));G.setAttribute('color',new T.Float32BufferAttribute(C,3));return new T.Mesh(G,mat||new T.MeshLambertMaterial({vertexColors:true}));}
@@ -20741,15 +20766,18 @@ function _grembo2870(av,B){try{if(typeof window!=='undefined'&&window.__CPM_NO_G
   const taglia=q=>{if(q!==mt)return q;const c=q.clone(),p0=q.onBeforeCompile,k0=q.customProgramCacheKey();c.name=q.name;c.onBeforeCompile=h=>{p0(h);h.fragmentShader=h.fragmentShader.replace('#include <clipping_planes_fragment>','if(vY573<'+G.su.toFixed(3)+')discard;\n#include <clipping_planes_fragment>');if(g3362)h.fragmentShader=h.fragmentShader.replace('normal=normalize(mix(normal,n50,k50));','k50*=smoothstep(0.35,0.85,dot(normal,n50));normal=normalize(mix(normal,n50,k50));');};c.customProgramCacheKey=()=>k0+'s2870'+(g3362?'s3362':'');return c;};
   av.traverse(o=>{if(!o.isMesh)return;if(Array.isArray(o.material)){if(o.material.includes(mt))o.material=o.material.map(taglia);}else if(o.material===mt)o.material=taglia(mt);});if(!(typeof window!=='undefined'&&window.__CPM_NO_G2902))av.traverse(o=>{if(o.isMesh)(Array.isArray(o.material)?o.material:[o.material]).forEach(q=>{if(q&&q.userData&&q.userData.sed2902)q.userData.sed2902.value=1;});});av.userData.grembo2870=m;return m;}catch(_e){return null;}}
 const GREMBO2870={x:0.95,y:0.100,z:0.12,a:0.028,s:-0.004,su:0.815};
+function _g3836(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G3836);}catch(_e){return true;}}
 function StaffStage2576({tipo="prep",liv=1,club=null,avatarId=0,nome="",heroNum=0,val=null,fuoco=null,variante=0}){
   const ref=React.useRef(null);
-  _useScena3474(ref,()=>{
+  _useScena3474(ref,function*(){/* [giro 3836 · PO-4063, Antonio 29/12 «ora spingi sul gioco!»] LA SALA SI MONTA A PEZZI. Dietro la Home la riunione tecnica era un colpo solo da 0,43-0,56 s (sito, CPU x4), 5 s dopo
+       «Continua». Ora cede dopo il contesto grafico, fra un gruppo di arredi e l'altro e dopo l'unione; aperta subito si monta d'un fiato come prima (giro 3739). Stessi oggetti, stesso ordine. Rosso window.__CPM_NO_G3836. */
+    const g3836=_g3836();
     const host=ref.current;if(!host||typeof THREE==='undefined')return;
     const T=THREE,V=(x,y,z)=>new T.Vector3(x||0,y||0,z||0);let alive=true,raf=0;const L=Math.max(1,Math.min(3,liv|0));const X=val||val2576(null),P=!AMB2576[tipo];/* P = la sala della valutazione; le altre scene hanno il loro ambiente in AMB2576 */
     const stato={tipo,liv:L,pronta:false,corpi:0,t0:performance.now(),fotogrammi:0,val:X};try{window.__CPM_S2576=stato;}catch(_e){}
     let renderer;try{renderer=new T.WebGLRenderer({antialias:true,alpha:false});}catch(_e){return;}
     const W=()=>host.clientWidth||360,H=()=>host.clientHeight||640;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.6));renderer.setSize(W(),H());host.appendChild(renderer.domElement);renderer.domElement.style.cssText="position:absolute;inset:0;width:100%;height:100%;";
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.6));renderer.setSize(W(),H());host.appendChild(renderer.domElement);renderer.domElement.style.cssText="position:absolute;inset:0;width:100%;height:100%;";if(g3836)yield 1;
     const scene=new T.Scene();scene.userData.oriz1914=58;const lab=L===3;scene.background=new T.Color(lab?0x141c2b:0xcfd4d2);
     if(typeof sviluppoColore178==='function')sviluppoColore178(renderer,scene,{luce:1.6,nome:'staff2576'});
     const cam=new T.PerspectiveCamera(40,W()/H(),0.1,60);const _fov=()=>{const a=cam.aspect;cam.fov=a<0.62?Math.min(68,2*Math.atan(Math.tan(20*Math.PI/180)*0.62/a)*180/Math.PI):40;cam.updateProjectionMatrix();};_fov();
@@ -20829,9 +20857,9 @@ function StaffStage2576({tipo="prep",liv=1,club=null,avatarId=0,nome="",heroNum=
       cl(0.025,0.025,1.2,0x20262e,1.42,0.75,0.55,0,0,0,10);for(let i=0;i<3;i++){const a=i/3*Math.PI*2;cl(0.012,0.012,0.6,0x20262e,1.42+Math.sin(a)*0.16,0.27,0.55+Math.cos(a)*0.16,-Math.cos(a)*0.55,0,Math.sin(a)*0.55,8);}bx(0.12,0.12,0.2,0x10151c,1.42,1.42,0.55,-2.1);cl(0.04,0.045,0.08,0x05070a,1.33,1.42,0.50,Math.PI/2,-2.1,0,16);}
     }
     const ctx={T,V,scene,renderer,L,X,tipo,bx,cl,F,tela,piano,pannello,quadroValori,vivoCuore,FONT,casa,due,sigla,club,fuoco,variante,stato,righe,nome};
-    const amb=P?null:AMB2576[tipo](ctx),PN=(amb&&amb.pelle)||'staff2576';/* [giro 2804] un ambiente con luci sue ha la sua taratura della pelle */if(amb&&amb.schermo)aggMon=amb.schermo;if(amb&&amb.sfondo!=null)scene.background=new T.Color(amb.sfondo);
-    if(F.length)scene.add(_unisci1772(T,F));
-    const _omb=_ombre1029(scene,P?[pav]:amb.suoli);
+    if(g3836)yield 1;let amb=P?null:AMB2576[tipo](ctx);if(amb&&typeof amb.next==='function')amb=yield* amb;const PN=(amb&&amb.pelle)||'staff2576';/* [giro 2804] un ambiente con luci sue ha la sua taratura della pelle */if(amb&&amb.schermo)aggMon=amb.schermo;if(amb&&amb.sfondo!=null)scene.background=new T.Color(amb.sfondo);
+    if(g3836)yield 1;if(F.length)scene.add(_unisci1772(T,F));if(g3836)yield 1;
+    const _omb=_ombre1029(scene,P?[pav]:amb.suoli);if(g3836)yield 1;
     /* ── i corpi ── */
     const G=[];/* {av,base,mx,sg,mira,mani} */let eroe=null;const attacca=[];const K=(typeof kitCG489==='function')?kitCG489(new Map()):null;
     const kitE=(typeof buildKit==='function')?buildKit(casa):{shirt:casa,shorts:due,socks:casa,shoes:'#141418'};kitE.stemma=club;if(L===3&&P){/* nel laboratorio si corre con la maglia tecnica scura coi sensori cuciti dentro */kitE.shirt='#1f2937';kitE.shorts='#111827';kitE.socks='#f3f4f6';kitE.pattern='solid';}else if(amb&&amb.kit)Object.assign(kitE,amb.kit);else try{_motivo2451(kitE,club,due);}catch(_e){}
@@ -22819,17 +22847,20 @@ function bocca2791(av,k){if(!_g2791()||!av)return 0;const U=av.userData;let S=U.
 /* le sillabe: tre onde che non vanno a tempo, con le pause fra una frase e l'altra; si ferma quando il testo e' finito */
 const voce2791=(t,testo)=>{const dur=1.2+String(testo||"").length*0.062;if(t<0.5||t>dur)return 0;const s=0.5+0.5*Math.sin(t*15.3+1.7*Math.sin(t*2.3)),a=0.62+0.38*Math.sin(t*5.1+0.6),q=Math.sin(t*1.45+0.4)>-0.86?1:0;return Math.min(1,s*a)*q*Math.min(1,(t-0.5)*4)*Math.min(1,(dur-t)*4);};
 
-AMB2576.riunione=(c)=>{const scena=c.renderer,{T,V,scene,X,bx,cl,F,tela,piano,casa,due,club,FONT,stato}=c,D=X.riunione,L=D.liv,nome2791=D.eroe||'',H=D.dove==='hotel',ZF=-2.7,M=D.lato,SW=2.5,SH=1.44,SY=2.2;
+AMB2576.riunione=function*(c){const g3836=_g3836();/* [giro 3836] cede fra un gruppo di arredi e l'altro */const scena=c.renderer,{T,V,scene,X,bx,cl,F,tela,piano,casa,due,club,FONT,stato}=c,D=X.riunione,L=D.liv,nome2791=D.eroe||'',H=D.dove==='hotel',ZF=-2.7,M=D.lato,SW=2.5,SH=1.44,SY=2.2;
   /* ── la stanza: sala video del club (tre livelli) o sala dell'albergo ── */
   const pav=new T.Mesh(new T.PlaneGeometry(14,14),new T.MeshStandardMaterial({roughness:0.95,map:tela(256,256,(g,w,h)=>{const base=H?"#6f3b36":["#7d868b","#39424d","#2b3440"][L-1];g.fillStyle=base;g.fillRect(0,0,w,h);for(let i=0;i<1400;i++){g.fillStyle=i%2?"rgba(255,255,255,0.05)":"rgba(0,0,0,0.09)";g.fillRect(_r1770(i)*w,_r1770(i+1500)*h,3,2);}
     if(H){g.strokeStyle="rgba(214,170,96,0.55)";g.lineWidth=5;for(const [x,y] of [[64,64],[192,192]]){g.beginPath();g.moveTo(x,y-44);g.lineTo(x+44,y);g.lineTo(x,y+44);g.lineTo(x-44,y);g.closePath();g.stroke();}}else{g.strokeStyle="rgba(0,0,0,0.22)";g.lineWidth=2;g.strokeRect(0,0,w,h);}},7,7)}));pav.rotation.x=-Math.PI/2;pav.position.z=1;scene.add(pav);
+  if(g3836)yield 1;
   const cm=H?0xd9c7a4:[0xd3d6d2,0xc7cdd3,0x2c3846][L-1],mm=new T.MeshStandardMaterial({color:cm,roughness:0.95}),ZD=5.7,XW=3.4;piano(XW*2,3.5,mm,0,1.75,ZF);{const q=piano(XW*2,3.5,mm,0,1.75,ZD,Math.PI);q.name='dietro';}piano(8.6,3.5,mm,-XW,1.75,1.5,Math.PI/2);piano(8.6,3.5,mm,XW,1.75,1.5,-Math.PI/2);
   {const s=new T.Mesh(new T.PlaneGeometry(7,8.6),new T.MeshStandardMaterial({color:H?0xf3ead8:L===3?0x55606e:0xeceeea,roughness:0.95}));s.rotation.x=Math.PI/2;s.position.set(0,3.5,1.5);scene.add(s);const lm=new T.MeshBasicMaterial({color:H?0xffe7b8:0xf4f8ff});for(const x of [-0.95,0.95])for(const z of [-0.6,4.7])/* [giro 2791] a 1,9 dal centro spuntava solo l'angolo della plafoniera: un triangolino bianco in alto */{const l=new T.Mesh(H?new T.CircleGeometry(0.3,28):new T.PlaneGeometry(0.32,1.5),lm);l.rotation.x=Math.PI/2;l.position.set(x,3.485,z);scene.add(l);}}
+  if(g3836)yield 1;
   if(H){/* boiserie, cornici e applique */for(const [w,x,z,r] of [[XW*2,0,ZF+0.02,0],[XW*2,0,ZD-0.02,0],[8.6,-XW+0.02,1.5,1],[8.6,XW-0.02,1.5,1]]){bx(r?0.03:w,1.0,r?w:0.03,0x6b4327,x,0.5,z);bx(r?0.06:w,0.05,r?w:0.06,0x8a5a34,x,1.02,z);const n=Math.round(w/1.15);for(let i=0;i<n;i++){const q=-w/2+(i+0.5)*w/n;bx(r?0.04:w/n-0.24,0.66,r?w/n-0.24:0.04,0x7c4f2f,x+(r?0:q),0.52,z+(r?q:0));}}
     for(const s of [-1,1]){cl(0.07,0.11,0.17,0xffeec4,s*2.35,2.25,ZF+0.14,0,0,0,18);cl(0.012,0.012,0.2,0xb48a3c,s*2.35,2.08,ZF+0.14,0,0,0,8);}}
   else{/* la fascia coi colori del club, il battiscopa, lo stemma scritto */for(const [w,x,z,r] of [[XW*2,0,ZF+0.015,0],[XW*2,0,ZD-0.015,0],[8.6,-XW+0.015,1.5,1],[8.6,XW-0.015,1.5,1]]){bx(r?0.02:w,L===1?0.1:0.3,r?w:0.02,casa,x,L===1?1.1:1.12,z);if(L>1)bx(r?0.025:w,0.05,r?w:0.025,due,x,1.3,z);bx(r?0.03:w,0.1,r?w:0.03,L===3?0x151c25:0x5d6b70,x,0.05,z);}
     /* le parole del club alle spalle dei giocatori: si vedono quando la regia guarda la squadra */
     const m=piano(3.2,0.72,new T.MeshBasicMaterial({map:tela(1024,230,(g,w,h)=>{g.fillStyle=casa;g.fillRect(0,0,w,h);g.fillStyle=due;g.fillRect(0,h-16,w,16);g.fillStyle=_r2789(casa)>0.6?"#111827":"#ffffff";g.textAlign="center";g.textBaseline="middle";g.font="900 120px "+FONT;g.fillText(String((club&&club.n)||"IL CLUB").toUpperCase(),w/2,h*0.46,w*0.92);})}),0.9,2.15,ZD-0.03,Math.PI);m.name='scritta';}
+  if(g3836)yield 1;
   /* la porta in fondo e la macchinetta dell'acqua */bx(0.95,2.1,0.05,H?0x5a3720:0x8d979e,-2.3,1.05,ZD-0.03);bx(0.04,0.14,0.06,0xd6dadd,-1.92,1.02,ZD-0.07);
   /* ── lo schermo ── */
   /* la luce che lo schermo getta su chi ascolta: senza, i visi seduti (girati verso lo schermo) erano piu' scuri della loro figurina (distanza 10,7) */
@@ -22838,23 +22869,29 @@ AMB2576.riunione=(c)=>{const scena=c.renderer,{T,V,scene,X,bx,cl,F,tela,piano,ca
   {const m=new T.Mesh(new T.PlaneGeometry(SW,SH),new T.MeshBasicMaterial({map:tx,toneMapped:false}));m.position.set(0,SY,ZF+0.13);m.name='schermo';scene.add(m);}
   if(H){/* telo da proiezione sul treppiede, col proiettore sul tavolino */bx(SW+0.1,SH+0.1,0.02,0x15181c,0,SY,ZF+0.1);cl(0.035,0.035,SW+0.2,0x2a2f35,0,SY+SH/2+0.07,ZF+0.11,0,0,Math.PI/2,12);cl(0.02,0.02,1.4,0x3a4047,0,0.75,ZF+0.09,0,0,0,10);for(const s of [-1,1])cl(0.013,0.013,0.75,0x3a4047,s*0.24,0.27,ZF+0.2,0.25,0,s*0.75,8);}
   else{bx(SW+0.09,SH+0.09,0.07,0x0b0f15,0,SY,ZF+0.085);if(L===3)for(const s of [-1,1])bx(0.05,SH+0.2,0.03,casa,s*(SW/2+0.13),SY,ZF+0.06);}
+  if(g3836)yield 1;
   /* la lavagna magnetica di lato: il campetto coi gettoni */
   {const x=-M*2.62,z=-1.75,ry=M*0.62,lv=piano(0.92,1.24,new T.MeshStandardMaterial({roughness:0.35,map:tela(300,404,(g,w,h)=>{g.fillStyle=H?"#fbfaf4":"#f5f7f6";g.fillRect(0,0,w,h);if(H){g.strokeStyle="#c02626";g.fillStyle="#1f2f7a";g.font="700 44px 'Comic Sans MS','Segoe Print',cursive";g.textAlign="center";g.fillText(D.opp.mod,w/2,58);g.lineWidth=6;g.beginPath();g.moveTo(60,330);g.quadraticCurveTo(120,180,230,130);g.stroke();g.beginPath();g.moveTo(230,130);g.lineTo(196,130);g.moveTo(230,130);g.lineTo(214,162);g.stroke();for(const [a,b] of [[60,330],[150,250],[240,200]]){g.beginPath();g.arc(a,b,15,0,7);g.strokeStyle="#1f2f7a";g.stroke();}return;}
       g.fillStyle="#2f8a4d";g.fillRect(16,16,w-32,h-32);g.strokeStyle="#fff";g.lineWidth=4;g.strokeRect(28,28,w-56,h-56);g.beginPath();g.moveTo(28,h/2);g.lineTo(w-28,h/2);g.stroke();g.beginPath();g.arc(w/2,h/2,38,0,7);g.stroke();for(const y of [28,h-84])g.strokeRect(w/2-62,y,124,56);
       sagoma112(D.opp.mod,'motA').forEach(q=>{g.beginPath();g.arc(28+(w-56)*q.y/100,h*0.5-(h*0.46)*(q.x-38)/62,11,0,7);g.fillStyle=D.opp.c;g.fill();g.strokeStyle="#fff";g.lineWidth=3;g.stroke();});[[.5,.93],[.18,.8],[.4,.82],[.6,.82],[.82,.8],[.3,.68],[.5,.7],[.7,.68],[.22,.57],[.5,.55],[.78,.57]].forEach(([a,b])=>{g.beginPath();g.arc(w*a,h*b,11,0,7);g.fillStyle="#facc15";g.fill();g.strokeStyle="#1f2937";g.stroke();});})}),x,1.45,z,ry);lv.name='lavagna';
     const d=V(0,0,-0.03).applyAxisAngle(V(0,1,0),ry);bx(0.99,1.31,0.035,H?0x8a5a34:0xaab2b8,x+d.x,1.45,z+d.z,ry);for(const s of [-1,1]){const q=V(s*0.42,0,-0.05).applyAxisAngle(V(0,1,0),ry);cl(0.018,0.018,1.7,H?0x6b4327:0x8b9298,x+q.x,0.85,z+q.z,0,0,0,10);bx(0.05,0.03,0.5,H?0x6b4327:0x8b9298,x+q.x,0.02,z+q.z,ry);}}
+  if(g3836)yield 1;
   /* il tavolino coll'acqua e il proiettore (albergo) o i palloni e i coni (club) */
   if(H){bx(0.62,0.04,0.5,0x6b4327,0.62,0.72,1.05);for(const a of [-1,1])for(const b of [-1,1])bx(0.04,0.7,0.04,0x4e3019,0.62+a*0.27,0.36,1.05+b*0.21);bx(0.3,0.1,0.24,0xe7eaec,0.62,0.79,1.05);cl(0.045,0.045,0.05,0x11151b,0.55,0.79,0.92,Math.PI/2,0,0,18);}
   {const x=M*2.95,z=-0.35;bx(0.5,0.04,1.15,H?0x6b4327:0xd8dee2,x,0.76,z);for(const a of [-1,1])for(const b of [-1,1])bx(0.04,0.74,0.04,H?0x4e3019:0x8b9298,x+a*0.2,0.38,z+b*0.52);for(let i=0;i<8;i++){const a=x+((i%2)-0.5)*0.16,b=z-0.4+(i>>1)*0.13;cl(0.03,0.03,0.17,0x9fd0ea,a,0.865,b,0,0,0,14);cl(0.014,0.014,0.03,0xffffff,a,0.965,b,0,0,0,10);cl(0.031,0.031,0.05,casa,a,0.86,b,0,0,0,14);}for(let i=0;i<4;i++)bx(0.22,0.05,0.16,i%2?0xf8fafc:casa,x,0.805+i*0.05,z+0.32);}
+  if(g3836)yield 1;
   /* ── le sedie: due file, chi guarda vede gli schienali ── */
   const SE=0.46,file=[[-0.78,0.62],[0,0.55],[0.78,0.62],[-1.18,1.62],[-0.40,1.58],[1.18,1.62]],cs=H?0x8d2f35:L===1?0x3f5f8f:0x20262e,ct=H?0xb48a3c:0x8b9298;
   /* sulle ginocchia di ognuno la scheda dell'avversario, su una tavoletta */
   const gFo=new T.PlaneGeometry(0.147,0.26),mFo=new T.MeshStandardMaterial({roughness:0.9,map:tela(186,262,(g,w,h)=>{g.fillStyle="#fbfaf5";g.fillRect(0,0,w,h);g.fillStyle=D.opp.c;g.fillRect(0,0,w,26);g.fillStyle="#1f2937";g.font="800 20px "+FONT;g.textAlign="left";g.textBaseline="middle";g.fillText(D.opp.n,10,44,w-20);g.strokeStyle="#2f8a4d";g.lineWidth=3;g.strokeRect(14,62,w-28,120);g.beginPath();g.moveTo(14,122);g.lineTo(w-14,122);g.stroke();sagoma112(D.opp.mod,'motA').forEach(q=>{g.beginPath();g.arc(14+(w-28)*q.y/100,64+116*(98-q.x)/52,5,0,7);g.fillStyle="#c02626";g.fill();});g.fillStyle="#9aa3ad";for(let i=0;i<5;i++)g.fillRect(14,196+i*12,(w-28)*(0.95-0.13*(i%3)),4);})});
   file.forEach(([x,z],i)=>{const ry=[0.1,-0.06,-0.14,0.12,-0.05,-0.1][i];bx(0.16,0.01,0.285,0x5b3a22,x,SE+0.182,z-0.225,ry,0.1);const f=new T.Mesh(gFo,mFo);f.rotation.order='YXZ';f.rotation.set(-Math.PI/2+0.1,ry,0);f.position.set(x,SE+0.1885,z-0.225);scene.add(f);});
+  if(g3836)yield 1;
   /* [giro 2876, PO-3103] SCHIENALE IN UN PEZZO SOLO: erano cinque assicelle dritte affiancate e, viste da dietro per tutta la riunione, il bordo faceva i gradini. Ora e' un guscio curvo con gli angoli tondi; la fascia del club segue la stessa curva. Rosso __CPM_NO_G2876 */
   const g2876=!(typeof window!=='undefined'&&window.__CPM_NO_G2876),guscio=(w,h,d,r,k,nx,ny)=>{const g=new T.BoxGeometry(w,h,d,nx,ny,1),P=g.attributes.position;for(let i=0;i<P.count;i++){const y=h/2*Math.sin(P.getY(i)/h*Math.PI),q=Math.max(0,Math.abs(y)-(h/2-r));P.setY(i,y);const x=P.getX(i)*(w/2-r+Math.sqrt(Math.max(0,r*r-q*q)))/(w/2);P.setX(i,x);P.setZ(i,P.getZ(i)-k*x*x);}g.computeVertexNormals();return g;};
-  if(g2876)file.forEach(([x,z])=>{F.push([guscio(0.465,0.4,0.026,0.07,1.05,18,14),cs,x,0.80,z+0.247,0.05,0,0,1]);if(!H&&L>1)F.push([guscio(0.3,0.034,0.004,0.004,1.05,12,1),casa,x,0.955,z+0.2705,0.05,0,0,1]);const sd=guscio(0.45,0.43,0.055,0.05,0,10,14);F.push([sd,cs,x,SE-0.028,z,-Math.PI/2,0,0,1]);});
+  if(g2876)for(const [x,z] of file){if(g3836)yield 1;F.push([guscio(0.465,0.4,0.026,0.07,1.05,18,14),cs,x,0.80,z+0.247,0.05,0,0,1]);if(!H&&L>1)F.push([guscio(0.3,0.034,0.004,0.004,1.05,12,1),casa,x,0.955,z+0.2705,0.05,0,0,1]);const sd=guscio(0.45,0.43,0.055,0.05,0,10,14);F.push([sd,cs,x,SE-0.028,z,-Math.PI/2,0,0,1]);}
+  if(g3836)yield 1;
   file.forEach(([x,z])=>{if(!g2876)bx(0.45,0.055,0.43,cs,x,SE-0.028,z);const n=g2876?0:5;for(let i=0;i<n;i++){const u=(i/(n-1)-0.5);bx(0.105,0.4,0.03,cs,x+u*0.36,0.80,z+0.235-0.05*u*u*4+0.012,-u*0.35);}if(!H&&L>1&&!g2876)bx(0.3,0.035,0.012,casa,x,0.955,z+0.262);for(const a of [-1,1]){cl(0.014,0.014,SE,ct,x+a*0.2,SE/2,z-0.18,0,0,0,8);cl(0.014,0.014,0.92,ct,x+a*0.2,0.46,z+0.222,0,0,0,8);bx(0.02,0.02,0.4,ct,x+a*0.2,0.2,z+0.02);}});
+  if(g3836)yield 1;
   /* ── chi parla ── */
   const ist=[],occhio=V(),bersaglio=V(),TE=V();let tp=0,uP=-1,passo=-1,mossa=0,er=null;
   const testaDi=(g,o)=>{let h=g.av.userData.tb;if(!h){g.av.traverse(q=>{if(!h&&q.isBone&&q.name==='head')h=q;});g.av.userData.tb=h;}return h?o.setFromMatrixPosition(h.matrixWorld):o;};
