@@ -22,10 +22,15 @@ const leggi = f => { try { return JSON.parse(fs.readFileSync(new URL('./out/pass
 const V = leggi('partita.json'), R = leggi('partita-rosso.json');
 const q = X => X && X.tot && X.tot.hl_choose ? { mis: +X.tot.hl_choose.toFixed(1), quota: +(((X.flag && X.flag.hl_choose) || 0) / X.tot.hl_choose).toFixed(3) } : { mis: 0, quota: null };
 const RA = leggi('partita-arb.json');
+/* [giro 3823] LA QUOTA GUARDA CHI NON E' IN GUARDIA. Corsa 52667415963: verde 13,9%, tutto di due avversari davanti al pallone nella clip di guardia (mx-defend-ready), che si muove
+   sulle punte apposta; la quota dipendeva da quante scene si misuravano (sul banco 4,7% con 238 secondi-corpo, sul runner 13,9% con 79: gli stessi 11 secondi). La soglia del 5% resta, sugli
+   altri corpi; chi e' in guardia ha il suo limite: piedi al massimo 0,6 u in 1,5 s (misurato sotto 0,5). */
+const g = X => { const t = (X && X.totG && X.totG.hl_choose) || 0, f = (X && X.flagG && X.flagG.hl_choose) || 0, T = ((X && X.tot && X.tot.hl_choose) || 0) - t, a = (X && X.strG && X.strG.hl_choose) || []; return { s: +t.toFixed(1), quota: T > 0 ? +((((X.flag || {}).hl_choose || 0) - f) / T).toFixed(3) : null, altri: +T.toFixed(1), piedi: a.length ? +(a.reduce((x, y) => x + y, 0) / a.length).toFixed(3) : 0 }; };
+const gv = g(V); console.log('in guardia', JSON.stringify(gv), 'rosso', JSON.stringify(g(R)));
 const qv = q(V), qr = q(R), qa = q(RA);
 const arb = X => X && X.tot && X.tot.hl_choose ? +((((X.flagArb && X.flagArb.hl_choose) || 0) / X.tot.hl_choose).toFixed(3)) : null;
 const av = arb(V), aa = arb(RA); const esc = X => X && X.arbY && X.arbY.n >= 20 ? +(X.arbY.max - X.arbY.min).toFixed(3) : null, ev = esc(V), ea = esc(RA);/* [25/12] escursione della quota dell'arbitro in scelta, letta alla fonte: il corpo spesso non e' disegnato */
-const ok = { misurato: qv.mis >= 60, quota: qv.quota != null && qv.quota <= 0.05, errori: !!V && V.pageerror.length === 0, calmata: !!(V && V.idle1029 && V.idle1029.some(n => n > 0)) };
+const ok = { misurato: qv.mis >= 60, quota: gv.quota != null && gv.altri >= 40 && gv.quota <= 0.05, guardia: gv.piedi <= 0.6, errori: !!V && V.pageerror.length === 0, calmata: !!(V && V.idle1029 && V.idle1029.some(n => n > 0)) };
 /* [giro 3761] strada media dei piedi in 1,5 s di chi sta fermo nella clip d'attesa. La quota sui corpi tutti non separava piu' (rosso 5-10%, atteso 12%): oggi molti
    avversari aspettano in guardia, dove la regola 1029 non agisce, e l'eroe respira a meta' velocita'. Misurato: verde 0,001 · rosso 0,123. */
 const piedi = X => { const a = (X && X.strI && X.strI.hl_choose) || []; return a.length >= 60 ? +(a.reduce((x, y) => x + y, 0) / a.length).toFixed(3) : null; };
@@ -41,5 +46,5 @@ if (v.c || r.c || ra.c) console.log(v.o.slice(-600), r.o.slice(-600), ra.o.slice
 for (const [n, X] of [['verde', V], ['rosso', R], ['arbitro', RA]]) console.log(`fasi ${n}:`, X ? (X.fasi || []).join(' ') + ' · tot ' + JSON.stringify(Object.fromEntries(Object.entries(X.tot || {}).map(([k, x]) => [k, +x.toFixed(1)]))) : 'nessun esito');
 console.log('esiti', JSON.stringify(ok), 'rosso', rossoOk ? 'ok' : 'NON ROSSO');
 const tutti = Object.values(ok).every(Boolean) && rossoOk && arbOk;
-console.log(tutti ? `✅ passi-1029 VERDE: sul posto in scelta ${(qv.quota * 100).toFixed(1)}% (rosso ${(qr.quota * 100).toFixed(1)}%)` : '❌ passi-1029 ROSSO');
+console.log(tutti ? `✅ passi-1029 VERDE: sul posto in scelta, fuori dalla guardia, ${(gv.quota * 100).toFixed(1)}% (rosso ${(qr.quota * 100).toFixed(1)}%)` : '❌ passi-1029 ROSSO');
 process.exit(tutti ? 0 : 1);

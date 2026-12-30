@@ -121,3 +121,44 @@ riprodotto due volte.
 ### Controlli girati
 career-critical (estate-2692 rosso atteso), test:logic, save-compat, double-tap, simula-215, espulso-3012: verdi.
 Voce nuova: espulsione nel resto simulato conta i minuti fino al rosso (`__CPM_NO_GESP215`).
+
+## Quinto giro (30/12 mattina): un giocatore casuale
+
+Metodo: `tests/visual/giocatore-casuale-3012.mjs` (sonda, non guardiano). Ogni carriera nasce da un seme (età 17-33, OVR 50-88, club
+a caso di CLUBS, contratto 1-4 anni, saldo a caso) e gioca settimana dopo settimana scegliendo a caso: il dito vero su «Vivi la
+settimana» e sulle scelte della finestra in primo piano, oppure l'imbracatura (`step`), poi tocchi a caso su schede e tasti (mai quelli
+che cancellano: ritiro, elimina, reset, importa, informativa…) e offerte forzate accettate a caso. Dopo ogni settimana controlla le regole
+sempre vere: saldo finito e ≥ 0 e salti spiegati (riga di diario, registro o cambio di beni/sponsor/contratto/club), presenze e gol che non
+scendono e non crescono più della settimana, classifica coerente (gol fatti = subiti, giocate a ±2, club dell'eroe presente),
+calendario senza avversari vuoti, contratto e club validi, nessun «undefined»/«NaN» in stato o a video, sulla Home sempre un tasto per
+andare avanti o una finestra. Ogni violazione lascia foto e (da oggi) il salvataggio del momento, perché le scelte a caso dipendono dai
+tempi e il seme da solo non sempre rifà la stessa strada.
+Corse: in locale 13 carriere (507 settimane); su GitHub Actions (`.github/workflows/giocatore-casuale-3012.yml`, semi 11-22, 3 carriere
+da 3 stagioni ciascuno) 36 carriere, **3.982 settimane**, 0 errori di pagina, 0 testi rotti, 0 conti che non tornano.
+
+### M. «Torna al menu principale» perdeva l'ultima settimana (corretto)
+- Sintomo: dal pannello Opzioni, «Torna al menu principale» entro ~600 ms dalla fine di una settimana; con CONTINUA si riapriva la
+  settimana prima (partita da rigiocare, gol e 27.000 € spariti). Riprodotto a 50 e a 200 ms, due volte su due.
+- Causa: l'autosalvataggio di CareerApp aspetta 600 ms dall'ultima modifica; l'uscita smonta CareerApp, che cancella quel timer, e il
+  salvataggio di sicurezza c'è solo su `pagehide`.
+- Correzione (src/18, `onExitToMenu` del pannello Opzioni): l'uscita salva subito prima di lasciare la carriera. Rosso `__CPM_NO_GMENU`.
+- Guardiano `npm run menu-salva-3012` (verde: stessa settimana, presenze e saldo dopo CONTINUA; rosso: torna a sett. 31, una presenza e
+  27.000 € in meno).
+
+### N. Violazioni di Actions rifatte col loro seme (nessun difetto del gioco)
+- 6 «blocchi» (semi 11, 13, 16, 17, 22): tutti della sonda. Cinque sono il passo «addio» d'inizio stagione dei giocatori sopra i 34
+  anni, che l'imbracatura non sa rispondere (come già in `carriere-intere-1245`): ora risponde la sonda, e rifatti coi semi 11 e 16 le
+  carriere arrivano in fondo con 0 violazioni. Il sesto (seme 13) è il pannello Opzioni lasciato aperto sopra la settimana, con
+  «Informativa sulla privacy» e «Importa» toccati a caso: tolti dai tasti che la sonda può toccare, rifatto due volte, una carriera
+  intera senza violazioni (l'altra corsa ha toccato una pagina esterna prima della correzione).
+- 1 avviso «sulla Home nessun tasto per andare avanti» (seme 19, carriera 2, S.2 sett. 39, ultima settimana di un prestito): **non
+  riprodotto**. Col seme la strada cambia (due corse, nessun prestito); con un salvataggio in prestito (Lens, S.2 sett. 23) portato
+  fino alla 39 il tasto «Chiudi la stagione» c'è a ogni settimana. La carriera di Actions è andata avanti fino in fondo (117
+  settimane). Non toccato: se torna, la sonda ora lascia il salvataggio di quel momento.
+- Acquisti dagli eventi di vita (auto 150.000 €, casa 250.000 €) non scrivono una riga di diario: la sonda li conta come spiegati dal
+  cambio dei beni. Non è un difetto.
+- Il treno ha spostato `cartellini-europa-3012` e `scadenza-3012` nella riga `src/12-|src/13-` della mappa: lasciati lì.
+
+### Controlli girati
+career-critical (estate-2692 rosso atteso), test:logic, save-compat, menu-salva-3012 (verde + rosso): verdi.
+Voce nuova: «Torna al menu principale» salva subito (`__CPM_NO_GMENU`, guardiano menu-salva-3012).
