@@ -1070,7 +1070,7 @@ function _rgba3838(h,a){try{const c=hexToRgb(h);return "rgba("+c.r+","+c.g+","+c
    i giocatori entrano (insieme: 53/s). La camera del telefono si muove solo con transform (prima animava anche top: un calcolo di pagina a
    ogni passo). Rosso __CPM_NO_G3839 = com'era. */
 const _S3839=!(typeof window!=="undefined"&&window.__CPM_NO_G3839);
-const _R3960=!(typeof window!=="undefined"&&(window.__CPM_NO_G3960R||window.__CPM_NO_G3952));/* [giro 3960 · Antonio 31/12 00:27 «deve essere più lenta la "lettura" delle formazioni»] ogni reparto resta 1,2 s + 0,32 s a giocatore (prima 0,8 + 0,15): il tempo di leggere volto e nome. Rosso __CPM_NO_G3960R = 3954 */
+const _R3983=!(typeof window!=="undefined"&&(window.__CPM_NO_G3983R||window.__CPM_NO_G3952));/* [giro 3983 · Antonio 31/12 00:27 «deve essere più lenta la "lettura" delle formazioni»] ogni reparto resta 1,2 s + 0,32 s a giocatore (prima 0,8 + 0,15): il tempo di leggere volto e nome. Rosso __CPM_NO_G3983R = 3954 */
 const _L3952=!(typeof window!=="undefined"&&window.__CPM_NO_G3952);/* [giro 3952b · Antonio 30/12 15:13 «le formazioni sembrerebbero ok, solo un po' piu' lente e sfumate»] passi della regia circa 1,4 volte piu' lunghi, camera 1,1 s, volti che entrano in dissolvenza morbida senza rimbalzo. Rosso __CPM_NO_G3952 = 3952 */
 const _CSS3838="@keyframes cpmMorbido3952{from{opacity:0;transform:translateY(-14px) scale(1.08)}to{opacity:1;transform:none}}@keyframes cpmCade3838{from{opacity:0;transform:translate(-50%,-140%) scale(.6)}to{opacity:1;transform:translate(-50%,-100%) scale(1)}}"
  +"@keyframes cpmFaro3838{0%,100%{opacity:.7}50%{opacity:1}}"
@@ -1167,10 +1167,10 @@ function Scena3838({tipo,homeTeam,awayTeam,player,hRows,aRows,homeKit,awayKit,lb
      (tasto o tocco sul campo), alla fine resta la schermata ferma. Niente regia con «riduci animazioni»; sul banco solo con
      window.__CPM_REGIA3838 (i controlli guardano la schermata ferma). Rosso __CPM_NO_G3838R. */
   const _regiaOk=mov&&!(typeof window!=="undefined"&&window.__CPM_NO_G3838R)&&(!_CPM_TEST||(typeof window!=="undefined"&&window.__CPM_REGIA3838));
-  const _seq3838=React.useMemo(()=>{const Q=[{si:0,f:"sfida",ms:_L3952?2100:1800}];[0,1].forEach(si=>{const side=si===0?nostri:loro;const n=side.rows.length;Q.push({si,f:"titolo",ms:_R3960?1300:_L3952?1100:800});
-      for(let r=n-1;r>=0;r--)Q.push({si,f:"reparto",ri:r,n,ms:_R3960?1200+320*((side.rows[r]||[]).length||1):_L3952?800+150*((side.rows[r]||[]).length||1):500+110*((side.rows[r]||[]).length||1)});
-      if(si===0&&player&&side.rows.some(row=>row.some(q=>q.name===player.name)))Q.push({si,f:"eroe",ms:_R3960?2200:_L3952?1700:1300});
-      Q.push({si,f:"mister",ms:_R3960?1600:_L3952?1400:1000});});return Q;},[]);
+  const _seq3838=React.useMemo(()=>{const Q=[{si:0,f:"sfida",ms:_L3952?2100:1800}];[0,1].forEach(si=>{const side=si===0?nostri:loro;const n=side.rows.length;Q.push({si,f:"titolo",ms:_R3983?1300:_L3952?1100:800});
+      for(let r=n-1;r>=0;r--)Q.push({si,f:"reparto",ri:r,n,ms:_R3983?1200+320*((side.rows[r]||[]).length||1):_L3952?800+150*((side.rows[r]||[]).length||1):500+110*((side.rows[r]||[]).length||1)});
+      if(si===0&&player&&side.rows.some(row=>row.some(q=>q.name===player.name)))Q.push({si,f:"eroe",ms:_R3983?2200:_L3952?1700:1300});
+      Q.push({si,f:"mister",ms:_R3983?1600:_L3952?1400:1000});});return Q;},[]);
   const [passo,setPasso]=React.useState(_regiaOk?0:-1);
   /* [giro 3838] i passi della sigla stanno sull'OROLOGIO (tempo dall'inizio), non in catena: su un telefono lento un ritardo non si
      somma al successivo e, se si e' indietro, si salta avanti (misura del thread del 3D: con CPU x4 la catena andava da 11 a 17 s). */
@@ -1178,13 +1178,13 @@ function Scena3838({tipo,homeTeam,awayTeam,player,hRows,aRows,homeKit,awayKit,lb
   React.useEffect(()=>{if(passo<0)return;if(passo>=_seq3838.length){setPasso(-1);setVista(0);return;}
     const ora=(typeof performance!=="undefined"?performance.now():Date.now());if(!_t0R3838.current)_t0R3838.current=ora;const tr=ora-_t0R3838.current;
     let fine=0,dove=_seq3838.length;for(let i=0;i<_seq3838.length;i++){fine+=_seq3838[i].ms;if(fine>tr){dove=i;break;}}
-    /* [giro 3960 · Antonio 31/12 00:15 «il portiere avversario non e' stato mostrato, era in background rispetto al nome della sua squadra»]
+    /* [giro 3983 · Antonio 31/12 00:15 «il portiere avversario non e' stato mostrato, era in background rispetto al nome della sua squadra»]
        sul telefono lento la sigla in ritardo SALTAVA i passi (dal titolo «Gli avversari» dritto alla difesa: il portiere non compariva mai).
-       Ora nessun passo si salta: chi e' in ritardo recupera accorciando i passi (mai sotto il 55%). Rosso __CPM_NO_G3960 = salto di prima */
-    const _N3960=typeof window!=="undefined"&&window.__CPM_NO_G3960;
-    if(_N3960&&dove>passo&&!(typeof window!=="undefined"&&window.__CPM_NO_G3838C)){setPasso(dove);return;}
-    try{if(typeof window!=="undefined"){const W=window.__CPM_PASSI3960||(window.__CPM_PASSI3960=[]);if(passo===0)W.length=0;const q=_seq3838[passo];W.push({f:q.f,si:q.si,ri:q.ri,n:q.n,t:Math.round(tr)});}}catch(_e){}
-    let fp=0;for(let i=0;i<=passo;i++)fp+=_seq3838[i].ms;const resta=window.__CPM_NO_G3838C?_seq3838[passo].ms:Math.max(_N3960?30:Math.round(_seq3838[passo].ms*.55),fp-tr);
+       Ora nessun passo si salta: chi e' in ritardo recupera accorciando i passi (mai sotto il 55%). Rosso __CPM_NO_G3983 = salto di prima */
+    const _N3983=typeof window!=="undefined"&&window.__CPM_NO_G3983;
+    if(_N3983&&dove>passo&&!(typeof window!=="undefined"&&window.__CPM_NO_G3838C)){setPasso(dove);return;}
+    try{if(typeof window!=="undefined"){const W=window.__CPM_PASSI3983||(window.__CPM_PASSI3983=[]);if(passo===0)W.length=0;const q=_seq3838[passo];W.push({f:q.f,si:q.si,ri:q.ri,n:q.n,t:Math.round(tr)});}}catch(_e){}
+    let fp=0;for(let i=0;i<=passo;i++)fp+=_seq3838[i].ms;const resta=window.__CPM_NO_G3838C?_seq3838[passo].ms:Math.max(_N3983?30:Math.round(_seq3838[passo].ms*.55),fp-tr);
     const P=_seq3838[passo];setVista(P.si);let t2=0;
     const pronti=()=>{const el=_pre3838.current;if(!el)return true;const im=el.querySelectorAll("img");if(!im.length)return false;for(const i of im)if(!(i.complete&&i.naturalWidth>0))return false;return true;};
     const avanti=(att)=>{const Q=_seq3838[passo+1];if(Q&&Q.f==="reparto"&&P.f!=="reparto"&&att<1500&&!window.__CPM_NO_G3838F&&!pronti()){_t0R3838.current+=100;t2=setTimeout(()=>avanti(att+100),100);return;}setPasso(x=>x<0?x:x+1);};
@@ -1434,7 +1434,7 @@ function Scena3838({tipo,homeTeam,awayTeam,player,hRows,aRows,homeKit,awayKit,lb
     :(<div style={{display:"flex",flexDirection:"column",gap:SP.sm}}>
       <div role="tablist" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:6}}>{schede.map((s,i)=>{const c=(s.team&&s.team.c)||"#334155";const on=vista===i;return(<button key={i} role="tab" aria-selected={on} onClick={()=>{saltaRegia();setVista(i);}} style={{order:(i===1)!==_dx3838?1:0,minHeight:44,display:"flex",alignItems:"center",justifyContent:"center",gap:6,borderRadius:RAD.sm,border:"1px solid "+(on?c:"rgba(255,255,255,0.12)"),background:on?_rgba3838(c,0.55):"transparent",color:TINTE.testo,fontFamily:FONT_TV,fontWeight:FW.black,fontSize:FS.body,textTransform:"uppercase",cursor:"pointer",padding:"0 6px",minWidth:0}}><TeamBadge team={s.team} size={22}/><span style={{overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{i===0?"La tua squadra":"Avversari"}</span></button>);})}</div>
       <div key={vista}>{campoTel(schede[vista],vista===0?"giocatore":"avversario")}</div></div>);
-  return(<div data-cpm="formazioni23" data-bozza3838="b" data-sfida3838="1" style={{width:"100%",maxWidth:pc?1180:640,margin:"0 auto",display:"flex",flexDirection:"column",gap:SP.sm,...(!pc&&!(typeof window!=="undefined"&&window.__CPM_NO_G3960T)?{paddingTop:SP.sm,boxSizing:"border-box"}:{})/* [giro 3960 · foto di Antonio: testata attaccata alla barra di stato] aria sopra la testata sul telefono. Rosso __CPM_NO_G3960T */}}><style>{_CSS3838}</style>
+  return(<div data-cpm="formazioni23" data-bozza3838="b" data-sfida3838="1" style={{width:"100%",maxWidth:pc?1180:640,margin:"0 auto",display:"flex",flexDirection:"column",gap:SP.sm,...(!pc&&!(typeof window!=="undefined"&&window.__CPM_NO_G3983T)?{paddingTop:SP.sm,boxSizing:"border-box"}:{})/* [giro 3983 · foto di Antonio: testata attaccata alla barra di stato] aria sopra la testata sul telefono. Rosso __CPM_NO_G3983T */}}><style>{_CSS3838}</style>
     {regia&&(<div data-cpm="regia3838" style={{position:"fixed",inset:0,zIndex:4000,background:"radial-gradient(ellipse 70% 45% at 50% 0%,rgba(255,250,225,.22),transparent 70%),radial-gradient(rgba(255,255,255,.12) 1px,transparent 1.6px) 0 0/7px 7px,repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0 3px,transparent 3px 14px),linear-gradient(180deg,#101a2c,#05080f 55%,#101a2c)",/* intorno al campo lo stadio (spalti e luci), mai il prato stirato */overflow:"hidden",padding:pc?"14px 28px":"8px"}}>
       {_vero3838&&(()=>{const cc=(nostri.team&&nostri.team.c)||"#1d4ed8",co=(loro.team&&loro.team.c)||"#b91c1c";
         /* lo stadio intorno al campo: tribune col pubblico nei colori delle squadre, fari accesi, cartelloni e prima fila davanti */
