@@ -21432,7 +21432,9 @@ function StaffStage2576({tipo="prep",liv=1,club=null,avatarId=0,nome="",heroNum=
     const ctx={T,V,scene,renderer,L,X,tipo,dett:_g3927()?_dett3927({T,scene,F,casa,due,sigla}):null,bx,cl,F,tela,piano,pannello,quadroValori,vivoCuore,FONT,casa,due,sigla,club,fuoco,variante,stato,righe,nome};
     if(g3836)yield 1;let amb=P?null:AMB2576[tipo](ctx);if(amb&&typeof amb.next==='function')amb=yield* amb;const PN=(amb&&amb.pelle)||'staff2576';/* [giro 2804] un ambiente con luci sue ha la sua taratura della pelle */if(amb&&amb.schermo)aggMon=amb.schermo;if(amb&&amb.sfondo!=null)scene.background=new T.Color(amb.sfondo);
     if(ctx.dett&&P)try{salaTest3928(ctx,P.luci3927,pav,tap,{LA:LA2773,LU:LU2773,ALT});}catch(e){stato.err3928=String(e&&e.message||e);}
-    if(g3836)yield 1;if(F.length)scene.add(_unisci1772(T,F));if(g3836)yield 1;
+    if(g3836)yield 1;
+    if(ctx.dett)ctx.dett.fine();if(F.length)scene.add(_unisci1772(T,F));
+    if(g3836)yield 1;
     const _omb=_ombre1029(scene,P?[pav]:amb.suoli);if(g3836)yield 1;
     /* ── i corpi ── */
     const G=[];/* {av,base,mx,sg,mira,mani} */let eroe=null;const attacca=[];const K=(typeof kitCG489==='function')?kitCG489(new Map()):null;
