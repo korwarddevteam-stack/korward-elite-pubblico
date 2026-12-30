@@ -639,6 +639,7 @@
     "disegno-1957": "node disegno-1957.mjs && CPM_ROSSO1957=1 node disegno-1957.mjs",
     "gelo-1958": "node gelo-1958.mjs && CPM_ROSSO1958=1 node gelo-1958.mjs",
     "texture-2193": "node texture-2193.mjs && CPM_ROSSO2193=1 node texture-2193.mjs",
+    "bimbi-quadro-3842": "node bimbi-quadro-3842.mjs && CPM_ROSSO=1 node bimbi-quadro-3842.mjs",
     "bimbi-prova-3841": "node bimbi-prova-3841.mjs && CPM_ROSSO=1 node bimbi-prova-3841.mjs",
     "riflesso-3696": "node riflesso-3696.mjs && CPM_ROSSO=1 node riflesso-3696.mjs",
     "varianti-3719": "node varianti-3719.mjs && CPM_ROSSO=1 node varianti-3719.mjs",
