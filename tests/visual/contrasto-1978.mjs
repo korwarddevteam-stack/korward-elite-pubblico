@@ -9,7 +9,7 @@ import path from 'node:path';
 const film = (gi, esito, rosso) => new Promise(ok => {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), 'co1978-'));
   const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: ['ignore', 'ignore', 'inherit'], env: { ...process.env, CPM_OUT: d, CPM_GI: gi, CPM_AZ: 0, CPM_W: 384, CPM_H: 758,
-    CPM_ESITO: esito, CPM_OGNI: 0, CPM_SEC: 3, CPM_ARRAY: '__CPM_F1978', CPM_FLAGS: rosso ? '__CPM_NO_G1978' : '' } });
+    CPM_ESITO: esito, CPM_OGNI: 0, CPM_SEC: 3, CPM_ARRAY: '__CPM_F1978', CPM_FLAGS: (rosso ? '__CPM_NO_G1978,' : '') + '__CPM_NO_G3800'/* giro 3800: vinto il pallone la camera lascia prima il primo piano del contrasto; qui si giudica quel primo piano, quindi spento nei due bracci */ } });
   p.on('exit', () => { const r = n => { try { return JSON.parse(fs.readFileSync(path.join(d, n))); } catch (e) { return null; } }; const S = r('scene.json'), A = r('array.json'); fs.rmSync(d, { recursive: true, force: true });
     ok({ F: ((S && S[gi]) || []).filter(f => f.ph === 'hl_result' && f.hf && f.hh), A: A || [] }); });
 });

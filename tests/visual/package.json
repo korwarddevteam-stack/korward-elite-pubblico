@@ -823,6 +823,7 @@
     "compagno-cross-3582": "node compagno-cross-3582.mjs",
     "volee-incontro-3583": "node volee-incontro-3583.mjs",
     "murato-pallone-3630": "node murato-pallone-3630.mjs",
+    "recupero-pallone-3800": "node recupero-pallone-3800.mjs",
     "cross-accompagna-3799": "node cross-accompagna-3799.mjs",
     "saltato-indietro-3798": "node saltato-indietro-3798.mjs",
     "raddoppio-compagno-3769": "node raddoppio-compagno-3769.mjs",
