@@ -149,9 +149,17 @@ function _spezza3039(jsxSrc, code) {
       + "return function(n){var v=vero(n);if(v)return v;if(C[n])return C[n];var W=function(p){var s=React.useState(0);React.useEffect(function(){if(vero(n))return;var f=function(){s[1](1);};window.addEventListener('cpm-pezzo2',f);return function(){window.removeEventListener('cpm-pezzo2',f);};},[]);"
       + "var v2=vero(n);if(v2)return React.createElement(v2,p);var At=typeof AttesaScena1175a==='function'?AttesaScena1175a:null;"
       + "return React.createElement('div',{'data-attesa3039':n,style:{position:'fixed',left:0,top:0,right:0,bottom:0,zIndex:9000,background:'#0d1220'}},At?React.createElement(At,{nome:n,pct:0}):null);};C[n]=W;return W;};})();\n";
-    const coda2 = "\n;(function(){var tent=0;function chiedi(){var s=document.createElement('script');s.src='./__APP2_3039__';s.async=false;"
-      + "s.onerror=function(){try{s.parentNode.removeChild(s);}catch(_e){}tent++;var d=Math.min(8000,700*tent);if(navigator.onLine===false)window.addEventListener('online',function o(){window.removeEventListener('online',o);chiedi();});else setTimeout(chiedi,d);};"
-      + "document.head.appendChild(s);}window.__CPM_APP2_3039='./__APP2_3039__';chiedi();})();\n";
+    /* [giro 3903 · PO-4130, Antonio 29/12 «deve essere veloce, stabile»] IL SECONDO FILE NON SI ASPETTA PER SEMPRE. Uno script senza risposta (ne' dati ne' errore) non chiama onerror: chi
+       toccava «Continua» restava sull'attesa finche' non chiudeva il gioco. Ora, se il file non e' gia' nella cache del service worker, lo scarica _byte3869 (src/11: dopo 6 s di silenzio lo
+       richiede) e lo script si esegue da cio' che e' arrivato, senza una seconda richiesta. Gia' in cache: come prima, dallo script (il browser ne tiene il codice tradotto).
+       Rosso window.__CPM_NO_G3903, guardiano pezzo2-muto-3903. */
+    const coda2 = "\n;(function(){var tent=0,U='./__APP2_3039__';function riprova(){tent++;var d=Math.min(8000,700*tent);if(navigator.onLine===false)window.addEventListener('online',function o(){window.removeEventListener('online',o);chiedi();});else setTimeout(chiedi,d);}"
+      + "function metti(u,ob){var s=document.createElement('script');s.src=u;s.async=false;if(ob)s.onload=function(){URL.revokeObjectURL(u);};"
+      + "s.onerror=function(){try{s.parentNode.removeChild(s);}catch(_e){}if(ob){URL.revokeObjectURL(u);metti(U);}else riprova();};document.head.appendChild(s);}"
+      + "function scarica(){_byte3869(U).then(function(b){metti(URL.createObjectURL(new Blob([b],{type:'text/javascript'})),1);},riprova);}"
+      + "function chiedi(){var ok=false;try{ok=!window.__CPM_NO_G3903&&_g3869();}catch(_e){}if(!ok){metti(U);return;}"
+      + "if(navigator.serviceWorker&&navigator.serviceWorker.controller&&window.caches)caches.match(U).then(function(r){if(r)metti(U);else scarica();},scarica);else scarica();}"
+      + "window.__CPM_APP2_3039=U;chiedi();})();\n";
     const bCode = b.join('') + "\n;window.__CPM_PEZZO2=1;try{window.dispatchEvent(new Event('cpm-pezzo2'));}catch(_e){}\n";
     const info = `spostate in app1 ${serve.size} dichiarazioni di 12/15/16 · componenti attesi ${tagli.size} (${[...tagli].join(', ')})`;
     return { a: testa + a.join('') + coda2, b: bCode, info };
