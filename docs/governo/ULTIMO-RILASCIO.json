@@ -1,10 +1,10 @@
 {
-  "versione": "7.999.821",
-  "precedente": "7.999.820",
+  "versione": "7.999.822",
+  "precedente": "7.999.821",
   "quando": "2026-12-30T01:00:00Z",
   "tag": null,
   "modo": "manuale-PO",
   "corsa_treno": "gate completo sul ramo",
-  "nota": "Chi devia il tiro dell'eroe scivola a gamba distesa senza rotolare dentro le sue gambe (3834); chi mura il tiro gira attorno all'eroe (3846); dopo una punizione messa in area e persa la camera tiene nel quadro l'eroe e chi porta via il pallone (3848); durante l'ingresso i bambini fuori dallo schermo non si animano (3842); «Scatta e tira» e simili fanno correre l'eroe 7-18 m col pallone prima del tiro (3855); in estate da infortunato il medico dice se sei guarito o quante settimane restano (3870); più prove di rilascio affidabili (3865).",
+  "nota": "I tasti scattano al primo tocco: la protezione contro i doppi tocchi scartava ogni tocco entro 1 s sullo stesso punto, ora scarta solo quello su un tasto visibile da meno di 250 ms (3891); sonda memoria più affidabile (3843).",
   "data": "2026-12-21T12:10:00Z"
 }
