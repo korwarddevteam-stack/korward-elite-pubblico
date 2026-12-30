@@ -26,7 +26,7 @@ const srv = await startServer(), b = await launchBrowser(), guasti = [], esito =
 const apri = async (nome, save, m) => {
   const page = await b.newPage({ viewport: { width: 384, height: 758 }, isMobile: true, hasTouch: true }); await installCdnRoutes(page);
   page.on('pageerror', e => guasti.push(`${nome}: errore di pagina ${e.message.slice(0, 120)}`));
-  await page.addInitScript(([s, r, m]) => { window.__CPM_G2794 = 1; window.__CPM_V425 = 1; window.__CPM_GLB = false; if (m != null) window.__CPM_MISTER3816 = m; if (r) { window.__CPM_NO_G3816 = 1; window.__CPM_NO_G3815 = 1; window.__CPM_NO_G3814 = 1; window.__CPM_NO_G3817 = 1; } if (!sessionStorage.getItem('s3816')) { localStorage.setItem('cpm-v3', JSON.stringify(s)); sessionStorage.setItem('s3816', '1'); } }, [{ phase: 'career', player: save }, ROSSO, m]);
+  await page.addInitScript(([s, r, m]) => { window.__CPM_G2794 = 1; window.__CPM_V425 = 1; window.__CPM_GLB = false; if (m != null) window.__CPM_MISTER3816 = m; if (r) { window.__CPM_NO_G3816 = 1; window.__CPM_NO_G3815 = 1; window.__CPM_NO_G3814 = 1; window.__CPM_NO_G3817 = 1; window.__CPM_NO_G3818 = 1; } if (!sessionStorage.getItem('s3816')) { localStorage.setItem('cpm-v3', JSON.stringify(s)); sessionStorage.setItem('s3816', '1'); } }, [{ phase: 'career', player: save }, ROSSO, m]);
   await page.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load' });
   await page.waitForFunction(() => { const x = [...document.querySelectorAll('button')].find(q => /Continua/i.test(q.textContent || '')); if (x) x.click(); return !!window.__CPM_CAREER; }, null, { timeout: 60000, polling: 300 }); await sleep(1200);
   return page; };
@@ -85,6 +85,24 @@ if (!process.env.CPM_SOLO || process.env.CPM_SOLO === '6') { const n = '6 gennai
     esito[n].w = { sett: q.week, righe: righe.length, testo: righe[0] && righe[0].body };
     if (q.week <= W0) no('la settimana non avanza dopo la firma');
     else if (righe.length !== 1) no(`righe del mister ${righe.length}`); else if (!/eri il capitano/.test(righe[0].body)) no('la riga non dice della fascia: ' + righe[0].body); }
+  await pg.close(); }
+/* [giro 3818 · PO-4045] il torneo d'estate con la Nazionale: alla ripresa (settimana 2) qualcuno lo nomina, una volta sola, coi fatti veri
+   (fase raggiunta, gol, titolo); niente riga se non l'hai giocato (assente) */
+const nh = (comp, x = {}) => ({ season: S, week: 39, comp, opp: 'Francia', hs: 1, as: 1, goals: 0, ...x });
+const TORNEI = [
+  { n: '7 Mondiale, fuori ai quarti con 2 gol', x: { natHistory: [nh('Mondiale · Girone', { goals: 1 }), nh('Mondiale · Girone'), nh('Mondiale · Ottavi', { goals: 1 }), nh('Mondiale · Quarti')] }, re: /Ti ho visto al Mondiale, fuori ai quarti. E quei 2 gol li abbiamo visti tutti/ },
+  { n: '8 Europeo vinto', x: { natHistory: [nh('Europeo · Girone'), nh('Europeo · Finale', { goals: 1 })], trophies: [{ season: S, club: 'Italia', league: 'Europeo', isNational: true, type: 'int' }] }, re: /Campione d'Europa! E quel gol l'abbiamo visto tutti/ },
+  { n: '9 Mondiale da assente', x: { natHistory: [nh('Mondiale · Girone', { assente: 'infortunio' })] }, re: null }];
+if (!process.env.CPM_SOLO || process.env.CPM_SOLO === '7') for (const t of TORNEI) {
+  const no = m => guasti.push(`${t.n}: ${m}`);
+  const pg = await apri(t.n, base({ season: S + 1, week: 2, presentSeason: S + 1, mercatoSeen: S + 1, campDone: true, jerseyNumSeason: S + 1, presidentModalSeason: S + 1, estateSeason955: S + 1, seasonPledge: { season: S + 1, tone: 'equilibrato' }, ...t.x }), 0);
+  await pg.evaluate(() => window.__CPM_CAREER.dismiss()); await sleep(400);
+  await pg.evaluate(async () => { for (let k = 0; k < 3; k++) { window.__CPM_CAREER.avanza912(); await new Promise(r => setTimeout(r, 2500)); window.__CPM_CAREER.dismiss(); await new Promise(r => setTimeout(r, 500)); } });
+  const q = await salvato(pg), righe = (q.diary || []).filter(d => /^Di ritorno/.test(d.headline || '') && d.season === S + 1);
+  esito[t.n] = { sett: q.week, righe: righe.length, testo: righe[0] && righe[0].body };
+  if (q.week <= 2) no('la settimana non avanza');
+  else if (!t.re) { if (righe.length) no('riga del torneo senza averlo giocato: ' + righe[0].body); }
+  else if (righe.length !== 1) no(`righe del torneo ${righe.length}`); else if (!t.re.test(righe[0].body)) no('la riga non racconta il torneo: ' + righe[0].body);
   await pg.close(); }
 await b.close(); srv.close();
 console.log(JSON.stringify(esito, null, 1)); guasti.forEach(g => console.log('  ✗ ' + g));

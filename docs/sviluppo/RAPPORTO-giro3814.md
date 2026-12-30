@@ -48,3 +48,13 @@ Misura prima: tornando dal prestito da capitano restavi capitano del club madre 
   («Al … eri il capitano, lo so. Qui la fascia ce l'ha un altro…», oppure l'accoglienza se non eri capitano). Una volta sola.
 - Rosso `__CPM_NO_G3817`. Guardiano `passaggi-3816` caso 6 (offerta vera, firma col tasto Accetta, due «Avanza»): verde; rosso 11 guasti.
 - Prove: passaggi-3816 verde+rosso, rientro-3814 verde+rosso, test:logic, save-compat 15/15, career-critical (uscita 0). Non girati: gate completo, partita-vera, mappa.
+
+## Giro 3818 / PO-4045 — il torneo d'estate con la Nazionale
+
+- Prima: tornavi al club dopo un Mondiale o un Europeo (vinto, finale persa, fuori ai quarti) e nessuno ne parlava.
+- Ora: fra la settimana 2 e la 5 il compagno con cui hai più legame (il secondo, se c'è già la riga del rientro dal prestito) lo nomina una volta,
+  coi fatti veri di `natHistory` della stagione prima (fase più alta giocata, gol) e il titolo da `trophies`. Gare da assente non contano.
+  Esempi misurati: «Ti ho visto al Mondiale, fuori ai quarti. E quei 2 gol li abbiamo visti tutti. Brutta estate, ma qui nessuno te lo fa pesare…»;
+  «Campione d'Europa! E quel gol l'abbiamo visto tutti. Adesso però qui si riparte da zero.»
+- `src/03` torneo3818 + ramo in sfuma3814; campo facoltativo `p.torneo3818`. Rosso `__CPM_NO_G3818`. Guardiano passaggi-3816 casi 7-9: verde; rosso 14 guasti.
+- Nel rosso il caso 5 una volta ha dato «stagione non cambiata» (lentezza del banco, nel verde passa): da tenere d'occhio.
