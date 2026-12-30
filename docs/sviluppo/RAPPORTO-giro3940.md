@@ -27,3 +27,8 @@ La scena vecchia era fatta di clip diverse incollate (stretta, togli, scambio, i
 
 ## Trappola
 Una scena senza gesto montato perde i corpi al ricalcolo di chi si disegna (`_tieni`, ogni 2,4 s): chi aggiunge una scena a due la dichiara lì.
+
+## Seguito del 30/12: «le maglia diventano piccolissime nello scambio, rendila più credibile»
+Causa misurata: fra le mani la stoffa si raccoglieva al 16% della sua altezza (`C.apri` 0,16), piatta, e la maglia addosso era tagliata da un piano orizzontale.
+Ora: la maglia addosso si arrotola attorno al busto (`_rotola3940`, nello shader, seguendo le mani); sopra la testa la stoffa ha larghezza e spessore veri, con le braccia nelle maniche
+(`_tiene3940`, `_appesa3940`, `C.gonfia`), mai sotto il 52% dell'altezza; la canottiera sta sotto la maglia e non sopra. Guardiano: controllo H di scambio-3940 (altezza vera della stoffa, minimo 0,45).

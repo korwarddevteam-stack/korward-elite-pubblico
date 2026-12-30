@@ -5,7 +5,7 @@
      resta una cerniera (scarto di lato entro LATO, piega fra 5 e 150); B fluidita': nessuna mano oltre SALTO u/s, nessun gomito oltre GOMITO u/s, corpo mai immobile;
    C i due sono sfasati (la maglia dell'eroe passa la testa 0,25-0,8 s prima); D piedi: il sinistro non si muove, il destro fa un solo passo nel saluto finale;
    E la maglia sale e scende a poco a poco (8 quote per verso e per corpo) e alla fine ognuno indossa quella dell'altro, e i due corpi si disegnano in ogni fotogramma; F nel passaggio le due maglie vere si
-   vedono insieme, aperte; G la stretta: destre a contatto, sinistra sul braccio dell'altro lontana dal viso, nessun braccio dentro il busto dell'altro.
+   vedono insieme, aperte; H la maglia in mano resta grande; G la stretta: destre a contatto, sinistra sul braccio dell'altro lontana dal viso, nessun braccio dentro il busto dell'altro.
    ROSSO (__CPM_NO_G3940: la scena di prima) deve cadere in A e C. CPM_SOLO=verde|rosso. */
 import { startServer, launchBrowser } from './lib/harness.mjs';
 import { misuraScambio } from './misura-1025.mjs';
@@ -44,6 +44,9 @@ function misura(R, nuova) {
   if (!V.length || [0, 1].some(i => quote(i, 1) < 8 || quote(i, 3) < 8)) no('E', `la maglia non sale e scende a poco a poco (${N.quote})`); if (!m0 || !m0[0] || m0[0] === m0[1] || m1[0] !== m0[1] || m1[1] !== m0[0]) no('E', `maglie non scambiate (${N.maglie})`);
   const st = L.filter(r => r[5] && Array.isArray(r[5].st)), aperte = st.filter(r => r[5].st.every(c => typeof c[6] === 'number' && c[6] >= 0.98)); N.stoffe = `${st.length} insieme, ${aperte.length} aperte`;
   if (!(st.length >= 60) || !(aperte.length >= 25)) no('F', `le due maglie non si vedono insieme (${N.stoffe})`);
+  /* H [Antonio 30/12 «le maglia diventano piccolissime nello scambio»] la maglia in mano non scende mai sotto meta' altezza (prima 0,16) */
+  const gr = [0, 1].map(i => V.map(r => (r[5].v39.g || [])[i]).filter(x => typeof x === 'number')); N.grandezza = gr.map(g => g.length ? `${Math.min(...g).toFixed(2)}..${Math.max(...g).toFixed(2)} (${g.length})` : 'mai').join(' ');
+  if (gr.some(g => g.length < 100 || Math.min(...g) < 0.45 || Math.max(...g) > 1.25)) no('H', `maglia rimpicciolita o tirata (${N.grandezza})`);
   const T = L.filter(r => r[0] >= 9.4 && r[0] <= 10), S1 = L.filter(r => r[0] >= 1 && r[0] <= 1.6), palmi = Q => Q.length ? Math.max(...Q.map(r => d3(r[3].hr, r[4].hr))) : 9; let viso = 9, busto = 0;
   for (const r of T) viso = Math.min(viso, d3(r[3].hl, r[4].te), d3(r[4].hl, r[3].te)); for (const [t, a, o] of (R.extra || [])) if (t >= 0.1) for (const X of [a, o]) if (Array.isArray(X)) for (const [, d] of X) busto = Math.max(busto, d);
   N.stretta = `polsi ${palmi(S1).toFixed(2)} e ${palmi(T).toFixed(2)}, viso ${viso.toFixed(2)}, braccio dentro ${busto.toFixed(3)}`;
