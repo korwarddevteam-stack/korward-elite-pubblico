@@ -70,8 +70,9 @@ export function analizza(R) {
   if (!R || R.err) return { err: (R && R.err) || 'nessun dato' };
   const J = R.j || [], C = (R.c || []).find(x => x.near) || (R.c || [])[0] || null;
   let aria = 0, senza = 0, quota = 0, quotaSenza = 0, corsa = null;
-  for (const r of J) { if (r[2] <= SOGLIA.aria) continue; aria++; quota = Math.max(quota, r[2]); if (!(r[3] === 'header' && r[4] >= 0.5)) { senza++; if (r[2] > quotaSenza) { quotaSenza = r[2]; corsa = r[5]; } } }
-  const scClip = (C && C.g === 'header' && C.clip === 'header' && C.ts > 0) ? +((C.ct - 0.79) / C.ts).toFixed(3) : null;
+  let colpito = false;/* [giro 3943] dal giro 3423 chi ha segnato di testa alza le braccia subito DOPO il colpo, ancora in aria: `lift` vale solo se prima c'e' stata la clip di testa fino al contatto (>= 0,18 s di salto) */
+  for (const r of J) { if (r[3] === 'header' && r[4] >= 0.5 && r[1] >= 0.18) colpito = true; if (r[2] <= SOGLIA.aria) continue; aria++; quota = Math.max(quota, r[2]); if (!((r[3] === 'header' || (r[3] === 'lift' && colpito)) && r[4] >= 0.5)) { senza++; if (r[2] > quotaSenza) { quotaSenza = r[2]; corsa = r[5]; } } }
+  const scClip = (C && C.g === 'header' && /^(header|testa3296)$/.test(C.clip)/* [giro 3943] dal giro 3296 la clip e' la stessa con la frustata sopra (`testa3296`): il contatto resta a 0,79 s */ && C.ts > 0) ? +((C.ct - 0.79) / C.ts).toFixed(3) : null;
   return { salto: J.length, aria, senza, quota: +quota.toFixed(2), quotaSenza: +quotaSenza.toFixed(2), corsa, contatto: C, scClip };
 }
 export function giudica(r) {
