@@ -18785,6 +18785,10 @@ const Guida2655=({l,n,tot,dati,onMostrata,onAssente,onAvanti,onSalta,onPagina})=
         if(f&&(!sc||(sc.contains(h)&&![...document.querySelectorAll('[role="dialog"]')].some(x=>x.offsetWidth)))){portata.current=true;if(l.id==="fiducia"&&sc)torna.current=[sc,sc.scrollTop];f.scrollIntoView({block:"center"});t0.current=Date.now();return;}}
       if(l.casa&&!e){const a=document.querySelector('[data-cpm="barra2794"]'),r=a&&a.getBoundingClientRect(),h=r&&document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);/* la schermata e' libera e l'elemento non c'e': si passa oltre */
         if(mostrata.current||h&&a.contains(h)){if(++manca.current>12){vivo=false;onAssente();return;}}}else manca.current=0;
+      /* [giro 3965 · PO-4192] una scena si apre SOPRA la pagina dopo che la guida e' comparsa (riunione tecnica del big match): il foro restava dove sta il tasto,
+         cioe' sul testo del mister, e il fumetto copriva la scena. Ora la guida si ritira e riaspetta che il tasto torni libero. Rosso __CPM_NO_GCOPRE, guardiano guida-riunione-3965 */
+      if(l.casa&&mostrata.current&&e&&!window.__CPM_NO_GCOPRE){const r=rett(e),h=(document.elementsFromPoint(r.left+r.width/2,Math.min(Math.max((Math.max(0,r.top)+Math.min(innerHeight,r.bottom))/2,1),innerHeight-2))||[]).find(x=>!R.contains(x));
+        if(h&&!(h===e||e.contains(h)||h.contains(e))&&h.closest('[role="dialog"]')){mostrata.current=false;portata.current=true;t0.current=Date.now();setB(null);return;}}
       if(!mostrata.current){
         let libero=false;if(e&&eta>=(l.rit||250)){const r=rett(e),y=Math.min(Math.max((Math.max(0,r.top)+Math.min(innerHeight,r.bottom))/2,1),innerHeight-2);
           const h=document.elementFromPoint(r.left+r.width/2,y);libero=!!h&&(h===e||e.contains(h)||h.contains(e)||(getComputedStyle(e).pointerEvents==="none"&&!!e.parentElement&&e.parentElement.contains(h)));}
@@ -98906,7 +98910,7 @@ function HomeScreen({onNew,onLoad,onDelete,onImport,slots}){
                   <div style={{fontWeight:800,fontSize:FS.body,color:TH.text,marginBottom:1,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{s.name}</div>
                   {s.figlioDi&&!_no857()&&<div data-cpm="figlio857-slot" style={{fontSize:FS.caption,color:TH.txAmber,fontWeight:FW.bold,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>👨‍👦 Figlio di {s.figlioDi}</div>}
                   <div style={{fontSize:FS.caption,color:TH.muted,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{s.retired?<span style={{color:"#92400e",fontWeight:700}}>🏁 Carriera conclusa · S.{s.season}</span>:(_no182nomi()?<>{_renameClub6(s.club)} · S.{s.season} W.{s.week}/38</>:<span style={{display:"flex",minWidth:0}}>{/* [giro francesi] il nome passa da _renameClub6: un salvataggio vecchio mostra il nome nuovo gia' nella lista, senza riscrivere il salvataggio */}{/* [giro 182 PO-378] il nome del club nello slot passa dalla funzione unica (intero → dizionario → sigla), mai coi puntini; stagione e settimana restano intere */}<NomeSquadra182 as="span" cpm="slot-club-182" team={[...CLUBS,...U18_CLUBS,...U18_CLUBS_P2].find(c=>c.n===_renameClub6(s.club))||{n:_renameClub6(s.club)}} style={{flex:"0 1 auto",minWidth:0}}/><span style={{flex:"0 0 auto"}}>{_F2794()?"\u00a0· stagione "+s.season+", sett. "+s.week:" · S."+s.season+" W."+s.week+"/38"}</span></span>)}</div>{/* [7.258.0] uno slot ritirato non promette una settimana da giocare */}
-                  <div style={{fontSize:FS.caption,color:TH.faint,marginTop:1,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>💾 {fmtDate(s.savedAt)}</div>
+                  {/* [giro 3967 · PO-4194] un salvataggio senza data (importato, o fatto prima che la data si scrivesse) lasciava un trattino solo in fondo alla scheda: la riga si mostra solo con la data. Rosso __CPM_NO_G3967 */}{(s.savedAt||(typeof window!=="undefined"&&window.__CPM_NO_G3967))&&<div data-cpm="slot-data-3967" style={{fontSize:FS.caption,color:TH.faint,marginTop:1,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>💾 {fmtDate(s.savedAt)}</div>}
                 </div>
                 <OvrRing value={s.ovr} size={40}/>
               </div>
@@ -115097,6 +115101,7 @@ const getThisWeekMatchday=()=>{
      confronto → verifica. Rosso __CPM_NO_G1130. */
   const _cerchio1130=_proc984&&!(typeof window!=='undefined'&&window.__CPM_NO_G1130);
   const _filaProc984=_g984?!!(careerMomentModal||misterDiscorsoModal||interviewModal||interviewFeedback||showMatchPrompt||negoModal||titleCeleb||jerseyPickModal||transferOffer||refuseEvent||(openingWiz&&(player.week||1)===1))&&!(typeof window!=='undefined'&&window.__CPM_NO_CODA23):_fila23;
+  if(_CPM_TEST&&typeof window!=='undefined')window.__CPM_MAGLIA3966=()=>setJerseyPickModal(true);/* [giro 3966] solo banco: apre la scelta del numero */
   if(_CPM_TEST&&typeof window!=='undefined')window.__CPM_FILA1130={careerMomentModal:!!careerMomentModal,misterDiscorsoModal:!!misterDiscorsoModal,interviewModal:!!interviewModal,interviewFeedback:!!interviewFeedback,showMatchPrompt:!!showMatchPrompt,negoModal:!!negoModal,titleCeleb:!!titleCeleb,jerseyPickModal:!!jerseyPickModal,transferOffer:!!transferOffer,refuseEvent:!!refuseEvent,openingWiz:!!openingWiz,weekLiveModal:!!weekLiveModal,monthlyReviewModal:!!monthlyReviewModal,nationsCupModal:!!nationsCupModal,salta163:salta163?salta163.fase||'?':null,ivCtx:interviewModal?interviewModal.matchCtx||'?':null,proc:_proc984,fila:_filaProc984};/* [giro 1130 PO-1361] testimone solo-collaudo: cosa tiene in coda il confronto del procuratore */
   guardia929Ref.current=screen==="dashboard"&&player.tutorialDone===true&&!guida922&&!openingWiz&&!_fila23&&!showSettings&&!milestoneModal;/* [giro 929] */
   /* [giro 3243 grafica] l'arrivo dell'ex compagno aspetta che le altre finestre di inizio stagione siano chiuse */
@@ -115274,7 +115279,8 @@ const getThisWeekMatchday=()=>{
                   </button>
                 ))}
               </div>
-              <div className="cin-piede" style={{display:"flex",gap:8}}>
+              {/* [giro 3966 · PO-4193] sotto i 900 px i tasti stavano in fondo alla griglia dei numeri, fuori dallo schermo: ora restano attaccati al fondo della finestra come gia' su PC. Rosso __CPM_NO_G3966, guardiano maglia-3966 */}
+              <div className="cin-piede" data-cpm="maglia-piede-3966" style={{display:"flex",gap:8,...(!(typeof window!=="undefined"&&window.__CPM_NO_G3966)?{position:"sticky",bottom:0,zIndex:4,background:TINTE.sup,padding:"10px 0",marginBottom:-10}:{})}}>
                 <Btn v="primary" fw disabled={pendingJerseyNum===null||pendingJerseyNum===(player.jerseyNum||10)} onClick={()=>{if(pendingJerseyNum!==null){setPlayer(p=>({...p,jerseyNum:pendingJerseyNum,jerseyNumSeason:p.season||1}));setPendingJerseyNum(null);setJerseyPickModal(false);notify(`👕 Numero #${pendingJerseyNum} confermato per la stagione!`,"#1d4ed8");}}} style={{fontSize:FS.small}}>✅ Conferma #{pendingJerseyNum||"–"}</Btn>
                 <Btn v="ghost" fw onClick={()=>{setPendingJerseyNum(null);setJerseyPickModal(false);}} style={{fontSize:FS.small}}>Annulla</Btn>
               </div>
