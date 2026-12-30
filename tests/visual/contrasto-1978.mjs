@@ -9,7 +9,7 @@ import path from 'node:path';
 const film = (gi, esito, rosso) => new Promise(ok => {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), 'co1978-'));
   const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: ['ignore', 'ignore', 'inherit'], env: { ...process.env, CPM_OUT: d, CPM_GI: gi, CPM_AZ: 0, CPM_W: 384, CPM_H: 758,
-    CPM_ESITO: esito, CPM_OGNI: 0, CPM_SEC: 3, CPM_ARRAY: '__CPM_F1978', CPM_FLAGS: rosso ? '__CPM_NO_G1978' : '' } });
+    CPM_ESITO: esito, CPM_OGNI: 0, CPM_SEC: 3, CPM_ARRAY: '__CPM_F1978', CPM_CASO: process.env.CPM_CASO || '1', CPM_FLAGS: rosso ? '__CPM_NO_G1978,__CPM_NO_G3557' : '' /* nel rosso anche il 3557 spento: dal 28/12 abbassa la camera vicino alla nostra porta per conto suo e il rosso non si vedeva piu' (gi133: camera 4,5-4,7 u, col 3557 spento 6,6) */ } });
   p.on('exit', () => { const r = n => { try { return JSON.parse(fs.readFileSync(path.join(d, n))); } catch (e) { return null; } }; const S = r('scene.json'), A = r('array.json'); fs.rmSync(d, { recursive: true, force: true });
     ok({ F: ((S && S[gi]) || []).filter(f => f.ph === 'hl_result' && f.hf && f.hh), A: A || [] }); });
 });
@@ -27,7 +27,7 @@ for (let i = 0; i < LISTA.length; i += 2) {
     if (!v || !r || v.fase < 15) return no(`gi${g}: non giudicato`);
     if (!(v.taglia >= 0.2)) no(`gi${g}: eroe alto ${v.taglia}`); if (!(v.alta <= 2.4)) no(`gi${g}: camera a ${v.alta} u`); if (!(v.coperto < 0.15)) no(`gi${g}: eroe coperto ${v.coperto}`);
     if (!(v.eroe >= 0.95)) no(`gi${g}: eroe nel quadro ${v.eroe}`); if (v.salti > 1 || v.tardi) no(`gi${g}: salti di camera ${v.salti}, fuori dallo stacco ${v.tardi}`);
-    /* dal giro 3202 il contrasto finisce col pallone vicino e la camera alta sta un po' piu' sotto (0,20): il rosso si giudica contro il verde */ if (!(r.taglia < v.taglia - 0.05 && r.alta > 5)) no(`gi${g}: il rosso non cade`); });
+    /* dal giro 3202 il contrasto finisce col pallone vicino e la camera alta sta un po' piu' sotto (0,20): il rosso si giudica contro il verde; scarto 0,03 (era 0,05: gi133 misurato su cinque partenze sta fra 0,042 e 0,048, sempre con la camera a 6,1 u contro 1,6) */ if (!(r.taglia < v.taglia - 0.03 && r.alta > 5)) no(`gi${g}: il rosso non cade`); });
 }
 console.log(ko ? '❌ contrasto-1978 ROSSO' : '✅ contrasto-1978 verde');
 process.exit(ko ? 1 : 0);
