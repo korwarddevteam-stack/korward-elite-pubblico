@@ -155,7 +155,7 @@ const leggiAnello = async (finale) => {
       if (c.oltre && !v) { buchi748.push({ scena: g.k, partita: partite, d: c.d, dt: c.dt }); continue; }
       for (const x of V) x._ab748 = 1;
       salti.push({ scena: g.k, partita: partite, ...c, ta: Math.round(c.ta), tb: Math.round(c.tb), nv: V.length,
-        v: v ? { d: v.d, t: v.t, src: v.src, tutti: v.tutti, dts: v.dt, ar: v.ar, al: v.al, ad: v.ad, aT: v.aT, aT0: v.aT0, mask: !!v.mask, nascosto: !!v.nascosto, ph: v.ph, prima: v.prima || null } : null });
+        v: v ? { d: v.d, t: v.t, src: v.src, tutti: v.tutti, dts: v.dt, ar: v.ar, al: v.al, ad: v.ad, aT: v.aT, aT0: v.aT0, mask: !!v.mask, nascosto: !!v.nascosto, trib: v.trib || 0/* [giro 3701] si perdeva qui: la classe «pubblico» del 3761 non scattava mai */, ph: v.ph, prima: v.prima || null } : null });
     }
   }
 };
