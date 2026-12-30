@@ -1773,7 +1773,7 @@ Aperto: spalle-146, alzata della coppa, quota del collo -0,0468 contro il limite
 Guardate anche otto partite intere (semi 457-464): nessun difetto nuovo da correggere.
 Non girati: gate completo, partita-vera.
 
-## Dopo il 3787 (numero da assegnare) — dopo una modifica al gioco traduce una prova sola
+## Giro 3845 · PO-4072 — dopo una modifica al gioco traduce una prova sola
 
 Difetto degli strumenti, gioco invariato. Dopo l'unione con la 816 due guardiani hanno aperto sei film insieme e ciascuno ha ritradotto la stessa pagina: circa 3 GB per processo durante la traduzione, tenuti fino a fine prova. Memoria finita (13 GB su 15), una ventina di prove scadute senza giudizio.
 
@@ -1782,3 +1782,31 @@ Difetto degli strumenti, gioco invariato. Dopo l'unione con la 816 due guardiani
 - Stessa partenza a freddo di prima (contrasto-1978 e recupero-viso-2783 insieme): da scaduta dopo 456 s a verde in 107 s.
 - Provati anche parata-dritta-3786, avvio-1070, trenino-317, mappa-unica, test:logic 81/0. Sulla 816 riprovati 48 guardiani dei giri recenti: tutti verdi.
 - Guardate altre otto partite intere (semi 465-472): nessun difetto nuovo.
+
+## Giro 3846 · PO-4073 — chi mura il tiro gira attorno all'eroe
+
+Difetto trovato filmando otto partite sulla 817 (seme 479, «Murato dalla difesa») e rifatto al banco (gi0): se il difensore del muro parte da dietro, la scivolata passava dentro l'eroe (0,28 u fra i centri) e la separazione dei corpi lo spingeva dall'altra parte in un fotogramma (1,3 u, 25-43 u/s). Sembrava comparire dal nulla davanti al tiratore.
+
+- src/12, accanto alla separazione del giro 657: chi mura sceglie il lato dove sta gia' e affianca l'eroe a 0,65 u; il passo intero non supera 13 u/s e si spegne in due decimi quando il muro e' fatto.
+- Finche' e' disteso le altre guide non lo trascinano piu' (al banco scorreva 2 u a terra a 9 u/s) e si rialza ripartendo piano. Per questo torna verde `muro-1596`, rosso gia' prima (coda 2,25 contro 1,5; ora 0,73).
+- Rosso `__CPM_NO_G3846`; guardiano `muro-aggira-3846` (~35 s): verde 14 u/s e 0,67-0,70 u, rosso 25 u/s e 0,28-0,44 u.
+- Verdi sulla 818: muro-1596 (4 partenze), muro-tocca-1863, muro-capriola-2429, duello-frenata-3683, guardia-morta-3748 e 26 guardiani dei giri recenti; prima dell'unione anche cross-tocca-2128. Due partite intere: nessuno scatto.
+- Non giudicati per tempo (oltre 270 s): difesa-343, corpi-657, tiro-vero-2129, murato-corpo-1855 (bracci verdi letti buoni nei primi tre), muro-735.
+- Rossi da riparare, non del gioco: muro-70 (la scena cambia da una corsa all'altra, anche sulla base), muro-compagno-2143 (non giudicato anche sulla base), dribbling-suo-3294 (verde buono, braccio rosso cieco: col motore nuovo la scena del seme 452 e' un'altra).
+- Non girati: gate completo, partita-vera, telefono.
+
+## Giro 3847 · PO-4074 — tre controlli del pallone murato e del dribbling riparati
+
+Solo prove, gioco invariato.
+
+- `muro-70`: andava a orologio e non imponeva l'esito (un braccio giocava un intercetto a x 17, l'altro un pallone a x 49: verde e rosso a caso, anche sulla base). Riscritto a passo fisso su gi49 e gi110, due partenze, esito «murato», momento del muro = tocco sul corpo. Verde 0-0,4 u, rosso 3,4-6,6 u; da 220 a 41 s.
+- `muro-compagno-2143`: gi22 oggi non finisce piu' col tiro del compagno (non giudicato, anche sulla base). Ora gi180 e gi41 (due partenze): verde 0,4-1,3 u, rosso 4,3-5,9 u. Limiti invariati.
+- `dribbling-suo-3294`: nella partita del seme 452 non c'e' piu' un compagno vicino, il rosso non mostrava il difetto. Ora si provoca al banco (gi120, compagno a 0,3 u dal pallone): verde pallone 1,0 u e strada 11,8 u, rosso 3,4 e 3,8. Limiti invariati; da 80 a 19 s.
+
+## Giro 3848 · PO-4075 — punizione in area persa: si vede chi porta via il pallone
+
+- Sintomo (partita vera seme 486 hl 8, «Ti portano via il pallone»): la camera stringeva sull'eroe con le mani in testa, pallone e avversario fuori dallo schermo per 2,6 s.
+- Causa: la regola del giro 3734 (eroe e pallone insieme nel quadro) escludeva le punizioni.
+- Correzione (src/12, `O9.i34`/`O9.k48`, rosso `__CPM_NO_G3848`): vale anche per la punizione messa in area e presa da loro; la camera parte subito dal lato del pallone.
+- Misura (gi13, gi51, due partenze, ultimi 2 s): pallone nel quadro da 0,02-0,05 a 0,82-0,88, eroe sempre dentro; giro massimo della camera non peggiore (gi51 108 -> 93 gradi al secondo rispetto alla prima stesura).
+- Guardiano `punizione-persa-3848` (68 s). Verdi anche punizione-larga-2494, intercetto-quadro-3734, cross-respinto-3749, parata-quadro-3731, parata-dritta-3786, murata-2118, punizione-ferma-3211. Non girati: gate completo, partita-vera, telefono.
