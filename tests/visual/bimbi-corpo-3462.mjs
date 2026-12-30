@@ -20,8 +20,9 @@ const R = await p.evaluate(async ([eta, CORTI]) => { const T = THREE, q = await 
 if (!Array.isArray(R)) { console.log(R); await b.close(); srv.close(); process.exit(1); }
 console.log(R[0].nomi.join(' ')); R.forEach(r => delete r.nomi); return R; };
 if (flag.length || process.env.CPM_CORTI) { console.table(await misura(flag)); await b.close(); srv.close(); process.exit(0); }
-/* verde: torace vestito fra 0,52 e 0,59 dell'altezza (nudo 0,53-0,57 nelle tabelle), spalle almeno 0,185, ginocchio col pantalone sotto 0,33 e caviglia sotto 0,24. Rosso __CPM_NO_G3462C: a ogni eta' almeno una fuori */
-const [V, X] = await Promise.all([misura([]), misura(['__CPM_NO_G3462C'])]), ok = r => r.petto > 0.52 && r.petto < 0.59 && r.giunto_spalle > 0.185 && r.ginocchio < 0.33 && r.caviglia < 0.24;
-console.table(V); console.table(X.map(r => ({ anni: r.anni, petto: r.petto, spalle: r.giunto_spalle, ginocchio: r.ginocchio, caviglia: r.caviglia }))); const v = V.every(ok), x = X.every(r => !ok(r));
-console.log(`${v ? '✓' : '✗'} verde: misure da bambino a ogni eta'\n${x ? '✓' : '✗'} rosso: senza la correzione fuori misura a ogni eta'\n${v && x ? 'VERDE' : 'ROSSO'} bimbi-corpo-3462`);
-await b.close(); srv.close(); process.exit(v && x ? 0 : 1);
+/* verde: torace con la maglia comoda fra 0,53 e 0,62 dell'altezza (nudo 0,53-0,57 nelle tabelle, piu' l'aria della stoffa), maglia che cade dritta (in vita larga almeno quanto al petto, mai oltre 0,68), spalle almeno 0,195, orlo sotto l'anca, ginocchio col pantalone sotto 0,34 e caviglia sotto 0,245.
+   Rossi: __CPM_NO_G3462C (corpo di prima) e __CPM_NO_G3462M (maglia aderente, spalle strette): a ogni eta' almeno una fuori */
+const [V, X, M] = await Promise.all([misura([]), misura(['__CPM_NO_G3462C']), misura(['__CPM_NO_G3462M'])]), ok = r => r.petto > 0.53 && r.petto < 0.62 && r.vita >= r.petto && r.vita < 0.68 && r.giunto_spalle >= 0.195 && r.orlo < r.anca_y && r.ginocchio < 0.34 && r.caviglia < 0.245;
+console.table(V); for (const Y of [X, M]) console.table(Y.map(r => ({ anni: r.anni, petto: r.petto, vita: r.vita, spalle: r.giunto_spalle, orlo: r.orlo, ginocchio: r.ginocchio, caviglia: r.caviglia }))); const v = V.every(ok), x = X.every(r => !ok(r)), m = M.every(r => !ok(r));
+console.log(`${v ? '✓' : '✗'} verde: misure da bambino a ogni eta'\n${x ? '✓' : '✗'} rosso corpo: fuori misura a ogni eta'\n${m ? '✓' : '✗'} rosso maglia: fuori misura a ogni eta'\n${v && x && m ? 'VERDE' : 'ROSSO'} bimbi-corpo-3462`);
+await b.close(); srv.close(); process.exit(v && x && m ? 0 : 1);
