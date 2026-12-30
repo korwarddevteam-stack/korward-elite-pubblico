@@ -31,3 +31,10 @@ Telefono vero: non misurato.
 simula-215, braccio panchina, rosso: coi modelli persi al 30' l'avviso non compariva mai. Causa: la partita arriva al gioco prima che il montaggio a pezzi abbia
 creato i testimoni dei corpi; l'effetto che li controlla usciva e, senza una scena dell'eroe, non ripartiva piu'. Ora li aspetta. Rosso `__CPM_NO_G3706C`.
 Dopo: braccio panchina 11/11. Aggiornato anche avviso3d-209 alla schermata del risultato (36/36).
+
+## Ripasso delle reti su tutte le scene (3707B)
+31 scene fuori partita aperte una dopo l'altra, CPU x6, pagina come in gioco. Prima: 4 scene su 10 «disegno fermo», e lo stesso a velocita' piena (spogliatoio 0,6 s dopo
+il pullman: «Salta» toccato dopo 8 s). Causa: la tela passa da una scena all'altra (giro 3033) e la rete guardava ancora il disegnatore della scena chiusa. Ora chi nasce su una tela
+ne toglie i disegnatori di prima: zero interventi, silenzio massimo 1,5 s. Rosso `__CPM_NO_G3707B`, guardiano `rete-tela-3707` (prova anche che una scena davvero ferma viene portata avanti).
+Non coperto: una scena che non disegna mai nemmeno una volta (meno di 30 disegni) non e' considerata ferma; mai riprodotto fuori da un guasto finto.
+rete-lenta-3741: il rosso gira a x16, perche' dalla 812 a x6 il silenzio e' 5,5 s, sotto i 12 della rete.
