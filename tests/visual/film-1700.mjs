@@ -62,11 +62,12 @@ const regArray = async () => { if (E.CPM_ARRAY) fs.writeFileSync(OUT + '/array.j
 if (E.CPM_GI) {
   await page.evaluate(() => { window.__CPM_AUTOPLAY(false); window.__CPM_FORCE_INTRO = 1; window.__FILM.on(); });
   const fuori = {}, SEC = +(E.CPM_SEC || 5);
+  const _P = E.CPM_POS ? E.CPM_POS.split(';').map(q => q.split(',').map(Number)) : null; let _ip = 0; const _pos = () => _P ? _P[Math.min(_ip++, _P.length - 1)] : null;
   for (const gi of E.CPM_GI.split(',').map(Number)) {
     const k = E.CPM_AZ != null ? +E.CPM_AZ : await page.evaluate(([g, f]) => window.__CPM_SITS[g].actions.findIndex(a => !f || a.fail === f), [gi, E.CPM_FALLO || '']).catch(() => -1);
     if (k < 0) continue;
     if (E.CPM_CASO) await page.evaluate(f => window.__FILM.tondo(20000, f), (+E.CPM_CASO - 1) * 370);
-    await page.evaluate(([g, p]) => { if (p) { const z = { x: [p[0] - 1, p[0] + 1], y: [p[1] - 1, p[1] + 1] }; SITUATIONS[g].startZone = z; } window.__CPM_FORCE_SIT(g, true, p ? { x: p[0], y: p[1] } : undefined); }, [gi, E.CPM_POS ? E.CPM_POS.split(',').map(Number) : null]); /* [giro 3366] CPM_POS="88,46": la scena si gioca in quel punto del campo */
+    await page.evaluate(([g, p]) => { if (p) { const z = { x: [p[0] - 1, p[0] + 1], y: [p[1] - 1, p[1] + 1] }; SITUATIONS[g].startZone = z; } window.__CPM_FORCE_SIT(g, true, p ? { x: p[0], y: p[1] } : undefined); }, [gi, _pos()]); /* [giro 3366] CPM_POS="88,46": la scena si gioca in quel punto del campo; [giro 3856] piu' punti con ";" = uno per scena, in ordine */
     let visto = false, att0 = 0, nI = 0; /* CPM_INTRO=n: foto della presentazione ogni n fotogrammi (giro 1976) */ for (let i = 0; i < 400; i++) { const fi = !!E.CPM_INTRO && visto && nI++ % +E.CPM_INTRO === 0; const ph = await page.evaluate(([d, z]) => window.__FILM.passo(d, z).then(() => window.__CPM_PHASE()), [DT, !fi]); if (fi) await page.screenshot({ path: OUT + `/gi${gi}-intro-${String(nI).padStart(4, '0')}.jpg`, type: 'jpeg', quality: 85, animations: 'allow' }); if (ph === 'hl_intro') visto = true; if (ph === 'hl_choose' && (visto || i > 60) && ++att0 > +(E.CPM_ATTESA || 45)) break; }
     if (E.CPM_ESITO) await page.evaluate(e => { window.__CPM_FORCE_OUTCOME = e; }, E.CPM_ESITO);
     if (E.CPM_SP) { const [st, es] = E.CPM_SP.split(':'); console.log('piazzato', JSON.stringify(await page.evaluate(([a, b]) => { window.__CPM_FORCE_SP = b; return window.__CPM_SETPIECE(a); }, [st, es]))); } /* [giro 3301] CPM_SP=pen_low:goal: il pulsante vero del rigore o della punizione, con l'esito imposto */

@@ -4937,7 +4937,9 @@ function assente1482(p){if(typeof window!=='undefined'&&window.__CPM_NO_G1482)re
 const ESTATE_SETT_INF=8;
 function estateInfortunio(p){if((typeof window!=='undefined'&&window.__CPM_NO_GESTATE)||!p)return {};
   if(p.injured&&(p.injuryWeeks||0)>0){const r=Math.max(0,(p.injuryWeeks||0)-ESTATE_SETT_INF);
-    return r>0?{injuryWeeks:r,returnPenaltyWeeks:0}:{injured:false,injuryWeeks:0,injuryType:null,justRecovered:false,returnPenaltyWeeks:0};}
+    /* [giro 3870 · PO-4097] l'estate da infortunato non passa in silenzio: il medico lo dice alla ripresa (sfuma3814 in src/03) */
+    const _i3870=(typeof window!=='undefined'&&window.__CPM_NO_G3870)?{}:{estateInf3870:{s:(p.season||1)+1,prima:p.injuryWeeks||0,resto:r,tipo:p.injuryType||null,fatto:false}};
+    return r>0?{injuryWeeks:r,returnPenaltyWeeks:0,..._i3870}:{injured:false,injuryWeeks:0,injuryType:null,justRecovered:false,returnPenaltyWeeks:0,..._i3870};}
   return (p.returnPenaltyWeeks||0)>0?{returnPenaltyWeeks:0}:{};}
 function turnoCoppa1480(n,prep){const t=_TC1480[n|0];const _w=typeof window!=='undefined'?window:{};
   if(!t||_w.__CPM_NO_G1480){const N=["","Ottavi di Finale","Quarti di Finale","Semifinale","FINALE"][n|0]||"KO";return prep==="a"?"ai "+N:"i "+N;}

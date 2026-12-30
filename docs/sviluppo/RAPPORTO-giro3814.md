@@ -58,3 +58,17 @@ Misura prima: tornando dal prestito da capitano restavi capitano del club madre 
   «Campione d'Europa! E quel gol l'abbiamo visto tutti. Adesso però qui si riparte da zero.»
 - `src/03` torneo3818 + ramo in sfuma3814; campo facoltativo `p.torneo3818`. Rosso `__CPM_NO_G3818`. Guardiano passaggi-3816 casi 7-9: verde; rosso 14 guasti.
 - Nel rosso il caso 5 una volta ha dato «stagione non cambiata» (lentezza del banco, nel verde passa): da tenere d'occhio.
+
+## Giro 3870 / PO-4097 — l'estate da infortunato
+
+- Prima: l'estate scalava 8 settimane d'infortunio (bug carriera 29/12) senza che nessuno lo dicesse; ripartivi guarito o ancora fermo in silenzio.
+- Ora: `estateInfortunio` (src/17) lascia `p.estateInf3870` {s, prima, resto, tipo}; fra la settimana 2 e la 5 il medico lo dice una volta:
+  «L'infortunio è alle spalle. Hai passato l'estate a lavorare per questo: da oggi ti alleni col gruppo.» oppure
+  «L'estate non è bastata. Ancora 6 settimane di lavoro a parte…» (le settimane di quel momento, non del primo giorno d'estate).
+- Rosso `__CPM_NO_G3870`. Guardiano passaggi-3816 casi 10-11 (fine stagione vera). Il guardiano ora è in due parti (`CPM_PARTE=A` casi 1-5,
+  `B` casi 6-11), ognuna sotto i dieci minuti; verde A e B, rosso A 9 guasti, rosso B 6 guasti.
+- Riparato il controllo: aspettava il cambio di stagione su `__CPM_CAREER.get()`, che a pagina aperta da un po' restituisce un eroe vecchio
+  (misurato: 121 s di attesa con la stagione già cambiata nel salvataggio). Ora legge il salvataggio: fine stagione in 1,5-2 s.
+- Censimento (nessuna modifica, già raccontati nel gioco): svincolo (avviso, registro, schermata svincolato, tre strade, pausa913),
+  Primavera → prima squadra (ProTransitionScreen, saluto della Primavera 1135, «Promosso a gennaio» 323), ritiro (passo «addio»).
+- Prove: passaggi-3816 A/B verde + rosso, test:logic 81/81, save-compat 15/15, career-critical uscita 0. Non girati: gate completo, partita-vera.
