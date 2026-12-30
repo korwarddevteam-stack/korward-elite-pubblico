@@ -69360,6 +69360,13 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
     /* [7.999.159 PO-218, rilievo Codex ×3 e collaudatrice] FUORIGIOCO CONTRO INTERCETTO: _outKind nasce da decideExecution e puo' dire «offside» mentre il motore, che legge la chiave, registra l'intercetto: riquadro e cronaca dicevano «bandierina alzata». Con la chiave intercept il racconto segue il motore. Rosso __CPM_NO_FG218. */
     if(key==='intercept'&&_outKind==='offside'&&!(typeof window!=='undefined'&&window.__CPM_NO_FG218))_outKind='intercepted';
     if(!ok&&_g137&&_g137.fam==='tiro'){const _m137={saved:'saved',wide:'wide',post:'post',blocked:'blocked'}[_g137.esito];if(_m137){_outKind=_m137;if(_m137==='post'&&!_wood)_wood='post';}}/* [7.999.137] il tipo di errore e' quello deciso dal motore */
+    /* [giro 3824 PO-4051, rosso __CPM_NO_G3824, guardiano solo-portiere-3824] DAVANTI AL SOLO PORTIERE NESSUN DIFENSORE MURA IL TIRO. MISURATO (censimento
+       delle 191 scene, tiro murato, partenza fissa): in «Solo davanti al portiere!» il difensore piu' vicino sta a 8,5 u e il pallone tornava indietro
+       senza che nessuno lo toccasse, mentre il riquadro diceva «Murato dalla difesa». Nelle scene di uno contro uno (cn.oneOnOne) la conclusione
+       sbagliata che il motore dava per murata la para il portiere: resta sbagliata, stessa chiave. Chokepoint M1: riquadro, cronaca, 3D e motore
+       leggono _outKind. __CPM_MURA3824 (solo banco) scrive l'esito «murato» come lo scriverebbe il motore. */
+    if(!ok&&_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_MURA3824)_outKind='blocked';
+    if(!ok&&_outKind==='blocked'&&action.rew==='goal'&&_fkSit&&_fkSit.tactic&&_fkSit.tactic.cn&&_fkSit.tactic.cn.oneOnOne&&!(typeof window!=='undefined'&&window.__CPM_NO_G3824))_outKind='saved';
     /* [giro 241, dubbio 3 del giro 223 — SU «STACCO SUL PALO LONTANO» IL PALO SI MOSTRA COME FUORI. Rosso __CPM_NO_G241, guardiano camera-241]
        MISURATO (banco misura-241-gi55, 8 esecuzioni con esito palo, GLB acceso): il colpo di testa parte da (34,7 · -16,3), quasi dalla
        linea di fondo, e taglia tutto lo specchio. Il bersaglio di partenza cade sempre dalla parte del palo lontano (z +6..+9: il segno
