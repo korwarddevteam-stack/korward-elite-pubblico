@@ -10,3 +10,5 @@
 - Non misurato su un telefono.
 
 **Guardiano.** `npm run sala-3836` (passi, passo piu' lungo, stessi oggetti); `CPM_ROSSO=1` fa cadere passi e durata.
+
+**Catena dei giri 3827-3829 e 3836 (sopra la 819): 41 su 41 verdi**, `riunione-2789` al secondo tentativo (misure in corso sulla stessa macchina; da sola la parte N e' verde 3 volte su 3).
