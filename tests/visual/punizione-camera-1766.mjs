@@ -2,7 +2,7 @@
 /* [giro 1766 PO-1993 — rosso __CPM_NO_G1766] GUARDIANO «LA CAMERA SEGUE LA PUNIZIONE DEL COMPAGNO».
    Corpi accesi, telefono 384x758, orologio della pagina a passi di 80 ms. Parata, gol, fuori, barriera.
    VERDE: all'arrivo la porta e' larga almeno 1,25 volte quella di prima del calcio, senza scatti; pallone e testa di chi calcia restano
-   nel quadro. Sulla barriera la camera resta ferma. ROSSO: la porta resta larga uguale.
+   nel quadro. Sulla barriera, dal calcio in poi, la camera resta ferma. ROSSO: dal calcio in poi la porta resta larga uguale ([giro 3888] prima del calcio la camera accompagna la rincorsa).
    Uso: node punizione-camera-1766.mjs · CPM_SOLO=verde|rosso */
 import { startServer, launchBrowser, installCdnRoutes, openMatch, matchPhase, sleep } from './lib/harness.mjs';
 
@@ -26,9 +26,9 @@ async function braccio(rosso, casi) {
     const nome = `${rosso ? 'rosso' : 'verde'} · ${c[0]}`, larg = w => Math.abs(w.inq.po[1][0] - w.inq.po[0][0]) / 2;
     const pre = W.filter(w => w.u > 0.2 && w.u < 1.1), dopo = W.filter(w => w.u >= 1.1 + w.fd && w.u < 1.1 + w.fd + 1.5);
     if (pre.length < 3 || dopo.length < 5) { console.log(`❌ ${nome}: NON GIUDICATO (prima ${pre.length}, dopo ${dopo.length})`); ok = false; continue; }
-    const l0 = larg(pre[0]), l1 = larg(dopo[4]), k = l1 / l0, fuori = dopo.filter(w => !w.inq.b).length, testa = dopo.every(w => w.inq.kn && Math.abs(w.inq.kn[1][0]) < 0.98 && Math.abs(w.inq.kn[1][1]) < 0.98);
+    const fermo = rosso || c[0] === 'blocked', l0 = larg(fermo ? pre.at(-1) : pre[0]), l1 = larg(dopo[4]), k = l1 / l0, fuori = dopo.filter(w => !w.inq.b).length, testa = dopo.every(w => w.inq.kn && Math.abs(w.inq.kn[1][0]) < 0.98 && Math.abs(w.inq.kn[1][1]) < 0.98);
     const salto = Math.max(...W.slice(1).map((w, i) => Math.abs(larg(w) - larg(W[i])) / Math.max(1, (w.u - W[i].u) / 0.08)));
-    const fermo = rosso || c[0] === 'blocked'; const pass = fermo ? Math.abs(k - 1) < 0.03 : (k >= 1.25 && !fuori && testa && salto < 0.1); ok = ok && pass;
+    const pass = fermo ? Math.abs(k - 1) < 0.03 : (k >= 1.25 && !fuori && testa && salto < 0.1); ok = ok && pass;
     console.log(`${pass ? '✅' : '❌'} ${nome}: porta larga ${(l0 * 100).toFixed(0)}% dello schermo prima, ${(l1 * 100).toFixed(0)}% all'arrivo (x${k.toFixed(2)}) · pallone fuori quadro in ${fuori}/${dopo.length} · testa di chi calcia in quadro ${testa ? 'si' : 'no'} · passo massimo ${(salto * 100).toFixed(1)} punti`);
   }
   if (errs.length) { ok = false; console.log('❌ errori in pagina: ' + errs.join(' | ')); }
