@@ -4885,12 +4885,29 @@ function _idleCalmo1029(g,reg){if(typeof window!=='undefined'&&window.__CPM_NO_G
 function _gz1552(url){try{if(typeof window==='undefined'||window.__CPM_NO_G1552||typeof DecompressionStream!=='function'||typeof fetch!=='function')return null;
   const L=window.__CPM_GZ1552;if(!L||!L.length)return null;const n=u=>String(u).replace(/^\.\//,'');if(!_gz1552.s)_gz1552.s=new Set(L.map(n));
   return _gz1552.s.has(n(url))?url+'.gz':null;}catch(_e){return null;}}
-function _carica1552(url,onLoad,onProg,onErr){const ld=new THREE.GLTFLoader();const gz=_gz1552(url);if(!gz){ld.load(url,onLoad,onProg,onErr);return;}
-  fetch(gz).then(r=>{if(!r.ok||!r.body)throw new Error('gz '+r.status);const tot=+r.headers.get('content-length')||0,rd=r.body.getReader(),P=[];let n=0;
+/* [giro 3869 · PO-4096, Antonio 29/12 «deve essere veloce, stabile e di qualità il gioco»] UN FILE SENZA RISPOSTA NON FERMA LA PARTITA. Riprodotto col robot: se alla prima apertura la rete lascia a meta'
+   qualche modello (la richiesta parte e non risponde piu', ne' dati ne' errore: capita passando da una rete all'altra), la promessa resta in cache in attesa per sempre e il 3D non si apre piu',
+   fermo su «Si va in campo» all'80%. Chi perdeva il file con un errore invece lo richiedeva gia' (7.8.1). Ora chi tace per MUTO3869 secondi si abbandona e si richiede, fino a due volte. Una rete solo
+   lenta non c'entra: ogni pezzo arrivato azzera il conto, e finche' arrivano altri file si aspetta fino a 25 s. Il conto va a battiti e non a orologio: un telefono fermo o l'app in secondo piano
+   non lo fanno scattare. Rosso window.__CPM_NO_G3869, guardiano rete-muta-3869, testimone __CPM_W3869. */
+const MUTO3869=6,_RETE3869={k:0};
+function _g3869(){try{return typeof window!=='undefined'&&!window.__CPM_NO_G3869&&typeof fetch==='function'&&typeof AbortController==='function'&&/^https?:$/.test(location.protocol);}catch(_e){return false;}}
+function _byte3869(url,onProg){let prova=0;const una=()=>new Promise((ok,ko)=>{const c=new AbortController();let mio=0,visto=0,zitto=0,k=_RETE3869.k,tutti=0;
+    const iv=setInterval(()=>{if(document.hidden)return;if(mio!==visto){visto=mio;zitto=0;}else zitto++;if(k!==_RETE3869.k){k=_RETE3869.k;tutti=0;}else tutti++;
+      if(zitto>=MUTO3869&&(tutti>=3||zitto>=25)){clearInterval(iv);const e=new Error('nessuna risposta: '+url);e.muto=true;ko(e);try{c.abort();}catch(_e){}}},1000);
+    const passo=()=>{mio++;_RETE3869.k++;};
+    fetch(url,prova?{signal:c.signal,cache:'no-store'}:{signal:c.signal}).then(r=>{passo();if(!r.ok)throw new Error('rete '+r.status+' '+url);if(!r.body)return r.blob();const tot=+r.headers.get('content-length')||0,rd=r.body.getReader(),P=[];let n=0;
+      const giro=()=>rd.read().then(({done,value})=>{if(done)return new Blob(P);passo();P.push(value);n+=value.length;try{if(onProg)onProg({loaded:n,total:Math.max(tot,n)});}catch(_e){}return giro();});return giro();})
+    .then(b=>{clearInterval(iv);ok(b);},e=>{clearInterval(iv);ko(e);});});
+  const giro=()=>una().catch(e=>{if(!e||!e.muto||prova>=2)throw e;prova++;try{const W=window.__CPM_W3869||(window.__CPM_W3869={riprese:0,file:[]});W.riprese++;if(W.file.length<20)W.file.push(String(url).split('/').pop());}catch(_e){}return giro();});return giro();}
+function _carica1552(url,onLoad,onProg,onErr){const ld=new THREE.GLTFLoader();const gz=_gz1552(url),g38=_g3869();
+  const intero=()=>{if(!g38){ld.load(url,onLoad,onProg,onErr);return;}_byte3869(url,onProg).then(b=>b.arrayBuffer()).then(ab=>{try{ld.parse(ab,THREE.LoaderUtils.extractUrlBase(url),onLoad,onErr);}catch(e){onErr(e);}},onErr);};
+  if(!gz){intero();return;}
+  (g38?_byte3869(gz,onProg):fetch(gz).then(r=>{if(!r.ok||!r.body)throw new Error('gz '+r.status);const tot=+r.headers.get('content-length')||0,rd=r.body.getReader(),P=[];let n=0;
     const giro=()=>rd.read().then(({done,value})=>{if(done)return;P.push(value);n+=value.length;try{if(onProg)onProg({loaded:n,total:Math.max(tot,n)});}catch(_e){}return giro();});
-    return giro().then(()=>new Blob(P));})
+    return giro().then(()=>new Blob(P));}))
   .then(b=>b.slice(0,2).arrayBuffer().then(h=>{const u=new Uint8Array(h);return (u[0]===0x1f&&u[1]===0x8b)?new Response(b.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer():b.arrayBuffer();}))
-  .then(ab=>ab,()=>null).then(ab=>{if(!ab){ld.load(url,onLoad,onProg,onErr);return;}
+  .then(ab=>ab,()=>null).then(ab=>{if(!ab){intero();return;}
     try{(window.__CPM_GZ1552N=window.__CPM_GZ1552N||{})[url]=ab.byteLength;}catch(_e){}
     try{ld.parse(ab,THREE.LoaderUtils.extractUrlBase(url),onLoad,onErr);}catch(e){onErr(e);}});}
 /* [giro 1611 · PO-1838, Antonio 23/12 «al movimento del braccio... in molte scene sembrano contorcersi»] LA CORSA NON SI FERMA A OGNI PASSO.

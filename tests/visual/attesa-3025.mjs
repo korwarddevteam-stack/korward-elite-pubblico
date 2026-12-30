@@ -1,6 +1,8 @@
 /* [giro 3025 · PO-3252] guardiano: SOTTO L'ATTESA «SI ENTRA IN CAMPO» LA PROVA VA A FETTE GRANDI, LA BARRA VIVE, LA PERCENTUALE ARRIVA IN FONDO.
    Stesso percorso di attesa-3024. VERDE: riflesso della barra presente e con l'animazione in corsa; percentuale vista oltre il 97% prima che
    l'attesa si tolga; fette della prova del primo fotogramma sotto l'attesa almeno un terzo in meno del rosso; nessun errore di pagina.
+   Dal giro 3716 meta' della prova parte mentre si montano i corpi (voci 'semina', non 'prova'), in tutti e due i bracci: restavano 11 fette contro
+   15 e il rapporto non misurava piu' il 3025 (rosso gia' sulla 817, attesa sana). Qui il 3716 e' spento in entrambi i bracci: 17 contro 29.
    ROSSO __CPM_NO_G3025: niente riflesso, percentuale ferma al 97%, fette come il giro 1467.
    (Sotto, la nota del giro 3024 da cui viene il percorso.)
    [giro 3024 · PO-3251] L'ATTESA «SI ENTRA IN CAMPO» DICE COSA STA FACENDO.
@@ -19,7 +21,7 @@ const esiti = {};
 for (const rosso of [false, true]) {
   const br = rosso ? 'rosso' : 'verde';
   const errs = []; const { ctx, page } = await apriBancoV2(b, port, { k: 't412', w: 412, h: 915, touch: true }, { errs });
-  await page.evaluate((R0) => { window.__CPM_GLB = true; window.__CPM_COMEVERO703 = 1; window.__CPM_WALKTEST74 = 1; if (R0) window.__CPM_NO_G3025 = 1; window.__CPM_W720 = { n: 0, log: [], pz: [] };
+  await page.evaluate((R0) => { window.__CPM_GLB = true; window.__CPM_COMEVERO703 = 1; window.__CPM_WALKTEST74 = 1; window.__CPM_NO_G3716 = 1;/* vedi sotto, giro 3716 */ if (R0) window.__CPM_NO_G3025 = 1; window.__CPM_W720 = { n: 0, log: [], pz: [] };
     const D = window.__D3024 = { camp: 0, conRiq: 0, passi: [], indietro: 0, falsi: 0, vecchio: 0, ult: null, inizio: null, fine: null, riflesso: 0, vivo: 0, pmax: 0, fette: 0 }; let pP = 0, pC = 0;
     new MutationObserver(() => { const x = document.querySelector('[data-cpm="avanz3024"]'); const m = x && /· (\d+)%/.exec(x.textContent || ''); if (m && +m[1] > D.pmax) D.pmax = +m[1]; }).observe(document.documentElement, { subtree: true, childList: true, characterData: true });/* ogni cambio del testo, non solo i campioni */
     setInterval(() => { const a = document.querySelector('[data-cpm="attesa703"]'); if (!a) { if (D.inizio != null && D.fine == null) D.fine = performance.now(); return; } if (D.inizio == null) D.inizio = performance.now(); D.camp++;
