@@ -53942,6 +53942,8 @@ function rosterRows(roster){
 function _bozza3801(){try{if(typeof window==='undefined')return null;const q=(new URLSearchParams(location.search)).get('formbozza');const v=window.__CPM_FORM3801||q;if(v==="a"||v==="b")return v;
   if(window.__CPM_NO_G3801)return null;return(typeof _F2794==='function'&&_F2794())?"b":null;}catch(_e){return null;}}
 function _cogn3801(n){try{return((typeof _surnBG==="function")?_surnBG(n||""):(n||"").split(" ").slice(-1)[0]).toUpperCase();}catch(_e){return String(n||"").toUpperCase();}}
+/* numero leggibile sul fondo scuro: una maglia scura (nera, blu notte) presta il secondo colore del club, o il bianco */
+function _num3801(kit,team){try{const L=c=>{const q=hexToRgb(c);return (0.2126*q.r+0.7152*q.g+0.0722*q.b)/255;};if(L(kit)>=0.28)return kit;const c2=team&&team.c2;if(c2&&L(c2)>=0.28)return c2;}catch(e){}return TINTE.testo;}
 function _rgba3801(h,a){try{const c=hexToRgb(h);return "rgba("+c.r+","+c.g+","+c.b+","+a+")";}catch(e){return "rgba(255,255,255,"+a+")";}}
 const _CSS3801="@keyframes cpmCade3801{from{opacity:0;transform:translate(-50%,-140%) scale(.6)}to{opacity:1;transform:translate(-50%,-100%) scale(1)}}"
  +"@keyframes cpmFaro3801{0%,100%{opacity:.7}50%{opacity:1}}"
@@ -53955,12 +53957,15 @@ function Scena3801({tipo,homeTeam,awayTeam,player,hRows,aRows,homeKit,awayKit,lb
   const pc=W>=1100&&H>=600;
   const mov=!(()=>{try{return window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(_e){return false;}})();
   const t0=React.useRef(0);if(!t0.current)t0.current=Date.now();const da=Date.now()-t0.current;const anima=mov&&da<1500;
-  const eroeCasa=!!(player&&hRows.some(r=>r.some(p=>p.name===player.name)));
-  const nostri={team:eroeCasa?homeTeam:awayTeam,rows:eroeCasa?hRows:aRows,kit:eroeCasa?homeKit:awayKit};
-  const loro={team:eroeCasa?awayTeam:homeTeam,rows:eroeCasa?aRows:hRows,kit:eroeCasa?awayKit:homeKit};
+  const _in3801=rs=>!!(player&&rs.some(r=>r.some(p=>p.name===player.name)));
+  /* in panchina l'eroe non sta negli undici: la sua squadra si riconosce dal club (prima veniva presa quella avversaria) */
+  const eroeCasa=_in3801(hRows)||(!_in3801(aRows)&&!(player&&player.club&&awayTeam&&player.club.id===awayTeam.id));
+  const nostri={team:eroeCasa?homeTeam:awayTeam,rows:eroeCasa?hRows:aRows,kit:eroeCasa?homeKit:awayKit};nostri.nc=_num3801(nostri.kit,nostri.team);
+  const loro={team:eroeCasa?awayTeam:homeTeam,rows:eroeCasa?aRows:hRows,kit:eroeCasa?awayKit:homeKit};loro.nc=_num3801(loro.kit,loro.team);
   const cH=(homeTeam&&homeTeam.c)||"#334155",cA=(awayTeam&&awayTeam.c)||"#334155";
   const stadio=(()=>{try{return getStadiumName(homeTeam);}catch(_e){return "";}})();
-  const sub=[lbl,round,stadio].filter(Boolean).join(" · ");
+  const _dby3801=(()=>{try{return typeof isDerby==="function"?isDerby(homeTeam&&homeTeam.id,awayTeam&&awayTeam.id):null;}catch(_e){return null;}})();
+  const sub=[_dby3801&&_dby3801.name,lbl,round,stadio].filter(Boolean).join(" · ");
   const tasti=(<div style={{display:"flex",gap:SP.sm,position:"sticky",bottom:0,zIndex:5,padding:`${SP.sm}px 0`,background:"linear-gradient(180deg,rgba(9,12,20,0),rgba(9,12,20,0.97) 22%)",paddingTop:SP.md}}>
     <Btn data-pesante213="" onClick={onSkip} v="ghost" style={{flex:"0 0 auto"}}>Salta l'ingresso</Btn>
     <Btn data-pesante213="" onClick={onContinue} v="primary" tinta235={tinta} size="lg" style={{flex:1}}>Ingresso in campo</Btn></div>);
@@ -54023,7 +54028,7 @@ function Scena3801({tipo,homeTeam,awayTeam,player,hRows,aRows,homeKit,awayKit,lb
   /* ===================== BOZZA B — LA GRANDE SFIDA ===================== */
   const tutti=r=>r.flat();
   const rivale=(()=>{const r=loro.rows[0];return(r&&r[0])||null;})();/* la rosa non porta una valutazione: si mostra il loro attaccante, detto per quello che e' */
-  const io=player?tutti(nostri.rows).find(p=>p.name===player.name):null;
+  const io=player?(tutti(nostri.rows).find(p=>p.name===player.name)||(panca?{name:player.name,num:player.jerseyNum||""}:null)):null;
   const [vista,setVista]=React.useState(0);
   const reparti=rows=>{const n=rows.length;return rows.map((row,i)=>({nome:i===n-1?"Portiere":i===0?"Attacco":i===n-2?"Difesa":"Centrocampo",row})).reverse();};
   const lista=(side,tipoF)=>(<div style={{display:"flex",flexDirection:"column",gap:SP.sm}}>
@@ -54032,7 +54037,7 @@ function Scena3801({tipo,homeTeam,awayTeam,player,hRows,aRows,homeKit,awayKit,lb
       <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(150px,1fr))",gap:6}}>
         {g.row.map((pl,pi)=>{const isP=!!player&&pl.name===player.name;return(<div key={pi} data-cpm={isP?"eroe339":undefined} className={anima?"cpm-a3801":undefined} style={{display:"flex",alignItems:"center",gap:SP.sm,padding:"2px 8px 2px 2px",borderRadius:RAD.sm,background:isP?"linear-gradient(90deg,rgba(253,214,99,.28),rgba(253,214,99,.06))":"rgba(255,255,255,0.05)",border:"1px solid "+(isP?"rgba(253,214,99,.6)":"rgba(255,255,255,0.08)"),animation:anima?`cpmSu3801 .35s ease-out ${gi*90+pi*30-da}ms backwards`:"none"}}>
           {(()=>{try{return <Figurina tipo={tipoF} chiave={pl.name} larg={pc?34:28}/>;}catch(_e){return null;}})()}
-          <span className="cpm-num" style={{fontFamily:FONT_TV,fontWeight:FW.black,fontSize:FS.subhead,color:side.kit,minWidth:22,textAlign:"right",textShadow:"0 1px 2px rgba(0,0,0,.6)"}}>{pl.num}</span>
+          <span className="cpm-num" style={{fontFamily:FONT_TV,fontWeight:FW.black,fontSize:FS.subhead,color:side.nc||side.kit,minWidth:22,textAlign:"right",textShadow:"0 1px 2px rgba(0,0,0,.6)"}}>{pl.num}</span>
           <span style={{fontWeight:FW.bold,fontSize:FS.body,color:isP?TINTE.oro:TINTE.testo,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis",minWidth:0}}>{_cogn3801(pl.name)}</span></div>);})}
       </div></div>))}
   </div>);
@@ -54041,10 +54046,10 @@ function Scena3801({tipo,homeTeam,awayTeam,player,hRows,aRows,homeKit,awayKit,lb
     {(()=>{try{return <Figurina tipo={tipoF} chiave={pl.name} larg={pc?96:72}/>;}catch(_e){return null;}})()}
     <div style={{minWidth:0,textAlign:dx?"right":"left"}}>
       <div style={{fontSize:FS.caption,fontWeight:FW.bold,color:dx?"rgba(255,255,255,0.7)":TINTE.oro,textTransform:"uppercase",letterSpacing:1}}>{titolo}</div>
-      <div style={{fontFamily:FONT_TV,fontWeight:FW.black,fontSize:pc?FS.display:FS.h,lineHeight:1,color:TINTE.testo,textTransform:"uppercase",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}><span style={{color:kit}}>{pl.num} </span>{_cogn3801(pl.name)}</div>
+      <div style={{fontFamily:FONT_TV,fontWeight:FW.black,fontSize:pc?FS.display:FS.h,lineHeight:1,color:TINTE.testo,textTransform:"uppercase",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}><span style={{color:_num3801(kit,team)}}>{pl.num} </span>{_cogn3801(pl.name)}</div>
       <div style={{display:"flex",gap:SP.md,marginTop:4,justifyContent:dx?"flex-end":"flex-start",flexWrap:"wrap"}}>{righe.map(([n,t],i)=>(<span key={i} style={{fontSize:FS.small,color:"rgba(255,255,255,0.75)"}}><b className="cpm-num" style={{fontFamily:FONT_TV,fontSize:FS.subhead,color:TINTE.testo}}>{n}</b> {t}</span>))}</div>
     </div></div>);
-  const grande=/final|derby|semifinal/i.test([lbl,round].join(" "))||(homeTeam&&homeTeam.lg==="Nazionale")||(awayTeam&&awayTeam.lg==="Nazionale");/* finali, derby e Nazionale: cornice d'oro */
+  const _r3801=String(round||"");const grande=(/(^|[·\s])(semi)?finale(\s|$)/i.test(_r3801)&&!/di finale/i.test(_r3801))||!!_dby3801||(homeTeam&&homeTeam.lg==="Nazionale")||(awayTeam&&awayTeam.lg==="Nazionale");/* finali, derby e Nazionale: cornice d'oro */
   const scontro=(<div data-cpm="scontro3801" style={{position:"relative",overflow:"hidden",borderRadius:RAD.md,boxShadow:grande?"0 0 0 2px rgba(253,214,99,.85),0 0 28px rgba(253,214,99,.35)":"none",padding:pc?`${SP.xxl}px ${SP.lg}px`:`52px ${SP.md}px ${SP.md}px`,background:`linear-gradient(105deg,${cH} 0 49.6%,#05070f 49.6% 50.4%,${cA} 50.4% 100%)`}}>
     <div aria-hidden="true" style={{position:"absolute",inset:0,background:"radial-gradient(80% 120% at 50% 50%,rgba(5,7,15,.15),rgba(5,7,15,.75))"}}/>
     {indietro}
@@ -54059,16 +54064,16 @@ function Scena3801({tipo,homeTeam,awayTeam,player,hRows,aRows,homeKit,awayKit,lb
     <div style={{display:"flex",flexDirection:dx?"row-reverse":"row",alignItems:"center",gap:SP.sm,minWidth:0,maxWidth:"100%"}}>
       {(()=>{try{return <Figurina tipo={tipoF} chiave={pl.name} larg={52}/>;}catch(_e){return null;}})()}
       <div style={{minWidth:0,textAlign:dx?"right":"left"}}><div style={{fontSize:FS.caption,fontWeight:FW.bold,color:dx?"rgba(255,255,255,0.7)":TINTE.oro,textTransform:"uppercase",letterSpacing:.5}}>{titolo}</div>
-        <div className="cpm-num" style={{fontFamily:FONT_TV,fontWeight:FW.black,fontSize:FS.title,color:kit,lineHeight:1}}>{pl.num}</div></div></div>
+        <div className="cpm-num" style={{fontFamily:FONT_TV,fontWeight:FW.black,fontSize:FS.title,color:_num3801(kit,team),lineHeight:1}}>{pl.num}</div></div></div>
     <div style={{fontFamily:FONT_TV,fontWeight:FW.black,fontSize:FS.subhead,lineHeight:1.1,color:TINTE.testo,textTransform:"uppercase",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis",maxWidth:"100%"}}>{_cogn3801(pl.name)}</div>
     {righe.length>0&&<div style={{display:"flex",gap:SP.sm,flexWrap:"wrap"}}>{righe.map(([n,t],i)=>(<span key={i} style={{fontSize:FS.caption,color:"rgba(255,255,255,0.75)"}}><b className="cpm-num" style={{fontFamily:FONT_TV,fontSize:FS.bodyLg,color:TINTE.testo}}>{n}</b> {t}</span>))}</div>}
   </div>);
   const duelloTel=(<div data-cpm="duello3801" style={{display:"flex",gap:SP.sm,alignItems:"flex-start",padding:SP.md,borderRadius:RAD.md,background:`linear-gradient(90deg,${_rgba3801((nostri.team&&nostri.team.c)||"#334155",0.40)},rgba(5,7,15,0.5) 50%,${_rgba3801((loro.team&&loro.team.c)||"#334155",0.40)})`,border:"1px solid rgba(255,255,255,0.12)"}}>
-    {mini(io,"giocatore",nostri.team,nostri.kit,"Tu",st,false)}
+    {mini(io,"giocatore",nostri.team,nostri.kit,panca?"Tu · panchina":"Tu",st,false)}
     <span aria-hidden="true" style={{alignSelf:"center",fontFamily:FONT_TV,fontWeight:FW.black,fontSize:FS.title,color:TINTE.oro}}>VS</span>
     {mini(rivale,"avversario",loro.team,loro.kit,"Il loro attaccante",[],true)}</div>);
   const duello=!pc?duelloTel:(<div data-cpm="duello3801" style={{display:"flex",flexDirection:pc?"row":"column",gap:SP.sm,alignItems:"stretch"}}>
-    {scheda(io,"giocatore",nostri.team,nostri.kit,"Tu, stagione",st,false)}
+    {scheda(io,"giocatore",nostri.team,nostri.kit,panca?"Tu · in panchina":"Tu, stagione",st,false)}
     
     {scheda(rivale,"avversario",loro.team,loro.kit,"Il loro attaccante",[],true)}
   </div>);
