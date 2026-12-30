@@ -62,8 +62,8 @@ for (const nome of ['verde', 'rosso']) { if (SOLO && SOLO !== nome) continue; co
   if (r.mid < 12 || r.corpi < 2) motivi.push(`S non giudicato: ${r.mid} righe da ${r.corpi} scivolate (servono 12 · 2)`);
   else if (!rosso && r.corpoP90 > 0.10) motivi.push(`S: p90 del corpo ${f(r.corpoP90)} u > 0,10`);
   else if (rosso && r.corpoMed < 0.35) motivi.push(`S: il rosso non riproduce (mediana ${f(r.corpoMed)} u, attesa >= 0,35)`);
-  /* E: l'eroe forzato su ogni clip della sua scivolata [giro 682] */
-  const E = await scene381(b, port, { flags: rosso ? '__CPM_NO_G381A,__CPM_NO_G682' : '', nome: 'Eroe682', piano: CLIP_EROE.flatMap(c => [[31, 'success', c], [168, 'fail', c]]) });
+  /* E: l'eroe forzato su ogni clip della sua scivolata [giro 682] *//* [giro 3887] dal giro 3202 l'eroe scivola solo con mx-soccer-tackle-2 e la scelta esce prima della forzatura: le altre tre clip (ancora di difensori e compagni) davano 0 righe. __CPM_NO_G3202 in entrambi i bracci rida' alla sonda le quattro clip. */
+  const E = await scene381(b, port, { flags: '__CPM_NO_G3202' + (rosso ? ',__CPM_NO_G381A,__CPM_NO_G682' : ''), nome: 'Eroe682', piano: CLIP_EROE.flatMap(c => [[31, 'success', c], [168, 'fail', c]]) });
   if (E.errori.length) motivi.push('errori di pagina (eroe): ' + E.errori[0]);
   const eR = {}; for (const c of CLIP_EROE) eR[c] = E.righe.filter(x => x[2] && x[3] === c && x[4] >= 0.3 && x[4] <= 0.7 && x[5] >= 0.8 && x[6] != null).map(x => x[6]).sort((p, q) => p - q);
   const q = (a, p) => a.length ? a[Math.min(a.length - 1, Math.floor(a.length * p))] : null;
@@ -76,12 +76,12 @@ for (const nome of ['verde', 'rosso']) { if (SOLO && SOLO !== nome) continue; co
     if (mt.length >= 6 && q(mt, 0.9) < 0.25) motivi.push(`E: il rosso non riproduce su mx-soccer-tackle (p90 ${f(q(mt, 0.9))} u, atteso >= 0,25)`); }
   /* F: la fila */
   const F = await fila381(b, port, rosso ? '__CPM_NO_G381B' : '');
-  const anim = F.corpi.filter(c => c.n > 0), jog = anim.filter(c => /(^|,)jog(,|$)/.test(c.clips)), lunghi = anim.filter(c => c.maxSt > 1.5), moltoLunghi = anim.filter(c => c.maxSt >= 3);
+  const anim = F.corpi.filter(c => c.n > 0), jog = anim.filter(c => c.jMax >= 0.3)/* [giro 3887] jog a corpo fermo per almeno 0,3 s: prima bastava che la clip fosse montata, e nel primo fotogramma della scena (0,07 s, prima del passo) lo e' su tutti */, lunghi = anim.filter(c => c.maxSt > 1.5), moltoLunghi = anim.filter(c => c.maxSt >= 3);
   const peggiore = anim.reduce((m, c) => (!m || c.maxSt > m.maxSt) ? c : m, null);
-  console.log(`[${nome}] (F) walkout ${F.visto ? 'visto' : 'NON visto'} · corpi animati ${anim.length} · con clip jog ${jog.length} · locomozione da fermo oltre 1,5 s: ${lunghi.length} corpi (oltre 3 s: ${moltoLunghi.length}) · striscia piu' lunga ${peggiore ? f(peggiore.maxSt, 2) + ' s (#' + peggiore.id + (peggiore.maxStSch ? ', a schermo' : '') + ')' : '—'}`);
+  console.log(`[${nome}] (F) walkout ${F.visto ? 'visto' : 'NON visto'} · corpi animati ${anim.length} · con jog da fermo ${jog.length} · locomozione da fermo oltre 1,5 s: ${lunghi.length} corpi (oltre 3 s: ${moltoLunghi.length}) · striscia piu' lunga ${peggiore ? f(peggiore.maxSt, 2) + ' s (#' + peggiore.id + (peggiore.maxStSch ? ', a schermo' : '') + ')' : '—'}`);
   if (F.errori.length) motivi.push('errori di pagina (fila): ' + F.errori[0]);
   if (!F.visto || anim.length < 40) motivi.push(`F non giudicato: walkout ${F.visto}, ${anim.length} corpi animati (servono 40)`);
-  else if (!rosso) { if (jog.length) motivi.push(`F: ${jog.length} corpi con la clip jog`); if (lunghi.length) motivi.push(`F: ${lunghi.length} corpi con locomozione da fermo oltre 1,5 s`); }
+  else if (!rosso) { if (jog.length) motivi.push(`F: ${jog.length} corpi con la jog da fermo`); if (lunghi.length) motivi.push(`F: ${lunghi.length} corpi con locomozione da fermo oltre 1,5 s`); }
   else if (moltoLunghi.length < 5) motivi.push(`F: il rosso non riproduce (${moltoLunghi.length} corpi oltre 3 s, attesi >= 5)`);
   /* braccio e motivo stampati per ultimi */
   righe.push(motivi.length ? `✗ braccio ${nome}: ${motivi.join(' · ')}` : `✓ braccio ${nome}: ${rosso ? 'scivolate a mezz\'aria (anche dell\'eroe) e corsa da fermi si riproducono senza le riparazioni' : 'scivolate sul prato (anche l\'eroe, su ogni sua clip), nessuno corre da fermo nella fila'}`);

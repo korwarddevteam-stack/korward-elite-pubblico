@@ -26,6 +26,7 @@ async function braccio(rosso) {
     const b = (h, extra) => ({ proStatus: 'pro', season: 1, week: 10, coachTrust: 50, fidN2437: { s: 1, n: 0 }, matchHistory: h, ...(extra || {}) });
     const t = p => votiFid2437(p).coachTrust;
     return { alta: t(b(mh(7.6, 5))), media: t(b(mh(7.2, 4))), neutra2: t(b(mh(6.8, 5))), bassa: t(b(mh(5.0, 5))), neutra: t(b(mh(6.2, 5))),
+      nonEntrato: t(b([{ rating: 0, minutesPlayed: 0, matchStatus: 'bench' }, { rating: 0, minutesPlayed: 0 }, { rating: 0 }])), nonEntratoRosso: (() => { window.__CPM_NO_G2437N = 1; const x = t(b([{ rating: 0, minutesPlayed: 0, matchStatus: 'bench' }, { rating: 0, minutesPlayed: 0 }, { rating: 0 }])); window.__CPM_NO_G2437N = undefined; return x; })(), giocataBassa: t(b([{ rating: 5.0, minutesPlayed: 20 }])),
       senzaVoto: t(b([{ rating: null }, { nonConvocato: true, rating: 7.8 }, { squalificato: true, rating: 7.8 }])),
       prim: t(b(mh(7.6, 5), { proStatus: 'u18' })), primoPassaggio: votiFid2437({ proStatus: 'pro', season: 1, coachTrust: 50, matchHistory: mh(7.6, 9) }).coachTrust,
       stagione: votiFid2437({ ...b(mh(7.6, 3)), season: 2 }).coachTrust, secondoGiro: (() => { const p1 = votiFid2437(b(mh(7.6, 5))); return votiFid2437(p1).coachTrust; })(),
@@ -48,6 +49,9 @@ if (u.neutra2 !== 50) fail.push(`A: voti 6,8 (il voto neutro di difficolta-156) 
 if (Math.abs(u.bassa - 44) > 0.01) fail.push(`A: 5 partite a 5,0 → -6 (${u.bassa})`);
 if (u.neutra !== 50) fail.push(`A: voti 6,2 → 0 (${u.neutra})`);
 if (u.senzaVoto !== 50) fail.push(`A: senza voto / non convocato / squalificato → 0 (${u.senzaVoto})`);
+if (u.nonEntrato !== 50) fail.push(`A: chi non entra in campo (minuti 0, voto 0) non perde fiducia (${u.nonEntrato}, dal giro 1325)`);
+if (!(u.nonEntratoRosso < 47)) fail.push(`rosso 2437N: con __CPM_NO_G2437N il voto 0 torna a costare −1,2 a partita (${u.nonEntratoRosso})`);
+if (u.giocataBassa !== 48.8) fail.push(`A: una gara giocata con voto 5,0 costa ancora 1,2 (${u.giocataBassa})`);
 if (u.prim !== 50) fail.push(`A: la Primavera non e' toccata (${u.prim})`);
 if (u.primoPassaggio !== 50) fail.push(`A: al primo passaggio niente arretrati (${u.primoPassaggio})`);
 if (u.stagione !== 50) fail.push(`A: cambio stagione = si riparte, nessun salto (${u.stagione})`);

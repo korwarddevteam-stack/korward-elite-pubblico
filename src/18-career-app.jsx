@@ -928,7 +928,7 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
      scrive simulaPronto929Ref nel disegno, la guardia delle finestre la scrive guardia929Ref), dopo il disegno compare la nuvoletta. Mai sopra
      la guida del primo giorno, il wizard d'apertura, la fila delle finestre (_fila23), le Opzioni o una festa. */
   /* [giro 2655 · PO-2882] ultima lezione della guida: la fiducia del mister, in Home dopo la prima partita ufficiale, a finestre chiuse */
-  const _g55c=useGuida2655(_fil&&_g3000(3018)?(tab==="dashboard"&&screen==="dashboard"&&player.tutorialDone===true&&(((player.matches||0)===0&&!(_g3772()&&player.casa3772))||(leggi2655()||{}).riv&&!casaViva3772(player))?["saluto"]:[]):screen===(_fil?"tu":"dashboard")&&tab===(_fil?"tu":"dashboard")&&(player.matches||0)>0&&!player.contractExpired&&_g235()?["fiducia"]:[],"home|"+(player.week||1)+"|"+(player.matches||0));
+  const _g55c=useGuida2655(_fil&&_g3000(3018)?(tab==="dashboard"&&screen==="dashboard"&&player.tutorialDone===true&&(((player.matches||0)===0&&!(_g3772()&&casaDi3926(player)))||(leggi2655()||{}).riv&&!casaViva3772(player))?["saluto"]:[]):screen===(_fil?"tu":"dashboard")&&tab===(_fil?"tu":"dashboard")&&(player.matches||0)>0&&!player.contractExpired&&_g235()?["fiducia"]:[],"home|"+(player.week||1)+"|"+(player.matches||0));
   const _sett2655=React.useRef(null);if(_g55c.k)_sett2655.current=player.season+"|"+player.week;/* un avviso per volta: «Hai poco tempo?» aspetta la settimana dopo la lezione */
   const[simula929,setSimula929]=useState(false);const simulaPronto929Ref=useRef(false);const guardia929Ref=useRef(false);simulaPronto929Ref.current=false;
   useEffect(()=>{if(simula929||!_g929())return;const _s=player&&player.suggerimenti929;if(!_s||_s.veloce)return;
@@ -4887,6 +4887,12 @@ const getThisWeekMatchday=()=>{
   useEffect(()=>{try{const q=acquisto3244(player);if(!q)return;/* [giro 3244] il club compra un tuo ex compagno */
     setPlayer(p=>applica3244(p,q));if(q.arrivo){if(_g3243v()){setArrivo3244(q.arrivo);return;}/* [giro 3243 grafica] l'arrivo si vede in faccia */const t=testo3244(q.arrivo);setTimeout(()=>notify(t.avviso,TH.accent),900);}}catch(_e){}},[player.season,player.week,player.club&&player.club.id,player.proStatus]);// eslint-disable-line
   try{eroeClubNaz947(player&&player.proStatus==="pro"&&player.club?player.club.id:null);}catch(_e){}/* [Nazionale dai club] lo slot 10 del club dell'eroe non si convoca *//* [giro 878] la rosa del club sa del senatore ceduto (dato del salvataggio), a ogni disegno */
+  /* [giro 3862 · PO-4089] i convocabili della Nazionale si preparano a tratti da 8 ms a schermo fermo (mai in partita, mai con un dito giu'),
+     cosi' la scheda Nazionale si apre senza rifare le rose di tutti i club. */
+  useEffect(()=>{if(player.proStatus!=="pro"||(typeof window!=="undefined"&&window.__CPM_NO_G3862))return;let t=0;
+    const giro=()=>{try{const T=window.__CPM_TOCCO219;if(window.__CPM_IN_PARTITA923||document.hidden||(T&&performance.now()-(T.t||0)<1200)){t=setTimeout(giro,1500);return;}
+      if(scaldaConv3862(player.season,8)){window.__CPM_CONV3862=(window.__CPM_CONV3862|0)+1;return;}t=setTimeout(giro,50);}catch(_e){}};
+    t=setTimeout(giro,5000);return()=>clearTimeout(t);},[player.season,player.week,player.proStatus,player.club&&player.club.id]);
   const sagaView=(p)=>{try{
     if((p.proStatus||"u18")!=="pro")return null;
     if(svincolato2100(p))return null;/* [giro 2100] le saghe sono del club */

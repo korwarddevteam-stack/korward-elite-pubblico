@@ -566,17 +566,21 @@ function voltoEroeId23(){const E=_eroe23();if(!E)return null;if(E.volto)return E
 const VOLTI_BIMBI1095=[35,357,920,969,871,819,174,515,153,813,390,999,782,562,636,133,171,610,51,334,243,617,837,394,472,840,40,789,556,747,156,600,608,291,863,785,531,777,105,614,149,504,727,122,592,248,820,188,500];
 /* [giro 3759 · PO-3986, Antonio 29/12 «la Nadia Fracassi la fai diventare più figa»] LA VOCE CHE TI ACCOMPAGNA HA UN RITRATTO SUO, lo stesso ovunque compare: personaggio
    inventato, nato dal volto 8 del catalogo (tools/ritratti/nadia-3759.py). Il volto 8 non lo prende piu' nessun'altra giornalista. Rosso __CPM_NO_G3759. */
-const VOCE3759={chi:"nadia-fracassi",n:1001,f:"voci/nadia-fracassi.webp",da:8};
+/* [giro 3926 · PO-4153, Antonio 30/12 «deve avere l'aspetto aggiornato, non quello vecchio […] con i capelli corti, ma la donna di colore con i capelli lunghi in tutto il gioco»] I NUMERI
+   1001 e 1002 li hanno presi anche i presidenti (PRES_TIPI): sedici club avevano per presidente Nadia o Corrado, e chi cercava lei per numero trovava lui. Le voci hanno numeri che nessun
+   catalogo usa; il volto di prima (`via`: 844 per Nadia, capelli corti; 501 per Corrado) e quello da cui nasce il ritratto non li prende piu' nessuno. Rosso __CPM_NO_G3926V. */
+const _g3926v=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3926V),_nVoce=v=>_g3926v()?v.n:v.n-8000;
+const VOCE3759={chi:"nadia-fracassi",n:9001,f:"voci/nadia-fracassi.webp",da:8,via:[8,844]};
 /* [giro 3781 · PO-4008, Antonio 29/12 «Cura la grafica allo stesso modo dei due Caronte, ok ai volti»] anche Corrado Bertelli ha il ritratto suo, con la stessa cura (luce, sorriso,
    grandezza della testa, blu della telecronaca): tools/ritratti/corrado-3781.py, dal volto 501, che nessun altro giornalista prende piu'. Rosso __CPM_NO_G3781. */
-const VOCE3781={chi:"corrado-bertelli",n:1002,f:"voci/corrado-bertelli.webp",da:501};
+const VOCE3781={chi:"corrado-bertelli",n:9002,f:"voci/corrado-bertelli.webp",da:501,via:[501]};
 const _g3781=()=>typeof window!=='undefined'&&!window.__CPM_NO_G3781;
 const ACCESO3759=true;/* Antonio 29/12 19:29 «Quello nuovo!» */
 const _g3759=()=>typeof window!=='undefined'&&!window.__CPM_NO_G3759&&(ACCESO3759||!!window.__CPM_G3759);
 function voltoId23(tipo,chiave,salto){
   const I=VOLTI23.idx;if(!I)return null;
   const sl=_slugVolto(chiave);const t=tipo||"giocatore";
-  if(t==="giornalista_f"&&sl===VOCE3759.chi&&_g3759())return VOCE3759.n;if(t==="giornalista"&&sl===VOCE3781.chi&&_g3781())return VOCE3781.n;
+  if(t==="giornalista_f"&&sl===VOCE3759.chi&&_g3759())return _nVoce(VOCE3759);if(t==="giornalista"&&sl===VOCE3781.chi&&_g3781())return _nVoce(VOCE3781);
   if(t==="padre"){/* [giro 860 · PO-1087] il padre del figlio d'arte porta il volto che aveva da eroe (famiglia.padre.voltoEroe): chiave «volto-N» */
     if(typeof window!=='undefined'&&window.__CPM_NO_G860)return null;const m=/^volto-(\d+)$/.exec(sl);return m?+m[1]:null;}
   if(t==="giocatore"){const E=_eroe23();
@@ -609,7 +613,7 @@ function voltoId23(tipo,chiave,salto){
      giorno, soglia 5; gli altri volti dello stesso giro al massimo 3,0). Provato e tolto: smorzare il lucido in cottura su tutti i volti
      (6,2 -> 5,8, la striscia e' grigia, non piu' chiara della pelle). Lo staff non lo pesca piu'. Rosso window.__CPM_NO_G1099. */
   const _no1099=(typeof window!=='undefined'&&window.__CPM_NO_G1099)?null:_LUCIDI1099;
-  for(let k=0;k<pool.length;k++){const n=pool[(i+k)%pool.length].n;if(n===riservato)continue;if(n===VOCE3759.da&&t==="giornalista_f"&&_g3759())continue;if(n===VOCE3781.da&&t==="giornalista"&&_g3781())continue;if(_no1099&&t!=="giocatore"&&t!=="avversario"&&_no1099.has(n))continue;if(salti-->0)continue;return n;}
+  for(let k=0;k<pool.length;k++){const n=pool[(i+k)%pool.length].n;if(n===riservato)continue;if(t==="giornalista_f"&&_g3759()&&(_g3926v()?VOCE3759.via.includes(n):n===VOCE3759.da))continue;if(n===VOCE3781.da&&t==="giornalista"&&_g3781())continue;if(_no1099&&t!=="giocatore"&&t!=="avversario"&&_no1099.has(n))continue;if(salti-->0)continue;return n;}
   return null;
 }
 /* [23/09 POC] UNA PERSONA, UNA FACCIA, IN OGNI SCENA. Dentro un `ScenaVolti23` ogni figurina registra il volto che mostra; se
@@ -617,7 +621,7 @@ function voltoId23(tipo,chiave,salto){
    rendering (deterministico), e fuori dalle collisioni il volto resta quello di sempre. */
 const ScenaCtx23=React.createContext(null);
 function ScenaVolti23({children}){const r=React.useRef(null);if(!r.current)r.current={chi:new Map(),perChiave:new Map()};return <ScenaCtx23.Provider value={r.current}>{children}</ScenaCtx23.Provider>;}
-function _fileVolto23(n){const I=VOLTI23.idx;if(!I||n==null)return null;if(n===VOCE3759.n)return I.base+VOCE3759.f;if(n===VOCE3781.n)return I.base+VOCE3781.f;const r=I.g.find(x=>x.n===n)||I.s.find(x=>x.n===n);return r?I.base+r.f:null;}
+function _fileVolto23(n){const I=VOLTI23.idx;if(!I||n==null)return null;if(n===_nVoce(VOCE3759))return I.base+VOCE3759.f;if(n===_nVoce(VOCE3781))return I.base+VOCE3781.f;const r=I.g.find(x=>x.n===n)||I.s.find(x=>x.n===n);return r?I.base+r.f:null;}
 function voltoUrl(tipo,chiave,voltoId){
   try{
     const k=(tipo||"giocatore")+"/"+_slugVolto(chiave);
@@ -641,7 +645,7 @@ function voltoUrl(tipo,chiave,voltoId){
 function _g236(){return !(typeof window!=='undefined'&&window.__CPM_NO_G236);}
 function Figurina({tipo="giocatore",chiave,nome,ruolo,col,col2,larg=64,ritratto,style={},titolo,voltoId,...rest}){
   const w=Math.max(FIG.minW,Math.round(larg)), h=Math.round(w*FIG.h/FIG.w);
-  const _fis369=rest.fisico369;delete rest.fisico369;/* [giro 369] statura/peso dichiarati da chi disegna (creazione) */
+  const _fis369=rest.fisico369;delete rest.fisico369;const _fa3839=rest.fascia3839;delete rest.fascia3839;/* [giro 3838b] altezza minima della fascia KORWARD chiesta da chi disegna *//* [giro 369] statura/peso dichiarati da chi disegna (creazione) */
   const [,_rif23]=React.useReducer(x=>x+1,0);
   React.useEffect(()=>{if(VOLTI23.idx)return;VOLTI23.ascolta.add(_rif23);_caricaVolti23();return ()=>{VOLTI23.ascolta.delete(_rif23);};},[]);
   const _sc23=React.useContext(ScenaCtx23);
@@ -657,7 +661,7 @@ function Figurina({tipo="giocatore",chiave,nome,ruolo,col,col2,larg=64,ritratto,
      mai tagliato) e la cornice diventa per tutte grigio chiaro, invece del colore del club. Prima stesura (riquadro bianco col volto in
      alto) bocciata dalla prova fotografica: volto piccolo e fascia vuota sotto. Rosso __CPM_NO_FIG208. */
   const _fig208=!(typeof window!=='undefined'&&window.__CPM_NO_FIG208);
-  if(url&&!(typeof window!=='undefined'&&window.__CPM_NO_CORNICE23))return <FigurinaKorward23 url={url} fis369={_fis369} tipo={tipo} chiave={chiave} nome={nome} ruolo={ruolo} col={_fig208?"#e2e8f0":col} col2={_fig208?"#cbd5e1":col2} w={w} h={h} titolo={titolo} style={style} rest={rest}/>;
+  if(url&&!(typeof window!=='undefined'&&window.__CPM_NO_CORNICE23))return <FigurinaKorward23 url={url} fis369={_fis369} fa3839={_fa3839} tipo={tipo} chiave={chiave} nome={nome} ruolo={ruolo} col={_fig208?"#e2e8f0":col} col2={_fig208?"#cbd5e1":col2} w={w} h={h} titolo={titolo} style={style} rest={rest}/>;
   const conNome=!!nome&&w>=52;/* sotto i 52 px la fascia col nome non si legge: si mostra solo il riquadro */
   return(
     <div data-cpm-figurina={tipo} title={titolo||nome||undefined} style={{position:"relative",width:w,height:h,flexShrink:0,
@@ -767,7 +771,7 @@ function fmtEuro23(v){v=Math.round(+v||0);if(Math.abs(v)>=1e6)return (v/1e6).toL
    token del tema (TH.cardBorder): stessa regola per tutte le figurine, come vuole PO-208. Rosso __CPM_NO_G531 = il filo bianco. */
 function _contorno531(c1){if(typeof window!=='undefined'&&window.__CPM_NO_G531)return "0 0 0 1px rgba(255,255,255,0.85)";
   return _rap944("#ffffff",c1)<1.6?"0 0 0 1.5px "+TH.cardBorder:"0 0 0 1px rgba(255,255,255,0.85)";}
-function FigurinaKorward23({url,tipo,nome,ruolo,col,col2,w,h,titolo,style,rest,chiave,fis369}){
+function FigurinaKorward23({url,tipo,nome,ruolo,col,col2,w,h,titolo,style,rest,chiave,fis369,fa3839}){
   const D=datiFigurina23(tipo,chiave,nome,ruolo,col,col2,fis369);
   const c1=D.col||TH.primary,c2=D.col2||TH.primaryDk||TH.primary;
   const vecchia=typeof window!=='undefined'&&window.__CPM_NO_CORNICE23B;
@@ -777,7 +781,7 @@ function FigurinaKorward23({url,tipo,nome,ruolo,col,col2,w,h,titolo,style,rest,c
      Rosso __CPM_NO_MINI23. */
   const mini=w<52&&!(typeof window!=='undefined'&&window.__CPM_NO_MINI23);
   const bordo=mini?Math.max(1.5,Math.round(w*0.035*2)/2):Math.max(2,Math.round(w*0.05));const marchio=w>=40&&!mini;
-  const hTop=marchio?Math.max(10,Math.round(h*0.085)):0;const lato=w-2*bordo;
+  const hTop=marchio?Math.max(10,Math.round(h*0.085),fa3839||0):0;const lato=w-2*bordo;
   const rag=w>=140?RAD.md:(w>=64?RAD.sm:RAD.xs),ragF=w>=140?RAD.sm:RAD.xs;
   /* testo: larghezza utile del pannello e scelta delle righe */
   const pad=w>=140?8:5,disp=lato-2*pad;

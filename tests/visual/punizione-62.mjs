@@ -43,7 +43,9 @@ if (!process.env.CPM_ROSSO) {
   console.log(`VERDE: ${v.ok === null ? v.why : `eroe x max ${v.heroMax} · pallone prima del calcio x max ${v.preKick} · gioia prima della rete ${v.liftPrima} · festa alla rete ${v.fk} · ${v.n} fotogrammi`}`);
   if (v.ok === null || v.heroMax >= 46 || v.preKick > 40 || v.liftPrima || !(v.fk >= 1)) { ok = false; console.log('✗ verde fallito'); }
 }
-const r = await braccio(true);
+/* [giro 3888] ripetizione dichiarata, solo per il braccio rosso: la gioia anticipata dipende da quanti fotogrammi il banco disegna fra scelta e calcio (vista 2 volte su 4). Fino a 4 pagine nuove, basta vederla una volta */
+const difetto = q => q.ok !== null && (q.heroMax >= 46 || q.preKick > 40 || q.liftPrima);
+let r = await braccio(true); for (let k = 0; k < 3 && !difetto(r); k++) r = await braccio(true);
 console.log(`ROSSO (__CPM_NO_FK62): ${r.ok === null ? r.why : `eroe x max ${r.heroMax} · pallone prima del calcio x max ${r.preKick} · gioia prima della rete ${r.liftPrima}`}`);
 if (r.ok === null || !(r.heroMax >= 46 || r.preKick > 40 || r.liftPrima)) { ok = false; console.log('✗ il rosso non mostra il difetto: il guardiano sarebbe cieco'); }
 await b.close(); srv.close();
