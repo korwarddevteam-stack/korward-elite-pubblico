@@ -23309,7 +23309,17 @@ function _idleCalmo1029(g,reg){if(typeof window!=='undefined'&&window.__CPM_NO_G
 function _gz1552(url){try{if(typeof window==='undefined'||window.__CPM_NO_G1552||typeof DecompressionStream!=='function'||typeof fetch!=='function')return null;
   const L=window.__CPM_GZ1552;if(!L||!L.length)return null;const n=u=>String(u).replace(/^\.\//,'');if(!_gz1552.s)_gz1552.s=new Set(L.map(n));
   return _gz1552.s.has(n(url))?url+'.gz':null;}catch(_e){return null;}}
-function _carica1552(url,onLoad,onProg,onErr){const ld=new THREE.GLTFLoader();const gz=_gz1552(url);if(!gz){ld.load(url,onLoad,onProg,onErr);return;}
+/* [giro 3860 · PO-4087, Antonio 29/12 «ora spingi sul gioco!»] I MODELLI SI LEGGONO A TRATTI. Il corpo con la maglia porta 33 animazioni e 7.425 canali: il lettore li costruiva tutti in un compito solo e, un secondo dopo
+   che «Continua» era apparso, la schermata restava ferma 0,34-0,40 s (sito, CPU x4). Ora le animazioni si costruiscono una dopo l'altra e ogni 12 ms il lettore lascia passare tocchi e disegno. Stesse animazioni,
+   stesso ordine, stessi numeri. Rosso __CPM_NO_G3860, guardiano modelli-3860. */
+let _MC3860=null;const _FILA3860=[];
+function _respiro3860(){return new Promise(r=>{try{if(!_MC3860&&typeof MessageChannel!=='undefined'){_MC3860=new MessageChannel();_MC3860.port1.onmessage=()=>{const f=_FILA3860.shift();if(f)f();};}if(_MC3860){_FILA3860.push(r);_MC3860.port2.postMessage(0);return;}}catch(_e){}setTimeout(r,0);});}
+function _tratti3860(ld){try{if(typeof window!=='undefined'&&window.__CPM_NO_G3860)return ld;ld.register(pr=>{const tutte=pr.getDependencies.bind(pr);let gia=null;
+  pr.getDependencies=tipo=>{const D=tipo==='animation'&&pr.json.animations;if(!D||D.length<4)return tutte(tipo);if(gia)return gia;
+    for(const d of D)for(const c of d.channels){const n=c.target.node!==undefined?c.target.node:c.target.id;if(n!==undefined)pr.getDependency('node',n);}/* i nodi si chiedono subito e nell'ordine di prima: da quello dipende l'ordine dei figli nell'albero */
+    return gia=(async()=>{const o=[];await _respiro3860();let t=performance.now();for(let i=0;i<D.length;i++){o.push(await pr.getDependency('animation',i));if(performance.now()-t>12){await _respiro3860();t=performance.now();}}return o;})();};
+  return {name:'tratti3860'};});}catch(_e){}return ld;}
+function _carica1552(url,onLoad,onProg,onErr){const ld=_tratti3860(new THREE.GLTFLoader());const gz=_gz1552(url);if(!gz){ld.load(url,onLoad,onProg,onErr);return;}
   fetch(gz).then(r=>{if(!r.ok||!r.body)throw new Error('gz '+r.status);const tot=+r.headers.get('content-length')||0,rd=r.body.getReader(),P=[];let n=0;
     const giro=()=>rd.read().then(({done,value})=>{if(done)return;P.push(value);n+=value.length;try{if(onProg)onProg({loaded:n,total:Math.max(tot,n)});}catch(_e){}return giro();});
     return giro().then(()=>new Blob(P));})
@@ -97385,6 +97395,9 @@ function sospesa3667(p){try{if(window.__CPM_NO_G3667||_via3667||!p)return;const 
   if(L.length){const t0=performance.now();clearInterval(_poi3667);_poi3667=setInterval(()=>{const W=(window.__CPM_W3441||{})[k];if(performance.now()-t0>60000||_PR3441.has(L[0][0])){clearInterval(_poi3667);return;}if(W&&W.pronta&&posto3559(L[0][0])&&!_davanti3526()&&!(_VELATI1029>0)){clearInterval(_poi3667);monta();}},400);}}catch(_e){}}
 function lascia3667(){_via3667=true;try{delete window.__CPM_SC201R;}catch(_e){}const via=()=>{const M=_mie3667;_mie3667=[];clearInterval(_poi3667);for(const [k,P] of M)if(_PR3441.get(k)===P&&!P.preso)buttaScena3441(k);};
   setTimeout(()=>{if(!window.__CPM_SC201R)via();},8000);setTimeout(via,90000);/* carriera con le domande riaperte: la seconda aspetta la risposta alla prima */}
+/* [giro 3861 · PO-4088] LA DATA DEL SALVATAGGIO SENZA IL DIZIONARIO DELLE LINGUE. La prima toLocaleDateString della sessione carica i dati di tutte le lingue: 70 ms (sito, CPU x4) dentro il primo
+   disegno della schermata d'avvio, prima che «Continua» compaia. Qui la stessa scritta «30/12/26, 06:51» composta a mano. Rosso __CPM_NO_G3861, guardiano data-3861. */
+function data3861(ts){const d=new Date(ts);if(isNaN(d))return d.toLocaleDateString("it-IT");const z=n=>String(n).padStart(2,"0");return z(d.getDate())+"/"+z(d.getMonth()+1)+"/"+z(d.getFullYear()%100)+", "+z(d.getHours())+":"+z(d.getMinutes());}
 let _fatto3473=false;
 function scaldaContinua3473(slots){try{if(_fatto3473||window.__CPM_NO_G3473)return;const v=(slots||[]).filter(s=>s&&!s.corrupted&&!s.error&&!s.retired).sort((a,b)=>(b.savedAt||0)-(a.savedAt||0))[0];if(!v)return;
   let vivo=true;const W=window.__CPM_W3473={audio:0,migra:0},idle=f=>{const g=()=>{if(vivo)f();};if(typeof requestIdleCallback==='function')requestIdleCallback(g,{timeout:1500});else setTimeout(g,60);};
@@ -97413,7 +97426,7 @@ function HomeScreen({onNew,onLoad,onDelete,onImport,slots}){
     const t=setTimeout(misura,350);const t2=setTimeout(misura,1500);return()=>{vivo=false;clearTimeout(t);clearTimeout(t2);};},[stretto1535,slots]);
   React.useEffect(()=>{const f=()=>setStretto1535(false);window.addEventListener("resize",f);return()=>window.removeEventListener("resize",f);},[]);
   const _s1535=stretto1535&&!window.__CPM_NO_G1535;
-  const fmtDate=ts=>ts?new Date(ts).toLocaleDateString("it-IT",{day:"2-digit",month:"2-digit",year:"2-digit",hour:"2-digit",minute:"2-digit"}):"–";
+  const fmtDate=ts=>ts?(!(typeof window!=="undefined"&&window.__CPM_NO_G3861)?data3861(ts):new Date(ts).toLocaleDateString("it-IT",{day:"2-digit",month:"2-digit",year:"2-digit",hour:"2-digit",minute:"2-digit"})):"–";
   useEffect(()=>{
     const onKey=e=>{
       if(_scrive386(e))return;/* [7.386.0] chi scrive tiene la tastiera */
