@@ -23,3 +23,17 @@ Non girati: gate completo e partita-vera (nessuna modifica al motore o alla part
 ## Visti ma non toccati
 - Rinnovo non completato da svincolato veterano: il club rifiuta il rinnovo (scelta di progetto, il robot non cerca club).
 - PARTITA-SALTATA S2W8 nei profili «piccolo» e «fondo» di carriere-intere: non indagato, da riprendere.
+
+## Seguito (30/12, richiesta del coordinatore dal collaudo 814)
+
+### 3. Possesso dei primi minuti fuori misura
+- Sintomo: «13% · 87% al 9'» (collaudo 814), «3% · 97% al 5'» (test critico 24/12).
+- Causa: `tabellino()` in src/14 usa la quota dei passaggi con la partenza 50/50 del giro 2249 solo da 40 passate in su; prima valeva il possesso a tempo puro. Riprodotto in 60 partite del motore (al 5' da 8% a 100%, 26 su 60 fuori 30-70; al 9' da 15% a 88%, 13 su 60).
+- Correzione: anche sotto le 40 passate si usa la quota dei passaggi con la partenza 50/50. Al 5' ora 39-65, al 9' 38-66, nessuna fuori 30-70; dal 25' i numeri sono identici a prima, il possesso finale non cambia. L'esito non legge questo numero (il ritmo interno usa `possession`, tenuto fra 20 e 80). Rosso `window.__CPM_NO_GPOSS`.
+- Guardiano nuovo `npm run possesso-inizio` (senza browser, ~10 s, verde + rosso), nella riga di src/14 della mappa.
+- Il 27% · 73% al 43' coi tiri 5-2 non si riproduce nel motore da solo (al 43' 44-60 su 60 partite): in partita vera a quel minuto le passate sono più di 40 e il numero è quello del gioco. Non toccato.
+
+### Partita saltata alla settimana 8 (S2W8, profili piccolo e fondo)
+- Non è un difetto: in quella settimana l'eroe non era convocato («La riconquista»: finito nelle retrovie), `startMatch` avvisa «Non sei convocato» e non apre la partita. Il robot conta la partita come saltata perché `playMatch` risponde comunque true.
+
+Controlli dopo il seguito: test:logic, tabellino-228, replay, possesso-inizio (verde + rosso), mappa-unica verdi.

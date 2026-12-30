@@ -93,6 +93,10 @@ async function percorso(caso, flags, seed) {
   const P = { h: a.sc.home | 0, a: a.sc.away | 0, g: a.er ? a.er.g : 0, as: a.er ? a.er.a : 0, yc: a.er ? a.er.yc : 0, rc: a.er ? a.er.rc : false, onBench: a.lm ? a.lm.onBench : null, benchMin: a.lm ? a.lm.benchMinute : null, benchStart: a.lm ? a.lm.benchStart : null };
   info.parziale = P;
   /* 3) Simula */
+  /* [bug carriera 30/12] CPM_ESP=1: un rosso all'eroe al 70' dentro il resto simulato (iniettato negli eventi del motore). Verde: voce
+     «sent_off» coi minuti dell'espulsione. CPM_ESPROSSO=1 arma __CPM_NO_GESP215 (minuti 90 come prima): deve essere bocciato. */
+  if (process.env.CPM_ESP) await pg.evaluate((r) => { if (r) window.__CPM_NO_GESP215 = true; const M = window.__CPM_MOTORE_OBJ && window.__CPM_MOTORE_OBJ(); if (!M) return; const t0 = M.tick.bind(M); let fatto = false;
+    M.tick = (o) => { const ev = t0(o) || []; if (!fatto && o && o.min >= 70) { fatto = true; ev.push({ t: 'espulsione', chi: { eroe: true, nome: 'Eroe' }, min: o.min }); window.__CPM_ESP3012 = Math.min(o.min, 90); } return ev; }; }, !!process.env.CPM_ESPROSSO);
   await pg.click('[data-cpm="avviso3d209-simula"]');
   let x = null, passi = null; const t2 = Date.now(); let toast = '';
   while (Date.now() - t2 < 60000) { x = await leggi(pg);
@@ -120,6 +124,8 @@ async function percorso(caso, flags, seed) {
   if (caso === 'panchina') {
     g.push([P.benchStart === true && L.matchStatus === 'bench' && L.minutesPlayed === Math.max(0, 90 - (P.benchMin || 60)), `panchina: partita dalla panchina (benchStart ${P.benchStart}, in panchina all'avviso ${P.onBench}), voce «${L.matchStatus}» con ${L.minutesPlayed}' (atteso 90-${P.benchMin} = ${90 - (P.benchMin || 60)})`]);
   }
+  if (process.env.CPM_ESP) { const em = await pg.evaluate(() => window.__CPM_ESP3012 || null).catch(() => null);
+    g.push([L.matchStatus === 'sent_off' && em != null && L.minutesPlayed === em, `${caso}: espulso nel resto simulato al ${em}' → voce «${L.matchStatus}» con ${L.minutesPlayed} minuti`]); }
   g.push([!y.resume, `${caso}: nessuna ripresa della partita lasciata a meta' («${(y.resume || '').slice(0, 30)}»)`]);
   await pg.reload({ waitUntil: 'load' }); await pg.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 60000 }).catch(() => {});
   try { await pg.getByText('Continua', { exact: false }).first().click({ timeout: 6000 }); } catch (e) {} await attendiSalvataggio543(pg, { motivo: 'salvataggio ricaricato' });

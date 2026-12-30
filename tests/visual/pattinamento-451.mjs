@@ -100,6 +100,7 @@ async function nuovaPagina(flags = {}) { flags = { r455: process.env.CPM_NO_G455
   const ctx = await b.newContext({ viewport: { width: 412, height: 915 }, serviceWorkers: 'block' }); await installCdnRoutes(ctx);
   const page = await ctx.newPage(); page._ctx = ctx; page._errs = []; page.on('pageerror', e => page._errs.push(String(e.message).slice(0, 140)));
   await page.addInitScript(INIT, flags);
+  if (process.env.CPM_SONDA451) await page.addInitScript({ content: fs.readFileSync(process.env.CPM_SONDA451, 'utf8') });/* [giro 3763] misura propria di un guardiano: scrive window.__PD, che finisce nel file dei risultati */
   if (CPU > 1) { const cdp = await ctx.newCDPSession(page); await cdp.send('Emulation.setCPUThrottlingRate', { rate: CPU }); }
   return page;
 }
@@ -168,6 +169,7 @@ if (TESTIMONE) {
     const catalogo = await page.evaluate(() => SITUATIONS.map((s, gi) => ({ gi, type: s.type, acts: (s.actions || []).map((a, k) => { let h = {}; try { h = deriveHL(s, a) || {}; } catch (e) {} return { k, l: a.label, t: h.type || null, v: h.variant || null }; }) })));
     const cand = []; for (const s of catalogo) { const az = s.acts.find(a => famigliaDi(s, a) === ARG); if (az) cand.push({ gi: s.gi, k: az.k, t: az.t }); }
     const N = Math.min(+(process.env.CPM_SCENE || 3), cand.length); const scelte = []; for (let i = 0; i < N; i++) scelte.push(cand[Math.floor(i * cand.length / N)]);
+    if (process.env.CPM_GI451) { const G = process.env.CPM_GI451.split(',').map(Number); scelte.length = 0; for (const g of G) { const c = cand.find(x => x.gi === g); if (c) scelte.push(c); } }
     console.log(`[${ARG} · cpu ×${CPU}] ${cand.length} scene candidate · misurate ${scelte.map(c => 'gi' + c.gi + '(' + c.t + ')').join(', ')}`);
     let n = 0;
     for (const sc of scelte) for (const out of ['success', 'fail']) {
@@ -178,6 +180,7 @@ if (TESTIMONE) {
       const C = o.v ? Object.values(o.v.b).reduce((a, B) => ({ cont: a.cont + B.cont, sk: a.sk + B.sk }), { cont: 0, sk: 0 }) : null;
       console.log(`  gi${sc.gi} ${out.padEnd(7)} scena ${o.scena} s · piede-fotogrammi ${C ? C.cont : '—'} · scivola ${C ? pc(C.sk, C.cont) : '—'} · appoggi ${o.v ? o.v.ep.length : '—'} ${o.errore || ''} (${((Date.now() - T0) / 1000).toFixed(0)} s)`);
     }
+    if (process.env.CPM_SONDA451) esec.push({ fam: 'sonda', pd: await page.evaluate(() => window.__PD || null) });
     await page._ctx.close();
   }
   await b.close().catch(() => {}); srv.close();

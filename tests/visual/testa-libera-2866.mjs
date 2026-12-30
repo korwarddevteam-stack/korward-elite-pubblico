@@ -4,7 +4,7 @@
      Verde: mai sotto 0,8 u. Rosso (__CPM_NO_G2866): sotto 0,5. I fotogrammi in cui il pallone e' appena ridisceso sotto i 2,4 u (oltre 1,6 u di strada dal campione prima) non contano:
      il tratto misurato sarebbe quello fatto sopra le teste.
    - COLPO DI TESTA (gi7, gi64): la sonda mette UNA volta un compagno a 2,2 u dall'eroe sulla linea della porta mentre il pallone arriva; al contatto quanto sta di lato dalla linea eroe-porta.
-     Verde: almeno 0,8 u. Rosso: al massimo 0,4.
+     Verde: almeno 0,8 u in tutte e due. Rosso: al massimo 0,4 in almeno una (sul runner gi64 esce a volte a 0,77 anche senza la regola: il compagno si sposta da se').
    [giro 3266] Prima erano due partite vere (semi 862 e 861): dopo i giri successivi quelle azioni non avevano piu' un compagno sulla linea e il rosso non mostrava niente.
    Nessun fotogramma = non giudicato = rosso. Circa 1 minuto. */
 import { spawn } from 'node:child_process';
@@ -29,5 +29,6 @@ const braccio = async rosso => { const F = rosso ? '__CPM_NO_G2866' : '';
   return { punizione: P.length > 8 ? Math.min(...P) : null, testa7: lato(7), testa64: lato(64) }; };
 const [V, R] = await Promise.all([braccio(0), braccio(1)]), g = [];
 console.log('verde ' + JSON.stringify(V)); console.log('rosso ' + JSON.stringify(R));
-for (const k of Object.keys(V)) { if (V[k] == null || R[k] == null) { g.push(k + ': non giudicato'); continue; } if (V[k] < 0.8) g.push(`${k}: verde, un giocatore a ${V[k]} u`); if (R[k] > (k === 'punizione' ? 0.5 : 0.4)) g.push(`${k}: il rosso non mostra il difetto (${R[k]} u)`); }
+for (const k of Object.keys(V)) { if (V[k] == null || R[k] == null) { g.push(k + ': non giudicato'); continue; } if (V[k] < 0.8) g.push(`${k}: verde, un giocatore a ${V[k]} u`); if (k === 'punizione' && R[k] > 0.5) g.push(`${k}: il rosso non mostra il difetto (${R[k]} u)`); }
+if (R.testa7 != null && R.testa64 != null && Math.min(R.testa7, R.testa64) > 0.4) g.push(`testa: il rosso non mostra il difetto (${R.testa7} e ${R.testa64} u)`);
 console.log(g.length ? '❌ testa-libera-2866 ROSSO: ' + g.join(' · ') : '✅ testa-libera-2866: nessuno col pallone addosso'); process.exit(g.length ? 1 : 0);
