@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* [giro 3807] GUARDIANO dello spettacolo dell'ingresso: fiammate al tunnel, flash in tribuna, fuochi nei colori del club.
-   Verde: gara di cartello di notte -> 4 getti accesi, flash accesi, almeno un fuoco; gara normale di giorno -> nessun getto ne' flash;
+   Verde: gara di cartello di notte -> 4 getti accesi, flash accesi, almeno un fuoco; gara normale di giorno -> due fontane di scintille e il faro sull'eroe, niente fuoco, flash ne' fuochi;
    chiuso l'ingresso tutto spento. CPM_ROSSO=1: __CPM_NO_G3807, deve uscire rosso (nessun testimone). Corpi accesi. */
 import fs from 'node:fs'; const E = process.env; if (!E.CPM_CHROME) E.CPM_CHROME = '/opt/pw-browsers/chromium';
 const { startServer, launchBrowser, installCdnRoutes, sleep } = await import('./lib/harness.mjs');
@@ -24,9 +24,9 @@ async function gira(tipo, tod) {
 const A = await gira('big', 'night'), B = ROSSO ? null : await gira('normale', 'day');
 const ok = [];
 const a = A.W; ok.push(['cartello di notte: testimone', !!a]);
-if (a) { ok.push(['4 getti', a.getti === 4]); ok.push(['fiamme accese', a.fiammeMax > 40]); ok.push(['flash accesi', a.flashMax > 5]); ok.push(['fuochi', a.fuochi >= 1]); }
+if (a) { ok.push(['4 getti di fuoco', a.getti === 4 && a.tipoGetti === 'fuoco']); ok.push(['colonne di fuoco accese', a.fiammeMax > 150]); ok.push(['scintille', a.scintilleMax > 40]); ok.push(['faro sull\'eroe', a.faroMax > 0.5]); ok.push(['flash accesi', a.flashMax > 5]); ok.push(['fuochi', a.fuochi >= 3]); ok.push(['fuochi nel quadro alto', (a.fwNdc || []).length > 0 && a.fwNdc.every(q => Math.abs(q[0]) <= 0.85 && q[1] >= 0.3 && q[1] <= 0.95 && q[2] < 1)]); }
 ok.push(['ingresso chiuso in partita', A.fine === 'playing' || A.fine === 'hl_intro']);
-if (B) { const q = B.W; ok.push(['normale di giorno: testimone', !!q]); if (q) { ok.push(['normale: nessun getto', q.getti === 0 && q.fiammeMax === 0]); ok.push(['giorno: nessun flash', q.flash === 0]); ok.push(['normale: nessun fuoco', q.fuochi === 0]); } }
+if (B) { const q = B.W; ok.push(['normale di giorno: testimone', !!q]); if (q) { ok.push(['normale: due fontane di scintille, niente fuoco', q.getti === 2 && q.tipoGetti === 'scintille' && q.fiammeMax === 0 && q.scintilleMax > 20]); ok.push(['normale: faro sull\'eroe', q.faroMax > 0.5]); ok.push(['giorno: nessun flash', q.flash === 0]); ok.push(['normale: nessun fuoco', q.fuochi === 0]); } }
 console.log(JSON.stringify({ A, B }));
 const rossi = ok.filter(x => !x[1]); for (const [n, v] of ok) console.log(v ? 'ok ' : 'NO ', n);
 console.log(ROSSO ? 'BRACCIO ROSSO (__CPM_NO_G3807)' : 'BRACCIO VERDE', rossi.length ? `ROSSO: ${rossi.map(x => x[0]).join(', ')}` : 'VERDE');
