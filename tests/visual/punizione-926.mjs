@@ -53,7 +53,6 @@ async function braccio(rosso) {
     window.requestAnimationFrame = cb => raf(function giro(t) { if (t === ult || t - ult >= ms) { ult = t; cb(t); } else raf(giro); }); }, passo);
   await openMatch(pg, port, { name: 'Pun926' });
   const t0 = Date.now(); while (Date.now() - t0 < 60000 && (await matchPhase(pg)) !== 'playing') await sleep(400);
-  const glb = await pg.evaluate(() => !!window.__CPM_GLB && (window.__CPM_MXCLIP | 0) > 0);
   const out = [];
   for (const [i, c] of CASI.entries()) {
     let ph = await matchPhase(pg); const t1 = Date.now(); while (ph !== 'playing' && Date.now() - t1 < 30000) { await sleep(400); ph = await matchPhase(pg); }
@@ -76,6 +75,8 @@ async function braccio(rosso) {
     const W = await pg.evaluate(() => window.__CPM_PUN926 || []);
     out.push({ c, ap, W, dom });
   }
+  /* [giro 3888] si legge a scene finite: all'inizio della partita le clip stanno ancora arrivando e su una macchina carica la prova si annullava coi corpi accesi */
+  const glb = await pg.evaluate(() => !!window.__CPM_GLB && (window.__CPM_MXCLIP | 0) > 0);
   await b.close(); srv.close();
   return { glb, errs, out };
 }
