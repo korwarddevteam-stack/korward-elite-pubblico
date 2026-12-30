@@ -23,7 +23,7 @@ const NCAR = +(process.env.CPM_CARRIERE || 2), STAG = +(process.env.CPM_STAGIONI
 const MAXPASSI = +(process.env.CPM_MAXPASSI || 260 * STAG);
 const OUT = new URL(process.env.CPM_OUT || './out/casuale/r.json', import.meta.url); fs.mkdirSync(new URL('./', OUT), { recursive: true });
 const BAD = /undefined|\bNaN\b|\[object Object\]/;
-const PERICOLO = /ritir|elimina|cancell|reset|ricomin|nuova carriera|esci|slot|annulla carriera|dimetti|smetto|lascio il calcio|addio al calcio|sostieni|problemi e idee|segnala|gioca vs|gioca contro|entra in campo|scendi in campo|^\W*gioca\b/i;
+const PERICOLO = /ritir|elimina|cancell|reset|ricomin|nuova carriera|esci|slot|annulla carriera|dimetti|smetto|lascio il calcio|addio al calcio|sostieni|privacy|importa|esporta|misura prestazioni|informativa|termini|problemi e idee|segnala|gioca vs|gioca contro|entra in campo|scendi in campo|^\W*gioca\b/i;
 const AVANTI = /vivi la settimana|vai al prossimo|gioca|simula|avanti|continua|prossim|chiudi la stagione|inizia|entra in campo|scendi in campo/i;
 
 const srv = await startServer(); const port = srv.address().port;
@@ -49,6 +49,9 @@ async function carriera(seme, idx) {
     if (C.violazioni.some(v => v.tipo === tipo && v.m === m) || C.violazioni.length >= 40) return;
     const v = { tipo, m, dove, passo: C.passi, ultime: traccia.slice() }; C.violazioni.push(v); console.log('VIOLAZIONE', nome, tipo, dove, m);
     if (foto) await page.screenshot({ path: new URL(`viol-${nome}-${tipo}-${C.passi}.png`, OUT).pathname }).catch(() => {});
+    /* il salvataggio del momento: le scelte a caso dipendono dai tempi, il seme da solo non sempre rifà la stessa strada; il salvataggio sì */
+    const sv = await page.evaluate(() => { try { return JSON.stringify({ phase: 'career', player: window.__CPM_CAREER.snapshot() }); } catch (e) { return null; } }).catch(() => null);
+    if (sv) { try { fs.writeFileSync(new URL(`viol-${nome}-${tipo}-${C.passi}.save.json`, OUT).pathname, sv); } catch (e) {} }
   };
   const ctx = await browser.newContext({ viewport: { width: 412, height: 915 }, serviceWorkers: 'block' }); await installCdnRoutes(ctx);
   const page = await ctx.newPage();
@@ -100,6 +103,8 @@ async function carriera(seme, idx) {
       if (vb) { await page.mouse.click(vb.x, vb.y); r = 'dito:vivi'; await sleep(900); for (let k = 0; k < 3; k++) { const t = await tocca('SOPRA'); if (!t) break; C.azioni.scelte++; az('scelta:' + t); await sleep(600); } } }
     if (!r) r = await page.evaluate(() => { const c = window.__CPM_CAREER; try { return c.step(); } catch (e) { return 'error:' + e.message; } }).catch(e => 'error:' + e.message);
     az('step:' + r);
+    if (r === 'opening-resolved') { const op = await page.evaluate(() => { try { return window.__CPM_CAREER.openingPending(); } catch (e) { return []; } }).catch(() => []);
+      if (Array.isArray(op) && op.includes('addio')) { const ann = rnd() < 0.5; az(ann ? 'addio:annuncio' : 'addio:continuo'); await page.evaluate(({ ann, sn }) => window.__CPM_CAREER.patch(ann ? { retireAnnounced: true, retireAskedSeason: sn } : { retireAskedSeason: sn }), { ann, sn: g.season }).catch(() => {}); } } /* il passo «addio» (34+ anni) lo risponde il giocatore: l'imbracatura non lo sa fare (come carriere-intere-1245) */
     if (typeof r === 'string' && r.startsWith('error:')) { await viol('errore', r.slice(0, 160), true); break; }
     await sleep(250);
     /* una finestra con piu' scelte: il giocatore ne tocca una a caso */
@@ -116,7 +121,13 @@ async function carriera(seme, idx) {
       if (a) { C.azioni.accettate++; const post = await snap(); if (pre && post) { if (post.club && pre.club && post.club.id === pre.club.id) await viol('trasferimento', `accettato ma club uguale (${pre.club.n})`, true);
         if ((post.bankBalance || 0) < (pre.bankBalance || 0) - 1) await viol('soldi', `accettando il trasferimento il saldo scende ${pre.bankBalance} → ${post.bankBalance}`); } } } }
     const g2 = await get(); if (!g2) continue;
-    if (prev && g2.season === prev.season && g2.week === prev.week) { fermo++; if (fermo === 25) await viol('blocco', `fermo a ${dove} per 25 passi (ultimo ${r})`, true); continue; }
+    if (prev && g2.season === prev.season && g2.week === prev.week && fermo >= 6 && fermo % 3 === 0) {
+      /* fermo: il giocatore prova i tasti che vede, uno alla volta (mai quelli che cancellano); se uno sblocca, era la sonda a non saperlo */
+      const lista = await page.evaluate(({ P }) => { const re = new RegExp(P, 'i'); return [...document.querySelectorAll('button,[role=button]')].filter(b => b.offsetParent !== null && !b.disabled && !re.test((b.innerText || '') + ' ' + (b.getAttribute('aria-label') || ''))).map((b, i) => { b.dataset.prova3012 = String(i); return (b.innerText || b.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim().slice(0, 30); }); }, { P: PERICOLO.source }).catch(() => []);
+      for (let k = lista.length - 1; k >= 0; k--) { if (/^(home|stagione|club|carriera)$/i.test(lista[k])) continue; const loc = page.locator(`[data-prova3012="${k}"]`).first(); const bb = await loc.boundingBox().catch(() => null); if (!bb) continue; await page.mouse.click(bb.x + bb.width / 2, bb.y + bb.height / 2).catch(() => {}); await sleep(500);
+        await page.evaluate(() => { try { window.__CPM_CAREER.step(); } catch (e) {} }).catch(() => {}); await sleep(400); const g3 = await get();
+        if (g3 && (g3.week !== prev.week || g3.season !== prev.season)) { C.sblocchi = (C.sblocchi || []).concat(`${dove} sbloccato dal tasto «${lista[k]}» dopo ${fermo} passi`); console.log('SBLOCCO', nome, dove, lista[k]); az('sblocco:' + lista[k]); break; } } }
+    if (prev && g2.season === prev.season && g2.week === prev.week) { fermo++; if (fermo === 25) { const dg = await page.evaluate(() => { const c = window.__CPM_CAREER; let op = null; try { op = c.openingPending(); } catch (e) { op = 'e'; } const p = c.snapshot(); return { op: JSON.stringify(op).slice(0, 200), scr: c.screen(), inj: p.injury && p.injury.weeksRemaining, em: p.euroMondiale && JSON.stringify({ a: p.euroMondiale.active, d: p.euroMondiale.done, ph: p.euroMondiale.phase }), ncq: p.nationsCupQueue && JSON.stringify({ a: p.nationsCupQueue.active, d: p.nationsCupQueue.done }), md: JSON.stringify((p.calendar || []).filter(m => m && m.week === p.week)).slice(0, 300), tasti: [...document.querySelectorAll('button')].filter(b => b.offsetParent).map(b => (b.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 30)).slice(0, 10) }; }).catch(e => ({ e: e.message })); await viol('blocco', `fermo a ${dove} per 25 passi (ultimo ${r}) · ${JSON.stringify(dg).slice(0, 900)}`, true); } continue; }
     fermo = 0;
     const p = await snap(); if (!p || typeof p !== 'object') continue;
     dove = `S${p.season}W${p.week}`; C.settimane++;
