@@ -1820,3 +1820,9 @@ Solo prove, gioco invariato.
 - Verdi: muro-compagno-2143, compagno-1807, gol-compagno-2779, assist-fuori-2179, pallone-vista-2084, gol-compagno-fermo-3532, testa-fuori-2274, parata-tiratore-3571.
 - Rossi anche senza questa modifica (provati su 5decbf4dd): palo-compagno-2273 e muro-compagno-3832, in tutti e due e' il braccio rosso che non mostra piu' il difetto, il verde e' buono.
 - Non girati: gate completo, partita-vera, telefono.
+
+## Giro 3879 · PO-4106 — due guardiani della camera riparati (solo prove, il gioco non cambia)
+
+- **gol-subito-spalle-3554** era rosso (gi132: viso alla camera 0,25 contro 0,2), con lo stesso valore anche prima dell'unione con la 820. Due cause nella prova: il primo fotogramma di gi132 portava ancora il «pallone in rete» della scena prima, quindi si contava anche l'attesa; e il pallone entra mentre l'eroe e' nell'affondo a vuoto, poi gli servono altri 0,4 s per girarsi. Ora l'ingresso e' il passaggio da fuori a dentro e il viso si conta da 1 s dopo. Soglie invariate. Misurato: verde 0 e 0, rosso 1 e 1.
+- **palo-compagno-2273** aveva il braccio rosso cieco (14 su 14): il difetto c'e' ancora, ma compare 0,8-1,4 s dopo il legno, oltre la finestra giudicata. Ora si giudicano 80 fotogrammi invece di 14, con partenza fissa. Misurato: verde 80/80 in tre scene; rosso 42, 25 e 80 (in gi108 il pallone resta vicino alla porta). Buono anche con la partenza 2.
+- Non girati: gate completo, partita-vera.
