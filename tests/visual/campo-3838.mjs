@@ -55,7 +55,7 @@ for (const [W, H] of DIM) for (const [noi, loro, casa] of CASI) {
   const mob = W < 900;
   const ctx = await b.newContext({ viewport: { width: W, height: H }, isMobile: mob, hasTouch: mob }); await installCdnRoutes(ctx); const page = await ctx.newPage();
   const errs = []; page.on('pageerror', e => errs.push(String(e.message).slice(0, 160)));
-  await page.addInitScript(o => { window.__CPM_GLB = false; window.__CPM_MOD3838 = { noi: o.noi, loro: o.loro }; if (o.r) { window.__CPM_NO_G3838A = 1; window.__CPM_NO_G3838T = 1; window.__CPM_NO_G3838D = 1; } if (o.dbg) window.__DBG3838 = 1; if (o.r) window.__CPM_NO_G3838L = 1; if (!localStorage.getItem('cpm-v3')) localStorage.setItem('cpm-v3', JSON.stringify(o.s)); }, { s: casa ? inCasa(SAVE) : SAVE, r: ROSSO, noi, loro, dbg: !!process.env.DBG });
+  await page.addInitScript(o => { window.__CPM_GLB = false; if (o.no3839) window.__CPM_NO_G3839 = 1; window.__CPM_MOD3838 = { noi: o.noi, loro: o.loro }; if (o.r) { window.__CPM_NO_G3838A = 1; window.__CPM_NO_G3838T = 1; window.__CPM_NO_G3838D = 1; } if (o.dbg) window.__DBG3838 = 1; if (o.r) window.__CPM_NO_G3838L = 1; if (!localStorage.getItem('cpm-v3')) localStorage.setItem('cpm-v3', JSON.stringify(o.s)); }, { s: casa ? inCasa(SAVE) : SAVE, r: ROSSO, noi, loro, dbg: !!process.env.DBG, no3839: !!process.env.CPM_NO3839 });
   await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1&filo=1`, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => document.getElementById('root')?.children.length > 0, null, { timeout: 90000 }); await sleep(1200);
   try { await page.getByText('Continua', { exact: false }).first().click({ timeout: 5000 }); } catch (e) {}
@@ -68,6 +68,7 @@ for (const [W, H] of DIM) for (const [noi, loro, casa] of CASI) {
   await sleep(2500);
   if (process.env.FOTO) { fs.mkdirSync(process.env.FOTO, { recursive: true }); const nm = `${process.env.FOTO}/${mob ? 'telefono' : 'pc'}-${W}-${noi}-${casa ? 'casa' : 'trasferta'}`; /* FOTO=dir: schermata ferma in cima e a fine pagina */
     for (const pos of ['cima', 'fine']) { await page.evaluate(p => { let sc = document.querySelector('[data-tasti3838]'); while (sc && !(sc.scrollHeight > sc.clientHeight + 2 && /auto|scroll/.test(getComputedStyle(sc).overflowY))) sc = sc.parentElement; sc = sc || document.scrollingElement; sc.scrollTop = p === 'cima' ? 0 : sc.scrollHeight; }, pos); await sleep(700); fs.writeFileSync(`${nm}-${pos}.png`, await page.screenshot()); } }
+  if (process.env.DBG) console.log("M3839", JSON.stringify(await page.evaluate(() => window.__M3839 || null)));
   const extra = await controlli(page, casa, mob);
   const viste = [await leggi(page)];
   if (mob) { await page.locator('[role="tab"]').nth(1).click(); await sleep(1500); viste.push(await leggi(page)); }

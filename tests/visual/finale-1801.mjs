@@ -4,6 +4,7 @@
 // oltre 2,2 u in 33 ms, eroe mai spostato di oltre 0,3 di quadro, nessuno scatto d'inquadratura (niente nero in mezzo). Sull'assist il pallone in rete resta nel quadro
 // almeno 1 s prima che la camera scenda. Rosso (__CPM_NO_G1801): eroe sotto 0,2 e camera sopra i 3 u.
 // [giro 1807] lo stacco sul compagno e' spento nei due bracci: qui si prova il passaggio all'eroe SENZA nero (quello col nero lo provano compagno-1807 e cross-finale-1802).
+// [giro 3915] anche il finale dietro a chi ha tirato e' spento nei due bracci: senza la 1807 entrerebbe al posto del passaggio all'eroe (lo prova parata-prato-3915).
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -12,7 +13,7 @@ const SCENE = (process.env.CPM_SCENE || '30,47,57').split(',');
 const film = rosso => new Promise(ok => {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), 'fi1801-'));
   const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: ['ignore', 'inherit', 'inherit'], env: { ...process.env, CPM_OUT: d, CPM_GI: SCENE.join(','), CPM_AZ: 0,
-    CPM_ESITO: 'success', CPM_OGNI: 0, CPM_SEC: 9, CPM_FLAGS: rosso ? '__CPM_NO_G1801,__CPM_NO_G1807' : '__CPM_NO_G1807' } });
+    CPM_ESITO: 'success', CPM_OGNI: 0, CPM_SEC: 9, CPM_FLAGS: rosso ? '__CPM_NO_G1801,__CPM_NO_G1807,__CPM_NO_G3915' : '__CPM_NO_G1807,__CPM_NO_G3915' } });
   p.on('exit', () => { let S = {}; try { S = JSON.parse(fs.readFileSync(d + '/scene.json')); } catch (e) {} fs.rmSync(d, { recursive: true, force: true }); ok(S); });
 });
 const dentro = p => !!p && p[2] < 1 && Math.abs(p[0]) <= 1 && Math.abs(p[1]) <= 1, med = a => [...a].sort((x, y) => x - y)[a.length >> 1];

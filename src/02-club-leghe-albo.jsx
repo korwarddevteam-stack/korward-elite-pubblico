@@ -728,7 +728,7 @@ function TeamBadge({team,size=40}) {
   const _id=team?.id||team?.n||"x";
   const _h=(typeof hashStr==="function")?Math.abs(hashStr(_id+"_bdg")):7;
   const shape=_h%3;// 0 classico · 1 francese · 2 roundel
-  const pat=(team&&team.id&&typeof kitPatternFor==="function")?(kitPatternFor(team)||"solid"):(team&&team.id&&typeof KIT_PATTERN!=="undefined"&&KIT_PATTERN[team.id])||"solid";
+  const pat=(team&&team.id&&typeof kitPatternFor==="function")?(kitPatternFor(team,true)||"solid"):(team&&team.id&&typeof KIT_PATTERN!=="undefined"&&KIT_PATTERN[team.id])||"solid";
   // luminanza → colori derivati (bordo scuro, testo a contrasto)
   const _hex=(x)=>{const m=/^#?([0-9a-f]{6})/i.exec(String(x));return m?parseInt(m[1],16):0x444444;};
   const _ci=_hex(c),_r=(_ci>>16)&255,_g=(_ci>>8)&255,_b=_ci&255;
