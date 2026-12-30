@@ -4500,7 +4500,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
     if(bus1020)return;/* [giro 1020] col pullman a schermo la scena della partita aspetta che finisca */
     if(phase==="matchday"&&_vuole1020())return;/* [giro 1251] il pullman arrivera' all'uscita: si aspetta le formazioni */
     if(pre714)return;/* [giro 1251] gia' montata sul pre-partita: resta */
-    const t=setTimeout(()=>{if(avv714Ref.current)return;/* clic gia' arrivato: la scena la monta il clic */setPre714(true);try{window.__CPM_PRE714V={via:performance.now()};}catch(_e){}},(typeof window!=='undefined'&&+window.__CPM_PRE714MS)||700);/* prima le formazioni si disegnano e si leggono */
+    const t=setTimeout(()=>{if(avv714Ref.current)return;/* clic gia' arrivato: la scena la monta il clic */_nuova3866();setPre714(true);try{window.__CPM_PRE714V={via:performance.now()};}catch(_e){}},(typeof window!=='undefined'&&+window.__CPM_PRE714MS)||700);/* prima le formazioni si disegnano e si leggono */
     return()=>clearTimeout(t);},[phase,!!bus1020]);
   const _pre714v=pre714&&_fasePre1251(phase);pre714Ref.current=_pre714v;
   /* [giro 854 · PO-975] LO SPOGLIATOIO PRIMA DELLA PARTITA: nelle partite che contano «Ingresso in campo» passa prima dalla scena dello
@@ -4558,6 +4558,10 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
   const _on854=()=>{try{if(typeof window==='undefined'||window.__CPM_NO_G854)return false;if(_CPM_TEST&&!window.__CPM_SPOG854)return false;return typeof contaSpogliatoio854==='function';}catch(_e){return false;}};
   const [rit2812,setRit2812]=useState(false);/* [giro 2812 · PO-3039] il ritorno dopo l'infortunio lungo: prima dell'ingresso, al posto dello spogliatoio */
   const dest2812Ref=useRef("walkout");/* [giro 2814 · PO-3041] momenti unici: si vedono in ogni modo di giocare, anche con «Salta l'ingresso» e «Salta formazioni e ingresso»; finita la scena si va dove il giocatore aveva scelto. Rosso __CPM_NO_G2814 */
+  /* [giro 3866 · PO-4093, Antonio 29/12 «deve essere veloce, stabile e di qualità il gioco»] IL SEGNALE «CAMPO PRONTO» E' DI QUESTA PARTITA. __CPM_HYPER_COMPILED74 restava acceso dalla
+     partita prima e si azzerava solo dentro il montaggio della scena. In trasferta col pullman in arrivo (giro 1251) la scena non si prepara prima: chi saltava subito l'ingresso vedeva
+     «Si entra in campo» togliersi dopo 0,4 s, a montaggio non cominciato; seguivano «Ci siamo quasi» e il fermo alla prima azione. Rosso __CPM_NO_G3866 */
+  const _nuova3866=()=>{try{if(typeof window!=='undefined'&&!window.__CPM_NO_G3866)window.__CPM_HYPER_COMPILED74=false;}catch(_e){}};
   const _avvia703=(dest)=>{if(dest==="walkout"&&spog854){setSpog854(null);}/* Invio durante lo spogliatoio = salta */
     if(rit2812){setRit2812(false);dest=dest2812Ref.current;}/* Invio durante la scena = salta */
     const _ap2814=dest==="walkout"||(dest==="playing"&&!(typeof window!=='undefined'&&window.__CPM_NO_G2814));
@@ -4566,6 +4570,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
     if(dest==="walkout"&&!visto854Ref.current&&_on854()){visto854Ref.current=true;let tp=null;try{tp=contaSpogliatoio854({context,ingresso:ing854Ref.current,player});}catch(_e){}if(tp){nota2593('spogliatoio.'+tp);setSpog854(tp);return;}}
     if(avv714Ref.current&&_on714())return;avv714Ref.current=true;/* [giro 714 PO-937] Invio arriva da due ascoltatori: un solo avvio */
     if(pre714Ref.current&&dest==="playing"){try{window.__CPM_SKIPWALK277=true;}catch(_e){}dest="walkout";}/* [giro 714] scena gia' montata per l'ingresso: «Salta l'ingresso» passa dal salto dell'ingresso (giro 54), che porta tutti al loro posto nello stesso fotogramma */
+    if(!pre714Ref.current)_nuova3866();
     if(!_on703()){setPhase(dest);return;}let L=[];try{L=curiosita703(player,opponent,context,isMatchHome);}catch(_e){}let i0=0;try{i0=(+localStorage.getItem('cpm-curio703')|0);localStorage.setItem('cpm-curio703',String(i0+1));}catch(_e){}
     setAtt703({t0:Date.now(),L,i0,dest});setAtt703T(0);try{av3024Ref.current={max:0};}catch(_e){}/* [giro 3025] ogni attesa riparte da zero */try{window.__CPM_ATT703V={clic:performance.now(),dest};}catch(_e){}
     /* due fotogrammi: l'attesa deve essere DISEGNATA prima che il montaggio della scena occupi il filo principale */
