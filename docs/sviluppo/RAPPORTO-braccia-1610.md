@@ -1794,3 +1794,11 @@ Difetto trovato filmando otto partite sulla 817 (seme 479, «Murato dalla difesa
 - Non giudicati per tempo (oltre 270 s): difesa-343, corpi-657, tiro-vero-2129, murato-corpo-1855 (bracci verdi letti buoni nei primi tre), muro-735.
 - Rossi da riparare, non del gioco: muro-70 (la scena cambia da una corsa all'altra, anche sulla base), muro-compagno-2143 (non giudicato anche sulla base), dribbling-suo-3294 (verde buono, braccio rosso cieco: col motore nuovo la scena del seme 452 e' un'altra).
 - Non girati: gate completo, partita-vera, telefono.
+
+## Giro 3847 · PO-4074 — tre controlli del pallone murato e del dribbling riparati
+
+Solo prove, gioco invariato.
+
+- `muro-70`: andava a orologio e non imponeva l'esito (un braccio giocava un intercetto a x 17, l'altro un pallone a x 49: verde e rosso a caso, anche sulla base). Riscritto a passo fisso su gi49 e gi110, due partenze, esito «murato», momento del muro = tocco sul corpo. Verde 0-0,4 u, rosso 3,4-6,6 u; da 220 a 41 s.
+- `muro-compagno-2143`: gi22 oggi non finisce piu' col tiro del compagno (non giudicato, anche sulla base). Ora gi180 e gi41 (due partenze): verde 0,4-1,3 u, rosso 4,3-5,9 u. Limiti invariati.
+- `dribbling-suo-3294`: nella partita del seme 452 non c'e' piu' un compagno vicino, il rosso non mostrava il difetto. Ora si provoca al banco (gi120, compagno a 0,3 u dal pallone): verde pallone 1,0 u e strada 11,8 u, rosso 3,4 e 3,8. Limiti invariati; da 80 a 19 s.
