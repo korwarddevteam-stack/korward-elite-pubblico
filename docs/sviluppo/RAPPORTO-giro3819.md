@@ -75,3 +75,11 @@ Giro delle 10 pagine del ritiro filmate nella forma della scheda (412x480): cors
 LEZIONE: nei corpi CGTrader del ritiro le ossa giuste sono quelle di `_ossa23`; una clip suonata con un mixer nuovo sul corpo intero non da' la posa che si vede.
 Guardiano `passeggio-3819` braccio A anche sui borsoni (manico al polso 100%, braccio giu' 100%, posati sul prato 100%, contro un piede 0%, zaini 0); rosso `__CPM_NO_G3819E` (zaino di prima, 2640 cinghie viste). Verdi: passeggio-3819, ritiro-1905, ritiro-vivi-3751, ritiro-pose-3337.
 Video: giri/3819/ritiro-arrivo-v5-prima-dopo.mp4, ritiro-mister-v5-prima-dopo.mp4.
+
+## Sesta passata (nota del coordinatore 30/12 09:09)
+
+- Arrivo: ognuno posa il borsone dove capita (avanti 0,38-0,52, di lato 0,02-0,18, storto fino a ±37 gradi): non piu' una riga di borsoni attaccati. Contatto coi piedi 0% (passeggio-3819 verde).
+- Discorso: camera piu' vicina (da 4,7 a 4,05 dietro al mister) e attorno i segni del ritiro: 8 coni, 6 palloni, cassa con 6 borracce, panca con un borsone. Il preparatore entra nel quadro (ritiro-1905 verde: nessun corpo tagliato).
+- Spegnimento `__CPM_NO_G3819F` (torna alla quinta passata). Non fatto: borsone a spalla (le cinghie sul petto erano le «maglie stracciate»).
+- Controlli: passeggio-3819 VERDE, ritiro-1905 VERDE, ritiro-vivi-3751 ok, ritiro-pose-3337 ok.
+- Video: giri/3819/ritiro-arrivo-v6-prima-dopo.mp4, ritiro-mister-v6-prima-dopo.mp4.
