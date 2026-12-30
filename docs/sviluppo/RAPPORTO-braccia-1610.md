@@ -1853,3 +1853,16 @@ Solo prove, gioco invariato.
 - Misure: porta nel quadro 100% (rosso 17%), pallone e ricevente in volo 100%, passo della camera al massimo 0,42 u a fotogramma.
 - Guardiano `cross-porta-3883` (una sola scena: in otto partite cercate non ne sono uscite altre). Bracci rossi di marcatore-rete-3155 e secondo-palo-2780: spengono anche il 3883. Verdi 13 controlli sui cross e sul tiro del compagno.
 - Rosso gia' prima di questo giro: respinta-lunga-2275 (braccio di confronto, 0,85 contro 0,5). Non girati: gate completo, partita-vera, telefono, cross-area-1281 e fasce-364 (lenti, al treno).
+
+## Giro 3897 · PO-4124 — Gol del compagno sul cross: la camera resta su chi ha segnato
+
+- **Difetto** (partite intere, semi 497 e 500): dopo il gol su cross dell'eroe, circa 1 s dopo la rete la camera saltava sull'eroe da solo, di viso sul prato, e chi aveva segnato finiva tagliato dal bordo.
+- **Correzione** (`src/12`, regola 3166): l'attesa sul marcatore vale anche per la camera del cross (blocco 1281), se chi ha segnato resta nel quadro. Se esce dal quadro vale il ripiego del 2203. Rosso `__CPM_NO_G3897`.
+- **Misura** (guardiano `festa-cross-3897`, 2 scene): fotogrammi dopo la rete con porta e marcatore 124-125, eroe nel quadro a fine scena 100%; rosso 52 e 0%.
+- Foto: `festa-cross-3897-prima.jpg` / `-dopo.jpg` (cartella del progetto).
+
+## Giro 3898 · PO-4125 — Tre controlli riparati (solo prove)
+
+- `respinta-lunga-2275` e `assist-marcatore-3166`: partenza dell'orologio fissa (`CPM_CASO 1`), il braccio rosso cambiava da un giro all'altro. `assist-marcatore-3166` misura anche quanto lo sguardo si allontana da quello del gol (verde 0,02 rad, limite 0,15; rosso 0,53-0,83, limite 0,3).
+- `assist-subito-2203`: spenti nei due bracci anche 3883 e 3897, che tengono il marcatore nel quadro: il controllo giudica solo il ripiego. Senza spegnerli il caso non si presenta in quella scena.
+- Non girati: gate completo, partita-vera, telefono.

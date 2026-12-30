@@ -23950,7 +23950,9 @@ sr.current._c1272v=true;
          const _ar56=_at9===3&&!_cn59&&_A9&&_A9===S9._a1281&&!!_A9.m8&&!_no9(3156)&&(_no9(2203)||!_fu03());if(_ar56&&O9.t<0)via9=false;/* [giro 3156] niente stacco sull'eroe */
          /* [giro 3166 PO-3393, rosso __CPM_NO_G3166, guardiano assist-marcatore-3166] LO STESSO QUANDO IL COMPAGNO HA SEGNATO, HIGHLIGHT NORMALE. MISURATO (partita vera seme 420, quinto saliente): 1,1 s dopo il gol stacco nero e fino a fine
             scena l'eroe fermo in piedi, di fronte, con chi aveva segnato di lato. Si resta su chi ha segnato, con la porta davanti. Dopo un cross (camera 1281, piu' alta e lontana) il finale resta quello di prima. */
-         if(_at9===2&&O9.t<0&&!_conta2178&&_A9&&_A9===S9._a1807&&!_no9(3166))via9=false;
+         /* [giro 3897 PO-4124, rosso __CPM_NO_G3897, guardiano festa-cross-3897] ANCHE DOPO IL CROSS, SE CHI HA SEGNATO E' NEL QUADRO. MISURATO (partite vere, semi 497 hl 6 e 500 hl 3): stacco nero e l'eroe da solo, di viso, sul prato vuoto,
+            con chi aveva segnato tagliato dal bordo. Ora la camera resta sulla porta e l'eroe entra nel quadro ad abbracciarlo. */
+         if(_at9===2&&O9.t<0&&!_conta2178&&_A9&&(_A9===S9._a1807||_A9===S9._a1281&&_A9.m8&&!_no9(3897)&&!O9.q&&!_fu03())&&!_no9(3166))via9=false;
          /* [giro 2180 PO-2407, rosso __CPM_NO_G2180, guardiano area-piazzato-2180] PUNIZIONE MESSA IN AREA, MISCHIA: LA CAMERA SI AVVICINA DIETRO L'EROE. MISURATO (partita vera seme 70): camera a 28 u dall'eroe, oltre i 24 u
             del finale: eroe, area e porta schiacciati in cima e sotto due terzi di prato vuoto per 2,5 s. Ora, senza stacco, un carrello di 1,2 s la porta 12 u dietro di lui sulla retta della porta:
             si vedono l'eroe e la mischia che continua. */
