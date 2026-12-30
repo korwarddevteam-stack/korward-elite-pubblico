@@ -72,6 +72,7 @@ for (const [W, H] of DIM) for (const [noi, loro, casa] of CASI) {
   const extra = await controlli(page, casa, mob);
   const viste = [await leggi(page)];
   if (mob) { await page.locator('[role="tab"]').nth(1).click(); await sleep(1500); viste.push(await leggi(page)); }
+  if (mob && process.env.FOTO) { const nm = `${process.env.FOTO}/telefono-${W}-${noi}-${casa ? 'casa' : 'trasferta'}-avversari`; for (const pos of ['cima', 'fine']) { await page.evaluate(p => { let sc = document.querySelector('[data-tasti3838]'); while (sc && !(sc.scrollHeight > sc.clientHeight + 2 && /auto|scroll/.test(getComputedStyle(sc).overflowY))) sc = sc.parentElement; sc = sc || document.scrollingElement; sc.scrollTop = p === 'cima' ? 0 : sc.scrollHeight; }, pos); await sleep(700); fs.writeFileSync(`${nm}-${pos}.png`, await page.screenshot()); } }
   fs.writeFileSync(`out/campo-3838-${ROSSO ? 'rosso' : 'verde'}-${W}-${noi}${casa ? '-casa' : ''}.png`, await page.screenshot());
   viste.forEach((v, k) => { const tag = `${W} ${noi}/${loro}${casa ? ' in casa' : ' fuori'}${mob ? (k ? ' avversari' : ' noi') : ''}`;
     if (!v) { difetti++; console.log(`${tag}: campo non trovato`); return; } giudicati++;
