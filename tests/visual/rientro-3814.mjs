@@ -74,7 +74,7 @@ const esito = {};
 for (const [k, save, re] of [
   ['C34', base(3, { week: 33, club: sev, matches: 20, loan: { type: 'prestito', parentClubId: 'atm', parentClub: atm, untilSeason: 4, matches1963: 0, parentContract: { duration: 2, wage: 20000, expiresAtSeason: 6 } } }), /Il direttore del FC Hispalense.*ti rivuole/],
   ['C34o', base(3, { week: 33, club: sev, matches: 5, loan: { type: 'prestito con opzione', parentClubId: 'atm', parentClub: atm, untilSeason: 4, matches1963: 0, parentContract: { duration: 2, wage: 20000, expiresAtSeason: 6 } } }), /A fine stagione decidiamo sul riscatto\. Contano le presenze, ne hai \d+ e ne servono 8/],
-  ['C3', base(4, { week: 2, rientro3814: rientro(4) }), /^\S.* ti aspetta all'uscita dello spogliatoio: «Al FC Hispalense avete vinto il campionato e la Coppa Nazionale\./]]) {
+  ['C3', base(4, { week: 3, rientro3814: rientro(4) }), /^\S.* ti aspetta all'uscita dello spogliatoio: «Al FC Hispalense avete vinto il campionato e la Coppa Nazionale\./]]) {
   const no = m => guasti.push(k + ': ' + m), page = await apri(k, save);
   await page.evaluate(() => window.__CPM_CAREER.dismiss()); await sleep(400);
   const w0 = (await salvato(page)).week;

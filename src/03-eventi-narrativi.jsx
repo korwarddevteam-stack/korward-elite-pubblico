@@ -2874,7 +2874,12 @@ function colloquio3087(p){const S=p.season||1,u18=(p.proStatus||"u18")!=="pro",n
   /* [giro 3095 · PO-3322] un mese dopo la retrocessione il presidente apriva con «Semplice: lavora, segna, vinci»: retrocessione e promozione le nomina lui per primo */
   const frase=_ls&&_ls.playerRelegated?"Siamo retrocessi, e non l'ho ancora mandata giù. Quest'anno si risale.":_ls&&_ls.playerPromoted?"Siamo saliti, ed è stata una festa. Adesso viene il difficile: restarci.":_coppa3095(p)?"L'anno scorso abbiamo alzato un trofeo insieme. Adesso tutti vorranno batterci.":String(getPresidentOpeningQuote(p)||"").replace(/^[«"]|[»"]$/g,"");let A;
   const R14=rientro3814(p);/* [giro 3814] il rientro dal prestito lo nomina lui, coi fatti veri, e da qui puoi chiedere di andartene */
-  if(R14)A={q:"Bentornato. "+cosaFatto3814(R14)+": me l'hanno raccontato. Adesso però sei di nuovo nostro. Che intenzioni hai?",r:[
+  const Q16=!(typeof window!=="undefined"&&window.__CPM_NO_G3816)&&p.riscatto3816&&p.riscatto3816.s===S&&p.club&&p.riscatto3816.club&&(p.riscatto3816.club.id?p.riscatto3816.club.id===p.club.id:p.riscatto3816.club.n===p.club.n)?p.riscatto3816:null;
+  if(!R14&&Q16)A={q:(Q16.tipo==="prestito con obbligo"?"Con "+Q16.pres+" presenze è scattato l'obbligo, e l'abbiamo pagato volentieri.":"Abbiamo deciso di riscattarti: "+Q16.pres+" presenze, e il mister ha garantito per te.")+" Adesso sei nostro davvero. Che cosa ti aspetti?",r:[/* [giro 3816] il riscatto lo nomina lui */
+      {id:"ripagare",t:"Di ripagare i soldi che avete speso",re:"Li ripaghi in campo. Io non guardo le cifre, guardo i punti.",fx:{rap:2}},
+      {id:"spazio",t:"Più spazio di quest'anno",re:"Lo spazio te lo dà il mister. Ma adesso sei uno su cui abbiamo investito.",fx:{fid:2}},
+      {id:"casa",t:"Niente: qui ormai sono a casa",re:"Allora ci siamo capiti.",fx:{morale:3}}]};
+  else if(R14)A={q:"Bentornato. "+cosaFatto3814(R14)+": me l'hanno raccontato. Adesso però sei di nuovo nostro. Che intenzioni hai?",r:[
       {id:"posto",t:"Voglio giocarmi il posto qui",re:"Il mister ti aspetta. Convincilo.",fx:{fid:2}},
       {id:"cresciuto",t:"Torno più forte di come sono partito",re:"È per questo che ti abbiamo mandato là.",fx:{morale:3}},
       {id:"via",t:"Voglio andare via",re:"Nessuno resta qui contro voglia. Sento "+artClub1426(R14.da.n,"")+" se ti riprende; ma finché nessuno paga, la maglia è questa. La richiesta la faccio partire io.",fx:{rap:-3,fid:-5}}]};
@@ -2974,8 +2979,17 @@ function sfuma3814(p){try{if(!_g3814()||!p||(p.proStatus||"u18")!=="pro"||p.reti
       :t==="prestito con obbligo"?"Il direttore "+artClub1426(qui,"di")+" ti ferma in corridoio: «L'obbligo di riscatto scatta con "+(l.minMatches||10)+" presenze. Ne hai "+pr+": il resto lo decidi tu in campo.»"
       :"Il direttore "+artClub1426(qui,"di")+" ti ferma in corridoio: «Ti terremmo volentieri, ma il prestito finisce con la stagione. "+cap1426(artClub1426(casa,""))+" ci ha già detto che ti rivuole.»";
     return{campi:{loan:{...l,w3814:S}},txt:"🤝 "+txt,diario:{season:S,week:W,type:"story",e:"🤝",headline:"Il prestito sta finendo",body:txt,color:"#6366f1"}};}
+  /* [giro 3816 · PO-4043] chi siede in panchina e chi porta la fascia: il primo giorno lo dice il mister, non un avviso di 3 secondi */
+  const M=p.mister3816;
+  if(!(typeof window!=="undefined"&&window.__CPM_NO_G3816)&&M&&M.s===S&&!M.fatto&&W>=2&&W<=3&&p.club&&(p.club.n||"")===M.club){
+    const mi=M.nome||"Il mister",cl=artClub1426(M.club,"a");
+    const txt=M.fascia==="club"?mi+" ti prende da parte: «"+cap1426(artClub1426(M.daClub,"a"))+" eri il capitano, lo so. Qui la fascia ce l'ha un altro, e per toglierla a lui devi convincere me e lo spogliatoio.»"
+      :M.fascia==="mister"?mi+", il nuovo mister, ti prende da parte: «La fascia la riassegno io, dopo avervi visti giocare. Da oggi si riparte da zero, anche per te.»"
+      :M.nuovo?mi+", il nuovo mister, si presenta allo spogliatoio: «Le gerarchie di prima non valgono. Le faccio io, in allenamento.»"
+      :M.cambioClub?mi+" ti accoglie "+cl+": «Ti ho visto giocare. Qui il posto si guadagna in settimana, non col nome.»":null;
+    if(txt)return{campi:{mister3816:{...M,fatto:true}},txt:"🧑‍💼 "+txt,diario:{season:S,week:W,type:"story",e:"🧑‍💼",headline:M.fascia?"La fascia":"Il mister",body:txt,color:"#6366f1"}};}
   const R=rientro3814(p);
-  if(R&&!(R.w&&R.w.c)&&W>=2&&W<=4){
+  if(R&&!(R.w&&R.w.c)&&W>=3&&W<=5){
     const tm=(p.teammates||[]).filter(m=>m&&m.name).sort((a,b)=>(b.bond||0)-(a.bond||0)||String(a.name).localeCompare(String(b.name)))[0],chi=tm?tm.name:"Un compagno";
     const txt=R.tit.length?chi+" ti aspetta all'uscita dello spogliatoio: «"+cap1426(artClub1426(R.da.n,"a"))+" avete vinto "+_elenco3814(R.tit)+". Qui lo sanno tutti: adesso fallo anche con noi.»"
       :chi+" ti aspetta all'uscita dello spogliatoio: «"+(R.pres>0?R.pres+(R.pres===1?" partita ":" partite ")+artClub1426(R.da.n,"a")+". Si vede che ti hanno fatto giocare":"Bentornato")+". Adesso il posto te lo devi prendere qui.»";
