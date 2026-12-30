@@ -1436,8 +1436,8 @@ function Campo2D({folla=null,motore,kitCasa,kitOspiti,eroeLato,nomeEroe,numeroEr
            Ora 0,34 della pedina (minimo 2,2 px), bianco pieno, bordo scuro pieno e una macchia centrale che lo dice pallone; ombra
            stretta. Nessun dato del motore cambia: solo il disegno. */
         const _no278=(typeof window!=='undefined'&&window.__CPM_NO_PALL2D);
-        const X=CX(M.b),Y=CY(M.b),RB=_no278?Math.max(2.6,r*0.52):Math.max(2.2,r*0.34);
-        try{if(typeof window!=='undefined'&&window.__CPM_PALL2D)window.__CPM_PALL2D={r:+r.toFixed(2),rb:+RB.toFixed(2),rapp:+(RB/r).toFixed(3),x:+X.toFixed(1),y:+Y.toFixed(1)};}catch(_e278){}/* testimone di collaudo, inerte */
+        const X=CX(M.b),Y=CY(M.b),_gPalla=!_no278&&!(typeof window!=='undefined'&&window.__CPM_NO_IPH_PALLA),RB=_no278?Math.max(2.6,r*0.52):_gPalla?Math.max(3.2,r*0.44):Math.max(2.2,r*0.34);
+        try{if(typeof window!=='undefined'&&window.__CPM_PALL2D)window.__CPM_PALL2D={volo:_volo151?1:0,anello:_gPalla?1:0,r:+r.toFixed(2),rb:+RB.toFixed(2),rapp:+(RB/r).toFixed(3),x:+X.toFixed(1),y:+Y.toFixed(1)};}catch(_e278){}/* testimone di collaudo, inerte */
         try{if(typeof window!=='undefined'&&window.__CPM_B2D167!==undefined){const _b167=(window.__CPM_B2D167=window.__CPM_B2D167||[]);if(_b167.length>=6000)_b167.splice(0,1000);_b167.push({t:Math.round(performance.now()),x:+(+M.b.x).toFixed(2),y:+(+M.b.y).toFixed(2)});}}catch(_e167){}/* [giro 167 PO-362 · testimone inerte] il pallone che il giocatore VEDE in gioco fluido, in unita' di campo e fotogramma per fotogramma: ball-alive lo giudica qui (il 3D e' sospeso in playing dal 7.917) */
         if(_no278){
         g.beginPath();g.ellipse(X+RB*0.5,Y+RB*0.8,RB*1.05,RB*0.7,0,0,Math.PI*2);g.fillStyle="rgba(0,0,0,0.34)";g.fill();
@@ -1446,10 +1446,18 @@ function Campo2D({folla=null,motore,kitCasa,kitOspiti,eroeLato,nomeEroe,numeroEr
         g.beginPath();g.arc(X,Y,RB,0,Math.PI*2);g.fillStyle=gb;g.fill();
         g.lineWidth=0.9;g.strokeStyle="rgba(15,23,42,0.55)";g.stroke();
         }else{
+        /* [prima prova su iPhone vero, 30/12: «non si capisce bene dov'è la palla» — rosso __CPM_NO_IPH_PALLA] MISURATO sul video: il pallino
+           era un cerchietto di 5 punti fra pedine da 13, tutto bordo scuro. Ora 0,44 della pedina (minimo 3,2 px) con attorno un anello
+           bianco staccato, bordato di scuro: si legge sul prato, sopra una pedina bianca e sopra una scura. In volo l'anello si allarga,
+           cosi' l'occhio lo segue nel passaggio. Solo disegno: posizione e tempi del pallone non cambiano. */
+        if(_gPalla){const RA=RB*(_volo151?2.5:1.95);
+          g.beginPath();g.arc(X,Y,RA,0,Math.PI*2);g.fillStyle="rgba(255,255,255,0.22)";g.fill();
+          g.lineWidth=2.8;g.strokeStyle="rgba(5,10,20,0.55)";g.stroke();
+          g.lineWidth=1.5;g.strokeStyle="#ffffff";g.stroke();}
         g.beginPath();g.ellipse(X+RB*0.35,Y+RB*0.55,RB*0.95,RB*0.55,0,0,Math.PI*2);g.fillStyle="rgba(0,0,0,0.30)";g.fill();
         g.beginPath();g.arc(X,Y,RB,0,Math.PI*2);g.fillStyle="#ffffff";g.fill();
-        g.lineWidth=Math.max(1,RB*0.38);g.strokeStyle="#0f172a";g.stroke();
-        g.beginPath();g.arc(X,Y,RB*0.36,0,Math.PI*2);g.fillStyle="#0f172a";g.fill();
+        g.lineWidth=_gPalla?1.1:Math.max(1,RB*0.38);g.strokeStyle="#0f172a";g.stroke();
+        g.beginPath();g.arc(X,Y,RB*(_gPalla?0.3:0.36),0,Math.PI*2);g.fillStyle="#0f172a";g.fill();
         }
       }
       /* le due porte hanno un nome: la sigla della squadra che le difende */

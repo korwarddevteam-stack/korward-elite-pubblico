@@ -262,8 +262,18 @@ const AudioMgr=(function(){
   /* [giro 3473] il contesto audio nasce mentre la schermata d'avvio aspetta (scaldaContinua3473, src/17): crearlo costa 40-60 ms a x4 e cadeva dentro
      il primo tocco. Resta in attesa e senza nodi: collegarlo, sbloccarlo e caricare i suoni e' ancora il primo tocco a farlo, come prima */
   let _pre3473=null;function prepara3473(){try{if(ctx||_pre3473||SILENT())return;const AC=window.AudioContext||window.webkitAudioContext;if(AC)_pre3473=new AC();}catch(_e){_pre3473=null;}}
+  /* [prima prova su iPhone vero, 30/12: «Ma audio non ne ha?» — rosso __CPM_NO_IPH_AUDIO] DUE CAUSE POSSIBILI SU SAFARI, tolte entrambe.
+     a. L'iPhone era in modalita' silenziosa: li' il Web Audio tace, a meno che la pagina dichiari la sessione «playback» (Audio Session
+        API, Safari da iOS 17; WebKit bug 237322). Vale solo quando il gioco ha l'audio acceso: col muto del gioco si torna ad «ambient»,
+        cosi' la musica di un'altra app non viene fermata per niente. Dove l'API non c'e' non succede nulla.
+     b. Lo sblocco partiva solo al pointerdown, che col dito NON e' un gesto valido per far partire il suono (lo sono pointerup, touchend
+        e click): `risveglia` riprova su quelli, e solo finche' il contesto non suona. */
+  const _iphA=()=>!(typeof window!=='undefined'&&window.__CPM_NO_IPH_AUDIO);
+  function _sessione(){try{const a=_iphA()&&typeof navigator!=='undefined'&&navigator.audioSession;if(!a)return;const t=cfg.mute?'ambient':'playback';if(a.type!==t)a.type=t;}catch(_e){}}
+  function risveglia(){try{if(!_iphA()||!ctx||!unlocked||_sosp||document.hidden||ctx.state==='running'||ctx.state==='closed')return;_sessione();ctx.resume().catch(()=>{});}catch(_e){}}
   function ensureCtx(){
     if(ready||SILENT())return ready;
+    _sessione();
     try{
       const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
       ctx=_pre3473||new AC();_pre3473=null;
@@ -1102,7 +1112,7 @@ const AudioMgr=(function(){
   function setOn(c,v){cfg.on[c]=!!v;applyBus();persist();if(c==='music'){if(v&&_g3493On())_riaccendi3493();else _scegli96();}}
   function setVol(c,v){if(cfg.vol[c]!=null)cfg.vol[c]=Math.max(0,Math.min(1,v));applyBus();persist();}
   function setMaster(v){cfg.master=Math.max(0,Math.min(1,v));applyBus();persist();}
-  function toggleMute(){cfg.mute=!cfg.mute;applyBus();persist();return cfg.mute;}
+  function toggleMute(){cfg.mute=!cfg.mute;_sessione();applyBus();persist();return cfg.mute;}
   // [7.89.0 collaudo PO «se l'app è in background gli effetti sonori devono essere messi in pausa»] sospende/riprende
   //   l'INTERO AudioContext (musica + letto-folla + sfx in un colpo). Riprende SOLO se l'audio era già stato sbloccato
   //   da un gesto (unlocked) → non forza l'avvio dell'audio al primo foreground. No-op sotto test / senza ctx.
@@ -1137,7 +1147,7 @@ const AudioMgr=(function(){
     if(!_g172On()){if(el&&el.closest&&el.closest('button,[role="button"],a[href],.cpm-clickable,label'))play('ui.click');return;}
     const m=el&&el.closest&&el.closest('[data-suono]');if(!m)return;const tn=Date.now();if(tn-_ui172<450)return;_ui172=tn;
     play(m.getAttribute('data-suono')==='apri'?'ui.popup':'ui.confirm');}catch(_e){}}
-  return {unlock,prepara3473,arrivo85,play,tocco,scene,ceremony,corteo2757,brano2562,festa882,inno,tema,ambiente,momento,dove,intro,tifo,tifoFase,ritmo,campo,cronaca,enterMatch,exitMatch,hushMatch,event,crowd:crowdLevel,notifyCue,vibrate,setSuspended,
+  return {unlock,risveglia,prepara3473,arrivo85,play,tocco,scene,ceremony,corteo2757,brano2562,festa882,inno,tema,ambiente,momento,dove,intro,tifo,tifoFase,ritmo,campo,cronaca,enterMatch,exitMatch,hushMatch,event,crowd:crowdLevel,notifyCue,vibrate,setSuspended,
     ui:{click:()=>play('ui.click'),nav:()=>play('ui.nav'),back:()=>play('ui.back')},
     setOn,setVol,setMaster,toggleMute,getCfg,preview,debug,catalog:()=>Object.keys(SFX),cats:CATS};
 })();

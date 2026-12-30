@@ -2,7 +2,7 @@
 /* [giro 58 PO-278 «anche il pallino 2D», decisione PO 17/10] guardiano del pallino del pallone sulla lavagna 2D in `playing`.
    Testimone inerte __CPM_PALL2D (raggio pedina r e raggio pallino rb disegnati) + misura dei pixel sullo schermo 412x915:
    diametro della parte bianca del pallino (lato del riquadro dei pixel chiari attorno al centro) e nitidezza (quota dei pixel
-   di transizione grigia sul bordo, 0 = netto). VERDE: rb/r <= 0,40 e ≥ 0,25. ROSSO (__CPM_NO_PALL2D): rb/r ≥ 0,50.
+   di transizione grigia sul bordo, 0 = netto). VERDE: rb/r <= 0,46 e ≥ 0,25. ROSSO (__CPM_NO_PALL2D): rb/r ≥ 0,50.
    Foto: out/pallino-278/{verde,rosso}.png (+ ingrandimento). Uso: node pallino-278.mjs */
 import fs from 'fs';
 import { startServer, launchBrowser, installCdnRoutes, openMatch, sleep } from './lib/harness.mjs';
@@ -41,6 +41,6 @@ const med = (a, k) => { const s = a.map(x => x[k]).sort((p, q) => p - q); return
 const sv = { n: v.misure.length, rapp: med(v.misure, 'rapp'), rappPx: med(v.misure, 'rappPx'), grigi: med(v.misure, 'grigi'), r: med(v.misure, 'r'), errori: v.errori };
 const sr = { n: r.misure.length, rapp: med(r.misure, 'rapp'), rappPx: med(r.misure, 'rappPx'), grigi: med(r.misure, 'grigi'), r: med(r.misure, 'r'), errori: r.errori };
 console.log('VERDE:', JSON.stringify(sv), JSON.stringify(v.misure)); console.log('ROSSO (__CPM_NO_PALL2D):', JSON.stringify(sr), JSON.stringify(r.misure));
-const ok = sv.n >= 3 && sr.n >= 3 && sv.rapp <= 0.40 && sv.rapp >= 0.25 && sr.rapp >= 0.50 && !v.errori;
+const ok = sv.n >= 3 && sr.n >= 3 && sv.rapp <= 0.46/* [iPhone 30/12] era 0,40: il pallone di 5 punti non si trovava, ora 0,44 piu' l'anello */ && sv.rapp >= 0.25 && sr.rapp >= 0.50 && !v.errori;
 await browser.close(); srv.close();
 console.log(ok ? '✅ pallino-278 verde (e il rosso si vede) — foto in out/pallino-278/' : '❌ pallino-278 ROSSO'); process.exit(ok ? 0 : 1);

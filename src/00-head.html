@@ -40,6 +40,10 @@ var B='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=n
    (decisione che supera la parte «libero nelle schede» del giro 234): meta bloccato prima del primo disegno e touch-action pan-x pan-y sempre.
    Rosso __CPM_NO_G1122 = comportamento del giro 234 (libero nelle schede, bloccato in partita). */
 var Z1122=!w.__CPM_NO_G1122&&!w.__CPM_NO_G234;if(Z1122){m.content=B;h.classList.add('cpm-partita234');}
+/* [prima prova su iPhone vero, 30/12] sul video la pagina della partita e' ingrandita e tagliata ai lati: Safari da iOS 10 ignora
+   user-scalable=no (webkit.org/?p=7367). Il pizzico li' si ferma annullando i suoi eventi `gesture*`, che esistono solo in Safari.
+   Rosso __CPM_NO_IPH_ZOOM. */
+if(Z1122&&!w.__CPM_NO_IPH_ZOOM)['gesturestart','gesturechange'].forEach(function(e){d.addEventListener(e,function(v){if(v.cancelable)v.preventDefault();},{passive:false});});
 w.__CPM_VP234={libero:m.content,bloccato:B,z1122:Z1122,blocca:function(on){try{if(!w.__CPM_NO_G234)h.classList.toggle('cpm-partita234',!!on||Z1122);}catch(e){}}};
 if(w.__CPM_NO_G234){m.content=B;return;}
 h.classList.add('cpm-g234');

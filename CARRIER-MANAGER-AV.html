@@ -17,6 +17,10 @@ var B='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=n
    (decisione che supera la parte «libero nelle schede» del giro 234): meta bloccato prima del primo disegno e touch-action pan-x pan-y sempre.
    Rosso __CPM_NO_G1122 = comportamento del giro 234 (libero nelle schede, bloccato in partita). */
 var Z1122=!w.__CPM_NO_G1122&&!w.__CPM_NO_G234;if(Z1122){m.content=B;h.classList.add('cpm-partita234');}
+/* [prima prova su iPhone vero, 30/12] sul video la pagina della partita e' ingrandita e tagliata ai lati: Safari da iOS 10 ignora
+   user-scalable=no (webkit.org/?p=7367). Il pizzico li' si ferma annullando i suoi eventi `gesture*`, che esistono solo in Safari.
+   Rosso __CPM_NO_IPH_ZOOM. */
+if(Z1122&&!w.__CPM_NO_IPH_ZOOM)['gesturestart','gesturechange'].forEach(function(e){d.addEventListener(e,function(v){if(v.cancelable)v.preventDefault();},{passive:false});});
 w.__CPM_VP234={libero:m.content,bloccato:B,z1122:Z1122,blocca:function(on){try{if(!w.__CPM_NO_G234)h.classList.toggle('cpm-partita234',!!on||Z1122);}catch(e){}}};
 if(w.__CPM_NO_G234){m.content=B;return;}
 h.classList.add('cpm-g234');
@@ -13807,8 +13811,18 @@ const AudioMgr=(function(){
   /* [giro 3473] il contesto audio nasce mentre la schermata d'avvio aspetta (scaldaContinua3473, src/17): crearlo costa 40-60 ms a x4 e cadeva dentro
      il primo tocco. Resta in attesa e senza nodi: collegarlo, sbloccarlo e caricare i suoni e' ancora il primo tocco a farlo, come prima */
   let _pre3473=null;function prepara3473(){try{if(ctx||_pre3473||SILENT())return;const AC=window.AudioContext||window.webkitAudioContext;if(AC)_pre3473=new AC();}catch(_e){_pre3473=null;}}
+  /* [prima prova su iPhone vero, 30/12: «Ma audio non ne ha?» — rosso __CPM_NO_IPH_AUDIO] DUE CAUSE POSSIBILI SU SAFARI, tolte entrambe.
+     a. L'iPhone era in modalita' silenziosa: li' il Web Audio tace, a meno che la pagina dichiari la sessione «playback» (Audio Session
+        API, Safari da iOS 17; WebKit bug 237322). Vale solo quando il gioco ha l'audio acceso: col muto del gioco si torna ad «ambient»,
+        cosi' la musica di un'altra app non viene fermata per niente. Dove l'API non c'e' non succede nulla.
+     b. Lo sblocco partiva solo al pointerdown, che col dito NON e' un gesto valido per far partire il suono (lo sono pointerup, touchend
+        e click): `risveglia` riprova su quelli, e solo finche' il contesto non suona. */
+  const _iphA=()=>!(typeof window!=='undefined'&&window.__CPM_NO_IPH_AUDIO);
+  function _sessione(){try{const a=_iphA()&&typeof navigator!=='undefined'&&navigator.audioSession;if(!a)return;const t=cfg.mute?'ambient':'playback';if(a.type!==t)a.type=t;}catch(_e){}}
+  function risveglia(){try{if(!_iphA()||!ctx||!unlocked||_sosp||document.hidden||ctx.state==='running'||ctx.state==='closed')return;_sessione();ctx.resume().catch(()=>{});}catch(_e){}}
   function ensureCtx(){
     if(ready||SILENT())return ready;
+    _sessione();
     try{
       const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
       ctx=_pre3473||new AC();_pre3473=null;
@@ -14647,7 +14661,7 @@ const AudioMgr=(function(){
   function setOn(c,v){cfg.on[c]=!!v;applyBus();persist();if(c==='music'){if(v&&_g3493On())_riaccendi3493();else _scegli96();}}
   function setVol(c,v){if(cfg.vol[c]!=null)cfg.vol[c]=Math.max(0,Math.min(1,v));applyBus();persist();}
   function setMaster(v){cfg.master=Math.max(0,Math.min(1,v));applyBus();persist();}
-  function toggleMute(){cfg.mute=!cfg.mute;applyBus();persist();return cfg.mute;}
+  function toggleMute(){cfg.mute=!cfg.mute;_sessione();applyBus();persist();return cfg.mute;}
   // [7.89.0 collaudo PO «se l'app è in background gli effetti sonori devono essere messi in pausa»] sospende/riprende
   //   l'INTERO AudioContext (musica + letto-folla + sfx in un colpo). Riprende SOLO se l'audio era già stato sbloccato
   //   da un gesto (unlocked) → non forza l'avvio dell'audio al primo foreground. No-op sotto test / senza ctx.
@@ -14682,7 +14696,7 @@ const AudioMgr=(function(){
     if(!_g172On()){if(el&&el.closest&&el.closest('button,[role="button"],a[href],.cpm-clickable,label'))play('ui.click');return;}
     const m=el&&el.closest&&el.closest('[data-suono]');if(!m)return;const tn=Date.now();if(tn-_ui172<450)return;_ui172=tn;
     play(m.getAttribute('data-suono')==='apri'?'ui.popup':'ui.confirm');}catch(_e){}}
-  return {unlock,prepara3473,arrivo85,play,tocco,scene,ceremony,corteo2757,brano2562,festa882,inno,tema,ambiente,momento,dove,intro,tifo,tifoFase,ritmo,campo,cronaca,enterMatch,exitMatch,hushMatch,event,crowd:crowdLevel,notifyCue,vibrate,setSuspended,
+  return {unlock,risveglia,prepara3473,arrivo85,play,tocco,scene,ceremony,corteo2757,brano2562,festa882,inno,tema,ambiente,momento,dove,intro,tifo,tifoFase,ritmo,campo,cronaca,enterMatch,exitMatch,hushMatch,event,crowd:crowdLevel,notifyCue,vibrate,setSuspended,
     ui:{click:()=>play('ui.click'),nav:()=>play('ui.nav'),back:()=>play('ui.back')},
     setOn,setVol,setMaster,toggleMute,getCfg,preview,debug,catalog:()=>Object.keys(SFX),cats:CATS};
 })();
@@ -59655,8 +59669,8 @@ function Campo2D({folla=null,motore,kitCasa,kitOspiti,eroeLato,nomeEroe,numeroEr
            Ora 0,34 della pedina (minimo 2,2 px), bianco pieno, bordo scuro pieno e una macchia centrale che lo dice pallone; ombra
            stretta. Nessun dato del motore cambia: solo il disegno. */
         const _no278=(typeof window!=='undefined'&&window.__CPM_NO_PALL2D);
-        const X=CX(M.b),Y=CY(M.b),RB=_no278?Math.max(2.6,r*0.52):Math.max(2.2,r*0.34);
-        try{if(typeof window!=='undefined'&&window.__CPM_PALL2D)window.__CPM_PALL2D={r:+r.toFixed(2),rb:+RB.toFixed(2),rapp:+(RB/r).toFixed(3),x:+X.toFixed(1),y:+Y.toFixed(1)};}catch(_e278){}/* testimone di collaudo, inerte */
+        const X=CX(M.b),Y=CY(M.b),_gPalla=!_no278&&!(typeof window!=='undefined'&&window.__CPM_NO_IPH_PALLA),RB=_no278?Math.max(2.6,r*0.52):_gPalla?Math.max(3.2,r*0.44):Math.max(2.2,r*0.34);
+        try{if(typeof window!=='undefined'&&window.__CPM_PALL2D)window.__CPM_PALL2D={volo:_volo151?1:0,anello:_gPalla?1:0,r:+r.toFixed(2),rb:+RB.toFixed(2),rapp:+(RB/r).toFixed(3),x:+X.toFixed(1),y:+Y.toFixed(1)};}catch(_e278){}/* testimone di collaudo, inerte */
         try{if(typeof window!=='undefined'&&window.__CPM_B2D167!==undefined){const _b167=(window.__CPM_B2D167=window.__CPM_B2D167||[]);if(_b167.length>=6000)_b167.splice(0,1000);_b167.push({t:Math.round(performance.now()),x:+(+M.b.x).toFixed(2),y:+(+M.b.y).toFixed(2)});}}catch(_e167){}/* [giro 167 PO-362 · testimone inerte] il pallone che il giocatore VEDE in gioco fluido, in unita' di campo e fotogramma per fotogramma: ball-alive lo giudica qui (il 3D e' sospeso in playing dal 7.917) */
         if(_no278){
         g.beginPath();g.ellipse(X+RB*0.5,Y+RB*0.8,RB*1.05,RB*0.7,0,0,Math.PI*2);g.fillStyle="rgba(0,0,0,0.34)";g.fill();
@@ -59665,10 +59679,18 @@ function Campo2D({folla=null,motore,kitCasa,kitOspiti,eroeLato,nomeEroe,numeroEr
         g.beginPath();g.arc(X,Y,RB,0,Math.PI*2);g.fillStyle=gb;g.fill();
         g.lineWidth=0.9;g.strokeStyle="rgba(15,23,42,0.55)";g.stroke();
         }else{
+        /* [prima prova su iPhone vero, 30/12: «non si capisce bene dov'è la palla» — rosso __CPM_NO_IPH_PALLA] MISURATO sul video: il pallino
+           era un cerchietto di 5 punti fra pedine da 13, tutto bordo scuro. Ora 0,44 della pedina (minimo 3,2 px) con attorno un anello
+           bianco staccato, bordato di scuro: si legge sul prato, sopra una pedina bianca e sopra una scura. In volo l'anello si allarga,
+           cosi' l'occhio lo segue nel passaggio. Solo disegno: posizione e tempi del pallone non cambiano. */
+        if(_gPalla){const RA=RB*(_volo151?2.5:1.95);
+          g.beginPath();g.arc(X,Y,RA,0,Math.PI*2);g.fillStyle="rgba(255,255,255,0.22)";g.fill();
+          g.lineWidth=2.8;g.strokeStyle="rgba(5,10,20,0.55)";g.stroke();
+          g.lineWidth=1.5;g.strokeStyle="#ffffff";g.stroke();}
         g.beginPath();g.ellipse(X+RB*0.35,Y+RB*0.55,RB*0.95,RB*0.55,0,0,Math.PI*2);g.fillStyle="rgba(0,0,0,0.30)";g.fill();
         g.beginPath();g.arc(X,Y,RB,0,Math.PI*2);g.fillStyle="#ffffff";g.fill();
-        g.lineWidth=Math.max(1,RB*0.38);g.strokeStyle="#0f172a";g.stroke();
-        g.beginPath();g.arc(X,Y,RB*0.36,0,Math.PI*2);g.fillStyle="#0f172a";g.fill();
+        g.lineWidth=_gPalla?1.1:Math.max(1,RB*0.38);g.strokeStyle="#0f172a";g.stroke();
+        g.beginPath();g.arc(X,Y,RB*(_gPalla?0.3:0.36),0,Math.PI*2);g.fillStyle="#0f172a";g.fill();
         }
       }
       /* le due porte hanno un nome: la sigla della squadra che le difende */
@@ -123851,7 +123873,7 @@ function App(){
      può non essere ancora nel DOM. LiveMatch lo azzera SOLO nelle fasi col canvas 3D vivo (pixel-perfect). */
   useEffect(()=>{let _zr=0,_zt=0;const _za=()=>{const el=document.querySelector('.cpm-scroll');if(el){if(!el.style.zoom)el.style.zoom="1.12";}else if(_zt++<90){_zr=requestAnimationFrame(_za);}};_za();return()=>{if(_zr)cancelAnimationFrame(_zr);};},[phase]);
   // [7.62.0 AUDIO] gesture-unlock dell'AudioContext (autoplay policy) + click UI DELEGATO (un solo listener copre TUTTI i bottoni, non invasivo)
-  useEffect(()=>{const clickH=(ev)=>{try{AudioMgr.unlock();AudioMgr.tocco(ev.target);/* [giro 172 PO-370] solo conferme importanti e finestre principali (data-suono); rosso __CPM_NO_G172: click su ogni tocco */}catch(_a){}};document.addEventListener('pointerdown',clickH,true);return()=>document.removeEventListener('pointerdown',clickH,true);},[]);
+  useEffect(()=>{const clickH=(ev)=>{try{AudioMgr.unlock();AudioMgr.tocco(ev.target);/* [giro 172 PO-370] solo conferme importanti e finestre principali (data-suono); rosso __CPM_NO_G172: click su ogni tocco */}catch(_a){}};document.addEventListener('pointerdown',clickH,true);const sv=()=>{try{AudioMgr.risveglia();}catch(_a){}},E=['pointerup','touchend','click'];E.forEach(e=>document.addEventListener(e,sv,{capture:true,passive:true}));/* [iPhone 30/12] col dito il pointerdown non basta a Safari per far partire il suono */return()=>{document.removeEventListener('pointerdown',clickH,true);E.forEach(e=>document.removeEventListener(e,sv,true));};},[]);
   // [7.62.0 AUDIO] musica di alto livello per schermata (un solo useEffect sul phase globale → crossfade menu↔partita)
   useEffect(()=>{try{AudioMgr.scene(phase);}catch(_a){}},[phase]);
   useEffect(()=>{try{AudioMgr.intro(showIntro||phase==="cinematic");}catch(_a){}},[showIntro,phase]);/* [giro 430] il video intro (primo avvio o riascolto) suona il brano A sotto i suoi effetti */
