@@ -17,8 +17,15 @@ Richieste di Antonio, 30/12/2026: «Ok il primo migliora la scena della cena con
 - Banco (grafica via software, NON un telefono), prima -> dopo: apertura 3,7-4,2 s -> 5,0-6,5 s; volti pronti 6,7-7,8 s -> 8,3-10 s; fotogrammi al secondo 4,1-4,2 -> 2,4-3,0; chiamate di disegno 64 -> 75; triangoli 107.224 -> 207.106; geometrie 48 -> 66; trame 53 -> 63.
 - Sonda: `tests/visual/cena-presidente.mjs` (foto, ingrandimenti, video, misure).
 
+## Alleggerimento (stesso aspetto)
+- Millisecondi per fotogramma sul banco, ai quattro momenti (sala, discorso, squadra, brindisi): scena vecchia 291/195/214/300; nuova prima dell'alleggerimento 373/264/347/424; dopo 376/257/331/412. Guadagno piccolo (0-5%); triangoli in scena 255.000 -> 240.000. Apertura invariata (5,1-5,9 s contro 5,3-5,6 s).
+- Gia' vero dall'inizio: oggetti uniti in poche maglie, nessuna luce proietta ombre. I corpi costano quanto prima: il di piu' e' la stanza (pareti, tavola, vetri, aloni).
+- Tenuto: maglia a parte per la parete del banco (fuori quadro non si disegna), disegno in ordine tavola, persone, stanza; meno triangoli su borchie, petali e grani.
+- Scartato perche' NON fa guadagnare: luce calcolata sui vertici (Lambert) per mobili, piatti e figure; un materiale a due facce unico; le persone disegnate per prime (piu' lento di circa 40 ms: hanno la trasparenza a soglia).
+- Maniche del presidente: `snellisci3900` da 0,84 a 0,70.
+
 ## Non girato
 `fluida-2588`, catena generale (al treno). Il costo sul telefono non e' misurato: il disegno pesa di piu', da provare su un dispositivo vero.
 
 ## Residui
-Piccole scaglie sul gomito delle maglie a ingrandimento estremo; maniche del presidente un po' larghe. Nella sonda, tornando indietro nel tempo dopo il brindisi i flute restano dove stavano le mani: difetto della sonda.
+Piccole scaglie sul gomito delle maglie a ingrandimento estremo. Nella sonda, tornando indietro nel tempo dopo il brindisi i flute restano dove stavano le mani: difetto della sonda.
