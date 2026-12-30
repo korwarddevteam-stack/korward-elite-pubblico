@@ -1065,6 +1065,8 @@
     "tasti-747": "node tasti-747.mjs",
     "spogliatoio-854": "node spogliatoio-854.mjs",
     "uscita-3959": "node uscita-3959.mjs",
+    "muscoli-3960": "node muscoli-3960.mjs",
+    "muscoli-3960:rosso": "CPM_ROSSO=1 node muscoli-3960.mjs",
     "nome-maglia-3610": "node nome-maglia-3610.mjs",
     "pullman-1020": "node pullman-1020.mjs",
     "pullman-1361": "node pullman-1361.mjs",

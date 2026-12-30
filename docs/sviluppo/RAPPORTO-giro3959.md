@@ -38,3 +38,12 @@ La media sale perché dove si vedeva l'eroe solo contro il muro ora c'è il grup
 - Durate e pesi come nella tabella (picchi 79, 85 e 88 chiamate).
 
 Verdi sulla seconda stesura: uscita-3959, spogliatoio-854, scene-spogliatoio, spogliatoio-1026, -2415, -svegli-3601, -vicino-3108; piedi-1716 (presentazione e spogliatoio): altezza da terra come sulla base. ritmo-2051 verde sulla prima (durate invariate). Non girata qui la catena completa (la gira il treno).
+
+## Terza e quarta stesura (30/12 sera)
+Antonio 19:28 «rendi più naturali i movimenti, meno pose tristi e le braccia devono essere più muscolose»; 20:29 «Gli applausi del mister sono troppo veloci»; 20:31 scheda «Braccia sì, scena da rivedere».
+- Compagni a testa alta (niente posa chinata), alzata a scaglioni con busto morbido, pugno o applauso in piedi; l'eroe parla col corpo (`VOCE59`), la camera sale con lui.
+- Applausi misurati (`CPM_MANI=1 film-3959.mjs`, distanza fra le mani): il mister 2,2 battiti al secondo per tutta la scena → 1,3-1,4, in primo piano pochi battiti e poi mani giù; compagni da 2,1 a 1,6-1,9. Le mani indugiano aperte e chiudono decise (`batte3127.c`).
+
+## Giro 3960 (PO-4187): braccia più muscolose
+`_muscoli3960` in src/11, una volta per modello CGTrader adulto (tutte le scene e la partita): avambraccio +17-20%, braccio sopra il gomito +10-20%, gomito +2-9%, polso fermo; la manica segue. Costo massimo misurato circa 50 ms per modello al caricamento. Rosso `__CPM_NO_G3960`, guardiano `muscoli-3960` (riga src/11 della MAPPA), foto `foto-3960.mjs`.
+Controlli: verdi muscoli-3960, omero-2977, manica-2978, braccia-1580, braccia-portiere-2323, braccia-sempre-3199 (parte A), corpi-073 (282 e 284f), uscita-3959, spogliatoio-svegli-3601, -854, -1026, -2415 (quest'ultimo prima della quarta stesura). corpi-073 283 «cieco» due volte: la posa cercata non sempre resta in scena abbastanza, nessun verdetto. Rimessa laterale non fotografata.

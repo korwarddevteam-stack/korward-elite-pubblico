@@ -17,7 +17,7 @@
    [giro 858 · PO-975 pezzo 2] tre controlli in piu':
     11) CAMMINA  dopo l'alzata l'eroe cammina verso la porta del tunnel: >= 4 m ([giro 3959] col gruppo: >= 3,4 m dalla panchina, e a fine scena sono fuori in 4), a fine scena entro 0,8 m dalla porta, il nero arriva
                  con almeno il 75% della strada fatta, velocita' d'orologio <= 2,2 m/s, clip `walk`
-    12) TESTE    mentre parla il mister (5-7 s) la testa piu' bassa dei due compagni chini sta sopra 0,89 m (giro 1096: era 1,0 coi corpi alti 1,126 volte; col giro 854: 0,62)
+    12) TESTE    mentre parla il mister (5-7 s) la testa piu' bassa dei compagni seduti (fino al giro 3959: dei due chini) sta sopra 0,89 m (giro 1096: era 1,0 coi corpi alti 1,126 volte; col giro 854: 0,62)
     13) EROE     pelle del viso dell'eroe entro la soglia 12 (testimone 240; era 12,8)
    Rosso window.__CPM_NO_G858 = la scena del giro 854 (taglio al nero, chini fino alla fine, luce dell'eroe di prima): deve uscire rosso.
    [giro 861 · PO-1088] il metro della pelle e' quello di pelle-240 (riquadro 0,18, ritratto sugli stessi pixel) con TUTTE le teste

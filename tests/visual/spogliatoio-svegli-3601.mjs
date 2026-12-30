@@ -4,7 +4,7 @@
    · TESTE    mentre qualcuno parla, e poi mentre si applaude, ogni compagno guarda al massimo 22 gradi sotto l'orizzonte (mediana; prima 45-50);
    · BUSTI    pose diverse: fra il piu' dritto e il piu' proteso almeno 14 gradi (prima meno di 3);
    · MANI     prima della partita applaudono in tre o quattro su cinque, non tutti uguali;
-   · CALZA    prima del discorso uno solo e' chino, e le mani sono sul calzettone (scarto entro 2 cm);
+   · CALZA    prima del discorso uno solo e' chino (dal giro 3959 nessuno), e le mani sono sul calzettone (scarto entro 2 cm);
    · FLUIDO   lo sguardo non salta: mai piu' di 7 gradi in un trentesimo di secondo ([giro 3959] fuori dai due fotogrammi di stacco dell'uscita, dove cambia l'inquadratura: l'eroe gia' in piedi che parla, e il gruppo in cammino nel tunnel; che fuori dagli stacchi nessuno salti lo tiene uscita-3959);
    · DOPO UNA SCONFITTA la regola non si applica: le teste restano basse.
    Rosso __CPM_NO_G3601 (girato qui dentro): devono cadere TESTE e BUSTI. */
@@ -22,7 +22,7 @@ const una = async () => { while (L.length) { const [nome, props, sc, sec, A, B, 
   W = W || []; const er = r.pe[0] || (W.find(x => x.e) || {}).e; if (nome === 'sconfitta') { const ok = W.length > 30 && !er && W.every(x => !x.v); if (!ok) ko = 1; console.log(`${nome} ${ok ? 'ok' : 'NO'}: ${W.length} fotogrammi, regola spenta${er ? ' · ' + er : ''}`); continue; }
   const F = W.filter(x => x.v), tra = ([a, z]) => F.filter(x => x.s >= a && x.s <= z), giu = I => I ? [0, 1, 2, 3, 4].map(k => med(tra(I).map(x => x.v[k] && x.v[k].giu).filter(x => x != null))) : [], g1 = giu(A), g2 = giu(B), bu = [0, 1, 2, 3, 4].map(k => med(tra(A).map(x => x.v[k] && x.v[k].busto).filter(x => x != null)));
   const T = [...g1, ...g2].every(x => x != null && x <= 22), D = bu.every(x => x != null) && Math.max(...bu) - Math.min(...bu) >= 14, ult = B ? tra(B).slice(-1)[0] : null, nb = ult ? [0, 1, 2, 3, 4].filter(k => ult.v[k].batte).length : null, M = nb == null || (nome === 'fascia' ? nb === 5 : nb >= 3 && nb <= 4);
-  const pr = F.filter(x => x.s >= 1 && x.s < 3), lac = pr.map(x => x.v.calza).filter(Boolean), S = nome === 'fascia' || (lac.length > 20 && lac.every(l => l.length === 2 && Math.max(...l) <= 0.02));
+  const pr = F.filter(x => x.s >= 1 && x.s < 3), lac = pr.map(x => x.v.calza).filter(Boolean), S = nome === 'fascia' || (!rosso && !lac.length)/* [giro 3959] Antonio: «meno pose tristi», nessuno e' piu' chino sul calzettone */ || (lac.length > 20 && lac.every(l => l.length === 2 && Math.max(...l) <= 0.02));
   let salto = 0, chi = ''; for (let i = 1; i < F.length; i++) for (const k of [0, 1, 2, 3, 4, 'eroe']) { const p = F[i - 1].v[k], q = F[i].v[k]; if (p && q && p.s >= 1 && q.s > p.s && q.s - p.s < 0.06 && F[i].b === F[i - 1].b) { const d = Math.abs(q.giu - p.giu); if (d > salto) { salto = d; chi = k + ' a ' + q.s + ' s'; } } } const Fl = salto <= 7;
   const ok = !er && F.length > 60 && (rosso ? !T && !D : T && D && M && S && Fl); if (!ok) ko = 1;
   console.log(`${nome} ${ok ? 'ok' : 'NO'}: ${F.length} fotogrammi · sguardo in giu' ${g1.join('/')}${B ? ' poi ' + g2.join('/') : ''} gradi${T ? '' : ' ✗'} · busti ${bu.join('/')}${D ? '' : ' ✗'} · applaudono ${nb == null ? '-' : nb}${M ? '' : ' ✗'} · mani sul calzettone ${lac.length ? Math.max(...lac.flat()) : '-'} m${S ? '' : ' ✗'} · scatto massimo ${salto.toFixed(1)} (${chi})${Fl ? '' : ' ✗'}${er ? ' · ' + er : ''}`); } };
