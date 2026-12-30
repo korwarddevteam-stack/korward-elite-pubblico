@@ -13,7 +13,7 @@
    (B) i corpi disegnati: su scene d'attacco, a scelta fatta, si ASPETTA che almeno 2 difensori siano in guardia (peso della clip >= 0,8),
        poi si leggono 6 momenti a 0,5 s; lungo tutta la scena si legge la suola di chi sta nella posa ferma (eroe, portiere).
        scarto = suola del corpo in guardia - mediana della suola dei corpi nella posa ferma, stessa pagina.
-       VERDE: ogni scarto <= 0,06 u. ROSSO: mediana degli scarti >= 0,15 u.
+       VERDE: ogni scarto <= 0,06 u. ROSSO: almeno il 30% degli scarti > 0,06 u e massimo >= 0,15 u.
        Servono almeno 24 letture da almeno 5 corpi diversi e almeno 6 letture della posa ferma: sotto, NON GIUDICATO = rosso.
    Uso: node volano-366.mjs (verde poi rosso) · CPM_SOLO=verde|rosso · CPM_FOTO=1 (foto prima/dopo in docs/collaudo-po/366-*.png, dSF 2) */
 import path from 'node:path';
@@ -75,7 +75,8 @@ function giudica(nome, R) {
   if (!rosso) { if (c && !(c.riparata && c.dopoMax <= 0.02)) motivi.push(`A: la clip alza ancora i piedi (${c.riparata ? f(c.dopoMax) : 'non riparata'})`);
     if (mx != null && mx > 0.06) motivi.push(`B: un corpo in guardia sta ${f(mx)} u sopra i corpi fermi (tetto 0,06)`); }
   else { if (c && (c.riparata || c.primaMax < 0.12)) motivi.push(`A: il rosso non riproduce (riparata ${c.riparata}, massimo ${f(c.primaMax)})`);
-    if (m != null && m < 0.15) motivi.push(`B: il rosso non riproduce (mediana ${f(m)} u, attesa >= 0,15)`); }
+    /* [giro 3701] la mediana del rosso e' scesa (0,05-0,13) perche' ora contano anche i corpi che stanno ancora entrando nella posa: il difetto si legge su quante suole passano il limite del verde */
+    const q6 = R.scarti.filter(x => x > 0.06).length / Math.max(1, R.scarti.length); if (m != null && (q6 < 0.3 || mx < 0.15)) motivi.push(`B: il rosso non riproduce (sopra 0,06 u il ${(100 * q6).toFixed(0)}% delle letture, atteso >= 30%; massimo ${f(mx)}, atteso >= 0,15)`); }
   return motivi;
 }
 

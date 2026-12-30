@@ -27,7 +27,7 @@ function misura(A) { if (!A) return []; A = Array.isArray(A) ? A : A.__OS; const
   return S.filter(s => s.length > 30).map(s => { const i0 = s.findIndex(r => r.g); if (i0 < 0) return null; let n = 0, max = 0, osso = '';
     for (const k in s[0].q) for (let i = Math.max(1, i0); i < Math.min(s.length, i0 + PRIMI); i++) { const w = ang(s[i - 1].q[k], s[i].q[k]); if (w > TETTO) n++; if (w > max) { max = w; osso = k; } }
     return { g: s[i0].g, n, max: Math.round(max), osso }; }).filter(Boolean); }
-const [v, r] = (await Promise.all([gira('verde', ''), gira('rosso', '__CPM_NO_G2363,__CPM_NO_G2364')])).map(misura);
+const [v, r] = (await Promise.all([gira('verde', ''), gira('rosso', '__CPM_NO_G2363,__CPM_NO_G2364,__CPM_NO_G3763,__CPM_NO_G3764,__CPM_NO_G3701')/* [giro 3763] chi si gira ora muove i piedi: anche spegnendo solo le due regole vecchie lo scatto non c'e' piu' (26 gradi), il rosso torna al gioco di prima */])).map(misura);
 const som = x => x.reduce((s, k) => s + k.n, 0);
 for (const [n, x] of [['verde', v], ['rosso', r]]) console.log(n, x.map(k => `${k.g}: ${k.n} fotogrammi oltre ${TETTO} gradi (massimo ${k.max}, ${k.osso})`).join(' · ') || 'nessuna misura');
 const N = GI.split(',').length, errori = [];
