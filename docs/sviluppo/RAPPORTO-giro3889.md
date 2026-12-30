@@ -12,7 +12,7 @@ gesto della disperazione già usato da chi spreca un'occasione. Usa il canale de
 (fino a 0,26 u sopra), col rosso mai (mano più alta 0,41 u sotto la testa).
 
 **Prove riparate.** `salto-punto-3887` usciva «non giudicato» quasi sempre: nel verde, mentre lo scatto aspetta il nero, il pallone lontano viene
-portato sul punto dalla regola del velo (1565/2372) e la sonda non lo contava. Ora lo conta e si ferma al primo caso: 75 s invece di sette minuti.
+portato sul punto dalla regola del velo (1565/2372) e la sonda non lo contava. Ora lo conta; il verde gioca quattro scene, il rosso si ferma al primo scatto scoperto: circa 3 minuti invece di sette.
 Quello spostamento, se sia coperto dal nero, lo giudica `velo-nero-2372`, non questa prova.
 
 `chiusura-99`, parte RIC: usciva 0/4 e sembrava un difetto (il compagno nominato non riceveva). Sul banco lo stacco d'apertura è spento: il nominato, un

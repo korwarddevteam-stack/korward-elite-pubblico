@@ -23,8 +23,8 @@ let scene = 0; const t0 = Date.now();
 /* [giro 1238] il numero di ri-tagli per sei scene cambia da corsa a corsa (0-3): il verde usciva «cieco» (exit 2) e il braccio rosso senza SCOPERTI (exit 2 al posto di 1) per puro caso, su runner lento. Si continua oltre le sei scene finche' i ri-tagli giudicati sono 2 (la stessa soglia del verdetto), fino a 2x le scene e al budget. Soglie del verdetto invariate. */
 const rsOra = () => righe.filter(r => !r.ap && r.rs).length;
 /* [giro 3889] CPM_PALLE=n: continua anche finche' non ha visto n spostamenti del pallone d'apertura (salto-punto-3887: quali scene capitano dipende dal carico) */
-const PALLE = +(process.env.CPM_PALLE || 0), palleOra = () => righe.filter(r => !r.ap && !r.rs && /(^|\+)(scena|velo1565)(\+|$)/.test(r.src) && r.d >= 2).length;
-while ((PALLE ? (palleOra() < PALLE || rsOra() < 2) : (scene < TARGET || (rsOra() < 2 && scene < 2 * TARGET))) && Date.now() - t0 < BUDGET) {
+const PALLE = +(process.env.CPM_PALLE || 0), palleOra = () => righe.filter(r => !r.ap && !r.rs && (process.env.CPM_PALLE_SCOP ? /(^|\+)scena(\+|$)/.test(r.src) && !(r.op >= 0.9) : /(^|\+)(scena|velo1565)(\+|$)/.test(r.src)) && r.d >= 2).length;/* CPM_PALLE_SCOP=1: conta solo gli scatti scoperti (braccio rosso) */
+while ((PALLE ? (palleOra() < PALLE || scene < +(process.env.CPM_SCENE_MIN || 1)) : (scene < TARGET || (rsOra() < 2 && scene < 2 * TARGET))) && Date.now() - t0 < BUDGET) {
   const ph = await matchPhase(page);
   if (ph === 'ended' || ph === 'ceremony' || ph === 'shootout' || ph == null) { await raccogli(); partita++; await openMatch(page, port, { skipLoadAll: true }); await sleep(700); continue; }
   if (ph === 'playing') await page.evaluate(() => { window.__CPM_QUEUE_REACTIVE && window.__CPM_QUEUE_REACTIVE(); });
