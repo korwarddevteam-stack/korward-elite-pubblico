@@ -2268,6 +2268,7 @@ function _saluto144(av){const T=THREE,B={};
    5) FASCIA: era il tetto semitrasparente della tribuna sotto la camera della panoramica: si nasconde finche' la camera ci guarda attraverso.
    ════════════════════════════════════════════════════════════════════════ */
 const _g225=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G225);
+const K_SAG3907=0.72;/* [giro 3907] le sagome nella serata uscivano slavate accanto ai corpi 3D e agli spalti della partita */
 const K_FOLLA225=0.5;/* taratura misurata: vedi rapporto giro 225 */
 const K_FOLLA833=1.0,R833=[3.5,5.5],R969=[14.5,16.5];/* [giro 969] R969: raggio della banda del marciapiede sinistro (vedi sotto, ParataBus3D) *//* [giro 833] folla della parata: fattore dopo la conversione in lineare, e raggio (u) sotto cui un tifoso sparisce davanti alla camera: vedi rapporto giro 833 */
 const RESA225=[0.90,0.68,0.58];/* le luci della serata (guadagno 2,3 + sviluppo del colore) schiariscono e sbiadiscono la pelle: senza questo fattore il viso RESO sta a 11-20 (CIE76) dal viso della figurina anche col colore di base identico. Misurato sul fotogramma, non sul materiale */
@@ -6576,7 +6577,7 @@ function PresentationStage3D({club,beat=0,total=6,seed=7,youth=false,avatarId=0,
       /* la serata moltiplica le luci (LUCE178.presentazione 2,3) e la partita di notte scurisce gli spalti (giro 206, 0,42): senza questo
          fattore la folla esce bruciata (misurato: luminanza degli spalti 0,38-0,46 contro 0,30-0,32 della partita di notte). */
       {const _m499=t225.folla&&(t225.folla.mat||(t225.folla.mesh&&t225.folla.mesh.material));/* [giro 499] i corpi 3D sono un gruppo di spicchi con un materiale solo: si tinge quello */
-      if(_m499&&_m499.color){const _k225=(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&+window.__CPM_K225>0)?+window.__CPM_K225:K_FOLLA225*(tema25?(tema25.ora==='day'?1.15:tema25.ora==='dusk'?1.05:tema25.buio?.30:tema25.id==='droni'?.5:1):1);_m499.color.multiplyScalar(_k225);t225.kFolla=_k225;}}
+      if(_m499&&_m499.color){const _k225=(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&+window.__CPM_K225>0)?+window.__CPM_K225:K_FOLLA225*(tema25?(tema25.ora==='day'?1.15:tema25.ora==='dusk'?1.05:tema25.buio?.30:tema25.id==='droni'?.5:1):1)*(_g3907()&&t225.folla.info.forma==='sagome'?K_SAG3907:1);_m499.color.multiplyScalar(_k225);t225.kFolla=_k225;}}
       /* [giro 1737 PO-1964] bandiere, sciarpe e il bandierone sulla tribuna davanti alla camera */
       if(t225.folla&&_g1737()&&!senzaCorpi)try{const po=t225.folla.posti||{},A=[];for(const k of ['curvaSud','curvaNord','lati'])if(po[k])for(let i=0;i<po[k].length;i++)A.push(po[k][i]);
         /* la tribuna che sta dietro alla scena pesa il triplo: li' il tifo si vede */
@@ -7049,7 +7050,7 @@ function PresentationStage3D({club,beat=0,total=6,seed=7,youth=false,avatarId=0,
       t225.fot++;
       if(_t225&&t225.fot===3&&!t225.prova){
         /* PROVA DI DISEGNO della folla a sagome: lo strato da solo, su una tela 64x64, da centrocampo verso la tribuna; zero pixel = lo strato non si disegna su questo dispositivo */
-        const fo=t225.folla;let px=-1;
+        const isola=()=>{const fo=t225.folla;let px=-1;
         if(fo&&fo.mesh){const im=fo.mesh,par=im.parent;try{const prova=!!(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_G225_NODRAW);const _ims=[];im.traverse(x=>{if(x.isInstancedMesh)_ims.push(x);});const c0=_ims.map(x=>x.count);if(prova)_ims.forEach(x=>{x.count=0;});/* [giro 499] i corpi 3D sono spicchi: si spengono tutti */
             const rt=new THREE.WebGLRenderTarget(64,64),tmp=new THREE.Scene(),pc=new THREE.PerspectiveCamera(90,1,1,600);tmp.add(new THREE.AmbientLight(0xffffff,1));tmp.add(im);
             pc.position.set(0,18,0);pc.lookAt(0,14,-70);const oc=renderer.getClearColor(new THREE.Color()),oa=renderer.getClearAlpha();
@@ -7057,8 +7058,20 @@ function PresentationStage3D({club,beat=0,total=6,seed=7,youth=false,avatarId=0,
             const buf=new Uint8Array(64*64*4);renderer.readRenderTargetPixels(rt,0,0,64,64,buf);renderer.setRenderTarget(null);renderer.setClearColor(oc,oa);rt.dispose();
             px=0;for(let k=3;k<buf.length;k+=4)if(buf[k]>0)px++;if(prova)_ims.forEach((x,i)=>{x.count=c0[i];});}catch(_e){px=-1;try{renderer.setRenderTarget(null);}catch(_e2){}}
           try{if(im.parent!==par&&par)par.add(im);}catch(_e){}}
+          return px;};
+        /* [giro 3907 · PO-4134, Antonio 30/12 «Spettatori non conformi», «I tifosi devono essere uguali a quelli della partita»] Sul suo telefono la prova qui sopra dava zero e
+           lo stadio si rifaceva coi tifosi DIPINTI: mezzi busti quadrati e sedili vuoti. Ora lo zero non basta: (1) si giudica nel quadro vero, lo stesso stadio con e senza
+           folla; se cambia, la folla si vede e resta. Se non cambia si prova (2) la forma a sagome, l'altra della partita, con l'atlante ridisegnato (e' gia' successo che il telefono lo svuotasse: giro 1083), e (3) la stessa folla senza istanze. I dipinti
+           restano solo se neppure quella lascia un punto. Rosso __CPM_NO_G3907 (il ripiego di prima). */
+        const vero=()=>{const fo=t225.folla;if(!fo||!fo.mesh)return -1;const v0=fo.mesh.visible;let d=-1,rt=null;try{const N=96;rt=new THREE.WebGLRenderTarget(N,N);const pc=new THREE.PerspectiveCamera(90,1,1,600);pc.position.set(0,18,0);pc.lookAt(0,14,-70);
+            const F=[true,false].map(on=>{fo.mesh.visible=on&&!(fo.mesh.userData.intera3907?NODRAW===2:NODRAW);renderer.setRenderTarget(rt);renderer.clear();renderer.render(scene,pc);const b=new Uint8Array(N*N*4);renderer.readRenderTargetPixels(rt,0,0,N,N,b);return b;});
+            let pieni=0;d=0;for(let k=0;k<F[0].length;k+=4){if(F[1][k]+F[1][k+1]+F[1][k+2]>0)pieni++;if(Math.abs(F[0][k]-F[1][k])+Math.abs(F[0][k+1]-F[1][k+1])+Math.abs(F[0][k+2]-F[1][k+2])>6)d++;}
+            if(!pieni)d=-1;/* la lettura stessa non funziona: non prova niente */}catch(_e){d=-1;}finally{fo.mesh.visible=v0;try{renderer.setRenderTarget(null);if(rt)rt.dispose();}catch(_e){}}return d;};
+        const NODRAW=typeof _CPM_TEST!=='undefined'&&_CPM_TEST?window.__CPM_G225_NODRAW|0:0;/* banco: 1 = le istanze non si disegnano, 2 = nemmeno la folla intera */
+        let px=isola(),via3907=[];
+        if(px===0&&_g3907()){const prove=[null,'aSagome','aIntera'];for(const q of prove){if(q){const era=t225.folla.info.forma;if(!t225.folla[q](true))continue;if(era==='3d')t225.folla.mat.color.multiplyScalar(K_SAG3907);}px=vero();via3907.push([q||'com\'era',px]);if(px!==0)break;}}
         t225.prova={px};if(px===0&&t225.rifai)t225.rifai();if(t225.pres192)t225.pres192();
-        try{if(typeof window!=='undefined')window.__CPM_PRES225={tifo:t225.modo,sagome:t225.folla?((t225.folla.info||{}).n||0):0,provaPx:px,tetti:(t225.tetti||[]).length};}catch(_e){}
+        try{if(typeof window!=='undefined')window.__CPM_PRES225={via3907,forma:t225.folla?t225.folla.info.forma:null,tifo:t225.modo,sagome:t225.folla?((t225.folla.info||{}).n||0):0,provaPx:px,tetti:(t225.tetti||[]).length};}catch(_e){}
       }
       try{if(_t225&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_PRES225){const W=window.__CPM_PRES225;W.uT=t225.folla?t225.folla.U.uT.value:null;W.uEx=t225.folla?t225.folla.U.uEx.value:null;W.tettiNascosti=(t225.tetti||[]).filter(x=>!x.o.visible).length;
         W.uomini=men.map(m=>{const u=m.userData,S=u.st225||{};return{fig:u.fig225||null,capelli:(u.cpmNativeHair||{}).variant||null,pelle:u.pelle225||null,ww:+(S.ww||0).toFixed(3),w:+(S.w||0).toFixed(3),ts:+(S.ts||0).toFixed(2),Dc:u.cam225?+u.cam225.Dc.toFixed(3):null};});}}catch(_e){}

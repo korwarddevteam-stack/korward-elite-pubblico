@@ -14,7 +14,7 @@ const srv = await startServer(); const port = srv.address().port; const b = awai
 async function braccio(rosso) {
   const ctx = await b.newContext({ viewport: { width: 412, height: 915 }, serviceWorkers: 'block' }); await installCdnRoutes(ctx); const p = await ctx.newPage();
   const err = []; p.on('pageerror', e => err.push(String(e.message).slice(0, 160)));
-  await p.addInitScript(([o, r]) => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_FOLLA499 = 'sagome'; if (r) window.__CPM_NO_G1312 = 1;
+  await p.addInitScript(([o, r]) => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_FOLLA499 = 'sagome'; if (r) window.__CPM_NO_G1312 = window.__CPM_NO_G3907 = 1;/* [giro 3907] la via nuova non ripiega piu' sui dipinti */
     localStorage.setItem('cpm-v3', JSON.stringify(o)); localStorage.setItem('cpm-intro-seen', '1'); }, [SAVE, rosso]);
   await p.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 });
   await p.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 90000 }); await sleep(1200);

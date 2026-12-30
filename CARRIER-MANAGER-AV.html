@@ -19834,7 +19834,7 @@ function makeCrowdTex(spec){
       if(!occ){seats.push({empty:true,aisle:!vip&&_isAisle(_u),bx,by,cW,rH,col:cl,ri:_ri129,band,seatCol:_shade(_seatFor(_ri129,cl),(0.72+rnd()*0.2)*dk)});continue;}
       const isAwayFan=!spec.soloCasa314&&(spec.isAway||inWedge);/* [giro 314] nella serata nessun tifoso e' ospite */
       const teamCol=_tf2704[isAwayFan?'osp':'casa'][0];
-      const team=rnd()<(S.team!=null?S.team:0.6);
+      const team=rnd()<(spec.soloCasa314&&_g3907()?Math.max(0.88,S.team||0):S.team!=null?S.team:0.6);/* [giro 3907] all'arrivo e alla presentazione si viene in maglia, come in curva: la tribuna davanti alla camera ne aveva il 58% */
       const clBase=vip?"#23262e":(team?teamCol:_vst2704[isAwayFan?1:0][(rnd()*CLOTHES.length)|0]);
       const fam=!vip&&!!S.families&&rnd()<S.families;
       seats.push({empty:false,bx,by,cW,rH,col:cl,ri:_ri129,band,vip,fam,depth,dk,team:team&&!vip,nudo2704:clBase,/* [giro 1670] chi veste il club */
@@ -19974,6 +19974,9 @@ if(typeof window!=='undefined')window.__CPM_makeCrowdTex=makeCrowdTex;// esposto
    4. localStorage 'cpm-folla-forma' = '3d' (FORZATA: niente declassamento) | 'sagome';
    5. automatico: corpi 3D, salvo che una partita li abbia gia' declassati (localStorage 'cpm-folla-decl'='1').
    `auto` dice se il declassamento in partita e' armato (src/12). */
+/* [giro 3907 · PO-4134, Antonio 30/12 «I tifosi devono essere uguali a quelli della partita»] il posto 0 della scheda grafica va ai vertici e non a un dato per
+   tifoso: alcune schede dei telefoni, col posto 0 occupato da un dato d'istanza, non disegnano nulla, e a chi tocca lo decide la scheda programma per programma. */
+const _g3907=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3907);
 const FPS_DECL499=22;/* [giro 499] soglia del declassamento automatico (fps dei fotogrammi 3D disegnati, due finestre di 5 s di fila) */
 function formaFolla499(){
   const W=typeof window!=='undefined'?window:null;
@@ -20065,8 +20068,9 @@ function _folla129Atlas(){
   if(_F129_ATLAS&&(!_g1312()||_vivo1312(_F129_ATLAS)))return _F129_ATLAS;
   if(_F129_ATLAS)try{if(typeof window!=='undefined')window.__CPM_RIDISEGNI1312=(window.__CPM_RIDISEGNI1312|0)+1;}catch(_e){}
   const CW=64,CH=128,NV=32,NP=4,W=CW*NV,H=CH*NP;
-  const cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d");
-  const mk=document.createElement("canvas");mk.width=W;mk.height=H;const m=mk.getContext("2d");
+  const _cpu=_g3907()?{willReadFrequently:true}:undefined;/* [giro 3907] tela tenuta in memoria e non sulla scheda grafica: il telefono non puo' piu' svuotarla (giro 1082) */
+  const cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d",_cpu);
+  const mk=document.createElement("canvas");mk.width=W;mk.height=H;const m=mk.getContext("2d",_cpu);
   m.fillStyle="#000";m.fillRect(0,0,W,H);
   const SH="#ff0000",SK="#00ff00",HA="#ffff00",AU="#0000ff",BA="#000000";
   /* paint: stessa forma sulle due tele; sulla maschera il colore della regione (nero = colore vero, non si tinge) */
@@ -20661,7 +20665,7 @@ function buildFolla129(scene,planes,o){
   const mkSagome=()=>{_biU2704=_biU2704||_bi2704();AT=AT||_folla129Atlas();
   const geo=new THREE.PlaneGeometry(1.0,2.0);geo.translate(0,0.94,0);
   const tc=new THREE.CanvasTexture(AT.cv),tm=new THREE.CanvasTexture(AT.mk);tc.anisotropy=4;
-  const mat=new THREE.MeshLambertMaterial({map:tc,alphaTest:0.3,side:THREE.DoubleSide});mat.trame3081=[tc,tm];/* la maschera sta solo in un uniform: chi carica le trame prima del disegno la trova qui */
+  const mat=new THREE.MeshLambertMaterial({map:tc,alphaTest:0.3,side:THREE.DoubleSide});if(_g3907())mat.index0AttributeName="position";mat.trame3081=[tc,tm];/* la maschera sta solo in un uniform: chi carica le trame prima del disegno la trova qui */
   mat.onBeforeCompile=sh=>{
     sh.uniforms.uT=U.uT;sh.uniforms.uEx=U.uEx;sh.uniforms.uGs=U.uGs;sh.uniforms.uRH=U.uRH;sh.uniforms.uR=U.uR;sh.uniforms.uG=U.uG;sh.uniforms.uQ=U.uQ;sh.uniforms.uCo=U.uCo;sh.uniforms.uTe=U.uTe;sh.uniforms.uTs=U.uTs;sh.uniforms.uMask={value:tm};
     sh.vertexShader="attribute vec4 iA;attribute vec4 iB;attribute vec4 iC;attribute vec3 cSh;attribute vec3 cSk;attribute vec3 cHa;attribute vec3 cAu;\nuniform float uT;uniform float uEx;uniform float uGs;uniform float uRH;uniform vec4 uR;uniform vec3 uG;uniform vec2 uQ;uniform vec4 uCo;uniform vec4 uTe;uniform vec3 uTs;\nvarying vec2 vAtl;varying vec3 vSh;varying vec3 vSk;varying vec3 vHa;varying vec3 vAu;\n"+sh.vertexShader.replace("#include <begin_vertex>",[
@@ -20710,7 +20714,7 @@ function buildFolla129(scene,planes,o){
      e' la stessa logica, solo che le quattro pose dell'atlante qui sono angoli delle braccia. Nessuna texture: i colori sono per
      vertice (regione) x per istanza. Una draw call. */
   const mk3d=()=>{const G36=G16&&_g2536(),G37=G36&&_g2537(),G72=G37&&_R2471&&_g2672(),base=_folla499Geo(false),baseA=_folla499Geo(true);
-    const mat=new THREE.MeshLambertMaterial({side:THREE.FrontSide});if(G36)mat.extensions={derivatives:true};
+    const mat=new THREE.MeshLambertMaterial({side:THREE.FrontSide});if(_g3907())mat.index0AttributeName="position";if(G36)mat.extensions={derivatives:true};
     mat.onBeforeCompile=sh=>{
       sh.uniforms.uT=U.uT;sh.uniforms.uEx=U.uEx;sh.uniforms.uGs=U.uGs;sh.uniforms.uRH=U.uRH;sh.uniforms.uR=U.uR;sh.uniforms.uG=U.uG;sh.uniforms.uQ=U.uQ;sh.uniforms.uCo=U.uCo;sh.uniforms.uTe=U.uTe;sh.uniforms.uTs=U.uTs;if(G75){sh.uniforms.uB75=U.uB75;sh.uniforms.uK75=U.uK75;}
       sh.vertexShader="attribute vec4 iA;attribute vec4 iB;attribute vec4 iC;attribute vec3 cSh;attribute vec3 cSk;attribute vec3 cHa;attribute vec3 cAu;attribute float aReg;attribute vec3 aArm;\nuniform float uT;uniform float uEx;uniform float uGs;uniform float uRH;uniform vec4 uR;uniform vec3 uG;uniform vec2 uQ;uniform vec4 uCo;uniform vec4 uTe;uniform vec3 uTs;\nvarying vec3 vCol499;\n"+(G16?"varying vec4 vP1670;varying vec3 vAu1670;varying float vTy1670;\n":"")+(G36?"varying vec4 vHa36;varying float vBo36;\n":"")+
@@ -20862,12 +20866,25 @@ function buildFolla129(scene,planes,o){
   info.tamburini2675=tamburini.length;const res={mesh:im,U,info,sciarpate,tamburini,posti,impugna2538,mat:cur.im.material||cur.mat};/* mat: il materiale da tingere (la serata lo scurisce, K_FOLLA225) */
   /* [giro 499] DECLASSAMENTO: i corpi 3D lasciano il posto alle sagome sugli STESSI posti, con le STESSE uniform (chi tiene U non se ne
      accorge) e lo stesso fattore di colore; la mesh 3D si smonta subito (geometria e materiale). Una volta sola. */
-  res.aSagome=()=>{if(res.mesh.userData.forma499!=="3d")return false;const old=res.mesh;const nu=mkSagome();
+  res.aSagome=(nuove)=>{if(res.mesh.userData.forma499!=="3d"&&!nuove)return false;if(nuove){_F129_ATLAS=null;AT=null;}/* [giro 3907] atlante ridisegnato da capo */const old=res.mesh;const nu=mkSagome();
     try{nu.im.material.color.copy(cur.mat.color);}catch(_e){}/* sagome nate dal declassamento: stessa tinta dei corpi */
     if(old.parent)old.parent.add(nu.im);else scene.add(nu.im);if(old.parent)old.parent.remove(old);
     try{old.traverse(x=>{if(x.geometry)x.geometry.dispose();});cur.mat.dispose();}catch(_e){}
     res.mesh=nu.im;res.mat=nu.im.material;info.forma="sagome";info.declassata=true;info.triIst=2;info.tri=n*2;info.atlas=AT.cv.width+"x"+AT.cv.height;
     try{if(typeof window!=='undefined')window.__CPM_FOLLA129=info;}catch(_e){}return true;};
+  /* [giro 3907 · PO-4134] LA STESSA FOLLA SENZA ISTANZE: per il telefono che, fuori dalla partita, non disegna gli strati a istanze (serata, src/16). Stessi posti,
+     stesse persone, stesso atlante, stesse uniform: ogni tifoso porta nei suoi quattro vertici i dati che prima stavano nell'istanza. Un disegno, ~8 MB su 19 mila. */
+  res.aIntera=()=>{if(res.mesh.userData.intera3907||!n)return false;const old=res.mesh,s=mkSagome(),g0=s.im.geometry,m0=s.im.material,g=new THREE.BufferGeometry();
+    const pos=g0.attributes.position.array,nor=g0.attributes.normal.array,uv=g0.attributes.uv.array,ix=g0.index.array;
+    const rip=(st,T,f)=>{const o=new T(n*4*st);for(let k=0;k<n;k++)for(let v=0;v<4;v++)f(o,(k*4+v)*st,k,v);return o;},cop=(A,st)=>rip(st,A.constructor,(o,i,k)=>{for(let c=0;c<st;c++)o[i+c]=A[k*st+c];}),dav=(A,st)=>rip(st,Float32Array,(o,i,k,v)=>{for(let c=0;c<st;c++)o[i+c]=A[v*st+c];});
+    g.setAttribute("position",new THREE.BufferAttribute(dav(pos,3),3));g.setAttribute("normal",new THREE.BufferAttribute(dav(nor,3),3));g.setAttribute("uv",new THREE.BufferAttribute(dav(uv,2),2));
+    for(const [q,a] of [["iA",iA],["iB",iB],["iC",iC]])g.setAttribute(q,new THREE.BufferAttribute(cop(a,4),4));for(const [q,a] of [["cSh",cSh],["cSk",cSk],["cHa",cHa],["cAu",cAu]])g.setAttribute(q,new THREE.BufferAttribute(cop(a,3),3,true));
+    g.setAttribute("mIa",new THREE.BufferAttribute(rip(4,Float32Array,(o,i,k)=>{o[i]=MAT[k*16+12];o[i+1]=MAT[k*16+13];o[i+2]=MAT[k*16+14];o[i+3]=MAT[k*16+5];}),4));g.setAttribute("mIb",new THREE.BufferAttribute(rip(2,Float32Array,(o,i,k)=>{o[i]=MAT[k*16];o[i+1]=MAT[k*16+8];}),2));
+    const I=new Uint32Array(n*ix.length);for(let k=0;k<n;k++)for(let j=0;j<ix.length;j++)I[k*ix.length+j]=k*4+ix[j];g.setIndex(new THREE.BufferAttribute(I,1));
+    const f0=m0.onBeforeCompile,k0=m0.customProgramCacheKey();m0.onBeforeCompile=sh=>{f0(sh);sh.vertexShader="#define USE_INSTANCING\nattribute vec4 mIa;attribute vec2 mIb;\n#define instanceMatrix mat4(vec4(mIb.x,0.0,-mIb.y,0.0),vec4(0.0,mIa.w,0.0,0.0),vec4(mIb.y,0.0,mIb.x,0.0),vec4(mIa.xyz,1.0))\n"+sh.vertexShader;};m0.customProgramCacheKey=()=>k0+"x";
+    try{m0.color.copy(res.mat.color);}catch(_e){}const m=new THREE.Mesh(g,m0);m.frustumCulled=false;m.name="folla129";m.userData.forma499="sagome";m.userData.intera3907=true;g0.dispose();
+    const pa=old.parent||scene;pa.add(m);pa.remove(old);try{old.traverse(x=>{if(x.geometry)x.geometry.dispose();});res.mat.dispose();}catch(_e){}
+    res.mesh=m;res.mat=m0;info.forma="sagome";info.intera3907=true;info.triIst=2;info.tri=n*2;return true;};
   try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&typeof window!=='undefined')window.__CPM_FOLLA499_RES=res;}catch(_e){}/* solo banco: la sonda accende/spegne la folla */
   return res;
 }
@@ -75717,6 +75734,7 @@ function _saluto144(av){const T=THREE,B={};
    5) FASCIA: era il tetto semitrasparente della tribuna sotto la camera della panoramica: si nasconde finche' la camera ci guarda attraverso.
    ════════════════════════════════════════════════════════════════════════ */
 const _g225=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G225);
+const K_SAG3907=0.72;/* [giro 3907] le sagome nella serata uscivano slavate accanto ai corpi 3D e agli spalti della partita */
 const K_FOLLA225=0.5;/* taratura misurata: vedi rapporto giro 225 */
 const K_FOLLA833=1.0,R833=[3.5,5.5],R969=[14.5,16.5];/* [giro 969] R969: raggio della banda del marciapiede sinistro (vedi sotto, ParataBus3D) *//* [giro 833] folla della parata: fattore dopo la conversione in lineare, e raggio (u) sotto cui un tifoso sparisce davanti alla camera: vedi rapporto giro 833 */
 const RESA225=[0.90,0.68,0.58];/* le luci della serata (guadagno 2,3 + sviluppo del colore) schiariscono e sbiadiscono la pelle: senza questo fattore il viso RESO sta a 11-20 (CIE76) dal viso della figurina anche col colore di base identico. Misurato sul fotogramma, non sul materiale */
@@ -80025,7 +80043,7 @@ function PresentationStage3D({club,beat=0,total=6,seed=7,youth=false,avatarId=0,
       /* la serata moltiplica le luci (LUCE178.presentazione 2,3) e la partita di notte scurisce gli spalti (giro 206, 0,42): senza questo
          fattore la folla esce bruciata (misurato: luminanza degli spalti 0,38-0,46 contro 0,30-0,32 della partita di notte). */
       {const _m499=t225.folla&&(t225.folla.mat||(t225.folla.mesh&&t225.folla.mesh.material));/* [giro 499] i corpi 3D sono un gruppo di spicchi con un materiale solo: si tinge quello */
-      if(_m499&&_m499.color){const _k225=(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&+window.__CPM_K225>0)?+window.__CPM_K225:K_FOLLA225*(tema25?(tema25.ora==='day'?1.15:tema25.ora==='dusk'?1.05:tema25.buio?.30:tema25.id==='droni'?.5:1):1);_m499.color.multiplyScalar(_k225);t225.kFolla=_k225;}}
+      if(_m499&&_m499.color){const _k225=(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&+window.__CPM_K225>0)?+window.__CPM_K225:K_FOLLA225*(tema25?(tema25.ora==='day'?1.15:tema25.ora==='dusk'?1.05:tema25.buio?.30:tema25.id==='droni'?.5:1):1)*(_g3907()&&t225.folla.info.forma==='sagome'?K_SAG3907:1);_m499.color.multiplyScalar(_k225);t225.kFolla=_k225;}}
       /* [giro 1737 PO-1964] bandiere, sciarpe e il bandierone sulla tribuna davanti alla camera */
       if(t225.folla&&_g1737()&&!senzaCorpi)try{const po=t225.folla.posti||{},A=[];for(const k of ['curvaSud','curvaNord','lati'])if(po[k])for(let i=0;i<po[k].length;i++)A.push(po[k][i]);
         /* la tribuna che sta dietro alla scena pesa il triplo: li' il tifo si vede */
@@ -80498,7 +80516,7 @@ function PresentationStage3D({club,beat=0,total=6,seed=7,youth=false,avatarId=0,
       t225.fot++;
       if(_t225&&t225.fot===3&&!t225.prova){
         /* PROVA DI DISEGNO della folla a sagome: lo strato da solo, su una tela 64x64, da centrocampo verso la tribuna; zero pixel = lo strato non si disegna su questo dispositivo */
-        const fo=t225.folla;let px=-1;
+        const isola=()=>{const fo=t225.folla;let px=-1;
         if(fo&&fo.mesh){const im=fo.mesh,par=im.parent;try{const prova=!!(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_G225_NODRAW);const _ims=[];im.traverse(x=>{if(x.isInstancedMesh)_ims.push(x);});const c0=_ims.map(x=>x.count);if(prova)_ims.forEach(x=>{x.count=0;});/* [giro 499] i corpi 3D sono spicchi: si spengono tutti */
             const rt=new THREE.WebGLRenderTarget(64,64),tmp=new THREE.Scene(),pc=new THREE.PerspectiveCamera(90,1,1,600);tmp.add(new THREE.AmbientLight(0xffffff,1));tmp.add(im);
             pc.position.set(0,18,0);pc.lookAt(0,14,-70);const oc=renderer.getClearColor(new THREE.Color()),oa=renderer.getClearAlpha();
@@ -80506,8 +80524,20 @@ function PresentationStage3D({club,beat=0,total=6,seed=7,youth=false,avatarId=0,
             const buf=new Uint8Array(64*64*4);renderer.readRenderTargetPixels(rt,0,0,64,64,buf);renderer.setRenderTarget(null);renderer.setClearColor(oc,oa);rt.dispose();
             px=0;for(let k=3;k<buf.length;k+=4)if(buf[k]>0)px++;if(prova)_ims.forEach((x,i)=>{x.count=c0[i];});}catch(_e){px=-1;try{renderer.setRenderTarget(null);}catch(_e2){}}
           try{if(im.parent!==par&&par)par.add(im);}catch(_e){}}
+          return px;};
+        /* [giro 3907 · PO-4134, Antonio 30/12 «Spettatori non conformi», «I tifosi devono essere uguali a quelli della partita»] Sul suo telefono la prova qui sopra dava zero e
+           lo stadio si rifaceva coi tifosi DIPINTI: mezzi busti quadrati e sedili vuoti. Ora lo zero non basta: (1) si giudica nel quadro vero, lo stesso stadio con e senza
+           folla; se cambia, la folla si vede e resta. Se non cambia si prova (2) la forma a sagome, l'altra della partita, con l'atlante ridisegnato (e' gia' successo che il telefono lo svuotasse: giro 1083), e (3) la stessa folla senza istanze. I dipinti
+           restano solo se neppure quella lascia un punto. Rosso __CPM_NO_G3907 (il ripiego di prima). */
+        const vero=()=>{const fo=t225.folla;if(!fo||!fo.mesh)return -1;const v0=fo.mesh.visible;let d=-1,rt=null;try{const N=96;rt=new THREE.WebGLRenderTarget(N,N);const pc=new THREE.PerspectiveCamera(90,1,1,600);pc.position.set(0,18,0);pc.lookAt(0,14,-70);
+            const F=[true,false].map(on=>{fo.mesh.visible=on&&!(fo.mesh.userData.intera3907?NODRAW===2:NODRAW);renderer.setRenderTarget(rt);renderer.clear();renderer.render(scene,pc);const b=new Uint8Array(N*N*4);renderer.readRenderTargetPixels(rt,0,0,N,N,b);return b;});
+            let pieni=0;d=0;for(let k=0;k<F[0].length;k+=4){if(F[1][k]+F[1][k+1]+F[1][k+2]>0)pieni++;if(Math.abs(F[0][k]-F[1][k])+Math.abs(F[0][k+1]-F[1][k+1])+Math.abs(F[0][k+2]-F[1][k+2])>6)d++;}
+            if(!pieni)d=-1;/* la lettura stessa non funziona: non prova niente */}catch(_e){d=-1;}finally{fo.mesh.visible=v0;try{renderer.setRenderTarget(null);if(rt)rt.dispose();}catch(_e){}}return d;};
+        const NODRAW=typeof _CPM_TEST!=='undefined'&&_CPM_TEST?window.__CPM_G225_NODRAW|0:0;/* banco: 1 = le istanze non si disegnano, 2 = nemmeno la folla intera */
+        let px=isola(),via3907=[];
+        if(px===0&&_g3907()){const prove=[null,'aSagome','aIntera'];for(const q of prove){if(q){const era=t225.folla.info.forma;if(!t225.folla[q](true))continue;if(era==='3d')t225.folla.mat.color.multiplyScalar(K_SAG3907);}px=vero();via3907.push([q||'com\'era',px]);if(px!==0)break;}}
         t225.prova={px};if(px===0&&t225.rifai)t225.rifai();if(t225.pres192)t225.pres192();
-        try{if(typeof window!=='undefined')window.__CPM_PRES225={tifo:t225.modo,sagome:t225.folla?((t225.folla.info||{}).n||0):0,provaPx:px,tetti:(t225.tetti||[]).length};}catch(_e){}
+        try{if(typeof window!=='undefined')window.__CPM_PRES225={via3907,forma:t225.folla?t225.folla.info.forma:null,tifo:t225.modo,sagome:t225.folla?((t225.folla.info||{}).n||0):0,provaPx:px,tetti:(t225.tetti||[]).length};}catch(_e){}
       }
       try{if(_t225&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_PRES225){const W=window.__CPM_PRES225;W.uT=t225.folla?t225.folla.U.uT.value:null;W.uEx=t225.folla?t225.folla.U.uEx.value:null;W.tettiNascosti=(t225.tetti||[]).filter(x=>!x.o.visible).length;
         W.uomini=men.map(m=>{const u=m.userData,S=u.st225||{};return{fig:u.fig225||null,capelli:(u.cpmNativeHair||{}).variant||null,pelle:u.pelle225||null,ww:+(S.ww||0).toFixed(3),w:+(S.w||0).toFixed(3),ts:+(S.ts||0).toFixed(2),Dc:u.cam225?+u.cam225.Dc.toFixed(3):null};});}}catch(_e){}
