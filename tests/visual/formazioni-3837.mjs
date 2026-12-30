@@ -58,7 +58,7 @@ try {
     console.log(`[${ROSSO ? 'rosso' : 'verde'} ${W}] ${JSON.stringify(m)}`);
     if (SFIDA) { const S = a.S;
       if (ROSSO) { const visto = !S.sfida && a.campi.length === 2; if (!visto) esito = 1; console.log(visto ? 'rosso visto: schermata del giro 3837' : 'ROSSO NON VISTO'); continue; }
-      const ok = S.sfida && S.duello && S.volti >= 1 && S.stemmi >= 2 && S.corre === 0 && a.sw <= a.W && a.tasto <= a.H + 0.5 && m.errs === 0 && S.tabs === 0 && S.vero && S.g >= 20 && S.asp < 0.03; /* giro 3838: un campo solo con le proporzioni vere e le due squadre (Antonio 30/12 «Il campo sembra deformato») */
+      const ok = S.sfida && S.duello && S.volti >= 1 && S.stemmi >= 2 && S.corre === 0 && a.sw <= a.W && a.tasto <= a.H + 0.5 && m.errs === 0 && S.vero && S.asp < 0.03 && (pc ? (S.tabs === 0 && S.g >= 20) : (S.tabs === 2 && S.g >= 11));/* telefono: meta' campo, una squadra per scheda */ /* giro 3838: un campo solo con le proporzioni vere e le due squadre (Antonio 30/12 «Il campo sembra deformato») */
       if (!ok) esito = 1; console.log(ok ? `VERDE ${W}: la grande sfida, duello col volto, campo vero con le due squadre` : `ROSSO ${W}`); continue; }
     if (ROSSO) { const visto = a.campi.length === 0 && !a.affiancate && a.faro === 0; if (!visto) esito = 1; console.log(visto ? 'rosso visto: schermata di prima' : 'ROSSO NON VISTO'); continue; }
     const ok = a.campi.length === 2 && a.faro === 1 && m.presto > 0 && a.rientro === 0 && m.B.rientro === 0 && a.opMin > 0.99 && a.sw <= a.W && a.tasto <= a.H + 0.5 && m.errs === 0

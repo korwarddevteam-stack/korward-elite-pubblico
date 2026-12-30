@@ -1049,15 +1049,15 @@ function _bozza3838(){try{if(typeof window==='undefined')return null;const q=(ne
 /* [giro 3838, Antonio 30/12 09:01 «Il campo sembra deformato»] UNA prospettiva vera: un campo di 105 x 68 m visto da una camera
    (altezza H, arretrata D), proiettato e poi messo in 0..100 su un riquadro che ha ESATTAMENTE il rapporto del disegno: niente
    stiramento (il prato stava su un viewBox «none» allungato fino a 1:2,2). A = larghezza in metri lungo lo schermo, B = profondita'. */
-function cam3838(A,B,H,D){const T=[0,0,B/2],C=[0,H,-D];let f=[T[0]-C[0],T[1]-C[1],T[2]-C[2]];const nf=Math.hypot(f[0],f[1],f[2]);f=f.map(a=>a/nf);
+function cam3838(A,B,H,D,z0,z1){if(z0==null){z0=0;z1=B;}const T=[0,0,(z0+z1)/2],C=[0,H,-D+z0];let f=[T[0]-C[0],T[1]-C[1],T[2]-C[2]];const nf=Math.hypot(f[0],f[1],f[2]);f=f.map(a=>a/nf);
   const r=[1,0,0],u=[-(r[1]*f[2]-r[2]*f[1]),-(r[2]*f[0]-r[0]*f[2]),-(r[0]*f[1]-r[1]*f[0])];/* alto dello schermo = lontano */
   const raw=(x,z)=>{const V=[x-C[0],-C[1],z-C[2]];const d=V[0]*f[0]+V[1]*f[1]+V[2]*f[2];return[(V[0]*r[0]+V[1]*r[1]+V[2]*r[2])/d,(V[0]*u[0]+V[1]*u[1]+V[2]*u[2])/d];};
-  const cs=[raw(-A/2,0),raw(A/2,0),raw(-A/2,B),raw(A/2,B)];const x0=Math.min(...cs.map(c=>c[0])),x1=Math.max(...cs.map(c=>c[0])),y0=Math.min(...cs.map(c=>c[1])),y1=Math.max(...cs.map(c=>c[1]));
+  const cs=[raw(-A/2,z0),raw(A/2,z0),raw(-A/2,z1),raw(A/2,z1)];const x0=Math.min(...cs.map(c=>c[0])),x1=Math.max(...cs.map(c=>c[0])),y0=Math.min(...cs.map(c=>c[1])),y1=Math.max(...cs.map(c=>c[1]));
   const mx=0.035*(x1-x0),my=0.035*(y1-y0);const X0=x0-mx,X1=x1+mx,Y0=y0-my*1.6,Y1=y1+my;
   const p=(x,z)=>{const q=raw(x,z);return[(q[0]-X0)/(X1-X0)*100,(Y1-q[1])/(Y1-Y0)*100];};
   const s=z=>{const a=raw(-0.5,z),b=raw(0.5,z);return Math.abs(b[0]-a[0])/(X1-X0);};/* frazione di larghezza di 1 m a quella profondita' */
   return{p,s,asp:(X1-X0)/(Y1-Y0)};}
-const CAM3838V=cam3838(68,105,160,0),CAM3838O=cam3838(105,68,140,-10);
+const CAM3838V=cam3838(68,105,160,0),CAM3838O=cam3838(105,68,140,-10),CAM3838M=cam3838(68,105,130,10,-2.5,59.5);/* M = meta' campo dal fondo (telefono, una squadra alla volta) */
 function _cogn3838(n){try{return((typeof _surnBG==="function")?_surnBG(n||""):(n||"").split(" ").slice(-1)[0]).toUpperCase();}catch(_e){return String(n||"").toUpperCase();}}
 /* numero leggibile sul fondo scuro: una maglia scura (nera, blu notte) presta il secondo colore del club, o il bianco */
 function _num3838(kit,team){try{const L=c=>{const q=hexToRgb(c);return (0.2126*q.r+0.7152*q.g+0.0722*q.b)/255;};if(L(kit)>=0.45)return kit;const c2=team&&team.c2;if(c2&&L(c2)>=0.45)return c2;}catch(e){}return TINTE.testo;}
@@ -1065,7 +1065,7 @@ function _rgba3838(h,a){try{const c=hexToRgb(h);return "rgba("+c.r+","+c.g+","+c
 const _CSS3838="@keyframes cpmCade3838{from{opacity:0;transform:translate(-50%,-140%) scale(.6)}to{opacity:1;transform:translate(-50%,-100%) scale(1)}}"
  +"@keyframes cpmFaro3838{0%,100%{opacity:.7}50%{opacity:1}}"
  +"@keyframes cpmSx3838{from{opacity:0;transform:translateX(-60px) scale(.7)}to{opacity:1;transform:none}}@keyframes cpmDx3838{from{opacity:0;transform:translateX(60px) scale(.7)}to{opacity:1;transform:none}}"
- +"@keyframes cpmVs3838{0%{opacity:0;transform:scale(2.4)}60%{opacity:1;transform:scale(.9)}100%{transform:scale(1)}}@keyframes cpmSu3838{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}@keyframes cpmCala3838{from{opacity:0;transform:translateY(-46px) scale(1.5)}to{opacity:1;transform:none}}@keyframes cpmCam3838{from{transform:scale(1.07) translateY(1.5%)}to{transform:scale(1) translateY(0)}}@keyframes cpmLuce3838{0%,100%{opacity:.55}50%{opacity:.9}}"
+ +"@keyframes cpmVs3838{0%{opacity:0;transform:scale(2.4)}60%{opacity:1;transform:scale(.9)}100%{transform:scale(1)}}@keyframes cpmSu3838{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}@keyframes cpmCala3838{from{opacity:0;transform:translateY(-46px) scale(1.5)}to{opacity:1;transform:none}}@keyframes cpmCam3838{from{transform:scale(1.07) translateY(1.5%)}to{transform:scale(1) translateY(0)}}@keyframes cpmPan3838{from{opacity:.2;transform:translateY(-14%) scale(.94)}to{opacity:1;transform:none}}@keyframes cpmLuce3838{0%,100%{opacity:.55}50%{opacity:.9}}"
  +"@keyframes cpmRaggio3838{0%,100%{opacity:.55}50%{opacity:.8}}"
  +".cpm-m3838{animation:cpmCade3838 .42s cubic-bezier(.2,.9,.3,1.2) backwards}.cpm-m3838 svg{filter:drop-shadow(0 4px 3px rgba(0,0,0,.55))}"
  +"@media (prefers-reduced-motion:reduce){.cpm-m3838,.cpm-a3838{animation:none!important}}";
@@ -1079,6 +1079,8 @@ function Scena3838({tipo,homeTeam,awayTeam,player,hRows,aRows,homeKit,awayKit,lb
   const eroeCasa=_in3838(hRows)||(!_in3838(aRows)&&!(player&&player.club&&awayTeam&&player.club.id===awayTeam.id));
   const nostri={team:eroeCasa?homeTeam:awayTeam,rows:eroeCasa?hRows:aRows,kit:eroeCasa?homeKit:awayKit};nostri.nc=_num3838(nostri.kit,nostri.team);
   const loro={team:eroeCasa?awayTeam:homeTeam,rows:eroeCasa?aRows:hRows,kit:eroeCasa?awayKit:homeKit};loro.nc=_num3838(loro.kit,loro.team);
+  /* solo banco: __CPM_MOD3838={noi:"3-5-2",loro:"5-3-2"} rimette gli stessi undici nel modulo chiesto (prova dei moduli affollati) */
+  try{const M=(typeof _CPM_TEST!=="undefined"&&_CPM_TEST&&typeof window!=="undefined")?window.__CPM_MOD3838:null;if(M)[[nostri,M.noi],[loro,M.loro]].forEach(([sd,m])=>{if(!m)return;const tut=[...sd.rows].reverse().flat();const c=[1,...String(m).split("-").map(Number)];if(c.reduce((a,b)=>a+b,0)!==tut.length)return;let k=0;sd.rows=c.map(x=>{const r=tut.slice(k,k+x);k+=x;return r;}).reverse();});}catch(_e){}
   const cH=(homeTeam&&homeTeam.c)||"#334155",cA=(awayTeam&&awayTeam.c)||"#334155";
   const stadio=(()=>{try{return getStadiumName(homeTeam);}catch(_e){return "";}})();
   const _dby3838=(()=>{try{return typeof isDerby==="function"?isDerby(homeTeam&&homeTeam.id,awayTeam&&awayTeam.id):null;}catch(_e){return null;}})();
@@ -1215,13 +1217,16 @@ function Scena3838({tipo,homeTeam,awayTeam,player,hRows,aRows,homeKit,awayKit,lb
      all'altra. Linee del modulo, modulo scritto, l'eroe in oro, entrata reparto per reparto. */
   const modulo3838=rows=>rows.slice(0,-1).map(r=>r.length).reverse().join("-");
   const _pr3838=(v,top,bot,k)=>top+(bot-top)*(v/(1+k-k*v));/* v 0 lontano .. 1 vicino */
-  const gettone=(pl,side,tipoF,X,Y,sc,ri,key,si,rr,fx)=>{const isP=!!player&&pl.name===player.name;if(!visto(si,rr,isP))return null;const fz=fx||Math.round((pc?46:40)*sc);const ent=anima||!!regia;
-    return(<div key={key} data-g3838="1" data-cpm={isP?"eroe339":undefined} style={{position:"absolute",left:X+"%",top:Y+"%",transform:"translate(-50%,-78%)",zIndex:Math.round(Y*10)+(isP?500:0),width:fx?Math.max(62,Math.round(fx*1.55)):(pc?96:Math.round(74*sc+6)),pointerEvents:"none"}}>
+  const gettone=(pl,side,tipoF,X,Y,sc,ri,key,si,rr,fx,aw)=>{const isP=!!player&&pl.name===player.name;if(!visto(si,rr,isP))return null;const fz=fx||Math.round((pc?46:40)*sc);const ent=anima||!!regia;
+    return(<div key={key} data-g3838="1" data-cpm={isP?"eroe339":undefined} style={{position:"absolute",left:X+"%",top:Y+"%",transform:"translate(-50%,-78%)",zIndex:Math.round(Y*10)+(isP?500:0),width:aw?Math.round(aw):fx?Math.max(62,Math.round(fx*1.55)):(pc?96:Math.round(74*sc+6)),pointerEvents:"none"}}>
       <div className={ent?"cpm-a3838":undefined} style={{display:"flex",flexDirection:"column",alignItems:"center",gap:2,animation:ent?(regia?`cpmCala3838 .55s cubic-bezier(.2,1.5,.35,1) ${(key.length%5)*45}ms backwards`:`cpmSu3838 .45s ease-out ${180+ri*150-da}ms backwards`):"none"}}>
         <div style={{position:"relative",borderRadius:RAD.sm,boxShadow:isP?"0 0 0 2px "+TINTE.oro+",0 0 18px 4px rgba(253,214,99,.55)":"0 3px 8px rgba(0,0,0,.55)"}}>
           {(()=>{try{return <Figurina tipo={tipoF} chiave={pl.name} larg={fz}/>;}catch(_e){return null;}})()}
-          <span className="cpm-num" style={{position:"absolute",zIndex:3,left:-7,bottom:-5,minWidth:20,padding:"0 4px",borderRadius:RAD.xs,background:"rgba(5,8,16,.92)",border:"1px solid "+side.kit,color:_num3838(side.kit,side.team),fontFamily:FONT_TV,fontWeight:FW.black,fontSize:FS.caption,lineHeight:"16px",textAlign:"center",textShadow:"0 1px 2px rgba(0,0,0,.7)"}}>{pl.num}</span></div>
-        <span style={{maxWidth:"100%",padding:"1px 5px",borderRadius:RAD.xs,background:isP?"rgba(253,214,99,.92)":"rgba(5,8,16,.78)",color:isP?"#1a1405":TINTE.testo,fontFamily:FONT_TV,fontWeight:FW.black,fontSize:FS.caption,textTransform:"uppercase",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis",lineHeight:1.25}}>{_cogn3838(pl.name)}</span></div></div>);};
+          <span className="cpm-num" style={{position:"absolute",zIndex:3,left:-7,...(fx?{top:-5}:{bottom:-5}),minWidth:20,padding:"0 4px",borderRadius:RAD.xs,background:"rgba(5,8,16,.92)",border:"1px solid "+side.kit,color:_num3838(side.kit,side.team),fontFamily:FONT_TV,fontWeight:FW.black,fontSize:FS.caption,lineHeight:"16px",textAlign:"center",textShadow:"0 1px 2px rgba(0,0,0,.7)"}}>{pl.num}</span></div>
+        {(()=>{const nm=String(_cogn3838(pl.name)||"").toUpperCase();const wa=aw||(fx?Math.max(62,fx*1.55):(pc?96:Math.round(74*sc+6)));
+          /* [giro 3838] il cognome non diventa «SETTECE…»: se non ci sta si stringe in larghezza (mai sotto il 60%) */
+          const tw=(typeof _largTesto23==="function")?_largTesto23(nm,FS.caption,FW.black)+12:0;const sx=fx&&tw>wa&&!(typeof window!=="undefined"&&window.__CPM_NO_G3838L)?Math.max(0.6,wa/tw):1;
+          return(<span data-nome3838="1" style={{...(fx?{position:"relative",zIndex:4,marginTop:fx<34?-14:-11,boxShadow:"0 1px 4px rgba(0,0,0,.5)"}:{}),...(sx<1?{display:"inline-block",transform:`scaleX(${sx.toFixed(3)})`,transformOrigin:"center"}:{maxWidth:"100%",overflow:"hidden",textOverflow:"ellipsis"}),padding:"1px 5px",borderRadius:RAD.xs,background:isP?"rgba(253,214,99,.92)":"rgba(5,8,16,.78)",color:isP?"#1a1405":TINTE.testo,fontFamily:FONT_TV,fontWeight:FW.black,fontSize:FS.caption,textTransform:"uppercase",whiteSpace:"nowrap",lineHeight:1.25}}>{nm}</span>);})()}</div></div>);};
   const chipModulo=(side,stile)=>(<div style={{position:"absolute",zIndex:900,display:"flex",alignItems:"center",gap:6,padding:"4px 10px 4px 4px",borderRadius:RAD.pill||999,background:"rgba(5,8,16,.78)",border:"1px solid rgba(255,255,255,.18)",...stile}}><TeamBadge team={side.team} size={22}/><span style={{fontFamily:FONT_TV,fontWeight:FW.black,fontSize:FS.subhead,color:TINTE.testo,letterSpacing:.5}}>{modulo3838(side.rows)}</span></div>);
   const prato=(c1)=>({background:`repeating-linear-gradient(${pc?"90deg":"0deg"},rgba(255,255,255,.045) 0 ${pc?"6.25%":"8.33%"},transparent ${pc?"6.25%":"8.33%"} ${pc?"12.5%":"16.66%"}),radial-gradient(ellipse at 50% 0%,${_rgba3838(c1||"#1e7a3a",0.35)},transparent 60%),linear-gradient(180deg,#14532d,#166534 55%,#15803d)`});
   /* telefono: una squadra in verticale, attacco in alto (lontano), portiere in basso (vicino) */
@@ -1305,26 +1310,32 @@ function Scena3838({tipo,homeTeam,awayTeam,player,hRows,aRows,homeKit,awayKit,lb
     return null;};
   /* [giro 3838] il campo con le proporzioni vere: telefono = campo intero in verticale (noi in basso, loro in alto), PC = campo intero in
      orizzontale (noi a sinistra). Linee, cerchio e aree escono dalla stessa camera dei volti. Rosso __CPM_NO_G3838V = campo di prima. */
-  const campoVero=(pieno,larPx)=>{const V=!pc;const K=V?CAM3838V:CAM3838O;const L=[];
+  const campoVero=(pieno,larPx,soloSi)=>{const V=!pc;const meta=V&&soloSi!=null;const K=meta?CAM3838M:V?CAM3838V:CAM3838O;const L=[];
     /* da (lungo il campo m da sinistra/basso, di lato m dal centro) a coordinate della camera */
     const W2=(l,t)=>V?K.p(t,l):K.p(l-52.5,34+t);const sc=l=>V?K.s(l):K.s(34);
     const _iw=(typeof window!=="undefined"&&window.innerWidth)||384,_ih=(typeof window!=="undefined"&&window.innerHeight)||800;
     const lp=larPx||(pc?Math.min(Math.min(_iw-60,1180),(pieno?_ih-28:Math.min(680,Math.max(440,_ih-520)))*K.asp):_iw-24);
-    [nostri,loro].forEach((side,si)=>{const n=side.rows.length;const tipoF=si===0?"giocatore":"avversario";
-      side.rows.forEach((row,ri)=>{const prof=n>1?(n-1-ri)/(n-1):0;/* 0 portiere .. 1 attacco */let l=4+prof*42.5;if(si===1)l=105-l;
+    [nostri,loro].forEach((side,si)=>{if(meta&&si!==soloSi)return;const n=side.rows.length;const tipoF=si===0?"giocatore":"avversario";
+      side.rows.forEach((row,ri)=>{const prof=n>1?(n-1-ri)/(n-1):0;/* 0 portiere .. 1 attacco */const _dl=meta?(n>=5?45.5:38.5):42.5;let l=(meta?(n>=5?3:5):4)+prof*_dl;if(si===1&&!meta)l=105-l;
         const nr=row.length;const lat=(V?60:58);
         row.forEach((pl,pi)=>{const u=nr>1?(pi+0.5)/nr:0.5;const t=(u-0.5)*lat*(nr>=3?1:0.6);const zz=V?l:34+t;const[X,Y]=W2(l,t);
           const sp=(V?K.s(l):K.s(34+t))*lp*(V?lat/nr:Math.min(lat/nr,16));
           /* anche il passo fra le linee (in verticale sul telefono) limita il volto: niente righe che si coprono */
-          const gap=n>1?42.5/(n-1):20;const gv=V?Math.abs(W2(l,0)[1]-W2(l+(si?1:-1)*gap,0)[1])/100*(lp/K.asp):1e9;
-          const fx=Math.round(Math.max(26,Math.min(pieno?80:64,sp*0.78,(gv-16)/(FIG.h/FIG.w))));
-          L.push(gettone(pl,side,tipoF,X,Y,1,n-1-ri,si+"-"+ri+"-"+pi,si,ri,fx));});});});
+          const gap=n>1?_dl/(n-1):20;let gv=1e9;/* il passo piu' stretto fra due linee della squadra (la coppia piu' lontana) vale per tutti: la fila vicina e' piu' grande */
+          if(V&&n>1){const l0=meta?(n>=5?3:5):4;for(let k=0;k<n-1;k++){let a=l0+k*gap,b2=a+gap;if(si&&!meta){a=105-a;b2=105-b2;}gv=Math.min(gv,Math.abs(W2(a,0)[1]-W2(b2,0)[1])/100*(lp/K.asp));}}
+          /* su PC i compagni di colonna stanno uno sotto l'altro: il passo verticale fra due limita il volto (nome del n.13 coperto) */
+          const gp=V?1e9:(nr>1?Math.abs(W2(l,t)[1]-W2(l,t+lat/nr)[1])/100*(lp/K.asp):1e9);
+          const _L3838=typeof window!=="undefined"&&window.__CPM_NO_G3838L;/* rosso: volti senza il limite del passo (si coprono) */
+          const fx=_L3838?Math.round(Math.max(26,Math.min(pieno?84:68,sp*0.9))):Math.round(Math.max(n>=5?20:26,Math.min(pieno?84:68,sp*0.78,(gv*0.9-12)/(FIG.h/FIG.w),(gp*0.9-12)/(FIG.h/FIG.w))));/* la fila vicina e' piu' grande: margine per il suo volto e per il bollino del numero */
+          const aw=Math.max(48,Math.min(140,sp-4));
+          L.push(gettone(pl,side,tipoF,X,Y,1,n-1-ri,si+"-"+ri+"-"+pi,si,ri,fx,aw));});});});
     const pol=pts=>pts.map(([l,t])=>W2(l,t).map(a=>a.toFixed(2)).join(",")).join(" ");
     const rett=(l0,l1,t0,t1)=>pol([[l0,t0],[l1,t0],[l1,t1],[l0,t1],[l0,t0]]);
     const arco=(lc,tc,r,a0,a1)=>pol(Array.from({length:33},(_,k)=>{const a=a0+(a1-a0)*k/32;return[lc+r*Math.cos(a),tc+r*Math.sin(a)];}));
     const aA=Math.acos(5.5/9.15);
-    const c1=(nostri.team&&nostri.team.c)||"#ffffff",c2=(loro.team&&loro.team.c)||"#ffffff";
-    return(<div data-cpm="campo3838" data-vero3838="1" data-asp3838={K.asp.toFixed(4)} onClick={regia?saltaRegia:undefined} style={{position:"relative",width:"100%",aspectRatio:String(K.asp.toFixed(4)),margin:"0 auto",...(pieno?{maxHeight:"100%",maxWidth:`calc((100vh - ${pc?28:16}px) * ${K.asp.toFixed(4)})`}:(pc?{maxWidth:`calc(clamp(440px,calc(100vh - 520px),680px) * ${K.asp.toFixed(4)})`}:{})),borderRadius:RAD.md,overflow:"hidden",background:"#0a1a10",border:"1px solid rgba(255,255,255,.12)"}}>
+    const c1=((meta&&soloSi===1?loro:nostri).team||{}).c||"#ffffff",c2=(loro.team&&loro.team.c)||"#ffffff";
+    const _mSide=meta?(soloSi===1?loro:nostri):null;
+    const campoEl=(<div data-cpm="campo3838" data-vero3838="1" data-asp3838={K.asp.toFixed(4)} onClick={regia?saltaRegia:undefined} style={{position:"relative",width:"100%",aspectRatio:String(K.asp.toFixed(4)),margin:"0 auto",...(pieno?{maxHeight:"100%",maxWidth:`calc((100vh - ${pc?28:16}px) * ${K.asp.toFixed(4)})`}:(pc?{maxWidth:`calc(clamp(440px,calc(100vh - 520px),680px) * ${K.asp.toFixed(4)})`}:{})),borderRadius:RAD.md,overflow:"hidden",background:"#0a1a10",border:"1px solid rgba(255,255,255,.12)"}}>
       <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" style={{position:"absolute",inset:0,width:"100%",height:"100%"}}>
         <polygon points={pol([[-4,-37],[109,-37],[109,37],[-4,37]])} fill="#14532d"/>
         {Array.from({length:14},(_,k)=>k%2?null:<polygon key={k} points={pol([[k*7.5,-34],[(k+1)*7.5,-34],[(k+1)*7.5,34],[k*7.5,34]])} fill="rgba(255,255,255,.05)"/>)}
@@ -1337,18 +1348,35 @@ function Scena3838({tipo,homeTeam,awayTeam,player,hRows,aRows,homeKit,awayKit,lb
           <polyline points={rett(0,-1.6,-3.66,3.66)}/><polyline points={rett(105,106.6,-3.66,3.66)}/></g>
         <g fill="rgba(255,255,255,.7)">{[[52.5,0],[11,0],[94,0]].map(([l,t],k)=>{const[x,y]=W2(l,t);return <ellipse key={k} cx={x} cy={y} rx=".5" ry={(0.5*K.asp).toFixed(2)}/>;})}</g></svg>
       <div aria-hidden="true" style={{position:"absolute",inset:0,background:"radial-gradient(ellipse at 50% -20%,rgba(255,255,255,.14),transparent 55%),radial-gradient(ellipse at 50% 130%,rgba(0,0,0,.45),transparent 60%)"}}/>
-      {chipModulo(nostri,V?{left:6,bottom:6}:{left:8,top:8})}{chipModulo(loro,V?{right:6,top:6}:{right:8,top:8})}
-      {L}{pieno&&luci}</div>);};
+      {!meta&&chipModulo(nostri,V?{left:6,bottom:6}:{left:8,top:8})}{!meta&&chipModulo(loro,V?{right:6,top:6}:{right:8,top:8})}
+      {L}{pieno&&luci}</div>);
+    if(!meta)return campoEl;
+    /* meta' campo: la targhetta del modulo sta sopra il prato, mai sopra un giocatore */
+    return(<div style={{display:"flex",flexDirection:"column",gap:6,width:"100%"}}><div style={{position:"relative",height:32}}>{chipModulo(_mSide,{left:0,top:0})}</div>{campoEl}</div>);};
   const _vero3838=!(typeof window!=="undefined"&&window.__CPM_NO_G3838V);
   const luci=(<div aria-hidden="true" style={{position:"absolute",inset:0,pointerEvents:"none",zIndex:2,background:"radial-gradient(ellipse 40% 60% at 8% -8%,rgba(255,250,225,.42),transparent 70%),radial-gradient(ellipse 40% 60% at 92% -8%,rgba(255,250,225,.42),transparent 70%),radial-gradient(ellipse 70% 40% at 50% 112%,rgba(0,0,0,.55),transparent 70%)",animation:"cpmLuce3838 2.4s ease-in-out infinite"}}/>);
   const tastoSalta=regia&&(<button data-cpm="salta-regia3838" onClick={saltaRegia} style={{position:"absolute",top:8,right:8,zIndex:3100,minHeight:44,padding:"0 14px",borderRadius:999,border:"1px solid rgba(255,255,255,.35)",background:"rgba(5,8,16,.8)",color:TINTE.testo,fontWeight:FW.bold,fontSize:FS.body,cursor:"pointer"}}>Salta ›</button>);
-  const formazioni=_vero3838?campoVero(false):pc?campoPc()
+  const formazioni=_vero3838?(pc?campoVero(false):(<div style={{display:"flex",flexDirection:"column",gap:SP.sm}}>
+      <div role="tablist" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:6}}>{schede.map((s2,i)=>{const c=(s2.team&&s2.team.c)||"#334155";const on=vista===i;return(<button key={i} role="tab" aria-selected={on} onClick={()=>{saltaRegia();setVista(i);}} style={{minHeight:44,display:"flex",alignItems:"center",justifyContent:"center",gap:6,borderRadius:RAD.sm,border:"1px solid "+(on?c:"rgba(255,255,255,0.12)"),background:on?_rgba3838(c,0.55):"transparent",color:TINTE.testo,fontFamily:FONT_TV,fontWeight:FW.black,fontSize:FS.body,textTransform:"uppercase",cursor:"pointer",padding:"0 6px",minWidth:0}}><TeamBadge team={s2.team} size={22}/><span style={{overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{i===0?"La tua squadra":"Avversari"}</span></button>);})}</div>
+      <div key={vista}>{campoVero(false,undefined,vista)}</div></div>)):pc?campoPc()
     :(<div style={{display:"flex",flexDirection:"column",gap:SP.sm}}>
       <div role="tablist" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:6}}>{schede.map((s,i)=>{const c=(s.team&&s.team.c)||"#334155";const on=vista===i;return(<button key={i} role="tab" aria-selected={on} onClick={()=>{saltaRegia();setVista(i);}} style={{minHeight:44,display:"flex",alignItems:"center",justifyContent:"center",gap:6,borderRadius:RAD.sm,border:"1px solid "+(on?c:"rgba(255,255,255,0.12)"),background:on?_rgba3838(c,0.55):"transparent",color:TINTE.testo,fontFamily:FONT_TV,fontWeight:FW.black,fontSize:FS.body,textTransform:"uppercase",cursor:"pointer",padding:"0 6px",minWidth:0}}><TeamBadge team={s.team} size={22}/><span style={{overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{i===0?"La tua squadra":"Avversari"}</span></button>);})}</div>
       <div key={vista}>{campoTel(schede[vista],vista===0?"giocatore":"avversario")}</div></div>);
   return(<div data-cpm="formazioni23" data-bozza3838="b" data-sfida3838="1" style={{width:"100%",maxWidth:pc?1180:640,margin:"0 auto",display:"flex",flexDirection:"column",gap:SP.sm}}><style>{_CSS3838}</style>
     {regia&&(<div data-cpm="regia3838" style={{position:"fixed",inset:0,zIndex:4000,background:"radial-gradient(ellipse 70% 45% at 50% 0%,rgba(255,250,225,.22),transparent 70%),radial-gradient(rgba(255,255,255,.12) 1px,transparent 1.6px) 0 0/7px 7px,repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0 3px,transparent 3px 14px),linear-gradient(180deg,#101a2c,#05080f 55%,#101a2c)",/* intorno al campo lo stadio (spalti e luci), mai il prato stirato */overflow:"hidden",padding:pc?"14px 28px":"8px"}}>
-      <div style={{position:"relative",width:"100%",height:"100%",animation:"cpmCam3838 11s ease-out both",transformOrigin:"50% 40%"}}>{_vero3838?<div style={{position:"absolute",inset:0,display:"flex",alignItems:"center",justifyContent:"center"}}>{campoVero(true,pc?undefined:((typeof window!=="undefined"&&window.innerWidth)||384)-16)}</div>:(pc?campoPc(true):campoTel(schede[vista],vista===0?"giocatore":"avversario",true))}{_vero3838&&sovra()}{_vero3838&&tastoSalta}</div></div>)}
+      {_vero3838&&(()=>{const cc=(nostri.team&&nostri.team.c)||"#1d4ed8",co=(loro.team&&loro.team.c)||"#b91c1c";
+        /* lo stadio intorno al campo: tribune col pubblico nei colori delle squadre, fari accesi, cartelloni e prima fila davanti */
+        const folla=(a,b)=>`radial-gradient(circle,${_rgba3838(a,.85)} 1.3px,transparent 1.8px) 0 0/8px 7px,radial-gradient(circle,rgba(255,255,255,.55) 1.1px,transparent 1.6px) 4px 3px/8px 7px,radial-gradient(circle,${_rgba3838(b,.7)} 1.2px,transparent 1.7px) 2px 5px/11px 9px,repeating-linear-gradient(0deg,rgba(0,0,0,.45) 0 2px,transparent 2px 13px),linear-gradient(180deg,#1a2236,#0c1220)`;
+        const faro=(lato)=>(<div aria-hidden="true" style={{position:"absolute",top:pc?6:10,[lato]:pc?18:8,width:pc?110:64,height:pc?40:26,borderRadius:4,background:"repeating-linear-gradient(90deg,#fffbe8 0 7px,#d8d2b8 7px 9px)",boxShadow:"0 0 24px 10px rgba(255,248,220,.55),0 0 80px 40px rgba(255,248,220,.22)",animation:"cpmLuce3838 2.4s ease-in-out infinite"}}/>);
+        return(<div aria-hidden="true" style={{position:"absolute",inset:0,pointerEvents:"none"}}>
+          <div style={{position:"absolute",left:0,right:0,top:0,height:"46%",background:folla(cc,co),boxShadow:"inset 0 -30px 40px rgba(0,0,0,.6)"}}/>
+          <div style={{position:"absolute",left:0,right:0,top:0,height:pc?54:44,background:"linear-gradient(180deg,#05080f,rgba(5,8,16,.2))"}}/>
+          {faro("left")}{faro("right")}
+          <div style={{position:"absolute",left:0,right:0,bottom:0,height:"30%",background:folla(co,cc),boxShadow:"inset 0 30px 40px rgba(0,0,0,.6)"}}/>
+          <div style={{position:"absolute",left:0,right:0,bottom:"30%",height:pc?22:16,background:`repeating-linear-gradient(90deg,${_rgba3838(cc,.9)} 0 60px,#0b1220 60px 64px,${_rgba3838(co,.9)} 64px 124px,#0b1220 124px 128px)`,boxShadow:"0 0 12px rgba(255,255,255,.25)"}}/>
+          <div style={{position:"absolute",left:0,right:0,bottom:0,height:pc?40:30,background:"radial-gradient(circle at 50% 100%,#02040a 60%,transparent 62%) 0 0/26px 30px repeat-x",opacity:.95}}/>
+        </div>);})()}
+      <div style={{position:"relative",width:"100%",height:"100%",animation:"cpmCam3838 11s ease-out both",transformOrigin:"50% 40%"}}>{_vero3838?<div style={{position:"absolute",inset:0,display:"flex",alignItems:"center",justifyContent:"center"}}>{pc?campoVero(true):<div key={vista} style={{width:"100%",animation:"cpmPan3838 .6s ease-out both"}}>{campoVero(true,((typeof window!=="undefined"&&window.innerWidth)||384)-16,vista)}</div>}</div>:(pc?campoPc(true):campoTel(schede[vista],vista===0?"giocatore":"avversario",true))}{_vero3838&&sovra()}{_vero3838&&tastoSalta}</div></div>)}
     {scontro}{panca&&<Card data-cpm="panchina2797" role="status"><b style={{display:"block",fontSize:FS.bodyLg,color:TINTE.oro}}>Parti dalla panchina</b><span style={{fontSize:FS.body,color:TH.text,lineHeight:1.4}}>Il mister ha scelto gli undici qui sotto. Entrerai a partita iniziata.</span></Card>}{duello}{formazioni}{tasti}</div>);
 }
 
