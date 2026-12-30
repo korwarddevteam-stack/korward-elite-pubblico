@@ -54042,8 +54042,15 @@ function Scena3838({tipo,homeTeam,awayTeam,player,hRows,aRows,homeKit,awayKit,lb
       if(si===0&&player&&side.rows.some(row=>row.some(q=>q.name===player.name)))Q.push({si,f:"eroe",ms:1500});
       Q.push({si,f:"mister",ms:900});});return Q;},[]);
   const [passo,setPasso]=React.useState(_regiaOk?0:-1);
+  /* [giro 3838] i passi della sigla stanno sull'OROLOGIO (tempo dall'inizio), non in catena: su un telefono lento un ritardo non si
+     somma al successivo e, se si e' indietro, si salta avanti (misura del thread del 3D: con CPU x4 la catena andava da 11 a 17 s). */
+  const _t0R3838=React.useRef(0);
   React.useEffect(()=>{if(passo<0)return;if(passo>=_seq3838.length){setPasso(-1);setVista(0);return;}
-    const P=_seq3838[passo];setVista(P.si);const t=setTimeout(()=>setPasso(x=>x<0?x:x+1),P.ms);return()=>clearTimeout(t);},[passo]);
+    const ora=(typeof performance!=="undefined"?performance.now():Date.now());if(!_t0R3838.current)_t0R3838.current=ora;const tr=ora-_t0R3838.current;
+    let fine=0,dove=_seq3838.length;for(let i=0;i<_seq3838.length;i++){fine+=_seq3838[i].ms;if(fine>tr){dove=i;break;}}
+    if(dove>passo&&!(typeof window!=="undefined"&&window.__CPM_NO_G3838C)){setPasso(dove);return;}
+    let fp=0;for(let i=0;i<=passo;i++)fp+=_seq3838[i].ms;const resta=window.__CPM_NO_G3838C?_seq3838[passo].ms:Math.max(30,fp-tr);
+    const P=_seq3838[passo];setVista(P.si);const t=setTimeout(()=>setPasso(x=>x<0?x:x+1),resta);return()=>clearTimeout(t);},[passo]);
   const regia=passo>=0&&passo<_seq3838.length?_seq3838[passo]:null;
   const saltaRegia=()=>{setPasso(-1);setVista(0);};
   /* chi si vede sul campo durante la regia: la squadra gia' presentata tutta, quella in scena fino al reparto in onda */

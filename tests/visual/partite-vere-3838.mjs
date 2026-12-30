@@ -12,7 +12,7 @@ try {
   const pg = await ctx.newPage(), pe = []; pg.on('pageerror', e => pe.push(String(e.message).slice(0, 160)));
   /* CPU=4: processore rallentato 4 volte; si misurano i fotogrammi mentre la regia e' in onda */
   if (process.env.CPU) { const cdp = await ctx.newCDPSession(pg); await cdp.send('Emulation.setCPUThrottlingRate', { rate: +process.env.CPU }); }
-  await pg.addInitScript(() => { window.__FR3838 = []; let t0 = 0; const f = t => { if (document.querySelector('[data-cpm="regia3838"]')) { if (t0) window.__FR3838.push(t - t0); t0 = t; } else t0 = 0; requestAnimationFrame(f); }; requestAnimationFrame(f); });
+  await pg.addInitScript(() => { window.__FR3838 = []; let t0 = 0; const f = t => { if (document.querySelector('[data-cpm="regia3838"]')) { if (t0) window.__FR3838.push(t - t0); t0 = t; window.__DUR3838 = window.__DUR3838 || [t, t]; window.__DUR3838[1] = t; } else t0 = 0; requestAnimationFrame(f); }; requestAnimationFrame(f); });
   process.on('exit', () => {});
   await pg.addInitScript(o => { Object.assign(window, { __CPM_POP224: 1 }); if (o.regia) window.__CPM_REGIA3838 = 1; /* il tocco su «Ingresso in campo» aspetta 5 s dall'apertura delle formazioni: la strada lo premerebbe subito e la foto mancherebbe la schermata */
     let apertaDa = 0; setInterval(() => { try { if (window.__CPM_PHASE && window.__CPM_PHASE() === 'formations') { if (!apertaDa) apertaDa = Date.now(); } else apertaDa = 0; } catch (e) {} }, 100);
@@ -49,7 +49,7 @@ try {
   let playing = -1; const t0 = Date.now(), viste = new Set();
   for (let i = 0; i < 240; i++) { const ph = await pg.evaluate(() => window.__CPM_PHASE()).catch(() => ''); viste.add(ph); if (ph === 'playing' || /^hl_/.test(ph)) { playing = Date.now() - t0; break; } await sleep(500); }
   fs.writeFileSync(`${OUT}/${tag}-fischio.png`, await pg.screenshot());
-  try { const fr = await pg.evaluate(() => window.__FR3838 || []); if (fr.length) { const q = [...fr].sort((a, b) => a - b); const pc = k => q[Math.min(q.length - 1, Math.floor(q.length * k))].toFixed(0); console.log('regia fotogrammi', fr.length, '· mediana', pc(.5), 'ms · p95', pc(.95), 'ms · max', q[q.length - 1].toFixed(0), 'ms · sopra 50 ms', fr.filter(x => x > 50).length); } } catch (_e) {}
+  try { const fr = await pg.evaluate(() => window.__FR3838 || []); if (fr.length) { const q = [...fr].sort((a, b) => a - b); const pc = k => q[Math.min(q.length - 1, Math.floor(q.length * k))].toFixed(0); const du = await pg.evaluate(() => window.__DUR3838 || [0, 0]); console.log('sigla durata', ((du[1] - du[0]) / 1000).toFixed(1), 's');console.log('regia fotogrammi', fr.length, '· mediana', pc(.5), 'ms · p95', pc(.95), 'ms · max', q[q.length - 1].toFixed(0), 'ms · sopra 50 ms', fr.filter(x => x > 50).length); } } catch (_e) {}
   console.log('fasi', [...viste].join(' > '), '· gioco dopo', playing, 'ms dall\'ingresso · errori', pe.length, pe.slice(0, 2).join(' | '));
   ec = s && s.sfida && s.largo && playing >= 0 && !pe.length ? 0 : 1;
 } catch (e) { console.log('FAIL errore della sonda: ' + String(e.message).slice(0, 300)); }
