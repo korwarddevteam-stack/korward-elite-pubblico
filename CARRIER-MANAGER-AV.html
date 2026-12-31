@@ -102912,7 +102912,7 @@ const LOCALE={
     matchPromptTitle:"Hai una partita!",matchPromptCup:"Gara di Coppa!",matchPromptWhat:"cosa vuoi fare?",
     understood:"✅ Capito",cannotPlayInjured:"Non puoi giocare (infortunato)",
     skipAndRecover:"⏭️ Salta e recupera settimana",cancelStay:_no190("A")?"rimani in dashboard":"resta nella Home",
-    weekHeader:"Settimana",thisWeek:"Questa settimana",
+    weekHeader:"Settimana",thisWeek:"Questa settimana",arriva4032:"Sta per cominciare una scena",
     weekLivedNote:"Settimana vissuta. Ora gioca la partita o passa alla prossima settimana col pulsante in Home.",/* [7.999.49 parte A] niente «Clicca» ne' «Avanza» (pulsante che in Home non c'e') */
     rehabCompletedNote:"Sessione completata. Passa alla prossima settimana col pulsante in Home per continuare il recupero.",
   },
@@ -102946,7 +102946,7 @@ const LOCALE={
     matchPromptTitle:"You have a match!",matchPromptCup:"Cup Match!",matchPromptWhat:"what do you want to do?",
     understood:"✅ Got it",cannotPlayInjured:"Can't play (injured)",
     skipAndRecover:"⏭️ Skip and recover week",cancelStay:_no190("A")?"stay on dashboard":"stay on Home",
-    weekHeader:"Week",thisWeek:"This week",
+    weekHeader:"Week",thisWeek:"This week",arriva4032:"A scene is about to start",
     weekLivedNote:"Week completed. Click 'Advance' to go to the next or play the match first.",
     rehabCompletedNote:"Session completed. Click 'Advance Week' to continue your recovery.",
   },
@@ -108218,6 +108218,8 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
   const gioc3776=useRef(player);gioc3776.current=player;
   const mostra3438=(k,d)=>k==='impegno'?setImpegno863(d):setInf1018(d);
   const apri3438=(k,d)=>{if(typeof _g3438==='function'&&_g3438()&&(!corsa3437.current||k==='impegno'&&g3629()))setAttesa3438(a=>{if(a&&a.k!==k&&!(typeof window!=='undefined'&&window.__CPM_NO_G3598)){dopo98.current=[...dopo98.current.filter(x=>x.k!==k),{k,d}];return a;}return {k,d};});else mostra3438(k,d);};
+  /* [giro 4032] il velo della scena in arrivo non resta mai bloccato: se la scena non si apre entro 8 s la Home torna usabile da sola */
+  const[scad4032,setScad4032]=useState(false);const _arr4032=!!(attesa3438||attesa3437);useEffect(()=>{setScad4032(false);if(!_arr4032)return;const t=setTimeout(()=>setScad4032(true),8000);return()=>clearTimeout(t);},[attesa3438,attesa3437]);// eslint-disable-line
   const dopo98=useRef([]);useEffect(()=>{if(!attesa3438&&dopo98.current.length)setAttesa3438(dopo98.current.shift());},[attesa3438]);/* [giro 3598] la seconda non cancella la prima */
   useEffect(()=>{if(!attesa3438||screen==="match"||screen==="seasonEnd")return;const {k,d}=attesa3438;let t0=0,visto=false,rifatta=0;
     const iv=setInterval(()=>{const occupata=davanti3576(SCENE1308)||typeof _g3776==='function'&&_g3776()&&davanti3576('[data-cpm="arrivo2560"]')/* [giro 3776] mai sotto l'arrivo al club nuovo: si apriva li' dietro e il suo tempo correva */,ora=Date.now(),dietro29=corsa3437.current&&k==='impegno'&&g3629();if(!dietro29)scenaInArrivo1242.current=ora;/* [giro 3629] */
@@ -109570,7 +109572,13 @@ const getThisWeekMatchday=()=>{
   const _arma2391=(dw)=>{const s=player.season||1,w=(player.week||1)+dw;if((typeof window!=='undefined'&&window.__CPM_NO_G2391)||w>38||(s===1&&w<=3))return;vai2391Ref.current={s,w};if(!dw)setTick2391(t=>t+1);};
   useEffect(()=>{const a=vai2391Ref.current;if(!a||a.s!==(player.season||1)||a.w!==(player.week||1))return;
     const giu=()=>{vai2391Ref.current=null;};document.addEventListener("pointerdown",giu,true);
-    const t=setTimeout(()=>{document.removeEventListener("pointerdown",giu,true);if(vai2391Ref.current)setVia2391(x=>x+1);},a.ms||700);
+    /* [giro 4032 · PO-4259, Antonio 31/12 «dopo la partita sembra che l'utente debba interagire con la schermata, ma poi all'improvviso compare la scena 3D»]
+       LA SETTIMANA NUOVA PARTE SUBITO. Qui il gioco SA gia' che la settimana si vivra' da sola: aspettare 0,7-1,5 s lasciava la Home toccabile
+       (tasti, calendario, Opzioni) e poi la finestra della settimana (impulso, compagno, scena) le saltava addosso. Ora parte nello stesso giro:
+       niente Home «finta» in mezzo. Anche l'intervista del dopo partita non aspetta piu' 0,9 s. Guardiano scena-sola-4032, rosso __CPM_NO_G4032
+       (attesa di prima, col tocco che la annulla). */
+    const _subito4032=!(typeof window!=='undefined'&&window.__CPM_NO_G4032);
+    const t=setTimeout(()=>{document.removeEventListener("pointerdown",giu,true);if(vai2391Ref.current)setVia2391(x=>x+1);},_subito4032?0:(a.ms||700));
     return()=>{clearTimeout(t);document.removeEventListener("pointerdown",giu,true);};},[player.season,player.week,tick2391]);// eslint-disable-line
   useEffect(()=>{if(!via2391)return;const a=vai2391Ref.current;vai2391Ref.current=null;if(!a||a.s!==(player.season||1)||a.w!==(player.week||1)||!!player.weekLived!==!!a.avanza)return;
     if(_occupata2391())return;
@@ -113213,7 +113221,7 @@ const getThisWeekMatchday=()=>{
       const pJourno=(player.journalists||[]).length>0&&_rnd745()<0.55?pick(player.journalists):null;
       const paperInfo=pJourno?{...iw.paper,name:pJourno.name,color:pJourno.color,e:pJourno.icon,f:giornalistaDonna(pJourno)}:iw.paper;/* [7.999.99 PO-169] il segno f viaggia con l'intervista */
       const _notable=_isHattrick?"hattrick":_isBigWin?"bigwin":_isBigLoss?"bigloss":null;
-      setTimeout(()=>setInterviewModal({q:iw.q,paper:paperInfo,opponent:result.opponent||null,club:(typeof window!=='undefined'&&window.__CPM_NO_TESTA209)?null:clubIntervista94(player,result.context)/* [giro 11 PO-209/211] il club con cui si e' GIOCATA la partita: un trasferimento firmato prima di guardare l'intervista non la riscrive. Rosso __CPM_NO_TESTA209 */,casa1360:result.casa1360,comp1360:(typeof compIntervista1360==="function")?compIntervista1360(player,result.context):null/* [giro 1360 · PO-1587] la sala stampa di chi ospita, col logo della competizione */,matchCtx:result.won?"win":result.drew?"draw":"loss",esito222:(()=>{try{return(typeof window!=='undefined'&&window.__CPM_NO_G222)?null:esitoTurno211(player,result);}catch(_e222){return null;}})()/* [giro 222 PO-479] l'esito del turno viaggia col pannello: il rilancio lo legge */,journalistId:pJourno?.id,notable:_notable,partita24:{hs:result.homeScore,as:result.awayScore,casa:typeof result.isHome==="boolean"?result.isHome:null,voto:result.rating,gol:result.goals||0}}),900);/* [7.994.0] il tabellino sul pannello */
+      ((f,ms)=>(typeof window!=='undefined'&&window.__CPM_NO_G4032)?setTimeout(f,ms):f())(()=>setInterviewModal({q:iw.q,paper:paperInfo,opponent:result.opponent||null,club:(typeof window!=='undefined'&&window.__CPM_NO_TESTA209)?null:clubIntervista94(player,result.context)/* [giro 11 PO-209/211] il club con cui si e' GIOCATA la partita: un trasferimento firmato prima di guardare l'intervista non la riscrive. Rosso __CPM_NO_TESTA209 */,casa1360:result.casa1360,comp1360:(typeof compIntervista1360==="function")?compIntervista1360(player,result.context):null/* [giro 1360 · PO-1587] la sala stampa di chi ospita, col logo della competizione */,matchCtx:result.won?"win":result.drew?"draw":"loss",esito222:(()=>{try{return(typeof window!=='undefined'&&window.__CPM_NO_G222)?null:esitoTurno211(player,result);}catch(_e222){return null;}})()/* [giro 222 PO-479] l'esito del turno viaggia col pannello: il rilancio lo legge */,journalistId:pJourno?.id,notable:_notable,partita24:{hs:result.homeScore,as:result.awayScore,casa:typeof result.isHome==="boolean"?result.isHome:null,voto:result.rating,gol:result.goals||0}}),900);/* [giro 4032] l'intervista nello stesso giro della fine partita, mai dopo 0,9 s di Home toccabile (col rosso __CPM_NO_G4032 i 900 ms di prima) *//* [7.994.0] il tabellino sul pannello */
     }
     };
     const _iv243=()=>{if(result.assente1482)return;/* [giro 1482] nessuna intervista per una gara giocata senza di te */if(!(typeof window!=='undefined'&&window.__CPM_NO_IV243))_intervistaPost231();};
@@ -117192,6 +117200,18 @@ const getThisWeekMatchday=()=>{
         );
       })()}
 
+      {/* [giro 4032 · PO-4259, Antonio 31/12 «dopo la partita sembra che l'utente debba interagire con la schermata, ma poi all'improvviso compare la scena 3D»]
+          IL VELO DELLA SCENA IN ARRIVO. Impegno, infermeria e scelta si preparano dietro la Home e si aprono pronti (giri 3437/3438): intanto la Home
+          restava toccabile e la scena le saltava addosso dopo 1-2 s. Il gioco sa gia' che la scena arriva, quindi da subito un velo (il fondo delle
+          finestre, mai nero) con la sua riga copre la Home e prende i tocchi finche' la scena si apre. Durante «Salta verso» no: la corsa la apre lei.
+          Rosso __CPM_NO_G4032 */}
+      {(attesa3438||attesa3437)&&!scad4032&&!corsa3437.current&&!salta163&&screen!=="match"&&screen!=="seasonEnd"&&!(typeof window!=='undefined'&&window.__CPM_NO_G4032)&&typeof document!=='undefined'&&ReactDOM.createPortal(
+        <div data-cpm="arriva4032" onPointerDown={e=>e.stopPropagation()} onClick={e=>e.stopPropagation()} style={{position:"fixed",inset:0,zIndex:9997,background:TH.scrim,display:"flex",alignItems:"center",justifyContent:"center",pointerEvents:"auto",touchAction:"none"}}>
+          <div role="status" aria-live="polite" style={{display:"flex",alignItems:"center",gap:SP.sm,padding:`${SP.md}px ${SP.lg}px`,borderRadius:RAD.xl,background:TH.card,color:TH.text,border:`1px solid ${TH.cardBorder}`,fontSize:FS.body,fontWeight:FW.bold}}>
+            <span aria-hidden="true" style={{width:SP.lg,height:SP.lg,borderRadius:RAD.pill,border:`2px solid ${TH.cardBorder}`,borderTopColor:TH.primary,display:"inline-block",animation:"spin 0.9s linear infinite"}}/>
+            {L.arriva4032||"Sta per cominciare una scena"}
+          </div>
+        </div>,document.body)}
       {/* == WeekLife modal == */}
       {weekLiveModal&&!(_fil&&salta163&&salta163.fase==="corsa")/* la domanda a cui risponde la corsa non lampeggia: quelle tue fermano la corsa e si vedono */&&!_att354()&&!_proc984&&!(!(typeof window!=='undefined'&&window.__CPM_NO_G1265)&&!(weekLiveModal.choices||[]).length)/* [giro 1265] la settimana senza scelte va nel riquadro della Home */&&finestra98('settimana')&&(
         /* [23/09 POC — collaudo PO «impulsi non standard, uniforma con la grafica»] il pop-up della settimana usa il
