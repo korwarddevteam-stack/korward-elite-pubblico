@@ -26,3 +26,11 @@ regia-2593 rosso una volta sotto carico, verde alla ripetizione.
 **Non girati:** gate 191 scene, partita-vera, mappa intera, carriere-intere.
 
 **Dopo la produzione (scene 3D nuove):** la stanza del convitto, l'utilitaria nel parcheggio, il raccattapalle a bordo campo.
+
+## Seguito: il sogno non si perde, il guardiano e' stabile
+- **Gioco.** La finestra del sogno chiusa senza rispondere (tasto Indietro, gioco spento) segnava il momento come visto: `sogno4051` restava
+  vuoto per tutta la carriera. Ora si richiede, al massimo tre volte e fino alla settimana 30.
+- **Sonda.** Aspettava 110 ms sul proprio orologio; la finestra si apre 50 ms dopo il passo e, con piu' prove insieme, veniva chiusa prima di
+  essere vista (momenti saltati nel conto, sogno senza risposta). Ora aspetta sull'orologio della pagina. Soglia invariata (4).
+- **Misura.** Tre giri insieme: prima 3 rossi su 3, ora 3 verdi su 3 (3 o 4 settimane al massimo). Rifatti verdi sull'unione con l'anno in
+  Lega B: annob-4059, un-anno-4050, career-critical, prime-2595, lingua-3410, save-compat, test:logic.
