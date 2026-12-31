@@ -2087,8 +2087,9 @@ SPETT4063.maglia={fine:MAGLIA4065.fine,posti:[[-1.25,-1.6],[1.25,-1.6]],gesto:'a
 /* [giro 4064 · PO-4291, Antonio 31/12 19:34 «l'esultanza alla Ravanelli»] LA MAGLIA SULLA TESTA: prende l'orlo, lo tira su e se lo rovescia sul capo; poi corre a braccia aperte
    lungo la curva, si ferma, la rimette giu' e alza i pugni. La stoffa e' la sua maglia: nello shader il davanti gira attorno al capo, il resto sale. Rosso __CPM_NO_G4064. */
 const _g4064=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G4064);
+/* appena si ferma se la rimette giu', senza restare impalato */const _t4064=t=>t+0.55*_arco4063(t,3.8,4.55);
 const _pugni4064=t=>Math.pow(Math.max(0,Math.sin(Math.PI*(t-6.85)/0.5)),2)*(t<7.9?1:0);
-const CAPPUCCIO4064={fine:7.9,passi:Object.assign([[0.40,1,0.07,0],[0.70,-1,-0.07,0],[5.9,1,0.07,0],[6.2,-1,-0.07,0]],{v:0.36,su:0.05}),giro:[[0,0],[30,0]],corri:[1.55,4.7],
+const CAPPUCCIO4064={fine:6.45,passi:Object.assign([[0.40,1,0.07,0],[0.70,-1,-0.07,0],[5.9,1,0.07,0],[6.2,-1,-0.07,0]],{v:0.36,su:0.05}),giro:[[0,0],[30,0]],corri:[1.55,4.7],
   ...(()=>{const m=(d)=>[[0,..._R64],[0.55,0.17,-0.84,0.40, 0.9,-0.3,-0.4, -0.3,0,-1, 1.1],[0.74,0.17,-0.78,0.42, 0.9,-0.3,-0.4, -0.3,0,-1, 1.25],[0.98,0.19,-0.12,0.56, 1,0,0, -0.3,-0.1,-1, 1.25],[1.18,0.22,0.36,0.42, 1,0.1,0.3, -0.5,-0.1,-0.9, 1.25],[1.36,0.24,0.56,0.10, 1,0.1,0.6, -0.9,-0.1,-0.4, 1.25],[1.74,1.24,0.16+d,0.10, 0.2,-1,-0.4, 0,-1,0.3, 0.1],[4.75,1.24,0.16-d,0.10, 0.2,-1,-0.4, 0,-1,0.3, 0.1],
     [5.25,0.26,0.52,0.14, 1,0.1,0.5, -0.9,-0.1,-0.4, 1.0],[5.42,0.24,0.52,0.14, 1,0.1,0.5, -0.9,-0.1,-0.4, 1.25],[5.66,0.22,0.34,0.44, 1,0.1,0.3, -0.5,-0.1,-0.9, 1.25],[5.90,0.18,-0.20,0.54, 1,0,0, -0.3,-0.1,-1, 1.25],[6.14,0.17,-0.80,0.40, 0.9,-0.3,-0.4, -0.3,0,-1, 1.25],[6.55,0.60,0.10,0.45, 0.8,-0.9,0, -0.6,0,-0.5, 1.25],[6.85,0.52,0.82,0.16, 1,-0.1,0.1, -0.4,0,-0.9, 1.3],[20,0.52,0.82,0.16, 1,-0.1,0.1, -0.4,0,-0.9, 1.3]];return {dx:m(0.05),sx:m(-0.05)};})(),
   bac:[[0,0,0],[30,0,0]],
@@ -2102,33 +2103,39 @@ function _rovescia4064(R){const v3=()=>({value:new THREE.Vector3()}),U=R.u64={k:
       sh.vertexShader='varying float vG64;uniform float uK64;uniform vec3 uH64,uF64,uU64,uL64;\n'+sh.vertexShader.replace('#include <project_vertex>',`vG64=0.0;if(uK64>0.0){float tor=1.0-smoothstep(0.17,0.225,abs(position.x))*smoothstep(1.16,1.25,position.y);vec4 w=modelMatrix*vec4(transformed,1.0);
         float s0=clamp((1.33-position.y)/0.445,0.0,1.05)*tor;w.xyz+=uU64*(0.25*uK64*s0+0.006*uK64*sin(s0*19.0))-uF64*0.035*uK64*smoothstep(0.0,0.3,s0)*(1.0-smoothstep(-0.02,0.03,position.z));
         float s=clamp((1.45-position.y)/0.565,0.0,1.0),fr=smoothstep(-0.03,0.035,position.z)*tor,g=fr*smoothstep(0.02,0.22,s)*smoothstep(0.0,0.35,uK64);
-        float ph=-1.0+s*mix(0.2,4.4,uK64),ps=clamp(position.x/0.2,-1.1,1.1)*1.5,rr=0.152+0.05*sin(3.1416*uK64)+uK64*(0.0045*sin(position.x*62.0+s*7.0)+0.004*sin(position.x*31.0-s*17.0));
-        vec3 d=cos(ps)*(cos(ph)*uF64+sin(ph)*uU64)+sin(ps)*uL64;w.xyz=mix(w.xyz,uH64+d*rr,g)+uF64*0.42*g*(1.0-g);vG64=g;transformed=(inverse(modelMatrix)*w).xyz;
+        float ph=-0.95+s*mix(0.2,3.75,uK64),ps=clamp(position.x/0.17,-1.0,1.0)*mix(1.5,mix(2.1,1.2,smoothstep(0.45,1.0,s)),uK64),rr=0.158+0.05*sin(3.1416*uK64)+uK64*(0.0045*sin(position.x*62.0+s*7.0)+0.004*sin(position.x*31.0-s*17.0));
+        /* attorno al capo: di lato fin dietro le orecchie, l'orlo passa sopra e scende sulla nuca */vec3 d=cos(ph)*(cos(ps)*uF64+sin(ps)*(ph>1.5708?-1.0:1.0)*uL64)+sin(ph)*uU64;w.xyz=mix(w.xyz,uH64+d*rr,g)+uF64*0.42*g*(1.0-g);vG64=g;transformed=(inverse(modelMatrix)*w).xyz;
         #ifndef FLAT_SHADED
         vec3 n64=normalize(d*0.75+uF64*0.35+uU64*0.35+uL64*(0.30*cos(position.x*62.0+s*7.0)+0.26*cos(position.x*31.0-s*17.0))+uU64*0.22*sin(s*21.0+position.x*9.0));vNormal=normalize(mix(vNormal,-(viewMatrix*vec4(n64,0.0)).xyz,g));
         #endif
         }
         #include <project_vertex>`);};
     k.customProgramCacheKey=function(){return (h?h.call(this):'')+'|r4064';};k.needsUpdate=true;}for(const [m2] of R.ov){m2.material.polygonOffsetFactor=0.5;m2.material.polygonOffsetUnits=1;}return R;}
-function _stoffa4064(H,av,scene,camera,t){const m=(av._b2583||{}).m;if(!m)return;const S=H.S||(H.S={f:0}),s=_s3940;S.av=av;const k=s(t,0.74,1.34)*(1-s(t,5.42,6.12));
+function _stoffa4064(H,av,scene,camera,t){t=_t4064(t);const m=(av._b2583||{}).m;if(!m)return;const S=H.S||(H.S={f:0}),s=_s3940;S.av=av;const k=s(t,0.74,1.34)*(1-s(t,5.42,6.12));
   if(S.f===0&&t>=0.3&&t<5){S.R=_rovescia4064(_arma3324(av));S.f=1;}
   if(S.f!==1)return;if(t>=6.2){_togli3324(S.R);S.R=null;S.f=2;return;}
-  const U=S.R.u64,v=S.v||(S.v={a:new THREE.Vector3(),q:new THREE.Quaternion()}),yw=av.root.rotation.y;U.k.value=k;v.a.setFromMatrixPosition(m.neck_01.matrixWorld);U.h.value.setFromMatrixPosition(m.head.matrixWorld);U.u.value.subVectors(U.h.value,v.a).normalize();U.f.value.set(Math.sin(yw),0,Math.cos(yw)).addScaledVector(U.u.value,-U.u.value.dot(U.f.value));U.f.value.addScaledVector(U.u.value,-U.f.value.dot(U.u.value)).normalize();U.l.value.crossVectors(U.u.value,U.f.value).normalize();
+  const U=S.R.u64,v=S.v||(S.v={a:new THREE.Vector3(),q:new THREE.Quaternion()});U.k.value=k;v.a.setFromMatrixPosition(m.neck_01.matrixWorld);U.h.value.setFromMatrixPosition(m.head.matrixWorld);/* il cappuccio segue il capo vero (come e' girato e inclinato), non il collo o il bacino */if(!v.b){let sk=null;av.root.traverse(o=>{if(!sk&&o.isSkinnedMesh&&o.skeleton&&o.skeleton.bones.indexOf(m.head)>=0)sk=o.skeleton;});v.b=sk?sk.boneInverses[sk.bones.indexOf(m.head)].clone():new THREE.Matrix4();v.m=new THREE.Matrix4();}
+  v.m.multiplyMatrices(m.head.matrixWorld,v.b);U.u.value.set(0,1,0).transformDirection(v.m);U.f.value.set(0,0,1).transformDirection(v.m);U.l.value.crossVectors(U.u.value,U.f.value).normalize();
   U.h.value.addScaledVector(U.u.value,0.085).addScaledVector(U.f.value,0.02);const pv=_V4063().a.setFromMatrixPosition(m.pelvis.matrixWorld).y-0.17;S.R.pw.constant=k>0.02?v.a.y-0.02:pv-0.3;S.R.ov.forEach(([m2,o])=>{m2.visible=o.visible&&k>0.02;});}
-function _passo4064(av,t,ry,w,ci,H){if(ci)return 0;const T=CAPPUCCIO4064,c=_arco4063(t,T.corri[0]-0.05,T.corri[0]+0.25)*(1-_arco4063(t,T.corri[1]+0.1,T.corri[1]+0.55));if(!_ballo4063(av,t,ry,w*(1-c),0,T))return 0;
-  if(c>0){const B=av._on4063,yw=av.root.rotation.y;if(B){const m=B.m,X=B.e63.fx64||(B.e63.fx64=new THREE.Vector3()),r=-0.26*c*w*Math.sin((t-1.7)*3.4);X.set(Math.sin(yw),0,Math.cos(yw));/* l'aeroplano: il busto si inclina con le ali */_asse4063(m.spine_01,X,r*0.35);_asse4063(m.spine_02,X,r*0.4);_asse4063(m.spine_03,X,r*0.25);_asse4063(m.neck_01,X,-r*0.5);_bracci4063(av,m,B.e63,T,t,0,_V4063().C.copy(X),0,0);}}H.libero=c>0.02;return 1;}
-SPETT4063.cappuccio={fine:CAPPUCCIO4064.fine,posti:[[-1.2,-1.5],[1.2,-1.5]],gesto:'applauso577',camera:1,corri:CAPPUCCIO4064.corri,on:_g4064,passo:_passo4064,dopo:_stoffa4064};
+/* la corsa ad aeroplano e' di una persona vera (CMU 143_36, assets/mocap-cmu/aereo.glb): non si ferma mai, tira su la maglia gia' in corsa. A mano solo le braccia mentre tengono la stoffa */
+function _passo4064(av,t,ry,w,ci,H){if(ci||!_M4064||!H.o66)return 0;const T=CAPPUCCIO4064,s=_arco4063,G=H.G64||(H.G64={M:H.dir>0?_M4064:_specchio4066(_M4064),terra:t=>s(t,4.5,4.9),
+    busto:(m,N,fac,t)=>{t=_t4064(t);const a=0.30*s(t,0.45,0.75)*(1-s(t,1.0,1.45))+0.26*s(t,5.45,5.75)*(1-s(t,6.0,6.4));if(a>0){N.A.set(Math.cos(fac),0,-Math.sin(fac));for(const n of ['spine_01','spine_02','spine_03'])_asse4063(m[n],N.A,a*0.33);_asse4063(m.neck_01,N.A,a*0.5);}},
+    dopo:(av,m,S,N,t)=>{t=_t4064(t);const a=Math.max(s(t,0.05,0.35)*(1-s(t,1.40,1.95)),0.72*s(t,1.75,2.15)*(1-s(t,5.2,5.3)),s(t,4.75,5.2)*(1-s(t,6.15,6.7)));if(!(a>0))return;const K=G.K||(G.K=['clavicle_l','upperarm_l','lowerarm_l','hand_l','clavicle_r','upperarm_r','lowerarm_r','hand_r'].map(n=>[m[n],new THREE.Quaternion()]));for(const [b,q] of K)q.copy(b.quaternion);_bracci4063(av,m,S,T,t,0,N.f,0,0);if(a<1)for(const [b,q] of K){const V=_V4063();V.q.copy(b.quaternion);b.quaternion.copy(q).slerp(V.q,a);}}});
+  H.libero=1;return _treno4066(av,t,H.vt,w,0,H,G);}
+SPETT4063.cappuccio={fine:CAPPUCCIO4064.fine,posti:[[-1.2,-1.5],[1.2,-1.5]],gesto:'applauso577',camera:1,rip:1,r:7.2,on:()=>_g4064()&&!!_M4064,passo:_passo4064,dopo:_stoffa4064};
 /* [giro 4066 · PO-4293, Antonio 31/12 19:34 «oppure il trenino», 22:15 «vanno migliorati gesti e naturalezza. Il trenino deve partire più veloce»] IL TRENINO, DA UNA PERSONA VERA. Il movimento e'
    una ripresa (archivio Carnegie Mellon, soggetto 133, scena 01: cammina, si mette carponi, avanza, si rialza) preparata da tools/mocap-4063: per ogni osso la rotazione nel mondo rispetto alla posa a T,
    per il bacino la strada in lunghezze di coscia. Qui si porta sul corpo del gioco. Ogni compagno fa lo stesso movimento mezzo passo dopo chi ha davanti: cosi' le sue mani vanno avanti insieme alle
    caviglie che tengono. L'eroe non si ferma ad aspettare: arriva di corsa, rallenta e scende gia' in marcia, coi compagni alle spalle. Rosso __CPM_NO_G4066. */
-let _M4066=null,_c4066=0;
-function _prendi4066(){if(_c4066||typeof loadGLB!=='function')return;_c4066=1;loadGLB('./assets/mocap-cmu/treno.glb').then(g=>{const c=g&&g.animations&&g.animations[0];if(!c)return;const M={q:{},p:null,n:0,f:24};for(const t of c.tracks){const m=/([A-Za-z0-9_]+)\.(quaternion|position)$/.exec(t.name);if(!m)continue;if(m[2]==='quaternion')M.q[m[1]]=t.values;else M.p=t.values;M.n=t.times.length;M.f=(t.times.length-1)/t.times[t.times.length-1];}if(M.p&&M.n>20)_M4066=M;}).catch(()=>{});}
+let _M4066=null,_M4064=null,_c4066=0;
+function _prendi4066(){if(_c4066||typeof loadGLB!=='function')return;_c4066=1;const via=(nome,ok)=>loadGLB('./assets/mocap-cmu/'+nome+'.glb').then(g=>{const c=g&&g.animations&&g.animations[0];if(!c)return;const M={q:{},p:null,n:0,f:24};for(const t of c.tracks){const m=/([A-Za-z0-9_]+)\.(quaternion|position)$/.exec(t.name);if(!m)continue;if(m[2]==='quaternion')M.q[m[1]]=t.values;else M.p=t.values;M.n=t.times.length;M.f=(t.times.length-1)/t.times[t.times.length-1];}if(M.p&&M.n>20)ok(M);}).catch(()=>{});via('treno',M=>{_M4066=M;});via('aereo',M=>{_M4064=M;});}
+/* la stessa ripresa allo specchio: la destra diventa la sinistra */
+function _specchio4066(M){if(M.sp)return M.sp;const o={q:{},n:M.n,f:M.f,p:Float32Array.from(M.p,(v,i)=>i%3?v:-v)};for(const k in M.q){const a=M.q[k],k2=/_l$/.test(k)?k.slice(0,-1)+'r':/_r$/.test(k)?k.slice(0,-1)+'l':k;o.q[k2]=Float32Array.from(a,(v,i)=>i%4===1||i%4===2?-v:v);}return M.sp=o;}
 const _g4066=()=>!!_M4066&&!(typeof window!=='undefined'&&window.__CPM_NO_G4066);
 const TRENO4066={fine:7.7,giu:1.08,su:5.53,alzato:6.25,ciclo:0.7816,v:1.4533,posto:2.2,ossa:['pelvis','spine_01','spine_02','spine_03','neck_01','head','clavicle_l','upperarm_l','lowerarm_l','hand_l','clavicle_r','upperarm_r','lowerarm_r','hand_r','thigh_l','calf_l','foot_l','ball_l','thigh_r','calf_r','foot_r','ball_r'],
   /* le direzioni della posa a T della ripresa: braccia e gambe del corpo si allineano a queste, il resto sta gia' dritto */
   figli:{upperarm:'lowerarm',lowerarm:'hand',thigh:'calf',calf:'foot'},dir:{upperarm:[0.99,-0.139,0],lowerarm:[0.99,-0.139,0],thigh:[-0.017,-1,0],calf:[-0.017,-1,0]}};
-function _strada4066(t,o){const M=_M4066,x=Math.max(0,Math.min(M.n-1.001,t*M.f)),i=Math.floor(x),f=x-i,p=M.p;for(let k=0;k<3;k++)o[k]=p[i*3+k]*(1-f)+p[i*3+3+k]*f;return o;}
+function _strada4066(t,o,M){const x=Math.max(0,Math.min(M.n-1.001,t*M.f)),i=Math.floor(x),f=x-i,p=M.p;for(let k=0;k<3;k++)o[k]=p[i*3+k]*(1-f)+p[i*3+3+k]*f;return o;}
 /* il corpo a riposo (posa di legatura della pelle), portato in piedi e di fronte: orientamento di ogni osso gia' allineato alla posa a T */
 function _riposo4066(av){const R=av.visualRoot||av.root;if(av._r4066&&av._r4066.R===R)return av._r4066;let sk=null;R.traverse(o=>{if(o.isSkinnedMesh&&o.skeleton&&(!sk||o.skeleton.bones.length>sk.bones.length))sk=o.skeleton;});if(!sk)return null;const T=THREE,P={},Q={},v=new T.Vector3();
   sk.bones.forEach((b,i)=>{const m=sk.boneInverses[i].clone().invert(),p=new T.Vector3(),q=new T.Quaternion();m.decompose(p,q,v);P[b.name]=p;Q[b.name]=q.normalize();});if(!P.head||!P.pelvis||!P.upperarm_l||!P.upperarm_r)return null;
@@ -2139,31 +2146,33 @@ function _riposo4066(av){const R=av.visualRoot||av.root;if(av._r4066&&av._r4066.
   return av._r4066=o;}
 /* dove comincia chi ha posto i: dietro chi lo precede di una distanza fissa quando il treno e' in marcia */
 const _lag4066=i=>i*0.5*TRENO4066.ciclo;
-function _treno4066(av,t0,ry1,w,ci,H){const Z=TRENO4066,M=_M4066;if(!M||!H.o66)return 0;const Q0=_riposo4066(av),P0=_posa4063(av);if(!Q0||!P0||!P0.q)return 0;if(!_t2583)_busto2583(av,{}),_disfa2583(av);const B=_salva4063(av);if(!B)return 0;const m=B.m,V=_V4063(),S=B.e63,R=av.root,s=_arco4063,T=THREE,me=av.proc;
+/* G: un'altra ripresa per il solo eroe ({M, dopo}): stesso corpo, niente mani a terra */
+function _treno4066(av,t0,ry1,w,ci,H,G){const Z=TRENO4066,M=G?G.M:_M4066;if(!M||!H.o66)return 0;const Q0=_riposo4066(av),P0=_posa4063(av);if(!Q0||!P0||!P0.q)return 0;if(!_t2583)_busto2583(av,{}),_disfa2583(av);const B=_salva4063(av);if(!B)return 0;const m=B.m,V=_V4063(),S=B.e63,R=av.root,s=_arco4063,T=THREE,me=av.proc;
   const N=S.t66||(S.t66={y:new T.Quaternion(),q:new T.Quaternion(),q2:new T.Quaternion(),p:new T.Vector3(),k:new T.Vector3(),e:new T.Vector3(),l:new T.Vector3(),G:new T.Vector3(),E:new T.Vector3(),N:new T.Vector3(),A:new T.Vector3(),f:new T.Vector3(),x:new T.Vector3(),u:new T.Vector3(0,1,0),d:[0,0,0],L:0});
   if(!N.L){V.a.setFromMatrixPosition(m.thigh_l.matrixWorld);V.b.setFromMatrixPosition(m.calf_l.matrixWorld);N.L=V.a.distanceTo(V.b);}const L=N.L;
-  const tp=ci?t0-(me._lag66||0):t0;if(tp<0)return 0;const h0=ci?me._h66:H.h66;let dh=ry1-h0;dh=Math.atan2(Math.sin(dh),Math.cos(dh));const ry=h0+dh*s(tp,0,0.75);
-  const d=_strada4066(tp,N.d),fx=Math.sin(ry1),fz=Math.cos(ry1),o=ci?me._o66:H.o66;const px=o[0]+(fx*d[2]+fz*d[0])*L,pz=o[1]+(fz*d[2]-fx*d[0])*L;
+  const tp=ci?t0-(me._lag66||0):t0;if(tp<0)return 0;const h0=ci?me._h66:H.h66;let dh=ry1-h0;dh=Math.atan2(Math.sin(dh),Math.cos(dh));const ry=h0+dh*s(tp,0,0.75);let fac=ry;
+  const d=_strada4066(tp,N.d,M),fx=Math.sin(ry1),fz=Math.cos(ry1),o=ci?me._o66:H.o66;const px=o[0]+(fx*d[2]+fz*d[0])*L,pz=o[1]+(fz*d[2]-fx*d[0])*L;
   R.position.x=px;R.position.z=pz;me.position.x=px;me.position.z=pz;me._vx=0;me._vz=0;if(!ci){H.x=px;H.z=pz;}
-  R.rotation.y=ry;R.updateMatrixWorld(true);const y0=R.position.y;N.y.setFromAxisAngle(N.u,ry);
-  const x=Math.max(0,Math.min(M.n-1.001,tp*M.f)),i=Math.floor(x),f=x-i;
+  const x=Math.max(0,Math.min(M.n-1.001,tp*M.f)),i=Math.floor(x),f=x-i;if(G){/* dove guarda il bacino in questo momento */const q=M.q.pelvis,k=i*4;fac=ry+Math.atan2(2*(q[k]*q[k+2]+q[k+3]*q[k+1]),1-2*(q[k]*q[k]+q[k+1]*q[k+1]));me.rotation.y=fac;}av._yw66=fac;
+  R.rotation.y=fac;R.updateMatrixWorld(true);const y0=R.position.y;N.y.setFromAxisAngle(N.u,ry);
   N.p.set(px,y0+d[1]*L,pz);m.pelvis.parent.worldToLocal(N.p);m.pelvis.position.copy(N.p);
   for(const n of Z.ossa){const b=m[n],q=Q0.q[n],v=M.q[n];if(!b||!q||!v)continue;T.Quaternion.slerpFlat(N.a||(N.a=[0,0,0,1]),0,v,i*4,v,i*4+4,f);N.q.fromArray(N.a).normalize().premultiply(N.y).multiply(q);b.parent.updateWorldMatrix(true,false);b.parent.matrixWorld.decompose(V.t,V.p,V.x);b.quaternion.copy(V.p.normalize().invert().multiply(N.q));b.updateMatrixWorld(false);}
   /* chi e' preso per le caviglie tiene gli stinchi piu' vicini al prato della persona ripresa, che avanzava da sola a piedi alti */
-  const c=s(tp,Z.giu-0.35,Z.giu+0.1)*(1-s(tp,Z.su-0.1,Z.su+0.25));if(c>0){N.A.set(fz,0,-fx);for(const l of ['l','r']){_asse4063(m['calf_'+l],N.A,-0.27*c);_asse4063(m['foot_'+l],N.A,0.62*c);}}
+  const c=G?0:s(tp,Z.giu-0.35,Z.giu+0.1)*(1-s(tp,Z.su-0.1,Z.su+0.25));if(G&&G.busto)G.busto(m,N,fac,tp);if(c>0){N.A.set(fz,0,-fx);for(const l of ['l','r']){_asse4063(m['calf_'+l],N.A,-0.27*c);_asse4063(m['foot_'+l],N.A,0.62*c);}}
   /* a terra: il punto piu' basso fra ginocchia, colli dei piedi e punte tocca il prato */
   m.pelvis.updateMatrixWorld(true);let lo=9;const giu=(n,r)=>{if(m[n]){V.a.setFromMatrixPosition(m[n].matrixWorld);lo=Math.min(lo,V.a.y-r-y0);}};for(const l of ['l','r']){giu('calf_'+l,0.075);giu('foot_'+l,0.075);giu('ball_'+l,0.030);}
-  V.P.setFromMatrixPosition(m.pelvis.matrixWorld);V.P.y-=lo;m.pelvis.parent.worldToLocal(V.P);m.pelvis.position.copy(V.P);m.pelvis.updateMatrixWorld(true);
+  V.P.setFromMatrixPosition(m.pelvis.matrixWorld);if(G){/* la quota piu' bassa degli ultimi passi e' il prato */const d=Math.max(0,Math.min(0.1,tp-(G.tq==null?tp:G.tq)));G.tq=tp;G.qe=G.qe==null?lo:lo<G.qe?lo:Math.min(lo,G.qe+d*0.10);}V.P.y-=G?Math.min(lo,G.qe+(lo-G.qe)*(G.terra?G.terra(tp):0)):lo;/* di corsa il volo resta, i piedi non entrano nel prato */m.pelvis.parent.worldToLocal(V.P);m.pelvis.position.copy(V.P);m.pelvis.updateMatrixWorld(true);
   /* le mani: chi e' in testa sul prato, gli altri sulle caviglie di chi hanno davanti */
   const C=H.cav||(H.cav={}),da=ci&&C[ci-1];
   /* dalla ripresa vengono spalla, gomito e polso; il braccio lo chiude la regola dei limiti umani (_mano4063): la mano segue l'avambraccio */
-  N.f.set(fx,0,fz);N.x.set(-fz,0,fx);
+  N.f.set(Math.sin(fac),0,Math.cos(fac));N.x.set(-N.f.z,0,N.f.x);
   for(const l of ['l','r']){const gg=l==='r'?1:-1,U=m['upperarm_'+l],F=m['lowerarm_'+l],K=m['hand_'+l];V.s.setFromMatrixPosition(U.matrixWorld);V.k.setFromMatrixPosition(F.matrixWorld);N.G.setFromMatrixPosition(K.matrixWorld);
     N.k.copy(N.G).sub(V.s).normalize();N.E.copy(V.k).sub(V.s);N.E.addScaledVector(N.k,-N.E.dot(N.k));N.E.multiplyScalar(9).addScaledVector(N.x,gg*0.25).addScaledVector(N.f,-0.45);/* braccio quasi disteso: il gomito guarda indietro e in fuori */
     N.l.copy(N.G).sub(V.k).normalize();N.G.addScaledVector(N.l,_H3940);N.e.copy(N.E).normalize();N.N.crossVectors(N.l,N.e).multiplyScalar(gg);/* palmo a riposo, verso il corpo */let cu=0.55+0.7*c,k=0;
     if(c>0){N.A.copy(N.x).multiplyScalar(-gg*0.6).addScaledVector(N.f,-1).normalize();N.N.lerp(N.A,c);const alt=N.G.y-y0-0.045;N.G.y=y0+0.045+(alt*(1-c)+c*Math.max(0,alt-0.03));}
     if(da)k=c*s(tp,Z.giu-0.1,Z.giu+0.35)*da.c;if(k>0){N.A.copy(da[l]).addScaledVector(N.x,gg*0.012).addScaledVector(N.f,0.02);N.A.y+=0.075;N.G.lerp(N.A,k);N.A.copy(N.x).multiplyScalar(-gg).addScaledVector(N.u,-0.35).normalize();N.N.lerp(N.A,k);N.A.copy(N.x).multiplyScalar(gg*0.5).addScaledVector(N.f,-0.6).addScaledVector(N.u,-0.6);N.E.normalize().lerp(N.A.normalize(),k*0.6);cu+=(0.9-cu)*k;/* la caviglia si prende di fianco, gomito in basso e in fuori */}
     for(const b of [U,F,K])if(P0.q[b.name])b.quaternion.fromArray(P0.q[b.name]).normalize();U.updateMatrixWorld(true);/* il gomito parte dritto sulla sua cerniera */_mano4063(av,l,N.G,N.E,N.N.normalize(),cu);}
+  if(G&&G.dopo)G.dopo(av,m,S,N,tp);
   {const q=C[ci]||(C[ci]={l:new T.Vector3(),r:new T.Vector3(),c:0});for(const l of ['l','r'])q[l].setFromMatrixPosition(m['foot_'+l].matrixWorld);q.c=c*w;}
   if(w<1){S.K.forEach((k,j)=>{V.q.copy(k.quaternion);k.quaternion.copy(S.q[j]).slerp(V.q,w);});V.a.copy(m.pelvis.position);m.pelvis.position.copy(S.p).lerp(V.a,w);}
   R.updateMatrixWorld(true);return 1;}
@@ -21524,8 +21533,8 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
               {const H=_sh63();if(H){if(H.x==null){H.x=_ctx371;H.z=_ctz371;if(!_pan420&&Math.abs(H.z)<10)H.z=(hero.position.z>=0?1:-1)*10;H.ry=_pan420?0:-Math.PI/2;}
                 if(H.t<0&&!H.via){H.at+=aDt;const d=Math.hypot(H.x-hero.position.x,H.z-hero.position.z),v=Math.hypot(hero._vx||0,hero._vz||0);if((d<1.1&&(sr.current._cv152||0)<3.2)||H.at>3.2){H.t=0;H.x=hero.position.x;H.z=hero.position.z;}}
                 _ctx371=H.x;_ctz371=H.z;
-                {const D=SPETT4063[H.n];if(D.treno){/* [giro 4066] il treno prosegue nel verso della corsa, un po' verso chi guarda */const lx=-Math.cos(H.ry),lz=Math.sin(H.ry);if(H.dir==null){const e=lx*(H.x-hero.position.x)+lz*(H.z-hero.position.z);H.dir=e>=0?1:-1;const ux=lx*H.dir*0.82+Math.sin(H.ry)*0.57,uz=lz*H.dir*0.82+Math.cos(H.ry)*0.57;H.vt=Math.atan2(ux,uz);H.va=H.ry;}
-                  if(H.t>=0&&!H.o66){H.o66=[hero.position.x,hero.position.z];H.h66=hero.rotation.y;}{const k=H.t<0?0:_arco4063(H.t,0.2,1.6);H.mz=-H.dir*0.6*k;}_ctx371=H.x;_ctz371=H.z;}
+                {const D=SPETT4063[H.n];if(D.treno||D.rip){/* [giro 4066] il treno prosegue nel verso della corsa, un po' verso chi guarda */const lx=-Math.cos(H.ry),lz=Math.sin(H.ry);if(H.dir==null){const e=lx*(H.x-hero.position.x)+lz*(H.z-hero.position.z);H.dir=e>=0?1:-1;if(D.rip&&Math.abs(H.z+lz*H.dir*10)>27)H.dir*=-1;/* 12 metri di corsa: serve campo davanti */const ux=lx*H.dir*0.82+Math.sin(H.ry)*0.57,uz=lz*H.dir*0.82+Math.cos(H.ry)*0.57;H.vt=Math.atan2(ux,uz);H.va=H.ry;}
+                  if(H.t>=0&&!H.o66){H.o66=[hero.position.x,hero.position.z];H.h66=hero.rotation.y;}{const k=H.t<0?0:_arco4063(H.t,0.2,1.6);H.mz=D.rip?0:-H.dir*0.6*k;}_ctx371=H.x;_ctz371=H.z;}
                   if(D.corri&&H.t>=D.corri[0]){/* [giro 4064] corre lungo la curva, di lato alla camera, verso il centro del campo */const lx=-Math.cos(H.ry),lz=Math.sin(H.ry);if(H.dir==null)H.dir=(lx*hero.position.x+lz*hero.position.z)>0?-1:1;const _q=H.t<D.corri[1]-1.1?0.55:-0.15,sx=lx*_q+Math.sin(H.ry)*0.83*H.dir,sz=lz*_q+Math.cos(H.ry)*0.83*H.dir;/* in diagonale verso chi guarda: il cappuccio e le braccia larghe si vedono di fronte */
                   if(H.t<D.corri[1]){H.x=hero.position.x;H.z=hero.position.z;_ctx371=H.x+sx*H.dir*6;_ctz371=H.z+sz*H.dir*6;H.gx=H.x+sx*H.dir*0.9;H.gz=H.z+sz*H.dir*0.9;}else{H.x=_ctx371=H.gx;H.z=_ctz371=H.gz;}}}}}/* [giro 4063] lo spettacolo ha un posto fisso: ci arriva di corsa, si gira verso il campo e comincia */
               _w2749(hero,-1);if(!(typeof window!=='undefined'&&window.__CPM_NO_G2749)){const H=_sh63();hero._cap2748={f:sr.current._n798,v:H&&H.t>=0?(SPETT4063[H.n].corri?4.8:6.4):9.2};}/* [giro 2749] la corsa della festa e' una corsa umana: 9,2 u/s (33 km/h), prima fino a 13 (47 km/h) */
