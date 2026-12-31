@@ -1671,6 +1671,7 @@
     "giovane-anno": "node giovane-anno-leggibile.mjs",
     "presentazione-200": "node presentazione-200.mjs",
     "presentazione-225": "node presentazione-225.mjs",
+    "braccio-serata-4005": "node braccio-serata-4005.mjs && CPM_ROSSO=1 node braccio-serata-4005.mjs",
     "serata-261": "node serata-261.mjs",
     "collo-1197": "node collo-1197.mjs",
     "prova-sito": "node prova-sito.mjs",
