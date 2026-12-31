@@ -357,7 +357,7 @@ function scaldaContinua3473(slots){try{if(_fatto3473||window.__CPM_NO_G3473)retu
   const t=setTimeout(()=>idle(()=>{_fatto3473=true;const a=performance.now();try{AudioMgr.prepara3473();}catch(_e){}W.audio=performance.now()-a;
     storage.load(v.slot).then(d=>{if(d&&d.player&&typeof migratePlayer==='function'&&!(typeof troppoNuovo399==='function'&&troppoNuovo399(d)))idle(()=>{const b=performance.now();let p=d.player;try{p=(migratePlayer(d.player)||{}).player||p;}catch(_e){}W.migra=performance.now()-b;idle(()=>scaldaModello3627(p));});}).catch(()=>{});}),500);
   return()=>{vivo=false;clearTimeout(t);document.removeEventListener('pointerdown',via,true);};}catch(_e){}}
-function HomeScreen({onNew,onLoad,onDelete,onImport,slots}){
+function HomeScreen({onNew,onLoad,onDelete,onImport,slots,provini4069=null}){
   useEffect(()=>scaldaContinua3473(slots),[slots]);
   useEffect(()=>{_via3667=false;return lascia3667;},[]);/* [giro 3667] */
   const _dk=window.innerWidth>=640;
@@ -401,7 +401,7 @@ function HomeScreen({onNew,onLoad,onDelete,onImport,slots}){
   const hasAny=slots.some(Boolean);
   React.useEffect(()=>{if(!hasAny)preparaVolti3003();},[hasAny]);/* [giro 3003] chi comincia ora vedra' subito i volti: arrivano mentre legge il titolo */
   const _basso3003=!hasAny&&_g3000(3003)&&(window.innerHeight||900)<700;/* [giro 3003] a 360x640 i tre passi finivano sotto la barra: la testata lascia loro il posto */
-  if(!hasAny&&_g3000(3019))return(<><Titolo3019 onVai={()=>onNew(0)} onCrediti={()=>setCrediti238(true)}/>{crediti238&&<Crediti238 onClose={()=>setCrediti238(false)}/>}</>);/* [giro 3019 · PO-3246] il titolo di chi non ha ancora una carriera */
+  if(!hasAny&&_g3000(3019))return(<><Titolo3019 provini={provini4069} onVai={()=>onNew(0)} onCrediti={()=>setCrediti238(true)}/>{crediti238&&<Crediti238 onClose={()=>setCrediti238(false)}/>}</>);/* [giro 3019 · PO-3246] il titolo di chi non ha ancora una carriera */
   const allFull=slots.every(Boolean);// card di sovrascrittura solo quando non c'è alcuno slot vuoto
   return(
     <div ref={rad1535} data-stretto1535={_s1535?"1":undefined} className={piena114()/* [giro 114 G184-04] menu iniziale a schermata piena */+" cpm-home284"/* [giro 284 PO-542] colonna della Home da PC: regole in src/19, solo da 900 px */} style={{width:"100%"}}>
@@ -441,6 +441,7 @@ function HomeScreen({onNew,onLoad,onDelete,onImport,slots}){
         </div>
       </div>
       <PwaInstallBanner/>
+      {provini4069&&<div style={{marginBottom:SP.sm}}><Btn data-cpm="provini4069" onClick={provini4069.fn} v="primary" fw style={{padding:"14px 18px",fontSize:FS.bodyLg}}>{provini4069.offerte?"Torna alle offerte dei club":"Riprendi i provini"}</Btn></div>}{/* [giro 4069] chi esce dai provini col tasto Indietro li ritrova qui: prima si riprendevano solo riaprendo l'app */}
       {/* Save slots */}
       <div className="cpm-slots" style={{marginBottom:_sb(10)}}>
         {/* [7.999.49 parte A] a carriera zero un solo bottone (usa il primo salvataggio libero); le righe vuote solo se almeno uno è occupato */}
@@ -6594,7 +6595,7 @@ function PrimaVisita3004({k,player}){const ch="cpm-prima3004-"+k,[su,setSu]=useS
    memoria dopo il primo avvio), il marchio grande, un solo tasto principale, i tre passi su una riga. Stesse voci di prima: Nuova carriera,
    Come si inizia, Crediti, Leggende, installazione, barra in basso. Non scorre a 384x758 ne' a 360x640. Finche' la foto non arriva si vede il
    cielo di notte: il tasto c'e' subito. Rosso window.__CPM_NO_G3019 = titolo di prima. */
-function Titolo3019({onVai,onCrediti}){
+function Titolo3019({onVai,onCrediti,provini=null}){
   const VOLTO=0.425/* dove finisce il volto nella foto */,[ok,setOk]=useState(false),[mis,setMis]=useState(null);
   const rad=React.useRef(null),testi=React.useRef(null),src=typeof _fo2995==='function'?_fo2995(3):"";
   /* la foto (648x1296) si alza quanto serve perche' il volto resti sopra il marchio: dipende da quanto spazio prendono i testi (telefono piccolo,
@@ -6626,11 +6627,12 @@ function Titolo3019({onVai,onCrediti}){
     <VersioneTestata269 col="rgba(255,255,255,0.85)" style={{position:"absolute",top:"calc(12px + env(safe-area-inset-top, 0px))",right:pc?64:12,zIndex:1}}/>
     <div ref={testi} style={{position:"absolute",display:"flex",flexDirection:"column",gap:basso?10:16,...(pc?{left:"calc(50% - 330px)",width:400,top:"50%",transform:"translateY(-50%)",gap:22}:{left:20,right:20,bottom:"calc("+(basso?74:80)+"px + env(safe-area-inset-bottom, 0px))"})}}>
       <div style={{animation:"t3019s .5s ease-out both"}}>{marchio}</div>
-      {_g401()&&<ol data-cpm="home401-come" aria-label="Come si inizia" style={{listStyle:"none",margin:0,padding:0,display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:8}}>
+      {!provini&&_g401()&&<ol data-cpm="home401-come" aria-label="Come si inizia" style={{listStyle:"none",margin:0,padding:0,display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:8}}>
         {["Crea il tuo calciatore","Gioca tre provini","Scegli il club"].map((t,i)=><li key={i} style={{display:"flex",flexDirection:"column",alignItems:"center",textAlign:"center",gap:4,minWidth:0}}>
           <span aria-hidden="true" style={{fontFamily:"'Barlow Condensed','Barlow',sans-serif",fontSize:FS.title,fontWeight:800,lineHeight:1,color:TINTE.oro}}>{i+1}</span>
           <span style={{fontSize:FS.small,lineHeight:1.25,color:TINTE.testo,fontWeight:FW.semibold,textWrap:"balance"}}>{t}</span></li>)}</ol>}
-      <button data-cpm="home-cta" data-main1535="1" onClick={onVai} className="cpm-press cpm-focus" style={{width:"100%",minHeight:basso?54:60,padding:"12px 18px",border:"none",borderRadius:RAD.md,background:TINTE.testo,color:TINTE.bg,fontFamily:"'Barlow Condensed','Barlow',sans-serif",fontSize:FS.h,fontWeight:800,lineHeight:1.1,cursor:"pointer",boxShadow:"0 12px 34px -12px rgba(232,180,74,0.65)"}}>Nuova carriera</button>
+      {provini&&<button data-cpm="provini4069" onClick={provini.fn} className="cpm-press cpm-focus" style={{width:"100%",minHeight:basso?54:60,padding:"12px 18px",border:"none",borderRadius:RAD.md,background:TINTE.testo,color:TINTE.bg,fontFamily:"'Barlow Condensed','Barlow',sans-serif",fontSize:FS.h,fontWeight:800,lineHeight:1.1,cursor:"pointer"}}>{provini.offerte?"Torna alle offerte dei club":"Riprendi i provini"}</button>}{/* [giro 4069] chi e' uscito dai provini li ritrova qui: al posto dei tre passi, e «Nuova carriera» diventa il secondo tasto */}
+      <button data-cpm="home-cta" data-main1535="1" onClick={onVai} className="cpm-press cpm-focus" style={{width:"100%",minHeight:basso?54:60,padding:"12px 18px",border:"none",borderRadius:RAD.md,background:TINTE.testo,color:TINTE.bg,fontFamily:"'Barlow Condensed','Barlow',sans-serif",fontSize:FS.h,fontWeight:800,lineHeight:1.1,cursor:"pointer",boxShadow:"0 12px 34px -12px rgba(232,180,74,0.65)",...(provini?{minHeight:48,background:"rgba(255,255,255,0.1)",color:TINTE.testo,fontSize:FS.bodyLg,boxShadow:"none"}:{})}}>Nuova carriera</button>
       <PwaInstallBanner/><BottoneLeggende382/>
       {crediti238On()&&<button data-cpm="crediti254-pulsante" onClick={onCrediti} className="cpm-press cpm-focus" style={{alignSelf:"center",minHeight:44,margin:"-8px 0",padding:"0 20px",border:"none",background:"transparent",color:TINTE.testo,fontFamily:"inherit",fontSize:FS.small,fontWeight:FW.semibold,cursor:"pointer"}}>Crediti</button>}
     </div></div>);}

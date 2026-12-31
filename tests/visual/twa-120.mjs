@@ -64,6 +64,8 @@ async function braccio(nome, query, rossi) {
       R.fin1570 = await page.evaluate(() => [...document.querySelectorAll('[role=dialog]')].filter(d => d.getBoundingClientRect().width > 0).map(d => (d.innerText || '').slice(0, 50).replace(/\n/g, ' ') + ' [' + d.querySelectorAll('button').length + ']')).catch(() => null);
       console.log('   indietro dalla Home', k + 1, R.uscita, JSON.stringify(R.fin1570));
       /* una finestra con una scelta resta aperta (giro 1570): la sonda risponde col primo tasto e riprova */
+      /* [giro 4069] su una scelta obbligata Indietro apre la domanda «Vuoi uscire?»: si tocca «Resta» e si risponde alla scelta */
+      if (await page.evaluate(() => { const x = document.querySelector('[data-cpm="esci4069-no"]'); x && x.click(); return !!x; }).catch(() => false)) { await sleep(700); R.uscita = 'stay'; }
       if (R.uscita === 'stay' && R.fin1570 && R.fin1570.length) { await page.evaluate(() => { const d = [...document.querySelectorAll('[role=dialog]')].filter(d => d.getBoundingClientRect().width > 0).pop(); const x = d && d.querySelector('button'); x && x.click(); }).catch(() => null); await sleep(1200); continue; }
       if (R.uscita !== 'handled') break; }
   }
