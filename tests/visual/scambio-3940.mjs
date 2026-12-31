@@ -6,12 +6,13 @@
    C i due sono sfasati (la maglia dell'eroe passa la testa 0,25-0,8 s prima); D piedi: il sinistro non si muove, il destro fa un solo passo nel saluto finale;
    E la maglia sale e scende a poco a poco (8 quote per verso e per corpo) e alla fine ognuno indossa quella dell'altro, e i due corpi si disegnano in ogni fotogramma; F nel passaggio le due maglie vere si
    vedono insieme, aperte; H la maglia in mano resta grande; G la stretta: destre a contatto, sinistra sul braccio dell'altro lontana dal viso, nessun braccio dentro il busto dell'altro.
-   ROSSO (__CPM_NO_G3940: la scena di prima) deve cadere in A e C. CPM_SOLO=verde|rosso. */
+   ROSSO (__CPM_NO_G3940: la scena di prima) deve cadere in A e C; ROSSO3984 (__CPM_NO_G3984) deve cadere in P. CPM_SOLO=verde|rosso|rosso3984.
+   P (giro 3984) nessun braccio passa la maglia in mano. */
 import { startServer, launchBrowser } from './lib/harness.mjs';
 import { misuraScambio } from './misura-1025.mjs';
 if (!process.env.CPM_CHROME) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 /* misurato: verde polso 29, torsione 47, lato 12, mano 2,2 u/s, gomito 1,9 u/s; prima polso 117, torsione 179, gomito 5,0 u/s */
-const POLSO = 40, TORS = 65, LATO = 18, SALTO = 3.2, GOMITO = 3, SOLO = process.env.CPM_SOLO || '';
+const PUGNO_S = 0.2, PUGNO_Q = 0.06, POLSO = 40, TORS = 65, LATO = 18, SALTO = 3.2, GOMITO = 3, SOLO = process.env.CPM_SOLO || '';
 const BF = [0, 0, -0.3029, 0.953], BH = [-0.713, 0.0712, 0.1073, 0.6892], G = 180 / Math.PI;
 const inv = q => [-q[0], -q[1], -q[2], q[3]], mul = (a, b) => [a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1], a[3] * b[1] - a[0] * b[2] + a[1] * b[3] + a[2] * b[0], a[3] * b[2] + a[0] * b[1] - a[1] * b[0] + a[2] * b[3], a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2]];
 const asseX = q => { const [x, y, z, w] = q; return [1 - 2 * (y * y + z * z), 2 * (x * y + w * z), 2 * (x * z - w * y)]; };
@@ -48,18 +49,27 @@ function misura(R, nuova) {
   const gr = [0, 1].map(i => V.map(r => (r[5].v39.g || [])[i]).filter(x => typeof x === 'number')); N.grandezza = gr.map(g => g.length ? `${Math.min(...g).toFixed(2)}..${Math.max(...g).toFixed(2)} (${g.length})` : 'mai').join(' ');
   if (gr.some(g => g.length < 100 || Math.min(...g) < 0.45 || Math.max(...g) > 1.25)) no('H', `maglia rimpicciolita o tirata (${N.grandezza})`);
   const T = L.filter(r => r[0] >= 9.4 && r[0] <= 10), S1 = L.filter(r => r[0] >= 1 && r[0] <= 1.6), palmi = Q => Q.length ? Math.max(...Q.map(r => d3(r[3].hr, r[4].hr))) : 9; let viso = 9, busto = 0;
-  for (const r of T) viso = Math.min(viso, d3(r[3].hl, r[4].te), d3(r[4].hl, r[3].te)); for (const [t, a, o] of (R.extra || [])) if (t >= 0.1) for (const X of [a, o]) if (Array.isArray(X)) for (const [, d] of X) busto = Math.max(busto, d);
+  for (const r of T) viso = Math.min(viso, d3(r[3].hl, r[4].te), d3(r[4].hl, r[3].te)); for (const [t, a, o] of ((R.extra && R.extra.a) || [])) if (t >= 0.1) for (const X of [a, o]) if (Array.isArray(X)) for (const [, d] of X) busto = Math.max(busto, d);
   N.stretta = `polsi ${palmi(S1).toFixed(2)} e ${palmi(T).toFixed(2)}, viso ${viso.toFixed(2)}, braccio dentro ${busto.toFixed(3)}`;
-  if (!(palmi(S1) <= 0.24 && palmi(T) <= 0.24)) no('G', `le destre non si stringono (${N.stretta})`); if (!(viso >= 0.18) || !(busto <= 0.05) || !(R.extra || []).length) no('G', `braccio sul viso o dentro il busto (${N.stretta})`);
+  if (!(palmi(S1) <= 0.24 && palmi(T) <= 0.24)) no('G', `le destre non si stringono (${N.stretta})`); if (!(viso >= 0.18) || !(busto <= 0.05) || !((R.extra && R.extra.a) || []).length) no('G', `braccio sul viso o dentro il busto (${N.stretta})`);
+  /* P [giro 3984 · PO-4211, Antonio 30/12 «nello scambio delle maglie il pugno dell'eroe entra attraverso la maglia che ha scambiato»] nessun braccio passa la
+     maglia in mano (oltre 4 cm di braccio al di la' della tela, fuori dalla stoffa stretta nel pugno e dalle maniche infilate) per piu' di PUGNO_S secondi di fila,
+     ne' in piu' del PUGNO_Q dei fotogrammi; prima 0,6 s di fila a 24 cm. Testimone __CPM_PUGNO3984, sonda misura-3984.mjs */
+  const P84 = (R.extra && R.extra.b) || [], pz = [0, 1].map(() => ({ n: 0, su: 0, fila: 0, mx: 0, max: 0, da: null }));
+  for (const r of P84) for (const i of [0, 1]) { const v = r[1 + i]; if (!Array.isArray(v)) continue; const z = pz[i]; z.n++; z.max = Math.max(z.max, v[0]);
+    if (v[0] > 0.04) { z.su++; if (z.da == null || r[0] - z.u > 0.05) z.da = r[0]; z.u = r[0]; z.mx = Math.max(z.mx, z.u - z.da + 1 / 60); } }
+  N.pugno = pz.map((z, i) => `${i ? 'avversario' : 'eroe'} ${z.su}/${z.n} di fila ${z.mx.toFixed(2)} s max ${(z.max * 100).toFixed(1)} cm`).join(' · ');
+  if (pz.some(z => z.n < 200) || pz.some(z => z.mx > PUGNO_S || z.su > PUGNO_Q * z.n)) no('P', `un braccio passa la maglia in mano (${N.pugno})`);
   return { ko, N };
 }
 const srv = await startServer(), port = srv.address().port, b = await launchBrowser(); let esito = 0;
 try {
-  for (const braccio of ['verde', 'rosso']) { if (SOLO && SOLO !== braccio) continue; const nuova = braccio === 'verde';
-    const R = await misuraScambio(b, port, { nuova, flag: ['__CPM_J3940', '__CPM_PEN3325'], fine: nuova ? 10.8 : 9.2, raw: true, tag: braccio + '3940', extra: p => p.evaluate(() => window.__CPM_P3325 || []) });
+  for (const braccio of ['verde', 'rosso', 'rosso3984']) { if (SOLO && SOLO !== braccio) continue; const nuova = braccio !== 'rosso', r84 = braccio === 'rosso3984';
+    const R = await misuraScambio(b, port, { nuova, flag: ['__CPM_J3940', '__CPM_PEN3325', '__CPM_PUGNO3984', ...(r84 ? ['__CPM_NO_G3984'] : [])], fine: nuova ? 10.8 : 9.2, raw: true, tag: braccio + '3940', extra: p => p.evaluate(() => ({ a: window.__CPM_P3325 || [], b: window.__CPM_P3984 || [] })) });
     if (R.err) { console.log(`NO ${braccio}: ${R.err}`); esito = 1; continue; }
     const { ko, N } = misura(R, nuova); console.log(braccio.toUpperCase(), JSON.stringify(N)); ko.forEach(k => console.log('  - ' + k));
-    if (nuova) { if (ko.length) esito = 1; console.log(ko.length ? 'VERDE: NON passa' : 'VERDE: passa'); }
+    if (r84) { const visto = ko.some(k => k.startsWith('P:')) && !ko.some(k => k.startsWith('Z')); if (!visto) esito = 1; console.log(visto ? 'ROSSO 3984 (__CPM_NO_G3984): pugno nella maglia visto' : 'ROSSO 3984 NON VISTO'); }
+    else if (nuova) { if (ko.length) esito = 1; console.log(ko.length ? 'VERDE: NON passa' : 'VERDE: passa'); }
     else { const visto = ['A', 'C'].every(c => ko.some(k => k.startsWith(c + ':'))) && !ko.some(k => k.startsWith('Z')); if (!visto) esito = 1; console.log(visto ? 'ROSSO: difetto visto' : 'ROSSO NON VISTO'); } }
 } finally { await b.close().catch(() => {}); srv.close(); }
 console.log(esito ? 'SCAMBIO-3940 ROSSO' : 'SCAMBIO-3940 VERDE'); process.exit(esito);

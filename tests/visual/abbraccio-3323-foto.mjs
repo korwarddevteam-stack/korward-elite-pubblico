@@ -10,7 +10,8 @@ const OUT = 'out/abbraccio-3323'; fs.mkdirSync(OUT, { recursive: true });
 const TS = (process.env.CPM_T || '6.9,7.4,7.9').split(',').map(Number), TAG = process.env.CPM_TAG || 'verde';
 const FLAG = (process.env.CPM_FLAG || '').split(',').filter(Boolean);
 export const VISTE = { lato: { x: 0, y: 1.45, z: 2.6, lx: 0, ly: 1.2, lz: 0 }, tre4: { x: 1.7, y: 1.5, z: 2.0, lx: 0, ly: 1.2, lz: 0 },
-  altro: { x: -1.7, y: 1.5, z: -2.0, lx: 0, ly: 1.2, lz: 0 }, alto: { x: 0.05, y: 3.6, z: 0.6, lx: 0, ly: 1.1, lz: 0 }, gioco: null };
+  altro: { x: -1.7, y: 1.5, z: -2.0, lx: 0, ly: 1.2, lz: 0 }, alto: { x: 0.05, y: 3.6, z: 0.6, lx: 0, ly: 1.1, lz: 0 }, gioco: null,
+  vic1: { x: 0.95, y: 1.45, z: 1.05, lx: 0, ly: 1.15, lz: 0 }, vic2: { x: -0.95, y: 1.45, z: -1.05, lx: 0, ly: 1.15, lz: 0 }, vic3: { x: 1.2, y: 1.3, z: -0.9, lx: 0, ly: 1.15, lz: 0 }, vic4: { x: -1.2, y: 1.3, z: 0.9, lx: 0, ly: 1.15, lz: 0 } };/* [giro 3984] da vicino sulle mani */
 const VS = (process.env.CPM_VISTE || 'gioco,lato,tre4,altro,alto').split(',');
 export async function apriScambio(b, port, flag = []) {
   const prepara = p => p.addInitScript(fl => { window.__CPM_GLB = true; window.__CPM_REC = true; window.__CPM_SI868 = 1; window.__CPM_FORZA868 = 1; window.__CPM_CER_HOLD = 1;
