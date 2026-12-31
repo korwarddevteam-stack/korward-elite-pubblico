@@ -138,6 +138,20 @@ function _spezza3039(jsxSrc, code) {
     const serve = new Set(), coda = []; ast.forEach((st, i) => { if (!inB(i)) usa(st).forEach(n => { if (!serve.has(n)) { serve.add(n); coda.push(n); } }); });
     while (coda.length) usa(ast[dich.get(coda.pop())]).forEach(m => { if (!serve.has(m)) { serve.add(m); coda.push(m); } });
     const inA = new Set(); ast.forEach((st, i) => { if (!inB(i)) inA.add(i); }); serve.forEach(n => inA.add(dich.get(n)));
+    /* [giro 4011 · PO-4238] LE FUNZIONI CHE IL PRIMO FILE NON CHIAMA MAI VANNO NEL SECONDO. Il primo file era risalito a 0,95 MB (tetto 0,93 di
+       eventi-dopo-3173) perche' fuori da R tutto restava in app1, anche cio' che chiama solo la partita o la carriera (buildStadium, Scena3838,
+       CareerEndScreen...). Si parte da cio' che app1 ESEGUE da solo (ogni istruzione che non e' una dichiarazione di funzione) e si segue la chiusura
+       dei nomi, contando come uso anche `window.nome` e il nome scritto in una stringa. Si spostano solo dichiarazioni di funzione: caricarle dopo
+       non cambia l'ordine di nessun calcolo. Rosso/ritirata: CPM_NO_G4011=1. */
+    let _via4011 = 0; if (!process.env.CPM_NO_G4011) {
+      const fun = new Map(); inA.forEach(i => { if (i >= off && ast[i].type === 'FunctionDeclaration') fun.set(ast[i].id.name, i); });
+      const chi = st => { const o = new Set(); visita(st, q => { const n = q.type === 'Identifier' ? q.name : q.type === 'Literal' && typeof q.value === 'string' ? q.value : q.type === 'MemberExpression' && !q.computed && q.object.name === 'window' ? q.property.name : null;
+        if (n && fun.has(n)) o.add(n); }); return o; };
+      const viste = new Set(), giro = []; const vedi = i => chi(ast[i]).forEach(n => { const j = fun.get(n); if (!viste.has(j)) { viste.add(j); giro.push(j); } });
+      inA.forEach(i => { if (i < off || ast[i].type !== 'FunctionDeclaration') vedi(i); }); while (giro.length) vedi(giro.pop());
+      /* i pezzi di testo fra le istruzioni di app1 (testa, coda2) chiamano queste per nome */ for (const n of ['AttesaScena1175a', '_byte3869', '_g3869']) if (fun.has(n) && !viste.has(fun.get(n))) { viste.add(fun.get(n)); giro.push(fun.get(n)); while (giro.length) vedi(giro.pop()); }
+      fun.forEach(j => { if (!viste.has(j)) { inA.delete(j); _via4011++; } });
+    }
     const tagli = new Set();
     const riscrivi = st => { const rep = []; visita(st, (q, par) => { if (q.type !== 'Identifier' || !dich.has(q.name) || !taglio(q.name)) return;
       if (par && /Function/.test(par.type) && (par.id === q || (par.params || []).includes(q))) return; if (par && par.type === 'VariableDeclarator' && par.id === q) return; rep.push(q); });
@@ -161,7 +175,7 @@ function _spezza3039(jsxSrc, code) {
       + "if(navigator.serviceWorker&&navigator.serviceWorker.controller&&window.caches)caches.match(U).then(function(r){if(r)metti(U);else scarica();},scarica);else scarica();}"
       + "window.__CPM_APP2_3039=U;chiedi();})();\n";
     const bCode = b.join('') + "\n;window.__CPM_PEZZO2=1;try{window.dispatchEvent(new Event('cpm-pezzo2'));}catch(_e){}\n";
-    const info = `spostate in app1 ${serve.size} dichiarazioni di 12/15/16 · componenti attesi ${tagli.size} (${[...tagli].join(', ')})`;
+    const info = `spostate in app1 ${serve.size} dichiarazioni di 12/15/16 · funzioni passate al secondo file ${_via4011} · componenti attesi ${tagli.size} (${[...tagli].join(', ')})`;
     return { a: testa + a.join('') + coda2, b: bCode, info };
   } catch (e) { console.log('[3039] divisione non riuscita (' + e.message + '): un file solo'); return null; }
 }
