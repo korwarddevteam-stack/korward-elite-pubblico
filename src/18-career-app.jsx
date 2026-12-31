@@ -6501,7 +6501,7 @@ const getThisWeekMatchday=()=>{
   const [lastPressReport,setLastPressReport]=useState(null);
   const _ctxClub879=(r)=>{const c=r&&r.context;return !c||c==="career"||c==="cup"||c==="euro_group"||c==="euro_ko";};
   const onMatchEnd=result=>{
-    try{if(_semina745On()){window.__CPM_RESEED(hashStr("745|"+(player.season||1)+"|"+(player.week||1)+"|"+((result&&result.opponent)||"")+"|"+((result&&result.context)||"career")));window.__CPM_SEMINA745N=(window.__CPM_SEMINA745N|0)+1;}}catch(_e745){}/* [giro 745 PO-896] seme del dopo-partita sul banco */
+    try{if(_semina745On()){if(window.__CPM_RESEED745)window.__CPM_RESEED745(hashStr("745|"+(player.season||1)+"|"+(player.week||1)+"|"+((result&&result.opponent)||"")+"|"+((result&&result.context)||"career")));window.__CPM_RESEED(hashStr("745|"+(player.season||1)+"|"+(player.week||1)+"|"+((result&&result.opponent)||"")+"|"+((result&&result.context)||"career")));window.__CPM_SEMINA745N=(window.__CPM_SEMINA745N|0)+1;}}catch(_e745){}/* [giro 745 PO-896] seme del dopo-partita sul banco */
     /* [collaudo PO 9ª ricorrenza «di nuovo la partita gia' giocata» — G34 vs Bilbao, col titolo, su build
        7.443 con TUTTE le reti] IL SIDECAR DEVE SOPRAVVIVERE AL COMMIT, FINO ALLA PERSISTENZA. Qui il
        [7.24.3] lo rimuoveva SUBITO («commit vero») — ma il commit vive in memoria: l'autosave e' debounced
@@ -15057,7 +15057,7 @@ const getThisWeekMatchday=()=>{
               if(role==='rotazione')return{a:"Titolare",r:[{l:"OVR 78 o più",ora:String(o),ok:o>=78},{l:"Fiducia del mister 72 o più",ora:String(t),ok:t>=72},{l:"Voto medio 6,8 o più nelle ultime 5",ora:v,ok:_avg5>=6.8}]};
               if(role==='riserva')return{a:"Rotazione",r:[{l:"OVR 68 o più",ora:String(o),ok:o>=68},{l:"Fiducia del mister 55 o più",ora:String(t),ok:t>=55},{l:"Voto medio 6,2 o più nelle ultime 5",ora:v,ok:_avg5>=6.2}]};
               return null;})();
-            return <div key="gradino2810" style={{marginTop:6}}>
+            return <div key="gradino2810" style={{marginTop:(typeof window!=="undefined"&&window.__CPM_NO_GSPAZIO3012)?6:0}}>{/* [bug 31/12, spazio-296] la colonna del profilo ha gia' gap 7: il margine 6 sommato faceva 13 (15,2 a schermo) sotto «Sfide da grande». Rosso __CPM_NO_GSPAZIO3012. */}
               <div style={{display:"inline-flex",alignItems:"center",gap:5,padding:"4px 10px",borderRadius:RAD.xl,background:roleColors[role]+"22",border:`1px solid ${roleColors[role]}66`}}>
                 <div style={{width:7,height:7,borderRadius:"50%",background:roleColors[role]}}/>
                 <span style={{fontSize:FS.caption,fontWeight:700,color:roleColors[role]}}>{roleLabels[role]}</span>
@@ -16205,7 +16205,7 @@ const getThisWeekMatchday=()=>{
                   const ac=(player.academy24&&!player.academy24.paused&&!(typeof window!=='undefined'&&window.__CPM_NO_ACCADEMIA24))?academyCost24(player).week:0;
                   const inn=wg+sp,out=fee+st+ac,net=inn-out;
                   const r=(l,v,c)=>(<div style={{display:"flex",justifyContent:"space-between",gap:8,fontSize:FS.caption,lineHeight:1.5}}><span style={{color:TH.muted}}>{l}</span><b className="cpm-num" style={{color:c||TH.text,whiteSpace:"nowrap"}}>{v}</b></div>);
-                  return(<div data-cpm="flusso2469" style={{margin:"8px 0 10px",padding:"8px 10px",borderRadius:RAD.sm,background:TH.surface2,border:"1px solid "+TH.divider}}>
+                  return(<div data-cpm="flusso2469" style={{margin:(typeof window!=="undefined"&&window.__CPM_NO_GSPAZIO3012)?"8px 0 10px":"8px 0 7px",/* [bug 31/12, spazio-296] 10 sotto «Ogni settimana» = 11,2 a schermo, fuori dagli 8 di PO-296. Rosso __CPM_NO_GSPAZIO3012. */padding:"8px 10px",borderRadius:RAD.sm,background:TH.surface2,border:"1px solid "+TH.divider}}>
                     <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1,fontWeight:_W1380,marginBottom:3}}>Ogni settimana</div>
                     {r("Entrano · stipendio"+(sp>0?" e sponsor":""),"+"+_eur49(inn),TH.txGreen)}
                     {out>0&&r("Escono · "+[fee?"procuratore":null,st?"staff":null,ac?"accademia":null].filter(Boolean).join(", "),"\u2212"+_eur49(out),TH.txRed)}

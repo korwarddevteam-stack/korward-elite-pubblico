@@ -7497,11 +7497,14 @@ const FORMATION_AWAY=[[95,50],[78,15],[78,35],[78,65],[78,85],[62,25],[62,50],[6
 //   __CPM_RESEED(n) i valori di rng/pick sono IDENTICI (golden invariata sui campi storici).
 //   In produzione _cpmTestRand resta null → puro Math.random.
 let _cpmTestRand=null;
+let _flusso745=null;
 const _cpmRnd=()=>_cpmTestRand?_cpmTestRand():Math.random();
 if(typeof window!=='undefined'&&!window.__CPM_STORE_BUILD&&/[?&]cpmtest=1\b/.test((window.location&&window.location.search)||"")){
   const _mkTR=(seed)=>{let s0=seed>>>0;return function(){s0=(s0+0x6D2B79F5)|0;var t=Math.imul(s0^(s0>>>15),1|s0);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296;};};
   _cpmTestRand=_mkTR(0x9e3779b9);
   window.__CPM_RESEED=function(n){_cpmTestRand=_mkTR((0x9e3779b9^Math.imul((n>>>0)+1,0x6D2B79F5))>>>0);};
+  /* [bug 31/12, sessioni-745 rosso sulla 833] flusso SUO per i sorteggi del dopo-partita: col flusso condiviso, rng/pick consumati dai fotogrammi e dai timer fra il fischio e l'avanzamento della settimana spostavano l'indiscrezione di mercato su una macchina carica (8-9 differenze in 2 prove su 3). */
+  window.__CPM_RESEED745=function(n){_flusso745=_mkTR((0x745a5a5^Math.imul((n>>>0)+1,0x6D2B79F5))>>>0);};
   if(window.__CPM_RESEED_PENDING!=null){window.__CPM_RESEED(window.__CPM_RESEED_PENDING);try{delete window.__CPM_RESEED_PENDING;}catch(_e){}}
 }
 /* [giro 745 · PO-896] misura-229 confrontava lo stato salvato di due sessioni e trovava 6-12 differenze senza nessun cambio: la
@@ -7510,7 +7513,7 @@ if(typeof window!=='undefined'&&!window.__CPM_STORE_BUILD&&/[?&]cpmtest=1\b/.tes
    (window.__CPM_SEMINA745): il flusso si risemina al fischio finale (onMatchEnd) e quei sorteggi lo usano. In produzione
    _cpmTestRand e' null: _rnd745 e' Math.random, nulla cambia. Rosso __CPM_NO_G745. */
 const _semina745On=()=>!!(_cpmTestRand&&typeof window!=='undefined'&&window.__CPM_SEMINA745&&!window.__CPM_NO_G745);
-const _rnd745=()=>_semina745On()?_cpmTestRand():Math.random();
+const _rnd745=()=>_semina745On()?((_flusso745&&!window.__CPM_NO_GFLUSSO3012)?_flusso745():_cpmTestRand()):Math.random();/* rosso __CPM_NO_GFLUSSO3012: flusso condiviso di prima */
 const rng=(a,b)=>Math.floor(_cpmRnd()*(b-a+1))+a;
 const rngF=(a,b)=>_cpmRnd()*(b-a)+a;// [7.8.28 QA] rng è un generatore di INTERI (b-a+1): chiamato con bound frazionari (jitter wage ±10%) produceva valori FUORI range — rng(-0.1,0.1)→{−0.1,+0.9}: ~17% delle offerte con stipendio ×1.9. rngF è il float uniforme corretto per i jitter frazionari.
 const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
@@ -19120,13 +19123,19 @@ function NomeSquadra182({team,fb,testo,style={},as="div",cpm,adatta,...rest}){
 function NomeSquadraRighe1304({team,fb,righe=2,style={},cpm,...rest}){
   const cand=candidatiSquadra182(team,fb);const key=cand.join("|");
   const rosso=typeof window!=='undefined'&&!!window.__CPM_NO_G1304;
-  const[liv,setLiv]=useState(0);const ref=useRef(null);
+  const[liv,setLiv]=useState(0);const ref=useRef(null);const[,setRev3012]=useState(0);/* [bug 31/12] rifa' la misura anche col gradino gia' a 0 */
   useEffect(()=>{setLiv(0);},[key]);
   (React.useLayoutEffect||useEffect)(()=>{if(rosso)return;const el=ref.current;if(!el||liv>=cand.length-1)return;
     const lh=parseFloat(getComputedStyle(el).lineHeight)||((parseFloat(getComputedStyle(el).fontSize)||16)*1.15);
     const parola=el.scrollWidth>el.clientWidth+0.5,troppe=el.scrollHeight>lh*righe+1.5;
     if(parola||troppe)setLiv(liv+1);});
   useEffect(()=>{if(rosso)return;const on=()=>setLiv(0);window.addEventListener("resize",on);return()=>window.removeEventListener("resize",on);},[rosso]);
+  /* [bug 31/12] il carattere ingrandito dal telefono (130/200%) o una colonna che cambia larghezza senza «resize» della finestra: il nome
+     restava al gradino scelto col carattere di prima e usciva tagliato a fine partita («Selezione Granata» 54 px oltre a 200%). La scala
+     riparte quando cambiano la larghezza disponibile o il corpo del carattere (non l'altezza: cambiare gradino non riaccende la ripartenza).
+     Rosso __CPM_NO_GNOMI3012. */
+  useEffect(()=>{if(rosso||typeof ResizeObserver==='undefined'||(typeof window!=='undefined'&&window.__CPM_NO_GNOMI3012))return;const el=ref.current;if(!el)return;let k0=null;
+    const ro=new ResizeObserver(()=>{try{const k=(el.parentElement?el.parentElement.clientWidth:0)+'|'+getComputedStyle(el).fontSize;if(k0!==null&&k!==k0){setLiv(0);setRev3012(r=>r+1);}k0=k;}catch(_e){}});ro.observe(el);if(el.parentElement)ro.observe(el.parentElement);return()=>ro.disconnect();},[rosso]);
   const L=rosso?0:Math.min(liv,cand.length-1);
   return(<div ref={ref} data-cpm={cpm||"nome-righe-1304"} data-nome1304={L} title={cand[0]} {...rest}
     style={rosso?{...style,overflowWrap:"break-word",display:"-webkit-box",WebkitLineClamp:righe,WebkitBoxOrient:"vertical",overflow:"hidden"}:{...style,overflowWrap:"normal",wordBreak:"normal",hyphens:"manual",whiteSpace:"normal",overflow:"hidden"}}>{cand[L]}</div>);
@@ -112636,7 +112645,7 @@ const getThisWeekMatchday=()=>{
   const [lastPressReport,setLastPressReport]=useState(null);
   const _ctxClub879=(r)=>{const c=r&&r.context;return !c||c==="career"||c==="cup"||c==="euro_group"||c==="euro_ko";};
   const onMatchEnd=result=>{
-    try{if(_semina745On()){window.__CPM_RESEED(hashStr("745|"+(player.season||1)+"|"+(player.week||1)+"|"+((result&&result.opponent)||"")+"|"+((result&&result.context)||"career")));window.__CPM_SEMINA745N=(window.__CPM_SEMINA745N|0)+1;}}catch(_e745){}/* [giro 745 PO-896] seme del dopo-partita sul banco */
+    try{if(_semina745On()){if(window.__CPM_RESEED745)window.__CPM_RESEED745(hashStr("745|"+(player.season||1)+"|"+(player.week||1)+"|"+((result&&result.opponent)||"")+"|"+((result&&result.context)||"career")));window.__CPM_RESEED(hashStr("745|"+(player.season||1)+"|"+(player.week||1)+"|"+((result&&result.opponent)||"")+"|"+((result&&result.context)||"career")));window.__CPM_SEMINA745N=(window.__CPM_SEMINA745N|0)+1;}}catch(_e745){}/* [giro 745 PO-896] seme del dopo-partita sul banco */
     /* [collaudo PO 9ª ricorrenza «di nuovo la partita gia' giocata» — G34 vs Bilbao, col titolo, su build
        7.443 con TUTTE le reti] IL SIDECAR DEVE SOPRAVVIVERE AL COMMIT, FINO ALLA PERSISTENZA. Qui il
        [7.24.3] lo rimuoveva SUBITO («commit vero») — ma il commit vive in memoria: l'autosave e' debounced
@@ -121192,7 +121201,7 @@ const getThisWeekMatchday=()=>{
               if(role==='rotazione')return{a:"Titolare",r:[{l:"OVR 78 o più",ora:String(o),ok:o>=78},{l:"Fiducia del mister 72 o più",ora:String(t),ok:t>=72},{l:"Voto medio 6,8 o più nelle ultime 5",ora:v,ok:_avg5>=6.8}]};
               if(role==='riserva')return{a:"Rotazione",r:[{l:"OVR 68 o più",ora:String(o),ok:o>=68},{l:"Fiducia del mister 55 o più",ora:String(t),ok:t>=55},{l:"Voto medio 6,2 o più nelle ultime 5",ora:v,ok:_avg5>=6.2}]};
               return null;})();
-            return <div key="gradino2810" style={{marginTop:6}}>
+            return <div key="gradino2810" style={{marginTop:(typeof window!=="undefined"&&window.__CPM_NO_GSPAZIO3012)?6:0}}>{/* [bug 31/12, spazio-296] la colonna del profilo ha gia' gap 7: il margine 6 sommato faceva 13 (15,2 a schermo) sotto «Sfide da grande». Rosso __CPM_NO_GSPAZIO3012. */}
               <div style={{display:"inline-flex",alignItems:"center",gap:5,padding:"4px 10px",borderRadius:RAD.xl,background:roleColors[role]+"22",border:`1px solid ${roleColors[role]}66`}}>
                 <div style={{width:7,height:7,borderRadius:"50%",background:roleColors[role]}}/>
                 <span style={{fontSize:FS.caption,fontWeight:700,color:roleColors[role]}}>{roleLabels[role]}</span>
@@ -122340,7 +122349,7 @@ const getThisWeekMatchday=()=>{
                   const ac=(player.academy24&&!player.academy24.paused&&!(typeof window!=='undefined'&&window.__CPM_NO_ACCADEMIA24))?academyCost24(player).week:0;
                   const inn=wg+sp,out=fee+st+ac,net=inn-out;
                   const r=(l,v,c)=>(<div style={{display:"flex",justifyContent:"space-between",gap:8,fontSize:FS.caption,lineHeight:1.5}}><span style={{color:TH.muted}}>{l}</span><b className="cpm-num" style={{color:c||TH.text,whiteSpace:"nowrap"}}>{v}</b></div>);
-                  return(<div data-cpm="flusso2469" style={{margin:"8px 0 10px",padding:"8px 10px",borderRadius:RAD.sm,background:TH.surface2,border:"1px solid "+TH.divider}}>
+                  return(<div data-cpm="flusso2469" style={{margin:(typeof window!=="undefined"&&window.__CPM_NO_GSPAZIO3012)?"8px 0 10px":"8px 0 7px",/* [bug 31/12, spazio-296] 10 sotto «Ogni settimana» = 11,2 a schermo, fuori dagli 8 di PO-296. Rosso __CPM_NO_GSPAZIO3012. */padding:"8px 10px",borderRadius:RAD.sm,background:TH.surface2,border:"1px solid "+TH.divider}}>
                     <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1,fontWeight:_W1380,marginBottom:3}}>Ogni settimana</div>
                     {r("Entrano · stipendio"+(sp>0?" e sponsor":""),"+"+_eur49(inn),TH.txGreen)}
                     {out>0&&r("Escono · "+[fee?"procuratore":null,st?"staff":null,ac?"accademia":null].filter(Boolean).join(", "),"\u2212"+_eur49(out),TH.txRed)}
