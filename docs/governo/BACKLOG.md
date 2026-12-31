@@ -3139,3 +3139,5 @@ Orari in UTC, presi dal transcript della sessione.
 
 ## Idee parcheggiate, scelte del 21/12
 Si fanno: PO-386, 424, 387, 415, 416, 381, 389, 390, 392, 394, 395, 436, 382, 383, 425, 447, 434, 435, 437, 438, 439, 440, 441. Ridotte: PO-422 (solo testo e foto), PO-388 (solo premi speciali). Scartate: PO-413, PO-426. Piu' avanti: PO-429. Dettagli in DECISIONI.md.
+
+| PO-4211-4227 | 31/12 | giri 3984, 3987, 3991-4000 | giro (treno 31/12) | IN CORSO — sulla 7.999.831 (31/12), rituali in corsa |
