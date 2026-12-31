@@ -12313,7 +12313,7 @@ const getThisWeekMatchday=()=>{
                 </button>
                 {/* [giro 2546 · PO-2773] «Simula» spento accanto al tasto giusto era il secondo comando da leggere e non faceva niente: finche' non si puo'
                     usare non si disegna (resta nel documento, spento, col motivo) e il tasto principale prende tutta la larghezza */}
-                <button data-cpm="simula-v2" onClick={_mot?undefined:_natSim?()=>_simConf.chiedi({opp:_natSim===simulateNationsCupMatch?((_nq.opponents||[])[_nq.matchIdx||0]||null):null,comp:_natSim===simulateNationsCupMatch?(_enSimConf()?"Nations Cup":"Coppa delle Nazioni"):((_em&&_em.type)||(_enSimConf()?"National team":"Nazionale"))},_natSim):()=>handleContinua(true)} disabled={!!_mot} aria-disabled={!!_mot} className={_mot?"":"cpm-press"}
+                <button data-cpm="simula-v2" onClick={_mot?undefined:_natSim?()=>_simConf.chiedi({opp:_natSim===simulateNationsCupMatch?((_nq.opponents||[])[_nq.matchIdx||0]||null):oppEM3991(_em),comp:_natSim===simulateNationsCupMatch?(_enSimConf()?"Nations Cup":"Coppa delle Nazioni"):(window.__CPM_NO_GSIMCONF2?((_em&&_em.type)||(_enSimConf()?"National team":"Nazionale")):compEM3991(_em,_enSimConf()))},_natSim):()=>handleContinua(true)} disabled={!!_mot} aria-disabled={!!_mot} className={_mot?"":"cpm-press"}
                   style={{flex:_g263?"1 1 0":"0 1 auto",minWidth:_g263?0:96,minHeight:_fil?46:52,borderRadius:RAD.md,border:_mot?("1px dashed "+_v(0.5)):_fil?"1px solid "+TINTE.sec:"none",background:_mot?"rgba(0,0,0,0.18)":_fil?"transparent":TINTE.tasto,color:_mot?_ink:TINTE.testo,cursor:_mot?"not-allowed":"pointer",display:(_mot&&_g2544(2546))?"none":"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:2,padding:"6px 12px",fontFamily:"inherit"}}>
                   <span style={{...fsTV(FS.subhead,FW.black),letterSpacing:_fil?"0.01em":"0.06em",textTransform:_fil?"none":"uppercase",lineHeight:1.05}}>{_fil?"Simula questa partita":"Simula"}</span>
                   {_mot&&<span data-cpm="simula-motivo" data-motivo221="" style={{fontSize:FS.caption,fontWeight:FW.semibold,textAlign:"center",lineHeight:1.2}}>{_mot}</span>}
@@ -17212,7 +17212,7 @@ const getThisWeekMatchday=()=>{
                       ⚽ Gioca {em.phase==="qualificazioni"?`Qualificazione ${qual1662(player,em).g}/${qual1662(player,em).tot}`:em.phase==="group"?`Girone · Giornata ${(em.groupMatchIdx||0)+1}/3`:(EM_KO_LABEL[em.koPhase]||"Fase KO")}
                     </Btn>
                     {/* [6.56.0 collaudo PO «le partite della nazionale perché non si possono simulare??»] */}
-                    <Btn v="ghost" onClick={()=>_simConf.chiedi({opp:null,comp:(em.type||(_enSimConf()?"National team":"Nazionale"))+" · "+(em.phase==="qualificazioni"?(_enSimConf()?"qualifier":"qualificazione"):em.phase==="group"?(_enSimConf()?"group":"girone"):(EM_KO_LABEL[em.koPhase]||"KO"))},simulaEM3246)} style={{flexShrink:0,whiteSpace:"nowrap"}}>⏩ Simula</Btn>
+                    <Btn v="ghost" onClick={()=>_simConf.chiedi({opp:oppEM3991(em),comp:(em.type||(_enSimConf()?"National team":"Nazionale"))+" · "+(em.phase==="qualificazioni"?(_enSimConf()?"qualifier":"qualificazione"):em.phase==="group"?(_enSimConf()?"group":"girone"):(EM_KO_LABEL[em.koPhase]||"KO"))},simulaEM3246)} style={{flexShrink:0,whiteSpace:"nowrap"}}>⏩ Simula</Btn>
                   </div>
                 )}
                 {!em.champion&&!em.eliminated&&!em.done&&!player.injured&&<AvvisoSalienti290 style={{marginTop:6}}/>/* [giro 290] */}

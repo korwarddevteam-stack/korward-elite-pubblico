@@ -46,7 +46,8 @@ function scanDeep(o, path, out, depth = 0) {
 async function giocaCarriera(nome, prof) {
   const C = { nome, difetti: [], pageerror: [], errori: [], stagioni: [], funzioni: { saluti437: 0, exCompagni437: 0, ultimo438: 0, fisico439: 0, albo441: 0, special388: 0, festa387: 0, filtrante415: 0 }, passi: 0 };
   const dif = (tipo, m, extra) => { if (C.difetti.length < 60 && !C.difetti.some(d => d.tipo === tipo && d.m === m)) { C.difetti.push({ tipo, m, ...extra }); console.log('DIFETTO', nome, tipo, m); } };
-  const ctx = await browser.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 1 }); await installCdnRoutes(ctx);
+  const _vp = String(process.env.CPM_VP || '412x915').split('x').map(Number); /* [collaudo finale 31/12] CPM_VP=384x853 */
+  const ctx = await browser.newContext({ viewport: { width: _vp[0], height: _vp[1] }, deviceScaleFactor: 1 }); await installCdnRoutes(ctx);
   const page = await ctx.newPage();
   let ctxLabel = 'avvio';
   page.on('pageerror', e => { const m = String(e.message).slice(0, 200); if (C.pageerror.length < 30) { C.pageerror.push({ ctx: ctxLabel, m }); console.log('PAGEERROR', nome, ctxLabel, m); } });
@@ -55,14 +56,15 @@ async function giocaCarriera(nome, prof) {
   if (process.env.CPM_FLAGS) await page.addInitScript(f => { for (const k of f.split(',')) window[k] = 1; }, process.env.CPM_FLAGS);
   if (process.env.CPM_FIDUCIA) await page.addInitScript(() => { /* [giro 2437] registra ogni variazione della fiducia del mister con settimana e prima riga del registro */ window.__FID = []; let u = null; setInterval(() => { try { const j = JSON.parse(localStorage.getItem('cpm-v3') || 'null'); const p = j && j.player; if (p && p.coachTrust !== u) { window.__FID.push([p.season, p.week, u, p.coachTrust, p.squadRole, ((p.log || [])[0] || '').slice(0, 70), (p.matchHistory || []).slice(-1).map(m => m.rating)[0]]); u = p.coachTrust; } } catch (e) {} }, 150); });
   if (process.env.CPM_OFFERTE) await page.addInitScript(() => { /* [giro 2437] conta le offerte/indiscrezioni di mercato arrivate da sole (transferSaga) per stagione, leggendo l'autosalvataggio */ window.__OFF = {}; setInterval(() => { try { const j = JSON.parse(localStorage.getItem('cpm-v3') || 'null'); const p = j && j.player; if (p && p.transferSaga) { const k = 'S' + p.transferSaga.season + ' ' + p.transferSaga.club + ' w' + p.transferSaga.week + (p.transferSaga.delivered ? ' UFFICIALE' : ''); window.__OFF[k] = (p.club && p.club.n) + ' ovr' + p.ovr + ' club.p' + (p.club && p.club.p); } } catch (e) {} }, 400); });
-  await page.addInitScript(() => { window.__CPM_GLB = false; window.__CPM_SIM_NAT = 1; window.__CPM_COMEVERO703 = 1; window.__CPM_CALLUP = []; });
+  if (process.env.CPM_LINGUA) await page.addInitScript(l => { try { localStorage.setItem('cpm-lingua', l); } catch (e) {} }, process.env.CPM_LINGUA); /* [collaudo finale 31/12] CPM_LINGUA=en */
+  await page.addInitScript(g => { window.__CPM_GLB = g; window.__CPM_SIM_NAT = 1; window.__CPM_COMEVERO703 = 1; window.__CPM_CALLUP = []; }, !!process.env.CPM_3D); /* [collaudo finale 31/12] CPM_3D=1: corpi 3D accesi */
   const apri = async () => {
     await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 90000 });
     await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 90000 });
     await sleep(1200);
   };
   const entra = async () => {
-    try { await page.getByText('CONTINUA', { exact: false }).first().click({ timeout: 6000 }); } catch (e) {}
+    try { await page.getByText(/CONTINUA|CONTINUE/i).first().click({ timeout: 6000 }); } catch (e) {}
     await page.waitForFunction(() => !!window.__CPM_CAREER, null, { timeout: 40000 }); await sleep(900);
   };
   /* 1) prima apertura per leggere i club veri del catalogo e scrivere il salvataggio del profilo */
@@ -111,8 +113,8 @@ async function giocaCarriera(nome, prof) {
       return { kb: +(s.length / 1024).toFixed(1), totKb: +(tot / 1024).toFixed(1), chiavi: Object.entries(L).sort((a, b) => b[1] - a[1]).slice(0, 6), campi: c, leggi: med(() => JSON.parse(localStorage.getItem('cpm-v3'))), scrivi: med(() => localStorage.setItem('cpm-prova3794', JSON.stringify(j))) + (localStorage.removeItem('cpm-prova3794'), 0) }; });
     const P = passi3794.splice(0).sort((a, b) => a - b);
     const t0 = Date.now(); await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'commit', timeout: 90000 });
-    await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0 && /CONTINUA/i.test(document.body.innerText); }, null, { timeout: 90000 }).catch(() => {}); const home = Date.now() - t0;
-    const t1 = Date.now(); await page.getByText('CONTINUA', { exact: false }).first().click({ timeout: 6000 }).catch(() => {}); await page.waitForFunction(() => !!window.__CPM_CAREER, null, { timeout: 40000 }).catch(() => {}); const carr = Date.now() - t1; await sleep(1500);
+    await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0 && /CONTINUA|CONTINUE/i.test(document.body.innerText); }, null, { timeout: 90000 }).catch(() => {}); const home = Date.now() - t0;
+    const t1 = Date.now(); await page.getByText(/CONTINUA|CONTINUE/i).first().click({ timeout: 6000 }).catch(() => {}); await page.waitForFunction(() => !!window.__CPM_CAREER, null, { timeout: 40000 }).catch(() => {}); const carr = Date.now() - t1; await sleep(1500);
     const h1 = await heap(); await cdp.detach().catch(() => {});
     const r = { S: sn, ...x, passoMed: P[P.length >> 1], passoMax: P[P.length - 1], passi: P.length, home, carriera: carr, memFine: h0, memRiaperta: h1 };
     (C.tempi3794 = C.tempi3794 || []).push(r); console.log('TEMPI', nome, JSON.stringify(r));
@@ -120,6 +122,7 @@ async function giocaCarriera(nome, prof) {
   let prev = null, fermo = 0, stagFatte = 0, eta0 = prof.eta, partiteVere = 0, ricaricato = false, ultimaStag = 1;
   const MAXPASSI = +(process.env.CPM_MAXPASSI || 1100);
   while (C.passi++ < MAXPASSI && stagFatte < prof.stag) {
+    if (process.env.CPM_FOTO && C.passi % 25 === 0) { fs.mkdirSync(process.env.CPM_FOTO, { recursive: true }); await page.screenshot({ path: `${process.env.CPM_FOTO}/${nome}-${String(C.passi).padStart(4, '0')}.png` }).catch(() => {}); } /* [collaudo finale 31/12] */
     ctxLabel = 'passo' + C.passi;
     const t3794 = Date.now(); const r = await page.evaluate(() => { const c = window.__CPM_CAREER; if (!c) return null; let res; try { res = c.step(); } catch (e) { res = 'error:' + e.message; } try { c.dismiss(); } catch (e) {} return res; }).catch(e => 'error:' + e.message);
     if (process.env.CPM_TEMPI) { await page.evaluate(() => new Promise(f => requestAnimationFrame(() => setTimeout(f, 0)))).catch(() => {}); passi3794.push(Date.now() - t3794); }
@@ -214,7 +217,7 @@ async function giocaCarriera(nome, prof) {
       for (let k = 0; k < 4; k++) { await sleep(500); const c2 = await page.evaluate(() => { const vis = [...document.querySelectorAll('button')].filter(x => x.offsetParent !== null && !/negozia|annulla|rifiut|chiudi|no\b/i.test(x.textContent || '')); const x = vis.find(b => /^(firma|accetta|conferma|rinnova|proponi|invia)/i.test((b.textContent || '').trim())); if (x) { x.click(); return (x.textContent || '').trim().slice(0, 40); } return null; }).catch(() => null); if (!c2) break; C.clickRinnovo = (C.clickRinnovo || []).concat(c2).slice(-6); }
       await sleep(600);
       const st2 = await get();
-      if (st2 && st2.contractDur > 0) { C.rinnovi = (C.rinnovi || 0) + 1; const q = await snapP(); if (q && q.age >= 34 && q.contract.duration > 2) dif('ultimo-contratto', `${where}: rinnovo a ${q.age} anni di ${q.contract.duration} anni`); else if (q && q.age >= 32 && q.contract.duration > 3) dif('ultimo-contratto', `${where}: rinnovo a ${q.age} anni di ${q.contract.duration} anni`); }
+      if (st2 && st2.contractDur > 0) { C.rinnovi = (C.rinnovi || 0) + 1; const q = await snapP(); if (q && q.age >= 34 && q.contract.duration > 2) { dif('ultimo-contratto', `${where}: rinnovo a ${q.age} anni di ${q.contract.duration} anni`); console.log('RINNOVO-DETT', JSON.stringify({ n, clk, prima: st.contractDur, contr: q.contract, log: (q.log || []).slice(0, 4), diary: (q.diary || []).slice(-3), ult: q.ultimo438 })); } else if (q && q.age >= 32 && q.contract.duration > 3) dif('ultimo-contratto', `${where}: rinnovo a ${q.age} anni di ${q.contract.duration} anni`); }
       else if (C.rinnoviTentati === 3) { console.log('RINNOVO-KO schermata:', JSON.stringify(await page.evaluate(() => ({ scr: window.__CPM_CAREER.screen(), tasti: [...document.querySelectorAll('button')].filter(b => b.offsetParent !== null).map(b => b.innerText.replace(/\s+/g, ' ').trim().slice(0, 40)).slice(0, 14), testo: document.body.innerText.replace(/\s+/g, ' ').slice(0, 700), p: (() => { const q = window.__CPM_CAREER.snapshot(); return { age: q.age, contract: q.contract, role: q.squadRole, ovr: q.ovr, club: q.club && q.club.n, w: q.week, s: q.season, retired: q.retired, free: q.freeAgent || q.svincolato }; })() }))).slice(0, 1800)); dif('rinnovo', `${where}: contratto scaduto e il rinnovo non si completa (nego: ${String(n).slice(0, 40)}, tasto: ${clk})`); }
       await page.evaluate(() => window.__CPM_CAREER.dismiss()).catch(() => {});
     }

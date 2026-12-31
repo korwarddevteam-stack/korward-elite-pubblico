@@ -1086,6 +1086,15 @@ function Modal({open=true,onClose,children,testa,title,footer,width=440,dismissa
    primo tocco come prima. Guardiano conferma-simula. */
 const _gSimConf=()=>!(typeof window!=='undefined'&&window.__CPM_NO_GSIMCONF);
 const _enSimConf=()=>{try{return (typeof safeLS!=='undefined'&&safeLS.get("cpm-lang"))==="EN";}catch(_e){return false;}};
+/* [collaudo finale 31/12] la lingua del gioco e' window.__CPM_LANG (giro 3410, Opzioni → cpm-lingua): il motore traduce a schermo
+   l'italiano, ma i testi della finestra non erano nel dizionario e in inglese restava in italiano → voci in tools/lingua/diz/zz-simconf.json.
+   E sulla Nazionale (Europeo/Mondiale) mancava l'avversario e la fase: compEM3991/oppEM3991. Rosso __CPM_NO_GSIMCONF2 = senza avversario
+   e senza fase (le voci del dizionario restano: il rosso dell'inglese e' una partita senza dizionario, braccio del guardiano). */
+function oppEM3991(em){if(!em||(typeof window!=='undefined'&&window.__CPM_NO_GSIMCONF2))return null;const ph=em.phase;
+  const x=ph==="qualificazioni"?(em.qualOpponents||[])[em.qualMatchIdx||0]:(ph==="group"||ph==="gironi")?(em.groupOpponents||[])[em.groupMatchIdx||0]:em.koOpponent;
+  return x?(x.n||x.name||(typeof x==="string"?x:null)):null;}
+function compEM3991(em,en){const t=(em&&em.type)||(en?"National team":"Nazionale");if(!em)return t;if(typeof window!=='undefined'&&window.__CPM_NO_GSIMCONF2)return t;
+  const ph=em.phase;return t+" · "+(ph==="qualificazioni"?(en?"qualifier":"qualificazione"):(ph==="group"||ph==="gironi")?(en?"group":"girone"):((typeof EM_KO_LABEL!=="undefined"&&EM_KO_LABEL[em.koPhase])||"KO"));}
 function compSimConf(md,en){const t=md&&md.type;if(t==="national")return en?"National team":"Nazionale";if(t==="cup")return (en?"National Cup":"Coppa Nazionale")+(md.cupRoundName?" · "+md.cupRoundName:"");
   if(t==="euro_group"||t==="euro")return en?"European cup":"Coppa europea";const g=md&&+md.matchday;return (en?"League":"Campionato")+(g>0?(en?" · matchday "+g:" · "+g+"ª giornata"):"");}
 function ConfermaSimula({info,onSi,onNo}){
