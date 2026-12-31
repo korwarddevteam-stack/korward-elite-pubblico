@@ -1,0 +1,5 @@
+[verde 360] {"W":360,"presto":0,"A":{"campi":[],"faro":0,"pc":false,"affiancate":false,"opMin":1,"maglie":6,"rientro":0,"sw":375,"W":375,"H":553,"tasto":517,"S":{"vero":true,"g":11,"asp":0.0000010880931058387944,"sfida":true,"duello":true,"volti":2,"stemmi":2,"tabs":2,"nomi":23,"corre":0},"cambio":true},"B":{"campi":[],"faro":0,"pc":false,"affiancate":false,"opMin":1,"maglie":6,"rientro":0,"sw":375,"W":375,"H":553,"tasto":517},"errs":0}
+VERDE 360: la grande sfida, duello col volto, campo vero con le due squadre
+[verde 1272] {"W":1272,"presto":0,"A":{"campi":[],"faro":0,"pc":false,"affiancate":false,"opMin":1,"maglie":6,"rientro":0,"sw":375,"W":375,"H":553,"tasto":517,"S":{"vero":true,"g":11,"asp":0.0000010880931058387944,"sfida":true,"duello":true,"volti":2,"stemmi":2,"tabs":2,"nomi":23,"corre":0},"cambio":true},"B":{"campi":[],"faro":0,"pc":false,"affiancate":false,"opMin":1,"maglie":6,"rientro":0,"sw":375,"W":375,"H":553,"tasto":517},"errs":0}
+ROSSO 1272
+[iphone piccolo] memoria piu' alta della pagina 668 MB (WPEWebProcess) · errori di pagina 0: 

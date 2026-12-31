@@ -1,0 +1,35 @@
+    verde 360x640 · lunga lista: fermo 9 s, 0 scritte lette, scorre di 62 px
+    verde 384x758 · lunga lista: fermo 9 s, 0 scritte lette, scorre di 62 px
+    verde 360x640 testo +30% · lunga lista: fermo 9 s, 0 scritte lette, scorre di 158 px
+    verde 360x640 · lunga ritrovo: fermo 9 s, 4 scritte lette, scorre di 11 px
+    verde 384x758 · lunga ritrovo: fermo 9 s, 4 scritte lette, scorre di 11 px
+    verde 360x640 testo +30% · lunga ritrovo: fermo 9 s, 4 scritte lette, scorre di 93 px
+    verde 360x640 · lunga incroci: fermo 9 s, 12 scritte lette, scorre di 283 px
+    verde 384x758 · lunga incroci: fermo 9 s, 12 scritte lette, scorre di 283 px
+    verde 360x640 testo +30% · lunga incroci: fermo 9 s, 12 scritte lette, scorre di 446 px
+    verde 360x640 · diretta lista: fermo 9 s, 0 scritte lette, scorre di 62 px
+    verde 384x758 · diretta lista: fermo 9 s, 0 scritte lette, scorre di 62 px
+    verde 360x640 testo +30% · diretta lista: fermo 9 s, 0 scritte lette, scorre di 158 px
+    verde 360x640 · diretta ritrovo: fermo 9 s, 4 scritte lette, scorre di 11 px
+    verde 384x758 · diretta ritrovo: fermo 9 s, 4 scritte lette, scorre di 11 px
+    verde 360x640 testo +30% · diretta ritrovo: fermo 9 s, 4 scritte lette, scorre di 93 px
+    verde 360x640 · diretta incroci: fermo 9 s, 12 scritte lette, scorre di 283 px
+    verde 384x758 · diretta incroci: fermo 9 s, 12 scritte lette, scorre di 283 px
+    verde 360x640 testo +30% · diretta incroci: fermo 9 s, 12 scritte lette, scorre di 446 px
+    verde 360x640 · breve reparto: fermo 9 s, 10 scritte lette
+    verde 384x758 · breve reparto: fermo 9 s, 10 scritte lette
+    verde 360x640 testo +30% · breve reparto: fermo 9 s, 10 scritte lette
+    verde 360x640 · breve ritrovo: fermo 9 s, 4 scritte lette
+    verde 384x758 · breve ritrovo: fermo 9 s, 4 scritte lette
+    verde 360x640 testo +30% · breve ritrovo: fermo 9 s, 4 scritte lette, scorre di 61 px
+    verde 360x640 · breve incroci: fermo 9 s, 12 scritte lette, scorre di 251 px
+    verde 384x758 · breve incroci: fermo 9 s, 12 scritte lette, scorre di 251 px
+    verde 360x640 testo +30% · breve incroci: fermo 9 s, 12 scritte lette, scorre di 414 px
+  verde 360x640 → ok
+  verde 384x758 → ok
+  verde 360x640 testo +30% → ok
+  rosso 384x758 → NO: lunga lista: tasto mai comparso | lunga lista: non resta fermo | diretta lista: tasto mai comparso | diretta lista: non resta fermo | breve reparto: non resta fermo | ritrovo3243: chiuso dal tocco di prima | arrivo3244: chiuso dal tocco di prima
+VERDE: PASSA
+ROSSO: CADE come deve
+[iphone piccolo] memoria piu' alta della pagina 991 MB (WPEWebProcess) · errori di pagina 0: 
+uscita 0
