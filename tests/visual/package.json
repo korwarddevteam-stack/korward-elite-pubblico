@@ -1761,6 +1761,8 @@
     "parete-3925": "node parete-3925.mjs",
     "parete-3925:rosso": "ROSSO=1 node parete-3925.mjs",
     "tifosi-3907": "node tifosi-3907.mjs",
+    "tifosi-serata-4036": "node tifosi-serata-4036.mjs",
+    "tifosi-serata-4036:rosso": "CPM_ROSSO=1 node tifosi-serata-4036.mjs",
     "arrivo-2560": "node arrivo-2560.mjs",
     "speaker-2561": "node speaker-2561.mjs",
     "spogliatoio-1752": "node spogliatoio-1752.mjs",
