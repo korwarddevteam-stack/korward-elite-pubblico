@@ -12,3 +12,8 @@
 
 
 **Secondo passaggio (Antonio, 31/12 21:28: «migliora i gesti dell'esultanza, sono poco naturali»).** Mani e piedi arrivavano ai punti giusti ma il corpo stava fermo: aggiunto a tutte e quattro lo strato `T.vivo` (bacino, anche, busto, testa e ginocchia seguono il passo). Il piede d'appoggio mancava l'impronta di 3 centesimi durante il giro perche' le ossa cambiano misura girando (larghezze diverse dalle altezze): `_gamba4063` ora si ripete tre volte.
+
+**Terza versione (Antonio, 31/12 22:15: «Ancora non ci siamo, vanno migliorati gesti e naturalezza»).** Buttate le pose scritte a mano: il corpo viene da persone vere (archivio CMU): corsa `16_35`, frenata `142_09`, ballo di coppia `55_02`, montati da `tools/mocap-4063/bachata.py` in `bachata.glb` (solo nel repo degli asset). In gioco `_passo4063` (src/12); i due compagni suonano la stessa ripresa (`_vieni4063`: una volta a tempo non lasciano piu' il ballo). A mano: braccio sinistro piu' basso (la dama non c'e'), sguardo sui tifosi, piede d'appoggio fermo in frenata. Non c'e' piu' il giro su se stesso.
+**Misura.** Guardiano verde: braccia fuori dai limiti 0% su 1.406, piede d'appoggio al massimo 1,7 centesimi fra due fotogrammi (limite 2, invariato), 2 compagni, 8,1 s. Rosso: 0 fotogrammi.
+**Cambiata la misura del piede, non il limite:** prima contava anche un piede in volo (adesso l'eroe arriva di corsa); ora si giudica solo punta o tallone a terra in tutti e due i fotogrammi, e se piu' del 10% dei fotogrammi non ha un appoggio il controllo e' rosso (misurato 1,1%).
+**Vecchie tabelle** (`BACHATA4063` e i passi scritti) restano come base di `_ballo4063`, non piu' suonate dalla bachata.
