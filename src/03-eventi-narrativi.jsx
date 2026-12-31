@@ -1309,7 +1309,7 @@ function fatti2456(p){const out=[];try{
     add("and"+lg.opponentId,hg?"⚽":a.won?"🗓️":a.drew?"🗓️":"💢",hg?`${c}, segnasti tu`:a.won?`${c} vuole rifarsi`:a.drew?`${c}, d${_dopo2456(ris(and))}`:`Un conto con ${c}`,`All'andata finì ${ris(and)}${a.won?" per voi":a.drew?"":" per loro"}.${cod}${loro}`);}
   add("opp"+lg.opponentId+(lg.isHome?"c":"t"),"📅",`${c} ${dove}`,`${n}ª giornata su ${tot}.${ult?` Arrivate ${_dal2456(ris(ult))} con ${ult.opponentName}.`:""}${loro}`);
 }catch(_e){}return out;}
-function settimana2456(p){try{if(!_g2456()||!p||(p.proStatus||"u18")!=="pro"||p.contractExpired)return null;
+function settimana2456(p){try{p=vela4026(p);if(!_g2456()||!p||(p.proStatus||"u18")!=="pro"||p.contractExpired)return null;
   const L=fatti2456(p),m=p.sett2456;if(!L.length)return null;
   if(m&&m.s===(p.season||1)){if(m.w===(p.week||1)){const x=L.find(f=>f.k===m.k);if(x)return x;}const v=m.v||[];return L.find(f=>v.indexOf(f.k)<0)||L[L.length-1];}
   return L[0];}catch(_e){return null;}}
@@ -1426,7 +1426,7 @@ const MOMENTI_2457=[
     {txt:"🎤 Mi alzo e parlo",ef:{chem:5,morale:2}},{txt:"🏖️ Brindo e parto per il mare",ef:{fatigue:-6,morale:4}}]]
 ].map(([k,w,txt,f,choices])=>({id:"wi_cal57_"+k,cal2457:w,cat:"scelta",txt,choices:choices.map(({if:_i,...c})=>c),cond:p=>{if(_no2457()||(p.week||1)!==w)return false;const d=dati2457(p);return !!d&&!!f(d)&&choices.every(c=>!c.if||c.if(d));},f2457:p=>{const d=dati2457(p);return (d&&f(d))||txt;}}));
 /* le settimane di Nazionale: chi e' convocato gioca durante la sosta, e il momento parla di quella convocazione */
-function datiN2457(p){try{if((p.proStatus||"u18")!=="pro"||p.contractExpired||p.injured)return null;const W=p.week||1,m=(p.calendar||[]).find(x=>x&&x.week===W&&x.type==="national"&&!x.played&&x.opponentName);if(!m)return null;
+function datiN2457(p){try{p=vela4026(p);if((p.proStatus||"u18")!=="pro"||p.contractExpired||p.injured)return null;const W=p.week||1,m=(p.calendar||[]).find(x=>x&&x.week===W&&x.type==="national"&&!x.played&&x.opponentName);if(!m)return null;
   const st=ordinaClassifica259(p.standings||[],(a,b)=>(b.pts||0)-(a.pts||0)),i=st.findIndex(r=>r.id===(p.club&&p.club.id)),io=st[i];
   return{eta:p.age||18,av:artNaz1426(m.opponentName,"contro"),c:p.nationalCaps||0,g:p.nationalGoals||0,pos:io&&(io.played||0)>0?_al2456(i+1)+" con "+_pl2456(io.pts||0,"punto","punti"):""};}catch(_e){return null;}}
 const NAZ_2457=[

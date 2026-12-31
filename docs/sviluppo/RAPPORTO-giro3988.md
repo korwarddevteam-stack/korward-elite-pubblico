@@ -35,3 +35,8 @@ Guardiano `npm run convocazioni-3988` (10 casi a 384x758, due anche a 360x640), 
 ## 31/12, l'eroe sempre fra gli attaccanti
 Antonio: «non sono mai un centrocampista ma un attaccante!». Nel video la carriera di prova aveva il ruolo «ATT», che la lista leggeva come centrocampista. Le carriere create nel gioco hanno sempre «Attaccante». Ora la lista mette sempre l'eroe fra gli attaccanti (src/17, convocati). Rosso `__CPM_NO_GRUOLO3990`, controllo in `convocazioni-3988`.
 Corretto anche: per far posto all'eroe usciva l'ultimo del reparto, anche se era un compagno «con te in Nazionale» (72 liste su 1.637 provate, ora 0; stessa lunghezza, 23). Controllo `mancano` in `convocazioni-3988`.
+
+## Giro 4025 · PO-4252, i nomi aspettano «Avanti»
+Antonio 31/12 13:02: «Mi devi dare il tempo di leggere ritrovi x ex compagni». «Chi ritrovi» durava 4,5-7,6 s, «Facce conosciute» 3,4-4,6 s, e un tocco qualunque li chiudeva.
+Ora lista, reparto, facce conosciute e chi ritrovi restano fermi finché si tocca «Avanti»; nei primi 0,7 s il tasto non risponde (tocco dato alla scena prima; vale anche per Ritrovo3243 e Arrivo3244, che già aspettavano). La lista in diretta scorre a 150 ms per nome (prima 95) e poi aspetta. Chi ritrovi mostra tutti col volto e la storia; se non ci stanno si scorre, con l'invito «Scorri, ce ne sono altri». Oltre i tre volti di «Facce conosciute» gli altri si leggono per nome.
+Rosso `__CPM_NO_G4025`, guardiano `leggi-4025` (384x758, 360x640, 360x640 testo +30%). Sul banco `partita-166` preme «Avanti» da solo dopo 4,5 s; `__CPM_MANO4025=1` lo lascia alla sonda.
