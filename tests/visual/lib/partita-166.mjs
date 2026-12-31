@@ -21,6 +21,8 @@ export async function apriCarriera166({ vp = { width: 412, height: 915 }, init =
   const errs = []; page.on('pageerror', e => errs.push(String(e.message).slice(0, 160)));
   await page.addInitScript(({ s, init, vel, glb, reseed }) => { window.__CPM_GLB = !!glb; if (reseed != null) window.__CPM_RESEED_PENDING = reseed; for (const k of Object.keys(init)) window[k] = init[k];
     if (!sessionStorage.getItem('g166')) { sessionStorage.setItem('g166', '1'); localStorage.setItem('cpm-v3', JSON.stringify(s)); localStorage.setItem('cpm-match-speed', String(vel)); } }, { s: save166(nome), init, vel, glb, reseed });
+  /* [giro 4025] i quadri delle convocazioni da leggere aspettano «Avanti»: qui lo preme il banco dopo 4,5 s che il tasto si vede. __CPM_MANO4025 = 1 lo lascia alla sonda */
+  await page.addInitScript(() => { let e = null, t = 0; setInterval(() => { if (window.__CPM_MANO4025) return; const q = document.querySelector('[data-cpm="festa2461"][data-fermo]'), b = q && q.querySelector('[data-cpm="avanti-leggi"]:not([disabled]),[data-cpm="vai2461"]'); if (b !== e) { e = b; t = performance.now(); } if (b && performance.now() - t > (window.__CPM_DOPO4025 || 4500)) { e = null; b.click(); } }, 100); });
   await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 90000 });
   await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 60000 }); await sleep(1200);
   try { await page.getByText('CONTINUA', { exact: false }).first().click({ timeout: 8000 }); } catch (e) {}
