@@ -64,6 +64,10 @@ for (const [id, tipo, attese] of CASI) {
     E.velo = velo; if (!velo) E.guasti.push('A: scena non partita');
     if (velo) {
       await page.waitForFunction(() => window.__CPM_IMP863 && window.__CPM_IMP863.pronta, null, { timeout: 60000 }).catch(() => {});
+      /* [bug 31/12] il palleggio si giudica sul tempo di SCENA (PROCESSO.md, controlli instabili): la scena avanza di min(0,05, dt) a fotogramma
+         e chiude a 7 s di parete; con cinque corpi il banco va a ~5 fps e in 7 s di parete passano ~1,8 s di scena (3 tocchi, 0,6-0,75 s l'uno).
+         L'orologio della sonda rifa' lo stesso conto del ciclo della scena, da quando e' pronta finche' e' a schermo. */
+      await page.evaluate(() => { const s = window.__CPM_IMP863; if (!s || !s.palla) return; const o = window.__CPM_SC3012 = { ts: 0, t0: s.palla.tocchi }; let p = performance.now(); const f = () => { if (!document.querySelector('[data-cpm=impegno863]')) return; const n = performance.now(); o.ts += Math.min(0.05, (n - p) / 1000); p = n; requestAnimationFrame(f); }; requestAnimationFrame(f); }).catch(() => {});
       const s = await page.evaluate(() => { const s = window.__CPM_IMP863; return s ? { pronta: s.pronta, corpi: s.corpi, figurina: s.figurina, marchio: s.marchio, clip: s.clip } : null; });
       E.scena = s; if (!s || !s.pronta) E.guasti.push('A: testimone non pronto'); else if (s.corpi !== 1 + attese) E.guasti.push(`A: corpi ${s.corpi} invece di ${1 + attese}`);
       const bt = await page.evaluate(() => { const x = document.querySelector('[data-cpm=salta863]'); if (!x) return null; const r = x.getBoundingClientRect(); const cs = getComputedStyle(x);
@@ -95,7 +99,9 @@ for (const [id, tipo, attese] of CASI) {
           const fig = await page.evaluate(() => { const s = window.__CPM_IMP863; return s && s._teste1095 ? s._teste1095().filter(t => t.bimbo).map(t => t.volto) : null; }).catch(() => null); E.volti1095 = fig;
           if (!ROSSOB && !(fig && fig.length === b.length && b.length > 0 && fig.every(v => v != null))) { const nb = b.length; if (!pu || pu.length < nb || pu.some(x => !x.barba || !(x.barba[0] > 2 && x.barba[1] <= x.barba[0] * 0.4))) E.guasti.push('J: viso con la barba ' + JSON.stringify(pu)); } }
         if (tipo === 'spot' || tipo === 'scuola') { await page.waitForFunction(() => { const s = window.__CPM_IMP863; return !document.querySelector('[data-cpm=impegno863]') || (s && performance.now() - s.t0 > 8200); }, null, { timeout: 15000 }).catch(() => {}); const pl = await page.evaluate(() => window.__CPM_IMP863 && window.__CPM_IMP863.palla); E.palla = pl;
-          if (!pl || pl.tocchi < 4 || pl.maxY < 0.5) E.guasti.push('F: palleggio assente ' + JSON.stringify(pl)); }
+          const sc = await page.evaluate(() => window.__CPM_SC3012 || null).catch(() => null); if (pl && sc) { pl.scena = +sc.ts.toFixed(2); pl.nuovi = pl.tocchi - sc.t0; }
+          const pocaScena = !!(pl && sc && sc.ts < 3), attesi = sc ? Math.max(1, Math.floor(sc.ts / 0.75) - 1) : 4;
+          if (!pl || pl.maxY < 0.5 || !(pl.tocchi >= 4 || (pocaScena && pl.nuovi >= attesi))) E.guasti.push('F: palleggio assente ' + JSON.stringify(pl)); }
         if (tipo === 'spot') { const m = await page.evaluate(() => window.__CPM_IMP863 && window.__CPM_IMP863.marchio); if (!MARCHI.includes(m)) E.guasti.push('G: marchio ' + m);
           /* H [giro 957 PO-1164 «puntini chiari sul numero»]: le due gambe dell'eroe in divisa rientrano sotto i calzoncini (copia della geometria) */
           const pz = await page.evaluate(() => window.__CPM_IMP863 && window.__CPM_IMP863.pelle957); E.pelle957 = pz; if (pz !== 2) E.guasti.push('H: coscia non rientrata sotto i calzoncini ' + pz); }
