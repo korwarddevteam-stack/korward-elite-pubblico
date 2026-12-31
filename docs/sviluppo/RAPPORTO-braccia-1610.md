@@ -1940,3 +1940,11 @@ Tutti e due avevano ragione: sbagliava il gioco. Soglie non toccate, muscoli del
 - Verdi coi rossi: braccia-1580, braccia-sempre-3199, scambio-3940, scambio-1025, abbraccio-3323. Verdi save-compat, tema-unico, mappa-unica, una-traduzione, test:logic 81/0.
 - Non girati: gate completo, partita-vera, telefono.
 - **Unito alla 830**: braccia-sempre-3199 ha segnalato anche «festa: l'eroe si avvita di 49 gradi», una volta su cinque. Falso: l'eroe passa da una posa all'altra (torsione da -36 a +13, tutta naturale) e il controllo confrontava inizio e fine anche a braccio in movimento. Ora la deriva conta solo se la torsione cambia a braccio fermo, come dice la sua regola; limite di 25 gradi invariato, il rosso cade ancora (fino a 108 gradi). Parte delle scene verde due volte di fila; braccia-1580, scambio-3940, abbraccio-3323, dettagli-3927 e save-compat rifatti verdi sulla 830.
+
+## Giro 4003 · PO-4230 — l'autista della parata alto come gli altri
+
+- Difetto (gigante-212, parte cerimonie-tel, rosso sulla 831): l'autista del pullman della parata era alto 2,42 m, i compagni 1,68-1,81. Era montato a scala 1,35.
+- Correzione (src/16, solo la riga che lo monta): scala 1. Corpo, sedile e volante sono un gruppo solo, quindi la presa non cambia. Il gruppo sale di 0,29 e avanza di 0,17: il volante resta dove stava. Cabina, cruscotto e pullman dell'arrivo non toccati.
+- Misure: gigante-212 cerimonie-tel verde, parata 1,68-1,88 m; mani a 0,8 e 0,5 cm dal centro del volante (max 3), polsi 26,6 e 25,2 gradi (max 35).
+- Guardiano: autista-2450, voce G (scala fra 0,95 e 1,05). Rosso `__CPM_NO_G4003` (1,35).
+- Non girati: gate completo, partita-vera, telefono.
