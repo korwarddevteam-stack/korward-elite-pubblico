@@ -5441,9 +5441,12 @@ const _REG2482=[],_VISTI2482=new WeakSet();
    memoria nella Home dopo la 2a partita): la scena della partita finita restava viva da window.__CPM_LUCE1676.F (le luci del giro 1676 con il loro
    bersaglio di disegno, ascoltato dal renderer finito) e quella degli autografi da window.__CPM_AUT883 (il pennarello e i corpi). Allo smontaggio
    il testimone resta leggibile dalle sonde ma solo coi suoi valori semplici: numeri, testi, elenchi di valori e oggetti semplici di valori. */
+/* [giro 3982B · PO-4209, rosso __CPM_NO_G3982B, guardiano trame-3981] UN ELENCO DI SOLI VALORI NON TIENE NESSUNA SCENA: RESTA. La partita che si smontava (grafica persa e 3D rifatto) toglieva
+   dal testimone dello spogliatoio APERTO le quote dell'eroe ([[t,y],…]): da li' il suo ciclo cadeva un fotogramma ogni sei («reading 'push'») e la scena scattava. */
+function _valori3982(v,d){return Array.isArray(v)&&v.every(x=>x===null||typeof x!=='object'&&typeof x!=='function'||d<3&&_valori3982(x,d+1));}
 function _spoglia2482(o,d){try{if(!o||typeof o!=='object'||(typeof window!=='undefined'&&window.__CPM_NO_G2482))return o;d=d|0;
   for(const k of Object.keys(o)){const v=o[k];if(v===null||typeof v!=='object'&&typeof v!=='function')continue;
-    if(Array.isArray(v)){if(v.every(x=>x===null||typeof x!=='object'&&typeof x!=='function'))continue;if(d<3&&v.every(x=>x&&typeof x==='object'&&Object.getPrototypeOf(x)===Object.prototype)){v.forEach(x=>_spoglia2482(x,d+1));continue;}}
+    if(Array.isArray(v)){if(v.every(x=>x===null||typeof x!=='object'&&typeof x!=='function'))continue;if(!window.__CPM_NO_G3982B&&_valori3982(v,0))continue;if(d<3&&v.every(x=>x&&typeof x==='object'&&Object.getPrototypeOf(x)===Object.prototype)){v.forEach(x=>_spoglia2482(x,d+1));continue;}}
     else if(ArrayBuffer.isView(v))continue;
     else if(d<3&&Object.getPrototypeOf(v)===Object.prototype){_spoglia2482(v,d+1);continue;}
     try{delete o[k];}catch(_e){}}}catch(_e){}return o;}

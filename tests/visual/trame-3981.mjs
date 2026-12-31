@@ -19,6 +19,7 @@ async function giro(nome, no) { const b = await launchBrowser(), page = await (a
     await page.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 }); await page.waitForFunction(() => document.getElementById('root').children.length > 0, null, { timeout: 90000 });
     await page.evaluate(() => { document.getElementById('root').style.display = 'none'; });
     o.tela = await page.evaluate(() => [document.createElement('canvas') instanceof OffscreenCanvas, document.createElement('CANVAS') instanceof HTMLElement, document.createElement('canvas') instanceof HTMLCanvasElement, /^data:image\/png/.test(document.createElement('canvas').toDataURL())].join());
+    o.elenchi = await page.evaluate(() => { const f = no => { window.__CPM_NO_G3982B = no; const x = { numeri: [[1, 2], [3, 'a']], corpi: [[new THREE.Object3D()]] }; _spoglia2482(x); return [!!x.numeri, !!x.corpi].join(); }; const r = [f(0), f(1)]; window.__CPM_NO_G3982B = 0; return r.join(' / '); });
     const apri = () => page.evaluate(([comp, props]) => { const el = document.createElement('div'); el.id = 'b3981'; el.style.cssText = 'position:fixed;inset:0;background:#000;z-index:9999'; document.body.appendChild(el); const f = () => {}; window.__SALTI = 0; el.addEventListener('click', e => { if (/^Salta/.test((e.target.closest('button') || {}).textContent || '')) window.__SALTI++; }, true);
       window.__RR = ReactDOM.createRoot(el); window.__RR.render(React.createElement(eval(comp), { ...props, onDone: f, onClose: f, onFine: f, onContinue: f, onChiudi: f })); }, SCENE.spogliatoio);
     const vista = () => page.waitForFunction(() => { const c = document.querySelector('#b3981 canvas'), r = c && [..._R3707].filter(x => x.domElement === c).pop(); return !!r && (r.__n3707 | 0) >= 20 && r.__velo1029.fatto; }, null, { timeout: 120000, polling: 200 });
@@ -40,6 +41,7 @@ dico(!V.errore && !V.err.length, `verde senza errori ${V.errore || ''} ${V.err.j
 dico(V.tela === 'true,true,true,true', `PAGINA ${V.tela}`);
 dico(V.aperta && V.aperta[0] >= 20 && V.aperta[1] === 0 && V.nero <= V.neroPrima + 5, `APERTA trame ${V.aperta && V.aperta[0]}, vuote ${V.aperta && V.aperta[1]} · nero ${V.neroPrima}% -> ${V.nero}%`);
 dico(V.riaperta && V.riaperta[0] >= 20 && V.riaperta[1] === 0 && V.rete === 'mai', `RIAPERTA trame ${V.riaperta && V.riaperta[0]}, vuote ${V.riaperta && V.riaperta[1]} · nero ${V.neroR}% · rete ${V.rete}`);
+dico(R.elenchi === 'true,false / false,false', `ELENCHI chi pulisce i testimoni lascia i numeri e toglie i corpi: ${R.elenchi} (atteso true,false / false,false col rosso)`);
 dico(!R.errore && R.aperta && R.aperta[1] >= 10 && R.nero >= R.neroPrima + 20 && R.riaperta && R.riaperta[1] >= 1, `ROSSO com'era: aperta ${R.aperta} (nero ${R.neroPrima}% -> ${R.nero}%), riaperta ${R.riaperta} ${R.errore || ''}`);
 dico(N.salta === true && N.velo && !N.scoperta, `RETE con le trame vuote la scena va avanti senza scoprirsi: ${N.salta}, attesa ${N.velo}, scoperta ${N.scoperta} · ${N.rete} ${N.errore || ''}`);
 console.log(ec ? 'trame-3981: ROSSO' : 'trame-3981: VERDE'); srv.close(); process.exit(ec);

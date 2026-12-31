@@ -10,6 +10,12 @@
 
 **3982 (src/16).** Prima di togliere l'attesa si guarda se le trame dei pezzi opachi hanno ancora qualcosa: con tre o piu' vuote la scena non si scopre e la rete 3707 va avanti col suo tasto (causa «trame vuote»). Rosso `__CPM_NO_G3982`. Limite: riconosce trame del tutto vuote, non un volto dipinto a meta'.
 
+**3982B (src/12).** Trovato rifacendo il percorso: la partita che si smonta spoglia i testimoni `__CPM_*` e toglieva dallo spogliatoio ancora aperto un elenco di numeri; il suo ciclo cadeva un fotogramma ogni sei («reading 'push'»). Gli elenchi di soli valori ora restano. Rosso `__CPM_NO_G3982B`. Puo' contribuire agli scatti della festa, non e' provato che sia quello che ha visto Antonio.
+
+**Peso, 827 / 828 / correzione** (spogliatoio poi parata, processo della pagina, memoria ripulita): 828 753 e 708 MB, correzione 683 e 739 MB. Differenza dentro il rumore; tempi di apertura uguali; anche 827 e 828 sono pari.
+
+**Percorso di Antonio** (derby, formazioni, grafica buttata, spogliatoio, ingresso): sulla 828 bambini neri, con la correzione vestiti.
+
 **Guardiano** `npm run trame-3981`: chiude davvero il processo grafico, circa 75 s.
 
 **Non provato:** su un telefono Android vero. Il sintomo e' identico, la perdita e' provocata.
