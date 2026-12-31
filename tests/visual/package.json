@@ -3201,6 +3201,7 @@
     "riunione-2789": "node riunione-2789.mjs",
     "trame-3981": "node trame-3981.mjs",
     "pantaloni-3989": "node pantaloni-3989.mjs",
+    "sala-3988": "node sala-3988.mjs",
     "aria-3905": "node aria-3905.mjs && CPM_ROSSO=1 node aria-3905.mjs",
     "stanze-3904": "node stanze-3904.mjs && CPM_ROSSO=1 node stanze-3904.mjs",
     "dettagli-3927": "node dettagli-3927.mjs && CPM_ROSSO=1 node dettagli-3927.mjs",
