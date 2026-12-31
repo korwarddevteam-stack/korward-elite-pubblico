@@ -18,7 +18,7 @@ for (const clip of (ROSSO ? ['rohr-clap-twice-hand-up'] : ['rohr-clapping-hands-
   await p.waitForFunction(() => { const P = window.__CPM_PRES142; return P && P.el > 3 && P.men && P.men.length >= 4 && P.men.every(m => m.userData.sal240 && m.userData.st225); }, null, { timeout: 90000, polling: 200 });
   const ossa = () => p.evaluate(() => window.__CPM_PRES142.men.map(m => { const o = {}; m.traverse(x => { if (x.isBone && /^(upperarm|lowerarm|hand|upperarm_twist_01|lowerarm_twist_01)_[lr]$/.test(x.name)) o[x.name] = x.quaternion.toArray(); }); return o; }));
   const nome = await p.evaluate(() => window.__CPM_PRES142.men[0].userData.sal240.nome), q0 = await ossa(), visti = new Set();
-  await p.getByRole('button', { name: /Avanti/i }).last().click({ timeout: 10000 });
+  await p.evaluate(() => { const t = [...document.querySelectorAll('button')].filter(x => /Avanti/i.test(x.innerText)).pop(); if (t) t.click(); });/* tocco dalla pagina: a computer carico quello del banco scadeva */
   /* tutti hanno applaudito e hanno di nuovo il braccio giu' */
   let fermi = 0; const fine = Date.now() + 90000; while (Date.now() < fine && fermi < 8) { const w = await p.evaluate(() => window.__CPM_PRES142.men.map(m => m.userData.st225.w)); w.forEach((x, i) => { if (x > .9) visti.add(i); }); fermi = visti.size === w.length && w.every(x => x === 0) ? fermi + 1 : 0; await sleep(120); }
   const q1 = await ossa(), ang = q0.map((a, i) => Object.keys(a).map(n => { const c = q1[i][n], d = Math.abs(a[n].reduce((s, v, j) => s + v * c[j], 0)) / (Math.hypot(...a[n]) * Math.hypot(...c)); return [n, 2 * Math.acos(Math.min(1, d)) * 57.2958]; }).sort((x, y) => y[1] - x[1])[0]);

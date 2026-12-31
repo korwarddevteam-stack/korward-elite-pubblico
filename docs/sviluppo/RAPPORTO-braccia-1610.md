@@ -1958,4 +1958,5 @@ Antonio 31/12 15:29 UTC: «tutti i giocatori hanno un braccio all'incontrario, i
 - **Correzione** (src/16): la posa di riposo torna prima che la cerniera si disfi; dentro la posa di riposo ci sono anche le ossa di torsione. Rosso `__CPM_NO_G4005`.
 - **Misura**: osso più lontano dal riposo dopo l'applauso 49-65 gradi prima, 2-7 dopo.
 - **Perché i controlli non l'hanno visto**: provavano solo il primo saluto. Nuovo guardiano `braccio-serata-4005` (tutt'e due i saluti, verde + rosso).
+- **Controlli**: braccio-serata-4005 verde e rosso; serata-261 verde nelle tre misure (A, B e C, rossi girati in due corse); presentazione-225 bracci verde e verde256, resta solo il rosso noto delle mani che si toccano (7,5 cm contro 8).
 - **Altre scene**: il secondo saluto con quella cerniera è usato solo dalla serata e dall'arrivo nel club nuovo, che è la stessa scena. La partita usa la cerniera con un'altra strada (la clip riscrive le ossa a ogni fotogramma).
