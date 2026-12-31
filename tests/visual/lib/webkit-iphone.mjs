@@ -2,13 +2,14 @@
    gira invece in WebKit, il motore di Safari, col formato di un iPhone. CPM_IPHONE = grande | piccolo | app :
      grande   iPhone 17 Pro Max in Safari verticale (440x763, la barra di Safari toglie il resto)
      piccolo  iPhone SE di terza generazione in Safari verticale (375x553)
-     app      iPhone 17 Pro Max col gioco aggiunto alla schermata Home: tutto lo schermo, tacca 62 e riga in basso 34. WebKit di Playwright
+     app      iPhone 17 Pro Max col gioco aggiunto alla schermata Home: lo stile della barra e' «default», quindi la pagina comincia
+              SOTTO l'ora e la tacca (956 - 62 = 894, margine in alto 0) e arriva fino in fondo, dove iOS tiene la sua riga (34). WebKit di Playwright
               dice sempre 0 per i margini sicuri: qui si scrivono nella pagina al posto di env(safe-area-inset-*).
    Misura anche la memoria piu' alta dei processi di pagina di WebKit (Linux, /proc) e la stampa alla fine. Le velocita' sono della macchina, non di un telefono. */
 import fs from 'node:fs';
 import { chromium, webkit, devices } from 'playwright';
 const Q = process.env.CPM_IPHONE || 'grande';
-const F = { grande: { d: 'iPhone 17 Pro Max', vp: [440, 763], m: null }, piccolo: { d: 'iPhone SE (3rd gen)', vp: [375, 553], m: null }, app: { d: 'iPhone 17 Pro Max', vp: [440, 956], m: { top: 62, bottom: 34, left: 0, right: 0 } } }[Q];
+const F = { grande: { d: 'iPhone 17 Pro Max', vp: [440, 763], m: null }, piccolo: { d: 'iPhone SE (3rd gen)', vp: [375, 553], m: null }, app: { d: 'iPhone 17 Pro Max', vp: [440, 894], m: { top: 0, bottom: 34, left: 0, right: 0 } } }[Q];
 export const FORMATO = F, NOME = Q;
 const dev = { ...devices[F.d], viewport: { width: F.vp[0], height: F.vp[1] }, screen: devices[F.d].screen }; delete dev.defaultBrowserType; if (process.env.CPM_DSF) dev.deviceScaleFactor = +process.env.CPM_DSF;
 const err = [];

@@ -39,13 +39,16 @@ jobs:
           mkdir -p "$FOTO"; W="--import ./lib/webkit-iphone.mjs"
           giro() { N=$1; T=$2; shift 2; echo "=== $N"; mkdir -p "$FOTO/$N"; ( export CPM_FOTO="$FOTO/$N"; timeout $T env "$@" ) > "$FOTO/$N/log.txt" 2>&1; echo "uscita $?" >> "$FOTO/$N/log.txt"; tail -n 25 "$FOTO/$N/log.txt" | cut -c1-600; }
           if [ "${{ matrix.gruppo }}" = prossima ]; then
-            git fetch -q --depth 1 origin claude/project-thread-0rt9ft && git checkout -q FETCH_HEAD -- ../../CARRIER-MANAGER-AV.html ../../src . && git checkout -q ${{ github.sha }} -- lib/webkit-iphone.mjs iphone-giro.mjs
-            giro prepartita 1200 CPM_PARTE=verde CPM_CASI=EX:a,DERBY:a,KOFINALE:a,COPPA:c node $W prepartita-4037.mjs
-            giro leggi 600 CPM_SOLO=verde node $W leggi-4025.mjs
+            prendi() { git fetch -q --depth 1 origin "$1" && git checkout -q FETCH_HEAD -- ../../CARRIER-MANAGER-AV.html ../../src . && git checkout -q ${{ github.sha }} -- lib/webkit-iphone.mjs iphone-giro.mjs; }
+            prendi claude/project-thread-0rt9ft
+            giro prepartita 1000 CPM_PARTE=verde CPM_CASI=EX:a,DERBY:a,KOFINALE:a,COPPA:c node $W prepartita-4037.mjs
+            prendi claude/project-thread-xupdk5
+            giro serata841 600 CPM_LEGGE=4 CPM_TETTO=99 node $W tifosi-serata-4036.mjs
+            giro velo 420 CPM_DUR=240000 CPM_SALV=save-c177-s5w20.json CPM_SEME=8 CPM_PAUSA=3000 node $W settimane-3112.mjs
           elif [ "${{ matrix.gruppo }}" = giro ]; then
             for P in casa,salva,audio schede fuori partita; do giro "giro-${P%%,*}" 720 CPM_PARTI=$P node iphone-giro.mjs; done
           else
-            giro serata 700 CPM_LEGGE=4 CPM_TETTO=99 node $W pronta-3442.mjs --solo=P
+            giro leggi 600 CPM_SOLO=verde node $W leggi-4025.mjs
             giro convocazioni 600 CPM_PARTE=verde CPM_SOLO=E,C node $W convocazioni-3988.mjs
             giro ritrovi 420 CPM_PARTE=verde CPM_SOLO=A node $W ritrovi-4027.mjs
             giro formazioni 420 CPM_SFIDA=1 node $W formazioni-3837.mjs
