@@ -17,7 +17,7 @@ const macchia = (page, src) => page.evaluate(async ([src, BOX]) => { const i = n
 
 async function braccio(b, url, rosso) {
   const ctx = await b.newContext({ viewport: { width: 384, height: 758 }, deviceScaleFactor: 2, serviceWorkers: 'block' }), page = await ctx.newPage(); await installCdnRoutes(page);
-  await page.addInitScript(o => Object.assign(window, o), { __CPM_GLB: true, ...(rosso ? { __CPM_NO_G2618: 1 } : {}) });
+  await page.addInitScript(o => Object.assign(window, o), { __CPM_GLB: true, __CPM_NO_G3987: 1/* giro 3987: qui si giudica il pantalone di prima */, ...(rosso ? { __CPM_NO_G2618: 1 } : {}) });
   await page.goto(url, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => { try { return typeof InfermeriaStage1018 === 'function' && document.getElementById('root').children.length > 0; } catch (e) { return false; } }, null, { timeout: 90000 });
   await page.evaluate(() => { document.getElementById('root').style.display = 'none'; }); const E = [];
