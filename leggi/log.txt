@@ -1,0 +1,34 @@
+    verde 360x640 testo +30% · lunga lista: fermo 9 s, 0 scritte lette
+    verde 360x640 · lunga lista: fermo 9 s, 0 scritte lette
+    verde 384x758 · lunga lista: fermo 9 s, 0 scritte lette
+    verde 360x640 testo +30% · lunga ritrovo: fermo 9 s, 4 scritte lette
+    verde 360x640 · lunga ritrovo: fermo 9 s, 4 scritte lette
+    verde 384x758 · lunga ritrovo: fermo 9 s, 4 scritte lette
+    verde 360x640 testo +30% · lunga incroci: fermo 9 s, 12 scritte lette, scorre di 319 px
+    verde 360x640 · lunga incroci: fermo 9 s, 12 scritte lette, scorre di 286 px
+    verde 384x758 · lunga incroci: fermo 9 s, 12 scritte lette, scorre di 286 px
+    verde 360x640 testo +30% · diretta lista: fermo 9 s, 0 scritte lette
+    verde 360x640 · diretta lista: fermo 9 s, 0 scritte lette
+    verde 384x758 · diretta lista: fermo 9 s, 0 scritte lette
+    verde 360x640 testo +30% · diretta ritrovo: fermo 9 s, 4 scritte lette
+    verde 360x640 · diretta ritrovo: fermo 9 s, 4 scritte lette
+    verde 384x758 · diretta ritrovo: fermo 9 s, 4 scritte lette
+    verde 360x640 testo +30% · diretta incroci: fermo 9 s, 12 scritte lette, scorre di 319 px
+    verde 360x640 · diretta incroci: fermo 9 s, 12 scritte lette, scorre di 286 px
+    verde 384x758 · diretta incroci: fermo 9 s, 12 scritte lette, scorre di 286 px
+    verde 360x640 testo +30% · breve reparto: fermo 9 s, 10 scritte lette
+    verde 360x640 · breve reparto: fermo 9 s, 10 scritte lette
+    verde 384x758 · breve reparto: fermo 9 s, 10 scritte lette
+    verde 360x640 testo +30% · breve ritrovo: fermo 9 s, 4 scritte lette
+    verde 360x640 · breve ritrovo: fermo 9 s, 4 scritte lette
+    verde 384x758 · breve ritrovo: fermo 9 s, 4 scritte lette
+    verde 360x640 · breve incroci: fermo 9 s, 12 scritte lette, scorre di 254 px
+    verde 360x640 testo +30% · breve incroci: fermo 9 s, 12 scritte lette, scorre di 287 px
+    verde 384x758 · breve incroci: fermo 9 s, 12 scritte lette, scorre di 254 px
+  verde 360x640 → NO: lunga incroci: non si legge invito a scorrere sbagliato | diretta incroci: non si legge invito a scorrere sbagliato | breve incroci: non si legge invito a scorrere sbagliato
+  verde 360x640 testo +30% → NO: lunga incroci: non si legge invito a scorrere sbagliato | diretta incroci: non si legge invito a scorrere sbagliato
+  verde 384x758 → NO: lunga incroci: non si legge invito a scorrere sbagliato | diretta incroci: non si legge invito a scorrere sbagliato | breve incroci: non si legge invito a scorrere sbagliato
+  rosso 384x758 → NO: lunga lista: tasto mai comparso | lunga lista: non resta fermo | diretta lista: tasto mai comparso | diretta lista: non resta fermo | breve reparto: non resta fermo | ritrovo3243: chiuso dal tocco di prima | arrivo3244: chiuso dal tocco di prima
+VERDE: NON PASSA
+ROSSO: CADE come deve
+[iphone grande] memoria piu' alta della pagina 1190 MB (WPEWebProcess) · errori di pagina 0: 
