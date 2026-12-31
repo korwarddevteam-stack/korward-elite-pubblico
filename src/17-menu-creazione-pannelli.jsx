@@ -2054,7 +2054,7 @@ function Convocati2461({dati,onChiudi}){
   if(k==="sigla"||(k==="annuncio"&&_g3988()))corpo=(<div key="si" style={{flex:1,display:"flex",flexDirection:"column",justifyContent:"center",alignItems:"center",textAlign:"center",gap:SP.md,position:"relative",minHeight:0}}>
       {flash(9,1)}
       <Sigla3988 S={S}/>
-      <div style={{height:44,flexShrink:0}}/>
+      <div style={{height:_corto4045()?18:44,flexShrink:0}}/>{/* [giro 4045] su un iPhone piccolo in Safari l'ultima riga finiva sotto i pallini */}
       <div style={{fontSize:FS.displayLg,fontWeight:FW.black,color:_C2461.testo,lineHeight:1.05,animation:"cpm2461Zoom .9s cubic-bezier(.2,0,0,1) .5s both",textTransform:"uppercase"}}>{S.torneo}</div>
       {S.host&&<div style={{fontSize:FS.subhead,fontWeight:FW.bold,color:_C2461.oro,animation:"cpm2461In .5s ease-out .9s both"}}>Fase finale · {S.host}</div>}
       <div style={{fontSize:FS.bodyLg,color:_C2461.testo,maxWidth:320,lineHeight:1.35,animation:"cpm2461In .5s ease-out 1.2s both"}}>{k==="sigla"?<>{S.flag} {S.nation}: adesso si fa sul serio.</>:<>{S.ct} sta per annunciare i {S.n} convocati.</>}</div>

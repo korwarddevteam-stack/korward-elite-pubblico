@@ -480,12 +480,16 @@ const{useState,useEffect,useRef,useCallback}=React;
    La OffscreenCanvas dipinta in memoria resta intera: da qui ogni tela creata dal codice (sono tutte trame o tele d'appoggio) nasce cosi'. Il canvas che sta nella pagina
    (campo 2D) si chiede con 'CANVAS'. Chi non ha OffscreenCanvas resta come prima. Rosso __CPM_NO_G3981. */
 const _CANVAS3981='CANVAS';
-/* [giro 4044 · PO-4272] SU IPHONE LE FINESTRE STANNO NELLO SCHERMO CHE SI VEDE. In Safari «vh» conta anche lo spazio sotto le sue barre: una finestra alta 90vh su un iPhone
+/* [giro 4044 · PO-4271] SU IPHONE LE FINESTRE STANNO NELLO SCHERMO CHE SI VEDE. In Safari «vh» conta anche lo spazio sotto le sue barre: una finestra alta 90vh su un iPhone
    piccolo usciva di 17 px in alto e l'intestazione restava tagliata (offerta, crediti). Solo su iPhone e iPad la misura diventa «dvh», cio' che si vede davvero.
    Altrove non cambia niente. Guardiano iphone-finestre-4044, rosso __CPM_NO_G4044; __CPM_IOS4044 lo accende sul banco. */
 let _io4044=null;
 const _ios4044=()=>{try{if(window.__CPM_NO_G4044)return false;if(window.__CPM_IOS4044)return true;if(_io4044==null)_io4044=!!(window.CSS&&CSS.supports('-webkit-touch-callout','none')&&CSS.supports('height','1dvh'));return _io4044;}catch(_e){return false;}};
 const alto4044=n=>n+(_ios4044()?'dvh':'vh');
+/* [giro 4045 · PO-4272] iPhone con meno di 600 px visibili (i modelli piccoli in Safari): gli stacchi vuoti si stringono. Rosso __CPM_NO_G4045, guardiano iphone-finestre-4044 */
+const _corto4045=()=>{try{return !window.__CPM_NO_G4045&&_ios4044()&&window.innerHeight<600;}catch(_e){return false;}};
+/* [giro 4046 · PO-4273] gioco installato sulla schermata Home dell'iPhone: in partita l'ultima giocata e «CONTINUA» finivano sotto la barretta di sistema (34 px). La scheda della partita si ferma sopra, tranne i 10 px di margine che i pannelli hanno gia'. In Safari il margine vale 0. Android invariato. Rosso __CPM_NO_G4046 */
+const _barra4046=()=>{try{return !window.__CPM_NO_G4046&&_ios4044()?{paddingBottom:'max(0px, calc(env(safe-area-inset-bottom,0px) - 10px))'}:{};}catch(_e){return {};}};
 (function(){try{if(typeof window==='undefined'||typeof document==='undefined'||typeof OffscreenCanvas==='undefined'||typeof HTMLCanvasElement==='undefined'||document.__g3981)return;
   const O=OffscreenCanvas.prototype,H=HTMLCanvasElement.prototype;if(!O.getContext||!O.convertToBlob||!new OffscreenCanvas(1,1).getContext('2d'))return;document.__g3981=1;
   const crea=document.createElement,ctx=O.getContext,html=()=>crea.call(document,'CANVAS');
@@ -72636,7 +72640,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
       {phase==="formations"&&<FormationView panca2797={!!benchStart} tinta1120={(isNatCtx&&!(typeof window!=="undefined"&&window.__CPM_NO_G1120))?((isMatchHome===false?awayTeamObj:homeTeamObj)||{}).c||null:null}/* [giro 1120] il tasto «Ingresso in campo» della Nazionale nel colore della squadra per cui si gioca. Rosso __CPM_NO_G1120 */ homeTeam={homeTeamObj} awayTeam={awayTeamObj} player={player} rig257={rig257?rig257.nome:null} rigLato257={isMatchHome===false?"away":"home"} homeRoster={_rosaVista112(homeRoster,!isMatchHome)} awayRoster={_rosaVista112(awayRoster,isMatchHome)} onContinue={()=>_avvia703("walkout")} onSkip={()=>_avvia703("playing")}/* [giro 703] */ onBack={_g294?_indietro294:null}/* [giro 294 PO-566] */ oppTactic={oppTactic} oppTacticLoading={oppTacticLoading} homeKitCol={scoreHomeCol} awayKitCol={scoreAwayCol} competition={(context==="euro_group"||context==="euro_ko")?(player.euro?.competition||null):null} euroRound={_roundLabel}/* [7.32.7] etichetta turno UNIFICATA (giornata campionato · turno coppa · fase euro/nazionale) — per euro produce le stesse stringhe di prima */ contextLabel={(context!=="euro_group"&&context!=="euro_ko"&&(!_leagueCtx||via2549(2558)/* [giro 2558] in campionato la lega e' quella del giocatore, come nel pre-partita: dopo una promozione la squadra di casa portava ancora il nome della vecchia lega */))?_compLabel:null}/>}{/* [6.42.0] passa l'etichetta competizione per coppa/nazionale (euro ha già il suo path via competition) */}
 
       {(show3D||phase==="walkout"||_pre714v)&&(
-        <Card style={{padding:0,overflow:"hidden",display:"flex",flexDirection:"column",...isNarrow?{flex:1,minHeight:0}:(_g1452&&(window.innerHeight||900)<580)?{height:"calc(100vh - 36px)",minHeight:0}:{height:"calc(100vh - 80px)",minHeight:500},...(_pc3048()?{height:"100vh",minHeight:0,borderRadius:0,border:0,margin:0}:{}),...(_riempi3771()?{minHeight:0,flexShrink:1}:{})/* [giro 3771] si stringe nel contenitore */,...(_pre714v?{position:"fixed",left:-30000,top:0,width:"100vw",height:"100vh",visibility:"hidden",pointerEvents:"none"}:{})/* [giro 714] in preparazione: fuori schermo e nascosta */}} shadow>
+        <Card style={{padding:0,overflow:"hidden",display:"flex",flexDirection:"column",...isNarrow?{flex:1,minHeight:0,..._barra4046()}:(_g1452&&(window.innerHeight||900)<580)?{height:"calc(100vh - 36px)",minHeight:0}:{height:"calc(100vh - 80px)",minHeight:500},...(_pc3048()?{height:"100vh",minHeight:0,borderRadius:0,border:0,margin:0}:{}),...(_riempi3771()?{minHeight:0,flexShrink:1}:{})/* [giro 3771] si stringe nel contenitore */,...(_pre714v?{position:"fixed",left:-30000,top:0,width:"100vw",height:"100vh",visibility:"hidden",pointerEvents:"none"}:{})/* [giro 714] in preparazione: fuori schermo e nascosta */}} shadow>
           {_pc3048()&&!_pre714v&&<style>{".cpm-scroll{padding:0!important}"}</style>}
           {/* ── Scoreboard Premium ── */}
           {/* [7.893.0 — NEL SECONDO TEMPO LA BARRA SI SPECCHIA. PO 14/09: «nella barra superiore la posizione degli scudetti e delle relative statistiche devono essere invertite tra il primo ed il secondo tempo». Le squadre cambiano campo al 45': scudetti, nomi, punteggio, barra del possesso e momentum si specchiano dal 46'. Rosso __CPM_NO893 = barra fissa. */}
@@ -101852,7 +101856,7 @@ function Convocati2461({dati,onChiudi}){
   if(k==="sigla"||(k==="annuncio"&&_g3988()))corpo=(<div key="si" style={{flex:1,display:"flex",flexDirection:"column",justifyContent:"center",alignItems:"center",textAlign:"center",gap:SP.md,position:"relative",minHeight:0}}>
       {flash(9,1)}
       <Sigla3988 S={S}/>
-      <div style={{height:44,flexShrink:0}}/>
+      <div style={{height:_corto4045()?18:44,flexShrink:0}}/>{/* [giro 4045] su un iPhone piccolo in Safari l'ultima riga finiva sotto i pallini */}
       <div style={{fontSize:FS.displayLg,fontWeight:FW.black,color:_C2461.testo,lineHeight:1.05,animation:"cpm2461Zoom .9s cubic-bezier(.2,0,0,1) .5s both",textTransform:"uppercase"}}>{S.torneo}</div>
       {S.host&&<div style={{fontSize:FS.subhead,fontWeight:FW.bold,color:_C2461.oro,animation:"cpm2461In .5s ease-out .9s both"}}>Fase finale · {S.host}</div>}
       <div style={{fontSize:FS.bodyLg,color:_C2461.testo,maxWidth:320,lineHeight:1.35,animation:"cpm2461In .5s ease-out 1.2s both"}}>{k==="sigla"?<>{S.flag} {S.nation}: adesso si fa sul serio.</>:<>{S.ct} sta per annunciare i {S.n} convocati.</>}</div>

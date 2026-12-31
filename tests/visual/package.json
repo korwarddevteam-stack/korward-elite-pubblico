@@ -1550,6 +1550,7 @@
     "calendario-offerte-195": "node calendario-offerte-195.mjs",
     "walkout-fermi-197": "node walkout-fermi-197.mjs",
     "pallino-278": "node pallino-278.mjs",
+    "iphone-barra-4046": "node iphone-barra-4046.mjs && node iphone-barra-4046.mjs --android && node iphone-barra-4046.mjs --rosso",
     "iphone-finestre-4044": "node iphone-finestre-4044.mjs && node iphone-finestre-4044.mjs --android && node iphone-finestre-4044.mjs --rosso",
     "iphone-vero-3969": "node iphone-vero-3969.mjs && node iphone-vero-3969.mjs --rosso",
     "campo-nero-3972": "node campo-nero-3972.mjs && node campo-nero-3972.mjs --rosso",
