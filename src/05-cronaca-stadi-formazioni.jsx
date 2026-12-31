@@ -597,11 +597,14 @@ const FORMATION_AWAY=[[95,50],[78,15],[78,35],[78,65],[78,85],[62,25],[62,50],[6
 //   __CPM_RESEED(n) i valori di rng/pick sono IDENTICI (golden invariata sui campi storici).
 //   In produzione _cpmTestRand resta null → puro Math.random.
 let _cpmTestRand=null;
+let _flusso745=null;
 const _cpmRnd=()=>_cpmTestRand?_cpmTestRand():Math.random();
 if(typeof window!=='undefined'&&!window.__CPM_STORE_BUILD&&/[?&]cpmtest=1\b/.test((window.location&&window.location.search)||"")){
   const _mkTR=(seed)=>{let s0=seed>>>0;return function(){s0=(s0+0x6D2B79F5)|0;var t=Math.imul(s0^(s0>>>15),1|s0);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296;};};
   _cpmTestRand=_mkTR(0x9e3779b9);
   window.__CPM_RESEED=function(n){_cpmTestRand=_mkTR((0x9e3779b9^Math.imul((n>>>0)+1,0x6D2B79F5))>>>0);};
+  /* [bug 31/12, sessioni-745 rosso sulla 833] flusso SUO per i sorteggi del dopo-partita: col flusso condiviso, rng/pick consumati dai fotogrammi e dai timer fra il fischio e l'avanzamento della settimana spostavano l'indiscrezione di mercato su una macchina carica (8-9 differenze in 2 prove su 3). */
+  window.__CPM_RESEED745=function(n){_flusso745=_mkTR((0x745a5a5^Math.imul((n>>>0)+1,0x6D2B79F5))>>>0);};
   if(window.__CPM_RESEED_PENDING!=null){window.__CPM_RESEED(window.__CPM_RESEED_PENDING);try{delete window.__CPM_RESEED_PENDING;}catch(_e){}}
 }
 /* [giro 745 · PO-896] misura-229 confrontava lo stato salvato di due sessioni e trovava 6-12 differenze senza nessun cambio: la
@@ -610,7 +613,7 @@ if(typeof window!=='undefined'&&!window.__CPM_STORE_BUILD&&/[?&]cpmtest=1\b/.tes
    (window.__CPM_SEMINA745): il flusso si risemina al fischio finale (onMatchEnd) e quei sorteggi lo usano. In produzione
    _cpmTestRand e' null: _rnd745 e' Math.random, nulla cambia. Rosso __CPM_NO_G745. */
 const _semina745On=()=>!!(_cpmTestRand&&typeof window!=='undefined'&&window.__CPM_SEMINA745&&!window.__CPM_NO_G745);
-const _rnd745=()=>_semina745On()?_cpmTestRand():Math.random();
+const _rnd745=()=>_semina745On()?((_flusso745&&!window.__CPM_NO_GFLUSSO3012)?_flusso745():_cpmTestRand()):Math.random();/* rosso __CPM_NO_GFLUSSO3012: flusso condiviso di prima */
 const rng=(a,b)=>Math.floor(_cpmRnd()*(b-a+1))+a;
 const rngF=(a,b)=>_cpmRnd()*(b-a)+a;// [7.8.28 QA] rng è un generatore di INTERI (b-a+1): chiamato con bound frazionari (jitter wage ±10%) produceva valori FUORI range — rng(-0.1,0.1)→{−0.1,+0.9}: ~17% delle offerte con stipendio ×1.9. rngF è il float uniforme corretto per i jitter frazionari.
 const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));

@@ -63,8 +63,8 @@ async function caso(C, init) {
     if (C.k === 'S') { await A.page.evaluate(() => { window.__V3246.sal = window.__V3246.lista = null; }); O.secondo = await premi(A.page, 'simula'); await sleep(2500); O.torna = await A.page.evaluate(() => window.__V3246.sal != null || window.__V3246.lista != null); }
   } catch (e) { O.err = String(e.message || e).slice(0, 200); }
   O.errs = (A.errs || []).filter(x => !(C.ripiego && /3246 rotta/.test(x))).slice(0, 3); await A.b.close().catch(() => {}); A.srv.close(); return O; }
-/* il ritrovo coi compagni convocati (giro 3243) compare solo quando ce ne sono: sta fra la lista e la maglia */
-const giri = V => (V.beats || []).join().replace('lista,ritrovo,maglia', 'lista,maglia');
+/* il ritrovo coi compagni convocati (giro 3243) compare solo quando ce ne sono: sta fra la lista e la maglia. Dal giro 3988 la sigla apre e il quadro «chi ritrovi» chiude: li giudica convocazioni-3988 */
+const giri = V => (V.beats || []).join().replace('lista,ritrovo,maglia', 'lista,maglia').replace(/^sigla,/, '').replace(/,incroci$/, '');
 const motivi = (C, O) => { const m = [], V = O.V || {}, no = (c, t) => { if (!c) m.push(t); }; no(!O.err, 'errore: ' + O.err); no(!O.errs.length, 'errori di pagina: ' + O.errs.join(' · ')); no(O.tasto === 'ok', 'tasto ' + O.tasto);
   if (C.nessuna) { no(V.sal == null && V.lista == null, 'una scena e\' comparsa'); no(O.idx > 0 || O.q > 0, 'gara non simulata'); return m; }
   if (!C.ripiego) no(V.sal != null, 'niente salotto'); no(V.larga <= VW, 'esce a destra: ' + V.larga); if (C.via === 'simula') no(O.idx === 1, 'gara non simulata'); else no(O.campo, 'non si entra in campo'); no(/Mondiale\|2/.test(O.chiavi || ''), 'chiamata non segnata');

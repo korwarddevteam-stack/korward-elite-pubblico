@@ -3,7 +3,7 @@
    Antonio 25/12: «Le convocazioni in nazionale in particolare per le fasi finali di un torneo devono essere molto coinvolgenti e
    scenografiche!». Gioca dalle porte vere (scheda Nazione per il Mondiale, finestra della settimana per la prima chiamata) a 384x758
    (il telefono di Antonio) e guarda lo schermo, non il sorgente.
-   VERDE: A) Mondiale, prima gara della fase finale: la scena passa per annuncio → lista → maglia → girone, nella lista c'e' il TUO
+   VERDE: A) Mondiale, prima gara della fase finale: la scena passa per annuncio → lista → maglia → girone (dal giro 3989 anche «incroci», chi ritrovi: qui i nomi vengono dalle rose vere), nella lista c'e' il TUO
       nome evidenziato e la lista si ferma su di lui, niente esce dai 384 px, alla fine si entra in campo;
       B) prima chiamata: telefono → lista del reparto col tuo nome → maglia, poi in campo;
       C) il tasto «Salta» chiude la scena entro 1,2 s e si entra in campo.
@@ -21,14 +21,14 @@ const EM = { nationalCaps: 4, convocazioni848: { prima: true, tornei: [] }, nati
 const KO = (fase, tornei) => ({ nationalCaps: 9, convocazioni848: { prima: true, tornei }, nationsCupQueue: null, euroMondiale: { ...EM.euroMondiale, phase: 'ko', groupMatchIdx: 3, groupPts: 7, groupDone: true, qualified: true,
   koPhase: fase, koOpponent: 'Francia', koResults: [{ phase: 'r16', opp: 'Svizzera', won: true, homeScore: 2, awayScore: 1 }, { phase: 'quarti', opp: 'Olanda', won: true, homeScore: 1, awayScore: 1, penalties: true }].concat(fase === 'final' ? [{ phase: 'semi', opp: 'Spagna', won: true, homeScore: 3, awayScore: 2 }] : []) } });
 const CASI = [
-  { k: 'A', nome: 'Mondiale · fase finale', porta: 'lobby', patch: EM, beats: ['annuncio', 'lista', 'maglia', 'girone'], foto: 'mondiale' },
+  { k: 'A', nome: 'Mondiale · fase finale', porta: 'lobby', patch: EM, beats: ['annuncio', 'lista', 'maglia', 'girone', 'incroci'], foto: 'mondiale' },
   { k: 'B', nome: 'prima chiamata', porta: 'prompt', patch: { nationalCaps: 0, convocazioni848: null }, beats: ['telefono', 'lista', 'maglia'], foto: 'prima' },
   { k: 'C', nome: 'Mondiale · saltata', porta: 'lobby', patch: EM, salta: true },
   /* [giro 2462 · PO-2689] la vigilia di semifinale e finale */
   { k: 'D', nome: 'vigilia della semifinale', porta: 'lobby', patch: KO('semi', ['Mondiale|2']), beats: ['notte', 'cammino', 'ct', 'tifosi'], foto: 'semi', vig: true, rossoG: '__CPM_NO_G2462' },
   { k: 'E', nome: 'vigilia della finale', porta: 'lobby', patch: KO('final', ['Mondiale|2', 'Mondiale|2|semi']), beats: ['notte', 'cammino', 'ct', 'tifosi'], foto: 'finale', vig: true },
   /* [giro 2463 · PO-2690] la prima del girone e' stata simulata: la scena arriva alla prima gara giocata, col «La prossima» */
-  { k: 'M', nome: 'Mondiale · prima del girone simulata', porta: 'lobby', patch: { ...EM, euroMondiale: { ...EM.euroMondiale, groupMatchIdx: 1, groupPts: 3, groupMatches: [{ opp: 'Belgio', won: true, homeScore: 1, awayScore: 0 }] } }, beats: ['annuncio', 'lista', 'maglia', 'girone'], rossoG: '__CPM_NO_G2463' },
+  { k: 'M', nome: 'Mondiale · prima del girone simulata', porta: 'lobby', patch: { ...EM, euroMondiale: { ...EM.euroMondiale, groupMatchIdx: 1, groupPts: 3, groupMatches: [{ opp: 'Belgio', won: true, homeScore: 1, awayScore: 0 }] } }, beats: ['annuncio', 'lista', 'maglia', 'girone', 'incroci'], rossoG: '__CPM_NO_G2463' },
   /* [giro 2513 · PO-2740] la vigilia della finale di coppa col club: Coppa Nazionale e Champions Cup; una volta sola */
   { k: 'V', nome: 'club · vigilia finale di Coppa', porta: 'coppa', md: { type: 'cup', cupRound: 4, cupRoundName: 'Finale' }, patch: { cup: { active: true, round: 4, eliminated: false, champion: false, results: [{ round: 1, name: 'Ottavi di Finale', opponent: 'FC Ponente', homeScore: 2, awayScore: 0, won: true }, { round: 2, name: 'Quarti di Finale', opponent: 'AC Collina', homeScore: 1, awayScore: 1, won: true, penalties: true }, { round: 3, name: 'Semifinale', opponent: 'Real Marina', homeScore: 3, awayScore: 1, won: true }] }, convocazioni848: { prima: true, tornei: [] } }, beats: ['notte', 'cammino', 'ct', 'tifosi'], vig: true, foto: 'coppa', rossoG: '__CPM_NO_G2513' },
   { k: 'W', nome: 'club · vigilia finale di Champions Cup', porta: 'coppa', md: { type: 'euro', euroPhase: 'final', competition: 'UCL', cupRoundName: 'Finale' }, patch: { euro: { active: true, competition: 'UCL', phase: 'final', groupResults: [{ won: true }, { won: true }, { drew: true }, { won: true }, { won: false }, { won: true }], koResults: [{ phase: 'r16', opp: 'Nord United', homeScore: 2, awayScore: 1, won: true }, { phase: 'quarti', opp: 'Sporting Valle', homeScore: 0, awayScore: 0, won: true, penalties: true }, { phase: 'sf', opp: 'Olympique Rive', homeScore: 2, awayScore: 0, won: true }] }, convocazioni848: { prima: true, tornei: [] } }, beats: ['notte', 'cammino', 'ct', 'tifosi'], vig: true, foto: 'champions' },
