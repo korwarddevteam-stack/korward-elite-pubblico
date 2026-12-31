@@ -120,6 +120,7 @@
     "pronta-3466": "node pronta-3466.mjs",
     "pronta-3466:rosso": "CPM_ROSSO=1 node pronta-3466.mjs",
     "pronta-3464": "node pronta-3464.mjs",
+    "pronta-3464:rosso": "CPM_SOLO=pullman CPM_ROSSO=2 node pronta-3464.mjs",
     "pronta-3464:rosso": "CPM_ROSSO=1 node pronta-3464.mjs",
     "pronta-3444": "node pronta-3444.mjs",
     "pronta-3444:rosso": "CPM_ROSSO=1 node pronta-3444.mjs",
