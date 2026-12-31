@@ -1,0 +1,10 @@
+OK  scheda-dashboard {"largo":0,"tagliati":["Adesso"]} · 1481 MB
+OK  scheda-calendar {"largo":0,"tagliati":["Squadra: calendario"]} · 1481 MB
+OK  scheda-standings {"largo":0,"tagliati":["Carriera"]} · 1481 MB
+OK  scheda-training {"largo":0,"tagliati":["Carriera"]} · 1481 MB
+OK  scheda-club {"largo":0,"tagliati":["Squadra: club"]} · 1481 MB
+OK  scheda-ufficio {"largo":0,"tagliati":["Affari: conto e staff"]} · 1481 MB
+OK  scheda-profile {"largo":0,"tagliati":["Tu: attributi, storia e trofei"]} · 1481 MB
+FINE app: 7 controlli, da guardare 0: 
+[iphone app] memoria piu' alta della pagina 1481 MB (WPEWebProcess) · errori di pagina 0: 
+uscita 0
