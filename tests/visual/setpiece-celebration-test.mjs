@@ -39,7 +39,7 @@ console.log(`scene: rigori ${SP.pen.join(',') || '—'} · punizioni ${SP.fk.joi
 let misurati = 0, senzaPiano = 0, senzaBoato = 0; const righe = [];
 for (const [tipo, gis] of [['rigore', SP.pen], ['punizione', SP.fk]]) {
   for (const gi of gis) {
-    await page.evaluate(g => { window.__CPM_CELEB = null; window.__CPM_WAVE_SEEN = 0; window.__CPM_FORCE_SIT(g, true); }, gi);
+    await page.evaluate(g => { window.__CPM_CELEB = null; window.__CPM_WAVE_SEEN = 0; window.__CPM_FORCE_SP = 'goal'; window.__CPM_FORCE_SIT(g, true); }, gi);
     await sleep(900);
     /* la scelta del piazzato e' un overlay di bottoni: si clicca il primo disponibile */
     const cliccato = await page.evaluate(() => {
@@ -51,7 +51,9 @@ for (const [tipo, gis] of [['rigore', SP.pen], ['punizione', SP.fk]]) {
       bs[0].click(); return (bs[0].textContent || '').trim().slice(0, 40);
     });
     if (!cliccato) continue;
-    await sleep(4200);
+    /* [giro 4038] l'esito e' provocato (gol) e si aspetta il piano d'esultanza, non un tempo fisso: a esito sorteggiato un rigore parato contava come
+       «gol senza esultanza», e con la rincorsa vera (3213, 3890) il pallone entra oltre i 4,2 s. */
+    await page.waitForFunction(() => !!window.__CPM_CELEB, null, { timeout: 25000, polling: 200 }).catch(() => {});
     const r = await page.evaluate(() => ({
       cel: window.__CPM_CELEB || null,
       /* il boato/coriandoli si armano dal cambio di waveEvent: se il piano non c'e' nemmeno quello parte */

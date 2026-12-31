@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* [7.213.0 «sembra sempre un pallonetto» · 7.215.0 «la parata non è nitida»] GUARDIANO DELLA TRAIETTORIA VERTICALE.
-   La parabola del pallone è `y = 0.65 + sin(u·π)·ballArcH + (y0−0.65)(1−u) + (ballArcTgtY−0.65)·u`:
+   La parabola del pallone è `y = 0.22 + pancia(u)·ballArcH + (y0−0.22)(1−u) + (ballArcTgtY−0.22)·u`:
    `ballArcH` è il RIGONFIAMENTO sopra la corda (in metri) e `ballArcTgtY` è la quota di ARRIVO. La traversa
    (`_GH`) sta a 2.44 m — due difetti storici che nessun controllo vedeva (l'arco non è nella firma golden):
      1. gli apici erano il doppio della traversa → ogni conclusione leggeva come un pallonetto;
@@ -20,28 +20,37 @@ if (!gm) { console.log('❌ FAIL — geometria porta (_GW/_GH) non trovata nel s
 const CROSSBAR = parseFloat(gm[2]);
 const GK_REACH = CROSSBAR + 0.35;
 
-if (!/ball\.position\.y=0\.65\+Math\.sin\(u\*Math\.PI\)\*ballArcH\+\(ballArcY0-0\.65\)\*\(1-u\)\+\(ballArcTgtY-0\.65\)\*u/.test(src))
+/* [giro 4038] il pallone poggia a 0,22 (7.794) e il rigonfiamento ha un profilo (7.547): si pretendono tutte e due le righe vere */
+if (!src.includes('ball.position.y=0.22+_belly547*ballArcH+(ballArcY0-0.22)*(1-u)+(ballArcTgtY-0.22)*u;') ||
+    !src.includes("ballArcProf==='parabola'?4*u*(1-u):ballArcProf==='tesa'?Math.pow(Math.sin(u*Math.PI),0.7):ballArcProf==='campana'?Math.sin(Math.pow(u,0.72)*Math.PI):Math.sin(u*Math.PI)"))
   issues.push('la formula della parabola è cambiata — questa probe non misura più ciò che il gioco disegna');
 
 /* ── esecuzione del blocco d'arco REALE (stesso pattern della suite analitica) ── */
 const rz = L.findIndex(l => /const _rz=\(Math\.random\(\)-\.5\)/.test(l));
 let arcEnd = -1;
-for (let i = rz; i < rz + 220; i++) if (/ARC_BLOCK_END/.test(L[i])) { for (let j = i; j < i + 30; j++) if (/^\s*\}\s*$/.test(L[j])) { arcEnd = j; break; } break; }
+for (let i = rz; i < rz + 400; i++) if (/ARC_BLOCK_END/.test(L[i])) { for (let j = i; j < i + 30; j++) if (/^\s*\}\s*$/.test(L[j]) || /\*\/\}\s*$/.test(L[j])) { arcEnd = j; break; } break; }
 if (rz < 0 || arcEnd < 0) { console.log('❌ FAIL — blocco d\'arco non estraibile dal sorgente'); process.exit(1); }
 const arcBlock = L.slice(rz, arcEnd + 1).join('\n');
+/* [giro 4038] il blocco d'arco chiede il vocabolario dei gesti (GESTI/gestoDi) e _CPM_TEST: si estraggono come nella suite analitica */
+const gi = L.findIndex(l => /^\s*const GESTI=\{/.test(l)), gf = L.findIndex((l, i) => i > gi && /return \(varn&&f\[varn\]\)\|\|f\.base\|\|null;\};/.test(l));
+if (gi < 0 || gf < 0 || gf > gi + 60) { console.log('❌ FAIL — vocabolario GESTI non estraibile dal sorgente'); process.exit(1); }
+const gestiBlock = L.slice(gi, gf + 1).join('\n');
 const runArc = (t, variant, q) => {
   const fn = `(function(t,P,AWAY_GOAL_X,RND){
-    var ballArcH=0,ballArcDur=0,ballArcTgtX=0,ballArcTgtZ=0,ballArcT=0,ballArcActive=false,ballArcTgtY=0.65;
+    var ballArcH=0,ballArcDur=0,ballArcTgtX=0,ballArcTgtZ=0,ballArcT=0,ballArcActive=false,ballArcTgtY=0.22,ballArcProf=null;
     var clamp=function(v,a,b){return Math.max(a,Math.min(b,v));};
+    var _CPM_TEST=false,_SIT_TEST=false;
+${gestiBlock}
     (function(Math){
 ${arcBlock}
     })(Object.assign(Object.create(globalThis.Math),{random:RND}));
-    return {ballArcH,ballArcDur,ballArcTgtY};
+    return {ballArcH,ballArcDur,ballArcTgtY,ballArcProf};
   })`;
   return (0, eval)(fn)(t, { hlVariant: variant, playerY: 50, playerX: 84, hlQuality: q }, 46, () => 0.5);
 };
 /* apice REALE della traiettoria (partenza a terra), non il solo rigonfiamento */
-const peakOf = (h, y1) => { let m = 0; for (let u = 0; u <= 1.0001; u += 0.01) m = Math.max(m, 0.65 + Math.sin(u * Math.PI) * h + (y1 - 0.65) * u); return m; };
+const belly = (u, p) => p === 'parabola' ? 4 * u * (1 - u) : p === 'tesa' ? Math.pow(Math.sin(u * Math.PI), 0.7) : p === 'campana' ? Math.sin(Math.pow(u, 0.72) * Math.PI) : Math.sin(u * Math.PI);
+const peakOf = a => { let m = 0; for (let u = 0; u < 1; u += 0.01) m = Math.max(m, 0.22 + belly(u, a.ballArcProf) * a.ballArcH + (a.ballArcTgtY - 0.22) * u); return Math.max(m, a.ballArcTgtY); };
 
 /* famiglia → [tipo, variante, tetto dell'apice, deve scavalcare il portiere?] */
 const FAM = [
@@ -70,7 +79,7 @@ const got = {};
 console.log(`traversa ${CROSSBAR} m · allungo del portiere ~${GK_REACH.toFixed(2)} m`);
 for (const [nome, t, variant, cap, mustLob] of FAM) {
   const lo = runArc(t, variant, 0.15), hi = runArc(t, variant, 0.95);
-  const pk = Math.max(peakOf(lo.ballArcH, lo.ballArcTgtY), peakOf(hi.ballArcH, hi.ballArcTgtY));
+  const pk = Math.max(peakOf(lo), peakOf(hi));
   got[nome] = { pk, yLo: lo.ballArcTgtY, yHi: hi.ballArcTgtY };
   console.log(`  ${nome.padEnd(31)} apice ${pk.toFixed(2)} m · arrivo ${lo.ballArcTgtY.toFixed(2)}→${hi.ballArcTgtY.toFixed(2)} m`);
   if (cap != null && pk > cap) issues.push(`${nome}: apice ${pk.toFixed(2)} m contro una traversa di ${CROSSBAR} m — legge come un pallonetto (tetto ${cap} m)`);

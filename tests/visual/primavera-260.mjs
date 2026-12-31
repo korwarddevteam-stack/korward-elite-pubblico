@@ -50,18 +50,19 @@ async function braccio(b, port, rosso) {
       if (t === 'profile' && u === 1) { const el = page.locator('text=/STAGIONI (IN PRIMAVERA|U18)/i').first(); try { await el.scrollIntoViewIfNeeded({ timeout: 3000 }); await sleep(300);
         await page.screenshot({ path: `out/primavera-260-profilo-${rosso ? 'rosso' : 'verde'}.png` }); } catch (e) {} }
     }
-    if (u === 1) { /* scheda di fine Primavera + «Resta →» */
+    if (u === 1) { /* scheda di fine Primavera; [giro 4050 · PO-4277] il secondo anno non c'e' piu': «Resta →» NON deve esserci (il tocco resta per il codice di prima) */
       await page.evaluate(() => window.__CPM_CAREER.goScreen('proTransition')); await sleep(1500);
-      const tx = await leggi(page); transizione = /Primavera/.test(tx) && /Resta/.test(tx); trova(tx, 's2/fine Primavera', trovati);
+      const tx = await leggi(page); transizione = /Primavera/.test(tx); trova(tx, 's2/fine Primavera', trovati);
       const cl = await page.evaluate(() => { const bt = [...document.querySelectorAll('button')].filter(x => /^Resta/.test(x.textContent.trim()) && x.getBoundingClientRect().height > 0)[0]; if (!bt) return false; bt.click(); return true; });
-      if (cl) { await sleep(400); const t1 = await leggi(page); trova(t1, 's2/dopo «Resta» (avviso)', trovati); resta = true;
+      if (cl) resta = true;
+      if (cl) { await sleep(400); const t1 = await leggi(page); trova(t1, 's2/dopo «Resta» (avviso)', trovati);
         for (const t of ['dashboard', 'profile']) { await page.evaluate(t => window.__CPM_CAREER.goTab(t), t); await sleep(1000); trova(await leggi(page), `s2/dopo «Resta» ${t}`, trovati); }
         const reg = await page.evaluate(() => (window.__CPM_CAREER.snapshot().log || []).slice(0, 3).join(' | ')); trova(reg, 's2/registro (log) dopo «Resta»', trovati); }
     }
     if (u === 0) { const gi = await page.evaluate(() => (typeof JOURNALIST_POOL !== 'undefined' ? JOURNALIST_POOL : []).map(j => j.desc).join('\n')); if (!gi) buchi.push('JOURNALIST_POOL non letto'); trova(gi, 'giornalisti', trovati); }
     errori.push(...err); await page.close();
   }
-  if (!transizione) buchi.push('scheda di fine Primavera non vista'); if (!resta) buchi.push('«Resta →» non toccato'); if (!primavera) buchi.push('«Primavera» mai letta');
+  if (!transizione) buchi.push('scheda di fine Primavera non vista'); if (resta) buchi.push('«Resta →» c\'e\' ancora (giro 4050: un anno solo)'); if (!primavera) buchi.push('«Primavera» mai letta');
   if (schede < 18) buchi.push(`solo ${schede}/18 schede lette`); if (errori.length) buchi.push('errori di pagina: ' + [...new Set(errori)].slice(0, 2).join(' | '));
   return { trovati: [...new Set(trovati)], buchi, schede };
 }

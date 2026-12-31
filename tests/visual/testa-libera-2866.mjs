@@ -19,7 +19,7 @@ if(!(B.worldY>1.4&&Math.hypot(bx-H.position.x,bz-H.position.z)<9&&bx<H.position.
 M=A.filter(a=>a.proc&&!a.proc._isHero&&!a.proc._isGk&&a._team!=='away').map(a=>a.proc).sort((p,q)=>Math.hypot(p.position.x-H.position.x-2.2,p.position.z-H.position.z)-Math.hypot(q.position.x-H.position.x-2.2,q.position.z-H.position.z))[0];
 const x=H.position.x+2.2,z=H.position.z*(1-2.2/Math.max(4,48.6-H.position.x));M.position.x=x;M.position.z=z+.1;M._ctx=x;M._ctz=z+.1;M._vx=M._vz=0;}catch(e){}};requestAnimationFrame(g)})()`;
 const film = env => new Promise(fine => { const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gv2866-'));
-  const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: 'ignore', env: { ...process.env, CPM_OUT: dir, CPM_ESITO: 'goal', CPM_SEC: '3', CPM_OGNI: '0', CPM_W: '384', CPM_H: '758', CPM_DSF: '0.3', ...env } });
+  const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: 'ignore', env: { ...process.env, CPM_OUT: dir, CPM_ESITO: 'goal', CPM_SEC: '4.5' /* [giro 3890] la punizione parte piu' tardi */, CPM_OGNI: '0', CPM_W: '384', CPM_H: '758', CPM_DSF: '0.3', ...env } });
   const t = setTimeout(() => p.kill('SIGKILL'), 300000);
   p.on('exit', () => { clearTimeout(t); let A = []; try { A = JSON.parse(fs.readFileSync(dir + '/array.json')) || []; } catch (e) {} fs.rmSync(dir, { recursive: true, force: true }); fine(A); }); });
 const braccio = async rosso => { const F = rosso ? '__CPM_NO_G2866' : '';

@@ -1356,6 +1356,17 @@ function generateTransferOffer(player,pref){
       stipOggi:(player.contract&&player.contract.wage)||null,durOggi:(player.contract&&player.contract.duration)||null,dur:duration,g351:_g351,pref:(pref&&pref.mode)||null});}}catch(_e448){}
   return _o448;
 }
+/* [giro 4050 · PO-4277] IN PRIMAVERA SI STA UN ANNO SOLO.
+   A fine stagione si diventa sempre professionisti: chi ha convinto firma col suo club (o piu' in alto), a tutti arriva una proposta vera di un
+   club della seconda serie del suo Paese, con un posto da titolare promesso (ruoloPromesso94: vale per tutta la stagione della firma). Per chi
+   non e' ancora pronto per la prima squadra quella e' la proposta principale. Chi in un salvataggio e' gia' al secondo anno lo finisce e poi
+   passa. Restano firme definitive, mai prestiti (scelta del PO, STAB-10). Rosso __CPM_NO_G4050. */
+function _g4050(){return !(typeof window!=="undefined"&&window.__CPM_NO_G4050);}
+/* com'e' andato l'anno: "prima" (la prima squadra ti vuole) | "seconda" (si parte dalla seconda serie) — titolo e riga della schermata delle offerte */
+function esito4050(offers){const pro=(offers||[]).find(o=>o.id==="same_pro"&&o.isMain),b=(offers||[]).find(o=>o.serieB4050);
+  const n=o=>(o&&o.club&&(o.club.n||o.club.name))||"il club";
+  return pro?{k:"prima",t:"La prima squadra ti vuole",s:`Un anno di Primavera ti è bastato: ${artClub1426(n(pro),"")} ti offre il primo contratto. Puoi firmare o partire da un'altra parte: da oggi sei un professionista.`}
+    :{k:"seconda",t:"Si comincia a fare sul serio",s:`Il primo contratto è qui. ${cap1426(artClub1426(n(b),""))} ti vuole titolare in ${(b&&b.club&&b.club.lg)||"Lega B"}: un anno intero in campo fra i grandi vale più di dieci panchine.`};}
 // Generate pro contract offers at end of U18 career
 function generateProContracts(player){
   /* [7.262.0 collaudo PO «cambiano le squadre, prima carica alcune squadre e poi ne mostra altre! bug grave!»]
@@ -1371,7 +1382,8 @@ function generateProContracts(player){
   const _ri=(a,b)=>a+Math.floor(_prg()*(b-a+1));
   const ovr=player.ovr||60;
   const u18S=player.u18Seasons||0;
-  const forced=u18S>=2; // max 2 seasons: MUST leave
+  const _uno4050=_g4050();
+  const forced=_uno4050||u18S>=2; // [giro 4050] un anno solo (prima: max 2 stagioni)
   const perf=Math.min(10,(player.goals||0)*0.35+(player.matches||0)*0.12+(ovr-50)/6);
   const agentMult=player.hasAgent?1.15:1.0; // Sprint 26B: agent negotiation bonus
   // Sprint D1: gerarchia → leva sull'ingaggio del contratto principale
@@ -1394,16 +1406,25 @@ function generateProContracts(player){
   const _qualifiesFirstTeam105=(ovr>=64&&perf>=3.5)||_promessa910||_esordio912;
   if(_qualifiesFirstTeam105){
     offers.push({..._promessa910?{promessa910:true}:{},..._esordio912?{esordio912:true}:{},id:"same_pro",club:parentClub,contractType:"Primo contratto professionistico",wage:Math.round(clamp(_wageWeek133*(1+_rf(-0.10,0.10)),500,500000)*agentMult*roleWageBonus),duration:_ri(1,3),role:ovr>=72?"Titolare giovane":ovr>=65?"Giovane promessa":"Aggregato alla rosa",moralBonus:14,growthBonus:perf>5?20:10,isMain:true});
-  }else{
+  }else if(!_uno4050){
     // Non confermato in prima squadra: proposta ridotta o solo prestito
     offers.push({id:"same_pro",club:parentClub,contractType:ovr>=60?"Aggregato alla rosa (prestito interno)":"Non confermato — svincolo",wage:Math.round(clamp(_wageWeek133*0.65*(1+_rf(-0.08,0.08)),300,200000)*agentMult),duration:1,role:"Riserva giovane",moralBonus:-4,growthBonus:6,isMain:false,isNonConfirmed:true});
+  }
+  /* [giro 4050] la proposta della seconda serie: fra i sei club piu' vicini al livello del ragazzo (uno in cui da titolare ci sta davvero) */
+  const _serieB4050=(LEAGUE_PAIRS.find(x=>x.indexOf(_seniorLg)>=0)||LEAGUE_PAIRS[0])[1];
+  if(_uno4050){
+    const _mira=ovr-10,_vic=CLUBS.filter(c=>c.lg===_serieB4050&&c.id!==parentClub.id).sort((a,b)=>Math.abs(a.p-_mira)-Math.abs(b.p-_mira)||String(a.id).localeCompare(String(b.id))).slice(0,6),cB=_pk(_vic);
+    if(cB)offers.push({id:"serie_b",serieB4050:true,club:cB,contractType:"Primo contratto professionistico",wage:Math.round(clamp(_ovrToWageWeekly133(ovr,cB.p)*(1+_rf(-0.05,0.12)),300,80000)*agentMult),duration:2,role:"Titolare",promesso4050:"titolare",moralBonus:_qualifiesFirstTeam105?6:10,growthBonus:15,isMain:!_qualifiesFirstTeam105});
+    if(!_qualifiesFirstTeam105)offers.push({id:"same_pro",club:parentClub,contractType:"Aggregato alla prima squadra",wage:Math.round(clamp(_wageWeek133*0.65*(1+_rf(-0.08,0.08)),300,200000)*agentMult),duration:1,role:"Riserva giovane",moralBonus:2,growthBonus:6,isMain:false,riserva4050:true});
   }
   // 2. External club (credibility-filtered)
   if(perf>2||forced){
     // OVR < 65 → only lower-tier clubs; OVR 65-72 → mid; OVR 73+ → higher
     const extMaxP=ovr>=73?clamp(ovr+8,70,86):ovr>=65?clamp(ovr+5,62,78):clamp(ovr+2,50,68);
     const extMinP=ovr>=73?65:ovr>=65?52:40;
-    const extPool=CLUBS.filter(c=>c.p>=extMinP&&c.p<=extMaxP&&c.id!==parentClub.id);
+    /* [giro 4050] chi non e' ancora da prima squadra non riceve la prima serie di un altro Paese: li' la proposta e' di una seconda serie estera */
+    const _due4050=LEAGUE_PAIRS.map(x=>x[1]).filter(l=>l!==_serieB4050);
+    const extPool=CLUBS.filter(c=>c.p>=extMinP&&c.p<=extMaxP&&c.id!==parentClub.id&&(!_uno4050||(_qualifiesFirstTeam105?c.lg!==_serieB4050:_due4050.indexOf(c.lg)>=0)));
     if(extPool.length){
       const ext=_pk(extPool);
       const _extWage133=Math.round(clamp(_ovrToWageWeekly133(ovr,ext.p)*(1+_rf(-0.10,0.15)),400,500000)*agentMult);
@@ -1415,9 +1436,11 @@ function generateProContracts(player){
   }
   // 3. Contratto con un club minore (fallback garantito) — [6.37.0 STAB-10] era etichettato «Prestito»
   //    (semantica indefinita al 1° pro): firma DEFINITIVA con un club di categoria inferiore, minutaggio garantito.
+  if(!_uno4050){
   const loanPool=CLUBS.filter(c=>c.p<68&&c.id!==parentClub.id);
   const loanClub=_pk(loanPool.length?loanPool:CLUBS);
   offers.push({id:"loan_small",club:loanClub,contractType:"Contratto con un club minore",wage:Math.round(clamp(_ovrToWageWeekly133(ovr,loanClub?.p||45)*(1+_rf(-0.10,0.10)),300,80000)*agentMult),duration:1,role:"Minutaggio garantito",moralBonus:4,growthBonus:10});
+  }
   // 4. Stay another year in U18 (ONLY if under limit)
   if(!forced){
     const isLast=u18S>=1;
