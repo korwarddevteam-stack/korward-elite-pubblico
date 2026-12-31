@@ -1,0 +1,8 @@
+  412x915 {"pronta":true,"provaPrima":790,"s":0.9,"tifo":"sagome","forma":"3d","n":22913,"px":790,"via":[],"F":{"n":22913,"slots":23793,"occ":22852,"ratio":0.9605,"forma":"3d"}}
+  ✓ 412x915 folla · tifosi della partita, spalti pieni
+  ✓ 412x915 prova · gia' fatta prima del tocco
+  ✓ 412x915 tempo · dal tocco 0.9 s (tetto 99)
+  ✓ 412x915 errori · nessuno
+PASS [verde] 
+[iphone piccolo] memoria piu' alta della pagina 2230 MB (WPEWebProcess) · errori di pagina 0: 
+uscita 0
