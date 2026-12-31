@@ -34,3 +34,4 @@ Guardiano `npm run convocazioni-3988` (10 casi a 384x758, due anche a 360x640), 
 
 ## 31/12, l'eroe sempre fra gli attaccanti
 Antonio: «non sono mai un centrocampista ma un attaccante!». Nel video la carriera di prova aveva il ruolo «ATT», che la lista leggeva come centrocampista. Le carriere create nel gioco hanno sempre «Attaccante». Ora la lista mette sempre l'eroe fra gli attaccanti (src/17, convocati). Rosso `__CPM_NO_GRUOLO3990`, controllo in `convocazioni-3988`.
+Corretto anche: per far posto all'eroe usciva l'ultimo del reparto, anche se era un compagno «con te in Nazionale» (72 liste su 1.637 provate, ora 0; stessa lunghezza, 23). Controllo `mancano` in `convocazioni-3988`.
