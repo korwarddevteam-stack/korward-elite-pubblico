@@ -264,3 +264,14 @@ Nessun testo tagliato, nessuno scorrimento orizzontale, nessuna sovrapposizione 
   rigori-296 parti A e C verdi (la B supera da sola i 10 minuti della chiamata; le sue prime tre corse erano verdi). Nessuna foto di
   queste schermate: il banco non sa provocarle in una partita vera.
 - Partita della Nazionale non giocata: il salvataggio di prova (save-2729) ha la settimana già vissuta e il robot torna alla Home.
+
+## Collaudo finale, primo giro (31/12 notte, base 7.999.830)
+Provato, tutto in sessione (le corse sugli handler sono veloci, GitHub Actions lasciato al treno):
+- carriere-intere-1245, Primavera da centrocampista (seme 41) e grande club da difensore (seme 43), 6 stagioni e 3 partite vere ciascuna: 0 difetti.
+- giocatore-casuale-3012, salvataggio vecchio del 25/12 (r706, versione 706) portato avanti di 2 stagioni (70 settimane): 0 violazioni, 0 errori di pagina.
+- giocatore-casuale-3012, due carriere nuove a caso (difensore 31 anni in Championship, ala 23 anni in Liga Lusitana) per 4 stagioni,
+  312 settimane, 60 scelte, 8 offerte, 3 cambi di club: 0 violazioni, 0 errori. I due salti di saldo segnalati (-140 mila, -240 mila) sono
+  l'acquisto di auto e casa (beni24), non difetti.
+- Nazionale: nazionale-giocata-768 verde (qualificazione giocata nella sosta W.9 e gara del girone in estate W.39, tabellone = registro,
+  ritorno alla Home, 0 errori). La Nazionale simulata la fanno i due robot a ogni sosta (__CPM_SIM_NAT=1), senza difetti.
+Non provato: partite 3D (i robot girano col 3D spento), la conferma di «Simula» sulla Nazionale dal tasto (è nella 831), le schermate a misura di telefono durante le carriere.
