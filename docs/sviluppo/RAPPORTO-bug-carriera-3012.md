@@ -199,3 +199,51 @@ Prove senza difetti di gioco:
 
 Catena grafica sul ramo: `test:logic`, `save-compat` 15/15, `design-system`, `griglia-mobile` 14×5 verdi; i quattro
 guardiani nuovi verdi e rossi.
+
+## Settimo giro (31/12, base 7.999.829)
+
+### Conferma prima di «Simula» (richiesta di Antonio 31/12 00:12)
+«Il simula questa partita deve avere un messaggio di conferma, perché un giocatore per sbaglio può premerlo.»
+
+- Finestra unica `ConfermaSimula` / `useConfermaSimula` (src/11): titolo «Simulare questa partita?», avversario, competizione
+  (campionato con la giornata, Coppa Nazionale col turno, Nazionale, Coppa delle Nazioni, Europeo/Mondiale), «Il risultato lo
+  decide la simulazione. Non potrai tornare indietro a giocarla.»; tasti «Annulla» a sinistra e «Simula» a destra, 44 px di
+  distanza a 360 px, alti 54 px. Testi in inglese con cpm-lang EN.
+- Punti coperti: Simula della Home (club e Nazionale), convocazione in Nazionale, Coppa delle Nazioni, Europeo/Mondiale
+  (src/18), Simula del prepartita (src/13), Simula dell'avviso «la partita in 3D non si carica» (src/15).
+- Annulla e Indietro del telefono lasciano tutto com'era (Indietro preme Annulla, con e senza il filo: src/19). Un tocco su
+  Simula nei primi 450 ms dal disegno della finestra non conferma (doppio tocco); i 450 ms contano dal disegno, perché su un
+  telefono lento i tocchi arrivati durante il calcolo vengono consegnati dopo.
+- Rosso `__CPM_NO_GSIMCONF = 1`: Simula parte al primo tocco come prima.
+- Sul banco (`?cpmtest=1` col banco dei controlli) la conferma è saltata (`__CPM_SIMCONF_SALTA = 1` in lib/harness.mjs), così le 36
+  prove che premono Simula una volta restano come sono: simula-v2, simula-home-940, partita-1006 verdi.
+- Guardiano `npm run conferma-simula`: statico sui sette punti + Home vera a 360/384/412, italiano e inglese (finestra nello schermo,
+  tasti lontani e non coperti, doppio tocco, Annulla, Indietro, Simula che simula davvero) + rosso bocciato.
+  Il prepartita e la Nazionale sono controllati solo nel codice (sul banco la strada fino al prepartita passa da conferenza e
+  finestre che il guardiano non attraversa in tempo).
+- Foto: giri/bug-carriera-3012/conferma-simula-360-384-412.png.
+
+### avviso3d-209
+Verde sulla base 829 (36/36, rosso bocciato): sul banco l'avviso dopo «Simula» c'è. Il rosso del treno non si riproduce qui.
+
+Catena grafica sul ramo: test:logic, save-compat 15/15, design-system, griglia-mobile 14×5 verdi.
+
+### avvio-233 (rosso sulla 828 senza padrone)
+- Parte (2), DIFETTO DEL GIOCO: con la rete lenta l'intro restava senza corpi e senza copertura per ~9 s (copertura tolta a 15,8 s
+  dal tocco su «Inizia i provini», corpi a 24,7 s). Causa: la copertura dell'intro nasce già sulla schermata di creazione (scena
+  preparata in anticipo) e il tetto di 20 s del giro 1202 partiva da lì. Ora il tetto conta da quando la copertura è davvero a
+  video (tetto di sicurezza 60 s dalla nascita). Rosso `__CPM_NO_GTETTO` (tetto dalla nascita): 18 campioni scoperti; verde 0.
+  Guardiano: avvio-233 parte 2. scene-sito-1202 verde nel braccio verde; il suo braccio rosso «non separa» come già nel
+  BLOCCO-RILASCI (non toccato qui).
+- Parte (1), peso: 3,80 MB sul filo prima del menu contro la soglia 3,50 (app1 3,04/0,95 · app2 7,98/2,42). Non è un errore della
+  prova: il codice è cresciuto. Passato a «Velocizzare avvio, schermate e partite lunghe».
+
+### Partita 2D a 360 e 384 (robot giocatore, due partite intere con prepartita, discorso del mister, sostituzione, fischio finale)
+Nessun testo tagliato, nessuno scorrimento orizzontale, nessuna sovrapposizione di testi rilevata dalla sonda. Visti e NON corretti:
+- «Salienti» salta di ~98 px dalla barra in basso sul campo quando, dopo la sostituzione, compare «Salta al fischio finale»
+  (e spariscono 1x/1,5x/2x). Zona di «Correggere gli ultimi difetti del backlog» (passo di Salta al fischio finale): passato a loro.
+- Tiri del riquadro un minuto indietro alla telecronaca: al 5' «Tiro centrale — parata facile» con tiri 0-0, al 6' 0-1. Effetto del
+  tick del tabellino; non toccato (motore: catena completa).
+- «Continua» in hl_result scende di 14 px una volta all'apertura del risultato (minore).
+- Possesso 80-20 al 6' sopra le 40 passate: è il conto dei passaggi, non il difetto corretto il 30/12.
+412 px non girato in questo giro. Foto: giri/bug-carriera-3012/partita2d-384-finale.png, partita2d-360-inizio.png.

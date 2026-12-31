@@ -1078,6 +1078,42 @@ function Modal({open=true,onClose,children,testa,title,footer,width=440,dismissa
     <Chi2797.Provider value={_q?_setChi:null}><ModalPannello testa={testa} title={title} footer={footer} onClose={onClose} dismissable={dismissable} width={width} style={style} cpm={pannelloCpm}>{children}</ModalPannello></Chi2797.Provider>
   </div>);
 }
+/* [conferma Simula · Antonio 31/12 «Il simula questa partita deve avere un messaggio di conferma, perché un giocatore per sbaglio può premerlo»]
+   UNA SOLA FINESTRA DI CONFERMA PER OGNI «SIMULA» DI UNA PARTITA (club, Nazionale, Coppa delle Nazioni, Europeo/Mondiale, pre-partita, 3D che
+   non arriva). Dice avversario e competizione e che non si torna indietro; «Annulla» a sinistra e «Simula» a destra, lontani; Annulla, il velo e
+   Indietro del telefono (data-indietro3984, letto da __CPM_BACK_APP) chiudono senza toccare niente. Un tocco nei primi 450 ms dall'apertura non
+   conta: il secondo tocco di un doppio tocco cade a vuoto. Testi in italiano e in inglese (cpm-lang). Rosso __CPM_NO_GSIMCONF = si simula al
+   primo tocco come prima. Guardiano conferma-simula. */
+const _gSimConf=()=>!(typeof window!=='undefined'&&window.__CPM_NO_GSIMCONF);
+const _enSimConf=()=>{try{return (typeof safeLS!=='undefined'&&safeLS.get("cpm-lang"))==="EN";}catch(_e){return false;}};
+function compSimConf(md,en){const t=md&&md.type;if(t==="national")return en?"National team":"Nazionale";if(t==="cup")return (en?"National Cup":"Coppa Nazionale")+(md.cupRoundName?" · "+md.cupRoundName:"");
+  if(t==="euro_group"||t==="euro")return en?"European cup":"Coppa europea";const g=md&&+md.matchday;return (en?"League":"Campionato")+(g>0?(en?" · matchday "+g:" · "+g+"ª giornata"):"");}
+function ConfermaSimula({info,onSi,onNo}){
+  const en=_enSimConf(),t0=React.useRef(Date.now()),fatto=React.useRef(false);
+  /* il dito che tocca due volte: i tocchi arrivati mentre la pagina disegna la finestra vengono consegnati dopo il disegno, quindi i 450 ms contano dal disegno, non dal calcolo */
+  React.useEffect(()=>{t0.current=Date.now();const r=requestAnimationFrame(()=>{t0.current=Date.now();});return()=>cancelAnimationFrame(r);},[]);
+  const si=()=>{if(fatto.current||Date.now()-t0.current<450){try{window.__CPM_SIMCONF_VUOTO=(window.__CPM_SIMCONF_VUOTO|0)+1;}catch(_e){}return;}fatto.current=true;onSi();};
+  const no=()=>{if(fatto.current)return;fatto.current=true;onNo();};
+  const opp=info&&info.opp,comp=info&&info.comp;
+  return(<Modal open dismissable onClose={no} width={400} z={10060} cpm="simconf" pannelloCpm="simconf-pannello" quadro={{cinema:0}} title={en?"Simulate this match?":"Simulare questa partita?"}>
+    <div data-cpm="simconf-corpo" style={{display:"flex",flexDirection:"column",gap:SP.md}}>
+      {(opp||comp)&&<div style={{display:"flex",flexDirection:"column",gap:2}}>
+        {opp&&<div data-cpm="simconf-avv" style={{fontSize:FS.bodyLg,fontWeight:FW.bold,color:TH.text,lineHeight:1.25}}>{(en?"vs ":"contro ")+opp}</div>}
+        {comp&&<div data-cpm="simconf-comp" style={{fontSize:FS.small,fontWeight:FW.semibold,color:TH.muted,lineHeight:1.3}}>{comp}</div>}</div>}
+      <div style={{fontSize:FS.small,color:TH.text,lineHeight:1.45}}>{en?"The result is decided by the simulation. You won't be able to go back and play it.":"Il risultato lo decide la simulazione. Non potrai tornare indietro a giocarla."}</div>
+      {info&&info.nota&&<div data-cpm="simconf-nota" style={{fontSize:FS.small,color:TH.muted,lineHeight:1.45}}>{info.nota}</div>}
+      <div style={{display:"flex",justifyContent:"space-between",gap:SP.xl,marginTop:SP.xs}}>
+        <Btn data-cpm="simconf-no" data-indietro3984="1" v="secondary" onClick={no} style={{flex:"0 1 42%",minHeight:48}}>{en?"Cancel":"Annulla"}</Btn>
+        <Btn data-cpm="simconf-si" v="primary" onClick={si} style={{flex:"0 1 42%",minHeight:48}}>{en?"Simulate":"Simula"}</Btn>
+      </div>
+    </div>
+  </Modal>);}
+function useConfermaSimula(){
+  const[c,setC]=useState(null);
+  const chiedi=(info,fn,annulla)=>{if(!_gSimConf()||(_CPM_TEST&&window.__CPM_SIMCONF_SALTA===1)/* sul banco (harness) le prove di prima simulano al primo tocco: chi prova la finestra scrive __CPM_SIMCONF_SALTA = 0 */){fn();return;}try{(window.__CPM_SIMCONF=window.__CPM_SIMCONF||[]).push({t:Date.now(),opp:info&&info.opp||null,comp:info&&info.comp||null});}catch(_e){}setC({info:info||{},fn,annulla});};
+  const nodo=c?<ConfermaSimula key={c.info.opp||"x"} info={c.info} onSi={()=>{const f=c.fn;setC(null);f();}} onNo={()=>{const a=c.annulla;setC(null);if(a)a();}}/>:null;
+  return{chiedi,nodo,aperta:!!c};
+}
 /* [7.999.162 PO-230, foto PO sulla 7.999.160: «La tua storia» in finestra mostrava il titolo con la freccia della fisarmonica e poi
    «LA TUA STORIA» dentro, con l'aspetto del riquadro della home] UNA CARD DELLA HOME IN FINESTRA DIVENTA UN MODAL. Si smonta la Card:
    titolo = il titolo della fisarmonica (momento) o, se manca, l'occhiello maiuscolo in testa (o il titolo in grassetto in testa); l'occhiello
@@ -5606,7 +5642,12 @@ function AttesaScena1175a({nome,pct,sotto,marca}){_css1175a();const d=React.useM
 function copri233(host,urls,pr,nome){try{if(!_g233()||!host||typeof document==='undefined')return ()=>{};let el=null,iv=0,finito=false;const t0=Date.now();
   const reg={nome:nome||'?',t0,vista:false,ms:null,esito:null};try{const w=(window.__CPM_G233=window.__CPM_G233||{});(w.coperture=w.coperture||[]).push(reg);}catch(_e){}
   urls.forEach(u=>{try{if(_glbCache[u])_segna233(u,_glbCache[u]);}catch(_e){}});
-  let mx=0;const agg=()=>{if(!el)return;const p=mx=Math.max(mx,Math.round(avanz233(urls)*100));el.setAttribute('data-pct',String(p));el.querySelector('[data-b]').style.width=Math.max(4,p)+'%';el.querySelector('[data-p]').textContent=p+'%';};
+  /* [settimo giro bug 31/12, avvio-233 parte 2] la copertura dell'intro nasce gia' sulla schermata di creazione (scena preparata in anticipo,
+     ospite ancora nascosto) e il tetto di 20 s partiva da li': con la rete lenta la copertura spariva 4 s dopo l'apertura vera e la scena
+     restava SENZA CORPI per altri 9 s (misurato: copertura tolta a 15,8 s dal tocco, corpi a 24,7 s). Ora il tetto conta da quando la
+     copertura e' davvero a video; oltre 60 s dalla nascita resta il tetto di sicurezza. Rosso __CPM_NO_GTETTO = tetto dalla nascita. */
+  const _gTetto=!(typeof window!=='undefined'&&window.__CPM_NO_GTETTO);let tVis=0;
+  let mx=0;const agg=()=>{if(!el)return;if(_gTetto&&!finito){const _r=el.getBoundingClientRect();if(_r.width>0&&_r.height>0&&!tVis)tVis=Date.now();if(tVis&&Date.now()-tVis>=20000&&!(window.__CPM_NO_G1202)){via('tetto');return;}}const p=mx=Math.max(mx,Math.round(avanz233(urls)*100));el.setAttribute('data-pct',String(p));el.querySelector('[data-b]').style.width=Math.max(4,p)+'%';el.querySelector('[data-p]').textContent=p+'%';};
   const tm=setTimeout(()=>{if(finito)return;el=document.createElement('div');el.setAttribute('data-cpm','attesa233');el.setAttribute('data-scena',nome||'');el.setAttribute('role','status');
     if(_g1175a()){_css1175a();const d=_dati1175a(nome);el.setAttribute('data-att1175a','');el.style.cssText='position:absolute;inset:0;z-index:3;background:'+d.fondo+';display:flex;flex-direction:column;align-items:center;'+(typeof _quadri2797==="function"&&_quadri2797()?'justify-content:flex-end;padding:0 26px 9%;':'justify-content:center;padding:0 26px;')+'text-align:center;font-family:inherit;';
       el.innerHTML='<div data-pal1175a style="width:64px;height:64px;border-radius:50%;border:2px solid '+(d.chiaro||d.c)+';background:'+(d.chiaro?'rgba(255,255,255,.16)':d.c+'22')+';display:flex;align-items:center;justify-content:center;font-size:32px;margin-bottom:14px">'+segnoHtml2797('⚽',34)+'</div><div style="font-size:12px;font-weight:800;color:rgba(255,255,255,0.62);letter-spacing:1.6px;text-transform:uppercase;margin-bottom:4px">Caricamento dei giocatori</div><div style="font-size:20px;font-weight:900;color:#fff;margin-bottom:8px">'+d.tit+'</div><div style="font-size:13px;color:rgba(255,255,255,0.78);line-height:1.5;max-width:300px;margin-bottom:14px">'+d.tip+'</div><div data-binario302 style="width:min(260px,70%);height:8px;background:'+(_g302()?TINTE.tasto:'rgba(255,255,255,0.14)')+';border-radius:999px;overflow:hidden"><div data-b style="height:100%;width:4%;background:'+(_g302()?_sfum302():d.c)+';border-radius:999px;transition:width .3s linear"></div></div><div data-p style="margin-top:8px;font-size:12px;color:rgba(255,255,255,0.6);font-variant-numeric:tabular-nums">0%</div>';}else{
@@ -5620,7 +5661,8 @@ function copri233(host,urls,pr,nome){try{if(!_g233()||!host||typeof document==='
      modello appeso: presentazione, parata, ritiro e spogliatoio coperti oltre 30 s, nessuna uscita. Ora dopo 20 s la schermata se ne va
      (esito 'tetto') e la scena va avanti: i corpi entrano quando arrivano, come gia' fa la promessa. Stesso tetto dell'attesa dei corpi in
      partita (giro 1200). Rosso __CPM_NO_G1202 = attesa senza tetto. */
-  if(!(typeof window!=='undefined'&&window.__CPM_NO_G1202))setTimeout(()=>via('tetto'),20000);
+  if(!(typeof window!=='undefined'&&window.__CPM_NO_G1202))setTimeout(()=>{if(!_gTetto)via('tetto');},20000);
+  if(_gTetto&&!(typeof window!=='undefined'&&window.__CPM_NO_G1202))setTimeout(()=>via('tetto'),60000);
   return via;}catch(_e){return ()=>{};}}
 // [6.95.0 collaudo PO «a volte il CH38 non viene caricato subito, iniziano la partita i soldatini»] PREFETCH
 //   al BOOT: i 12 GLB del CH38 partono in download appena il gioco carica (cache _glbCache condivisa col match)

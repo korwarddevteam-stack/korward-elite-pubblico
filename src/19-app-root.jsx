@@ -1393,7 +1393,7 @@ function App(){
         const testo=b=>((b.getAttribute("aria-label")||"")+"|"+(b.innerText||"").trim()).toLowerCase();
         const esce=b=>testo(b).split("|").some(t=>/^\W*(chiudi|salta|annulla|indietro|torna|rimanda a dopo|più tardi|ci penso|ho capito|continua|tocca per continuare)\b/.test(t)||/^[×✕‹←]$/.test(t.trim()));
         if(q&&!(campo&&vis(campo))){const bt=[...q.querySelectorAll('button,[role="button"]')].filter(vis);
-          const x=bt.find(b=>/^\W*(chiudi|annulla|indietro|torna|rimanda a dopo|più tardi)\b/.test(testo(b).split("|")[1])||/^chiudi/.test(testo(b))||/^[×✕‹←]$/.test((b.innerText||"").trim()))||bt.find(esce)||(bt.length===1&&!/firm|accett|confer|rinnov|trasfer|compr|pag|acquist|rifiut|scegli/i.test(bt[0].textContent||"")?bt[0]:null);
+          const x=bt.find(b=>b.hasAttribute("data-indietro3984"))/* [conferma Simula] Indietro = Annulla, anche in inglese */||bt.find(b=>/^\W*(chiudi|annulla|indietro|torna|rimanda a dopo|più tardi)\b/.test(testo(b).split("|")[1])||/^chiudi/.test(testo(b))||/^[×✕‹←]$/.test((b.innerText||"").trim()))||bt.find(esce)||(bt.length===1&&!/firm|accett|confer|rinnov|trasfer|compr|pag|acquist|rifiut|scegli/i.test(bt[0].textContent||"")?bt[0]:null);
           if(x){x.click();return "handled";}
           if(!bt.length){q.click();return "handled";}
           _avv1570("Scegli una risposta per andare avanti.");return "stay";}
@@ -1403,7 +1403,7 @@ function App(){
         const _vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0;};
         const _dl=[...document.querySelectorAll('[role="dialog"]')].filter(_vis);const _d=_dl[_dl.length-1];
         if(_d){const _bt=[..._d.querySelectorAll("button")].filter(_vis);
-          const _x=_bt.find(b=>b.getAttribute("aria-label")==="Chiudi"||/^(chiudi|[×✕])$/i.test((b.textContent||"").trim()));
+          const _x=_bt.find(b=>b.hasAttribute("data-indietro3984")||b.getAttribute("aria-label")==="Chiudi"||/^(chiudi|[×✕])$/i.test((b.textContent||"").trim()));
           const _unico=_bt.length===1&&!/firm|accett|confer|rinnov|trasfer|compr|pag|acquist|rifiut|scegli/i.test(_bt[0].textContent||"")?_bt[0]:null;
           if(_x||_unico){(_x||_unico).click();return "handled";}
           _avv1570("Scegli una risposta per chiudere la finestra.");return "stay";}

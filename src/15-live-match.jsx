@@ -2691,6 +2691,7 @@ const _g3896=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3896);
 function Tic3896({reg,f}){const [n,setN]=useState(0);useEffect(()=>{const g=()=>setN(k=>k+1);reg.current=g;return()=>{if(reg.current===g)reg.current=null;};},[reg]);
   try{const W=window.__CPM_W3896||(window.__CPM_W3896={tic:0,partita:0,saltati:0});W.tic++;}catch(_e){}return f(n);}
 function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN=0,onMatchEnd,isMatchHome=true,benchStart,benchReason="",entryMinute=60,titleStakes=null,mdEuroPhase=null,onQuit=null,onSimulateNat=null,resumeState=null,soloHL=false,onSimula209=null,prePartita246=false,modo903=null,onModo903=null,onTip929=null,onFine3506=null,torneo3770=null}){/* [giro 903 · PO-454] modo903: il modo ricordato («intera»/«salta»/«solo»), scelto col tasto unico della finestra della settimana: la pre-partita si salta e si applica quel modo · onModo903(m): la pre-partita dice alla carriera quale modo hai scelto *//* [giro 929 PO-714] onTip929(k): segna nel salvataggio un suggerimento del primo giorno gia' visto (solo carriera) *//* [giro 246 PO-508] prePartita246: il provino vero (src/17) passa dalla schermata pre-partita *//* [giro 209 PO-470] onSimula209: «Simula» dall'avviso «3D non caricabile» (CareerApp: stesso percorso del tasto Simula) *//* [giro 166 PO-364 C] soloHL: partita a SOLI HIGHLIGHT, scelta nel prompt per le gare senza posta *//* [7.150.0] resumeState: ripresa DENTRO la partita dopo background (clock/punteggio salvati → rientra in fase playing) *//* [7.14.0] onSimulateNat: Simula dal pre-partita per le gare di Nazionale (entrate dal CTA, senza altra uscita) *//* [6.77.0] onQuit: uscita pulita dal matchday (pre-partita, nessuno stato toccato) *//* [6.74.0 QA-28] mdEuroPhase: fase KO della voce calendario → il banner rigori usa lo STESSO seed della risoluzione */
+  const _simConf15=useConfermaSimula();/* [conferma Simula · Antonio 31/12] anche il Simula dell'avviso «la partita in 3D non si carica» chiede conferma */
   const _rsCk138=resumeState?clamp(resumeState.clock|0,1,88):0;/* [7.150.0] minuto di ripresa dopo background (0 = partita normale) */
   /* [giro 3795 · PO-4022] CHI PARTE DALLA PANCHINA (O E' GIA' USCITO) RITROVA LA PARTITA DOV'ERA. L'istantanea si scriveva solo con l'eroe in campo:
      app chiusa mentre era in panchina = partita dal primo minuto; chiusa dopo il cambio = si tornava in campo a prima del cambio, coi minuti da
@@ -14867,10 +14868,10 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                       style={{..._b209,border:"none",background:"#f59e0b",color:"#1a1206"}}>
                       <span style={{fontSize:FS.subhead,fontWeight:FW.black}}>↻ Riprova</span>
                       <span style={{fontSize:FS.caption,fontWeight:FW.semibold,opacity:0.85}}>Carica di nuovo la partita in 3D</span></button>
-                    <button type="button" data-cpm="avviso3d209-simula" className="cpm-press" onClick={_simula209}
+                    <button type="button" data-cpm="avviso3d209-simula" className="cpm-press" onClick={()=>_simConf15.chiedi({opp:(opponent&&(opponent.n||opponent.name))||null,comp:context==="national"||/^euroMondiale/.test(String(context))?(_enSimConf()?"National team":"Nazionale"):context==="cup"?(_enSimConf()?"National Cup":"Coppa Nazionale"):null},_simula209)}
                       style={{..._b209,border:"1px solid rgba(255,255,255,0.35)",background:"rgba(255,255,255,0.08)",color:"#fff"}}>
                       <span style={{fontSize:FS.subhead,fontWeight:FW.black}}>Simula</span>
-                      <span style={{fontSize:FS.caption,fontWeight:FW.semibold,opacity:0.8}}>La partita si gioca da sola: vedi subito il risultato</span></button>
+                      <span style={{fontSize:FS.caption,fontWeight:FW.semibold,opacity:0.8}}>La partita si gioca da sola: vedi subito il risultato</span></button>{_simConf15.nodo}
                   </div>
                 </div>);})()}
               {phase==="walkout"&&walkHold74&&(
