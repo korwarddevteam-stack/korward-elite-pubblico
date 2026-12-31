@@ -7,18 +7,19 @@
    SCELTA   una finestra con due risposte non si chiude e non sceglie da sola: domanda, «Resta» la lascia aperta
    PROVINI  pre-partita del provino: domanda, «Esci» → Home con «Riprendi i provini» → di nuovo nel provino · OFFERTE uguale, con lo stesso salvataggio libero
    APP      gli stessi passi con la pagina in modalita' app (rientro in partita, pausa, domanda, uscita; provini)
-   ROSSO (CPM_ROSSO=1, __CPM_NO_G4069): dalle offerte dei club cinque Indietro non hanno effetto. Uso: node indietro-4069.mjs · CPM_FOTO=<cartella> · CPM_PARTI=partita,provini,offerte,app */
+   ROSSO (CPM_ROSSO=1, __CPM_NO_G4069): dalle offerte dei club cinque Indietro non hanno effetto. Uso: node indietro-4069.mjs · CPM_FOTO=<cartella> · CPM_PARTI=partita,rigori,provini,offerte,app
+   RIGORI   (giro 4070) quarto di coppa pareggiato: domanda, i tiri aspettano, «Resta» li fa ripartire, «Esci» registra la gara col suo risultato. Rosso: CPM_ROSSO=1 CPM_PARTI=rigori (__CPM_NO_G4070) */
 if (!process.env.CPM_CHROME) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 import fs from 'node:fs';
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
-const ROSSO = process.env.CPM_ROSSO === '1', FOTO = process.env.CPM_FOTO, PARTI = (process.env.CPM_PARTI || 'partita,provini,offerte,app').split(',');
+const ROSSO = process.env.CPM_ROSSO === '1', FOTO = process.env.CPM_FOTO, PARTI = (process.env.CPM_PARTI || 'partita,rigori,provini,offerte,app').split(',');
 const F = JSON.parse(fs.readFileSync(new URL('./fixtures/save-c177-s1w15.json', import.meta.url))), SAVE = F['cpm-v3'] ? JSON.parse(F['cpm-v3']) : F.player ? F : { phase: 'career', player: F };
 SAVE.player.coachPactSeason = SAVE.player.season; SAVE.player.tutorialDone = true;
 const srv = await startServer(), port = srv.address().port, b = await launchBrowser(), cad = [], err = []; let fatte = 0;
 const dice = (ok, t) => { fatte++; console.log(`  ${ok ? '✓' : '✗'} ${t}`); if (!ok) cad.push(t); };
 const apri = async (memoria, app) => { const c = await b.newContext({ viewport: { width: 384, height: 758 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' }), p = await c.newPage(); await installCdnRoutes(p); p.on('pageerror', e => err.push(e.message.slice(0, 160)));
-  await p.addInitScript(([m, r, a]) => { window.__CPM_GLB = false; window.__CPM_G2794 = 1; window.__CPM_RESUME_TEST = 1; if (r) window.__CPM_NO_G4069 = 1;
-    try { if (a) sessionStorage.setItem('cpm-app-twa', '1'); if (!sessionStorage.getItem('g')) { for (const k in m) localStorage.setItem(k, m[k]); sessionStorage.setItem('g', '1'); } } catch (_e) {} }, [memoria, ROSSO, app]);
+  await p.addInitScript(([m, r, a]) => { window.__CPM_GLB = false; window.__CPM_G2794 = 1; window.__CPM_RESUME_TEST = 1; if (r === 2) window.__CPM_NO_G4070 = 1; else if (r) window.__CPM_NO_G4069 = 1;
+    try { if (a) sessionStorage.setItem('cpm-app-twa', '1'); if (!sessionStorage.getItem('g')) { for (const k in m) localStorage.setItem(k, m[k]); sessionStorage.setItem('g', '1'); } } catch (_e) {} }, [memoria, ROSSO ? (process.env.CPM_PARTI === 'rigori' ? 2 : 1) : 0, app]);
   await p.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html${app ? '' : '?cpmtest=1'}`, { waitUntil: 'load', timeout: 120000 }); await p.waitForFunction(() => document.querySelectorAll('button').length > 1, null, { timeout: 90000 }); await sleep(900); return p; };
 const st = p => p.evaluate(() => { const V = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden'; }, M = window.__CPM_BACK_MATCH, z = document.querySelector('[data-cpm="pausa475"]');
   return { fase: M ? M.fase : null, domanda: (document.querySelector('[data-cpm="esci4069-pannello"]') || {}).innerText || '', analisi: !!document.querySelector('[data-cpm="analisi217"]'), nav: !!document.querySelector('.cpm-nav-tabs'), pausa: z && V(z) ? z.getAttribute('aria-pressed') : null, testo: document.body.innerText.replace(/\s+/g, ' ') }; }).catch(() => null);
@@ -28,7 +29,7 @@ const finche = async (p, f, n = 60) => { for (let i = 0; i < n; i++) { const s =
 const foto = async (p, n) => { if (FOTO) await p.screenshot({ path: `${FOTO}/${n}.png` }).catch(() => null); };
 const alPre = async p => { await p.evaluate(() => { window.__CPM_CAREER.dismiss(); return window.__CPM_CAREER.playMatch(); }); const s = await finche(p, s => s.fase === 'matchday'); await sleep(2500); return s; };
 let memoriaPartita = null;
-if (ROSSO) { const p = await apri({ 'cpm-trial-prog': JSON.stringify({ ph: 'offers', p: { ...SAVE.player, proStatus: 'u18', season: 1, week: 1, matchHistory: [], calendar: [], club: null }, res: [1, 2, 3].map(() => ({ goals: 1, assists: 1, rating: 7, gf: 2, gs: 1 })), slot: 1 }) }, true);
+if (ROSSO && !PARTI.includes('rigori') || ROSSO && PARTI.length > 1) { const p = await apri({ 'cpm-trial-prog': JSON.stringify({ ph: 'offers', p: { ...SAVE.player, proStatus: 'u18', season: 1, week: 1, matchHistory: [], calendar: [], club: null }, res: [1, 2, 3].map(() => ({ goals: 1, assists: 1, rating: 7, gf: 2, gs: 1 })), slot: 1 }) }, true);
   await sleep(2500); let s = await st(p); const t0 = s.testo; for (let i = 0; i < 5; i++) s = await indietro(p); const cade = !s.domanda && /offert|club/i.test(t0) && !/Nuova carriera/.test(s.testo);
   console.log(cade ? '✅ indietro-4069 rosso: dalle offerte cinque Indietro non portano da nessuna parte' : '❌ indietro-4069 rosso: non cade (' + s.testo.slice(0, 160) + ')'); await b.close(); srv.close(); process.exit(cade ? 0 : 1); }
 if (PARTI.includes('partita') || PARTI.includes('app')) { const p = await apri({ 'cpm-v3': JSON.stringify(SAVE) });
@@ -62,6 +63,22 @@ if (PARTI.includes('partita') || PARTI.includes('app')) { const p = await apri({
   for (let i = 0; i < 12; i++) { s = await st(p); if (s.nav && !(await p.evaluate(() => [...document.querySelectorAll('[role=dialog]')].some(d => d.getBoundingClientRect().width > 0)))) break; await p.evaluate(() => window.__CPM_CAREER.dismiss()); await sleep(600); }
   await p.evaluate(() => { const d = document.createElement('div'); d.setAttribute('role', 'dialog'); d.id = 'scelta'; d.style.cssText = 'position:fixed;left:10px;top:180px;width:364px;height:380px;background:#222;z-index:9999'; d.innerHTML = '<p>Offerta</p><button>Accetta</button><button>Rifiuta</button>'; window.__sc = 0; d.querySelectorAll('button').forEach(x => x.onclick = () => window.__sc++); document.body.appendChild(d); });
   s = await indietro(p); await foto(p, 'scelta'); dice(/serve una risposta/.test(s.domanda), 'scelta obbligata: domanda'); s = await indietro(p); dice(!s.domanda && await p.evaluate(() => !!document.getElementById('scelta') && window.__sc === 0), '«Resta»: la scelta e\' ancora li\', nessuna risposta data');
+  await p.context().close(); }
+if (PARTI.includes('rigori')) { const S = JSON.parse(JSON.stringify(SAVE)), P = S.player, w = P.week; P.weekLived = true;
+  P.cup = { active: true, round: 2, eliminated: false, champion: false, results: [] }; const av = (P.calendar || []).find(m => m.opponentId && !m.played);
+  P.calendar = (P.calendar || []).filter(m => m.week !== w).concat({ matchday: 992, week: w, opponentId: av.opponentId, opponentName: av.opponentName, isHome: true, played: false, result: null, type: 'cup', competition: 'Coppa Nazionale', cupRound: 2, cupRoundName: 'Ottavi' });
+  const p = await apri({ 'cpm-v3': JSON.stringify(S) }); await tocca(p, '^Continua'); await p.waitForFunction(() => !!document.querySelector('.cpm-nav-tabs button') && !!window.__CPM_CAREER, null, { timeout: 60000 }); await sleep(800);
+  let s = await alPre(p); await p.evaluate(() => window.__CPM_AUTOPLAY(true, { seed: 5, policy: 'seeded', tickMs: 300 })); s = await finche(p, s => s.fase === 'playing', 120); await p.evaluate(() => { window.__CPM_AUTOPLAY(false); window.__CPM_SO_FORCE(); });
+  s = await finche(p, s => s.fase === 'shootout', 30); const passo = () => p.evaluate(() => window.__CPM_SO3980 && window.__CPM_SO3980().step); for (let i = 0; i < 80 && !((await passo()) >= 1); i++) await sleep(400);
+  if (s.fase !== 'shootout') dice(false, 'NON GIUDICATO: rigori mai partiti, fase ' + s.fase); else {
+    s = await indietro(p); await foto(p, 'rigori'); if (!ROSSO) dice(/dai rigori/.test(s.domanda) && /non si rigioca/.test(s.domanda), 'rigori finali: domanda «' + s.domanda.replace(/\s+/g, ' ').slice(0, 60) + '»');
+    const k0 = await passo(); await sleep(6000); const k1 = await passo(); if (!ROSSO) dice(k0 === k1, `i tiri aspettano la risposta (${k0} → ${k1})`);
+    if (!ROSSO) { await indietro(p); for (let i = 0; i < 40 && (await passo()) === k1; i++) await sleep(400); dice((await passo()) > k1, '«Resta»: la serie riparte'); }
+    s = await st(p); if (!s.domanda) s = await indietro(p); await tocca(p, 'esci4069-si'); await sleep(3500);
+    const g = await p.evaluate(() => { const q = window.__CPM_CAREER.snapshot(), m = (q.calendar || []).find(x => x.matchday === 992); return { giocata: !!(m && m.played), storia: (q.matchHistory || []).length, res: m && m.result }; }); s = await st(p); await foto(p, 'rigori-dopo');
+    if (ROSSO) { console.log(!g.giocata ? '✅ indietro-4069 rosso rigori: la gara resta da rigiocare' : '❌ indietro-4069 rosso rigori: non cade'); await b.close(); srv.close(); process.exit(!g.giocata ? 0 : 1); }
+    dice(!s.fase && g.giocata, '«Esci» dai rigori: gara registrata, non si rigioca (' + JSON.stringify(g.res) + ')');
+    const g1 = g.storia; await p.reload(); await sleep(3000); await tocca(p, '^Continua'); await p.waitForFunction(() => !!window.__CPM_CAREER, null, { timeout: 60000 }).catch(() => {}); await sleep(3500); const g2 = await p.evaluate(() => window.__CPM_CAREER ? (window.__CPM_CAREER.snapshot().matchHistory || []).length : -1); dice(g2 === g1, `riaperta l'app il risultato c'e' una volta sola (${g1} → ${g2})`); }
   await p.context().close(); }
 const EROE = { ...SAVE.player, proStatus: 'u18', season: 1, week: 1, matchHistory: [], calendar: [], club: null };
 const ris = [{ goals: 1, assists: 0, rating: 7, gf: 2, gs: 1 }, { goals: 2, assists: 1, rating: 8, gf: 3, gs: 1 }, { goals: 1, assists: 1, rating: 7.5, gf: 2, gs: 0 }];

@@ -15,7 +15,8 @@ Richiesta di Antonio, 31/12 21:36: «Deve essere sempre possibile tornare indiet
 | Ingresso in campo | domanda «Vuoi uscire dalla partita?» |
 | In gioco | pausa, poi domanda; un altro Indietro fa riprendere |
 | «Esci» in partita (dal 3' all'89') | menu; «Continua» riporta in campo allo stesso punto |
-| «Esci» prima del 3' o ai rigori | Home della carriera, la gara si rigioca |
+| «Esci» prima del 3' | Home della carriera, la gara si rigioca |
+| «Esci» durante i rigori finali | la gara si chiude col suo risultato, non si rigioca (giro 4070) |
 | Fine partita | chiude i dettagli, poi carriera |
 | Provini, offerte dei club | domanda; dalla Home «Riprendi i provini» / «Torna alle offerte dei club» |
 | Scelta obbligata | domanda; nessuna risposta viene data al posto del giocatore |
@@ -32,3 +33,9 @@ Codice: src/15 (`__CPM_BACK_MATCH`), src/17 (tasto di ripresa), src/18 (`_alMenu
 ## Limiti
 - Provato su Chromium con `page.goBack` e con la modalità app attivata nella pagina, non su un telefono vero con l'app di Google Play.
 - Non girati: gate, catena completa.
+
+## Giro 4070 / PO-4297: uscire dai rigori finali
+- Al fischio il risultato è già deciso (stesso seme della carriera) e scritto in `cpm-pending-mr`; la serie è solo da vedere, nessun tiro lo sceglie il giocatore. Chiudere l'app lo salvava, «Esci» invece lasciava la gara da rigiocare.
+- Ora «Esci» registra quel risultato. Mentre la domanda è aperta i tiri aspettano; con «Resta» il rigore in corso si rivede da capo.
+- Riprendere la serie a metà non serve: l'esito non può cambiare.
+- Prova: parte `rigori` di `indietro-4069`; rosso `__CPM_NO_G4070` (`CPM_ROSSO=1 CPM_PARTI=rigori`).

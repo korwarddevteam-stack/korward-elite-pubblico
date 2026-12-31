@@ -1388,7 +1388,7 @@ function App(){
     else if(phase==="trial")q=M&&M.fase!=="matchday"&&M.fase!=="ended"?{t:"Vuoi uscire dal provino?",d:"Questo provino si rigioca dall'inizio. Quelli già finiti restano: li ritrovi dalla schermata iniziale."}:{t:"Vuoi uscire dai provini?",d:"Li ritrovi dalla schermata iniziale, da dove sei arrivato."};
     else if(M&&phase==="career"){const m=M.salva();
       q=m>0?{t:"Vuoi uscire dalla partita?",d:`La partita si ferma al ${m}' e la riprendi con «Continua».`,m}
-        :M.fase==="shootout"?{t:"Vuoi uscire dalla partita?",d:"I rigori non si possono riprendere: la partita si rigioca dall'inizio."}
+        :M.fase==="shootout"?{t:"Vuoi uscire dai rigori?",d:"La gara non si rigioca: il risultato è già salvato, rigori compresi. Se esci non vedi gli altri tiri e scopri subito com'è finita."}/* [giro 4070] */
         :{t:"Vuoi uscire dalla partita?",d:"La partita si rigioca dall'inizio, quando vuoi."};}
     else q={t:"Vuoi uscire?",d:"Per andare avanti qui serve una risposta. Se esci, la carriera resta salvata fino a questo punto, ma questa domanda potrebbe non tornare."};
     if(M)M.pausa(true);setAvv1570(null);setEsci4069(q);return "handled";};
