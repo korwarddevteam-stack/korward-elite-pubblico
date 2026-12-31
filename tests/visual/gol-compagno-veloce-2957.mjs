@@ -5,7 +5,7 @@
 import { spawn } from 'node:child_process'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
 const CASI = (process.env.CPM_CASI || '887:3,893:6').split(',').map(x => x.split(':'));
 const gira = ([seme, hl], rosso) => new Promise(fine => { const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gc2957-'));
-  const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: 'ignore', env: { ...process.env, CPM_OUT: dir, CPM_SEME: seme, CPM_HL: hl, CPM_POLITICA: 'shot', CPM_OGNI: '900', CPM_ARRAY: '__CPM_G2957', CPM_FLAGS: rosso ? '__CPM_NO_G2957' : '' } });
+  const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: 'ignore', env: { ...process.env, CPM_OUT: dir, CPM_SEME: seme, CPM_HL: hl, CPM_POLITICA: 'shot', CPM_OGNI: '900', CPM_ARRAY: '__CPM_G2957', CPM_FLAGS: rosso ? '__CPM_NO_G2957,__CPM_NO_G3949' : '__CPM_NO_G3949' /* [giro 3949] il tiro nuovo parte un metro piu' avanti: il rosso si giudica sul tiro di prima */ } });
   p.on('exit', () => { let A = []; try { A = JSON.parse(fs.readFileSync(dir + '/array.json')) || []; } catch (e) {} fs.rmSync(dir, { recursive: true, force: true });
     if (process.env.CPM_DUMP) console.log(rosso ? 'rosso' : 'verde', JSON.stringify(A.slice(0, 14).map(r => r.slice(1))));
     const V = A.filter(r => r[1] < 48.6).map(r => r[2]); fine(V.length ? { n: V.length, min: Math.min(...V) } : null); }); });
