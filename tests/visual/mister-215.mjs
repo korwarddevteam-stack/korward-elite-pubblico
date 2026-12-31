@@ -18,7 +18,7 @@ for (const rosso of [false, true]) {
   await page.waitForFunction(() => !!window.__CPM_CAREER, null, { timeout: 20000 }); await sleep(1500);
   try { await page.evaluate(() => window.__CPM_CAREER.dismiss()); } catch (e) {}
   const omo = await page.evaluate((s) => { const p = s.player || s; const usati = new Set((p.coachHistory || []).map(c => c.name).concat(p.coach ? [p.coach.name] : []));
-    let n = 0, tot = 0; const es = []; for (const c of CLUBS.filter(x => !x.isU18)) { tot++; const co = coachDiClub23(c, p.season || 1, p); if (co && usati.has(co.name)) { n++; if (es.length < 3) es.push(c.n + ' → ' + co.name); } }
+    let n = 0, tot = 0; const es = []; for (const c of CLUBS.filter(x => !x.isU18)) { tot++; const co = coachDiClub23(c, p.season || 1, p); if (co && usati.has(co.name) && (misterDiClub4027(c, p.season || 1, p) || {}).n !== co.name/* [giro 4027] non un omonimo: e' proprio il tuo ex mister, che oggi allena li' */) { n++; if (es.length < 3) es.push(c.n + ' → ' + co.name); } }
     return { club: tot, conOmonimo: n, esempi: es }; }, save);
   await page.evaluate(() => window.__CPM_CAREER.goTab('profile'));
   await sleep(1500);
