@@ -450,7 +450,32 @@ function quota1014(p){const s=(p&&p.season)||1;const e=((p&&p.coachHistory)||[])
 function esonero1014(p,nuovo){if(!_g1014())return{};const old=(p&&p.coach)||{};const s=(p&&p.season)||1;
   const rigo={name:old.name||"Il Mister",style:old.style||"Bilanciato",season:s,club:(p.club&&(p.club.n||p.club.name))||null,goals:p.goals||0,assists:p.assists||0,matches:p.matches||0,ovr:p.ovr||60,coachTrust:p.coachTrust||60,esonerato1014:true,week:p.week||1};
   return{coach:{name:nuovo.name,style:nuovo.style,trustMod:nuovo.trustMod||0},coachHistory:[...((p&&p.coachHistory)||[]),rigo].slice(-20)};}
-function coachDiClub23(club,season,p){try{const k=String((club&&(club.id||club.n))||"x")+"|"+(season||1);let h=0;for(let i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))|0;h=Math.abs(h);
+/* [giro 4027 · PO-4254, Antonio 31/12 «anche nelle altre partita, sarebbe carino sapere chi sono gli ex compagni o mister che affronta l'eroe»]
+   DOVE ALLENANO GLI EX MISTER. Il legame e' solo quello scritto nello storico allenatori (nome, stagione, club; dove il club manca lo dice lo
+   storico delle stagioni, se quella stagione ne ha uno solo): niente storico, niente ex mister. Dove allena oggi lo decide il mondo, sempre uguale
+   per la stessa carriera: chi era in panchina quando sei andato via ci resta da una a tre stagioni; chi e' stato cambiato o esonerato, o ha finito,
+   trova un altro club dello stesso campionato (stagioni di due o tre anni, per otto stagioni al massimo). coachDiClub23 lo legge per primo, quindi
+   prepartita, formazioni, offerte e firma dicono lo stesso nome. Nessun campo salvato. Rosso __CPM_NO_G4027. */
+function _no4027(){try{return typeof window!=="undefined"&&!!window.__CPM_NO_G4027;}catch(_e){return false;}}
+function _primavera4027(h){return/primavera/i.test(String((h&&h.league)||"")+" "+String((h&&h.club)||""));}/* la Primavera ha lo stesso id del club: i grandi di allora non erano compagni */
+const _EXM4027=new WeakMap();
+function exMister4027(p){const CH=(p&&p.coachHistory)||[];if(_no4027()||!CH.length||(p.proStatus||"u18")!=="pro")return[];
+  const mio=(p.club&&p.club.id)||"",ora=(p.coach&&p.coach.name)||"",k=mio+"|"+ora+"|"+(p.history||[]).length,m0=_EXM4027.get(CH);if(m0&&m0.k===k)return m0.v;
+  const di=new Map();for(const c of CH){if(!c||!c.name||typeof c.season!=="number"||c.name===ora)continue;
+    let n=c.club;if(!n){const S=[...new Set((p.history||[]).filter(h=>h&&(h.season|0)===(c.season|0)).map(h=>h.club))];n=S.length===1?S[0]:null;}
+    const club=n&&CLUBS.find(x=>x&&!x.isU18&&x.n===n);if(!club)continue;/* Primavera o club sconosciuto: non si dice niente */
+    if(!di.has(c.name))di.set(c.name,[]);di.get(c.name).push({c,club});}
+  const v=[...di].map(([name,L])=>{const u=L[L.length-1],s0=u.c.season,h=_mix32(hashStr(name+"|"+u.club.id+"|4027|"+s0));
+    const via=!!(u.c.coachChanged||u.c.esonerato1014||u.club.id===mio),anni=new Set(L.filter(x=>x.club.id===u.club.id).map(x=>x.c.season)).size;
+    const tappe=[];let da=s0;if(!via){da=s0+1+h%3;tappe.push({id:u.club.id,da:s0,a:da});}
+    const P=CLUBS.filter(x=>x&&!x.isU18&&x.lg===u.club.lg&&x.id!==u.club.id&&!/-nt$/.test(String(x.id)));
+    if(P.length)for(let i=0,s=da+1;s<=s0+8;i++){const g=_mix32(h+i*7919),a=Math.min(s0+8,s+1+g%2);tappe.push({id:P[(g>>>3)%P.length].id,da:s,a});s=a+1;}
+    return{n:name,style:u.c.style||"Bilanciato",club:u.club.n,id:u.club.id,anni,ult:s0,tappe};}).sort((a,b)=>b.ult-a.ult);
+  _EXM4027.set(CH,{k,v});return v;}
+/* il tuo ex mister che allena quel club in quella stagione, o null (chi e' rimasto dov'eri viene prima di chi ci e' arrivato) */
+function misterDiClub4027(club,season,p){try{if(!club||!club.id||club.isU18)return null;const s=season||1,L=exMister4027(p).filter(m=>m.tappe.some(t=>t.id===club.id&&t.da<=s&&s<=t.a));
+  return L.find(m=>m.id===club.id)||L[0]||null;}catch(_e){return null;}}
+function coachDiClub23(club,season,p){try{const _ex4027=misterDiClub4027(club,season,p);if(_ex4027){const cs=COACH_STYLES.find(c=>c.style===_ex4027.style)||{};return{name:_ex4027.n,style:_ex4027.style,trustMod:cs.trustMod||0,desc:cs.desc||null};}const k=String((club&&(club.id||club.n))||"x")+"|"+(season||1);let h=0;for(let i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))|0;h=Math.abs(h);
   const cs=COACH_STYLES[(h>>>5)%COACH_STYLES.length];return{name:misterLibero215("Mister "+COACH_NAMES[h%COACH_NAMES.length],p,h),style:cs.style,trustMod:cs.trustMod,desc:cs.desc};}catch(_e){return null;}}
 // Sprint 11 — S11.4 Derby database
 const DERBIES={

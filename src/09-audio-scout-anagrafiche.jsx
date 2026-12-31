@@ -2422,7 +2422,7 @@ function convocati3243(p,naz3989){/* [giro 3989] naz3989 = un'altra Nazionale: c
   if(_no3243()||!p||(p.proStatus||"u18")!=="pro"||!p.club)return vuoto;
   const nt=(typeof NAT_CLUB_DATA!=="undefined"&&NAT_CLUB_DATA[naz3989||p.nation||"Italia"])||null;if(!nt)return vuoto;
   const sn=p.season||1;const naz=generateTeamRoster(nt,sn,true)||[];
-  const H=(p.history||[]).filter(h=>h&&h.clubId&&h.clubId!==p.club.id);const memo={};
+  const H=(p.history||[]).filter(h=>h&&h.clubId&&h.clubId!==p.club.id&&(_no4027()||!_primavera4027(h)));const memo={};
   const rosaDi=(h)=>{const k=h.clubId+"|"+(h.season||1);if(!memo[k]){const c=_club3244(h.clubId);const R=c?generateTeamRoster(c,h.season||1,true)||[]:[];
     memo[k]=new Set([...R.map(q=>q&&q.name),...(Array.isArray(h.mates)?h.mates:[])]);}return memo[k];};
   const mio=generateTeamRoster(p.club,sn,true)||[];
@@ -2441,6 +2441,35 @@ function convocati3243(p,naz3989){/* [giro 3989] naz3989 = un'altra Nazionale: c
 function incroci3989(p,avversari){const visti=new Set();return(avversari||[]).map(a=>typeof a==="string"?{n:a}:a).filter(a=>a&&a.n&&!visti.has(a.n)&&visti.add(a.n)).map(a=>{
   const C=convocati3243(p,a.n),nd=(typeof NAT_DATA!=="undefined"&&NAT_DATA[a.n])||{},nc=(typeof NAT_CLUB_DATA!=="undefined"&&NAT_CLUB_DATA[a.n])||{};
   return{n:a.n,f:nd.flag||nc.nat||"🏳️",gara:a.gara||"",persone:[...C.club.map(x=>({n:x.nome,club:x.club,id:x.id||null,anni:x.anni||1,tipo:"compagno",naz:a.n})),...C.ex.map(x=>({n:x.nome,club:x.club,id:x.id||null,anni:x.anni||1,tipo:"ex",naz:a.n}))]};});}
+/* [giro 4027 · PO-4254] CHI RITROVI DALL'ALTRA PARTE in QUALUNQUE partita da professionista. Club: il tuo ex mister sulla loro panchina, i compagni
+   dello spogliatoio ceduti proprio a loro (exCompagni437), i giocatori della loro rosa di oggi che c'erano quando giocavi li'. Nazionale: compagni ed
+   ex convocati dall'altra parte (convocati3243). Pura, nessun campo salvato; nessuno = lista vuota. */
+const _RIT4027=new Map();
+function ritrovi4027(p,opp){try{
+  if(_no4027()||!p||!opp||!p.club||(p.proStatus||"u18")!=="pro"||opp.isU18||p.club.isU18)return[];
+  const on=opp.n||opp.name||"",sn=p.season||1;
+  const k=[p.name,sn,p.club.id,opp.id||"",on,(p.history||[]).length,(p.coachHistory||[]).length,(p.exCompagni437||[]).map(x=>x&&x.nome+x.tipo).join(),(p.coach&&p.coach.name)||""].join("|");
+  if(_RIT4027.has(k))return _RIT4027.get(k);
+  const out=[],c=CLUBS.find(x=>x&&!x.isU18&&(opp.id?x.id===opp.id:x.n===on));
+  if(!c){const C=convocati3243(p,on);
+    for(const x of C.club)out.push({n:x.nome,tipo:"compagno",club:x.club,id:x.id,anni:x.anni||1});for(const x of C.ex)out.push({n:x.nome,tipo:"ex",club:x.club,id:x.id,anni:x.anni||1});
+  }else if(c.id!==p.club.id){
+    const m=misterDiClub4027(c,sn,p);if(m)out.push({n:m.n,tipo:"mister",club:m.club,id:m.id,anni:m.anni,qui:m.id===c.id});
+    for(const x of (_no437()?[]:p.exCompagni437||[]).slice().reverse()){if(!x||x.tipo!=="ceduto"||x.clubId!==c.id||(x.eta||0)+Math.max(0,sn-(x.s||1)-1)>37||out.some(y=>y.n===x.nome))continue;
+      out.push({n:x.nome,tipo:"ex",arch:_giovane1514(x)?"":x.arch,club:x.da,anni:Math.max(1,(p.history||[]).filter(h=>h&&h.club===x.da&&(h.season||1)<=(x.s||1)&&!_primavera4027(h)).length)});}
+    const H=(p.history||[]).filter(h=>h&&h.clubId===c.id&&!_primavera4027(h)),S=new Map(H.map(h=>[h.season||1,h])),noti=new Set([].concat(...H.map(h=>h.mates||[])));/* prima chi stava piu' vicino a te */
+    if(S.size){const R=[...S].map(([s])=>new Set((generateTeamRoster(c,s,true)||[]).map(q=>q&&q.name)));
+      const L=(generateTeamRoster(c,sn,true)||[]).filter(q=>q&&q.name&&q.name!==p.name&&!out.some(y=>y.n===q.name)).map(q=>({n:q.name,tipo:"ex",club:c.n,id:c.id,anni:R.filter(r=>r.has(q.name)).length,qui:true})).filter(x=>x.anni>0);
+      L.sort((a,b)=>(noti.has(b.n)-noti.has(a.n))||b.anni-a.anni);out.push(...L);}}
+  if(_RIT4027.size>30)_RIT4027.clear();_RIT4027.set(k,out);return out;}catch(_e){return[];}}
+/* il legame in poche parole; «qui» = era proprio il club che affronti, e il nome non si ripete */
+function legame4027(x){const dove=artClub1426(x.club||"","a");
+  if(x.qui)return x.tipo==="mister"?(x.anni>1?"Il tuo mister lì per "+x.anni+" stagioni":"Il tuo mister quando giocavi lì"):(x.anni>1?"Insieme lì per "+x.anni+" stagioni":"Insieme lì per una stagione");
+  if(x.tipo==="mister")return(x.anni>1?"Il tuo mister per "+x.anni+" stagioni ":"Il tuo ex mister ")+dove;
+  if(x.tipo==="compagno")return"Tuo compagno "+dove;
+  const chi={mentore:"Il tuo vecchio mentore",capitano:"Il tuo ex capitano",ex_capitano:"Il tuo ex capitano",amico:"Il tuo amico",conflittuale:"Il tuo ex rivale di spogliatoio"}[x.arch];
+  if(chi)return chi+" "+dove;return(x.anni>1?x.anni+" stagioni insieme ":"Una stagione insieme ")+dove;}
+function cognomi4027(L,max){const N=L.slice(0,max).map(x=>x.tipo==="mister"?x.n:_cog3243(x.n)),r=L.length-N.length;return r>0?N.join(", ")+(r===1?" e un altro ex compagno":" e altri "+r+" ex compagni"):N.length>1?N.slice(0,-1).join(", ")+" e "+N[N.length-1]:N[0]||"";}
 /* al massimo due frasi (compagni di club, ex compagni), diverse fra una convocazione e l'altra; [] se non c'e' nessuno */
 function frasi3243(p,opp){try{
   const C=convocati3243(p);const out=[];if(!C.club.length&&!C.ex.length)return out;
