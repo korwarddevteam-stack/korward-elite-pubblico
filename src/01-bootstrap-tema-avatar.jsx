@@ -30,6 +30,16 @@ const{useState,useEffect,useRef,useCallback}=React;
    La OffscreenCanvas dipinta in memoria resta intera: da qui ogni tela creata dal codice (sono tutte trame o tele d'appoggio) nasce cosi'. Il canvas che sta nella pagina
    (campo 2D) si chiede con 'CANVAS'. Chi non ha OffscreenCanvas resta come prima. Rosso __CPM_NO_G3981. */
 const _CANVAS3981='CANVAS';
+/* [giro 4044 · PO-4271] SU IPHONE LE FINESTRE STANNO NELLO SCHERMO CHE SI VEDE. In Safari «vh» conta anche lo spazio sotto le sue barre: una finestra alta 90vh su un iPhone
+   piccolo usciva di 17 px in alto e l'intestazione restava tagliata (offerta, crediti). Solo su iPhone e iPad la misura diventa «dvh», cio' che si vede davvero.
+   Altrove non cambia niente. Guardiano iphone-finestre-4044, rosso __CPM_NO_G4044; __CPM_IOS4044 lo accende sul banco. */
+let _io4044=null;
+const _ios4044=()=>{try{if(window.__CPM_NO_G4044)return false;if(window.__CPM_IOS4044)return true;if(_io4044==null)_io4044=!!(window.CSS&&CSS.supports('-webkit-touch-callout','none')&&CSS.supports('height','1dvh'));return _io4044;}catch(_e){return false;}};
+const alto4044=n=>n+(_ios4044()?'dvh':'vh');
+/* [giro 4045 · PO-4272] iPhone con meno di 600 px visibili (i modelli piccoli in Safari): gli stacchi vuoti si stringono. Rosso __CPM_NO_G4045, guardiano iphone-finestre-4044 */
+const _corto4045=()=>{try{return !window.__CPM_NO_G4045&&_ios4044()&&window.innerHeight<600;}catch(_e){return false;}};
+/* [giro 4046 · PO-4273] gioco installato sulla schermata Home dell'iPhone: in partita l'ultima giocata e «CONTINUA» finivano sotto la barretta di sistema (34 px). La scheda della partita si ferma sopra, tranne i 10 px di margine che i pannelli hanno gia'. In Safari il margine vale 0. Android invariato. Rosso __CPM_NO_G4046 */
+const _barra4046=()=>{try{return !window.__CPM_NO_G4046&&_ios4044()?{paddingBottom:'max(0px, calc(env(safe-area-inset-bottom,0px) - 10px))'}:{};}catch(_e){return {};}};
 (function(){try{if(typeof window==='undefined'||typeof document==='undefined'||typeof OffscreenCanvas==='undefined'||typeof HTMLCanvasElement==='undefined'||document.__g3981)return;
   const O=OffscreenCanvas.prototype,H=HTMLCanvasElement.prototype;if(!O.getContext||!O.convertToBlob||!new OffscreenCanvas(1,1).getContext('2d'))return;document.__g3981=1;
   const crea=document.createElement,ctx=O.getContext,html=()=>crea.call(document,'CANVAS');
@@ -659,16 +669,16 @@ function voltoUrl(tipo,chiave,voltoId){
 function _g236(){return !(typeof window!=='undefined'&&window.__CPM_NO_G236);}
 function Figurina({tipo="giocatore",chiave,nome,ruolo,col,col2,larg=64,ritratto,style={},titolo,voltoId,...rest}){
   const w=Math.max(FIG.minW,Math.round(larg)), h=Math.round(w*FIG.h/FIG.w);
-  const _fis369=rest.fisico369;delete rest.fisico369;const _fa3839=rest.fascia3839;delete rest.fascia3839;/* [giro 3838b] altezza minima della fascia KORWARD chiesta da chi disegna *//* [giro 369] statura/peso dichiarati da chi disegna (creazione) */
+  const _fis369=rest.fisico369;delete rest.fisico369;const _fa3839=rest.fascia3839;delete rest.fascia3839;const _tv=(rest.volto4043&&!(typeof window!=='undefined'&&window.__CPM_NO_G4043))?rest.volto4043:tipo;delete rest.volto4043;/* [giro 4043] il gruppo da cui viene il VOLTO, quando non e' quello del ruolo in pagina: nelle formazioni l'avversario tiene colori e scritte sue, ma la faccia e' quella che ha in campo e nella pre-partita. Rosso __CPM_NO_G4043 *//* [giro 3838b] altezza minima della fascia KORWARD chiesta da chi disegna *//* [giro 369] statura/peso dichiarati da chi disegna (creazione) */
   const [,_rif23]=React.useReducer(x=>x+1,0);
   React.useEffect(()=>{if(VOLTI23.idx)return;VOLTI23.ascolta.add(_rif23);_caricaVolti23();return ()=>{VOLTI23.ascolta.delete(_rif23);};},[]);
   const _sc23=React.useContext(ScenaCtx23);
   let _vid23=voltoId;
-  if(_sc23&&_vid23==null&&VOLTI23.idx&&!(typeof window!=='undefined'&&window.__CPM_NO_SCENA23)){const _k23=(tipo||"giocatore")+"/"+_slugVolto(chiave!=null?chiave:nome);
+  if(_sc23&&_vid23==null&&VOLTI23.idx&&!(typeof window!=='undefined'&&window.__CPM_NO_SCENA23)){const _k23=(_tv||"giocatore")+"/"+_slugVolto(chiave!=null?chiave:nome);
     if(_sc23.perChiave.has(_k23))_vid23=_sc23.perChiave.get(_k23);
-    else{let n=voltoId23(tipo,chiave!=null?chiave:nome,0),z=0;while(n!=null&&_sc23.chi.has(n)&&_sc23.chi.get(n)!==_k23&&z<24){z++;n=voltoId23(tipo,chiave!=null?chiave:nome,z);}
+    else{let n=voltoId23(_tv,chiave!=null?chiave:nome,0),z=0;while(n!=null&&_sc23.chi.has(n)&&_sc23.chi.get(n)!==_k23&&z<24){z++;n=voltoId23(_tv,chiave!=null?chiave:nome,z);}
       if(n!=null){_sc23.chi.set(n,_k23);_sc23.perChiave.set(_k23,n);}_vid23=n;}}
-  const url=voltoUrl(tipo,chiave!=null?chiave:nome,_vid23);
+  const url=voltoUrl(_tv,chiave!=null?chiave:nome,_vid23);
   /* [7.999.133 PO-208, collaudo PO 04/10 «Tutte le figurine devono avere lo stesso contorno, questo e' fuori standard» (carta del procuratore
      con la cornice rossa nel Confronto); scelta PO: lo standard e' la CORNICE SOTTILE GRIGIA come il riquadro dell'eroe nella home. Quel
      riquadro e' la stessa carta, con la cornice nel colore del club che sullo sfondo della testata scompare: la carta resta (volto pieno,

@@ -1,0 +1,82 @@
+name: Prova iPhone (giro 3120)
+# Sonda sola: gira il gioco in WebKit (il motore di Safari) col formato di un iPhone grande, di uno piccolo e del gioco installato con la tacca.
+# Nessuna scrittura nei rami di sviluppo e nessun modello pubblicato: le foto vanno su rami risultati/iphone-* (gli artifact non si scaricano dalla sessione).
+# Parte a mano (con il ramo da provare) o quando cambia questo file o le sonde sul ramo di prova.
+on:
+  workflow_dispatch:
+    inputs:
+      ramo: { description: 'Ramo del gioco da provare', default: 'main' }
+  push:
+    branches: ['claude/project-thread-fzqs4z']
+    paths: ['.github/workflows/iphone-3120.yml', 'tests/visual/iphone-giro.mjs', 'tests/visual/lib/webkit-iphone.mjs']
+permissions:
+  contents: write
+concurrency:
+  group: iphone-3120-${{ github.sha }}
+  cancel-in-progress: true
+jobs:
+  webkit:
+    strategy:
+      fail-fast: false
+      max-parallel: 9
+      matrix:
+        formato: [grande, piccolo, app]
+        gruppo: [giro, scene, prossima]
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    env: { CPM_IPHONE: '${{ matrix.formato }}', CPM_FILO: '1', FOTO: '${{ github.workspace }}/res' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/asset-privati
+        with: { token: '${{ secrets.ASSET_TOKEN }}' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - working-directory: tests/visual
+        run: npm install --no-audit --no-fund && npx playwright install --with-deps webkit
+      - name: Prova
+        working-directory: tests/visual
+        run: |
+          mkdir -p "$FOTO"; W="--import ./lib/webkit-iphone.mjs"
+          giro() { N=$1; T=$2; shift 2; echo "=== $N"; mkdir -p "$FOTO/$N"; ( export CPM_FOTO="$FOTO/$N"; timeout $T env "$@" ) > "$FOTO/$N/log.txt" 2>&1; echo "uscita $?" >> "$FOTO/$N/log.txt"; tail -n 25 "$FOTO/$N/log.txt" | cut -c1-600; }
+          if [ "${{ matrix.gruppo }}" = prossima ]; then
+            prendi() { git fetch -q --depth 1 origin "$1" && git checkout -q FETCH_HEAD -- ../../CARRIER-MANAGER-AV.html ../../src . && git checkout -q ${{ github.sha }} -- lib/webkit-iphone.mjs iphone-giro.mjs; }
+            prendi claude/project-thread-0rt9ft
+            giro prepartita 1000 CPM_PARTE=verde CPM_CASI=EX:a,DERBY:a,KOFINALE:a,COPPA:c node $W prepartita-4037.mjs
+            prendi claude/project-thread-xupdk5
+            giro serata841 600 CPM_LEGGE=4 CPM_TETTO=99 node $W tifosi-serata-4036.mjs
+            giro velo 420 CPM_DUR=240000 CPM_SALV=save-c177-s5w20.json CPM_SEME=8 CPM_PAUSA=3000 node $W settimane-3112.mjs
+          elif [ "${{ matrix.gruppo }}" = giro ]; then
+            for P in casa,salva,audio schede fuori partita; do giro "giro-${P%%,*}" 720 CPM_PARTI=$P node iphone-giro.mjs; done
+          else
+            giro leggi 600 CPM_SOLO=verde node $W leggi-4025.mjs
+            giro convocazioni 600 CPM_PARTE=verde CPM_SOLO=E,C node $W convocazioni-3988.mjs
+            giro ritrovi 420 CPM_PARTE=verde CPM_SOLO=A node $W ritrovi-4027.mjs
+            giro formazioni 420 CPM_SFIDA=1 node $W formazioni-3837.mjs
+          fi
+          true
+      - name: Risultati su un ramo
+        if: always()
+        run: |
+          B="risultati/iphone-${{ github.run_number }}-${{ matrix.formato }}-${{ matrix.gruppo }}"; mkdir -p /tmp/r && cp -R res/. /tmp/r/; cd /tmp/r && echo "${{ github.sha }} $(date -u +%FT%TZ)" > quando.txt
+          git init -q && git config user.name risultati && git config user.email risultati@users.noreply.github.com && git checkout -q -b "$B" && git add -A && git commit -qm "risultati prova iPhone"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "$B"
+  simulatore:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/asset-privati
+        with: { token: '${{ secrets.ASSET_TOKEN }}' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - working-directory: tests/visual
+        run: |
+          npm install --no-audit --no-fund
+          xcrun simctl list devices available | head -40
+          mkdir -p out/sim && CPM_OUT=out/sim node ios-simulatore-3120.mjs 2>&1 | tee out/sim/log.txt
+      - name: Risultati su un ramo
+        if: always()
+        run: |
+          mkdir -p /tmp/r && cp -R tests/visual/out/sim/. /tmp/r/; cd /tmp/r && B=risultati/iphone-simulatore
+          git init -q && git config user.name risultati && git config user.email risultati@users.noreply.github.com && git checkout -q -b "$B" && git add -A && git commit -qm "risultati simulatore iOS"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "$B"

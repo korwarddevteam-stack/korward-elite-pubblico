@@ -842,6 +842,31 @@ function CreateScreen({onCreate,legacyBonus,onClearLegacy,onBack}){
        predestinato!» compare se e solo se arrivano le tre offerte dei club piu' forti.
    Rosso __CPM_NO_G915 = come prima (titolo dal voto del singolo provino, nessuna promessa, mister a caso, nessuna crescita). */
 function _g915(){return !(typeof window!=="undefined"&&window.__CPM_NO_G915);}
+/* [giro 4048 · PO-4275, Antonio 31/12 «il risultato dei provini è un po' troppo severo… Non deve essere facilissimo andare nel top club di Serie A in primavera, però nemmeno
+   difficilissimo»] LE OFFERTE CRESCONO COL TORNEO. Prima: oltre 50 punti (gol ×2 + voto medio ×5: 6 gol con media 7,8) tre club forti, sotto SEMPRE le due piu' deboli
+   delle 36. Nei tornei giocati davvero (sonda misura-4048) si sta fra 33 e 47 punti: usciva sempre Lariano o Bruzio. Ora arrivano sempre tre club, scelti attorno a un
+   posto della graduatoria delle 36 Primavere che sale coi punti (gol ×2 + assist + voto medio ×5): uno piu' in alto, uno alla portata, uno piu' sicuro. Un grande club
+   (i primi cinque) e' raro a 40 punti, uno su cinque a 44, uno su due a 48, certo da 50. Stessi provini = stesse offerte. Titoli e frasi leggono le offerte vere.
+   Rosso __CPM_NO_G4048 = la regola di prima. */
+function _g4048(){return !(typeof window!=="undefined"&&window.__CPM_NO_G4048);}
+const CURVA4048=[[30,34],[35,24],[38,17.5],[42,12],[46,8],[50,4.5],[56,2]],GRANDI4048=5;
+function punti4048(res){const r=(res||[]).slice(0,3),k=Math.max(1,r.length),t=f=>r.reduce((a,m)=>a+(+m[f]||0),0);/* dopo il primo e il secondo provino: gol e assist al passo tenuto finora */
+  return Math.round(((t("goals")*2+t("assists"))*3/k+Math.round(t("rating")/k*10)/10*5)*10)/10;}
+function classe4048(){return [...ALL_U18_CLUBS].sort((a,b)=>b.p-a.p);}/* a pari forza resta l'ordine dei club */
+function offerte4048(player,res){const p=punti4048(res),l=classe4048(),grandi=l.slice(0,GRANDI4048),C=CURVA4048,n=C.length-1;
+  const rn=seededRng((Math.abs(hashStr("offerte4048|"+(player&&player.name||"")+"|"+(player&&player.nation||"")+"|"+(res||[]).slice(0,3).map(m=>(m.goals||0)+"-"+(m.assists||0)+"-"+(m.rating||0)).join(",")))>>>0)||1);
+  let posto=C[n][1];if(p<=C[0][0])posto=C[0][1];else for(let i=1;i<=n;i++)if(p<=C[i][0]){const[a,x]=C[i-1],[b,y]=C[i];posto=x+(y-x)*(p-a)/(b-a);break;}
+  const out=[];for(const[da,a]of[[0.28,1.12],[0.7,1.3],[1.1,1.7]]){let k=Math.round(posto*(da+(a-da)*rn()));k=clamp(p>=34?Math.min(k,31-out.length):k,0,l.length-1);/* da 34 punti in su mai le ultime quattro */out.push(l.splice(k,1)[0]);}
+  if(p>=50&&!out.some(c=>grandi.includes(c))){out.pop();out.push(grandi[Math.floor(rn()*GRANDI4048)]);}
+  const vid=(!_no850()&&player&&player.famiglia&&player.famiglia.padre&&player.famiglia.padre.vivaioId)||null,v=vid?ALL_U18_CLUBS.find(c=>c.id===vid):null;
+  const o=out.sort((a,b)=>b.p-a.p);return v?[v,...o.filter(c=>c.id!==v.id).slice(0,2)]:o;}/* [giro 850] il vecchio club del padre resta in testa, al posto del meno forte */
+/* cosa sono le tre offerte, detto dalle offerte: 3 c'e' un grande club · 2 c'e' la Primavera 1 · 0 solo Primavera 2 */
+function livello4048(offerte){const g=classe4048().slice(0,GRANDI4048).map(c=>c.id);return offerte.some(c=>g.includes(c.id))?3:offerte.some(c=>c.lg==="Primavera 1")?2:0;}
+function dette4048(offerte){const l=livello4048(offerte);return l===3?"tre club, c'è anche una grande.":l===2?"tre club, anche di Primavera 1.":"tre club di Primavera 2. Per i più forti serviva un torneo migliore.";}
+function misura4048(res,player){const r=(res||[]).slice(0,3),p=punti4048(r),fatti=r.length>=3;let fascia=p>=50?3:p>=42?2:p>=36?1:0,off=null;
+  if(fatti){off=offerte4048(player,r);const l=livello4048(off);fascia=l===3?3:l===2?Math.max(1,Math.min(2,fascia)):Math.min(1,fascia);}
+  return{...misuraProvini915(r),proj:p,fascia,off};}
+if(typeof window!=="undefined"){window.__CPM_OFF4048=offerte4048;window.__CPM_MIS4048=misura4048;}/* solo collaudo */
 function misuraProvini915(res){const r=(res||[]).slice(0,3),k=Math.max(1,r.length);const g=r.reduce((a,m)=>a+(m.goals||0),0);
   const avg=Math.round(r.reduce((a,m)=>a+(+m.rating||0),0)/k*10)/10;const proj=Math.round(((g*3/k)*2+avg*5)*10)/10;
   const fascia=proj>50?3:proj>42?2:proj>34?1:0;return{k:r.length,g,avg,proj,fascia};}
@@ -873,7 +898,7 @@ function OffersScreen({player,trialStats,onChoose}){
      risultati dei tre provini: stessi provini = stesse offerte. La regola resta quella di prima (punteggio = gol×2 + voto medio×5; oltre 50
      tre offerte dalle squadre piu' forti, altrimenti due dalle meno forti), ma ora e' SCRITTA sulla schermata. Rosso __CPM_NO_G201 = come prima. */
   const _no201=(typeof window!=="undefined"&&window.__CPM_NO_G201);
-  const[offers]=useState(()=>{const _rn=_no201?Math.random:seededRng((Math.abs(hashStr("offerte201|"+(player&&player.name||"")+"|"+(player&&player.nation||"")+"|"+trialStats.map(m=>(m.goals||0)+"-"+(m.assists||0)+"-"+(m.rating||0)).join(",")))>>>0)||1);
+  const[offers]=useState(()=>{if(_g4048()&&!_no201)return offerte4048(player,trialStats);const _rn=_no201?Math.random:seededRng((Math.abs(hashStr("offerte201|"+(player&&player.name||"")+"|"+(player&&player.nation||"")+"|"+trialStats.map(m=>(m.goals||0)+"-"+(m.assists||0)+"-"+(m.rating||0)).join(",")))>>>0)||1);
     const _nz={};ALL_U18_CLUBS.forEach(c=>{_nz[c.id]=c.p+(_rn()-.5)*30;});
     const _l=[...ALL_U18_CLUBS].sort((a,b)=>{const sa=_nz[a.id],sb=_nz[b.id];return perf>50?sb-sa:sa-sb;}).slice(0,perf>50?3:2);
     /* [giro 850 · PO-954] il vecchio club del padre cerca il figlio per primo: in testa, le altre restano quelle dei provini */
@@ -886,7 +911,8 @@ function OffersScreen({player,trialStats,onChoose}){
   const _lg201=[...new Set(offers.map(o=>o.lg).filter(Boolean))].join(" e ");
   /* [giro PO-1178] UNA FRASE BREVE, senza formule: «Con 1 gol e media 6,4 ti cercano due club di Primavera 2. Per i club più forti serviva un provino migliore.» Stessa forma nei due casi. */
   const _gol201=total+" gol",_media201=avg.toFixed(1).replace(".",","),_inLg201=_lg201?(new Set(offers.map(o=>o.lg).filter(Boolean)).size===1?" di "+_lg201:" ("+_lg201+")"):"";
-  const _mot201=perf>50
+  const _on4048=_g4048()&&!_no201,_liv4048=_on4048?livello4048(offers):0,_forti4048=_on4048?_liv4048===3:perf>50;
+  const _mot201=_on4048?`Con ${_gol201} e media ${_media201} ti cercano ${dette4048(offers)}`:perf>50
     ?`Con ${_gol201} e media ${_media201} ti cercano tre club fra i più forti${_lg201?" ("+_lg201+")":""}.`
     :`Con ${_gol201} e media ${_media201} ti cercano due club${_inLg201}. Per i club più forti serviva un provino migliore.`;
   /* [7.999.49 parte A] «Consigliata» alla squadra di prestigio PIÙ ALTO (a pari merito nessuna), non alla prima di una lista ordinata con rumore */
@@ -905,7 +931,7 @@ function OffersScreen({player,trialStats,onChoose}){
     window.addEventListener("keydown",onKey);
     return()=>window.removeEventListener("keydown",onKey);
   },[offers,selIdx,onChoose]);// eslint-disable-line
-  if(_g3000(3002))return <Offerte3002 {...{player,offers,prom:prom915,top:_top49,sel:selIdx,setSel:setSelIdx,gol:total,media:_media201,forti:perf>50,vivaio:_vid850,onChoose}}/>;/* [giro 3002] */
+  if(_g3000(3002))return <Offerte3002 {...{player,offers,prom:prom915,top:_top49,sel:selIdx,setSel:setSelIdx,gol:total,media:_media201,forti:_forti4048,vivaio:_vid850,onChoose}}/>;/* [giro 3002] */
   return(
     <div className={piena114()/* [giro 114 G184-03] offerte a schermata piena */+" cpm-pc289"/* [giro 289] da PC: colonna compatta e centrata (src/19) */} style={{width:"100%"}}>
       {_g401()&&<Passi401 n={3} lati={_F2794()?44:0}/>}
@@ -1030,13 +1056,13 @@ function TrialFlow({player:initPlayer,onComplete,resume}){
   if(phase==="match")return<div style={{width:"100%",height:"100%",display:"flex",flexDirection:"column"}}><div style={{textAlign:"center",padding:"6px 0",flexShrink:0}}><div style={{display:"inline-block",padding:"4px 16px",borderRadius:RAD.xl,background:TH.bgBlue,border:"1px solid "+(_no115("24")?"#bfdbfe":TH.bdBlue),fontSize:FS.caption,color:TH.brandText,fontWeight:700}} data-cpm="provino-cartellino">🎯 PROVINO {trialNum+1}/3</div></div><div className={(typeof window!=="undefined"&&window.__CPM_NO_G253)?undefined:"cpm-match-wrap"}/* [giro 253] LiveMatch apre la finestra nelle fasi DOM (pre-partita, formazioni) come in carriera */ style={{flex:1,minHeight:0,overflow:"hidden",display:"flex",flexDirection:"column"}}><MatchErrorBoundary><LiveMatch player={player} opponent={opp} context="trial" provinoN={trialNum} primoProvino={trialNum===0} torneo3770={_tor3770} titleStakes={_tor3770&&trialNum===2?{name:TORNEO3770,kind:"cup",vince3770:_tor3770.vince}:null}/* [giro 3770] la coppa in campo solo se il girone e' vinto */ prePartita246={true}/* [giro 246] il provino passa dalla schermata pre-partita */ onMatchEnd={onMatchEnd}/></MatchErrorBoundary></div></div>;
   if(phase==="post"){const last=results[results.length-1],done=trialNum>=2;
     const _r=+(last.rating||6),_g=last.goals||0,_a=last.assists||0;
-    const _m915=misuraProvini915(results),_on915=_g915();/* [giro 915 · PO-467 d] il titolo segue la misura delle offerte, non il voto del singolo provino */
+    const _on4048=_g4048(),_m915=_on4048?misura4048(results,player):misuraProvini915(results),_on915=_g915();/* [giro 915 · PO-467 d] il titolo segue la misura delle offerte, non il voto del singolo provino */
     const _fa=_on915?_m915.fascia:(_r>=7.5?3:_r>=6.5?2:_r>=5.5?1:0);
     const _emoji=["😕","🙂","👏","🌟"][_fa];
     const _title=(_on915&&!(typeof window!=="undefined"&&window.__CPM_NO_G2752)?["I club per ora restano alla finestra","I club ti stanno valutando","Gli scout ti hanno notato","I club più forti ti vogliono"]:["Provino in salita","Prova sufficiente","Bella prova, gli scout ti hanno notato","Prestazione da predestinato!"])[_fa];/* [giro 2752 · PO-2979] la fascia misura l'interesse dei club sui tre provini insieme: il titolo lo dice con parole di club, non con un giudizio sulla prova («Prova sufficiente» dopo un 8 sembrava un brutto voto). Rosso __CPM_NO_G2752 */
     const _mis915=!_on915?null:_m915.k>=3
-      ?`Con ${_m915.g} gol e media ${_m915.avg.toFixed(1).replace(".",",")} ${_m915.proj>50?"ti cercheranno tre club fra i più forti.":"ti cercheranno due club di fascia più bassa: per i più forti serviva un provino migliore."}`
-      :`${_g2653()&&_m915.k<=1?"":`Finora ${_m915.g} gol e media ${_m915.avg.toFixed(1).replace(".",",")}. `}${_m915.proj>50?"Così ti cercheranno i club più forti.":"Per i club più forti serve ancora qualcosa in più."}`;
+      ?`Con ${_m915.g} gol e media ${_m915.avg.toFixed(1).replace(".",",")} ${_on4048?"ti cercheranno "+dette4048(_m915.off):_m915.proj>50?"ti cercheranno tre club fra i più forti.":"ti cercheranno due club di fascia più bassa: per i più forti serviva un provino migliore."}`
+      :`${_g2653()&&_m915.k<=1?"":`Finora ${_m915.g} gol e media ${_m915.avg.toFixed(1).replace(".",",")}. `}${_on4048&&_m915.fascia===2?"Continua così e può arrivare un grande club.":(_on4048?_m915.fascia===3:_m915.proj>50)?"Così ti cercheranno i club più forti.":"Per i club più forti serve ancora qualcosa in più."}`;
     const _react=(_on915&&_m915.k>=3)?["Non la tua giornata migliore. I club però decidono sul totale dei tre provini.","Una prova onesta. I club ora pesano il totale dei tre provini.","Diversi osservatori annuiscono in tribuna. Sei sul taccuino dei club.","Gli osservatori prendono appunti freneticamente: un talento così non passa inosservato."][_fa]/* [giro 915] dopo il terzo non ci sono «prossimi provini» */:_on915?["Non la tua giornata migliore. Testa alta: hai ancora occasioni per ribaltare il giudizio.","Una prova onesta. C'è margine per convincere del tutto i club nei prossimi provini.","Diversi osservatori annuiscono in tribuna. Sei sul taccuino dei club.","Gli osservatori prendono appunti freneticamente: un talento così non passa inosservato."][_fa]:_r>=7.5?"Gli osservatori prendono appunti freneticamente: un talento così non passa inosservato.":_r>=6.5?"Diversi osservatori annuiscono in tribuna. Sei sul taccuino dei club.":_r>=5.5?"Una prova onesta. C'è margine per convincere del tutto i club nei prossimi provini.":"Non la tua giornata migliore. Testa alta: hai ancora occasioni per ribaltare il giudizio.";
     const _pieno02=!_no115("02"),_rie20=done&&!_no115("20")&&results.length>=3;
     if(_rie20&&_tor3770&&fin3770)return <Finale3770 key="finale3770" t={_tor3770} onAvanti={()=>setFin3770(false)}/>;
@@ -2054,7 +2080,7 @@ function Convocati2461({dati,onChiudi}){
   if(k==="sigla"||(k==="annuncio"&&_g3988()))corpo=(<div key="si" style={{flex:1,display:"flex",flexDirection:"column",justifyContent:"center",alignItems:"center",textAlign:"center",gap:SP.md,position:"relative",minHeight:0}}>
       {flash(9,1)}
       <Sigla3988 S={S}/>
-      <div style={{height:44,flexShrink:0}}/>
+      <div style={{height:_corto4045()?18:44,flexShrink:0}}/>{/* [giro 4045] su un iPhone piccolo in Safari l'ultima riga finiva sotto i pallini */}
       <div style={{fontSize:FS.displayLg,fontWeight:FW.black,color:_C2461.testo,lineHeight:1.05,animation:"cpm2461Zoom .9s cubic-bezier(.2,0,0,1) .5s both",textTransform:"uppercase"}}>{S.torneo}</div>
       {S.host&&<div style={{fontSize:FS.subhead,fontWeight:FW.bold,color:_C2461.oro,animation:"cpm2461In .5s ease-out .9s both"}}>Fase finale · {S.host}</div>}
       <div style={{fontSize:FS.bodyLg,color:_C2461.testo,maxWidth:320,lineHeight:1.35,animation:"cpm2461In .5s ease-out 1.2s both"}}>{k==="sigla"?<>{S.flag} {S.nation}: adesso si fa sul serio.</>:<>{S.ct} sta per annunciare i {S.n} convocati.</>}</div>
@@ -2923,7 +2949,7 @@ const LOCALE={
     matchPromptTitle:"Hai una partita!",matchPromptCup:"Gara di Coppa!",matchPromptWhat:"cosa vuoi fare?",
     understood:"✅ Capito",cannotPlayInjured:"Non puoi giocare (infortunato)",
     skipAndRecover:"⏭️ Salta e recupera settimana",cancelStay:_no190("A")?"rimani in dashboard":"resta nella Home",
-    weekHeader:"Settimana",thisWeek:"Questa settimana",
+    weekHeader:"Settimana",thisWeek:"Questa settimana",arriva4032:"Sta per cominciare una scena",
     weekLivedNote:"Settimana vissuta. Ora gioca la partita o passa alla prossima settimana col pulsante in Home.",/* [7.999.49 parte A] niente «Clicca» ne' «Avanza» (pulsante che in Home non c'e') */
     rehabCompletedNote:"Sessione completata. Passa alla prossima settimana col pulsante in Home per continuare il recupero.",
   },
@@ -2957,7 +2983,7 @@ const LOCALE={
     matchPromptTitle:"You have a match!",matchPromptCup:"Cup Match!",matchPromptWhat:"what do you want to do?",
     understood:"✅ Got it",cannotPlayInjured:"Can't play (injured)",
     skipAndRecover:"⏭️ Skip and recover week",cancelStay:_no190("A")?"stay on dashboard":"stay on Home",
-    weekHeader:"Week",thisWeek:"This week",
+    weekHeader:"Week",thisWeek:"This week",arriva4032:"A scene is about to start",
     weekLivedNote:"Week completed. Click 'Advance' to go to the next or play the match first.",
     rehabCompletedNote:"Session completed. Click 'Advance Week' to continue your recovery.",
   },
@@ -5356,7 +5382,7 @@ const ICO2797={
   tutti:"M8.500 6h11.500M8.500 12h11.500M8.500 18h11.500M4 6h.5M4 12h.5M4 18h.5",cessione:"M10 4H5v16h5M14 8l4.500 4-4.500 4M18.500 12H9",investi:"M4 18l5-6 4 3 7-9M15 6h5v5",cerca:"M10.500 4.500a6 6 0 1 0 0 12 6 6 0 0 0 0-12M15 15l5 5",
   immagine:"M4 10v4h3l8 4.500v-13L7 10zM18 9.500c1.300 1.500 1.300 3.500 0 5",silenzio:"M4 10v4h3l7 4v-12L7 10zM17.500 9.800l4 4.400M21.500 9.800l-4 4.400",guida:"M12 3.500a8.500 8.500 0 1 0 0 17 8.500 8.500 0 0 0 0-17M12 11v5.500M12 7.500v.3",voci:"M4 5h16v11h-8.500L7 20v-4H4z",accademia:"M3 9.500L12 5l9 4.500-9 4.500zM7 12v4.500c2.500 2 7.500 2 10 0V12M21 9.500V15",auto:"M3.500 16.500v-3.500l2-1 2-4.500h7.500l3 4.500 2.500 1v3.500zM7.500 14.800a1.800 1.800 0 1 0 0 3.600 1.800 1.800 0 0 0 0-3.600M16.500 14.800a1.800 1.800 0 1 0 0 3.600 1.800 1.800 0 0 0 0-3.600M6 12h11.500",barca:"M3.500 16h17l-2.500 4H6zM11.500 13V3.500L5 13zM14 13h5l-5-7z",mano:"M12 19.500c-5-3.500-8-6.300-8-10A4.200 4.200 0 0 1 12 7.500a4.200 4.200 0 0 1 8 2c0 3.700-3 6.500-8 10z",
   tavola:"M7 3.500V9a2 2 0 0 0 4 0V3.500M9 11v9.500M16.500 20.500v-7.500h-2.500c0-5 .5-8 2.500-9.500z",mare:"M12 4.500a8 8 0 0 1 8 7.500H4a8 8 0 0 1 8-7.500M12 12v8.500M6 20.500h12M12 3.500v1",arte:"M4 5h16v14H4zM4 16l4.500-4.500 3.500 3.500 3-3 5 4.500M15.500 8.500h.5",hotel:"M6 20.500V4h12v16.500M4 20.500h16M9.500 8h1M13.500 8h1M9.500 12h1M13.500 12h1M10.500 20.500V16h3v4.500",chiuso:"M6 11h12v9.500H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3",compra:"M5 8.500h14l-1 11.500H6zM9 8.500V7a3 3 0 0 1 6 0v1.500"};
-Object.assign(ICO2797,{cuore:"M12 20C7 16.300 3.500 13 3.500 9.200A4.600 4.600 0 0 1 12 6.700a4.600 4.600 0 0 1 8.500 2.500C20.500 13 17 16.300 12 20z",idea:"M9 17.500h6M10 20.500h4M12 3.500a6 6 0 0 0-3.500 10.900c.4.300.5.700.5 1.100h6c0-.4.100-.8.500-1.100A6 6 0 0 0 12 3.500",salva:"M5 4h11.500L20 7.500V20H4V5a1 1 0 0 1 1-1M8 4v5h7V4M7.500 20v-6.500h9V20",copiaFile:"M12 4v11M7.500 10.500L12 15l4.500-4.500M4.500 17v3h15v-3",riepilogo:"M9 8.500h10.500v12H9zM15 8.500v-5H4.500v12H9",esci:"M14 4h5v16h-5M10 8l-4.500 4L10 16M5.500 12H15",partita:"M4 5.500h16v13H4zM12 5.500v13M12 9.700a2.300 2.300 0 1 0 0 4.600 2.300 2.300 0 0 0 0-4.600",filmato:"M4 5.500h16v13H4zM10 9.200v5.600l4.800-2.800z",privacy:"M12 3.500l7 2.500v5.500c0 4.300-2.800 7.300-7 9-4.200-1.700-7-4.700-7-9V6zM9 12l2.200 2.200L15.300 10"});ICO2797.sole="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300L7 7M17 17l1.700 1.700M5.300 18.700L7 17M17 7l1.700-1.700";ICO2797.pioggia="M7 14.500a4 4 0 0 1 .5-8 5 5 0 0 1 9.500 1.500 3.300 3.300 0 0 1 0 6.500zM8.500 17.500l-1 3M12.500 17.500l-1 3M16.500 17.500l-1 3";ICO2797.nuvola="M7 17.500a4 4 0 0 1 .5-8 5 5 0 0 1 9.500 1.500 3.300 3.300 0 0 1 0 6.500z";Object.assign(ICO2797,{vento:"M3 9h11a3 3 0 1 0-3-3M3 13h15a3 3 0 1 1-3 3M3 17h7",sorriso:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M9 9.500v.5M15 9.500v.5M8 14c1 1.700 2.400 2.500 4 2.500s3-.8 4-2.500",broncio:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M9 9.500v.5M15 9.500v.5M8.500 16c.9-1 2.100-1.500 3.500-1.500s2.600.5 3.500 1.500",segno:"M12 8.500a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7"});ICO2797.neve="M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9";ICO2797.tiro="M4 19l9-9M4 13l4-4M10 19l4-4M17.500 3.500a3 3 0 1 0 0 6 3 3 0 0 0 0-6";ICO2797.finta="M5 20c0-5 7-4 7-8S5 9 5 4M15 7l4-3v6zM19 7h-6";ICO2797.triangolo="M5 18l7-12 7 12M9 18h10M16 15l3 3-3 3";ICO2797.infortunio="M4 12a4 4 0 0 1 4-4h8a4 4 0 0 1 0 8H8a4 4 0 0 1-4-4M12 10v4M10 12h4";
+Object.assign(ICO2797,{quaderno:"M6.500 3.500h11a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1h-11zM10 3.500v17M4.500 7.500h3.500M4.500 12h3.500M4.500 16.500h3.500M13 8h3M13 11.500h3",cuore:"M12 20C7 16.300 3.500 13 3.500 9.200A4.600 4.600 0 0 1 12 6.700a4.600 4.600 0 0 1 8.500 2.500C20.500 13 17 16.300 12 20z",idea:"M9 17.500h6M10 20.500h4M12 3.500a6 6 0 0 0-3.500 10.900c.4.300.5.700.5 1.100h6c0-.4.100-.8.500-1.100A6 6 0 0 0 12 3.500",salva:"M5 4h11.500L20 7.500V20H4V5a1 1 0 0 1 1-1M8 4v5h7V4M7.500 20v-6.500h9V20",copiaFile:"M12 4v11M7.500 10.500L12 15l4.500-4.500M4.500 17v3h15v-3",riepilogo:"M9 8.500h10.500v12H9zM15 8.500v-5H4.500v12H9",esci:"M14 4h5v16h-5M10 8l-4.500 4L10 16M5.500 12H15",partita:"M4 5.500h16v13H4zM12 5.500v13M12 9.700a2.300 2.300 0 1 0 0 4.600 2.300 2.300 0 0 0 0-4.600",filmato:"M4 5.500h16v13H4zM10 9.200v5.600l4.800-2.800z",privacy:"M12 3.500l7 2.500v5.500c0 4.300-2.800 7.300-7 9-4.200-1.700-7-4.700-7-9V6zM9 12l2.200 2.200L15.300 10"});ICO2797.sole="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300L7 7M17 17l1.700 1.700M5.300 18.700L7 17M17 7l1.700-1.700";ICO2797.pioggia="M7 14.500a4 4 0 0 1 .5-8 5 5 0 0 1 9.500 1.500 3.300 3.300 0 0 1 0 6.500zM8.500 17.500l-1 3M12.500 17.500l-1 3M16.500 17.500l-1 3";ICO2797.nuvola="M7 17.500a4 4 0 0 1 .5-8 5 5 0 0 1 9.500 1.500 3.300 3.300 0 0 1 0 6.500z";Object.assign(ICO2797,{vento:"M3 9h11a3 3 0 1 0-3-3M3 13h15a3 3 0 1 1-3 3M3 17h7",sorriso:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M9 9.500v.5M15 9.500v.5M8 14c1 1.700 2.400 2.500 4 2.500s3-.8 4-2.500",broncio:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M9 9.500v.5M15 9.500v.5M8.500 16c.9-1 2.100-1.500 3.500-1.500s2.600.5 3.500 1.500",segno:"M12 8.500a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7"});ICO2797.neve="M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9";ICO2797.tiro="M4 19l9-9M4 13l4-4M10 19l4-4M17.500 3.500a3 3 0 1 0 0 6 3 3 0 0 0 0-6";ICO2797.finta="M5 20c0-5 7-4 7-8S5 9 5 4M15 7l4-3v6zM19 7h-6";ICO2797.triangolo="M5 18l7-12 7 12M9 18h10M16 15l3 3-3 3";ICO2797.infortunio="M4 12a4 4 0 0 1 4-4h8a4 4 0 0 1 0 8H8a4 4 0 0 1-4-4M12 10v4M10 12h4";
 /* [giro 3026 · PO-3253] «SEMBRA UNA TORTA» (Antonio 26/12 18:15, attesa «Si entra in campo»): il segno «club» era un cilindro visto di
    lato con un'asticella in cima, cioe' una torta con la candelina, e lo usano tutte le emoji di stadi ed edifici (🏟 🏛 🏢 🛡 …).
    Le emoji di edifici che non sono stadi (🏛 🏢 🏦 🏗, in _ALTRI2940 di src/11) passano al segno «hotel» (un palazzo), come chiesto dal
@@ -5589,6 +5615,21 @@ function Nadia3956({player}){const r=React.useMemo(()=>_g3956()?nadia3956(vela40
   return(<section data-cpm="nadia3956" data-fatto={r.k} data-chi={r.chi} aria-label={"Il commento di "+nome} style={{display:"flex",alignItems:"flex-end",gap:12,marginBottom:_sb(SP.md),padding:"0 14px 0 10px",minHeight:72,borderRadius:RAD.lg,border:"1px solid "+TINTE.bordo,background:TINTE.sup,overflow:"hidden"}}>
     <span style={{flexShrink:0,width:68,height:68,display:"block"}}><Volto2797 tipo={cor?"giornalista":"giornalista_f"} chiave={nome} h={cor?84:68}/* il suo ritratto ha piu' aria sopra la testa */ style={cor?{margin:"-16px 0 0 -8px"}:undefined}/></span>
     <span style={{flex:"1 1 0",minWidth:0,alignSelf:"center",padding:"9px 0"}}><span style={{display:"block",fontSize:FS.small,color:TINTE.sec,lineHeight:1.3}}>{nome}</span><span data-cpm="nadia3956-testo" style={{display:"block",fontSize:FS.body,lineHeight:1.35,color:TINTE.testo}}>{r.t}</span></span></section>);}
+/* [giro 4060 · PO-4287] IL TUO ANNO IN LEGA B: i cinque traguardi (src/03, anno4059) in «Tu», e una riga sola in Adesso. Rosso __CPM_NO_G4059 */
+function Tacche4059({n,d=10}){return <span role="img" aria-label={n+" traguardi su 5"} style={{display:"inline-flex",gap:4,flexShrink:0}}>{[0,1,2,3,4].map(i=><i key={i} style={{width:d,height:d,borderRadius:"50%",boxSizing:"border-box",border:"1.5px solid "+(i<n?TINTE.oro:TINTE.sec),background:i<n?TINTE.oro:"transparent"}}/>)}</span>;}
+function Traguardo4059({t,mia,prima}){return(<div data-cpm="tr4059" data-k={t.k} data-fatto={t.fatto?1:0} style={{display:"flex",gap:12,alignItems:"flex-start",padding:"9px 0",borderTop:prima?0:"1px solid "+TINTE.bordo}}>
+  <span aria-hidden="true" style={{flexShrink:0,width:22,height:22,marginTop:1,borderRadius:"50%",boxSizing:"border-box",border:"1.5px solid "+(t.fatto?TINTE.oro:TINTE.sec),background:t.fatto?TINTE.oro:"transparent",display:"flex",alignItems:"center",justifyContent:"center"}}>{t.fatto&&<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke={TINTE.bg} strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>}</span>
+  <span style={{flex:"1 1 0",minWidth:0}}><span style={{display:"flex",gap:10,justifyContent:"space-between"}}><b style={{fontSize:FS.body,fontWeight:FW.semibold,lineHeight:1.3,color:t.fatto?TINTE.oro:TINTE.testo}}>{t.l}</b>{t.su&&<span className="cpm-num" style={{flexShrink:0,...fsTV(FS.body,FW.bold),color:t.fatto?TINTE.oro:TINTE.testo}}>{t.n+" / "+t.su}</span>}</span>
+    {t.ora&&<span style={{display:"block",fontSize:FS.small,lineHeight:1.35,color:TINTE.sec}}>{t.ora}</span>}{mia&&<span data-cpm="mia4059" style={{display:"block",fontSize:FS.small,lineHeight:1.35,color:TINTE.oro}}>La tua promessa</span>}</span></div>);}
+const _mia4059=["promo","occhi","gol"];
+function Anno4059({player}){const d=React.useMemo(()=>anno4059(player),[player]);if(!d)return null;const pr=d.sc("quaderno");
+  return(<section data-cpm="anno4059" data-n={d.fatti} style={{..._carta2795,marginBottom:_sb(SP.md)}}><div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:10,marginBottom:4}}><h3 style={{margin:0,...fsTV(FS.subhead,FW.bold),lineHeight:1.15,color:TINTE.testo}}>{"Il tuo anno in "+d.lg}</h3><Tacche4059 n={d.fatti}/></div>
+    {pr>=0&&<p data-cpm="promessa4059" style={{margin:"0 0 4px",fontSize:FS.body,lineHeight:1.4,color:TINTE.sec}}>{"Sul quaderno hai scritto: «"+PROMESSE_4059[pr]+"»."}</p>}
+    {d.traguardi.map((t,i)=><Traguardo4059 key={t.k} t={t} prima={!i} mia={pr>=0&&_mia4059[pr]===t.k}/>)}</section>);}
+/* in Adesso: il traguardo piu' vicino fra quelli che mancano */
+function Riga4059({player,onApri}){const d=React.useMemo(()=>anno4059(player),[player]);if(!d||d.W>38)return null;const q=t=>t.su?t.n/t.su:t.q||0,t=d.traguardi.filter(x=>!x.fatto).sort((a,b)=>q(b)-q(a))[0];
+  return(<button type="button" data-cpm="riga4059" onClick={onApri} className="cpm-press cpm-focus" style={{..._tess2794,flexDirection:"row",alignItems:"center",justifyContent:"space-between",gap:SP.sm,width:"100%",minHeight:56,padding:"8px 14px",marginBottom:_sb(SP.sm)}}><span style={{flex:"1 1 0",minWidth:0}}><b style={{display:"block",fontSize:FS.body,fontWeight:FW.semibold,lineHeight:1.25}}>{"Il tuo anno in "+d.lg}</b>
+    {t&&<span style={{display:"block",fontSize:FS.small,lineHeight:1.35,color:TINTE.sec}}>{t.l+(t.su&&t.n?" ("+t.n+" su "+t.su+")":"")}</span>}</span><Tacche4059 n={d.fatti} d={9}/><span aria-hidden="true" style={{color:TINTE.sec}}>›</span></button>);}
 /* [giro 2797 · dopo la sesta prova al buio: «quasi solo rettangoli grigi, poche immagini»] CHI TI PARLA SI VEDE. Il ritratto della figurina, scontornato
    una volta sola (il fondo bianco se ne va partendo dai bordi) e con la maglia nel colore giusto: niente file nuovi. Se la foto non c'e' o non si puo'
    leggere non resta un buco: si torna all'icona. */
@@ -5634,7 +5675,7 @@ function Volto2797({tipo,chiave,tinta,motivo,h=96,ripiego=null,style,voltoId=nul
   useEffect(()=>{if(VOLTI23.idx)return;const f=()=>rif(x=>x+1);VOLTI23.ascolta.add(f);_caricaVolti23();return()=>{VOLTI23.ascolta.delete(f);};},[]);
   const url=chiave?voltoUrl(tipo,chiave,voltoId):null;useEffect(()=>{let vivo=true;setU(null);if(url&&sagoma)prendiVolto3003(url);if(url)ritaglia2797(url,tinta,motivo,h>200?4:1/* [giro 3000] grande a tutto schermo: contorno piu' morbido */).then(x=>{if(vivo){pronta.current=x||null;setU(x||false);}});return()=>{vivo=false;};},[url,tinta,motivo]);
   if(sagoma&&!u&&(u===null||!url)){if(!pronta.current)return <Sagoma3003 h={h}/>;/* si cambia volto: resta quello di prima, velato, finche' il nuovo non c'e' */return <img data-cpm="volto2797" data-ok={0} alt="" aria-hidden="true" src={pronta.current} width={h} height={h} style={{display:"block",width:h,height:h,flexShrink:0,opacity:.45,transition:"opacity .25s",...style}}/>;}
-  if(!url||u===false)return ripiego;return <img data-cpm="volto2797" data-ok={u?1:0} alt="" aria-hidden="true" src={u||undefined} width={h} height={h} style={{display:"block",width:h,height:h,flexShrink:0,opacity:u?1:0,transition:"opacity .25s",filter:"drop-shadow(0 4px 10px rgba(0,0,0,.45))",...style}}/>;}
+  if(!url||u===false)return ripiego;return <img data-cpm="volto2797" data-ok={u?1:0} data-foto={url} alt="" aria-hidden="true" src={u||undefined} width={h} height={h} style={{display:"block",width:h,height:h,flexShrink:0,opacity:u?1:0,transition:"opacity .25s",filter:"drop-shadow(0 4px 10px rgba(0,0,0,.45))",...style}}/>;}
 /* [giro 3457 · PO-3684] IL PUBBLICO DISEGNATO PESA MENO. La tribuna e lo stadio di sera erano 648 e 756 cerchi: ogni disegno e' un documento
    a parte e il browser ne calcolava lo stile un cerchio per volta, dentro il tocco che apre la schermata. Le teste non si toccano mai fra
    loro, quindi quelle con lo stesso colore e la stessa trasparenza stanno in una forma sola: stesso disegno. `L` = [x, y, raggio, colore,
@@ -6056,7 +6097,7 @@ function Attributi2810({player,vai,onStaff,ruolo}){
       <span className="cpm-num" style={{fontSize:FS.small,color:TINTE.sec,lineHeight:1.4}}>{piano?(trainerFx281(player,staffLv24(player,"perkTrainer"))||"Piano su "+piano)+"\u00A0›":staffLv24(player,"perkTrainer")>0?"Scegli cosa migliorare col personal trainer\u00A0›":player.proStatus!=="pro"?"Col primo contratto da professionista un personal trainer ti fa scegliere cosa migliorare.":"Con un personal trainer scegli tu cosa migliorare\u00A0›"}</span></button>
     {ruolo&&<button type="button" data-porta="ruolo" onClick={()=>vai("ruolo")} className="cpm-press cpm-focus" style={{..._tess2794,width:"100%",minHeight:56}}>
       <span style={{...fsTV(FS.body,FW.bold)}}>{posto} <span aria-hidden="true" style={{color:TINTE.sec}}>›</span></span>
-      <span style={{fontSize:FS.small,color:TINTE.sec}}>{(player.proStatus||"u18")!=="pro"?"Verso la prima squadra":player.squadRole==="leader"||player.isCaptain?"Il tuo posto in squadra":"Cosa ti manca per salire"}</span></button>}
+      <span style={{fontSize:FS.small,color:TINTE.sec}}>{(player.proStatus||"u18")!=="pro"?(_g4051()&&player.sogno4051&&player.sogno4051.s?"Il tuo sogno: "+player.sogno4051.s:"Verso la prima squadra"):player.squadRole==="leader"||player.isCaptain?"Il tuo posto in squadra":"Cosa ti manca per salire"}</span></button>}
   </div>);}
 function Bacheca2810({player,onApri}){
   const T=player.trophies||[],a=player.playerAwards||{},n=T.length,premi=["palloneOros","scarpaOros","youngYears","leagueMvpYears","leagueTopScorerYears","teamOfYearYears"].reduce((s,k)=>s+((a[k]||[]).length),0)+(player.goldenBoys||[]).length+(player.mvpMonthAwards||[]).length;
@@ -6235,8 +6276,8 @@ function Affari2796({vista:v,albero,player,vai,apri,dati:d}){albero=disegni2798(
   const finestre=trova2796(albero,x=>x.type===Modal),serve=(t,s)=><Decidi2796 cpm="senza" t={t} s={s}><Btn v="outline" fw onClick={()=>apri("agente","proc")}>Cerca un procuratore</Btn></Decidi2796>;
   const pagina=()=>{
     if(v==="contr"){
-      if(!pro)return <Decidi2796 cpm="primavera" t="Sei nel settore giovanile" s="Dopo due stagioni in Primavera arrivano le proposte per il primo contratto da professionista: più cresci, migliori saranno.">
-          <span data-cpm="strada2798" style={{display:"flex",gap:6}}>{["Primo anno","Secondo anno","Contratto"].map((n,i)=>{const o=Math.min(2,(player.u18Seasons||0)+1)-1;return <span key={n} style={{flex:"1 1 0",minWidth:0,textAlign:"center"}}><span style={{display:"block",height:8,borderRadius:RAD.pill,background:i===o?TINTE.oro:i<o?TINTE.verde:TINTE.tasto}}/><b style={{display:"block",marginTop:6,fontSize:FS.small,lineHeight:1.2,color:i===o?TINTE.oro:TINTE.sec}}>{n}</b></span>;})}</span>
+      if(!pro)return <Decidi2796 cpm="primavera" t="Sei nel settore giovanile" s={_g4050()?"A fine stagione firmi il primo contratto da professionista. Se convinci sali in prima squadra, altrimenti ti aspetta un posto da titolare in Lega B.":"Dopo due stagioni in Primavera arrivano le proposte per il primo contratto da professionista: più cresci, migliori saranno."}>{/* [giro 4050] */}
+          <span data-cpm="strada2798" style={{display:"flex",gap:6}}>{(_g4050()?["Primavera","Primo contratto","Professionista"]:["Primo anno","Secondo anno","Contratto"]).map((n,i)=>{const o=_g4050()?0:Math.min(2,(player.u18Seasons||0)+1)-1;return <span key={n} style={{flex:"1 1 0",minWidth:0,textAlign:"center"}}><span style={{display:"block",height:8,borderRadius:RAD.pill,background:i===o?TINTE.oro:i<o?TINTE.verde:TINTE.tasto}}/><b style={{display:"block",marginTop:6,fontSize:FS.small,lineHeight:1.2,color:i===o?TINTE.oro:TINTE.sec}}>{n}</b></span>;})}</span>
           <span style={{display:"flex",gap:SP.sm,borderTop:"1px solid "+TINTE.bordo,paddingTop:12}}>{[[player.totalMatches|0,"presenza","presenze"],[player.totalGoals|0,"gol","gol"],[player.totalAssists|0,"assist","assist"]].map(x=><span key={x[2]} style={{flex:"1 1 0",minWidth:0,textAlign:"center"}}><b className="cpm-num" style={{display:"block",...fsTV(FS.display,FW.black)}}>{x[0]}</b><span style={{display:"block",marginTop:4,fontSize:FS.small,color:TINTE.sec}}>{x[0]===1?x[1]:x[2]}</span></span>)}</span></Decidi2796>;
       const an=d.seasonLeft|0,puo=(k.duration||2)<=1&&w<=35&&(player.renewalSeason||0)!==(player.season||1),bonus=Math.round((player.agentRenewalBonus||0)*100),prep=ag&&!d.compito&&bonus<30&&w<35,cerca=d.txOpen&&ag&&!player.windowOfferUsed;let su;
       const off=d.offerta&&d.offerta.o;
@@ -6525,10 +6566,10 @@ function EsitoProvino3001({player,club,n,last,results,opps,titolo,misura,fine,gu
     {torneo&&!fine&&<Classifica3770 t={torneo} fitta/>}
   </Scena3000>{guida.nodo}</>);}
 /* ---- 3002 · le offerte ---- */
-function Offerte3002({player,offers,prom,top,sel,setSel,gol,media,forti,vivaio,onChoose}){const s=offers[sel]||offers[0],nome=c=>String(c.name||c.n).replace(/ U18$/,"");
+function Offerte3002({player,offers,prom,top,sel,setSel,gol,media,forti,vivaio,onChoose}){const s=offers[sel]||offers[0],nome=c=>String(c.name||c.n).replace(_g4048()?/ (U18|Primavera)$/:/ U18$/,"");/* [giro 4048] «Primavera 1» e' gia' la riga sotto: col nome lungo tre offerte non stavano a 360x640 */
   const riga=(t,x)=><div style={{display:"flex",gap:SP.sm,fontSize:FS.body,lineHeight:1.4}}><span style={{width:72,flexShrink:0,color:TINTE.sec}}>{t}</span><span style={{minWidth:0}}>{x}</span></div>;
   return(<Scena3000 cpm="offerte3002" stretta={offers.length>2&&_g3000(3018)}/* [giro 3018] tre offerte a 360x640: la terza finiva sotto il tasto */ luogo="ufficio" club={{c:s.c,c2:s.c2}} sopra={_g3094()?<Cosa3094 c={{che:"contratto"}} club={s}/>:<Busto3000 chiave={player.name} voltoId={player.voltoEroe} tinta={s.c}/>} titolo={offers.length+" club ti vogliono"}
-    sotto={gol+" gol e media "+media+" nei provini."+(forti?" Sono fra i più forti.":"")} chi={1} voce="Tocca un club e guarda se parti titolare e quanto cresci."
+    sotto={gol+" gol e media "+media+" nei provini."+(forti?(_g4048()?" C'è anche una grande!":" Sono fra i più forti."):"")} chi={1} voce={forti&&_g4048()?"C'è anche una grande! Tocca un club e guarda se parti titolare.":"Tocca un club e guarda se parti titolare e quanto cresci."}
     piede={<Tasto3000 cpm="firma3002" dati={{"data-pesante213":""}} onClick={()=>onChoose(s,prom[offers.indexOf(s)])}>{"Firma con "+nome(s)}</Tasto3000>}>
     <div role="radiogroup" aria-label="Scegli il club" style={{display:"flex",flexDirection:"column",gap:SP.sm,marginTop:SP.md}}>{offers.map((c,i)=>{const on=i===offers.indexOf(s),p=prom[i];return(
       <button key={c.id} type="button" role="radio" aria-checked={on} data-cpm="offerta915" onClick={()=>setSel(i)} className="cpm-press cpm-focus" style={{width:"100%",padding:"10px 14px",borderRadius:RAD.lg,border:"2px solid "+(on?TINTE.oro:"rgba(255,255,255,0.16)"),background:on?"rgba(16,20,29,0.9)":"rgba(16,20,29,0.66)",color:TINTE.testo,fontFamily:"inherit",textAlign:"left",cursor:"pointer"}}>
