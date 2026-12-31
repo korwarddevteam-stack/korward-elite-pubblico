@@ -3150,4 +3150,4 @@ Si fanno: PO-386, 424, 387, 415, 416, 381, 389, 390, 392, 394, 395, 436, 382, 38
 | PO-4246-4249, 4238 | 31/12 | giri 4019-4022, 4011 | giro (treno 31/12) | FATTO — su main con la 7.999.837 (31/12) |
 | PO-4250-4252, 4256-4257 | 31/12 | giri 4023-4025, 4029-4030 | giro (treno 31/12) | FATTO — su main con la 7.999.838 (31/12) |
 | PO-4258 | 31/12 | giro 4031 | giro (treno 31/12) | IN CODA dopo la produzione: ombre sotto i piedi subito nelle scene 3D fuori partita (a volte fino a 13 fotogrammi dopo l apertura); patch in /mnt/project-files/giri/orme-2900/ombre-subito.patch, interruttore da rinominare __CPM_NO_G4031, manca catena completa e misura del costo |
-| PO-4253, 4260 | 31/12 | giri 4026, 4033 | giro (treno 31/12) | IN CORSO — sulla 7.999.839 (31/12), rituali in corsa |
+| PO-4253, 4260 | 31/12 | giri 4026, 4033 | giro (treno 31/12) | FATTO — su main con la 7.999.839 (31/12) |
