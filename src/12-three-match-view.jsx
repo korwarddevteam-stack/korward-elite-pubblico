@@ -22505,6 +22505,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
              nella fase d'annuncio restava dove l'aveva lasciato il tuffo precedente. Ora: attesa SULLA linea
              (x=48.0, z=0, eretto) anche tra un rigore e l'altro; il tuffo resta solo laterale (z) → mai avanti. */
           if(_gkS&&!_k){_gkS.position.x+=(48.0-_gkS.position.x)*Math.min(aDt*3,1);_gkS.position.z+=(0-_gkS.position.z)*Math.min(aDt*3,1);_gkS.position.y=0;_gkS.rotation.z=0;}
+          if(!_k&&P.fermo3980&&sr.current._soKey!=null)sr.current._soKey=-9;/* [giro 3980e] serie sospesa: il rigore in corso si rimette in scena da capo */
           if(_k&&sr.current._soKey!==_k.key){
             {const _H=sr.current._presa1022;if(_H&&_H.so68!=null){if(_H.m)_H.m._p1270=false;if(_H.sh2112){try{_bShadow534.visible=true;}catch(_eS){}}if(oppMesh===_H.m){oppActType=null;oppActT=0;}sr.current._presa1022=null;}}
             sr.current._soKey=_k.key;sr.current._soT0=now;sr.current._soShook=false;sr.current._calc67=null;sr.current._lat67=0;
