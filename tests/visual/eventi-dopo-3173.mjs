@@ -16,7 +16,7 @@ const esiti = []; const g = (k, ok, msg) => { esiti.push([k, ok]); console.log(`
 const files = fs.readdirSync(DIR); const a1 = files.find(f => /^app1-[0-9a-f]{12}\.js$/.test(f)), a2 = files.find(f => /^app2-[0-9a-f]{12}\.js$/.test(f));
 const t1 = a1 ? fs.readFileSync(path.join(DIR, a1), 'utf8') : '', t2 = a2 ? fs.readFileSync(path.join(DIR, a2), 'utf8') : '';
 const gz1 = t1 ? zlib.gzipSync(t1, { level: 6 }).length : 0;
-const dichiara = (t, n) => new RegExp(`(const|let|var|function)\\s+${n}\\b`).test(t);
+const dichiara = (t, n) => new RegExp(`(const\\s|let\\s|var\\s|function\\b\\s*\\*?)\\s*${n}\\b`).test(t);
 const nel2 = ['SEGUITI_2393', 'IV_TONE_LBL'].every(n => dichiara(t2, n) && !dichiara(t1, n));
 g('A', !!(a1 && a2 && nel2 && gz1 <= 0.93 * 1048576), `primo file ${(gz1 / 1048576).toFixed(2)} MB compresso (tetto 0,93) · SEGUITI_2393 e IV_TONE_LBL solo nel secondo ${nel2}`);
 
