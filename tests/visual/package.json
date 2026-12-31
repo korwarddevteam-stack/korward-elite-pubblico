@@ -1961,7 +1961,7 @@
     "attesa-1200c": "node attesa-1200c.mjs && CPM_ROSSO=1 node attesa-1200c.mjs",
     "attesa-1200": "CPM_SCENARI=campionato-notte CPM_SCENE=1 node tpose-196.mjs && ! CPM_SCENARI=campionato-notte CPM_SCENE=1 CPM_TMAX=90000 CPM_NO1200=1 node tpose-196.mjs",
     "scoperta-3980": "node scoperta-3980-test.mjs && CPM_ROSSO=1 node scoperta-3980-test.mjs && CPM_GPU=1 node scoperta-3980-test.mjs",
-    "scoperta-cerimonia-3980": "CPM_Q=maglia node scoperta-cerimonia-3980-test.mjs && CPM_Q=cup node scoperta-cerimonia-3980-test.mjs && CPM_Q=rigori node scoperta-cerimonia-3980-test.mjs && CPM_Q=maglia CPM_ROSSO=1 node scoperta-cerimonia-3980-test.mjs && CPM_Q=cup CPM_ROSSO=1 node scoperta-cerimonia-3980-test.mjs",
+    "scoperta-cerimonia-3980": "CPM_Q=maglia node scoperta-cerimonia-3980-test.mjs && CPM_Q=cup node scoperta-cerimonia-3980-test.mjs && CPM_Q=rigori node scoperta-cerimonia-3980-test.mjs && CPM_Q=rigori CPM_NASC=1 node scoperta-cerimonia-3980-test.mjs && CPM_Q=rigori CPM_NASC=1 CPM_ROSSOE=1 node scoperta-cerimonia-3980-test.mjs && CPM_Q=maglia CPM_ROSSO=1 node scoperta-cerimonia-3980-test.mjs && CPM_Q=cup CPM_ROSSO=1 node scoperta-cerimonia-3980-test.mjs",
     "slavato-3979": "node slavato-3979-test.mjs",
     "tpose-196": "node tpose-196.mjs && CPM_PROVA_ROSSO=1 CPM_SCENARI=campionato-notte node tpose-196.mjs",
     "gigante-212": "node gigante-212.mjs && CPM_PROVA_ROSSO=1 CPM_SCENARI=trasferta-tel node gigante-212.mjs && CPM_ROSSO_BIMBI=1 CPM_SCENARI=cerimonie-tel node gigante-212.mjs",

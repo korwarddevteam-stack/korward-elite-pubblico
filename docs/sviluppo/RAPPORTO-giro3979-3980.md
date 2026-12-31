@@ -38,3 +38,11 @@ Macchie bianche in alto a sinistra nell'ingresso (collaudo 829): sono i fuochi d
 - **Chi la usa.** Partita: ingresso, momenti salienti (4 fasi), premiazione, festa sotto la curva, scambio di maglia, rigori finali. Il gioco fluido (campo 2D, rigori e punizioni dei compagni) resta sotto l'attesa dei corpi che aveva.
 - **Fuori dalla partita** la regola comune c'era (`_velo1029` + `_persa3922`, src/16): vale per ogni scena creata nel gioco, cioè sala stampa, zona mista, interviste, presentazione, parata, gala, ritiro, spogliatoio, discorso, pullman, sorteggio, ufficio, impegni, infermeria, firma, bordo campo, autografi, staff, palco e intro. Fuori dal velo solo l'aereo (nessun volto). Le due regole restano separate: quella della partita deve fermare anche tempi e scelte.
 - **Prove** (`scoperta-cerimonia-3980`, processo grafico chiuso davvero): scambio, premiazione e rigori verdi, 0 disegni con corpi sbagliati, ripartenza da 0; rossi con la cura spenta. `scoperta-3980` con `CPM_TASTI=1`: 21 tocchi e i tasti 1, 0, Invio, Spazio sotto il velo, la scelta non si muove.
+
+## 3980e · la serie dei rigori aspetta la scena (collaudo sulla 833)
+- **Difetto vero:** con l'app nascosta la serie finale andava avanti da sola (la pausa automatica vale solo per gioco fluido e momenti). Banco: 10 s nascosta, passo 0 → 4, due rigori persi. Ora 0 → 0.
+- **Regola:** la serie si ferma a pagina nascosta o congelata, con la grafica persa e finché i corpi non sono pronti, anche se il velo non c'è (al più 45 s). Poi il rigore in corso si rivede da capo; se l'esito era già sul tabellone si passa al successivo. Rosso `__CPM_NO_G3980E`.
+- **Foto del collaudo:** la sonda `rig.mjs` gira con `?cpmtest=1` senza `__CPM_T196ON=1`, quindi col velo spento: per questo si vedeva il buio. Per vedere ciò che vede il giocatore va acceso. Con Playwright `Page.setWebLifecycleState frozen` non ferma i timer (misurato): non simula l'app nascosta.
+- **Velo negli highlight:** stessa prova, processore 2 volte più lento: 831 21,7 s, 833 21,5 s, con gli stessi passi. Non è più lento.
+- **Tempo di scelta negli highlight:** velo di 26 s, la scelta resta aperta e poi ha ancora 12,3 s a scena scoperta prima di scadere (`scoperta-3980` con CPM_TEMPO=1). Fermo.
+- **Prove:** `scoperta-cerimonia-3980` con CPM_Q=rigori, anche CPM_VELO=0 e CPM_NASC=1; rosso CPM_ROSSOE=1.
