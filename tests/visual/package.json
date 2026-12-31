@@ -5,6 +5,7 @@
   "description": "Browser/WebGL validation harness for CPM — verifica regia (camera sopra il prato, eroe/palla on-screen) su match reali via Playwright + hook ?cpmtest=1.",
   "type": "module",
   "scripts": {
+    "annob-4059": "node annob-4059.mjs && node annob-4059.mjs --rosso",
     "prep-3740": "node prep-3740.mjs",
     "ombre-sole-3500": "node ombre-sole-3500.mjs && CPM_ROSSO=1 node ombre-sole-3500.mjs",
     "pronta-3501": "node pronta-3501.mjs && CPM_ROSSO=1 node pronta-3501.mjs && CPM_ROSSO=3502 node pronta-3501.mjs",
