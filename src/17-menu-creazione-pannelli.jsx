@@ -2069,7 +2069,7 @@ function Convocati2461({dati,onChiudi}){
       <div style={{minHeight:64,display:"flex",alignItems:"center",justifyContent:"center",textAlign:"center"}}>
         {!sosta&&torneo&&(S.compagni||[]).length>0&&visti>=righe.length?<div key="amici3246" data-cpm="amici3246" style={{animation:"cpm2461In .35s ease-out"}}>
           <div style={{...occh,color:_C2461.oro}}>Con te in Nazionale</div>
-          {S.compagni.slice(0,3).map(c=><div key={c.n} style={{fontSize:FS.body,lineHeight:1.35,color:_C2461.testo}}><b>{_nomeCorto2461(c.n)}</b> · {c.frase}</div>)}
+          {S.compagni.slice(0,3).map(c=><div key={c.n} style={{fontSize:FS.body,lineHeight:1.35,color:_C2461.testo}}><b>{_nomeCorto2461(c.n)}</b> · {c.frase||c.club}</div>)}
         </div>:(sosta||visti>iE)&&<div key="tuo" style={{animation:"cpm2461In .35s ease-out"}}>
           <div style={{...occh,color:_C2461.oro}}>C'è il tuo nome</div>
           <div style={{fontSize:FS.title,fontWeight:FW.black,color:_C2461.testo}}>{S.eroe}</div>
