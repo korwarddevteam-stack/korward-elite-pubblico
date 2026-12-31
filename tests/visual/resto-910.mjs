@@ -82,7 +82,7 @@ try {
       ok(x3.m === x2.m - 2 && x3.t === Math.min(100, x2.t + 4), `resto: morale ${x2.m}→${x3.m} (atteso -2), fiducia ${x2.t}→${x3.t} (atteso +4)`);
       ok(x3.resto === 1 && x3.diario === x2.diario + 1, `una riga di diario «Resto in Primavera fino a giugno» e nient'altro (${x3.resto}, diario ${x2.diario}→${x3.diario})`);
       ok(!scena && x3.pro === 'u18' && x3.s && !x3.s.aperta && !(x3.s.coda || []).length, 'resti in Primavera, nessuna offerta aperta');
-      const q = await P.evaluate(() => { const C = window.__CPM_CAREER, p = C.snapshot(); const g = C.proContracts(p); return { ip: (C.ip153(p) || {}).valore, main: g.offers && g.offers[0] && !!g.offers[0].isMain, prom: g.offers && g.offers[0] && !!g.offers[0].promessa910 }; });
+      const q = await P.evaluate(() => { const C = window.__CPM_CAREER, p = C.snapshot(); const g = C.proContracts(p); return { ip: (C.ip153(p) || {}).valore, main: !!(g.offers || []).find(o => o.id === 'same_pro' && o.isMain), prom: !!(g.offers || []).find(o => o.promessa910) }; });/* [giro 4050] la prima proposta puo' essere quella di Lega B: conta il contratto col club madre */
       ok(q.ip >= 75 && q.main && q.prom, `a giugno (Indice ${q.ip}): primo contratto del club madre, promessa mantenuta (${q.main}/${q.prom})`);
       /* ricarico: niente si ripete, niente si riapre */
       await P.waitForFunction(() => { try { const p = JSON.parse(localStorage.getItem('cpm-v3')).player; return (p.salto323.rifiutate || []).length === 2; } catch (e) { return false; } }, null, { timeout: 10000 }).catch(() => {});
@@ -106,7 +106,7 @@ try {
       const ovr62 = { ...b, ovr: 62, goals: 3, matches: 16, ps153: null };/* sotto la soglia di sempre (OVR 64) · [giro 912] senza esordio: con una presenza in prima squadra il contratto da OVR 62 lo da' la regola D13 (esordio-912), non la promessa di gennaio */
       const conIP = (q, ip) => { const r = C.ip153(q); return r && r.valore; };
       const medio = { ...ovr62, matchHistory: ovr62.matchHistory.map(m => ({ ...m, rating: 7.0, goals: 0, assists: 0 })), form: 70, coachTrust: 60 };
-      const f = q => { const g = C.proContracts(q), o = g.offers && g.offers[0]; return { main: !!(o && o.isMain), prom: !!(o && o.promessa910), tipo: o && o.contractType }; };
+      const f = q => { const g = C.proContracts(q), o = (g.offers || []).find(x => x.id === 'same_pro'); return { main: !!(o && o.isMain), prom: !!(o && o.promessa910), tipo: o && o.contractType }; };
       return { ipHi: conIP({ ...ovr62, salto323: rimasto }), ipMed: conIP({ ...medio, salto323: rimasto }),
         rimasto: f({ ...ovr62, salto323: rimasto }), senza: f(ovr62), accettato: f({ ...ovr62, salto323: { ...rimasto, accettato: true } }),
         altraStagione: f({ ...ovr62, salto323: { ...rimasto, s: 0 } }), medio: f({ ...medio, salto323: rimasto }), puro: JSON.stringify(C.snapshot()) === JSON.stringify(b) };
