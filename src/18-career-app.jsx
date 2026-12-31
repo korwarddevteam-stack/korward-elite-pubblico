@@ -3010,9 +3010,13 @@ const getThisWeekMatchday=()=>{
     setPlayer(p=>(p.nov2729&&p.nov2729.s===s&&p.nov2729.w===w)||(p.season||1)!==s||(p.week||1)!==w?p:applica2729(p,nv));});// eslint-disable-line
   const _occupata2391=()=>!!((attesa4026(player)||{}).pronta/* [giro 4026] la lista la apri tu */||["match","careerEnd","clubPresentation","nationalCallup","proTransition","seasonAwards","seasonEnd"].indexOf(screen)>=0||salta163||tab!=="dashboard"||openingPending().length||weekLiveModal||showMatchPrompt||transferOffer||agentIntro||milestoneModal||careerMomentModal||negoModal||presEvent||ritiroEvent||interviewModal||monthlyReviewModal||nationalCallupData||richiamo198||svinc198||(coachModal&&!coachModal.chosen)||(player.agentCheckin&&player.agentCheckin.due&&player.hasAgent)||scenaDom1308()||document.querySelector('.cpm-velo150'));/* [giro 2391] un'altra finestra o un'altra schermata: niente parte da solo */
   const vai2391Ref=useRef(null);const[tick2391,setTick2391]=useState(0);const[via2391,setVia2391]=useState(0);
-  const _arma2391=(dw)=>{const s=player.season||1,w=(player.week||1)+dw;if((typeof window!=='undefined'&&window.__CPM_NO_G2391)||w>38||(s===1&&w<=3))return;vai2391Ref.current={s,w};if(!dw)setTick2391(t=>t+1);};
+  /* [giro 4032] la settimana che parte da sola ha il suo velo da quando il gioco lo sa: sul telefono lento (o sul banco carico) prepararla costa 1-2 s di calcolo e intanto si vedeva la Home toccabile. Si toglie quando arriva la finestra, 1,5 s dopo che la settimana e' partita, o al massimo dopo 8 s */
+  const _sub4032=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G4032);const[parte4032,setParte4032]=useState(0);
+  useEffect(()=>{if(!parte4032)return;const t=setTimeout(()=>setParte4032(0),8000);return()=>clearTimeout(t);},[parte4032]);
+  useEffect(()=>{if(parte4032&&(weekLiveModal||interviewModal||showMatchPrompt||screen!=="dashboard"))setParte4032(0);},[parte4032,weekLiveModal,interviewModal,showMatchPrompt,screen]);// eslint-disable-line
+  const _arma2391=(dw)=>{const s=player.season||1,w=(player.week||1)+dw;if((typeof window!=='undefined'&&window.__CPM_NO_G2391)||w>38||(s===1&&w<=3))return;vai2391Ref.current={s,w};if(_sub4032())setParte4032(Date.now());if(!dw)setTick2391(t=>t+1);};
   useEffect(()=>{const a=vai2391Ref.current;if(!a||a.s!==(player.season||1)||a.w!==(player.week||1))return;
-    const giu=()=>{vai2391Ref.current=null;};document.addEventListener("pointerdown",giu,true);
+    const giu=()=>{if(_sub4032())return;/* [giro 4032] parte subito, col velo davanti: il tocco non la annulla */vai2391Ref.current=null;};document.addEventListener("pointerdown",giu,true);
     /* [giro 4032 · PO-4259, Antonio 31/12 «dopo la partita sembra che l'utente debba interagire con la schermata, ma poi all'improvviso compare la scena 3D»]
        LA SETTIMANA NUOVA PARTE SUBITO. Qui il gioco SA gia' che la settimana si vivra' da sola: aspettare 0,7-1,5 s lasciava la Home toccabile
        (tasti, calendario, Opzioni) e poi la finestra della settimana (impulso, compagno, scena) le saltava addosso. Ora parte nello stesso giro:
@@ -3021,7 +3025,7 @@ const getThisWeekMatchday=()=>{
     const _subito4032=!(typeof window!=='undefined'&&window.__CPM_NO_G4032);
     const t=setTimeout(()=>{document.removeEventListener("pointerdown",giu,true);if(vai2391Ref.current)setVia2391(x=>x+1);},_subito4032?0:(a.ms||700));
     return()=>{clearTimeout(t);document.removeEventListener("pointerdown",giu,true);};},[player.season,player.week,tick2391]);// eslint-disable-line
-  useEffect(()=>{if(!via2391)return;const a=vai2391Ref.current;vai2391Ref.current=null;if(!a||a.s!==(player.season||1)||a.w!==(player.week||1)||!!player.weekLived!==!!a.avanza)return;
+  useEffect(()=>{if(!via2391)return;setTimeout(()=>setParte4032(0),1500);/* [giro 4032] */const a=vai2391Ref.current;vai2391Ref.current=null;if(!a||a.s!==(player.season||1)||a.w!==(player.week||1)||!!player.weekLived!==!!a.avanza)return;
     if(_occupata2391())return;
     try{if(_CPM_TEST)(window.__CPM_G2391=window.__CPM_G2391||[]).push({s:a.s,w:a.w});}catch(_e){}
     if(a.avanza&&_g2758()&&["presidente","esame","fisico","ultimo","dopo","addio","storia-"].some(k=>document.querySelector('[data-cpm^="scelta199-'+k+'"]')))return;/* [giro 2758] la settimana non passa da sola con una scelta che scade; il post e il procuratore restano in elenco e non fermano niente */
@@ -3037,7 +3041,7 @@ const getThisWeekMatchday=()=>{
   const _dopoGara2730=()=>{const a=gara2730.current,s=player.season||1,w=player.week||1,g=a&&a.c;try{if(_CPM_TEST)(window.__CPM_G2730W=window.__CPM_G2730W||[]).push({a,s,w,viva:!!player.weekLived,l:getContinuaState().label});}catch(_e){}if(!a||a.s!==s||a.w!==w||!_g2729(2730)||g==="primaSquadra912"||w>38||(s===1&&w<=3)||(typeof window!=='undefined'&&window.__CPM_NO_G2391))return;
     if(!player.weekLived)vai2391Ref.current={s,w,ms:1500};
     else if(_g2729(2731)&&w<38&&!player.injured&&/^(nation|euroMondiale)/.test(g)&&getContinuaState().label===L.advanceWeek)vai2391Ref.current={s,w,ms:1500,avanza:1};
-    else return;setTick2391(t=>t+1);};
+    else return;if(_sub4032())setParte4032(Date.now());setTick2391(t=>t+1);};
   useEffect(()=>{if(screen==="match")ctx2730.current=matchContext||"career";},[screen,matchContext]);
   useEffect(()=>{const da=schermo2730.current;schermo2730.current=screen;if(da!=="match"||screen!=="dashboard")return;gara2730.current={c:ctx2730.current,s:player.season||1,w:player.week||1};_dopoGara2730();},[screen]);// eslint-disable-line
   useEffect(()=>{if(!gara2730.current)return;const c=screen==="dashboard"&&!!(interviewFeedback||_occupata2391()),era=iv2730.current;iv2730.current=c;if(era&&!c&&screen==="dashboard")_dopoGara2730();});/* chiusa l'ultima finestra del dopo partita (intervista, verifica, procuratore) si riparte da qui */
@@ -10646,7 +10650,7 @@ const getThisWeekMatchday=()=>{
           restava toccabile e la scena le saltava addosso dopo 1-2 s. Il gioco sa gia' che la scena arriva, quindi da subito un velo (il fondo delle
           finestre, mai nero) con la sua riga copre la Home e prende i tocchi finche' la scena si apre. Durante «Salta verso» no: la corsa la apre lei.
           Rosso __CPM_NO_G4032 */}
-      {(attesa3438||attesa3437)&&!scad4032&&!corsa3437.current&&!salta163&&screen!=="match"&&screen!=="seasonEnd"&&!(typeof window!=='undefined'&&window.__CPM_NO_G4032)&&typeof document!=='undefined'&&ReactDOM.createPortal(
+      {(((attesa3438||attesa3437)&&!scad4032)||(parte4032&&!weekLiveModal&&!interviewModal))&&!corsa3437.current&&!salta163&&screen!=="match"&&screen!=="seasonEnd"&&!(typeof window!=='undefined'&&window.__CPM_NO_G4032)&&typeof document!=='undefined'&&ReactDOM.createPortal(
         <div data-cpm="arriva4032" onPointerDown={e=>e.stopPropagation()} onClick={e=>e.stopPropagation()} style={{position:"fixed",inset:0,zIndex:9997,background:TH.scrim,display:"flex",alignItems:"center",justifyContent:"center",pointerEvents:"auto",touchAction:"none"}}>
           <div role="status" aria-live="polite" style={{display:"flex",alignItems:"center",gap:SP.sm,padding:`${SP.md}px ${SP.lg}px`,borderRadius:RAD.xl,background:TH.card,color:TH.text,border:`1px solid ${TH.cardBorder}`,fontSize:FS.body,fontWeight:FW.bold}}>
             <span aria-hidden="true" style={{width:SP.lg,height:SP.lg,borderRadius:RAD.pill,border:`2px solid ${TH.cardBorder}`,borderTopColor:TH.primary,display:"inline-block",animation:"spin 0.9s linear infinite"}}/>
