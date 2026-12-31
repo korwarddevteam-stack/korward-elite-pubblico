@@ -3145,3 +3145,5 @@ Si fanno: PO-386, 424, 387, 415, 416, 381, 389, 390, 392, 394, 395, 436, 382, 38
 | PO-4207, 4241 | 31/12 | giri 3980d, 4014 | giro (treno 31/12) | FATTO — su main con la 7.999.833 (31/12) |
 | PO-3462, 4236 | 31/12 | giri 3462, 4009 | giro (treno 31/12) | IN CORSO — sulla 7.999.835 (31/12), rituali in corsa |
 | PO-4207 | 31/12 | giro 3980e | giro (treno 31/12) | FATTO — su main con la 7.999.834 (31/12) |
+
+| PO-4215-4217 | 31/12 | giri 3988-3990 | giro (treno 31/12) | IN CORSO — sulla 7.999.836 (31/12), rituali in corsa |

@@ -32,6 +32,7 @@ Fino al 30/09 il registro stava in `tests/character-lab/POC_ROADMAP.md`, ora in 
 
 | Ora | Passo | Numero |
 | --- | --- | --- |
+| 31/12 | 7.999.836 Convocazioni dei tornei con sigla, lista del CT anche per Coppa delle Nazioni e qualificazioni, quadro «Chi ritrovi» e CT che tiene la lista con due mani (3988-3990). — sul ramo, rituali in corsa. |
 | 31/12 | 7.999.835 Sala nuova per la riunione tecnica con il mister; corpi dei bambini con spalle intere, corsa e saluti da bambino (3462, 4009). — sul ramo, rituali in corsa. |
 | 31/12 | 7.999.834 La serie finale dei rigori si ferma con l'app nascosta, con la grafica persa e finché i corpi non sono pronti, poi il rigore in corso si rivede (3980e). — gate verde, prove-rilascio 9/9 (in sessione), save-compat, career-critical 0 rossi, partita-vera 2/2, prova-sito 125 s, memoria B 168 MB. Su main (31/12). |
 | 31/12 | 7.999.833 Tornando nel gioco con la grafica persa, ingresso, momenti, premiazione, festa sotto la curva, scambio di maglia e rigori ripartono senza nero né tasti morti; il treno costruisce la pagina web per i controlli che la vogliono (3980d, 4014). — gate verde, prove-rilascio 9/9, save-compat, career-critical 0 rossi, partita-vera 2/2, prova-sito 120 s, memoria B 171 MB. Su main (31/12). |
