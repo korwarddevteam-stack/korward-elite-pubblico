@@ -3187,6 +3187,7 @@
     "lite-2809": "node lite-2809.mjs && CPM_ROSSO=1 node lite-2809.mjs",
     "gente-2580": "node gente-2580.mjs && CPM_ROSSO=1 node gente-2580.mjs",
     "riunione-2789": "node riunione-2789.mjs",
+    "trame-3981": "node trame-3981.mjs",
     "aria-3905": "node aria-3905.mjs && CPM_ROSSO=1 node aria-3905.mjs",
     "stanze-3904": "node stanze-3904.mjs && CPM_ROSSO=1 node stanze-3904.mjs",
     "dettagli-3927": "node dettagli-3927.mjs && CPM_ROSSO=1 node dettagli-3927.mjs",
