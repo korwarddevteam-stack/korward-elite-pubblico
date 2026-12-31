@@ -3246,6 +3246,7 @@
     "storia-2631": "node storia-2631.mjs && node storia-2631.mjs --rosso",
     "regia-2596": "node regia-2596.mjs && CPM_ROSSO=1 node regia-2596.mjs",
     "un-anno-4050": "node un-anno-4050.mjs && CPM_ROSSO=1 node un-anno-4050.mjs",
+    "vivaio-4051": "node vivaio-4051.mjs && CPM_ROSSO=1 node vivaio-4051.mjs",
     "prime-2595": "node prime-2595.mjs && CPM_ROSSO=1 node prime-2595.mjs",
     "fanta-3737": "node fanta-3737.mjs && CPM_ROSSO=1 node fanta-3737.mjs",
     "rari-2594": "node rari-2594.mjs && CPM_ROSSO=1 node rari-2594.mjs",

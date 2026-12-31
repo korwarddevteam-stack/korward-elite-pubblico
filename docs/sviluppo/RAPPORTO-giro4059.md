@@ -20,3 +20,8 @@ Quattro squadre: 10-12 capitoli a stagione; con arrivo/quaderno/vigilia protetti
 ## Guardiano
 `npm run annob-4059` (verde + rosso `__CPM_NO_G4059`): A fatti e testi · B chi ne è fuori · C finali, avvisi, effetti · D stagione vera · E inglese senza italiano · F schermate a 360 testo grande, 384, 412. `CPM_OSSERVA=n` gioca n stagioni, `CPM_TESTI=1` stampa i testi.
 Verdi qui: annob-4059, prime-2595, storia-2631, regia-2593, stagione-2992, eta-352, design-system, coerenza-2943, test:logic, save-compat, mappa-unica, lingua-3410, career-critical.
+
+## Unione col giro 4051 (racconto della Primavera)
+Contiene cac95143. Il sogno scelto in Primavera (`player.sogno4051`) torna nel quaderno, in una telefonata e nel finale; se il giocatore è nel club per cui tifa la frase lo dice.
+I due racconti non si incontrano: il 4051 vale solo in Primavera, il 4059 solo da professionista. Quando esce un capitolo «fisso» dell'uno o dell'altro, prima volta, intervista e spogliatoio aspettano.
+`vivaio-4051` è instabile già sul suo ramo da solo (cac95143, tre giri: tre rossi diversi, «settimane di fila» 5 contro 4 e una volta il sogno non salvato): non dipende dall'unione, segnalato a chi l'ha scritto.
