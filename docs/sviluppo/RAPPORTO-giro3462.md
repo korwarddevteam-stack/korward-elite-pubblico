@@ -62,3 +62,23 @@ Un bambino da vicino circa 21.900 triangoli e 8 disegni (prima 16.200 e 14).
 - Abbraccio in salotto alla stagione 9: 121-123 punti di mani e braccia dentro i corpi (tetto 120, lasciato com'era). La mano destra del papa' ora sta 3 cm piu' in alto sulla schiena del figlio e quella del figlio 8 mm piu' fuori: 79 punti; 14 alla stagione 4, 77 alla 13, 86 coi genitori. Guardato il filmato fino all'ultimo fotogramma.
 - `aspetto-bimbi-3460` misura le teste di riserva del 3460: ora spegne anche `__CPM_NO_G3462M`, che cambia l'altezza in teste; quella nuova la giudica `bimbi-corpo-3462`.
 - Giro finale sui corpi definitivi, unito a oea485 (0621da3f): 30 guardiani dei bambini verdi. Dopo l'ultimo ritocco all'abbraccio rifatto il gruppo A verde di `salotto-3246`; gli altri suoi casi e il suo rosso erano gia' a posto nella corsa precedente.
+
+## Terza passata (31/12) - spalle e movimento
+Richiesta (30/12, 22:50 UTC): «I bambini non sono disegnati bene, mancano pezzi di spalla ed il movimento delle braccia e gambe non sono molto naturali».
+
+**Cause**
+- Spalla: la stoffa passava dal petto al braccio in due centimetri e i due pesi la schiacciavano; la manica aveva una sola faccia, quindi da certi lati si vedeva attraverso.
+- Movimento: il «jog» registrato su un adulto, braccia alzate dritte, polsi girati tutti in un punto, dita chiuse.
+
+**Cosa cambia (`src/16`)**
+- Rosso `__CPM_NO_G3462S`: tre ossa d'appoggio per spalla (`_ossaSpalla3462`, `_pesiSpalla3462`), `_clavicola3462`, fodera interna di maniche, orlo e colletto (`_fodera3462`; sul modello leggero da lontano solo la doppia faccia), vita dei calzoncini rientrata (`_vita3462`) e maglia davanti ai calzoncini, che in corsa spuntavano.
+- Rosso `__CPM_NO_G3462B`: corsa, passo e saluto da bambino (`clipBimbo3462`, `_saluto3462`), giro del polso spalmato sull'avambraccio.
+- Campetto e accademia: chi saluta di profilo usa il braccio lontano dalla camera, la mano non copre viso o capelli.
+- Papa' e figlio per mano: il palmo non entra piu' nella mano del figlio sopra 1,15 m. Abbraccio in salotto col figlio grande: la mano del papa' finiva dentro la maglia (342 punti alla stagione 13, tetto 120); ora 108.
+
+**Prove toccate, dichiarate**
+- `campetto-2816`: velocita' della corsa dei bambini ammessa fino a 4,2 (il papa' resta sotto 3,2). `bimbi-3462`: tetto dei triangoli da vicino 23.000 -> 24.500 (la fodera). `viso-bimbi-3784`, `aspetto-bimbi-3460`: il braccio rosso spegne anche i nuovi interruttori. `bimbi-corpo-3462`, `manica-bimbi-3425`, `lib/contatti-3246`: riconoscono le ossa d'appoggio come spalla o braccio.
+- Nuovi: guardiano `spalla-bimbi-3462` (nella MAPPA, riga di src/16), sonda `bimbi-moto.mjs`.
+
+**Verdi**: spalla-bimbi-3462, manica-bimbi-3425, bimbi-corpo-3462, bimbi-3462, campetto-2816, tema-unico, bimbo-coperto-3405, calzoni-figlio-3126, gambe-bimbi-3125, bimbi-pelle-1880, orlo-pigiama-3288, mappa-unica, aspetto-bimbi-3460, mano-figlio-3389, bimbo-1109, bimbi-3976, estate-2951, posa-bimbi-3461 sul file finale prima dell'unione con la 829; Unito alla 829, rigirati verdi: salotto-3246 gruppo A, spalla-bimbi-3462, bimbi-corpo-3462, aria-3905, mappa-unica. Altri dieci guardiani dei bambini verdi su versioni precedenti di questa passata.
+**Non girati**: gate completo, partita-vera, memoria, telefono vero. La parata e i bambini all'ingresso in campo sono coperti dai guardiani, non riguardati ingranditi.

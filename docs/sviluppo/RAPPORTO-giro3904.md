@@ -33,6 +33,9 @@ Confronto punto per punto a camera ferma: stanze uguali (0,001-0,006% dei punti 
 differenza e' la stessa fra due aperture della versione vecchia. Durante il lavoro il confronto ha trovato un difetto della prima stesura (cornici e scatole piu' scure: le direzioni della
 scatola in comune venivano modificate da chi la usava); corretto prima della consegna.
 
+## Controlli
+Sei guardiani delle stanze verdi, prove del rilascio su GitHub (corsa 52808578690). Dopo l'unione con la 826: stanze-3904 e dettagli-3927 verdi.
+
 ## Regola
 Quota, direzione, colore di una persona o di un arredo sono **valori** (uniform) mai testo del programma ne' parte della sua chiave: ogni valore diverso e' una compilazione in piu'.
 
