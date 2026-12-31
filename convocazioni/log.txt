@@ -1,0 +1,7 @@
+  verde E · Europeo: 26.0 s · annuncio,lista,maglia,girone,incroci · Vincent Maes Belgio, Blaise Pons Francia, René Joly Francia, Jonathan Vincent Francia, Kevin Leroy Francia, Charles Carlier Francia, Edmond Moreau Francia, Alexis Dubois Francia, Wahbi Meyer Francia, Carlos Esteban Spagna, Hugo Gil Spagna, Oier Alonso Spagna, Santi Cárdenas Spagna, Iker Martínez Spagna, Tomás Ibáñez Spagna → ok
+  verde C · Coppa delle Nazioni: 12.0 s · apertura,reparto,incroci · Blaise Pons Francia, René Joly Francia, Jonathan Vincent Francia, Kevin Leroy Francia, Charles Carlier Francia, Edmond Moreau Francia, Alexis Dubois Francia, Wahbi Meyer Francia → ok
+  verde 360x640 E · Europeo: 25.8 s · annuncio,lista,maglia,girone,incroci · Vincent Maes Belgio, Blaise Pons Francia, René Joly Francia, Jonathan Vincent Francia, Kevin Leroy Francia, Charles Carlier Francia, Edmond Moreau Francia, Alexis Dubois Francia, Wahbi Meyer Francia, Carlos Esteban Spagna, Hugo Gil Spagna, Oier Alonso Spagna, Santi Cárdenas Spagna, Iker Martínez Spagna, Tomás Ibáñez Spagna → ok
+  verde 360x640 C · Coppa delle Nazioni: 12.2 s · apertura,reparto,incroci · Blaise Pons Francia, René Joly Francia, Jonathan Vincent Francia, Kevin Leroy Francia, Charles Carlier Francia, Edmond Moreau Francia, Alexis Dubois Francia, Wahbi Meyer Francia → ok
+VERDE: PASSA
+[iphone piccolo] memoria piu' alta della pagina 904 MB (WPEWebProcess) · errori di pagina 0: 
+uscita 0
