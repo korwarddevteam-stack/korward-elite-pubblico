@@ -10,3 +10,11 @@
 
 
 Gesti resi piu' naturali su richiesta di Antonio (31/12 21:28): vedi RAPPORTO-giro4063.
+
+## Terza versione (31/12 sera): movimento da una persona vera
+- Antonio 31/12 22:15: «Ancora non ci siamo, vanno migliorati gesti e naturalezza. Il trenino deve partire più veloce». Le pose scritte a mano sono tolte.
+- Movimento: CMU 133_01 (cammina, si mette carponi, avanza, si rialza), `assets/mocap-cmu/treno.glb` (42 KB, repo privato), preparato da `tools/mocap-4063`.
+- A mano restano: mani sulle caviglie, stinchi più bassi di 15 gradi, altezza da terra, distanze. Le braccia le chiude `_mano4063` nei limiti umani.
+- Partenza: nessuna attesa. Posti dati in ordine d'arrivo (`_coda4066`), ognuno mezzo passo dopo chi ha davanti; chi è fuori dal quadro viene avvicinato.
+- Guardiano `CPM_SOLO=treno`: braccia fuori limite 0%, presa massima 0,28, ginocchio 0,11, scivolata 0,012; rosso 0 fotogrammi. Guardato su tre gol.
+- Non misurato: telefono lento, catena completa.
