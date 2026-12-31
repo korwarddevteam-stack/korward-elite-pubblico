@@ -15,7 +15,7 @@ const srv = await startServer(), b = await launchBrowser();
 const d = JSON.parse(fs.readFileSync(new URL('./fixtures/' + SALV, import.meta.url), 'utf8'));
 const val = d['cpm-v3'] != null ? (typeof d['cpm-v3'] === 'string' ? d['cpm-v3'] : JSON.stringify(d['cpm-v3'])) : JSON.stringify(d.player ? d : { phase: 'career', player: d });
 const ctx = await b.newContext({ viewport: { width: 412, height: 915 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' }); const pg = await ctx.newPage(); await installCdnRoutes(pg);
-const pe = []; pg.on('pageerror', e => pe.push(String(e.message).slice(0, 160)));
+const pe = []; pg.on('pageerror', e => { pe.push(String(e.message).slice(0, 160)); if (process.env.CPM_STACK) console.log('  ERRORE ' + String(e.stack || e.message).slice(0, 900)); });
 if (LENTO > 1) { const cdp = await ctx.newCDPSession(pg); await cdp.send('Emulation.setCPUThrottlingRate', { rate: LENTO }); }
 await pg.addInitScript(([v, fl]) => { if (!sessionStorage.getItem('s3112')) { localStorage.clear(); localStorage.setItem('cpm-v3', v); sessionStorage.setItem('s3112', '1'); } Object.assign(window, fl);
   window.__T3112 = { cur: '', t0: 0, ins: [], seq: [] };
@@ -63,7 +63,7 @@ const inizio = await stato();
 while (Date.now() - t0 < DUR) {
   { const st0 = await stato(); if (st0 !== salW) { salW = st0; salFatto = 0; } }
   if (salFatto < 2) { const p = await pg.evaluate(t => { const b = [...document.querySelectorAll('button')].find(b => (b.innerText || '').trim().toLowerCase() === t && b.getBoundingClientRect().width > 8); if (!b) return null; const r = b.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }, salFatto ? '2×' : 'salienti'); if (p) { await pg.mouse.click(p.x, p.y); salFatto++; await sleep(500); continue; } }
-  let a = null; try { a = await dito(r01() < 0.12); } catch (e) {}
+  let a = null; try { a = await dito(process.env.CPM_DAL ? true : r01() < 0.12); } catch (e) {}
   if (a) { let x = a.x, y = a.y, t = a.t; if (a.scelta && a.scelta.length > 1) { const i = Math.floor(r01() * a.scelta.length); const p = await pg.evaluate(i => { const vs = [...document.querySelectorAll('.cpm-velo150')].filter(e => getComputedStyle(e).opacity > 0.5); const v = vs[vs.length - 1]; const B = [...v.querySelectorAll('button')].filter(b => !b.disabled && b.getBoundingClientRect().width > 8 && !/tienila|per dopo|^\s*(✕|×)\s*$/i.test(b.innerText || '')); const e = B[i]; if (!e) return null; e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, t: (e.innerText || '').trim().slice(0, 40) }; }, i); if (p) ({ x, y, t } = p); }
     await pg.mouse.click(x, y); const s = await stato(); azioni.push(s + ' ' + t); if (azioni.length > 400) azioni.shift(); if (s + t === ultimo) fermo++; else fermo = 0; ultimo = s + t; }
   if (process.env.CPM_FOTO && foto < 12) { const k = await pg.evaluate(() => window.__T3112.cur); if (k.includes(' + ') && k !== ultimaFoto) { ultimaFoto = k; await pg.screenshot({ path: process.env.CPM_FOTO + '-insieme-' + (++foto) + '.png' }); console.log('  FOTO ' + foto + ': ' + k); } }
