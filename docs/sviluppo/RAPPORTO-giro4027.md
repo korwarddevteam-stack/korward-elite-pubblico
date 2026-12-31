@@ -20,7 +20,7 @@ Rosso `__CPM_NO_G4027`. Guardiano `npm run ritrovi-4027`: ex club, ex mister in 
 
 ## Controlli
 Verdi prima dell'unione con la 838: ritrovi-4027, mister-215, compagni-437, esonero-1014, ridondanze-2554, prossima-1936, prepartita-1256, design-system, compagni-nazionale-3243, ex-club-1017, passaggi-3816, lingua-3410, career-critical, save-compat, griglia-mobile, test:logic, mappa-unica, segui-4026 (casi E, C, Q).
-Dopo l'unione: vedi in fondo.
+Rigirati verdi dopo l'unione: ritrovi-4027, mappa-unica, test:logic, save-compat, lingua-3410, mister-215, career-critical, check-src.
 Non girati: gate completo, partita-vera, telefono vero.
 
 ## Limite noto
