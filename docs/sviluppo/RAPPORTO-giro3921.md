@@ -29,3 +29,7 @@ Costo: su un telefono molto lento e con volti mai visti l'attesa e' piu' lunga. 
 della festa: non ha una prova sua qui, il suo percorso vero lo fa `pronta-3604`.
 
 Le maglie e i volti neri dopo la perdita della scheda sono del giro 3981, altro lavoro.
+
+## Rosso che c'era gia'
+`corpi-apertura-3553`, parte A primavera2 (modello dei corpi in ritardo di 7,5 s, tetto accorciato a 6 s): la scena si apre senza persone a 12 s. Rosso allo stesso modo sulla 828 (2 volte su 2).
+Provato ad aspettare anche i corpi appena arrivati: non lo cura e allunga la presentazione, quindi tolto.
