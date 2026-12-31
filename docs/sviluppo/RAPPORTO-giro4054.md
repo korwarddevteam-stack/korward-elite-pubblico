@@ -42,3 +42,9 @@ picchi, il ritmo medio resta quello: il lavoro di ogni fotogramma e' la somma di
 - `_profilo76` e i nomi sopra le teste nel primo highlight della partita (~120 ms a x4, una volta, sotto il campo dall'alto).
 
 Guardiano `npm run lento-4054` (verde e rosso, conta e non cronometra), nelle righe src/12, src/15 e src/16 della MAPPA.
+
+## Dopo l'unione con la 7.999.842
+Verdi: lento-4054 (verde e rosso), prova-sito, replay, career-critical, test:logic 81/81, mappa-unica.
+Prima dell'unione, verdi 12 prove vicine. memoria-2483: braccio verde superato, il braccio rosso e' stato
+interrotto dal mio limite di 20 minuti. tifosi-171: rosso (2D su telefono, 75 e 78 % contro 80), con gli stessi
+numeri anche con i quattro interruttori accesi: non viene da questi giri; su una copia della 7.999.790 era 83-85 %.
