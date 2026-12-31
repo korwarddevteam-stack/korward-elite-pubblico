@@ -32,7 +32,7 @@ const lines = src.split('\n');
 const PATHS = [
   { name: 'simulateAndAdvance', start: /^  const simulateAndAdvance=\([^)]*\)=>\{/ },
   { name: 'onMatchEnd (career)', start: /^  const onMatchEnd=result=>\{/ },
-  { name: 'doAdvanceWeek',       start: /^  const doAdvanceWeek=\(\)=>\{/ },
+  { name: 'doAdvanceWeek',       start: /^  const doAdvanceWeek=\(\w*\)=>\{/ },
 ];
 
 // Confine ROBUSTO: il corpo di un path va dalla sua firma alla firma della PROSSIMA funzione sorella
