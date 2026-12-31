@@ -5650,16 +5650,39 @@ function chiedi1035(rn,tex){const gl=_asc1035(rn);if(!gl||Q1035.has(tex))return 
 function _lasciaGl2482(gl){try{Q1035.forEach((q,tex)=>{if(q&&q.gl===gl)Q1035.delete(tex);});}catch(_e){}}
 /* raccoglie le letture arrivate: [[tex,esito]] (esito come gpu590); quelle ancora in viaggio restano in coda (tetto 40 giri) */
 function raccogli1035(rn){const gl=_asc1035(rn),out=[];Q1035.forEach((q,tex)=>{try{if(q.fatta){Q1035.delete(tex);out.push([tex,q.fatta]);return;}
-    if(!gl||q.gl!==gl){Q1035.delete(tex);return;}const w=gl.clientWaitSync(q.sy,0,0);
+    if(!gl||q.gl!==gl){Q1035.delete(tex);return;}
+    if(q.G){const G=q.G;if(!G.dati){const w=G.w!=null?G.w:gl.clientWaitSync(G.sy,0,0);
+        if(w===gl.TIMEOUT_EXPIRED){if(DIF520.giri-q.giro>40){Q1035.delete(tex);_via4055(gl,q);}return;}
+        G.w=w;if(w!==gl.WAIT_FAILED){const pb0=gl.getParameter(gl.PIXEL_PACK_BUFFER_BINDING);G.dati=new Uint8Array(G.tot);gl.bindBuffer(gl.PIXEL_PACK_BUFFER,G.pb);gl.getBufferSubData(gl.PIXEL_PACK_BUFFER,0,G.dati,0,G.tot);gl.bindBuffer(gl.PIXEL_PACK_BUFFER,pb0);}}
+      Q1035.delete(tex);const row=G.dati&&G.dati.subarray(q.off,q.off+q.W*4);_via4055(gl,q);if(!row||tex.version!==q.ver||!tex.image||!tex.image.getContext&&!_punti3072(tex.image))return;
+      const d=tex.image.getContext?_rigaTela1039(tex.image,q.y,q.W):_riga3072(tex.image,q.y,q.W);if(!d)return;const e={st:1,conf:0,div:0,nero:0,g:[],t:[]};_conf590(e,row,d,q.W);
+      e.persa=e.conf>=2&&e.div>=Math.ceil(e.conf*0.6);DIF520.letti1035=(DIF520.letti1035|0)+1;out.push([tex,e]);return;}
+    const w=gl.clientWaitSync(q.sy,0,0);
     if(w===gl.TIMEOUT_EXPIRED){if(DIF520.giri-q.giro>40){_lascia1035(gl,q);Q1035.delete(tex);}return;}
     Q1035.delete(tex);if(w===gl.WAIT_FAILED||tex.version!==q.ver||!tex.image||!tex.image.getContext&&!_punti3072(tex.image)){_lascia1035(gl,q);return;}
     const S=TESTE470,row=S.row590&&S.row590.length>=q.W*4?S.row590:(S.row590=new Uint8Array(q.W*4)),pb0=gl.getParameter(gl.PIXEL_PACK_BUFFER_BINDING);
     gl.bindBuffer(gl.PIXEL_PACK_BUFFER,q.pb);gl.getBufferSubData(gl.PIXEL_PACK_BUFFER,0,row,0,q.W*4);gl.bindBuffer(gl.PIXEL_PACK_BUFFER,pb0);_lascia1035(gl,q);
     const d=tex.image.getContext?_rigaTela1039(tex.image,q.y,q.W):_riga3072(tex.image,q.y,q.W);if(!d)return;const e={st:1,conf:0,div:0,nero:0,g:[],t:[]};_conf590(e,row,d,q.W);
     e.persa=e.conf>=2&&e.div>=Math.ceil(e.conf*0.6);DIF520.letti1035=(DIF520.letti1035|0)+1;out.push([tex,e]);}catch(_e){Q1035.delete(tex);}});return out;}
+/* [giro 4055 · PO-4282, Antonio 31/12 «le azioni scattano un po'»] UNA DOMANDA SOLA ALLA SCHEDA GRAFICA. Contate nelle scene: ogni secondo e mezzo la difesa
+   chiedeva otto trame, e per ognuna isFramebuffer + checkFramebufferStatus + getBufferSubData, tre domande che fermano il gioco finche' la scheda non
+   risponde; ogni 20 giri in piu' isTexture su tutte le teste (26 nello stesso fotogramma). Misurato a CPU x4: 22-49 ms in un fotogramma da 67, un gradino
+   regolare in mezzo all'azione. Ora le otto righe finiscono in UN buffer con una barriera e si leggono con una lettura; la cornice di lettura si rifa'
+   solo dopo una perdita del contesto; una trama non agganciabile lascia la riga a zero e il confronto la vede diversa come prima; isTexture passa da
+   tutte ogni 20 giri a due per giro (stessa copertura, 25 teste in 13 giri). Stessi confronti, stesse ricariche. Rosso __CPM_NO_G4055, guardiano lento-4054. */
+function _g4055(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G4055);}catch(_e){return true;}}
+function chiediTutte4055(rn,L){const gl=_asc1035(rn);if(!gl)return 0;const V=[];let tot=0;
+  for(const tex of L){const pr=rn.properties.get(tex),img=tex&&tex.image;if(Q1035.has(tex)||!pr||!pr.__webglTexture||!img||!(img.width|0)||!img.getContext&&!_punti3072(img))continue;const W=img.width|0;V.push({tex,W,y:(img.height|0)>>1,off:tot,wt:pr.__webglTexture});tot+=W*4;}
+  if(!V.length)return 0;try{const fb0=gl.getParameter(gl.FRAMEBUFFER_BINDING),pb0=gl.getParameter(gl.PIXEL_PACK_BUFFER_BINDING);let fb=_FB2482.get(gl);if(!fb){fb=gl.createFramebuffer();_FB2482.set(gl,fb);}
+    const G={pb:gl.createBuffer(),sy:null,n:V.length,dati:null,tot};gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.bindBuffer(gl.PIXEL_PACK_BUFFER,G.pb);gl.bufferData(gl.PIXEL_PACK_BUFFER,tot,gl.STREAM_READ);
+    for(const v of V){gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,v.wt,0);gl.readPixels(0,v.y,v.W,1,gl.RGBA,gl.UNSIGNED_BYTE,v.off);}
+    gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,null,0);gl.bindBuffer(gl.PIXEL_PACK_BUFFER,pb0);gl.bindFramebuffer(gl.FRAMEBUFFER,fb0);
+    G.sy=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);gl.flush();
+    for(const v of V){Q1035.set(v.tex,{gl,G,off:v.off,W:v.W,y:v.y,ver:v.tex.version,giro:DIF520.giri});DIF520.asc1035=(DIF520.asc1035|0)+1;}return V.length;}catch(_e){return 0;}}
+function _via4055(gl,q){const G=q.G;if(--G.n<=0&&!G.via){G.via=1;_lascia1035(gl,G);}}
 /* isTexture solo quando serve: dopo una perdita/ripresa del contesto, o un giro ogni 20 */
-function _vivi1035(rn){if(!_g1035())return true;try{const cv=rn.domElement;if(cv&&!_ev1035.has(cv)){_ev1035.add(cv);const f=()=>{DIF520.ctx1035=1;};cv.addEventListener('webglcontextlost',f);cv.addEventListener('webglcontextrestored',f);}}catch(_e){}
-  if(DIF520.ctx1035||(DIF520.giri%20)===1){DIF520.ctx1035=0;DIF520.vivi1035=(DIF520.vivi1035|0)+1;return true;}return false;}
+function _vivi1035(rn){if(!_g1035())return true;try{const cv=rn.domElement;if(cv&&!_ev1035.has(cv)){_ev1035.add(cv);const f=()=>{DIF520.ctx1035=1;try{_FB2482.delete(rn.getContext());}catch(_e){}};cv.addEventListener('webglcontextlost',f);cv.addEventListener('webglcontextrestored',f);}}catch(_e){}
+  if(DIF520.ctx1035||(!_g4055()&&(DIF520.giri%20)===1)){DIF520.ctx1035=0;DIF520.vivi1035=(DIF520.vivi1035|0)+1;return true;}return false;}
 function _ricuoci520(av,U,perche,giro){const S=TESTE470,k=U.n+'',F=U.fig520;DIF520.perse++;DIF520.motivi[perche]=(DIF520.motivi[perche]|0)+1;
   const R=S.rit[k];if(R&&R.tex===U.tex){delete S.rit[k];try{R.tex.dispose();}catch(_e){}}
   via470(av);DIF520.native++;/* i tre livelli di dettaglio dello stesso giocatore sono tre corpi con la stessa figurina: una perdita = un tentativo */if(!giro.has(k)){giro.add(k);DIF520.tent[k]=(DIF520.tent[k]|0)+1;}const t=DIF520.tent[k];
@@ -5682,19 +5705,21 @@ function _lista1337(sc){if(!_g1337()||!sc)return null;const L=[];
 function difesa520(rn,sc,cam){if(rn)_V520={rn,sc,cam};if(!_g520()||!rn||!sc)return 0;DIF520.giri++;const S=TESTE470,per=new Map();let lista=[];
   {const _l1337=_lista1337(sc);if(_l1337)lista=_l1337;else try{sc.traverse(o=>{const U=o.userData&&o.userData.testa470;if(U&&U.tex&&U.pronta)lista.push([o,U]);});}catch(_e){return 0;}}
   const tex=[];lista.forEach(([o,U])=>{if(tex.indexOf(U.tex)<0)tex.push(U.tex);});
-  const viv=_vivi1035(rn);tex.forEach(t=>{DIF520.controlli++;let m=_tela520(t.image);if(!m&&viv&&_glVivo520(rn,t)===false){try{t.dispose();DIF520.glTex++;}catch(_e){}}if(m)per.set(t,m);});
+  const viv=_vivi1035(rn),_due4055=!viv&&_g4055()&&tex.length?[tex[(2*DIF520.giri)%tex.length],tex[(2*DIF520.giri+1)%tex.length]]:null;tex.forEach(t=>{DIF520.controlli++;let m=_tela520(t.image);if(!m&&(viv||_due4055&&_due4055.indexOf(t)>=0)&&_glVivo520(rn,t)===false){try{t.dispose();DIF520.glTex++;}catch(_e){}}if(m)per.set(t,m);});
   const asc1039=_g1039()&&!!_asc1035(rn)&&_g590();/* [giro 1039] con la lettura asincrona e la riga di riferimento la tela vuota la vede il confronto sulla scheda: niente campione */
   for(let i=0;i<Math.min(3,tex.length);i++){const t=tex[(DIF520.rr++)%tex.length];if(per.has(t))continue;if(asc1039&&t.image&&t.image._rif1039&&t.image._camp1039){DIF520.saltati1039=(DIF520.saltati1039|0)+1;continue;}const c=_campione520(t.image);if(c&&c.a===0&&c.s===0)per.set(t,'vuota');else if(c&&t.image)t.image._camp1039=1;}
   if(_g590()){const esito590=(t,r)=>{if(!r||!r.persa)return;
     const k=t.uuid,v=(DIF520.ric590[k]|0);DIF520.motivi['gpu']=(DIF520.motivi['gpu']|0)+1;if(v<2){DIF520.ric590[k]=v+1;DIF520.gpuR=(DIF520.gpuR|0)+1;t.needsUpdate=true;try{rn.initTexture(t);}catch(_e){}}else per.set(t,'gpu');};
     const asc=!!_asc1035(rn);/* [giro 1035] con WebGL2 prima le letture arrivate, poi tre richieste nuove (nessuna attesa della scheda) */
     if(asc)raccogli1035(rn).forEach(([t,r])=>{if(t===S.atl478)DIF520.atlR1035=r;else if(tex.indexOf(t)>=0&&!per.has(t))esito590(t,r);});
+    const _in4055=asc&&_g4055()?[]:null;
     for(let i=0;i<Math.min(asc?8:3,tex.length);i++){const t=tex[(DIF520.rr590=(DIF520.rr590|0)+1)%tex.length];if(per.has(t))continue;DIF520.gpuC=(DIF520.gpuC|0)+1;/* [giro 1035] la lettura asincrona non ferma la scheda: 8 trame a giro invece di 3, cosi' il giro di tutte le teste (25 nella partita) resta piu' corto di prima nonostante l'esito arrivi al giro dopo (volti-gpu-590 sul runner: 5/25 ancora nere a 14 s con 3) */
-      if(asc){chiedi1035(rn,t);continue;}esito590(t,gpu590(rn,t));}}
+      if(_in4055){_in4055.push(t);continue;}if(asc){chiedi1035(rn,t);continue;}esito590(t,gpu590(rn,t));}
+    if(_in4055){if(S.atl478&&S.cv478&&(DIF520.giri%4)===2)_in4055.push(S.atl478);chiediTutte4055(rn,_in4055);}}
   let n=0;const giro=new Set();lista.forEach(([o,U])=>{const m=per.get(U.tex);if(m){_ricuoci520(o,U,m,giro);n++;}});
   /* l'atlante dei ricci (tela 256², condiviso da tutti i ricci) */
   try{if(S.atl478&&S.cv478){let m=_tela520(S.cv478);if(!m&&(DIF520.giri%4)===0&&!(_g1039()&&_g590()&&_asc1035(rn)&&S.cv478._rif1039&&S.cv478._camp1039)){const c=_campione520(S.cv478);if(c&&c.a===0)m='vuota';else if(c)S.cv478._camp1039=1;}
-    if(!m&&_g590()&&(DIF520.giri%4)===2&&_asc1035(rn)){chiedi1035(rn,S.atl478);DIF520.gpuC++;}/* [giro 1035] richiesta qui, esito al giro dopo */
+    if(!m&&_g590()&&(DIF520.giri%4)===2&&_asc1035(rn)){if(!_g4055())chiedi1035(rn,S.atl478);DIF520.gpuC++;}/* [giro 1035] richiesta qui, esito al giro dopo */
     if(!m&&_g590()&&(_asc1035(rn)?DIF520.atlR1035:(DIF520.giri%4)===2)){const r=_asc1035(rn)?DIF520.atlR1035:gpu590(rn,S.atl478);DIF520.atlR1035=null;if(!_asc1035(rn))DIF520.gpuC++;if(r&&r.persa){const v=DIF520.ric590.atl|0;DIF520.motivi['gpu-atl']=(DIF520.motivi['gpu-atl']|0)+1;if(v<2){DIF520.ric590.atl=v+1;DIF520.gpuR++;S.atl478.needsUpdate=true;try{rn.initTexture(S.atl478);}catch(_e){}}else m='gpu';}}
     if(m){const vecchia=S.atl478;S.atl478=null;const nuova=_atl478();sc.traverse(x=>{const ms=x.material?(Array.isArray(x.material)?x.material:[x.material]):[];ms.forEach(mt=>{if(mt&&mt.map===vecchia)mt.map=nuova;});});try{vecchia.dispose();}catch(_e){}DIF520.atl++;DIF520.motivi['atl-'+m]=(DIF520.motivi['atl-'+m]|0)+1;}}}catch(_e){}
   return n;}

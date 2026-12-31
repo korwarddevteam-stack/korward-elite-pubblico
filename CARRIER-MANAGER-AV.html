@@ -32324,8 +32324,8 @@ function ThreeMatchView(props){
     const _campo3044=t=>{let c=t._k3044;if(c)return c;const n=t.getValueSize(),v=t.values;c=t._k3044={n,a:new Float64Array(n).fill(Infinity),z:new Float64Array(n).fill(-Infinity)};for(let k=0;k<v.length;k++){const q=k%n;if(v[k]<c.a[q])c.a[q]=v[k];if(v[k]>c.z[q])c.z[q]=v[k];}return c;};
     const _fermo3044=(t,m)=>{const g=/\.(position|scale)$/.exec(t.name);if(!g||/^(upperarm|clavicle|pelvis|root)/.test(t.name)/* le sposta di proposito la regola delle spalle (146): restano del mixer */||!m||!(m.buffer instanceof Float64Array))return false;const c=_campo3044(t),o=3*c.n;let mag=0;for(let q=0;q<c.n;q++)mag=Math.max(mag,Math.abs(m.buffer[o+q]));const tol=g[1]==='scale'?2e-4:Math.min(0.006,3e-4*mag);
       for(let q=0;q<c.n;q++){const x=m.buffer[o+q];if(!(c.z[q]-x<=tol&&x-c.a[q]<=tol))return false;}return true;};
-    const _piano3044=mx=>{const n=mx._nActiveActions,A=mx._actions;let S=mx._s3044;let ok=!!S&&S.L.length===n&&--S.eta>0;for(let k=0;ok&&k<n;k++)if(S.L[k].a!==A[k]||S.L[k].I!==A[k]._interpolants||S.L[k].B!==A[k]._propertyBindings)ok=false;if(ok)return S;
-      const V=S?S.pm:null,vivi=new Set(),pm=new Set();S=mx._s3044={L:[],pm,eta:90,interi:S?S.interi:2,fermi:0,dita:0};
+    let _sf4057=0;const _piano3044=mx=>{const n=mx._nActiveActions,A=mx._actions;let S=mx._s3044;let ok=!!S&&S.L.length===n&&--S.eta>0;for(let k=0;ok&&k<n;k++)if(S.L[k].a!==A[k]||S.L[k].I!==A[k]._interpolants||S.L[k].B!==A[k]._propertyBindings)ok=false;if(ok)return S;
+      const V=S?S.pm:null,vivi=new Set(),pm=new Set();S=mx._s3044={L:[],pm,eta:_NO3044('__CPM_NO_G4057')?90:90+(_sf4057=(_sf4057+7)%31)/* [giro 4057 · PO-4284] il conto si rifaceva per tutti i corpi nello stesso fotogramma (10-32 ms a CPU x4): ora a turno. Rosso __CPM_NO_G4057 */,interi:S?S.interi:2,fermi:0,dita:0};
       for(let k=0;k<n;k++){const a=A[k],T=a._clip.tracks,B=a._propertyBindings;for(let j=0;j<B.length;j++){const m=B[j];pm.add(m);if(!_fermo3044(T[j],m))vivi.add(m);}}
       for(const m of pm){const p=m.binding&&m.binding.parsedPath,no=p&&p.nodeName;const era=V&&V.has(m)?m._l3044:0;m._m3044=mx;m.apply=_ap3044;m._l3044=!vivi.has(m)?1:(no&&_DITA3044.test(no)?2:9);if(m._l3044===1){S.fermi++;if(era!==1)S.interi=2;}else if(m._l3044===2)S.dita++;}
       for(let k=0;k<n;k++){const a=A[k],I=a._interpolants,B=a._propertyBindings,l={a,I,B,i1:[],b1:[],i2:[],b2:[]};for(let j=0;j<B.length;j++){const v=B[j]._l3044;if(v>1){l.i1.push(I[j]);l.b1.push(B[j]);}if(v>2){l.i2.push(I[j]);l.b2.push(B[j]);}}S.L.push(l);}
@@ -59579,6 +59579,19 @@ function Riserva2D205({fase,soState=null,soFx=null,ceremony=null,kitCasa="#8e1f3
 }
 /* [giro 752] la tinta del bordo di pressione della casa: colore del club a alfa 0,16 (stessa formula del velo DOM, 6.74.0) */
 function _phCol752(c){try{const h=String(c||"#2563eb").replace("#","");const x=h.length===3?h.split("").map(q=>q+q).join(""):h;const n=parseInt(x,16);return `rgba(${(n>>16)&255},${(n>>8)&255},${n&255},0.16)`;}catch(e){return "rgba(37,99,235,0.16)";}}
+/* [giro 4054 · PO-4281, Antonio 31/12 «il cellulare lento, le azioni scattano un po'»] IL CAMPO DALL'ALTO NON SI RIDISEGNA DA CAPO NEL MOMENTO
+   IN CUI PARTE LA SCENA 3D. Misurato a CPU x4: a ogni inizio di highlight la tela passava da 623 a 624 punti e prato, spalti, tifosi e cartelloni
+   si rifacevano tutti (117-167 ms, dentro un fermo di mezzo secondo); lo stesso a ogni ritorno dal 3D, perche' la tela nasce da capo.
+   Ora una differenza di uno o due punti tiene lo sfondo che c'e' (stessi pixel, non stirati: l'ultima riga si ripete) e lo sfondo passa da un
+   montaggio all'altro della stessa partita. Si butta quando l'app va in secondo piano e dopo due minuti senza campo.
+   Rosso window.__CPM_NO_G4054, guardiano lento-4054. */
+/* [giro 4056 · PO-4283] MENTRE LA SCENA 3D SI PREPARA SOTTO, IL CAMPO DALL'ALTO LASCIA IL PASSO. In quei secondi il gioco e' fermo (il tempo e' congelato) ma il
+   campo si ridisegnava a ogni fotogramma insieme al 3D: a CPU x4 si scendeva a 4 fotogrammi al secondo. Solo se i fotogrammi durano piu' di 60 ms si
+   ridisegna al massimo ogni quarto di secondo; un telefono che regge non cambia. Rosso window.__CPM_NO_G4056, guardiano lento-4054. */
+let _sotto4056=false;const _no4056=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G4056;
+let _sf4054=null,_sfT4054=0;const _no4054=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G4054;
+if(typeof document!=='undefined')try{document.addEventListener('visibilitychange',()=>{_sf4054=null;});}catch(_e){}
+const _CH4054=['n143','osp297','pad852','rov143','s141','sp297','ms297'];
 let _ult3972=null;/* [giro 3972b] {w,h,t,b}: misura e margini dell'ultimo campo 2D visto */
 function Campo2D({folla=null,motore,kitCasa,kitOspiti,eroeLato,nomeEroe,numeroEroe,siglaCasa,siglaOspiti,rosaCasa,rosaOsp,altezza,clubPrato=null,meteo=null,bigGame=false,tifoCasa=null,tifoCasa2=null,tifoOsp=null,tifoOsp2=null,golCasa=0,golOsp=0,tempo=1,pressione=null,padre852=null}){
   const cRef=React.useRef(null);
@@ -59623,9 +59636,12 @@ function Campo2D({folla=null,motore,kitCasa,kitOspiti,eroeLato,nomeEroe,numeroEr
       const _T939=(typeof window!=='undefined')?window.__CPM_R939:null;
       if(_T939)_T939.tick=(_T939.tick|0)+1;
       {const _M1944=memRef.current;if(typeof window!=='undefined'&&window.__CPM_PAUSA1944){if((_M1944._p1944|0)>=2){_M1944.t=(typeof performance!=='undefined'&&performance.now)?performance.now():Date.now();try{const W=(window.__CPM_W1944=window.__CPM_W1944||{s3:0,s2:0});W.s2++;}catch(_e){}return;}_M1944._p1944=(_M1944._p1944|0)+1;}else _M1944._p1944=0;}/* [giro 1944] in pausa il campo 2D si ferma dopo due disegni; il dt non accumula la pausa */
-      if(!(typeof window!=='undefined'&&window.__CPM_NO_G939)){const _M939=memRef.current,_o939=(typeof performance!=='undefined'&&performance.now)?performance.now():Date.now();if(_M939.t&&_o939-_M939.t<_MIN939)return;}
+      if(!(typeof window!=='undefined'&&window.__CPM_NO_G939)){const _M939=memRef.current,_o939=(typeof performance!=='undefined'&&performance.now)?performance.now():Date.now();if(_M939.t&&_o939-_M939.t<_MIN939)return;
+        const _g56=_M939.r4056?_o939-_M939.r4056:0;_M939.r4056=_o939;_M939.m4056=(_M939.m4056||0)*0.7+Math.min(300,_g56)*0.3;if(_sotto4056&&_M939.m4056>60&&_M939.t&&_o939-_M939.t<250&&!_no4056()){if(typeof window!=='undefined'&&window.__CPM_W4054)window.__CPM_W4054.saltati=(window.__CPM_W4054.saltati|0)+1;return;}}
       if(_T939){_T939.n=(_T939.n|0)+1;const _c939=performance.now();try{disegna939();}finally{_T939.ms=+((_T939.ms||0)+performance.now()-_c939).toFixed(2);}}else disegna939();
     };
+    const _dip4054=[motore,kitCasa,kitOspiti,siglaCasa,siglaOspiti,clubPrato&&clubPrato.id,meteo,bigGame,tifoCasa,tifoCasa2,tifoOsp,tifoOsp2,folla];
+    const _buono4054=()=>_sf4054&&!_no4054()&&_sf4054.dip.every((x,i)=>x===_dip4054[i])&&_sf4054.pad===padreRef.current;
     let _R2198=null;const _ro2198=(cv)=>{try{if(typeof ResizeObserver==='undefined')return null;if(!_R2198){_R2198={el:null,wh:null,ro:new ResizeObserver(()=>{const c=_R2198.el;if(!c||!vivo)return;const w=c.clientWidth,h=c.clientHeight;const pr=_R2198.wh;_R2198.wh=[w,h];
         if(pr&&(pr[0]!==w||pr[1]!==h))try{disegna939();}catch(_e){}})};}if(_R2198.el!==cv){_R2198.ro.disconnect();_R2198.el=cv;_R2198.wh=null;_R2198.ro.observe(cv);}return _R2198;}catch(_e){return null;}};
     const disegna939=()=>{
@@ -59642,6 +59658,8 @@ function Campo2D({folla=null,motore,kitCasa,kitOspiti,eroeLato,nomeEroe,numeroEr
       if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);}
       const g=cv.getContext('2d');if(!g)return;
       const M=memRef.current;
+      const _Hv4054=H;/* l'altezza vera della tela: H diventa quella dello sfondo gia' disegnato quando differiscono di uno o due punti */
+      if(!_no4054()){if(M.sfondo){if(M.W===W&&M.dpr===dpr&&Math.abs(M.H-H)<=2)H=M.H;}else if(_buono4054()&&_sf4054.W===W&&_sf4054.dpr===dpr&&Math.abs(_sf4054.H-H)<=2)H=_sf4054.H;}
       const ora=(typeof performance!=='undefined'&&performance.now)?performance.now():Date.now();
       const dt=M.t?Math.min(0.1,(ora-M.t)/1000):0.016;M.t=ora;
       /* verticale sul telefono (porte in alto e in basso), coricato se lo spazio e' largo */
@@ -59650,7 +59668,7 @@ function Campo2D({folla=null,motore,kitCasa,kitOspiti,eroeLato,nomeEroe,numeroEr
       /* [7.999.12 collaudo PO «il campo va sopra le statistiche brevi in alto»] il campo si disegnava sotto la striscia delle statistiche
          (e la porta in basso sotto le linguette Statistiche/Pagelle): la sua area e' lo spazio LIBERO fra le due, misurato sul DOM.
          Rosso __CPM_NO_CAMPO12. */
-      let _t12=0,_b12=0;if(!(typeof window!=='undefined'&&window.__CPM_NO_CAMPO12)){try{if(!M.m12||ora-M.m12>500){M.m12=ora;const rc=cv.getBoundingClientRect(),sc=rc.height>0?H/rc.height:1;
+      let _t12=0,_b12=0;if(!(typeof window!=='undefined'&&window.__CPM_NO_CAMPO12)){try{if(!M.m12||ora-M.m12>500){M.m12=ora;const rc=cv.getBoundingClientRect(),sc=rc.height>0?_Hv4054/rc.height:1;
         let st=document.querySelector('[data-cpm="striscia918"]'),li=document.querySelector('[data-cpm="linguette918"]');
         if(!(window.__CPM_NO_LARGO292)){const _pa=cv.parentElement;if(st&&_pa&&!_pa.contains(st))st=null;if(li&&_pa&&!_pa.contains(li))li=null;}/* [giro 90 PO-292] il pannello nella colonna a destra non riserva spazio nel campo */
         /* [giro 3190] all'intervallo il pannello esce di scena per 3 minuti e il campo saliva di 132 px per poi riscendere: a parita' di tela tiene il margine che aveva */
@@ -59666,11 +59684,12 @@ function Campo2D({folla=null,motore,kitCasa,kitOspiti,eroeLato,nomeEroe,numeroEr
       if(M.t12o!=null&&Math.abs(M.t12o-_t12)<3&&Math.abs(M.b12o-_b12)<3){_t12=M.t12o;_b12=M.b12o;}/* variazioni sotto i 3 px non ridisegnano il campo */
       if(M.sfondo&&(M.t12o!==_t12||M.b12o!==_b12))M.sfondo=null;M.t12o=_t12;M.b12o=_b12;if(M.wh3190)_ult3972={w:W,h:H,t:M.t12||0,b:M.b12||0};
       {const _rv=!_no141()&&!_no143()&&tempoRef.current===2;if(M.sfondo&&M.rov143!==_rv)M.sfondo=null;M.rov143=_rv;}/* [giro 143] al cambio di tempo lo sfondo si ridisegna una volta */
+      if(!M.sfondo&&!M.rifai&&_buono4054()){const C=_sf4054;if(C.W===W&&C.H===H&&C.dpr===dpr&&C.c.rov143===M.rov143&&Math.abs(C.t-_t12)<3&&Math.abs(C.b-_b12)<3){M.sfondo=C.tela;M.sfondoCtx=C.ctx;M.W=W;M.H=H;M.dpr=dpr;_t12=M.t12o=C.t;_b12=M.b12o=C.b;for(const k of _CH4054)M[k]=C.c[k];M.preso4054=(M.preso4054|0)+1;}}
       const padx=vert?W*0.035:W*0.02,pady=vert?H*0.02:H*0.035;
       const s=Math.min((W-padx*2)/(vert?LAR:LUN),(H-_t12-_b12-pady*2)/(vert?LUN:LAR));
       const pw=(vert?LAR:LUN)*s,ph=(vert?LUN:LAR)*s;
       const ox=(W-pw)/2,oy=_t12+(H-_t12-_b12-ph)/2;
-      /* [giro 2198 · PO-2425] il testimone __CPM_CAMPO19 (due getBoundingClientRect e una ricerca nel DOM) girava a OGNI disegno del campo anche nel gioco vero: 30 volte al secondo, e con il DOM della partita che cambia ogni misura obbliga il browser a ricalcolare la pagina. Ora solo sul banco (o con __CPM_REC); rosso __CPM_NO_G2198 = sempre, come prima. Guardiano campo2d-2198. */try{if(typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC||window.__CPM_NO_G2198)){const _cr=cv.getBoundingClientRect(),_k=_cr.height>0?_cr.height/H:1,_st=document.querySelector('[data-cpm="striscia918"]');window.__CPM_CAMPO19={t12:Math.round(_t12),b12:Math.round(_b12),H:Math.round(H),porta:Math.round(_cr.top+(oy-(vert?LUN*s*0.02:0))*_k),stat:_st?Math.round(_st.getBoundingClientRect().bottom):null};}}catch(_e19){}
+      /* [giro 2198 · PO-2425] il testimone __CPM_CAMPO19 (due getBoundingClientRect e una ricerca nel DOM) girava a OGNI disegno del campo anche nel gioco vero: 30 volte al secondo, e con il DOM della partita che cambia ogni misura obbliga il browser a ricalcolare la pagina. Ora solo sul banco (o con __CPM_REC); rosso __CPM_NO_G2198 = sempre, come prima. Guardiano campo2d-2198. */try{if(typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC||window.__CPM_NO_G2198)){const _cr=cv.getBoundingClientRect(),_k=_cr.height>0?_cr.height/_Hv4054:1,_st=document.querySelector('[data-cpm="striscia918"]');window.__CPM_CAMPO19={t12:Math.round(_t12),b12:Math.round(_b12),H:Math.round(H),porta:Math.round(_cr.top+(oy-(vert?LUN*s*0.02:0))*_k),stat:_st?Math.round(_st.getBoundingClientRect().bottom):null};}}catch(_e19){}
       /* metri del campo → pixel dello schermo. In verticale la casa attacca verso l'ALTO. */
       const PX=(mx,my)=>vert?(ox+my*s):(ox+mx*s);
       const PY=(mx,my)=>vert?(oy+(LUN-mx)*s):(oy+my*s);
@@ -59820,11 +59839,14 @@ function Campo2D({folla=null,motore,kitCasa,kitOspiti,eroeLato,nomeEroe,numeroEr
         /* gli archi delle bandierine */
         ARC(0,0,1,0,Math.PI/2);ARC(0,LAR,1,-Math.PI/2,0);
         ARC(LUN,0,1,Math.PI/2,Math.PI);ARC(LUN,LAR,1,Math.PI,Math.PI*1.5);
-        M.sfondo=off;M.sfondoCtx=o;M.W=W;M.H=H;M.dpr=dpr;try{M.ms297=+(((typeof performance!=='undefined'&&performance.now)?performance.now():0)-_t297).toFixed(1);}catch(_e){}/* [giro 92] quanto costa disegnare lo sfondo (una volta) */try{if(typeof window!=='undefined'&&window.__CPM_G141&&window.__CPM_G141.pan)window.__CPM_G141.msSfondo=M.ms297;}catch(_eW){}
+        M.sfondo=off;M.sfondoCtx=o;M.W=W;M.H=H;M.dpr=dpr;M.fatti4054=(M.fatti4054|0)+1;try{M.ms297=+(((typeof performance!=='undefined'&&performance.now)?performance.now():0)-_t297).toFixed(1);}catch(_e){}/* [giro 92] quanto costa disegnare lo sfondo (una volta) */try{if(typeof window!=='undefined'&&window.__CPM_G141&&window.__CPM_G141.pan)window.__CPM_G141.msSfondo=M.ms297;}catch(_eW){}
+        if(!_no4054()){const c={};for(const k of _CH4054)c[k]=M[k];_sf4054={tela:off,ctx:o,W,H,dpr,t:_t12,b:_b12,dip:_dip4054,pad:padreRef.current,c};}
+        try{if(typeof window!=='undefined'&&window.__CPM_W4054)window.__CPM_W4054.rifatti=(window.__CPM_W4054.rifatti|0)+1;}catch(_eW){}
       }
       g.setTransform(1,0,0,1,0,0);
       g.clearRect(0,0,cv.width,cv.height);
       g.drawImage(M.sfondo,0,0);
+      if(cv.height>M.sfondo.height)g.drawImage(M.sfondo,0,M.sfondo.height-1,M.sfondo.width,1,0,M.sfondo.height,cv.width,cv.height-M.sfondo.height);/* [giro 4054] il punto in piu' in fondo e' l'ultima riga ripetuta */
       /* [giro 752 PO-923/926] IL BORDO DI PRESSIONE DENTRO LA TELA. Era un velo DOM sopra il campo con un box-shadow inset animato
          all'infinito (pressureBorderHome/Red, momentum >= 88 o <= 12): la tela si ridisegna comunque a ogni fotogramma, ma il velo
          animato sopra di lei costava al compositore. Misurato sul banco a 1 CPU (misura-752, seme 1941, braccio PC, fino al 60'):
@@ -60142,7 +60164,8 @@ function Campo2D({folla=null,motore,kitCasa,kitOspiti,eroeLato,nomeEroe,numeroEr
     {const M=memRef.current,cv=cRef.current;if(subito3972.current&&!M.sfondo&&cv&&_ult3972&&_ult3972.w===cv.clientWidth&&Math.abs(_ult3972.h-cv.clientHeight)<=3/* al montaggio la tela e' un punto piu' bassa */){try{M.t12=_ult3972.t;M.b12=_ult3972.b;M.wh3190=cv.clientWidth+'x'+cv.clientHeight;M.m12=performance.now();disegna();M.m12=0;}catch(_e){}}}if(!rafRef.current)rafRef.current=requestAnimationFrame(disegna);
     const _vis12=()=>{try{if(document.visibilityState==='visible'){memRef.current.rifai=true;if(!window.__CPM_NO_G3090)memRef.current._p1944=0;/* [giro 3090 · PO-3317] in pausa il campo non si ridisegna (giro 1944): se il telefono svuotava la tela con la partita in pausa, al ritorno il prato restava sparito finche' non si toglieva la pausa. Al ritorno si concedono di nuovo i due disegni. Rosso __CPM_NO_G3090, guardiano sfondo-ritorno */}}catch(_e){}};/* [7.999.12] al ritorno dal background lo sfondo si ridisegna */
     try{document.addEventListener('visibilitychange',_vis12);if(typeof window!=='undefined'&&_CPM_TEST){window.__CPM_RIFAI12=()=>{memRef.current.rifai=true;};/* solo collaudo: il danno che fa il telefono (tela di servizio svuotata) e la tela visibile da campionare */window.__CPM_DANNO12=()=>{const M=memRef.current;if(M.sfondo){const v=document.createElement('canvas');v.width=M.sfondo.width;v.height=M.sfondo.height;M.sfondo=v;M.sfondoCtx=v.getContext('2d');M._p1944=0;return true;}return false;};window.__CPM_CAMPO2D_CV=()=>cRef.current;}}catch(_e){}
-    return()=>{vivo=false;try{cancelAnimationFrame(rafRef.current);rafRef.current=0;}catch(_e){}try{if(_R2198)_R2198.ro.disconnect();}catch(_e){}try{document.removeEventListener('visibilitychange',_vis12);}catch(_e){}};
+    clearTimeout(_sfT4054);
+    return()=>{vivo=false;clearTimeout(_sfT4054);_sfT4054=setTimeout(()=>{_sf4054=null;},120000);try{cancelAnimationFrame(rafRef.current);rafRef.current=0;}catch(_e){}try{if(_R2198)_R2198.ro.disconnect();}catch(_e){}try{document.removeEventListener('visibilitychange',_vis12);}catch(_e){}};
   },[motore,kitCasa,kitOspiti,eroeLato,nomeEroe,numeroEroe,siglaCasa,siglaOspiti,clubPrato,meteo,bigGame,tifoCasa,tifoCasa2,tifoOsp,tifoOsp2,folla]);
   return <_CANVAS3981 ref={cRef} data-cpm="campo2d" style={{width:"100%",height:altezza||"100%",display:"block",background:"#071019"}} />;
 }
@@ -63067,7 +63090,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
     if(phase==="hl_intro"&&T.f==="playing"&&T.campo&&!modo2D196&&_g2986()){T.on=true;T.q=null;T.v3219=null;T.p1=0;T.rip=0;T.ap=_n;T.vis0=(_CUT471.at>=T.t0-200&&_CUT471.at<=T.t0+1500)?Math.max(T.t0,_CUT471.at+(_CUT471.dur||0)*.75):T.t0;}/* il campo si vede da quando lo stacco d'uscita si e' aperto */
     if(phase!=="hl_intro")T.on=false;if(phase==="playing")intro2986.current=2500;else if(T.on&&_solo166&&_g2986b())intro2986.current=INTROB2986;
     T.f=phase;T.campo=_campo;}
-  const tiene2986=passa2986.current.on;
+  const tiene2986=passa2986.current.on;_sotto4056=tiene2986;
   useEffect(()=>{if(!tiene2986)return;const T=passa2986.current,_cb0=cineBusyRef.current,_mf={};
     const iv=setInterval(()=>{const n=performance.now(),cb=cineBusyRef.current;
       const _fm=!!cb&&cb!==_cb0&&cb.ph1567==="hl_intro"&&_fermo2986(_mf,cb,n);
@@ -80459,16 +80482,39 @@ function chiedi1035(rn,tex){const gl=_asc1035(rn);if(!gl||Q1035.has(tex))return 
 function _lasciaGl2482(gl){try{Q1035.forEach((q,tex)=>{if(q&&q.gl===gl)Q1035.delete(tex);});}catch(_e){}}
 /* raccoglie le letture arrivate: [[tex,esito]] (esito come gpu590); quelle ancora in viaggio restano in coda (tetto 40 giri) */
 function raccogli1035(rn){const gl=_asc1035(rn),out=[];Q1035.forEach((q,tex)=>{try{if(q.fatta){Q1035.delete(tex);out.push([tex,q.fatta]);return;}
-    if(!gl||q.gl!==gl){Q1035.delete(tex);return;}const w=gl.clientWaitSync(q.sy,0,0);
+    if(!gl||q.gl!==gl){Q1035.delete(tex);return;}
+    if(q.G){const G=q.G;if(!G.dati){const w=G.w!=null?G.w:gl.clientWaitSync(G.sy,0,0);
+        if(w===gl.TIMEOUT_EXPIRED){if(DIF520.giri-q.giro>40){Q1035.delete(tex);_via4055(gl,q);}return;}
+        G.w=w;if(w!==gl.WAIT_FAILED){const pb0=gl.getParameter(gl.PIXEL_PACK_BUFFER_BINDING);G.dati=new Uint8Array(G.tot);gl.bindBuffer(gl.PIXEL_PACK_BUFFER,G.pb);gl.getBufferSubData(gl.PIXEL_PACK_BUFFER,0,G.dati,0,G.tot);gl.bindBuffer(gl.PIXEL_PACK_BUFFER,pb0);}}
+      Q1035.delete(tex);const row=G.dati&&G.dati.subarray(q.off,q.off+q.W*4);_via4055(gl,q);if(!row||tex.version!==q.ver||!tex.image||!tex.image.getContext&&!_punti3072(tex.image))return;
+      const d=tex.image.getContext?_rigaTela1039(tex.image,q.y,q.W):_riga3072(tex.image,q.y,q.W);if(!d)return;const e={st:1,conf:0,div:0,nero:0,g:[],t:[]};_conf590(e,row,d,q.W);
+      e.persa=e.conf>=2&&e.div>=Math.ceil(e.conf*0.6);DIF520.letti1035=(DIF520.letti1035|0)+1;out.push([tex,e]);return;}
+    const w=gl.clientWaitSync(q.sy,0,0);
     if(w===gl.TIMEOUT_EXPIRED){if(DIF520.giri-q.giro>40){_lascia1035(gl,q);Q1035.delete(tex);}return;}
     Q1035.delete(tex);if(w===gl.WAIT_FAILED||tex.version!==q.ver||!tex.image||!tex.image.getContext&&!_punti3072(tex.image)){_lascia1035(gl,q);return;}
     const S=TESTE470,row=S.row590&&S.row590.length>=q.W*4?S.row590:(S.row590=new Uint8Array(q.W*4)),pb0=gl.getParameter(gl.PIXEL_PACK_BUFFER_BINDING);
     gl.bindBuffer(gl.PIXEL_PACK_BUFFER,q.pb);gl.getBufferSubData(gl.PIXEL_PACK_BUFFER,0,row,0,q.W*4);gl.bindBuffer(gl.PIXEL_PACK_BUFFER,pb0);_lascia1035(gl,q);
     const d=tex.image.getContext?_rigaTela1039(tex.image,q.y,q.W):_riga3072(tex.image,q.y,q.W);if(!d)return;const e={st:1,conf:0,div:0,nero:0,g:[],t:[]};_conf590(e,row,d,q.W);
     e.persa=e.conf>=2&&e.div>=Math.ceil(e.conf*0.6);DIF520.letti1035=(DIF520.letti1035|0)+1;out.push([tex,e]);}catch(_e){Q1035.delete(tex);}});return out;}
+/* [giro 4055 · PO-4282, Antonio 31/12 «le azioni scattano un po'»] UNA DOMANDA SOLA ALLA SCHEDA GRAFICA. Contate nelle scene: ogni secondo e mezzo la difesa
+   chiedeva otto trame, e per ognuna isFramebuffer + checkFramebufferStatus + getBufferSubData, tre domande che fermano il gioco finche' la scheda non
+   risponde; ogni 20 giri in piu' isTexture su tutte le teste (26 nello stesso fotogramma). Misurato a CPU x4: 22-49 ms in un fotogramma da 67, un gradino
+   regolare in mezzo all'azione. Ora le otto righe finiscono in UN buffer con una barriera e si leggono con una lettura; la cornice di lettura si rifa'
+   solo dopo una perdita del contesto; una trama non agganciabile lascia la riga a zero e il confronto la vede diversa come prima; isTexture passa da
+   tutte ogni 20 giri a due per giro (stessa copertura, 25 teste in 13 giri). Stessi confronti, stesse ricariche. Rosso __CPM_NO_G4055, guardiano lento-4054. */
+function _g4055(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G4055);}catch(_e){return true;}}
+function chiediTutte4055(rn,L){const gl=_asc1035(rn);if(!gl)return 0;const V=[];let tot=0;
+  for(const tex of L){const pr=rn.properties.get(tex),img=tex&&tex.image;if(Q1035.has(tex)||!pr||!pr.__webglTexture||!img||!(img.width|0)||!img.getContext&&!_punti3072(img))continue;const W=img.width|0;V.push({tex,W,y:(img.height|0)>>1,off:tot,wt:pr.__webglTexture});tot+=W*4;}
+  if(!V.length)return 0;try{const fb0=gl.getParameter(gl.FRAMEBUFFER_BINDING),pb0=gl.getParameter(gl.PIXEL_PACK_BUFFER_BINDING);let fb=_FB2482.get(gl);if(!fb){fb=gl.createFramebuffer();_FB2482.set(gl,fb);}
+    const G={pb:gl.createBuffer(),sy:null,n:V.length,dati:null,tot};gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.bindBuffer(gl.PIXEL_PACK_BUFFER,G.pb);gl.bufferData(gl.PIXEL_PACK_BUFFER,tot,gl.STREAM_READ);
+    for(const v of V){gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,v.wt,0);gl.readPixels(0,v.y,v.W,1,gl.RGBA,gl.UNSIGNED_BYTE,v.off);}
+    gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,null,0);gl.bindBuffer(gl.PIXEL_PACK_BUFFER,pb0);gl.bindFramebuffer(gl.FRAMEBUFFER,fb0);
+    G.sy=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);gl.flush();
+    for(const v of V){Q1035.set(v.tex,{gl,G,off:v.off,W:v.W,y:v.y,ver:v.tex.version,giro:DIF520.giri});DIF520.asc1035=(DIF520.asc1035|0)+1;}return V.length;}catch(_e){return 0;}}
+function _via4055(gl,q){const G=q.G;if(--G.n<=0&&!G.via){G.via=1;_lascia1035(gl,G);}}
 /* isTexture solo quando serve: dopo una perdita/ripresa del contesto, o un giro ogni 20 */
-function _vivi1035(rn){if(!_g1035())return true;try{const cv=rn.domElement;if(cv&&!_ev1035.has(cv)){_ev1035.add(cv);const f=()=>{DIF520.ctx1035=1;};cv.addEventListener('webglcontextlost',f);cv.addEventListener('webglcontextrestored',f);}}catch(_e){}
-  if(DIF520.ctx1035||(DIF520.giri%20)===1){DIF520.ctx1035=0;DIF520.vivi1035=(DIF520.vivi1035|0)+1;return true;}return false;}
+function _vivi1035(rn){if(!_g1035())return true;try{const cv=rn.domElement;if(cv&&!_ev1035.has(cv)){_ev1035.add(cv);const f=()=>{DIF520.ctx1035=1;try{_FB2482.delete(rn.getContext());}catch(_e){}};cv.addEventListener('webglcontextlost',f);cv.addEventListener('webglcontextrestored',f);}}catch(_e){}
+  if(DIF520.ctx1035||(!_g4055()&&(DIF520.giri%20)===1)){DIF520.ctx1035=0;DIF520.vivi1035=(DIF520.vivi1035|0)+1;return true;}return false;}
 function _ricuoci520(av,U,perche,giro){const S=TESTE470,k=U.n+'',F=U.fig520;DIF520.perse++;DIF520.motivi[perche]=(DIF520.motivi[perche]|0)+1;
   const R=S.rit[k];if(R&&R.tex===U.tex){delete S.rit[k];try{R.tex.dispose();}catch(_e){}}
   via470(av);DIF520.native++;/* i tre livelli di dettaglio dello stesso giocatore sono tre corpi con la stessa figurina: una perdita = un tentativo */if(!giro.has(k)){giro.add(k);DIF520.tent[k]=(DIF520.tent[k]|0)+1;}const t=DIF520.tent[k];
@@ -80491,19 +80537,21 @@ function _lista1337(sc){if(!_g1337()||!sc)return null;const L=[];
 function difesa520(rn,sc,cam){if(rn)_V520={rn,sc,cam};if(!_g520()||!rn||!sc)return 0;DIF520.giri++;const S=TESTE470,per=new Map();let lista=[];
   {const _l1337=_lista1337(sc);if(_l1337)lista=_l1337;else try{sc.traverse(o=>{const U=o.userData&&o.userData.testa470;if(U&&U.tex&&U.pronta)lista.push([o,U]);});}catch(_e){return 0;}}
   const tex=[];lista.forEach(([o,U])=>{if(tex.indexOf(U.tex)<0)tex.push(U.tex);});
-  const viv=_vivi1035(rn);tex.forEach(t=>{DIF520.controlli++;let m=_tela520(t.image);if(!m&&viv&&_glVivo520(rn,t)===false){try{t.dispose();DIF520.glTex++;}catch(_e){}}if(m)per.set(t,m);});
+  const viv=_vivi1035(rn),_due4055=!viv&&_g4055()&&tex.length?[tex[(2*DIF520.giri)%tex.length],tex[(2*DIF520.giri+1)%tex.length]]:null;tex.forEach(t=>{DIF520.controlli++;let m=_tela520(t.image);if(!m&&(viv||_due4055&&_due4055.indexOf(t)>=0)&&_glVivo520(rn,t)===false){try{t.dispose();DIF520.glTex++;}catch(_e){}}if(m)per.set(t,m);});
   const asc1039=_g1039()&&!!_asc1035(rn)&&_g590();/* [giro 1039] con la lettura asincrona e la riga di riferimento la tela vuota la vede il confronto sulla scheda: niente campione */
   for(let i=0;i<Math.min(3,tex.length);i++){const t=tex[(DIF520.rr++)%tex.length];if(per.has(t))continue;if(asc1039&&t.image&&t.image._rif1039&&t.image._camp1039){DIF520.saltati1039=(DIF520.saltati1039|0)+1;continue;}const c=_campione520(t.image);if(c&&c.a===0&&c.s===0)per.set(t,'vuota');else if(c&&t.image)t.image._camp1039=1;}
   if(_g590()){const esito590=(t,r)=>{if(!r||!r.persa)return;
     const k=t.uuid,v=(DIF520.ric590[k]|0);DIF520.motivi['gpu']=(DIF520.motivi['gpu']|0)+1;if(v<2){DIF520.ric590[k]=v+1;DIF520.gpuR=(DIF520.gpuR|0)+1;t.needsUpdate=true;try{rn.initTexture(t);}catch(_e){}}else per.set(t,'gpu');};
     const asc=!!_asc1035(rn);/* [giro 1035] con WebGL2 prima le letture arrivate, poi tre richieste nuove (nessuna attesa della scheda) */
     if(asc)raccogli1035(rn).forEach(([t,r])=>{if(t===S.atl478)DIF520.atlR1035=r;else if(tex.indexOf(t)>=0&&!per.has(t))esito590(t,r);});
+    const _in4055=asc&&_g4055()?[]:null;
     for(let i=0;i<Math.min(asc?8:3,tex.length);i++){const t=tex[(DIF520.rr590=(DIF520.rr590|0)+1)%tex.length];if(per.has(t))continue;DIF520.gpuC=(DIF520.gpuC|0)+1;/* [giro 1035] la lettura asincrona non ferma la scheda: 8 trame a giro invece di 3, cosi' il giro di tutte le teste (25 nella partita) resta piu' corto di prima nonostante l'esito arrivi al giro dopo (volti-gpu-590 sul runner: 5/25 ancora nere a 14 s con 3) */
-      if(asc){chiedi1035(rn,t);continue;}esito590(t,gpu590(rn,t));}}
+      if(_in4055){_in4055.push(t);continue;}if(asc){chiedi1035(rn,t);continue;}esito590(t,gpu590(rn,t));}
+    if(_in4055){if(S.atl478&&S.cv478&&(DIF520.giri%4)===2)_in4055.push(S.atl478);chiediTutte4055(rn,_in4055);}}
   let n=0;const giro=new Set();lista.forEach(([o,U])=>{const m=per.get(U.tex);if(m){_ricuoci520(o,U,m,giro);n++;}});
   /* l'atlante dei ricci (tela 256², condiviso da tutti i ricci) */
   try{if(S.atl478&&S.cv478){let m=_tela520(S.cv478);if(!m&&(DIF520.giri%4)===0&&!(_g1039()&&_g590()&&_asc1035(rn)&&S.cv478._rif1039&&S.cv478._camp1039)){const c=_campione520(S.cv478);if(c&&c.a===0)m='vuota';else if(c)S.cv478._camp1039=1;}
-    if(!m&&_g590()&&(DIF520.giri%4)===2&&_asc1035(rn)){chiedi1035(rn,S.atl478);DIF520.gpuC++;}/* [giro 1035] richiesta qui, esito al giro dopo */
+    if(!m&&_g590()&&(DIF520.giri%4)===2&&_asc1035(rn)){if(!_g4055())chiedi1035(rn,S.atl478);DIF520.gpuC++;}/* [giro 1035] richiesta qui, esito al giro dopo */
     if(!m&&_g590()&&(_asc1035(rn)?DIF520.atlR1035:(DIF520.giri%4)===2)){const r=_asc1035(rn)?DIF520.atlR1035:gpu590(rn,S.atl478);DIF520.atlR1035=null;if(!_asc1035(rn))DIF520.gpuC++;if(r&&r.persa){const v=DIF520.ric590.atl|0;DIF520.motivi['gpu-atl']=(DIF520.motivi['gpu-atl']|0)+1;if(v<2){DIF520.ric590.atl=v+1;DIF520.gpuR++;S.atl478.needsUpdate=true;try{rn.initTexture(S.atl478);}catch(_e){}}else m='gpu';}}
     if(m){const vecchia=S.atl478;S.atl478=null;const nuova=_atl478();sc.traverse(x=>{const ms=x.material?(Array.isArray(x.material)?x.material:[x.material]):[];ms.forEach(mt=>{if(mt&&mt.map===vecchia)mt.map=nuova;});});try{vecchia.dispose();}catch(_e){}DIF520.atl++;DIF520.motivi['atl-'+m]=(DIF520.motivi['atl-'+m]|0)+1;}}}catch(_e){}
   return n;}
