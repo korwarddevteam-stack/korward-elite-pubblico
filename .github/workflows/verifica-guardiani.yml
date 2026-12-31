@@ -199,6 +199,13 @@ jobs:
           echo "CPM_CHROME=$chrome" >> "$GITHUB_ENV"
           echo "CPM_CHROMIUM_S=$(( $(date +%s) - t0 ))" >> "$GITHUB_ENV"
           "$chrome" --version; nproc; free -m | head -2
+      - name: Pagina web precompilata per chi la vuole (giro 1325)
+        # [giro 1325] guida-3585, tribale-3522, premio-3521, scene-3513, volumi-3517 e regia-3493 suonano il gioco vero (dist-web) e nel treno grande del 30/12
+        # (52785718758) cadevano con «manca dist-web/index.html»: il runner non la costruisce da solo. Si costruisce (~40 s) solo se un guardiano della parte la nomina.
+        run: |
+          for g in ${{ matrix.guardiani }}; do
+            if [ -f "$g.mjs" ] && grep -q "dist-web" "$g.mjs"; then node ../../tools/build-dist.mjs --web; break; fi
+          done
       - name: Guardiani di questa parte (esce sempre 0)
         timeout-minutes: 113   # [giro 358] rete dietro la rete: il passo muore prima del job e il caricamento (if: always) porta il riepilogo progressivo
         env:
