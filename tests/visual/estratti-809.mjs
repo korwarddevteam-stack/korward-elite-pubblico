@@ -337,6 +337,7 @@ voce('dentino-2162.mjs', ["src.indexOf('function _dentino2162(')", "new Function
 COSTRUZIONE['braccia-passi-1610.mjs'] = "eval(<nome di componente>) + `conta`: una misura scritta dalla sonda che la chiama, niente estratto dal gioco";
 COSTRUZIONE['curva-gambe-2770.mjs'] = "`conta` di corpo-2629.mjs: una misura scritta nella sonda, niente estratto dal gioco";
 COSTRUZIONE['stemma-1838.mjs'] = "`DIFF`: la funzione di confronto scritta nella sonda, niente estratto dal gioco";
+COSTRUZIONE['bimbi-moto.mjs'] = "eval della variante del saluto passata dall'operatore (CPM_PRE) sul corpo di prova: nessun estratto dal gioco, banco solo a mano";
 for (const f of ['inquadra-1914.mjs', 'vesti-1521.mjs', 'mira-rigori-1768.mjs']) COSTRUZIONE[f] = "eval di un oggetto di dati (SCENE o mkSave) scritto in un'altra sonda: niente estratto dal gioco";
 COSTRUZIONE['testi-1669.mjs'] = "eval dell'espressione regolare EN scritta in testi-1665.mjs: niente estratto dal gioco";
 COSTRUZIONE['musica-2562.mjs'] = "eval dell'elenco letterale BRANI2562 (solo dati; se manca o non si legge la sonda lo dice)";
