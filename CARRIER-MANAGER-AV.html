@@ -19113,13 +19113,19 @@ function NomeSquadra182({team,fb,testo,style={},as="div",cpm,adatta,...rest}){
 function NomeSquadraRighe1304({team,fb,righe=2,style={},cpm,...rest}){
   const cand=candidatiSquadra182(team,fb);const key=cand.join("|");
   const rosso=typeof window!=='undefined'&&!!window.__CPM_NO_G1304;
-  const[liv,setLiv]=useState(0);const ref=useRef(null);
+  const[liv,setLiv]=useState(0);const ref=useRef(null);const[,setRev3012]=useState(0);/* [bug 31/12] rifa' la misura anche col gradino gia' a 0 */
   useEffect(()=>{setLiv(0);},[key]);
   (React.useLayoutEffect||useEffect)(()=>{if(rosso)return;const el=ref.current;if(!el||liv>=cand.length-1)return;
     const lh=parseFloat(getComputedStyle(el).lineHeight)||((parseFloat(getComputedStyle(el).fontSize)||16)*1.15);
     const parola=el.scrollWidth>el.clientWidth+0.5,troppe=el.scrollHeight>lh*righe+1.5;
     if(parola||troppe)setLiv(liv+1);});
   useEffect(()=>{if(rosso)return;const on=()=>setLiv(0);window.addEventListener("resize",on);return()=>window.removeEventListener("resize",on);},[rosso]);
+  /* [bug 31/12] il carattere ingrandito dal telefono (130/200%) o una colonna che cambia larghezza senza «resize» della finestra: il nome
+     restava al gradino scelto col carattere di prima e usciva tagliato a fine partita («Selezione Granata» 54 px oltre a 200%). La scala
+     riparte quando cambiano la larghezza disponibile o il corpo del carattere (non l'altezza: cambiare gradino non riaccende la ripartenza).
+     Rosso __CPM_NO_GNOMI3012. */
+  useEffect(()=>{if(rosso||typeof ResizeObserver==='undefined'||(typeof window!=='undefined'&&window.__CPM_NO_GNOMI3012))return;const el=ref.current;if(!el)return;let k0=null;
+    const ro=new ResizeObserver(()=>{try{const k=(el.parentElement?el.parentElement.clientWidth:0)+'|'+getComputedStyle(el).fontSize;if(k0!==null&&k!==k0){setLiv(0);setRev3012(r=>r+1);}k0=k;}catch(_e){}});ro.observe(el);if(el.parentElement)ro.observe(el.parentElement);return()=>ro.disconnect();},[rosso]);
   const L=rosso?0:Math.min(liv,cand.length-1);
   return(<div ref={ref} data-cpm={cpm||"nome-righe-1304"} data-nome1304={L} title={cand[0]} {...rest}
     style={rosso?{...style,overflowWrap:"break-word",display:"-webkit-box",WebkitLineClamp:righe,WebkitBoxOrient:"vertical",overflow:"hidden"}:{...style,overflowWrap:"normal",wordBreak:"normal",hyphens:"manual",whiteSpace:"normal",overflow:"hidden"}}>{cand[L]}</div>);
