@@ -21,7 +21,7 @@ async function giro(rosso) {
   const ctx = await browser.newContext({ viewport: { width: 412, height: 915 } });
   const page = await ctx.newPage(); await installCdnRoutes(page);
   const err = []; page.on('pageerror', e => err.push(String(e.message).slice(0, 140)));
-  await page.addInitScript(({ s, rosso }) => { window.__CPM_GLB = false; window.__CPM_NO_GALA51 = false; if (rosso) { window.__CPM_NO_AGENTE85 = true; window.__CPM_NO_PICCOLI85 = true; }
+  await page.addInitScript(({ s, rosso }) => { window.__CPM_GLB = false; window.__CPM_NO_G4050 = 1; /* [giro 4050] la barra delle stagioni e' la schermata di prima: qui resta giudicata, dietro il suo interruttore */ window.__CPM_NO_GALA51 = false; if (rosso) { window.__CPM_NO_AGENTE85 = true; window.__CPM_NO_PICCOLI85 = true; }
     localStorage.setItem('cpm-v3', JSON.stringify({ phase: 'career', player: s })); }, { s: BASE, rosso });
   for (let t = 0; t < 3; t++) { try { await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 });
     await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 90000 }); break; } catch (e) { if (t === 2) throw e; } }

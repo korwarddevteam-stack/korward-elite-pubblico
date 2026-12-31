@@ -25,7 +25,7 @@ async function scena(c, rosso) {
   try {
     await page.waitForFunction(() => (window.__CPM_MXCLIP | 0) > 0, null, { timeout: 120000 }).catch(() => {});
     await page.evaluate(g => { window.__CPM_FORCE_INTRO = 1; window.__CPM_FORCE_SIT(g, true); }, c.g);
-    for (let i = 0; i < 60 && await page.evaluate(() => window.__CPM_PHASE()) !== 'hl_choose'; i++) { await page.mouse.click(200, 470).catch(() => {}); await sleep(400); }
+    for (let i = 0; i < 250 /* [giro 4038] a macchina carica 24 s non bastavano: la scena restava ferma all'apertura, senza piu' tocchi, e risultava non giudicata */ && await page.evaluate(() => window.__CPM_PHASE()) !== 'hl_choose'; i++) { await page.mouse.click(200, 470).catch(() => {}); await sleep(400); }
     await sleep(1200);
     await page.evaluate(c => {
       window.__CPM_FORCE_SP = c.o;
