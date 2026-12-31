@@ -9,7 +9,7 @@ const cam=P.c.getWorldPosition(new V()),as=P.c.aspect,pr=v=>{const q=v.clone().p
 for(const b of K.values()){const h=g(b.Head);h.y+=0.09;const c=pr(h),t=pr(h.clone().add(new V(0,0.11,0))),R=Math.abs(t[1]-c[1]),D=h.distanceTo(cam);let su=0;for(const s of ['L_','R_']){const e=g(b[s+'Forearm']),m=g(b[s+'Hand']);for(let k=0;k<=10;k++){const p=e.clone().lerp(m,k/10*1.25),q=pr(p);if(p.distanceTo(cam)<D&&Math.hypot(q[0]-c[0],q[1]-c[1])<0.5*R)su=1;}}
 const B=W.B[i]=W.B[i++]||[0,0];B[0]++;B[1]+=su;}`;
 const srv = await startServer(), b = await launchBrowser();
-const giro = async rosso => { let W = null; await apri(b, srv.address().port, 'scuola', { sec: 6, conta, flag: rosso ? ['__CPM_NO_G3784'] : [], eti: '-3784' + (rosso ? 'r' : 'v'), pagina: async p => { const c = p.context(), q = c.close.bind(c); c.close = async () => { W = await p.evaluate(() => window.__K3784).catch(() => null); return q(); }; } });
+const giro = async rosso => { let W = null; await apri(b, srv.address().port, 'scuola', { sec: 6, conta, flag: rosso ? ['__CPM_NO_G3784', '__CPM_NO_G3462B'/* il saluto del 3462 nasce gia' lontano dal viso */] : [], eti: '-3784' + (rosso ? 'r' : 'v'), pagina: async p => { const c = p.context(), q = c.close.bind(c); c.close = async () => { W = await p.evaluate(() => window.__K3784).catch(() => null); return q(); }; } });
   return Object.values((W && W.B) || {}).filter(x => x[0] >= 30).map(x => Math.round(x[1] / x[0] * 100)); };
 const [V, R] = await Promise.all([giro(0), giro(1)]); await b.close(); srv.close(); console.log('viso coperto, % dei campioni per bambino · verde', V.join(' '), '· rosso', R.join(' '));
 const letto = V.length === 4 && R.length === 4, ok = letto && V.every(x => x <= 2) && R.some(x => x > 30);
