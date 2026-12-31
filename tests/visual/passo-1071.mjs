@@ -8,9 +8,10 @@
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const src = fs.readFileSync(path.join(ROOT, 'src/18-career-app.jsx'), 'utf8');
-const m = src.match(/setTimeout\(\(\)=>setSaltaTick163\(x=>x\+1\),(.+?)\);(?:\/\*|return)/);
+/* [giro rossi 30/12] dal giro 3449/3456 il ritardo e' la variabile _ms, calcolata dalla riga «let _ms=…» subito sopra: si valuta quella espressione */
+const m = src.match(/let _ms=(\(typeof window!=="undefined"&&window\.__CPM_SALTA_MS\).+?);\n/);
 if (!m) { console.log('[passo-1071] NON GIUDICATO: ritardo della corsa non trovato in src/18'); process.exit(2); }
-const val = (test, rosso) => { const window = rosso ? { __CPM_NO_G1071: true } : {}; const _CPM_TEST = test; return eval(m[1]); };/* eslint-disable-line no-eval */
+const val = (test, rosso) => { const window = rosso ? { __CPM_NO_G1071: true } : {}; const _CPM_TEST = test; const _g3456 = () => true; return eval(m[1]); };/* eslint-disable-line no-eval */
 const ROSSO = process.env.CPM_PROVA_ROSSO === '1';
 const tel = val(false, ROSSO), banco = val(true, false), rosso = val(false, true);
 console.log(`ritardo fra due passi: telefono ${tel} ms · banco ${banco} ms · telefono col rosso ${rosso} ms`);
