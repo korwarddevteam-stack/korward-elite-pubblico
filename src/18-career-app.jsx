@@ -8918,12 +8918,13 @@ const getThisWeekMatchday=()=>{
       const _base176={...base,club:offer.club,proStatus:"pro"};
       const _riv176=(_pro176&&!p.rival&&offer.club&&typeof generateRival==="function")?{rival:generateRival(_base176)}:{};
       const _sp176=(_pro176&&offer.club&&typeof genClubSponsor==="function"&&!(p.clubSponsor&&p.clubSponsor.clubId===(offer.club.id||offer.club.n)))?{clubSponsor:genClubSponsor(offer.club,base.season||p.season||1,((p.clubPrestigeShifts||{})[offer.club.id||offer.club.n]||0)+(offer.club.p||60))}:{};
-      return{...base,..._riv176,..._sp176,club:offer.club,isU18:false,proStatus:"pro",...( (p.proStatus||"u18")!=="pro"?{proSeason:(_no1601s()?(p.season||1):newSeason)}:{} ),...((!_no1601s()&&(p.squadRole||"primavera")==="primavera")?{squadRole:"riserva"}:{}),/* [giro 1601] il salto da pro a fine Primavera apre la stagione NUOVA: proSeason era la stagione appena chiusa, e gli eventi del primo anno da pro (cond proSeason===season: firma, armadietto, store, battesimo, la prima busta) non uscivano mai; e il ruolo restava «primavera», che per un pro si legge «fuori rosa», fino alla prima verifica del mister (settimana 10) mentre giocava tutte le partite. Rosso __CPM_NO_G1601. */...((p.proStatus||"u18")!=="pro"&&!(typeof window!=="undefined"&&window.__CPM_NO_G1135)?{primaveraSaluta1135:salutoPrimavera1135(p)}:{}),/* [giro 1135 · PO-422] «La Primavera saluta»: testi e foto, niente scena 3D *//* [7.435.0] l'anno del salto: gli impulsi del primo anno da pro leggono questo */teammates:_proTeammates,coach:_proCoach,fitnessCoachRel:50,assistantCoachRel:50,teamChemistry:45,/* [7.325.0] primo spogliatoio da pro: i rapporti della Primavera non ti seguono */...(_cupPro?{cup:_cupPro,calendar:_calPro}:{}),value:Math.max(0.5,(p.value||0.8)+0.5),popularity:clamp((p.popularity||20)+popGain(p,15),0,100),log:[`🎓 PROFESSIONISTA! ${offer.contractType} con ${offer.club?.n||offer.club?.name}!`,...(p.log||[])].slice(0,60)};
+      return{...base,..._riv176,..._sp176,club:offer.club,isU18:false,proStatus:"pro",...( (p.proStatus||"u18")!=="pro"?{proSeason:(_no1601s()?(p.season||1):newSeason)}:{} ),...((!_no1601s()&&(p.squadRole||"primavera")==="primavera")?{squadRole:"riserva"}:{}),...(offer.promesso4050?{squadRole:offer.promesso4050,coachTrust:Math.max(p.coachTrust||0,70),ruoloPromesso94:{r:offer.promesso4050,s:newSeason,min:75}}:{})/* [giro 4050] il posto promesso dalla Lega B vale davvero, come nelle offerte del mercato (giro 94) */,/* [giro 1601] il salto da pro a fine Primavera apre la stagione NUOVA: proSeason era la stagione appena chiusa, e gli eventi del primo anno da pro (cond proSeason===season: firma, armadietto, store, battesimo, la prima busta) non uscivano mai; e il ruolo restava «primavera», che per un pro si legge «fuori rosa», fino alla prima verifica del mister (settimana 10) mentre giocava tutte le partite. Rosso __CPM_NO_G1601. */...((p.proStatus||"u18")!=="pro"&&!(typeof window!=="undefined"&&window.__CPM_NO_G1135)?{primaveraSaluta1135:salutoPrimavera1135(p)}:{}),/* [giro 1135 · PO-422] «La Primavera saluta»: testi e foto, niente scena 3D *//* [7.435.0] l'anno del salto: gli impulsi del primo anno da pro leggono questo */teammates:_proTeammates,coach:_proCoach,fitnessCoachRel:50,assistantCoachRel:50,teamChemistry:45,/* [7.325.0] primo spogliatoio da pro: i rapporti della Primavera non ti seguono */...(_cupPro?{cup:_cupPro,calendar:_calPro}:{}),value:Math.max(0.5,(p.value||0.8)+0.5),popularity:clamp((p.popularity||20)+popGain(p,15),0,100),log:[`🎓 PROFESSIONISTA! ${offer.contractType} con ${offer.club?.n||offer.club?.name}!`,...(p.log||[])].slice(0,60)};
     });
     if(offer.isStayU18){setScreen("dashboard");setTab("dashboard");notify(_g260()?"🔄 Resti in Primavera!":"🔄 Resti in Under 18!",TH.warning);return;}
     setPresentationData({club:offer.club,contractType:offer.contractType||"Primo contratto professionistico",playerName:player.name});
     setScreen("clubPresentation");setTab("dashboard");
     if(offer.isNonConfirmed){notify("📋 Non confermato in prima squadra — hai trovato comunque una sistemazione.",TH.warning);}
+    else if(offer.serieB4050){notify(`🎓 Sei un professionista: titolare in ${offer.club?.lg||"Lega B"}!`,TH.success);}/* [giro 4050] */
     else{notify("🎓 Sei diventato professionista!",TH.success);}
   },[]);// eslint-disable-line
 
@@ -15925,6 +15926,11 @@ const getThisWeekMatchday=()=>{
           );})()}
           {/* U18 status banner */}
           {(player.proStatus||"u18")==="u18"&&(<Fisarmonica id="profilo-status-u18" titolo={_g260()?"Stato Primavera":"Status Under 18"} aperta={true}>{/* [giro 260 · decisione PO D] */}{/* [7.992.0 PO «mancano fisarmoniche»] */}
+            {_g4050()?<Card data-cpm="primavera4050" bg={TH.bgBlue} border={TH.bdBlue} style={{padding:"12px",borderRadius:"0 0 "+RAD.xs+"px "+RAD.xs+"px",borderTop:"none"}}>{/* [giro 4050 · PO-4277] un anno solo: quanto manca al salto */}
+              {(()=>{const m=Math.max(0,38-(player.week||1));return(<><b style={{display:"block",fontSize:FS.bodyLg,color:TH.text}}>{m>1?`Mancano ${m} settimane al salto`:"Il salto è adesso"}</b>
+              <div style={{height:6,background:TH.track,borderRadius:RAD.pill,overflow:"hidden",margin:"8px 0"}}><div style={{height:"100%",width:`${Math.round((38-m)/38*100)}%`,background:TINTE.oro,borderRadius:RAD.pill}}/></div>
+              <div style={{fontSize:FS.small,lineHeight:1.45,color:TH.muted}}>A fine stagione diventi professionista. Se convinci sali in prima squadra, altrimenti ti aspetta un posto da titolare in Lega B.</div></>);})()}
+            </Card>:
             <Card bg={TH.bgBlue} border={TH.bdBlue} style={{padding:"9px 12px",borderRadius:"0 0 "+RAD.xs+"px "+RAD.xs+"px",borderTop:"none"}}>
               <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8,marginBottom:8}}>
                 <div style={{background:TH.bgBlue,borderRadius:RAD.sm,padding:"8px 10px"}}>
@@ -15943,7 +15949,7 @@ const getThisWeekMatchday=()=>{
                 {(player.u18Seasons||0)===0&&(_g260()?"Prima stagione in Primavera. Ottieni risultati per attrarre offerte pro.":"Prima stagione in Under 18. Ottieni risultati per attrarre offerte pro.")}
                 {(player.u18Seasons||0)===1&&(_g260()?"⚠️ Ultima stagione possibile in Primavera. Al termine DEVI passare al professionismo.":"⚠️ Ultima stagione possibile in U18. Al termine DEVI passare al professionismo.")}
               </div>
-            </Card></Fisarmonica>
+            </Card>}</Fisarmonica>
           )}
           {/* [7.999.49 parte A] fisarmonica «Calciatore professionista» tolta: un solo dato, ora sotto «Statistiche» */}
           {/* Contract card */}
@@ -17278,7 +17284,7 @@ const getThisWeekMatchday=()=>{
                   {e:"🏆",t:"Coppa delle Nazioni",d:"Nelle stagioni pari, dalla settimana 20, quando hai almeno 2 presenze in Nazionale."},
                   {e:"🌍",t:"Europeo e Mondiale",d:"L'Europeo ogni 4 stagioni, il Mondiale ogni 8, dalla settimana 20: servono almeno 3 presenze."},
                   {e:"📜",t:"Storico e momenti",d:"L'elenco delle partite giocate in Nazionale e i momenti che restano nella tua storia."}]}
-                nota={(_g260()?"Sei in Primavera · stagione ":"Sei in Under 18 · stagione ")+Math.min(2,(player.u18Seasons||0)+1)+" di 2"}/>
+                nota={_g4050()?"Sei in Primavera: si apre quando diventi professionista":(_g260()?"Sei in Primavera · stagione ":"Sei in Under 18 · stagione ")+Math.min(2,(player.u18Seasons||0)+1)+" di 2"}/>
             )}
 
             {/* [6.82.0] Storico partite in Nazionale (collaudo PO «non c'è lo storico/elenco delle partite giocate») */}
@@ -17687,7 +17693,7 @@ const getThisWeekMatchday=()=>{
               sotto={_g260()?"In Primavera si gioca solo il campionato. Da pro qui troverai:":"In Under 18 si gioca solo il campionato. Da pro qui troverai:"} voci={[{e:"🏆",t:"Coppa Nazionale",q:"Sett. 9 · 19 · 28 · 35",d:"Dalla tua prima stagione da professionista: 16 squadre sorteggiate fra quelle della tua lega (il tuo club c'è sempre), a eliminazione diretta. Ottavi alla settimana 9, quarti alla 19, semifinale alla 28, finale alla 35."},
                 {e:"⭐",t:"Coppe europee",q:"Sett. 5-15 + eliminazione",d:"Se a fine stagione il tuo club chiude in zona Europa, l'anno dopo giochi il girone (settimane 5-15) e poi la fase a eliminazione diretta."},
                 via2549(2553)?{e:"🌍",t:"Tornei con la Nazionale",q:"In estate",d:TORNEI2553}:{e:"🌍",t:"Tornei con la Nazionale",q:"Da sett. 20",d:"Coppa delle Nazioni nelle stagioni pari, Europeo ogni 4 stagioni, Mondiale ogni 8: si giocano dalla settimana 20 e servono presenze in Nazionale."}]}
-              nota={(_g260()?"Sei in Primavera · stagione ":"Sei in Under 18 · stagione ")+Math.min(2,(player.u18Seasons||0)+1)+" di 2"}/>}{/* [7.992.0 PO «un po' sintetico»] il vecchio testo diceva «dalla stagione 2 da pro», ma la Coppa Nazionale c'e' gia' al primo anno pro (5.97.0 CP-4) */}
+              nota={_g4050()?"Sei in Primavera: si apre quando diventi professionista":(_g260()?"Sei in Primavera · stagione ":"Sei in Under 18 · stagione ")+Math.min(2,(player.u18Seasons||0)+1)+" di 2"}/>}{/* [7.992.0 PO «un po' sintetico»] il vecchio testo diceva «dalla stagione 2 da pro», ma la Coppa Nazionale c'e' gia' al primo anno pro (5.97.0 CP-4) */}
             {/* [7.999.49 parte A] voci personalizzate: a settimana 9 passata non si dice piu' che la coppa «si apre» agli ottavi,
                 e una seconda divisione non da' accesso all'Europa (in classifica non ha zone europee, solo promozione) */}
             {_isPro&&!cup&&!eu?.active&&!em?.active&&<AnteprimaSezione icona="🏆" titolo="Nessuna coppa in corso adesso"

@@ -9035,6 +9035,17 @@ function generateTransferOffer(player,pref){
       stipOggi:(player.contract&&player.contract.wage)||null,durOggi:(player.contract&&player.contract.duration)||null,dur:duration,g351:_g351,pref:(pref&&pref.mode)||null});}}catch(_e448){}
   return _o448;
 }
+/* [giro 4050 · PO-4277] IN PRIMAVERA SI STA UN ANNO SOLO.
+   A fine stagione si diventa sempre professionisti: chi ha convinto firma col suo club (o piu' in alto), a tutti arriva una proposta vera di un
+   club della seconda serie del suo Paese, con un posto da titolare promesso (ruoloPromesso94: vale per tutta la stagione della firma). Per chi
+   non e' ancora pronto per la prima squadra quella e' la proposta principale. Chi in un salvataggio e' gia' al secondo anno lo finisce e poi
+   passa. Restano firme definitive, mai prestiti (scelta del PO, STAB-10). Rosso __CPM_NO_G4050. */
+function _g4050(){return !(typeof window!=="undefined"&&window.__CPM_NO_G4050);}
+/* com'e' andato l'anno: "prima" (la prima squadra ti vuole) | "seconda" (si parte dalla seconda serie) — titolo e riga della schermata delle offerte */
+function esito4050(offers){const pro=(offers||[]).find(o=>o.id==="same_pro"&&o.isMain),b=(offers||[]).find(o=>o.serieB4050);
+  const n=o=>(o&&o.club&&(o.club.n||o.club.name))||"il club";
+  return pro?{k:"prima",t:"La prima squadra ti vuole",s:`Un anno di Primavera ti è bastato: ${artClub1426(n(pro),"")} ti offre il primo contratto. Puoi firmare o partire da un'altra parte: da oggi sei un professionista.`}
+    :{k:"seconda",t:"Si comincia a fare sul serio",s:`Il primo contratto è qui. ${cap1426(artClub1426(n(b),""))} ti vuole titolare in ${(b&&b.club&&b.club.lg)||"Lega B"}: un anno intero in campo fra i grandi vale più di dieci panchine.`};}
 // Generate pro contract offers at end of U18 career
 function generateProContracts(player){
   /* [7.262.0 collaudo PO «cambiano le squadre, prima carica alcune squadre e poi ne mostra altre! bug grave!»]
@@ -9050,7 +9061,8 @@ function generateProContracts(player){
   const _ri=(a,b)=>a+Math.floor(_prg()*(b-a+1));
   const ovr=player.ovr||60;
   const u18S=player.u18Seasons||0;
-  const forced=u18S>=2; // max 2 seasons: MUST leave
+  const _uno4050=_g4050();
+  const forced=_uno4050||u18S>=2; // [giro 4050] un anno solo (prima: max 2 stagioni)
   const perf=Math.min(10,(player.goals||0)*0.35+(player.matches||0)*0.12+(ovr-50)/6);
   const agentMult=player.hasAgent?1.15:1.0; // Sprint 26B: agent negotiation bonus
   // Sprint D1: gerarchia → leva sull'ingaggio del contratto principale
@@ -9073,16 +9085,25 @@ function generateProContracts(player){
   const _qualifiesFirstTeam105=(ovr>=64&&perf>=3.5)||_promessa910||_esordio912;
   if(_qualifiesFirstTeam105){
     offers.push({..._promessa910?{promessa910:true}:{},..._esordio912?{esordio912:true}:{},id:"same_pro",club:parentClub,contractType:"Primo contratto professionistico",wage:Math.round(clamp(_wageWeek133*(1+_rf(-0.10,0.10)),500,500000)*agentMult*roleWageBonus),duration:_ri(1,3),role:ovr>=72?"Titolare giovane":ovr>=65?"Giovane promessa":"Aggregato alla rosa",moralBonus:14,growthBonus:perf>5?20:10,isMain:true});
-  }else{
+  }else if(!_uno4050){
     // Non confermato in prima squadra: proposta ridotta o solo prestito
     offers.push({id:"same_pro",club:parentClub,contractType:ovr>=60?"Aggregato alla rosa (prestito interno)":"Non confermato — svincolo",wage:Math.round(clamp(_wageWeek133*0.65*(1+_rf(-0.08,0.08)),300,200000)*agentMult),duration:1,role:"Riserva giovane",moralBonus:-4,growthBonus:6,isMain:false,isNonConfirmed:true});
+  }
+  /* [giro 4050] la proposta della seconda serie: fra i sei club piu' vicini al livello del ragazzo (uno in cui da titolare ci sta davvero) */
+  const _serieB4050=(LEAGUE_PAIRS.find(x=>x.indexOf(_seniorLg)>=0)||LEAGUE_PAIRS[0])[1];
+  if(_uno4050){
+    const _mira=ovr-10,_vic=CLUBS.filter(c=>c.lg===_serieB4050&&c.id!==parentClub.id).sort((a,b)=>Math.abs(a.p-_mira)-Math.abs(b.p-_mira)||String(a.id).localeCompare(String(b.id))).slice(0,6),cB=_pk(_vic);
+    if(cB)offers.push({id:"serie_b",serieB4050:true,club:cB,contractType:"Primo contratto professionistico",wage:Math.round(clamp(_ovrToWageWeekly133(ovr,cB.p)*(1+_rf(-0.05,0.12)),300,80000)*agentMult),duration:2,role:"Titolare",promesso4050:"titolare",moralBonus:_qualifiesFirstTeam105?6:10,growthBonus:15,isMain:!_qualifiesFirstTeam105});
+    if(!_qualifiesFirstTeam105)offers.push({id:"same_pro",club:parentClub,contractType:"Aggregato alla prima squadra",wage:Math.round(clamp(_wageWeek133*0.65*(1+_rf(-0.08,0.08)),300,200000)*agentMult),duration:1,role:"Riserva giovane",moralBonus:2,growthBonus:6,isMain:false,riserva4050:true});
   }
   // 2. External club (credibility-filtered)
   if(perf>2||forced){
     // OVR < 65 → only lower-tier clubs; OVR 65-72 → mid; OVR 73+ → higher
     const extMaxP=ovr>=73?clamp(ovr+8,70,86):ovr>=65?clamp(ovr+5,62,78):clamp(ovr+2,50,68);
     const extMinP=ovr>=73?65:ovr>=65?52:40;
-    const extPool=CLUBS.filter(c=>c.p>=extMinP&&c.p<=extMaxP&&c.id!==parentClub.id);
+    /* [giro 4050] chi non e' ancora da prima squadra non riceve la prima serie di un altro Paese: li' la proposta e' di una seconda serie estera */
+    const _due4050=LEAGUE_PAIRS.map(x=>x[1]).filter(l=>l!==_serieB4050);
+    const extPool=CLUBS.filter(c=>c.p>=extMinP&&c.p<=extMaxP&&c.id!==parentClub.id&&(!_uno4050||(_qualifiesFirstTeam105?c.lg!==_serieB4050:_due4050.indexOf(c.lg)>=0)));
     if(extPool.length){
       const ext=_pk(extPool);
       const _extWage133=Math.round(clamp(_ovrToWageWeekly133(ovr,ext.p)*(1+_rf(-0.10,0.15)),400,500000)*agentMult);
@@ -9094,9 +9115,11 @@ function generateProContracts(player){
   }
   // 3. Contratto con un club minore (fallback garantito) — [6.37.0 STAB-10] era etichettato «Prestito»
   //    (semantica indefinita al 1° pro): firma DEFINITIVA con un club di categoria inferiore, minutaggio garantito.
+  if(!_uno4050){
   const loanPool=CLUBS.filter(c=>c.p<68&&c.id!==parentClub.id);
   const loanClub=_pk(loanPool.length?loanPool:CLUBS);
   offers.push({id:"loan_small",club:loanClub,contractType:"Contratto con un club minore",wage:Math.round(clamp(_ovrToWageWeekly133(ovr,loanClub?.p||45)*(1+_rf(-0.10,0.10)),300,80000)*agentMult),duration:1,role:"Minutaggio garantito",moralBonus:4,growthBonus:10});
+  }
   // 4. Stay another year in U18 (ONLY if under limit)
   if(!forced){
     const isLast=u18S>=1;
@@ -74932,6 +74955,7 @@ function ProTransitionScreen({player,onChoose}){
   const{offers,forced,perf}=React.useMemo(()=>generateProContracts(player),[player.name,player.season,player.club?.id,player.u18Seasons,player.ovr,player.hasAgent,player.squadRole]);/* [7.262.0] doppia rete: il seed rende le offerte stabili anche dopo un reload, il memo evita di rigenerarle a ogni render */
   const preso3594=useRef(false),scegli3594=o=>{preso3594.current=!!(o&&!o.isStayU18);onChoose(o);};
   useEffect(()=>{const via=preparaArrivo3594(offers,player);return()=>{if(via)via();if(!preso3594.current)buttaScena3441('arrivoclub');};},[offers]);// eslint-disable-line -- [giro 3594] l'arrivo dell'offerta principale si monta mentre si legge
+  const _u4050=_g4050(),_e4050=_u4050?esito4050(offers):null;/* [giro 4050 · PO-4277] un anno solo di Primavera */
   const u18S=player.u18Seasons||0;
   const _n85=(typeof window!=="undefined"&&window.__CPM_NO_PICCOLI85)?u18S+1:Math.min(2,Math.max(1,u18S));/* [giro 85 bassa] u18Seasons e' GIA' incrementato alla chiusura (1 dopo la prima stagione): la barra contava una stagione in piu' («2 di 2» dopo una sola). Rosso __CPM_NO_PICCOLI85 */
   const[selIdx,setSelIdx]=useState(0);
@@ -74954,7 +74978,7 @@ function ProTransitionScreen({player,onChoose}){
       {/* Primavera awards */}
       {(()=>{const _aws=(player.primaveraAwards||[]).filter(a=>a.season===player.season);if(!_aws.length)return null;return(<div style={{display:"flex",gap:6,flexWrap:"wrap",marginBottom:10,justifyContent:"center"}}>{_aws.map((a,i)=><span key={i} style={{fontSize:FS.caption,padding:"4px 10px",borderRadius:RAD.md,background:_no108("03")?(a.type==="campione_primavera"?"#fef9c3":"#eff6ff"):(a.type==="campione_primavera"?TH.bgAmber:TH.bgBlue),color:_no108("03")?(a.type==="campione_primavera"?"#92400e":TH.primary):(a.type==="campione_primavera"?TH.txAmber:TH.txBlue),fontWeight:700,border:`1px solid ${_no108("03")?(a.type==="campione_primavera"?"#fde68a":"#bfdbfe"):(a.type==="campione_primavera"?TH.bdAmber:TH.bdBlue)}`}}>{a.type==="campione_primavera"?`🏆 Campione ${a.league}`:`⚽ Capocannoniere ${a.league} (${a.goals} gol)`}</span>)}</div>);})()}
       {/* Player status card */}
-      <Card style={{marginBottom:12,padding:"12px 14px"}} bg={_no108("03")?(forced?"#fff1f2":"#eff6ff"):(forced?TH.bgRed:TINTE.sup)} border={_no108("03")?(forced?"#fecaca":"#bfdbfe"):(forced?TH.bdRed:TINTE.bordo)}>
+      <Card style={{marginBottom:12,padding:"12px 14px"}} bg={_no108("03")?(forced?"#fff1f2":"#eff6ff"):(forced&&!_u4050?TH.bgRed:TINTE.sup)} border={_no108("03")?(forced?"#fecaca":"#bfdbfe"):(forced&&!_u4050?TH.bdRed:TINTE.bordo)}>
         <div style={{display:"flex",gap:10,alignItems:"center"}}>
           <Figurina tipo="giocatore" chiave={(player&&player.name)||"eroe"} larg={33}/>
           <div style={{flex:1}}>
@@ -74964,11 +74988,12 @@ function ProTransitionScreen({player,onChoose}){
           </div>
           {/* [7.999.49 parte A] il conteggio delle stagioni Under 18 resta solo nella barra qui sotto */}
         </div>
-        {forced&&<div style={{marginTop:10,padding:"8px 10px",background:TH.lossBg,borderRadius:RAD.sm,fontSize:FS.caption,color:TH.danger,fontWeight:600}}>{_g236()?"⚠️ Limite massimo raggiunto: non puoi restare in Primavera. Scegli il prossimo passo.":"⚠️ Limite massimo raggiunto: non puoi restare in Under 18. Scegli il prossimo passo."}</div>}
+        {_e4050&&<div data-cpm="esito4050" data-esito={_e4050.k} style={{marginTop:SP.md,paddingTop:SP.md,borderTop:"1px solid "+TINTE.bordo}}><b style={{display:"block",fontSize:FS.h,fontWeight:FW.bold,lineHeight:1.2,color:TINTE.oro}}>{_e4050.t}</b><span style={{display:"block",marginTop:6,fontSize:FS.body,lineHeight:1.45,color:TH.text}}>{_e4050.s}</span></div>}
+        {forced&&!_u4050&&<div style={{marginTop:10,padding:"8px 10px",background:TH.lossBg,borderRadius:RAD.sm,fontSize:FS.caption,color:TH.danger,fontWeight:600}}>{_g236()?"⚠️ Limite massimo raggiunto: non puoi restare in Primavera. Scegli il prossimo passo.":"⚠️ Limite massimo raggiunto: non puoi restare in Under 18. Scegli il prossimo passo."}</div>}
         {!forced&&u18S>=1&&<div style={{marginTop:8,fontSize:FS.caption,color:TH.warning,background:TH.bgAmber,padding:"6px 10px",borderRadius:RAD.xs}}>{(typeof window!=="undefined"&&window.__CPM_NO_PICCOLI85)?"⏳ Questa è la tua ultima stagione U18 disponibile.":(_g236()?"⏳ Se resti in Primavera, sarà la tua ultima stagione disponibile.":"⏳ Se resti in U18, sarà la tua ultima stagione disponibile.")}</div>}
       </Card>
       {/* Progress bar U18 */}
-      <div style={{marginBottom:14}}>
+      {!_u4050&&<div style={{marginBottom:14}}>
         <div style={{display:"flex",justifyContent:"space-between",fontSize:FS.caption,color:TH.muted,marginBottom:3}}>
           <span>{_g236()?"Stagioni in Primavera":"Stagioni Under 18"}: {_n85} di 2</span>{/* [giro 236 PO-430 G189-18 punto 6] un nome solo nella scheda: «Primavera» (PO-396: «U19» solo dove non entra) — rosso __CPM_NO_G236 */}
           <span style={{color:forced?TH.danger:(_no108("03")?TH.primary:TINTE.oro)}}>{forced?"Limite raggiunto":"Puoi ancora restare"}</span>
@@ -74976,7 +75001,7 @@ function ProTransitionScreen({player,onChoose}){
         <div style={{height:6,background:(_no108("03")?"#e2e8f0":TH.track),borderRadius:RAD.pill,overflow:"hidden"}}>
           <div style={{height:"100%",width:`${_n85*50}%`,background:forced?(_no108("03")?"#ef4444":TINTE.rosso):TH.warning,borderRadius:RAD.pill,transition:"width .5s"}}/>
         </div>
-      </div>
+      </div>}
       {/* Offers */}
       <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:8,fontWeight:_W1380}}>Le tue opzioni</div>
       
@@ -75001,7 +75026,7 @@ function ProTransitionScreen({player,onChoose}){
                 </span>
                 <span style={{fontSize:FS.caption,padding:"2px 6px",borderRadius:RAD.sm,background:(_no108("03")?"#f3e8ff":TH.bgPurple),color:(_no108("03")?TH.accentText:TH.txPurple)}}>Crescita +{o.growthBonus}% nella prima stagione</span>
                 {o.isLastChance&&<span style={{fontSize:FS.caption,padding:"2px 6px",borderRadius:RAD.sm,background:TH.bgAmber,color:TH.warning}}>{_g236()?"⚠️ Ultima stagione in Primavera":"⚠️ Ultima chance U18"}</span>}
-                {o.isMain&&<span style={{fontSize:FS.caption,padding:"2px 6px",borderRadius:RAD.sm,background:TH.bgBlue,color:(_no108("03")?TH.brandText:TH.txBlue)}}>⭐ Consigliato: primo contratto col tuo club{(o.moralBonus||0)>=Math.max(...offers.map(x=>x.moralBonus||0))?" · morale più alto":""}</span>}{/* [7.999.49 parte A] il perché del consiglio, dai dati dell'offerta (morale davvero applicato alla scelta) */}
+                {o.isMain&&<span style={{fontSize:FS.caption,padding:"2px 6px",borderRadius:RAD.sm,background:TH.bgBlue,color:(_no108("03")?TH.brandText:TH.txBlue)}}>⭐ {o.serieB4050?"Consigliato: giochi subito, e giochi sempre":"Consigliato: primo contratto col tuo club"}{(o.moralBonus||0)>=Math.max(...offers.map(x=>x.moralBonus||0))?" · morale più alto":""}</span>}{/* [7.999.49 parte A] il perché del consiglio, dai dati dell'offerta (morale davvero applicato alla scelta) */}
                 {o.isNonConfirmed&&<span style={{fontSize:FS.caption,padding:"2px 6px",borderRadius:RAD.sm,background:TH.lossBg,color:TH.danger}}>❌ Non confermato</span>}
               </div>
             </div>
@@ -106157,8 +106182,8 @@ function Affari2796({vista:v,albero,player,vai,apri,dati:d}){albero=disegni2798(
   const finestre=trova2796(albero,x=>x.type===Modal),serve=(t,s)=><Decidi2796 cpm="senza" t={t} s={s}><Btn v="outline" fw onClick={()=>apri("agente","proc")}>Cerca un procuratore</Btn></Decidi2796>;
   const pagina=()=>{
     if(v==="contr"){
-      if(!pro)return <Decidi2796 cpm="primavera" t="Sei nel settore giovanile" s="Dopo due stagioni in Primavera arrivano le proposte per il primo contratto da professionista: più cresci, migliori saranno.">
-          <span data-cpm="strada2798" style={{display:"flex",gap:6}}>{["Primo anno","Secondo anno","Contratto"].map((n,i)=>{const o=Math.min(2,(player.u18Seasons||0)+1)-1;return <span key={n} style={{flex:"1 1 0",minWidth:0,textAlign:"center"}}><span style={{display:"block",height:8,borderRadius:RAD.pill,background:i===o?TINTE.oro:i<o?TINTE.verde:TINTE.tasto}}/><b style={{display:"block",marginTop:6,fontSize:FS.small,lineHeight:1.2,color:i===o?TINTE.oro:TINTE.sec}}>{n}</b></span>;})}</span>
+      if(!pro)return <Decidi2796 cpm="primavera" t="Sei nel settore giovanile" s={_g4050()?"A fine stagione firmi il primo contratto da professionista. Se convinci sali in prima squadra, altrimenti ti aspetta un posto da titolare in Lega B.":"Dopo due stagioni in Primavera arrivano le proposte per il primo contratto da professionista: più cresci, migliori saranno."}>{/* [giro 4050] */}
+          <span data-cpm="strada2798" style={{display:"flex",gap:6}}>{(_g4050()?["Primavera","Primo contratto","Professionista"]:["Primo anno","Secondo anno","Contratto"]).map((n,i)=>{const o=_g4050()?0:Math.min(2,(player.u18Seasons||0)+1)-1;return <span key={n} style={{flex:"1 1 0",minWidth:0,textAlign:"center"}}><span style={{display:"block",height:8,borderRadius:RAD.pill,background:i===o?TINTE.oro:i<o?TINTE.verde:TINTE.tasto}}/><b style={{display:"block",marginTop:6,fontSize:FS.small,lineHeight:1.2,color:i===o?TINTE.oro:TINTE.sec}}>{n}</b></span>;})}</span>
           <span style={{display:"flex",gap:SP.sm,borderTop:"1px solid "+TINTE.bordo,paddingTop:12}}>{[[player.totalMatches|0,"presenza","presenze"],[player.totalGoals|0,"gol","gol"],[player.totalAssists|0,"assist","assist"]].map(x=><span key={x[2]} style={{flex:"1 1 0",minWidth:0,textAlign:"center"}}><b className="cpm-num" style={{display:"block",...fsTV(FS.display,FW.black)}}>{x[0]}</b><span style={{display:"block",marginTop:4,fontSize:FS.small,color:TINTE.sec}}>{x[0]===1?x[1]:x[2]}</span></span>)}</span></Decidi2796>;
       const an=d.seasonLeft|0,puo=(k.duration||2)<=1&&w<=35&&(player.renewalSeason||0)!==(player.season||1),bonus=Math.round((player.agentRenewalBonus||0)*100),prep=ag&&!d.compito&&bonus<30&&w<35,cerca=d.txOpen&&ag&&!player.windowOfferUsed;let su;
       const off=d.offerta&&d.offerta.o;
@@ -115410,12 +115435,13 @@ const getThisWeekMatchday=()=>{
       const _base176={...base,club:offer.club,proStatus:"pro"};
       const _riv176=(_pro176&&!p.rival&&offer.club&&typeof generateRival==="function")?{rival:generateRival(_base176)}:{};
       const _sp176=(_pro176&&offer.club&&typeof genClubSponsor==="function"&&!(p.clubSponsor&&p.clubSponsor.clubId===(offer.club.id||offer.club.n)))?{clubSponsor:genClubSponsor(offer.club,base.season||p.season||1,((p.clubPrestigeShifts||{})[offer.club.id||offer.club.n]||0)+(offer.club.p||60))}:{};
-      return{...base,..._riv176,..._sp176,club:offer.club,isU18:false,proStatus:"pro",...( (p.proStatus||"u18")!=="pro"?{proSeason:(_no1601s()?(p.season||1):newSeason)}:{} ),...((!_no1601s()&&(p.squadRole||"primavera")==="primavera")?{squadRole:"riserva"}:{}),/* [giro 1601] il salto da pro a fine Primavera apre la stagione NUOVA: proSeason era la stagione appena chiusa, e gli eventi del primo anno da pro (cond proSeason===season: firma, armadietto, store, battesimo, la prima busta) non uscivano mai; e il ruolo restava «primavera», che per un pro si legge «fuori rosa», fino alla prima verifica del mister (settimana 10) mentre giocava tutte le partite. Rosso __CPM_NO_G1601. */...((p.proStatus||"u18")!=="pro"&&!(typeof window!=="undefined"&&window.__CPM_NO_G1135)?{primaveraSaluta1135:salutoPrimavera1135(p)}:{}),/* [giro 1135 · PO-422] «La Primavera saluta»: testi e foto, niente scena 3D *//* [7.435.0] l'anno del salto: gli impulsi del primo anno da pro leggono questo */teammates:_proTeammates,coach:_proCoach,fitnessCoachRel:50,assistantCoachRel:50,teamChemistry:45,/* [7.325.0] primo spogliatoio da pro: i rapporti della Primavera non ti seguono */...(_cupPro?{cup:_cupPro,calendar:_calPro}:{}),value:Math.max(0.5,(p.value||0.8)+0.5),popularity:clamp((p.popularity||20)+popGain(p,15),0,100),log:[`🎓 PROFESSIONISTA! ${offer.contractType} con ${offer.club?.n||offer.club?.name}!`,...(p.log||[])].slice(0,60)};
+      return{...base,..._riv176,..._sp176,club:offer.club,isU18:false,proStatus:"pro",...( (p.proStatus||"u18")!=="pro"?{proSeason:(_no1601s()?(p.season||1):newSeason)}:{} ),...((!_no1601s()&&(p.squadRole||"primavera")==="primavera")?{squadRole:"riserva"}:{}),...(offer.promesso4050?{squadRole:offer.promesso4050,coachTrust:Math.max(p.coachTrust||0,70),ruoloPromesso94:{r:offer.promesso4050,s:newSeason,min:75}}:{})/* [giro 4050] il posto promesso dalla Lega B vale davvero, come nelle offerte del mercato (giro 94) */,/* [giro 1601] il salto da pro a fine Primavera apre la stagione NUOVA: proSeason era la stagione appena chiusa, e gli eventi del primo anno da pro (cond proSeason===season: firma, armadietto, store, battesimo, la prima busta) non uscivano mai; e il ruolo restava «primavera», che per un pro si legge «fuori rosa», fino alla prima verifica del mister (settimana 10) mentre giocava tutte le partite. Rosso __CPM_NO_G1601. */...((p.proStatus||"u18")!=="pro"&&!(typeof window!=="undefined"&&window.__CPM_NO_G1135)?{primaveraSaluta1135:salutoPrimavera1135(p)}:{}),/* [giro 1135 · PO-422] «La Primavera saluta»: testi e foto, niente scena 3D *//* [7.435.0] l'anno del salto: gli impulsi del primo anno da pro leggono questo */teammates:_proTeammates,coach:_proCoach,fitnessCoachRel:50,assistantCoachRel:50,teamChemistry:45,/* [7.325.0] primo spogliatoio da pro: i rapporti della Primavera non ti seguono */...(_cupPro?{cup:_cupPro,calendar:_calPro}:{}),value:Math.max(0.5,(p.value||0.8)+0.5),popularity:clamp((p.popularity||20)+popGain(p,15),0,100),log:[`🎓 PROFESSIONISTA! ${offer.contractType} con ${offer.club?.n||offer.club?.name}!`,...(p.log||[])].slice(0,60)};
     });
     if(offer.isStayU18){setScreen("dashboard");setTab("dashboard");notify(_g260()?"🔄 Resti in Primavera!":"🔄 Resti in Under 18!",TH.warning);return;}
     setPresentationData({club:offer.club,contractType:offer.contractType||"Primo contratto professionistico",playerName:player.name});
     setScreen("clubPresentation");setTab("dashboard");
     if(offer.isNonConfirmed){notify("📋 Non confermato in prima squadra — hai trovato comunque una sistemazione.",TH.warning);}
+    else if(offer.serieB4050){notify(`🎓 Sei un professionista: titolare in ${offer.club?.lg||"Lega B"}!`,TH.success);}/* [giro 4050] */
     else{notify("🎓 Sei diventato professionista!",TH.success);}
   },[]);// eslint-disable-line
 
@@ -122417,6 +122443,11 @@ const getThisWeekMatchday=()=>{
           );})()}
           {/* U18 status banner */}
           {(player.proStatus||"u18")==="u18"&&(<Fisarmonica id="profilo-status-u18" titolo={_g260()?"Stato Primavera":"Status Under 18"} aperta={true}>{/* [giro 260 · decisione PO D] */}{/* [7.992.0 PO «mancano fisarmoniche»] */}
+            {_g4050()?<Card data-cpm="primavera4050" bg={TH.bgBlue} border={TH.bdBlue} style={{padding:"12px",borderRadius:"0 0 "+RAD.xs+"px "+RAD.xs+"px",borderTop:"none"}}>{/* [giro 4050 · PO-4277] un anno solo: quanto manca al salto */}
+              {(()=>{const m=Math.max(0,38-(player.week||1));return(<><b style={{display:"block",fontSize:FS.bodyLg,color:TH.text}}>{m>1?`Mancano ${m} settimane al salto`:"Il salto è adesso"}</b>
+              <div style={{height:6,background:TH.track,borderRadius:RAD.pill,overflow:"hidden",margin:"8px 0"}}><div style={{height:"100%",width:`${Math.round((38-m)/38*100)}%`,background:TINTE.oro,borderRadius:RAD.pill}}/></div>
+              <div style={{fontSize:FS.small,lineHeight:1.45,color:TH.muted}}>A fine stagione diventi professionista. Se convinci sali in prima squadra, altrimenti ti aspetta un posto da titolare in Lega B.</div></>);})()}
+            </Card>:
             <Card bg={TH.bgBlue} border={TH.bdBlue} style={{padding:"9px 12px",borderRadius:"0 0 "+RAD.xs+"px "+RAD.xs+"px",borderTop:"none"}}>
               <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8,marginBottom:8}}>
                 <div style={{background:TH.bgBlue,borderRadius:RAD.sm,padding:"8px 10px"}}>
@@ -122435,7 +122466,7 @@ const getThisWeekMatchday=()=>{
                 {(player.u18Seasons||0)===0&&(_g260()?"Prima stagione in Primavera. Ottieni risultati per attrarre offerte pro.":"Prima stagione in Under 18. Ottieni risultati per attrarre offerte pro.")}
                 {(player.u18Seasons||0)===1&&(_g260()?"⚠️ Ultima stagione possibile in Primavera. Al termine DEVI passare al professionismo.":"⚠️ Ultima stagione possibile in U18. Al termine DEVI passare al professionismo.")}
               </div>
-            </Card></Fisarmonica>
+            </Card>}</Fisarmonica>
           )}
           {/* [7.999.49 parte A] fisarmonica «Calciatore professionista» tolta: un solo dato, ora sotto «Statistiche» */}
           {/* Contract card */}
@@ -123770,7 +123801,7 @@ const getThisWeekMatchday=()=>{
                   {e:"🏆",t:"Coppa delle Nazioni",d:"Nelle stagioni pari, dalla settimana 20, quando hai almeno 2 presenze in Nazionale."},
                   {e:"🌍",t:"Europeo e Mondiale",d:"L'Europeo ogni 4 stagioni, il Mondiale ogni 8, dalla settimana 20: servono almeno 3 presenze."},
                   {e:"📜",t:"Storico e momenti",d:"L'elenco delle partite giocate in Nazionale e i momenti che restano nella tua storia."}]}
-                nota={(_g260()?"Sei in Primavera · stagione ":"Sei in Under 18 · stagione ")+Math.min(2,(player.u18Seasons||0)+1)+" di 2"}/>
+                nota={_g4050()?"Sei in Primavera: si apre quando diventi professionista":(_g260()?"Sei in Primavera · stagione ":"Sei in Under 18 · stagione ")+Math.min(2,(player.u18Seasons||0)+1)+" di 2"}/>
             )}
 
             {/* [6.82.0] Storico partite in Nazionale (collaudo PO «non c'è lo storico/elenco delle partite giocate») */}
@@ -124179,7 +124210,7 @@ const getThisWeekMatchday=()=>{
               sotto={_g260()?"In Primavera si gioca solo il campionato. Da pro qui troverai:":"In Under 18 si gioca solo il campionato. Da pro qui troverai:"} voci={[{e:"🏆",t:"Coppa Nazionale",q:"Sett. 9 · 19 · 28 · 35",d:"Dalla tua prima stagione da professionista: 16 squadre sorteggiate fra quelle della tua lega (il tuo club c'è sempre), a eliminazione diretta. Ottavi alla settimana 9, quarti alla 19, semifinale alla 28, finale alla 35."},
                 {e:"⭐",t:"Coppe europee",q:"Sett. 5-15 + eliminazione",d:"Se a fine stagione il tuo club chiude in zona Europa, l'anno dopo giochi il girone (settimane 5-15) e poi la fase a eliminazione diretta."},
                 via2549(2553)?{e:"🌍",t:"Tornei con la Nazionale",q:"In estate",d:TORNEI2553}:{e:"🌍",t:"Tornei con la Nazionale",q:"Da sett. 20",d:"Coppa delle Nazioni nelle stagioni pari, Europeo ogni 4 stagioni, Mondiale ogni 8: si giocano dalla settimana 20 e servono presenze in Nazionale."}]}
-              nota={(_g260()?"Sei in Primavera · stagione ":"Sei in Under 18 · stagione ")+Math.min(2,(player.u18Seasons||0)+1)+" di 2"}/>}{/* [7.992.0 PO «un po' sintetico»] il vecchio testo diceva «dalla stagione 2 da pro», ma la Coppa Nazionale c'e' gia' al primo anno pro (5.97.0 CP-4) */}
+              nota={_g4050()?"Sei in Primavera: si apre quando diventi professionista":(_g260()?"Sei in Primavera · stagione ":"Sei in Under 18 · stagione ")+Math.min(2,(player.u18Seasons||0)+1)+" di 2"}/>}{/* [7.992.0 PO «un po' sintetico»] il vecchio testo diceva «dalla stagione 2 da pro», ma la Coppa Nazionale c'e' gia' al primo anno pro (5.97.0 CP-4) */}
             {/* [7.999.49 parte A] voci personalizzate: a settimana 9 passata non si dice piu' che la coppa «si apre» agli ottavi,
                 e una seconda divisione non da' accesso all'Europa (in classifica non ha zone europee, solo promozione) */}
             {_isPro&&!cup&&!eu?.active&&!em?.active&&<AnteprimaSezione icona="🏆" titolo="Nessuna coppa in corso adesso"
