@@ -1,0 +1,37 @@
+{
+ "scena3d-gala": {
+  "tele": [
+   {
+    "w": 628,
+    "h": 1276,
+    "css": "440x894"
+   }
+  ],
+  "foto": "36 KB",
+  "largo": 0
+ },
+ "scena3d-dopo-rientro": {
+  "tele": [
+   {
+    "w": 628,
+    "h": 1276,
+    "css": "440x894"
+   }
+  ],
+  "foto": "36 KB",
+  "viva": 12.8,
+  "largo": 0
+ },
+ "scena3d-grafica-persa": {
+  "persa": "persa",
+  "tele": [
+   {
+    "w": 628,
+    "h": 1276,
+    "css": "440x894"
+   }
+  ],
+  "foto": "35 KB",
+  "largo": 0
+ }
+}
