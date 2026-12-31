@@ -5988,7 +5988,19 @@ const CELEBRATIONS=[
   {id:"badge_tap",    clip:"lift", gesto:"petto577", jump:0.35,    heat:[0,3], run:0, desc:"batte lo stemma, l'altro braccio al cielo"},
   {id:"applause",     clip:"lift", gesto:"applauso577", jump:0.35, heat:[0,2], run:0, desc:"applaude i tifosi"},
   {id:"fists_roar",   clip:"lift", gesto:"pugni577",    heat:[2,3], run:0, desc:"l'urlo coi pugni chiusi"},
+  /* [giro 4063 PO-4290] LE ESULTANZE-SPETTACOLO: rare, fuori dal sorteggio di sempre (`mute`), le sceglie esultanzaRara4063 */
+  {id:"bachata",      clip:"lift", gesto:"ballo577", show:"bachata", mute:1, raro:1, heat:[0,3], run:8, toward:"crowd", dur:11.9, desc:"balla la bachata sotto la curva coi compagni"},
 ];
+/* [giro 4063 PO-4290] una volta ogni tanto, solo sul gol dell'eroe: piu' il gol pesa, piu' spesso; mai la stessa due volte di fila (`ultima`). Stesso seme, stessa scelta. */
+function esultanzaRara4063(ctx,opt){
+  const c=ctx||{},o=opt||{};
+  if(typeof window!=='undefined'&&(window.__CPM_NO_G4063||window.__CPM_NO_G577))return null;
+  if(c.tier==="OWN_GOAL"||c.by!=="hero")return null;
+  const heat=Math.max(0,Math.min(3,+c.heat||0)),h=Math.imul((Math.abs(+o.seed||0)|0)^0x5bd1e995,1540483477)>>>0;
+  if((h>>>12)%100>=[8,14,26,38][heat])return null;
+  const L=CELEBRATIONS.filter(x=>x.raro&&x.id!==o.ultima&&heat>=x.heat[0]);
+  return L.length?L[(h>>>3)%L.length]:null;
+}
 
 /* Sceglie l'esultanza. Deterministica (seed), compatibile con lo SPAZIO reale e con le clip
    davvero montate, e con anti-ripetizione: se l'eroe segna due volte non rifa la stessa cosa. */
@@ -6021,7 +6033,7 @@ function pickCelebration(ctx,opt){
   const seed=Math.abs(Math.floor(+o.seed||0))||1;
   return use[seed%use.length];
 }
-if(typeof window!=='undefined'){window.goalContext=goalContext;window.pickCelebration=pickCelebration;window.CELEBRATIONS=CELEBRATIONS;}/* esposti per i guardiani in node */
+if(typeof window!=='undefined'){window.goalContext=goalContext;window.pickCelebration=pickCelebration;window.CELEBRATIONS=CELEBRATIONS;window.esultanzaRara4063=esultanzaRara4063;}/* esposti per i guardiani in node */
 
 // CINE-VAR: palette zone-ring per hlType — colori distinti per ogni tipo di azione
 const HL_ZONE_COL={shot:0xf97316,penalty:0xef4444,cross:0x22d3ee,freekick:0x22d3ee,tackle:0xfbbf24,save:0x60a5fa,pass:0xa3e635,dribble:0x8b5cf6,header:0xfbbf24,build:0x64748b};
