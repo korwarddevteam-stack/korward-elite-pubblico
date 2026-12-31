@@ -5,7 +5,7 @@
 export function contatti3246(o) {
   const T = window.THREE, C = window.__CPM_VITA2570._chi, G = o && o.passo || 0.03, dietro = (o && o.oltre) || 0.15;
   const parte = n => { n = (n || '').replace(/^bip01_?/i, ''); const s = /(_l$|^l_)/i.test(n) ? 'S' : 'D';
-    if (/hand|index|middle|ring|pinky|thumb|finger/i.test(n)) return 'mano' + s; if (/fore|lowerarm/i.test(n)) return 'avambraccio' + s; if (/upperarm|clav|shoulder/i.test(n)) return 'omero' + s;
+    if (/hand|index|middle|ring|pinky|thumb|finger/i.test(n)) return 'mano' + s; if (/fore|lowerarm/i.test(n)) return 'avambraccio' + s; if (/upperarm|clav|shoulder|appoggio[23]/i.test(n)) return 'omero' + s;
     if (/head|neck|jaw|eye|face|tongue|hair/i.test(n)) return 'testa'; if (/thigh|calf|foot|ball|toe|leg/i.test(n)) return 'gamba'; return 'busto'; };
   const corpi = {}, visibile = m => { for (let n = m; n; n = n.parent) if (!n.visible) return false; return true; };
   for (const k of ['e', 'd', 'pa', 'b']) { const u = C[k]; if (!u) continue; const rad = [u.av]; if (u.rig && u.rig.kid) rad.push(u.rig.kid); const P = [], N = [], Z = [];
