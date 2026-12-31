@@ -6,6 +6,7 @@
    Verde: in nessuna piu' di 2 fotogrammi sotto 0,75 u. Rosso (__CPM_NO_G2725): almeno 5 in gi62 (misurati 15, verde 0; dal giro 3699, prima gi16, che ora passa a 0,63-0,76 u). Rosso (__CPM_NO_G3304): almeno 5 in gi62 (misurati 9).
    [giro 3365 PO-3592] Rosso (__CPM_NO_G3365): almeno 5 in gi62 e gi3 (misurati 7-8, verde 0), il difensore che esce palla al piede.
    [giro 3700 PO-3927] Rosso (__CPM_NO_G3700): almeno 4 in gi62 su quattro partenze vicine (verde 0), il difensore che va sul pallone che rotola.
+   [giro 4040 PO-4267] Il braccio «pallone che rotola» copre anche chi devia il tiro accanto al portiere in tuffo (__CPM_NO_G4040G: 4-19 fotogrammi in meta' delle corse a pagina lenta, percio' non e' un braccio rosso a se').
    Meno di 20 fotogrammi con un corpo entro 3 u = non giudicata = rosso. */
 import { spawn } from 'node:child_process'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
 const INIT = `window.__CPM_OST2725=1;(()=>{const iv=setInterval(()=>{const T=window.THREE;if(!T||!T.WebGLRenderer)return;clearInterval(iv);const R=T.WebGLRenderer;

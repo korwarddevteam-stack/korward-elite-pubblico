@@ -8,13 +8,17 @@ import { apri } from './braccia-passi-1610.mjs';
 const srv = await startServer(), b = await launchBrowser(), R = {};
 for (const [n, flags] of [['verde', []], ['rosso', ['__CPM_NO_G2155']]]) {
   let m = null;
-  await apri(b, srv.address().port, 'parata', { sec: 8, dsf: 1, pagina: async p => {
+  await apri(b, srv.address().port, 'parata', { sec: 20, dsf: 1, pagina: async p => {
     /* [giro 3231] dal 3013 la Home prepara i volti e l'elenco era gia' arrivato quando la parata si apriva: il braccio rosso non poteva piu' vedere il
-       difetto. L'elenco si trattiene in tutti e due i bracci fino a 3,5 s dopo il montaggio della parata (la scena ne aspetta 4): cache fredda di nuovo. */
-    await p.route('**/portraits/ai/indice.json*', async r => { await p.waitForFunction(() => !!document.getElementById('el1610'), null, { timeout: 60000 }).catch(() => {}); await new Promise(q => setTimeout(q, 3500)); await r.continue().catch(() => {}); });
+       difetto. L'elenco si trattiene in tutti e due i bracci fino a 3,5 s dopo il montaggio della parata (la scena ne aspetta 4): cache fredda di nuovo.
+       [giro 4040] I modelli della parata ora ci mettono piu' di 3,5 s (qui e su GitHub) e il rosso era di nuovo cieco: in tutti e due i bracci l'elenco arriva dopo 10 s e l'attesa della scena (4 s) non scade.
+       [giro 4041] L'orologio del banco e' finto dopo il primo corpo: su un runner veloce 4 s di scena passavano prima dei 10 veri. Percio' l'attesa si allunga nella funzione stessa
+       (voltiPronti225), e a fine corsa si va avanti a passi finche' i corpi ci sono. */
+    p.waitForFunction(() => { if (typeof voltiPronti225 !== 'function') return false; const o = voltiPronti225; voltiPronti225 = (ms, s) => o(ms === 4000 ? 9e5 : ms, s); return true; }, null, { polling: 20, timeout: 90000 }).catch(() => {});
+    await p.route('**/portraits/ai/indice.json*', async r => { await p.waitForFunction(() => !!document.getElementById('el1610'), null, { timeout: 60000 }).catch(() => {}); await new Promise(q => setTimeout(q, +(process.env.CPM_RIT || 10000))); await r.continue().catch(() => {}); });
     await p.addInitScript(f => { for (const k of f) window[k] = 1; window.__CPM_EROE23 = { nome: 'Prova Eroe', volto: null, avatarId: 3, ruolo: 'Attaccante' }; }, flags);
     const c = p.context(), chiudi = c.close.bind(c);
-    c.close = async () => { m = await p.evaluate(() => { const o = { corpi: 0, figurina: 0, tinta: 0, eroe: 0 }, volti = new Set(); window.__P1610.s.traverse(k => { const u = k.userData; if (!u || !u.chi240) return; o.corpi++; if (u.fig240) { o.figurina++; volti.add(u.fig240.n); if (u.chi240.ruolo === 'eroe') o.eroe++; } let t = false; k.traverse(q => { if (q.isMesh) for (const x of [].concat(q.material)) if (x && x.userData && x.userData.u225) t = true; }); if (t) o.tinta++; }); o.volti = volti.size; return o; }).catch(e => ({ errore: String(e).slice(0, 200) })); return chiudi(); };
+    c.close = async () => { await p.waitForFunction(() => { let n = 0; const P = window.__P1610; if (!P || !P.s) return false; if (P.passo) P.passo(33); P.s.traverse(k => { if (k.userData && k.userData.chi240) n++; }); return n >= 18; }, null, { timeout: 60000, polling: 100 }).catch(() => {}); await new Promise(q => setTimeout(q, 2000));/* [giro 4041] su un runner veloce si contava prima che i corpi fossero montati */ m = await p.evaluate(() => { const o = { corpi: 0, figurina: 0, tinta: 0, eroe: 0 }, volti = new Set(); window.__P1610.s.traverse(k => { const u = k.userData; if (!u || !u.chi240) return; o.corpi++; if (u.fig240) { o.figurina++; volti.add(u.fig240.n); if (u.chi240.ruolo === 'eroe') o.eroe++; } let t = false; k.traverse(q => { if (q.isMesh) for (const x of [].concat(q.material)) if (x && x.userData && x.userData.u225) t = true; }); if (t) o.tinta++; }); o.volti = volti.size; return o; }).catch(e => ({ errore: String(e).slice(0, 200) })); return chiudi(); };
   } });
   R[n] = m || {}; console.log(n, JSON.stringify(R[n]));
 }
