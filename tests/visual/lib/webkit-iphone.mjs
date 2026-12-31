@@ -13,12 +13,14 @@ const F = { grande: { d: 'iPhone 17 Pro Max', vp: [440, 763], m: null }, piccolo
 export const FORMATO = F, NOME = Q;
 const dev = { ...devices[F.d], viewport: { width: F.vp[0], height: F.vp[1] }, screen: devices[F.d].screen }; delete dev.defaultBrowserType; if (process.env.CPM_DSF) dev.deviceScaleFactor = +process.env.CPM_DSF;
 const err = [];
+/* in Safari 100vh e' l'altezza SENZA la sua barra: piu' alta di cio' che si vede (dvh e innerHeight no). Qui 80 px in piu' nei due formati col browser */
+const alto = t => F.m ? t : t.replace(/(?<![\d.])100vh/g, 'calc(100vh + 80px)');
 const margini = t => F.m ? t.replace(/env\(\s*safe-area-inset-(top|bottom|left|right)\s*(?:,\s*0(?:px)?\s*)?\)/g, (_, k) => F.m[k] + 'px') : t;
 const _cr = chromium.launch.bind(chromium);
 chromium.launch = async (op) => { const b = process.env.CPM_MOTORE === 'chromium' ? await _cr({ executablePath: process.env.CPM_CHROME, args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--ignore-gpu-blocklist'], ...op }) : await webkit.launch(), nuovo = b.newContext.bind(b);
   b.newContext = async (o = {}) => { const { viewport, isMobile, hasTouch, deviceScaleFactor, userAgent, ...resto } = o; const c = await nuovo({ ...resto, ...dev });
     c.newCDPSession = async () => ({ send: async () => ({}), on() {}, detach: async () => {} });
-    if (F.m) await c.route(/CARRIER-MANAGER-AV\.html/, async r => { const q = await r.fetch(); await r.fulfill({ response: q, body: margini(await q.text()) }); });
+    await c.route(/CARRIER-MANAGER-AV\.html/, async r => { const q = await r.fetch(); await r.fulfill({ response: q, body: alto(margini(await q.text())) }); });
     c.on('page', p => { p.on('pageerror', e => err.push('pageerror ' + String(e.message).slice(0, 220))); p.on('crash', () => { err.push('CRASH della pagina'); console.log('!! CRASH della pagina'); });
       p.on('console', m => { if (m.type() === 'error') { const t = m.text().slice(0, 220); if (!/Failed to load resource/.test(t)) err.push('console ' + t); } }); }); return c; };
   return b; };
