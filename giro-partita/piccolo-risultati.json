@@ -1,0 +1,96 @@
+{
+ "fase-playing": {
+  "minuto": 1,
+  "tele": [
+   {
+    "w": 722,
+    "h": 638,
+    "css": "361x319"
+   },
+   {
+    "w": 541,
+    "h": 616,
+    "css": "361x411"
+   }
+  ],
+  "foto": "30 KB",
+  "largo": 0
+ },
+ "tasti-velocita": {
+  "q": [
+   [
+    "1",
+    422,
+    464
+   ],
+   [
+    "1.5",
+    422,
+    464
+   ],
+   [
+    "2",
+    422,
+    464
+   ]
+  ]
+ },
+ "fase-hl_intro": {
+  "minuto": 6,
+  "tele": [
+   {
+    "w": 541,
+    "h": 676,
+    "css": "361x451"
+   }
+  ],
+  "foto": "28 KB",
+  "largo": 0
+ },
+ "highlight-dopo-rientro": {
+  "fase": "hl_intro",
+  "tele": [
+   {
+    "w": 541,
+    "h": 676,
+    "css": "361x451"
+   }
+  ],
+  "foto": "12 KB",
+  "largo": 0
+ },
+ "pausa-tolta": {},
+ "fase-hl_choose": {
+  "minuto": 6,
+  "tele": [
+   {
+    "w": 541,
+    "h": 676,
+    "css": "361x451"
+   }
+  ],
+  "foto": "26 KB",
+  "largo": 0
+ },
+ "fase-hl_result": {
+  "minuto": 6,
+  "tele": [
+   {
+    "w": 541,
+    "h": 676,
+    "css": "361x451"
+   }
+  ],
+  "foto": "31 KB",
+  "largo": 0
+ },
+ "partita": {
+  "fasi": [
+   "playing",
+   "hl_intro",
+   "hl_choose",
+   "scelte",
+   "hl_result"
+  ]
+ }
+}
