@@ -3152,4 +3152,5 @@ Si fanno: PO-386, 424, 387, 415, 416, 381, 389, 390, 392, 394, 395, 436, 382, 38
 | PO-4258 | 31/12 | giro 4031 | giro (treno 31/12) | IN CODA dopo la produzione: ombre sotto i piedi subito nelle scene 3D fuori partita (a volte fino a 13 fotogrammi dopo l apertura); patch in /mnt/project-files/giri/orme-2900/ombre-subito.patch, interruttore da rinominare __CPM_NO_G4031, manca catena completa e misura del costo |
 | PO-4253, 4260 | 31/12 | giri 4026, 4033 | giro (treno 31/12) | FATTO — su main con la 7.999.839 (31/12) |
 | PO-4254, PO-4175 | 31/12 | giri 4027, 3948 | giro (treno 31/12) | FATTO — su main con la 7.999.840 (31/12) |
-| PO-4259, 4263, 4232 | 31/12 | giri 4032, 4036, 4005 | giro (treno 31/12) | IN CORSO — sulla 7.999.841 (31/12), rituali in corsa |
+| PO-4263, 4232 | 31/12 | giri 4036, 4005 | giro (treno 31/12) | IN CORSO — sulla 7.999.841 (31/12), rituali in corsa |
+| PO-4271 | 31/12 | volti secondo la nazione (Antonio 17:27: «Volti secondo la nazione, te lo stavo per chiedere!») | dopo la produzione | oggi il volto si sceglie dal nome: legare la carnagione alla nazione e aggiungere volti nuovi per le nazionali asiatiche (proposta del coordinatore: dopo la produzione; nessuna data di Antonio) | — | — | — |
