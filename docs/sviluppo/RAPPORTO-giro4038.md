@@ -6,3 +6,4 @@
 - **rigore-verso-2035**: a macchina carica l'apertura della scena durava più dei 24 s di tocchi (causa dedotta, non vista). Tocchi fino a 100 s.
 - **angolo-117**: (1) lo stato «eroe girato al contatto» non si riproduce più nemmeno spegnendo undici correzioni; lo provoca la sonda. (2) Tetto della distanza da 10,5 a 13,5 u: dal giro 2931, richiesta di Antonio del 25/12, su cross e angoli si colpisce apposta più lontano. Misurati 4,1-4,7 u sugli angoli e 12,3 sul cross da lontano; il rosso resta oltre 25.
 - **rigore-139**: rosso su GitHub, verde sul banco; non toccato, da rifare su GitHub.
+- **rigore-camera-1244**: contava come «davanti» anche chi sta di fianco alla camera, fuori dal quadro (nei due filmati nessuno copre l'eroe). Entro 3 u conta solo chi puo' entrare nel quadro: 0-5 % nel verde, 8-19 % nel rosso.
