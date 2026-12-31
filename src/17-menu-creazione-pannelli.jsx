@@ -2860,7 +2860,7 @@ const LOCALE={
     matchPromptTitle:"Hai una partita!",matchPromptCup:"Gara di Coppa!",matchPromptWhat:"cosa vuoi fare?",
     understood:"✅ Capito",cannotPlayInjured:"Non puoi giocare (infortunato)",
     skipAndRecover:"⏭️ Salta e recupera settimana",cancelStay:_no190("A")?"rimani in dashboard":"resta nella Home",
-    weekHeader:"Settimana",thisWeek:"Questa settimana",
+    weekHeader:"Settimana",thisWeek:"Questa settimana",arriva4032:"Sta per cominciare una scena",
     weekLivedNote:"Settimana vissuta. Ora gioca la partita o passa alla prossima settimana col pulsante in Home.",/* [7.999.49 parte A] niente «Clicca» ne' «Avanza» (pulsante che in Home non c'e') */
     rehabCompletedNote:"Sessione completata. Passa alla prossima settimana col pulsante in Home per continuare il recupero.",
   },
@@ -2894,7 +2894,7 @@ const LOCALE={
     matchPromptTitle:"You have a match!",matchPromptCup:"Cup Match!",matchPromptWhat:"what do you want to do?",
     understood:"✅ Got it",cannotPlayInjured:"Can't play (injured)",
     skipAndRecover:"⏭️ Skip and recover week",cancelStay:_no190("A")?"stay on dashboard":"stay on Home",
-    weekHeader:"Week",thisWeek:"This week",
+    weekHeader:"Week",thisWeek:"This week",arriva4032:"A scene is about to start",
     weekLivedNote:"Week completed. Click 'Advance' to go to the next or play the match first.",
     rehabCompletedNote:"Session completed. Click 'Advance Week' to continue your recovery.",
   },

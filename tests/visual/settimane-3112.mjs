@@ -17,8 +17,15 @@ const val = d['cpm-v3'] != null ? (typeof d['cpm-v3'] === 'string' ? d['cpm-v3']
 const ctx = await b.newContext({ viewport: { width: 412, height: 915 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' }); const pg = await ctx.newPage(); await installCdnRoutes(pg);
 const pe = []; pg.on('pageerror', e => { pe.push(String(e.message).slice(0, 160)); if (process.env.CPM_STACK) console.log('  ERRORE ' + String(e.stack || e.message).slice(0, 900)); });
 if (LENTO > 1) { const cdp = await ctx.newCDPSession(pg); await cdp.send('Emulation.setCPUThrottlingRate', { rate: LENTO }); }
+/* CPM_FILM=<cartella>: fotogrammi dello schermo (screencast) con l'ora, e i tocchi in tocchi.txt, per il video prima/dopo */
+const FILM = process.env.CPM_FILM; if (FILM) { fs.mkdirSync(FILM, { recursive: true }); const cdp2 = await ctx.newCDPSession(pg); let nf = 0; cdp2.on('Page.screencastFrame', f => { try { fs.writeFileSync(FILM + '/' + String(++nf).padStart(5, '0') + '_' + Math.round(f.metadata.timestamp * 1000) + '.jpg', Buffer.from(f.data, 'base64')); } catch (e) {} cdp2.send('Page.screencastFrameAck', { sessionId: f.sessionId }).catch(() => {}); }); await cdp2.send('Page.startScreencast', { format: 'jpeg', quality: 70, maxWidth: 412, maxHeight: 915 }); }
 await pg.addInitScript(([v, fl]) => { if (!sessionStorage.getItem('s3112')) { localStorage.clear(); localStorage.setItem('cpm-v3', v); sessionStorage.setItem('s3112', '1'); } Object.assign(window, fl);
-  window.__T3112 = { cur: '', t0: 0, ins: [], seq: [] };
+  window.__T3112 = { cur: '', t0: 0, ins: [], seq: [], sola: [], tap: 0 };
+  window.__NATI3112 = new WeakMap(); const _mo3112 = new MutationObserver(() => { for (const e of document.querySelectorAll('.cpm-velo150,[data-cpm]')) if (!window.__NATI3112.has(e)) window.__NATI3112.set(e, performance.now()); }); document.addEventListener('DOMContentLoaded', () => _mo3112.observe(document.documentElement, { childList: true, subtree: true }));
+  addEventListener('pointerdown', e => { window.__T3112.tap = performance.now(); try { const b = e.target.closest('button'); window.__T3112.tapT = b ? (b.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 30) : '(fuori dai tasti)'; } catch (_) {} }, true);
+  /* [Antonio 31/12 13:43] «dopo la partita sembra che l'utente debba interagire con la schermata, ma poi all'improvviso compare la scena 3D»:
+     uno strato a schermo intero che compare piu' di 1 s dopo l'ultimo tocco, sopra una schermata con tasti, e' una scena «partita da sola» */
+  const tasti = () => [...document.querySelectorAll('button')].filter(b => { const r = b.getBoundingClientRect(); if (r.width < 30 || r.height < 24 || r.bottom < 0 || r.top > innerHeight) return false; const t = document.elementFromPoint(r.left + r.width / 2, Math.min(r.top + r.height / 2, innerHeight - 1)); return t && b.contains(t); }).map(b => (b.innerText || b.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim().slice(0, 28)).filter(Boolean);
   const nome = e => e.tagName === 'CANVAS' ? 'tela3D' : (e.classList.contains('cpm-velo150') ? 'finestra:' + (((e.querySelector('[data-cpm="testa1266-titolo"],[data-cpm="finestra-titolo"],[data-titolo3112]') || {}).textContent || e.dataset.cpm || '').trim().slice(0, 30)) : (e.dataset.cpm || e.className.toString().slice(0, 20) || e.tagName));
   const strati = () => { const W = innerWidth, H = innerHeight, L = []; const presi = [];
     for (const e of document.querySelectorAll('body *')) { if (presi.some(p => p.contains(e))) continue; const cs = getComputedStyle(e); if (cs.position !== 'fixed' && e.tagName !== 'CANVAS') continue;
@@ -34,8 +41,10 @@ await pg.addInitScript(([v, fl]) => { if (!sessionStorage.getItem('s3112')) { lo
     for (let i = 0; i < 5; i++) for (let j = 0; j < 9; j++) { const st = document.elementsFromPoint((i + 0.5) * W / 5, (j + 0.5) * H / 9);
       const hit = new Set(); for (const e of st) { const k = presi.findIndex(p => p === e || p.contains(e)); if (k >= 0) hit.add(k); if (opaco(e)) break; } for (const k of hit) visti[k]++; }
     return [...new Set(L.filter((_, k) => visti[k] >= 4))]; };
-  const g = () => { try { const S = window.__T3112, n = performance.now(); const k = strati().join(' + ');
-    if (k !== S.cur) { const dt = n - S.t0; if (S.cur.includes(' + ') && dt > 300) { let w = ''; try { const p = JSON.parse(localStorage.getItem('cpm-v3')); const q = p.player || p; w = 'S' + q.season + 'W' + q.week; } catch (e) {} S.ins.push({ k: S.cur, ms: Math.round(dt), w }); }
+  const g = () => { try { const S = window.__T3112, n = performance.now(); const k = strati().join(' + '); if (((S.fr = (S.fr | 0) + 1) % 6) === 0 && k === S.cur) S.prima = tasti();
+    if (k !== S.cur) { const nuovi = k ? k.split(' + ').filter(x => x && !S.cur.split(' + ').includes(x)) : [];
+      if (nuovi.length && n - S.tap > 1000 && S.prima && S.prima.length && !window.__CPM_IN_PARTITA923) { let w = ''; try { const p = JSON.parse(localStorage.getItem('cpm-v3')); const q = p.player || p; w = 'S' + q.season + 'W' + q.week; } catch (e) {} const _el = [...document.querySelectorAll('.cpm-velo150')].pop(); const _nato = _el && window.__NATI3112.get(_el); S.sola.push({ nuovo: nuovi.join('+'), dopoTocco: Math.round(n - S.tap), toccato: S.tapT, nato: _nato ? Math.round(_nato - S.tap) : null, w, sopra: S.cur || 'schermata', tasti: S.prima.slice(0, 5) }); }
+      const dt = n - S.t0; if (S.cur.includes(' + ') && dt > 300) { let w = ''; try { const p = JSON.parse(localStorage.getItem('cpm-v3')); const q = p.player || p; w = 'S' + q.season + 'W' + q.week; } catch (e) {} S.ins.push({ k: S.cur, ms: Math.round(dt), w }); }
       if (S.cur) { S.seq.push(S.cur + ' ' + Math.round(dt)); if (S.seq.length > 400) S.seq.shift(); } S.cur = k; S.t0 = n; } } catch (e) {} requestAnimationFrame(g); }; requestAnimationFrame(g); }, [val, FL]);
 await pg.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?filo=1`, { waitUntil: 'load', timeout: 120000 });
 try { await pg.locator('button').filter({ hasText: /^\s*Continua\b/i }).last().click({ timeout: 60000 }); } catch (e) {}
@@ -65,14 +74,16 @@ while (Date.now() - t0 < DUR) {
   if (salFatto < 2) { const p = await pg.evaluate(t => { const b = [...document.querySelectorAll('button')].find(b => (b.innerText || '').trim().toLowerCase() === t && b.getBoundingClientRect().width > 8); if (!b) return null; const r = b.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }, salFatto ? '2×' : 'salienti'); if (p) { await pg.mouse.click(p.x, p.y); salFatto++; await sleep(500); continue; } }
   let a = null; try { a = await dito(process.env.CPM_DAL ? true : r01() < 0.12); } catch (e) {}
   if (a) { let x = a.x, y = a.y, t = a.t; if (a.scelta && a.scelta.length > 1) { const i = Math.floor(r01() * a.scelta.length); const p = await pg.evaluate(i => { const vs = [...document.querySelectorAll('.cpm-velo150')].filter(e => getComputedStyle(e).opacity > 0.5); const v = vs[vs.length - 1]; const B = [...v.querySelectorAll('button')].filter(b => !b.disabled && b.getBoundingClientRect().width > 8 && !/tienila|per dopo|^\s*(✕|×)\s*$/i.test(b.innerText || '')); const e = B[i]; if (!e) return null; e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, t: (e.innerText || '').trim().slice(0, 40) }; }, i); if (p) ({ x, y, t } = p); }
+    if (FILM) fs.appendFileSync(FILM + '/tocchi.txt', Date.now() + ' ' + String(t).replace(/\s+/g, ' ').slice(0, 40) + '\n');
     await pg.mouse.click(x, y); const s = await stato(); azioni.push(s + ' ' + t); if (azioni.length > 400) azioni.shift(); if (s + t === ultimo) fermo++; else fermo = 0; ultimo = s + t; }
   if (process.env.CPM_FOTO && foto < 12) { const k = await pg.evaluate(() => window.__T3112.cur); if (k.includes(' + ') && k !== ultimaFoto) { ultimaFoto = k; await pg.screenshot({ path: process.env.CPM_FOTO + '-insieme-' + (++foto) + '.png' }); console.log('  FOTO ' + foto + ': ' + k); } }
   if (fermo > 25) { console.log('  FERMO su: ' + ultimo); if (process.env.CPM_FOTO) await pg.screenshot({ path: process.env.CPM_FOTO + '-fermo.png' }); fermo = 0; }
-  await sleep(600 + Math.floor(r01() * 700)); }
+  await sleep(+(process.env.CPM_PAUSA || 600) + Math.floor(r01() * 700)); }
 const fine = await stato(); const T = await pg.evaluate(() => window.__T3112);
 const ins = T.ins; const gruppi = {}; for (const x of ins) { const k = x.k; (gruppi[k] = gruppi[k] || []).push(x.w + ' ' + x.ms + ' ms'); }
 console.log(`settimane-3112 ${SALV} seme ${SEME}: da ${inizio} a ${fine} · tocchi ${azioni.length ? '…' : 0} · strati insieme ${ins.length}${pe.length ? ' · errori ' + pe.slice(0, 3).join(' | ') : ''}`);
 for (const [k, v] of Object.entries(gruppi)) console.log(`  INSIEME «${k}» ×${v.length}: ${v.slice(0, 6).join(' · ')}`);
 console.log('  ultime azioni: ' + azioni.slice(-10).join(' | '));
+console.log(`  SCENE PARTITE DA SOLE sopra una schermata con tasti: ${T.sola.length}`); for (const x of T.sola) console.log(`    ${x.w} «${x.nuovo}» ${x.dopoTocco} ms dopo il tocco su «${x.toccato}» (nel documento da ${x.nato} ms), sopra «${x.sopra}» coi tasti [${x.tasti.join(' | ')}]`);
 if (process.env.CPM_OUT) fs.writeFileSync(process.env.CPM_OUT, JSON.stringify({ SALV, SEME, inizio, fine, ins, seq: T.seq, azioni, pe }, null, 1));
 await b.close(); srv.close();
