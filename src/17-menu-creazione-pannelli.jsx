@@ -6056,7 +6056,7 @@ function Attributi2810({player,vai,onStaff,ruolo}){
       <span className="cpm-num" style={{fontSize:FS.small,color:TINTE.sec,lineHeight:1.4}}>{piano?(trainerFx281(player,staffLv24(player,"perkTrainer"))||"Piano su "+piano)+"\u00A0›":staffLv24(player,"perkTrainer")>0?"Scegli cosa migliorare col personal trainer\u00A0›":player.proStatus!=="pro"?"Col primo contratto da professionista un personal trainer ti fa scegliere cosa migliorare.":"Con un personal trainer scegli tu cosa migliorare\u00A0›"}</span></button>
     {ruolo&&<button type="button" data-porta="ruolo" onClick={()=>vai("ruolo")} className="cpm-press cpm-focus" style={{..._tess2794,width:"100%",minHeight:56}}>
       <span style={{...fsTV(FS.body,FW.bold)}}>{posto} <span aria-hidden="true" style={{color:TINTE.sec}}>›</span></span>
-      <span style={{fontSize:FS.small,color:TINTE.sec}}>{(player.proStatus||"u18")!=="pro"?"Verso la prima squadra":player.squadRole==="leader"||player.isCaptain?"Il tuo posto in squadra":"Cosa ti manca per salire"}</span></button>}
+      <span style={{fontSize:FS.small,color:TINTE.sec}}>{(player.proStatus||"u18")!=="pro"?(_g4051()&&player.sogno4051&&player.sogno4051.s?"Il tuo sogno: "+player.sogno4051.s:"Verso la prima squadra"):player.squadRole==="leader"||player.isCaptain?"Il tuo posto in squadra":"Cosa ti manca per salire"}</span></button>}
   </div>);}
 function Bacheca2810({player,onApri}){
   const T=player.trophies||[],a=player.playerAwards||{},n=T.length,premi=["palloneOros","scarpaOros","youngYears","leagueMvpYears","leagueTopScorerYears","teamOfYearYears"].reduce((s,k)=>s+((a[k]||[]).length),0)+(player.goldenBoys||[]).length+(player.mvpMonthAwards||[]).length;

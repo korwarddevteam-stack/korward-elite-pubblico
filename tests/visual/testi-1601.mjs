@@ -19,7 +19,7 @@ const srv = await startServer(); const port = srv.address().port; const browser 
 async function braccio(rosso) {
   const page = await browser.newPage({ viewport: { width: 412, height: 915 } }); await installCdnRoutes(page); const err = [];
   page.on('pageerror', e => err.push(String(e.message).slice(0, 140)));
-  await page.addInitScript(({ s, r }) => { window.__CPM_GLB = false; window.__CPM_SIM_NAT = 1; if (r) window.__CPM_NO_G1601 = 1;
+  await page.addInitScript(({ s, r }) => { window.__CPM_GLB = false; window.__CPM_SIM_NAT = 1; if (r) window.__CPM_NO_G1601 = window.__CPM_NO_G4050 = 1; /* [giro 4050] il percorso di prima: chi restava nel suo club aveva il ruolo «primavera» */
     if (!sessionStorage.getItem('g1601')) { localStorage.setItem('cpm-v3', JSON.stringify(s)); sessionStorage.setItem('g1601', '1'); } }, { s: SAVE, r: rosso });
   await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 90000 });
   await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 90000 }); await sleep(1000);
