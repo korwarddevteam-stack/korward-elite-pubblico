@@ -955,6 +955,19 @@ function Riserva2D205({fase,soState=null,soFx=null,ceremony=null,kitCasa="#8e1f3
 }
 /* [giro 752] la tinta del bordo di pressione della casa: colore del club a alfa 0,16 (stessa formula del velo DOM, 6.74.0) */
 function _phCol752(c){try{const h=String(c||"#2563eb").replace("#","");const x=h.length===3?h.split("").map(q=>q+q).join(""):h;const n=parseInt(x,16);return `rgba(${(n>>16)&255},${(n>>8)&255},${n&255},0.16)`;}catch(e){return "rgba(37,99,235,0.16)";}}
+/* [giro 4054 · PO-4281, Antonio 31/12 «il cellulare lento, le azioni scattano un po'»] IL CAMPO DALL'ALTO NON SI RIDISEGNA DA CAPO NEL MOMENTO
+   IN CUI PARTE LA SCENA 3D. Misurato a CPU x4: a ogni inizio di highlight la tela passava da 623 a 624 punti e prato, spalti, tifosi e cartelloni
+   si rifacevano tutti (117-167 ms, dentro un fermo di mezzo secondo); lo stesso a ogni ritorno dal 3D, perche' la tela nasce da capo.
+   Ora una differenza di uno o due punti tiene lo sfondo che c'e' (stessi pixel, non stirati: l'ultima riga si ripete) e lo sfondo passa da un
+   montaggio all'altro della stessa partita. Si butta quando l'app va in secondo piano e dopo due minuti senza campo.
+   Rosso window.__CPM_NO_G4054, guardiano lento-4054. */
+/* [giro 4056 · PO-4283] MENTRE LA SCENA 3D SI PREPARA SOTTO, IL CAMPO DALL'ALTO LASCIA IL PASSO. In quei secondi il gioco e' fermo (il tempo e' congelato) ma il
+   campo si ridisegnava a ogni fotogramma insieme al 3D: a CPU x4 si scendeva a 4 fotogrammi al secondo. Solo se i fotogrammi durano piu' di 60 ms si
+   ridisegna al massimo ogni quarto di secondo; un telefono che regge non cambia. Rosso window.__CPM_NO_G4056, guardiano lento-4054. */
+let _sotto4056=false;const _no4056=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G4056;
+let _sf4054=null,_sfT4054=0;const _no4054=()=>typeof window!=='undefined'&&!!window.__CPM_NO_G4054;
+if(typeof document!=='undefined')try{document.addEventListener('visibilitychange',()=>{_sf4054=null;});}catch(_e){}
+const _CH4054=['n143','osp297','pad852','rov143','s141','sp297','ms297'];
 let _ult3972=null;/* [giro 3972b] {w,h,t,b}: misura e margini dell'ultimo campo 2D visto */
 function Campo2D({folla=null,motore,kitCasa,kitOspiti,eroeLato,nomeEroe,numeroEroe,siglaCasa,siglaOspiti,rosaCasa,rosaOsp,altezza,clubPrato=null,meteo=null,bigGame=false,tifoCasa=null,tifoCasa2=null,tifoOsp=null,tifoOsp2=null,golCasa=0,golOsp=0,tempo=1,pressione=null,padre852=null}){
   const cRef=React.useRef(null);
@@ -999,9 +1012,12 @@ function Campo2D({folla=null,motore,kitCasa,kitOspiti,eroeLato,nomeEroe,numeroEr
       const _T939=(typeof window!=='undefined')?window.__CPM_R939:null;
       if(_T939)_T939.tick=(_T939.tick|0)+1;
       {const _M1944=memRef.current;if(typeof window!=='undefined'&&window.__CPM_PAUSA1944){if((_M1944._p1944|0)>=2){_M1944.t=(typeof performance!=='undefined'&&performance.now)?performance.now():Date.now();try{const W=(window.__CPM_W1944=window.__CPM_W1944||{s3:0,s2:0});W.s2++;}catch(_e){}return;}_M1944._p1944=(_M1944._p1944|0)+1;}else _M1944._p1944=0;}/* [giro 1944] in pausa il campo 2D si ferma dopo due disegni; il dt non accumula la pausa */
-      if(!(typeof window!=='undefined'&&window.__CPM_NO_G939)){const _M939=memRef.current,_o939=(typeof performance!=='undefined'&&performance.now)?performance.now():Date.now();if(_M939.t&&_o939-_M939.t<_MIN939)return;}
+      if(!(typeof window!=='undefined'&&window.__CPM_NO_G939)){const _M939=memRef.current,_o939=(typeof performance!=='undefined'&&performance.now)?performance.now():Date.now();if(_M939.t&&_o939-_M939.t<_MIN939)return;
+        const _g56=_M939.r4056?_o939-_M939.r4056:0;_M939.r4056=_o939;_M939.m4056=(_M939.m4056||0)*0.7+Math.min(300,_g56)*0.3;if(_sotto4056&&_M939.m4056>60&&_M939.t&&_o939-_M939.t<250&&!_no4056()){if(typeof window!=='undefined'&&window.__CPM_W4054)window.__CPM_W4054.saltati=(window.__CPM_W4054.saltati|0)+1;return;}}
       if(_T939){_T939.n=(_T939.n|0)+1;const _c939=performance.now();try{disegna939();}finally{_T939.ms=+((_T939.ms||0)+performance.now()-_c939).toFixed(2);}}else disegna939();
     };
+    const _dip4054=[motore,kitCasa,kitOspiti,siglaCasa,siglaOspiti,clubPrato&&clubPrato.id,meteo,bigGame,tifoCasa,tifoCasa2,tifoOsp,tifoOsp2,folla];
+    const _buono4054=()=>_sf4054&&!_no4054()&&_sf4054.dip.every((x,i)=>x===_dip4054[i])&&_sf4054.pad===padreRef.current;
     let _R2198=null;const _ro2198=(cv)=>{try{if(typeof ResizeObserver==='undefined')return null;if(!_R2198){_R2198={el:null,wh:null,ro:new ResizeObserver(()=>{const c=_R2198.el;if(!c||!vivo)return;const w=c.clientWidth,h=c.clientHeight;const pr=_R2198.wh;_R2198.wh=[w,h];
         if(pr&&(pr[0]!==w||pr[1]!==h))try{disegna939();}catch(_e){}})};}if(_R2198.el!==cv){_R2198.ro.disconnect();_R2198.el=cv;_R2198.wh=null;_R2198.ro.observe(cv);}return _R2198;}catch(_e){return null;}};
     const disegna939=()=>{
@@ -1018,6 +1034,8 @@ function Campo2D({folla=null,motore,kitCasa,kitOspiti,eroeLato,nomeEroe,numeroEr
       if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);}
       const g=cv.getContext('2d');if(!g)return;
       const M=memRef.current;
+      const _Hv4054=H;/* l'altezza vera della tela: H diventa quella dello sfondo gia' disegnato quando differiscono di uno o due punti */
+      if(!_no4054()){if(M.sfondo){if(M.W===W&&M.dpr===dpr&&Math.abs(M.H-H)<=2)H=M.H;}else if(_buono4054()&&_sf4054.W===W&&_sf4054.dpr===dpr&&Math.abs(_sf4054.H-H)<=2)H=_sf4054.H;}
       const ora=(typeof performance!=='undefined'&&performance.now)?performance.now():Date.now();
       const dt=M.t?Math.min(0.1,(ora-M.t)/1000):0.016;M.t=ora;
       /* verticale sul telefono (porte in alto e in basso), coricato se lo spazio e' largo */
@@ -1026,7 +1044,7 @@ function Campo2D({folla=null,motore,kitCasa,kitOspiti,eroeLato,nomeEroe,numeroEr
       /* [7.999.12 collaudo PO «il campo va sopra le statistiche brevi in alto»] il campo si disegnava sotto la striscia delle statistiche
          (e la porta in basso sotto le linguette Statistiche/Pagelle): la sua area e' lo spazio LIBERO fra le due, misurato sul DOM.
          Rosso __CPM_NO_CAMPO12. */
-      let _t12=0,_b12=0;if(!(typeof window!=='undefined'&&window.__CPM_NO_CAMPO12)){try{if(!M.m12||ora-M.m12>500){M.m12=ora;const rc=cv.getBoundingClientRect(),sc=rc.height>0?H/rc.height:1;
+      let _t12=0,_b12=0;if(!(typeof window!=='undefined'&&window.__CPM_NO_CAMPO12)){try{if(!M.m12||ora-M.m12>500){M.m12=ora;const rc=cv.getBoundingClientRect(),sc=rc.height>0?_Hv4054/rc.height:1;
         let st=document.querySelector('[data-cpm="striscia918"]'),li=document.querySelector('[data-cpm="linguette918"]');
         if(!(window.__CPM_NO_LARGO292)){const _pa=cv.parentElement;if(st&&_pa&&!_pa.contains(st))st=null;if(li&&_pa&&!_pa.contains(li))li=null;}/* [giro 90 PO-292] il pannello nella colonna a destra non riserva spazio nel campo */
         /* [giro 3190] all'intervallo il pannello esce di scena per 3 minuti e il campo saliva di 132 px per poi riscendere: a parita' di tela tiene il margine che aveva */
@@ -1042,11 +1060,12 @@ function Campo2D({folla=null,motore,kitCasa,kitOspiti,eroeLato,nomeEroe,numeroEr
       if(M.t12o!=null&&Math.abs(M.t12o-_t12)<3&&Math.abs(M.b12o-_b12)<3){_t12=M.t12o;_b12=M.b12o;}/* variazioni sotto i 3 px non ridisegnano il campo */
       if(M.sfondo&&(M.t12o!==_t12||M.b12o!==_b12))M.sfondo=null;M.t12o=_t12;M.b12o=_b12;if(M.wh3190)_ult3972={w:W,h:H,t:M.t12||0,b:M.b12||0};
       {const _rv=!_no141()&&!_no143()&&tempoRef.current===2;if(M.sfondo&&M.rov143!==_rv)M.sfondo=null;M.rov143=_rv;}/* [giro 143] al cambio di tempo lo sfondo si ridisegna una volta */
+      if(!M.sfondo&&!M.rifai&&_buono4054()){const C=_sf4054;if(C.W===W&&C.H===H&&C.dpr===dpr&&C.c.rov143===M.rov143&&Math.abs(C.t-_t12)<3&&Math.abs(C.b-_b12)<3){M.sfondo=C.tela;M.sfondoCtx=C.ctx;M.W=W;M.H=H;M.dpr=dpr;_t12=M.t12o=C.t;_b12=M.b12o=C.b;for(const k of _CH4054)M[k]=C.c[k];M.preso4054=(M.preso4054|0)+1;}}
       const padx=vert?W*0.035:W*0.02,pady=vert?H*0.02:H*0.035;
       const s=Math.min((W-padx*2)/(vert?LAR:LUN),(H-_t12-_b12-pady*2)/(vert?LUN:LAR));
       const pw=(vert?LAR:LUN)*s,ph=(vert?LUN:LAR)*s;
       const ox=(W-pw)/2,oy=_t12+(H-_t12-_b12-ph)/2;
-      /* [giro 2198 · PO-2425] il testimone __CPM_CAMPO19 (due getBoundingClientRect e una ricerca nel DOM) girava a OGNI disegno del campo anche nel gioco vero: 30 volte al secondo, e con il DOM della partita che cambia ogni misura obbliga il browser a ricalcolare la pagina. Ora solo sul banco (o con __CPM_REC); rosso __CPM_NO_G2198 = sempre, come prima. Guardiano campo2d-2198. */try{if(typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC||window.__CPM_NO_G2198)){const _cr=cv.getBoundingClientRect(),_k=_cr.height>0?_cr.height/H:1,_st=document.querySelector('[data-cpm="striscia918"]');window.__CPM_CAMPO19={t12:Math.round(_t12),b12:Math.round(_b12),H:Math.round(H),porta:Math.round(_cr.top+(oy-(vert?LUN*s*0.02:0))*_k),stat:_st?Math.round(_st.getBoundingClientRect().bottom):null};}}catch(_e19){}
+      /* [giro 2198 · PO-2425] il testimone __CPM_CAMPO19 (due getBoundingClientRect e una ricerca nel DOM) girava a OGNI disegno del campo anche nel gioco vero: 30 volte al secondo, e con il DOM della partita che cambia ogni misura obbliga il browser a ricalcolare la pagina. Ora solo sul banco (o con __CPM_REC); rosso __CPM_NO_G2198 = sempre, come prima. Guardiano campo2d-2198. */try{if(typeof window!=='undefined'&&(_CPM_TEST||window.__CPM_REC||window.__CPM_NO_G2198)){const _cr=cv.getBoundingClientRect(),_k=_cr.height>0?_cr.height/_Hv4054:1,_st=document.querySelector('[data-cpm="striscia918"]');window.__CPM_CAMPO19={t12:Math.round(_t12),b12:Math.round(_b12),H:Math.round(H),porta:Math.round(_cr.top+(oy-(vert?LUN*s*0.02:0))*_k),stat:_st?Math.round(_st.getBoundingClientRect().bottom):null};}}catch(_e19){}
       /* metri del campo → pixel dello schermo. In verticale la casa attacca verso l'ALTO. */
       const PX=(mx,my)=>vert?(ox+my*s):(ox+mx*s);
       const PY=(mx,my)=>vert?(oy+(LUN-mx)*s):(oy+my*s);
@@ -1196,11 +1215,14 @@ function Campo2D({folla=null,motore,kitCasa,kitOspiti,eroeLato,nomeEroe,numeroEr
         /* gli archi delle bandierine */
         ARC(0,0,1,0,Math.PI/2);ARC(0,LAR,1,-Math.PI/2,0);
         ARC(LUN,0,1,Math.PI/2,Math.PI);ARC(LUN,LAR,1,Math.PI,Math.PI*1.5);
-        M.sfondo=off;M.sfondoCtx=o;M.W=W;M.H=H;M.dpr=dpr;try{M.ms297=+(((typeof performance!=='undefined'&&performance.now)?performance.now():0)-_t297).toFixed(1);}catch(_e){}/* [giro 92] quanto costa disegnare lo sfondo (una volta) */try{if(typeof window!=='undefined'&&window.__CPM_G141&&window.__CPM_G141.pan)window.__CPM_G141.msSfondo=M.ms297;}catch(_eW){}
+        M.sfondo=off;M.sfondoCtx=o;M.W=W;M.H=H;M.dpr=dpr;M.fatti4054=(M.fatti4054|0)+1;try{M.ms297=+(((typeof performance!=='undefined'&&performance.now)?performance.now():0)-_t297).toFixed(1);}catch(_e){}/* [giro 92] quanto costa disegnare lo sfondo (una volta) */try{if(typeof window!=='undefined'&&window.__CPM_G141&&window.__CPM_G141.pan)window.__CPM_G141.msSfondo=M.ms297;}catch(_eW){}
+        if(!_no4054()){const c={};for(const k of _CH4054)c[k]=M[k];_sf4054={tela:off,ctx:o,W,H,dpr,t:_t12,b:_b12,dip:_dip4054,pad:padreRef.current,c};}
+        try{if(typeof window!=='undefined'&&window.__CPM_W4054)window.__CPM_W4054.rifatti=(window.__CPM_W4054.rifatti|0)+1;}catch(_eW){}
       }
       g.setTransform(1,0,0,1,0,0);
       g.clearRect(0,0,cv.width,cv.height);
       g.drawImage(M.sfondo,0,0);
+      if(cv.height>M.sfondo.height)g.drawImage(M.sfondo,0,M.sfondo.height-1,M.sfondo.width,1,0,M.sfondo.height,cv.width,cv.height-M.sfondo.height);/* [giro 4054] il punto in piu' in fondo e' l'ultima riga ripetuta */
       /* [giro 752 PO-923/926] IL BORDO DI PRESSIONE DENTRO LA TELA. Era un velo DOM sopra il campo con un box-shadow inset animato
          all'infinito (pressureBorderHome/Red, momentum >= 88 o <= 12): la tela si ridisegna comunque a ogni fotogramma, ma il velo
          animato sopra di lei costava al compositore. Misurato sul banco a 1 CPU (misura-752, seme 1941, braccio PC, fino al 60'):
@@ -1518,7 +1540,8 @@ function Campo2D({folla=null,motore,kitCasa,kitOspiti,eroeLato,nomeEroe,numeroEr
     {const M=memRef.current,cv=cRef.current;if(subito3972.current&&!M.sfondo&&cv&&_ult3972&&_ult3972.w===cv.clientWidth&&Math.abs(_ult3972.h-cv.clientHeight)<=3/* al montaggio la tela e' un punto piu' bassa */){try{M.t12=_ult3972.t;M.b12=_ult3972.b;M.wh3190=cv.clientWidth+'x'+cv.clientHeight;M.m12=performance.now();disegna();M.m12=0;}catch(_e){}}}if(!rafRef.current)rafRef.current=requestAnimationFrame(disegna);
     const _vis12=()=>{try{if(document.visibilityState==='visible'){memRef.current.rifai=true;if(!window.__CPM_NO_G3090)memRef.current._p1944=0;/* [giro 3090 · PO-3317] in pausa il campo non si ridisegna (giro 1944): se il telefono svuotava la tela con la partita in pausa, al ritorno il prato restava sparito finche' non si toglieva la pausa. Al ritorno si concedono di nuovo i due disegni. Rosso __CPM_NO_G3090, guardiano sfondo-ritorno */}}catch(_e){}};/* [7.999.12] al ritorno dal background lo sfondo si ridisegna */
     try{document.addEventListener('visibilitychange',_vis12);if(typeof window!=='undefined'&&_CPM_TEST){window.__CPM_RIFAI12=()=>{memRef.current.rifai=true;};/* solo collaudo: il danno che fa il telefono (tela di servizio svuotata) e la tela visibile da campionare */window.__CPM_DANNO12=()=>{const M=memRef.current;if(M.sfondo){const v=document.createElement('canvas');v.width=M.sfondo.width;v.height=M.sfondo.height;M.sfondo=v;M.sfondoCtx=v.getContext('2d');M._p1944=0;return true;}return false;};window.__CPM_CAMPO2D_CV=()=>cRef.current;}}catch(_e){}
-    return()=>{vivo=false;try{cancelAnimationFrame(rafRef.current);rafRef.current=0;}catch(_e){}try{if(_R2198)_R2198.ro.disconnect();}catch(_e){}try{document.removeEventListener('visibilitychange',_vis12);}catch(_e){}};
+    clearTimeout(_sfT4054);
+    return()=>{vivo=false;clearTimeout(_sfT4054);_sfT4054=setTimeout(()=>{_sf4054=null;},120000);try{cancelAnimationFrame(rafRef.current);rafRef.current=0;}catch(_e){}try{if(_R2198)_R2198.ro.disconnect();}catch(_e){}try{document.removeEventListener('visibilitychange',_vis12);}catch(_e){}};
   },[motore,kitCasa,kitOspiti,eroeLato,nomeEroe,numeroEroe,siglaCasa,siglaOspiti,clubPrato,meteo,bigGame,tifoCasa,tifoCasa2,tifoOsp,tifoOsp2,folla]);
   return <_CANVAS3981 ref={cRef} data-cpm="campo2d" style={{width:"100%",height:altezza||"100%",display:"block",background:"#071019"}} />;
 }
@@ -4443,7 +4466,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
     if(phase==="hl_intro"&&T.f==="playing"&&T.campo&&!modo2D196&&_g2986()){T.on=true;T.q=null;T.v3219=null;T.p1=0;T.rip=0;T.ap=_n;T.vis0=(_CUT471.at>=T.t0-200&&_CUT471.at<=T.t0+1500)?Math.max(T.t0,_CUT471.at+(_CUT471.dur||0)*.75):T.t0;}/* il campo si vede da quando lo stacco d'uscita si e' aperto */
     if(phase!=="hl_intro")T.on=false;if(phase==="playing")intro2986.current=2500;else if(T.on&&_solo166&&_g2986b())intro2986.current=INTROB2986;
     T.f=phase;T.campo=_campo;}
-  const tiene2986=passa2986.current.on;
+  const tiene2986=passa2986.current.on;_sotto4056=tiene2986;
   useEffect(()=>{if(!tiene2986)return;const T=passa2986.current,_cb0=cineBusyRef.current,_mf={};
     const iv=setInterval(()=>{const n=performance.now(),cb=cineBusyRef.current;
       const _fm=!!cb&&cb!==_cb0&&cb.ph1567==="hl_intro"&&_fermo2986(_mf,cb,n);
