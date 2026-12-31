@@ -237,3 +237,13 @@ Catena grafica sul ramo: test:logic, save-compat 15/15, design-system, griglia-m
   BLOCCO-RILASCI (non toccato qui).
 - Parte (1), peso: 3,80 MB sul filo prima del menu contro la soglia 3,50 (app1 3,04/0,95 · app2 7,98/2,42). Non è un errore della
   prova: il codice è cresciuto. Passato a «Velocizzare avvio, schermate e partite lunghe».
+
+### Partita 2D a 360 e 384 (robot giocatore, due partite intere con prepartita, discorso del mister, sostituzione, fischio finale)
+Nessun testo tagliato, nessuno scorrimento orizzontale, nessuna sovrapposizione di testi rilevata dalla sonda. Visti e NON corretti:
+- «Salienti» salta di ~98 px dalla barra in basso sul campo quando, dopo la sostituzione, compare «Salta al fischio finale»
+  (e spariscono 1x/1,5x/2x). Zona di «Correggere gli ultimi difetti del backlog» (passo di Salta al fischio finale): passato a loro.
+- Tiri del riquadro un minuto indietro alla telecronaca: al 5' «Tiro centrale — parata facile» con tiri 0-0, al 6' 0-1. Effetto del
+  tick del tabellino; non toccato (motore: catena completa).
+- «Continua» in hl_result scende di 14 px una volta all'apertura del risultato (minore).
+- Possesso 80-20 al 6' sopra le 40 passate: è il conto dei passaggi, non il difetto corretto il 30/12.
+412 px non girato in questo giro. Foto: giri/bug-carriera-3012/partita2d-384-finale.png, partita2d-360-inizio.png.
