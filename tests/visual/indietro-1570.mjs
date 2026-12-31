@@ -6,8 +6,8 @@
      B Home senza finestre: Indietro non esce subito, mostra «Premi di nuovo Indietro per uscire»; il secondo Indietro esce.
      C1 conferma di «Vai al prossimo momento» (nel riquadro della Home): Indietro la annulla, come il suo «Annulla».
      C2 finestra con una scelta (due tasti, nessun «Chiudi»: messa nella pagina dalla sonda): Indietro NON la chiude, non preme
-        nessun tasto e chiede la risposta.
-     D in partita: Indietro mette in pausa; un secondo Indietro lascia la pausa e dice come riprendere; la pagina resta.
+        nessun tasto e apre la domanda «Vuoi uscire?» (giro 4069: prima solo un avviso).
+     D in partita: Indietro mette in pausa; un secondo Indietro lascia la pausa e apre la domanda «Vuoi uscire?» (giro 4069); la pagina resta.
    Verde: A-D veri. Rosso (CPM_ROSSO=1 → window.__CPM_NO_G1570, regole del giro 120): A deve cadere (la finestra resta e l'Indietro
    dopo esce) e D deve cadere (in partita nessuna pausa). Regole PROCESSO.md: si attendono eventi (voce del registro Indietro),
    «non giudicato» = rosso, braccio e motivo stampati per ultimi. Uso: CPM_CHROME=/opt/pw-browsers/chromium node indietro-1570.mjs */
@@ -56,8 +56,8 @@ const R = {};
       d.innerHTML = '<p>Offerta del club</p><button>Accetta</button><button>Rifiuta</button>'; window.__scelta1570 = 0; d.querySelectorAll('button').forEach(x => x.onclick = () => { window.__scelta1570++; });
       document.body.appendChild(d); });
     const c2 = await indietro(page); if (process.env.CPM_FOTO) await page.screenshot({ path: process.env.CPM_FOTO + '/indietro-scelta-tenuta.png' }).catch(() => null);
-    R.C2 = { aperta: await page.evaluate(() => !!document.getElementById('scelta1570')).catch(() => false), cliccati: await page.evaluate(() => window.__scelta1570).catch(() => null), avviso: !!(c2 && /Scegli una risposta/.test(c2.txt)), log: c2 && c2.log };
-    R.C2.ok = R.C2.aperta && R.C2.cliccati === 0 && R.C2.avviso && !!(c2 && c2.log[c2.log.length - 1] === 'stay');
+    R.C2 = { aperta: await page.evaluate(() => !!document.getElementById('scelta1570')).catch(() => false), cliccati: await page.evaluate(() => window.__scelta1570).catch(() => null), avviso: !!(c2 && /serve una risposta/.test(c2.txt)), log: c2 && c2.log };
+    R.C2.ok = R.C2.aperta && R.C2.cliccati === 0 && R.C2.avviso && !!(c2 && c2.log[c2.log.length - 1] === 'handled'); await indietro(page);/* [giro 4069] la domanda si chiude col secondo Indietro */
     await page.evaluate(() => document.getElementById('scelta1570')?.remove()); await sleep(3800);/* l'avviso precedente se ne va */
     /* B: Home senza finestre */
     const b0 = await stato(page);
@@ -76,7 +76,7 @@ const R = {};
   /* sul banco della partita la guardia di cronologia non c'e' (serve ?app=twa, che spegne le sonde): si chiama la stessa funzione che il popstate chiama */
   const preme = async () => { const e = await page.evaluate(() => { const h = window.__CPM_BACK_APP; const r = typeof h === 'function' ? (h() || 'exit') : 'nessuna'; (window.__CPM_G120_LOG = window.__CPM_G120_LOG || []).push(r); return r; }).catch(() => null); await sleep(700); return e === null ? null : stato(page); };
   const d0 = await pz(); const d1s = await preme(); const d1 = await pz(); const d2s = await preme(); const d2 = await pz();
-  R.D = { prima: d0, dopo1: d1, dopo2: d2, avviso: !!(d2s && /Partita in pausa/.test(d2s.txt)), log: d2s && d2s.log, vivo: d2s !== null };
+  R.D = { prima: d0, dopo1: d1, dopo2: d2, avviso: !!(d2s && /Vuoi uscire/.test(d2s.txt)), log: d2s && d2s.log, vivo: d2s !== null };
   R.D.giudicato = d0 === 'false';
   R.D.ok = R.D.giudicato && d1 === 'true' && d2 === 'true' && R.D.avviso && R.D.vivo;
   await ctx.close(); }

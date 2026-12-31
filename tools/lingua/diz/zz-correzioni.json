@@ -735,5 +735,21 @@
 "Stamattina un armadietto è vuoto, con l'adesivo del nome strappato a metà. Era un ragazzo che si allenava sempre al massimo. Gli hanno detto che non basta. {0} fissa quello sportello: «Poteva toccare a noi.»": "This morning one locker is empty, its name sticker torn in half. He was a lad who always gave everything in training. They told him it wasn't enough. {0} stares at that locker door: “It could have been us.”",
 "L'armadietto vuoto": "The empty locker",
 "📞 Lo chiamo stasera, e anche domani": "📞 I'll call him tonight, and tomorrow too",
-"🔥 Resto in campo un'ora in più": "🔥 I stay on the pitch an extra hour"
+"🔥 Resto in campo un'ora in più": "🔥 I stay on the pitch an extra hour",
+"Vuoi uscire?": "Leave now?",
+"Le offerte dei club restano valide: le ritrovi dalla schermata iniziale.": "The clubs' offers stay open: you'll find them on the home screen.",
+"Vuoi uscire dal provino?": "Leave this trial?",
+"Questo provino si rigioca dall'inizio. Quelli già finiti restano: li ritrovi dalla schermata iniziale.": "You'll replay this trial from the start. The ones you've finished are kept: you'll find them on the home screen.",
+"Vuoi uscire dai provini?": "Leave the trials?",
+"Li ritrovi dalla schermata iniziale, da dove sei arrivato.": "You can pick them up from the home screen, right where you left off.",
+"Vuoi uscire dalla partita?": "Leave the match?",
+"La partita si ferma al {0}' e la riprendi con «Continua».": "The match stops at {0}' and you resume it with \"Continue\".",
+"Vuoi uscire dai rigori?": "Leave the shootout?",
+"La gara non si rigioca: il risultato è già salvato, rigori compresi. Se esci non vedi gli altri tiri e scopri subito com'è finita.": "The match won't be replayed: the result is already saved, shootout included. If you leave, you'll skip the remaining kicks and see how it ended.",
+"La partita si rigioca dall'inizio, quando vuoi.": "You'll replay the match from the start, whenever you like.",
+"Per andare avanti qui serve una risposta. Se esci, la carriera resta salvata fino a questo punto, ma questa domanda potrebbe non tornare.": "You need to answer to go on here. If you leave, your career is saved up to this point, but this question may not come back.",
+"Resta": "Stay",
+"Esci": "Leave",
+"Riprendi i provini": "Resume the trials",
+"Torna alle offerte dei club": "Back to the club offers"
 }

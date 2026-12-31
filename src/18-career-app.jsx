@@ -2111,6 +2111,7 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
   const _indietro2797=()=>{const S=_strada2797.current,k=S.p.pop();if(!k)return false;const [t,sc,v,su]=JSON.parse(k);S.q=k;
     if(t==="agente"&&su)setSub2466a(su);if(t==="ufficio"&&su)setSub2466u(su);if(t==="profile")setVista2810(v);if(t==="club")setVista2795(v);if(["agente","ufficio","coppe"].includes(t))setVista2796(v);
     if(t!==tab||sc!==screen)goTab(sc);else _scorri113(false);return true;};
+  const _alMenu4069=(tieni)=>{/* [bug carriera 30/12 · giocatore casuale] l'autosalvataggio aspetta 600 ms e l'uscita smonta la carriera, che ne cancella il timer: chi usciva entro mezzo secondo dalla fine di una settimana la ritrovava da rigiocare (misurato: partita, gol e 27.000 € persi a 50 e 200 ms). Si salva subito, poi si esce. Rosso __CPM_NO_GMENU */if(!(typeof window!=='undefined'&&window.__CPM_NO_GMENU)){try{if(saveTimerRef.current)clearTimeout(saveTimerRef.current);storage.save({phase:"career",player},currentSlot).catch(()=>{});}catch(_e){}}onExitToMenu&&onExitToMenu(tieni);};/* [giro 4069] l'uscita al menu in un punto solo: dalle Opzioni e dal tasto Indietro (tieni = la partita a meta' si riprende da dov'era) */
   useEffect(()=>{if(typeof window==="undefined"||!(window.__CPM_APP_TWA||_fil))return;
     window.__CPM_BACK_CAREER=()=>{
       if(screen==="match")return "stay";
@@ -2128,6 +2129,7 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
       if(_fil&&screen==="profile"){const da=vista2810d(vista2810).da;if(da)_vai2810(da);else goTab("tu");return "handled";}/* [giro 2810] indietro di un passo, non fino in cima */
       if(["stagione","standings","calendar","coppe","club","carriera","profile","nazionale","agente","ufficio"].includes(screen)){goTab("dashboard");return "handled";}
       return "stay";};
+    window.__CPM_BACK_CAREER.alMenu=_alMenu4069;/* [giro 4069] */
     return ()=>{try{window.__CPM_BACK_CAREER=null;}catch(_e){}};});// eslint-disable-line
   // Sprint A: early return from injury
   // §9.6: relapse_risk graduato — più settimane mancano e più la gravità è alta, più rischi la ricaduta
@@ -10571,7 +10573,7 @@ const getThisWeekMatchday=()=>{
             <button onClick={_rivIntro} style={_fil?_opz2797:{width:"100%",padding:"7px",borderRadius:RAD.sm,border:`1px solid ${TH.cardBorder}`,background:"transparent",cursor:"pointer",fontFamily:"inherit",fontSize:FS.caption,color:_fil?TINTE.testo:TH.faint,marginBottom:6}}>🎬 Rivedi l'intro</button>{/* [7.32.0 collaudo PO «rivedibile»] */}
             <button onClick={exportSave} style={_fil?_opz2797:{width:"100%",padding:"7px",borderRadius:RAD.sm,border:`1px solid ${TH.cardBorder}`,background:"transparent",cursor:"pointer",fontFamily:"inherit",fontSize:FS.caption,color:_fil?TINTE.testo:TH.faint}}>{_fil?"Salva una copia su file":<>📁 {L.export||"Esporta salvataggio JSON"}</>}</button>
           </Card>}
-          </>} onClose={()=>setShowSettings(false)} onExitToMenu={()=>{/* [bug carriera 30/12 · giocatore casuale] l'autosalvataggio aspetta 600 ms e l'uscita smonta la carriera, che ne cancella il timer: chi usciva entro mezzo secondo dalla fine di una settimana la ritrovava da rigiocare (misurato: partita, gol e 27.000 € persi a 50 e 200 ms). Si salva subito, poi si esce. Rosso __CPM_NO_GMENU */if(!(typeof window!=='undefined'&&window.__CPM_NO_GMENU)){try{if(saveTimerRef.current)clearTimeout(saveTimerRef.current);storage.save({phase:"career",player},currentSlot).catch(()=>{});}catch(_e){}}onExitToMenu&&onExitToMenu();}}/>}
+          </>} onClose={()=>setShowSettings(false)} onExitToMenu={()=>_alMenu4069()}/>}
       {/* Sprint 217 — Milestone celebration modal */}
       {milestoneModal&&!_att354()&&finestra98('traguardo')&&<MilestoneCelebrationModal milestone={milestoneModal} onDismiss={()=>setMilestoneModal(null)}/>}
       {/* [giro 1015 · PO-1204] la card del Giocatore del mese: compare una volta, solo se hai vinto, e non sopra un'altra finestra */}
