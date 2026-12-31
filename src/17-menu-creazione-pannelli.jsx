@@ -1934,7 +1934,7 @@ function scena2461(p,k,info){try{if(!_g2461()||!p)return null;
   const nation=p.nation||"Italia",nd=NAT_DATA[nation]||{flag:"🏳️",col:"#1e3a8a",col2:"#ffffff"};
   const club=(typeof NAT_CLUB_DATA!=="undefined"&&NAT_CLUB_DATA[nation])||{id:"xx-nt",nat:nd.flag};
   let ros=[];try{ros=generateTeamRoster(club,p.season||1,true)||[];}catch(_e){ros=[];}
-  const rep0=_rep947(p.position||"Attaccante"),rep=rep0==="J"?"C":rep0;
+  const rep0=_rep947(p.position||"Attaccante"),rep=(typeof window!=='undefined'&&window.__CPM_NO_GRUOLO3990)?(rep0==="J"?"C":rep0):"A";/* [Antonio 31/12 «non sono mai un centrocampista ma un attaccante!»] l'eroe sta sempre fra gli attaccanti: una sigla non riconosciuta («ATT») cadeva fra i centrocampisti */
   const G={P:[],D:[],C:[],A:[]};
   ros.forEach(q=>{if(!q||!q.name||q.name===p.name)return;const r=_rep947(q.role);G[r==="J"?"C":r].push({n:q.name,c:q.club||""});});
   if(info.fuori){/* [giro 3247] fuori dalla lista: la rosa resta intera, il suo posto e' di un altro */}else{if(G[rep].length)G[rep].pop();/* il posto dell'eroe: la lista resta della sua lunghezza */

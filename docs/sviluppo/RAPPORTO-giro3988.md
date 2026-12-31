@@ -31,3 +31,6 @@ Guardiano `npm run convocazioni-3988` (10 casi a 384x758, due anche a 360x640), 
 - Correzione: `polsoLista3246` aggiorna prima la posizione dei genitori del foglio. Ora mani a 0,12 m dal centro della lista, 0,25 m davanti alle spalle, a Europeo e Mondiale. Coppa delle Nazioni e qualificazioni non hanno il CT in scena.
 - Guardiano `mani-ct-3990` (carriera vera, verde e rosso `__CPM_NO_GCT3990`); `viso-ct-3248` misura anche le mani.
 - Unione con main 7.999.833: la finestra di conferma di «Simula» viene prima, poi la lista.
+
+## 31/12, l'eroe sempre fra gli attaccanti
+Antonio: «non sono mai un centrocampista ma un attaccante!». Nel video la carriera di prova aveva il ruolo «ATT», che la lista leggeva come centrocampista. Le carriere create nel gioco hanno sempre «Attaccante». Ora la lista mette sempre l'eroe fra gli attaccanti (src/17, convocati). Rosso `__CPM_NO_GRUOLO3990`, controllo in `convocazioni-3988`.
