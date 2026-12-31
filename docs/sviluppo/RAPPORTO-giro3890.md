@@ -8,7 +8,7 @@ Antonio, 31/12: «le punizioni non sono molto fluide, sembrano ancora costruite 
 
 | modo | giocate | parte da | velocità a 1 s dal tocco | corpo |
 |---|---|---|---|---|
-| forza | bordata, tiro potente | 7,0 u | 3,8 u/s | busto sul pallone, la gamba continua |
+| forza | bordata, tiro potente | 6,6 u | 3,6 u/s | busto sul pallone, la gamba continua |
 | giro | giro, palla in area | 5,0 u, largo e curvo | 2,7 u/s | inclinato via dal pallone, piede aperto |
 | tocco | rasoterra, morbida, giocata corta | 4,2 u | 1,7 u/s | calcio corto |
 
