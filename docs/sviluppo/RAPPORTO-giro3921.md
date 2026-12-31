@@ -33,3 +33,12 @@ Le maglie e i volti neri dopo la perdita della scheda sono del giro 3981, altro 
 ## Rosso che c'era gia'
 `corpi-apertura-3553`, parte A primavera2 (modello dei corpi in ritardo di 7,5 s, tetto accorciato a 6 s): la scena si apre senza persone a 12 s. Rosso allo stesso modo sulla 828 (2 volte su 2).
 Provato ad aspettare anche i corpi appena arrivati: non lo cura e allunga la presentazione, quindi tolto.
+
+`fuori-quadro-3256`, parte B dello spogliatoio: tolti il 18 % dei disegni contro il minimo richiesto; uguale sulla 828. Nella scena rifatta ci sono piu' persone nel quadro.
+
+## Guardiano sistemato
+`sala-subito-3863` era rosso anche sulla 828: a processore x2 le sale oggi si costruiscono in circa 0,2 s, quindi in due soli pezzi e niente da giudicare. Ora gira a x5, stesse soglie: verde, e il suo rosso resta rosso.
+
+## Insieme al giro 3981-3982 (ramo aqxl9a, 1c1f40346 e seguenti)
+Uniti in locale e provati sulla festa buttando il processo grafico, prima e durante la scena: niente di nero, il mister col suo volto, la scena riprende da dov'era. Conflitto in `_velo1029`: tenere tutte e
+due le condizioni (`&&!_ancora3921(V,s,c,r)` prima del loro `{if(!_vuote3982(V,s,r))V.ok=2;}`).
