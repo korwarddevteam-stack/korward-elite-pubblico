@@ -47,6 +47,9 @@ for (const [w, h] of [[360, 800], [412, 915]]) {
   await page.addInitScript(r => { window.__CPM_GLB = false; if (r) window.__CPM_NO_CHIP269 = 1; }, ROSSO);
   await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 90000 });
   await page.waitForFunction(() => !!document.querySelector('[data-cpm="crediti254-pulsante"]'), null, { timeout: 60000 }).catch(() => {});
+  /* [bug carriera 31/12] la schermata di caricamento (#ld, con la copertina del giro 2996) sfuma per ~0,7 s SOPRA la Home dopo il
+     montaggio: misurare in quel momento contava come «coperto» il marchio e la copertina che stanno svanendo. Si misura quando #ld e' via. */
+  await page.waitForFunction(() => { const l = document.getElementById('ld'); return !l || getComputedStyle(l).display === 'none'; }, null, { timeout: 20000 }).catch(() => {});
   const home = await misura(page, null);
   await page.screenshot({ path: path.join(OUT, `home-${w}-${ROSSO ? 'rosso' : 'verde'}.png`) });
   await page.click('[data-cpm="crediti254-pulsante"]').catch(() => {}); await sleep(400);
