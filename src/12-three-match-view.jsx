@@ -21419,7 +21419,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
             sr.current._m868={k:_k868,t:0,om:_om,sc:0};ceremonyT=0;
             try{if(camera){camera.position.set(1.2,2.7,9.0);}}catch(_e){}
           }
-          const _S=sr.current._m868;_S.t+=aDt;
+          const _S=sr.current._m868;_S.t+=P.fermo3980?0:aDt;/* [giro 3980d] sotto il velo la scena aspetta */
           if(typeof window!=='undefined'&&window.__CPM_CERT_SET!=null&&(_CPM_TEST||_SIT_TEST)){_S.t=+window.__CPM_CERT_SET||0;window.__CPM_CERT_SET=null;}if(typeof window!=='undefined'&&window.__CPM_T868!=null&&(_CPM_TEST||_SIT_TEST))_S.t=+window.__CPM_T868;/* [giro 868] solo banco: tempo di scena inchiodato per misurare e fotografare *//* stesso varco di collaudo della premiazione: la sonda centra ogni tempo */
           const _t=_S.t,_om=_S.om;ceremonyT=_t;
           const _V=_sv868(),T8=TEMPI868,_n39=_S.n39!=null?_S.n39:(_S.n39=_g3940()),Z39=TEMPI3940;/* [scambio vero] le fasi nuove: togli · scambio (le maglie passano di mano) · indossa */
@@ -21497,7 +21497,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
             const _L=_mm.map((x,i)=>{const h=_mix32((_sd^((i+1)*104729))>>>0)>>>0,u=(h%1000)/1000,ph=((i*4)%11)/11,o=i-(_n-1)/2,fe=_tp==="festa",av1=x.eroe&&(_vC==='maglia'||_vC==='solo')/* [giro 2584] l'eroe un passo avanti */,D=av1?(fe?9.6:3.5):fe?9.2+1.9*u+(i%2?0.9:0):3.5+1.0*u+(i%2?0.8:0),v=fe?5.3:1.35,b=fe?1.7:0.5,del=fe?0.12*ph:0.25*ph;
               return {m:x.m,num:x.num,eroe:!!x.eroe,k:i,u,ph,o,D,v,b,del,tf:del+(D-b)/v+2*b/v,as:(h>>>12)&1?1:-1,gt:(((h>>>16)%200)/100-1)*0.32,zL:_zc+o*0.78,xL:_sC*(48.1-0.016*o*o+(av1?1.0:0))/* i cartelloni dietro la porta stanno a 50,2 e sono alti 1,95: ci si ferma davanti */,tipo:x.eroe?(fe?"V":"alte"):(fe?_TF:_TS)[(i+(_sd&3))%5]};});
             sr.current._c2583={k:_kC,s:_sC,tipo:_tp,var:_vC,mg:_vC==='maglia'||!!_C.dona,fischi:_C.tifo==="fischi",t:0,L:_L,zc:_zc,rip:null};ceremonyT=0;sr.current._bk57=null;}
-          const _S=sr.current._c2583,_t0=_S.t;_S.t+=Math.max(aDt,Math.min(_raw708||0,_t0<0.3?0.25:0.9));/* tempo vero (il tetto stretto vale solo all'apertura, dove un fotogramma lungo salterebbe la partenza; sotto i 4 fotogrammi al secondo 0,25 lasciava la festa a 4 s su 9,5): la fase dura 9,5 s di orologio, e sotto i 20 fotogrammi al secondo il tempo di scena (tagliato a 0,05) lasciava la scena a meta' */if(typeof window!=='undefined'&&window.__CPM_CERT_SET!=null&&(_CPM_TEST||_SIT_TEST)){_S.t=+window.__CPM_CERT_SET||0;window.__CPM_CERT_SET=null;}
+          const _S=sr.current._c2583,_t0=_S.t;_S.t+=P.fermo3980?0:Math.max(aDt,Math.min(_raw708||0,_t0<0.3?0.25:0.9));/* tempo vero (il tetto stretto vale solo all'apertura, dove un fotogramma lungo salterebbe la partenza; sotto i 4 fotogrammi al secondo 0,25 lasciava la festa a 4 s su 9,5): la fase dura 9,5 s di orologio, e sotto i 20 fotogrammi al secondo il tempo di scena (tagliato a 0,05) lasciava la scena a meta' */if(typeof window!=='undefined'&&window.__CPM_CERT_SET!=null&&(_CPM_TEST||_SIT_TEST)){_S.t=+window.__CPM_CERT_SET||0;window.__CPM_CERT_SET=null;}
           if(typeof window!=='undefined'&&window.__CPM_T2583!=null&&(_CPM_TEST||_SIT_TEST))_S.t=+window.__CPM_T2583;/* solo banco: tempo inchiodato */
           const _t=_S.t,_fe=_tp==="festa",_K=TEMPI2583[_tp];ceremonyT=_t;sr.current._cerSgn=_sC;const _salta=_nC||Math.abs(_t-_t0)>0.3;_S.sal=_salta;
           try{if(typeof _bShadow534!=='undefined'&&_bShadow534)_bShadow534.visible=false;}catch(_e){}
@@ -21542,7 +21542,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                 hero.position.x=_x32;hero.position.z=_z32;}}
             _cerHx0=hero.position.x;_cerHz0=hero.position.z;
             try{ball.visible=false;ballHalo.visible=false;}catch(_e429){}/* [7.429.0 collaudo PO «palla che va appresso all'eroe» in premiazione] il pallone non partecipa alla cerimonia: la partita e' finita */}
-          ceremonyT+=aDt;
+          ceremonyT+=P.fermo3980?0:aDt;/* [giro 3980d] */
           /* [7.429.0 strumentazione] WARP del clock cerimonia (test-only): in headless il ritmo dei frame
              crolla (~4fps) e aDt e' cappato, quindi il clock dei beat corre a ~1/10 del reale mentre il
              timer React della fase corre in millisecondi VERI: la sonda vedeva morire la cerimonia dentro
