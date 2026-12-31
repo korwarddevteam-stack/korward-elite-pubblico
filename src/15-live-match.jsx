@@ -101,8 +101,8 @@ const f3192=px=>_no3192()?px:"calc("+px+"px * var(--k3192,1))";
 function stringi3192(el,riparti){if(!el||_no3192())return;try{const w=el.clientWidth;if(!w)return;const ch=w+'|'+scalaTesto1545();
     if(riparti||el.__ch3192!==ch){el.__ch3192=ch;el.__k3192=1;el.style.removeProperty('--k3192');el.style.height='';
       /* la riga in fondo si misura sulla zona dal nome piu' lungo e sull'energia al 100%: cosi' il carattere non cambia quando l'eroe si sposta */
-      if(el.dataset.riga3192==='fondo'&&el.lastElementChild){const c=el.cloneNode(true);c.style.cssText+=';position:absolute;visibility:hidden;left:0;width:'+w+'px';c.removeAttribute('data-riga3192');for(const x of c.querySelectorAll('[data-cpm],[data-g2655]')){if(x.dataset.g2655==='energia')x.textContent='⚡ 100%';x.removeAttribute('data-cpm');x.removeAttribute('data-g2655');}
-        c.lastElementChild.textContent='📍 '+Object.values(ZONES).map(z=>(z&&z.label)||'').sort((a,b)=>b.length-a.length)[0];el.parentElement.appendChild(c);let k=1;while(c.scrollWidth>c.clientWidth&&k>0.45){k-=0.04;c.style.setProperty('--k3192',String(k));}c.remove();
+      if(el.dataset.riga3192==='fondo'&&el.lastElementChild){const c=el.cloneNode(true);c.style.cssText+=';position:absolute;visibility:hidden;left:0;width:'+w+'px';c.removeAttribute('data-riga3192');for(const x of c.querySelectorAll('[data-cpm],[data-g2655]')){if(x.dataset.g2655==='energia'){const w=document.createTreeWalker(x,NodeFilter.SHOW_TEXT);let t,ok=false;while((t=w.nextNode()))if(/\d+\s*%/.test(t.nodeValue)){t.nodeValue=t.nodeValue.replace(/\d+(\s*%)/,'100$1');ok=true;}if(!ok)x.textContent='100%';}/* [bug 31/12] l'energia al 100% con la sua icona vera (prima un fulmine scritto a mano, che non e' l'icona disegnata) */x.removeAttribute('data-cpm');x.removeAttribute('data-g2655');}
+        {const L=Object.values(ZONES).map(z=>(z&&z.label)||'').sort((a,b)=>b.length-a.length)[0],w=document.createTreeWalker(c.lastElementChild,NodeFilter.SHOW_TEXT),tt=[];let t;while((t=w.nextNode()))if(t.nodeValue.trim())tt.push(t);if(tt.length){tt[tt.length-1].nodeValue=L;}else c.lastElementChild.textContent=L;}/* [bug 31/12] la zona piu' lunga con la sua icona vera (prima un segnaposto scritto a mano) */el.parentElement.appendChild(c);let k=1;while(c.scrollWidth>c.clientWidth&&k>0.45){k-=0.04;c.style.setProperty('--k3192',String(k));}c.remove();
         if(k<1){el.style.height=getComputedStyle(el).height;el.style.setProperty('--k3192',String(k));el.__k3192=k;}}}
     let k=el.__k3192;if(el.scrollWidth<=el.clientWidth)return;if(k===1)el.style.height=getComputedStyle(el).height;
     while(el.scrollWidth>el.clientWidth&&k>0.45){k-=0.04;el.style.setProperty('--k3192',String(k));}el.__k3192=k;}catch(_e){}}
@@ -974,7 +974,10 @@ function Campo2D({folla=null,motore,kitCasa,kitOspiti,eroeLato,nomeEroe,numeroEr
   (subito3972.current?React.useLayoutEffect:React.useEffect)(()=>{
     let vivo=true;
     const KIT=_kit917(kitCasa,kitOspiti);
-    const GKC=_gk917(KIT.casa,KIT.osp,[]),GKO=_gk917(KIT.casa,KIT.osp,[GKC]);
+    const _gk3012=!(typeof window!=='undefined'&&window.__CPM_NO_GGK3012)&&typeof portieri3012==='function'?portieri3012(kitCasa,(typeof resolveKitConflict==='function')?resolveKitConflict(kitCasa||'#2563eb',kitOspiti||'#dc2626'):kitOspiti):null;/* [bug 30/12] i portieri del 2D come quelli del 3D (stesse maglie d'ingresso del 3D) */
+    const GKC=_gk3012?_rgb917(_gk3012.casa):_gk917(KIT.casa,KIT.osp,[]),GKO=_gk3012?_rgb917(_gk3012.osp):_gk917(KIT.casa,KIT.osp,[GKC]);
+    const _tGK3012=(c)=>(!_gk3012||_lum917(c)>0.55)?"#0f172a":"#ffffff";/* il numero del portiere leggibile anche sul nero */
+    try{if(_CPM_TEST&&typeof window!=='undefined'){const hx=r=>'#'+r.map(v=>('0'+Math.round(v).toString(16)).slice(-2)).join('');window.__CPM_GK2D3012={casa:hx(GKC),osp:hx(GKO),pallini:[hx(KIT.casa),hx(KIT.osp)]};}}catch(_e){}
     const LC=_lum917(KIT.casa),LO=_lum917(KIT.osp);
     const bordoC=LC>0.55?"rgba(15,23,42,0.70)":"rgba(255,255,255,0.72)";
     const bordoO=LO>0.55?"rgba(15,23,42,0.70)":"rgba(255,255,255,0.72)";
@@ -1385,7 +1388,7 @@ function Campo2D({folla=null,motore,kitCasa,kitOspiti,eroeLato,nomeEroe,numeroEr
         const casa=!d.t;
         let num=d.gk?1:(casa?++nC:++nO);
         if(i<21&&!(typeof window!=='undefined'&&window.__CPM_NO_G639)){try{const _u=_uomo918(i,rosaCasa,rosaOsp,null,null);if(_u&&_u.num)num=_u.num;}catch(_e){}}/* [giro 639 PO-823] il numero della rosa, lo stesso delle pagelle */
-        uomo(q,d.gk?(casa?GKC:GKO):(casa?KIT.casa:KIT.osp),casa?bordoC:bordoO,d.gk?"#0f172a":(casa?testoC:testoO),num,false,null);
+        uomo(q,d.gk?(casa?GKC:GKO):(casa?KIT.casa:KIT.osp),casa?bordoC:bordoO,d.gk?_tGK3012(casa?GKC:GKO):(casa?testoC:testoO),num,false,null);
         if(i===padrone){g.beginPath();g.arc(CX(q),CY(q),r+3.4,0,Math.PI*2);
           if(typeof window!=="undefined"&&window.__CPM_NO_ANELLO12){g.strokeStyle="rgba(253,224,71,"+(0.45+0.45*puls).toFixed(3)+")";g.lineWidth=2;g.stroke();}else{g.save();g.setLineDash([3,2.5]);g.strokeStyle="rgba(255,255,255,"+(0.55+0.4*puls).toFixed(3)+")";g.lineWidth=2;g.stroke();g.restore();}/* [7.999.12 collaudo PO «i portatori di palla in giallo sembrano ammoniti»] anello BIANCO TRATTEGGIATO: il giallo e' il colore del cartellino */
           /* [7.926 collaudo PO: si deve vedere il cognome di chi ha il possesso di palla, oltre all eroe]
@@ -1499,7 +1502,12 @@ function Campo2D({folla=null,motore,kitCasa,kitOspiti,eroeLato,nomeEroe,numeroEr
         const ws=String((meteo&&((meteo.id||"")+" "+(meteo.name||"")+" "+(meteo.pitchFx||"")))||meteo||"").toLowerCase();
         const tipo=/snow|neve/.test(ws)?"neve":/rain|pioggia|temporal|storm|drizzle/.test(ws)?"pioggia":/fog|nebbia|foschia/.test(ws)?"nebbia":null;
         try{window.__CPM_METEO2D23=tipo;}catch(_e){}
-        if(tipo==="nebbia"){g.fillStyle="rgba(226,232,240,0.16)";g.fillRect(0,0,W,H);}
+        if(tipo==="nebbia"){
+          /* [giro 3979 · PO-4206, Antonio 31/12 «colori sbiaditi anche nel campo 2D»] con nebbia e foschia un velo bianco al 16% copriva tutto il campo, pedine e pallone compresi.
+             Ora la nebbia sta ai bordi e il centro del gioco resta coi suoi colori. Rosso __CPM_NO_G3979. */
+          if(typeof window!=='undefined'&&window.__CPM_NO_G3979)g.fillStyle="rgba(226,232,240,0.16)";
+          else{const F=M.neb3979&&M.neb3979.w===W&&M.neb3979.h===H?M.neb3979:(M.neb3979=(()=>{const c=g.createRadialGradient(W/2,H/2,Math.min(W,H)*0.30,W/2,H/2,Math.hypot(W,H)*0.54);c.addColorStop(0,"rgba(226,232,240,0.02)");c.addColorStop(1,"rgba(226,232,240,0.17)");return {w:W,h:H,c};})());g.fillStyle=F.c;}
+          g.fillRect(0,0,W,H);}
         else if(tipo){const n=tipo==="neve"?70:(/temporal|storm/.test(ws)?120:80);
           if(!M.meteo||M.meteo.length!==n){M.meteo=[];for(let i=0;i<n;i++)M.meteo.push({x:Math.random()*W,y:Math.random()*H,v:0.6+Math.random()*0.8});}
           if(tipo==="pioggia"){g.strokeStyle="rgba(210,225,245,0.30)";g.lineWidth=1;g.beginPath();
@@ -1512,7 +1520,7 @@ function Campo2D({folla=null,motore,kitCasa,kitOspiti,eroeLato,nomeEroe,numeroEr
     try{document.addEventListener('visibilitychange',_vis12);if(typeof window!=='undefined'&&_CPM_TEST){window.__CPM_RIFAI12=()=>{memRef.current.rifai=true;};/* solo collaudo: il danno che fa il telefono (tela di servizio svuotata) e la tela visibile da campionare */window.__CPM_DANNO12=()=>{const M=memRef.current;if(M.sfondo){const v=document.createElement('canvas');v.width=M.sfondo.width;v.height=M.sfondo.height;M.sfondo=v;M.sfondoCtx=v.getContext('2d');M._p1944=0;return true;}return false;};window.__CPM_CAMPO2D_CV=()=>cRef.current;}}catch(_e){}
     return()=>{vivo=false;try{cancelAnimationFrame(rafRef.current);rafRef.current=0;}catch(_e){}try{if(_R2198)_R2198.ro.disconnect();}catch(_e){}try{document.removeEventListener('visibilitychange',_vis12);}catch(_e){}};
   },[motore,kitCasa,kitOspiti,eroeLato,nomeEroe,numeroEroe,siglaCasa,siglaOspiti,clubPrato,meteo,bigGame,tifoCasa,tifoCasa2,tifoOsp,tifoOsp2,folla]);
-  return <canvas ref={cRef} data-cpm="campo2d" style={{width:"100%",height:altezza||"100%",display:"block",background:"#071019"}} />;
+  return <_CANVAS3981 ref={cRef} data-cpm="campo2d" style={{width:"100%",height:altezza||"100%",display:"block",background:"#071019"}} />;
 }
 
 /* ===== [7.918 — F2+F3: LE STATISTICHE E LE PAGELLE SOPRA IL CAMPO] ======================================
@@ -4082,7 +4090,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
   // VISUAL-TEST: mirror esito/mosse su window (solo ?cpmtest=1) per validare stato finale e cap movimenti
   useEffect(()=>{ if(typeof window!=='undefined'&&!window.__CPM_STORE_BUILD&&/[?&]cpmtest=1\b/.test(window.location.search||"")){window.__CPM_OUTCOME=outcome;/* [giro 2420] registro del testo dell'esito AL MOMENTO in cui il gioco lo genera (solo banco) */if(outcome&&outcome.text){const _l=(window.__CPM_OUTLOG2420=window.__CPM_OUTLOG2420||[]);if(!_l.length||_l[_l.length-1].o!==outcome)_l.push({o:outcome,text:outcome.text,ok:outcome.ok,key:outcome.outKey,kind:outcome.outKind,label:outcome.actionLabel,wood:outcome.woodwork||null,t:performance.now()});}window.__CPM_MOVES=movesLeft;window.__CPM_DEFDIST=()=>defDistRef.current;window.__CPM_DD221=(v)=>{defDistRef.current=v;setDefDist(v);};window.__CPM_MOVEGAIN=(dx,dy)=>_moveGain317(dx,dy);window.__CPM_MARKER=()=>_marker317();/* [7.317.0] la probe misura il guadagno per direzione */} });/* [7.317.0] SENZA dep array: con `[outcome,movesLeft]` i gancetti restavano appesi a una closure VECCHIA — `__CPM_MOVEGAIN` misurava la posizione dell'eroe di parecchi render prima (32,53 invece di 90,59) e la direzione usciva INVERTITA. Il gioco usava la closure fresca ed era corretto: era la probe a leggere il passato. */// eslint-disable-line
   const [pressureBar,setPressureBar]=useState(1);
-  const [paused,setPaused]=useState(false);
+  const [paused,setPaused]=useState(false);const [copre3980,setCopre3980]=useState(false);/* [giro 3980] velo sopra un momento mentre il 3D si rimonta */
   /* [giro 929 · PO-714 pezzo 2] suggerimenti del primo giorno in partita (componente e testi in src/11). Solo in carriera (il provino ha la
      sua guida «Come si gioca»). «partita» sulla pre-partita, se c'e' il tasto dei salienti; «saliente» al primo ingresso in gioco fluido (calcio
      d'inizio), prima che una scena possa aprirsi: mette la partita in PAUSA (lo stesso stato del tasto pausa: il motore non riceve nulla) e la nuvoletta prende il posto
@@ -4113,7 +4121,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
      rifiutano in pausa SENZA consumare la scelta: alla ripresa la stessa scelta funziona. Rosso window.__CPM_NO_G417. */
   const _g417=!(typeof window!=='undefined'&&window.__CPM_NO_G417);
   const _pausa417=_g417&&paused&&["playing","hl_intro","hl_move","hl_choose","hl_result"].includes(phase);
-  const pausa417Ref=useRef(false);pausa417Ref.current=_pausa417;const radice417Ref=useRef(null);
+  const pausa417Ref=useRef(false);pausa417Ref.current=_pausa417||copre3980;const radice417Ref=useRef(null);
   /* [giro 1944 · PO-2171 «batteria e calore»] PARTITA IN PAUSA = DISEGNO FERMO. Misurato (banco, CPU x1, sonda riposo): in pausa la scena 3D
      di un highlight continuava a disegnarsi a ogni fotogramma (6-7 disegni al secondo sul banco = tutti quelli che riesce, 60 sul telefono)
      e il campo 2D a 30 al secondo, sotto il velo PAUSA scuro al 78% con la sfocatura, che va rifatta a ogni fotogramma nuovo. Ora LiveMatch
@@ -4151,7 +4159,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
     :phase==="hl_choose"&&_sit2655?(_padVis210?(_vis2655.mossa?["scegli"]:[]):[...(isAimSit(_sit2655)?[]:[...(isNarrow?["numero"]:[]),"rischio"]),...(!_vis2655.scelta?["scelta"]:(isNarrow&&!_sit2655.lockMovement)?["tempo"]:[])])
     :phase==="hl_result"&&outcome&&resultReveal&&_vis2655.scelta&&isNarrow?["esito"]:[];
   const guida2655=useGuida2655(onBench?[]:_pronte2655,phase+"|"+hlIdx,{ok:!!(outcome&&outcome.ok)});
-  const fermo2655=!!guida2655.k&&phase!=="playing",pausaT=paused||fermo2655;
+  const fermo2655=!!guida2655.k&&phase!=="playing",pausaT=paused||fermo2655||copre3980;
   const mosse2655=useRef(null),ultima2655=useRef(null),pausa2655=useRef(null);
   useEffect(()=>{const k=guida2655.k;
     if(k==="mossa"){if(mosse2655.current==null)mosse2655.current=movesLeft;else if(movesLeft<mosse2655.current)guida2655.fatta("mossa","✓ Bene!");}else mosse2655.current=null;
@@ -4481,7 +4489,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
      pezzi: li' decidono i tetti di quell'attesa (giri 196, 1200 e 3624b: 20, 45 e 120 s), la rete aspetta; (b) finche' la preparazione non e' finita, un solo pezzo puo' durare piu' di 12 s: il
      limite senza segni di vita e' 30 s. E l'avviso della rete non da' piu' la colpa a internet. */
   useEffect(()=>{const S=rete3707Ref.current;const iv=setInterval(()=>{try{if(typeof _on3707!=='function'||!_on3707())return;const f=phaseRef.current,ora=performance.now(),ing=f==='walkout',g41=!window.__CPM_NO_G3741,g06=g41&&!window.__CPM_NO_G3706,salto=S.ora?ora-S.ora-1000:0;S.ora=ora;if(g41&&salto>2000){if(S.da)S.da=ora;if(S.pp)S.pp=ora;if(S.va)S.va+=salto;}
-      if(g06&&ing&&window.__CPM_ATT196===true){S.da=S.va=0;return;}const lento06=g06&&ing&&(window.__CPM_HYPER_COMPILED74!==true||window.__CPM_WALKHOLD74===true)?30000:12000;
+      if(g06&&(ing||(/^hl_/.test(f)&&!window.__CPM_NO_G3980))&&window.__CPM_ATT196===true){S.da=S.va=0;return;}const lento06=g06&&ing&&(window.__CPM_HYPER_COMPILED74!==true||window.__CPM_WALKHOLD74===true)?30000:12000;
       /* [giro 3726 · PO-3953, Antonio 29/12 «L'ha rifatto»: «Ci siamo quasi» sopra la partita al 4' e al 20', coi comandi attivi, e la rete non scattava] MISURATO SUL CODICE: il tempo
          dell'attesa ripartiva da zero a ogni ritorno al gioco fluido e un momento saliente dura meno di 30 s. Ora il velo si conta finche' resta (anche in gioco fluido) e, se la tela
          sotto disegna gia' (almeno 10 disegni finiti da quando c'e'), si TOGLIE da solo: 5 s nei momenti salienti (li' il velo non c'e' mai, la partita si e' gia' scoperta all'ingresso),
@@ -4513,6 +4521,18 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
     const iv=setInterval(()=>{if(typeof window.__CPM_PRONTI196!=='function')return;if(_chk196('walkout')==='avviso')clearInterval(iv);},250);
     return()=>{clearInterval(iv);_att196(null);};
   },[phase,glbTry]);/* [giro 209] glbTry: «Riprova» riarma l'attesa da capo */
+  /* [giro 3980 · PO-4207, Antonio 31/12 «Per un attimo si sono visti i burattini, poi t pose e poi ha caricato»] IL 3D CHE SI RIMONTA IN UN MOMENTO SALIENTE STA SOTTO IL VELO.
+     Riprodotto: scheda grafica persa (basta passare a un'altra app) → il 3D si rimonta (glbTry) → le attese dei corpi valevano solo per ingresso e gioco fluido, quindi in un
+     momento la scena nuova si vedeva subito: un fotogramma di pupazzi, uno di braccia a T, poi i corpi. Ora il velo dell'ingresso copre anche i momenti finche' i corpi non sono
+     pronti e la scena non ha fatto 3 disegni, coi tempi della scelta fermi; e un'uscita forzata dell'attesa (giro 1200) non vale piu' per il 3D rimontato dopo.
+     Restano i tetti di prima (20 s ai ritocchi, 120 s in tutto). Rosso __CPM_NO_G3980. Guardiano scoperta-3980. */
+  React.useLayoutEffect(()=>{if(!glbTry||(typeof window!=='undefined'&&window.__CPM_NO_G3980)||!_g196On()||modo2D196Ref.current)return;const c=att196Ref.current;c.via1200=0;c.t=0;
+    if(window.__CPM_GLB===false||!/^hl_|^walkout$/.test(phaseRef.current||'')){setCopre3980(false);return;}
+    try{window.__CPM_ATT196=true;}catch(_e){}c.k='3980';setAtt196({pct:0.05,motivo:'regular'});setCopre3980(true);let da=0,n0=0;
+    const chiudi=()=>{clearInterval(iv);setCopre3980(false);};
+    const iv=setInterval(()=>{try{if(avviso209Ref.current||modo2D196Ref.current){chiudi();return;}if(!da){if(typeof window.__CPM_PRONTI196!=='function')return;const e=_chk196(phaseRef.current);if(e==='attesa')return;if(e!=='pronti'){chiudi();return;}da=performance.now();n0=(window.__CPM_R3707&&window.__CPM_R3707.__n3707)|0;return;}
+      if((((window.__CPM_R3707&&window.__CPM_R3707.__n3707)|0)-n0>=3&&performance.now()-da>250)||performance.now()-da>4000)chiudi();}catch(_e){chiudi();}},100);
+    return()=>{clearInterval(iv);setCopre3980(false);};},[glbTry]);// eslint-disable-line
   const [att703,setAtt703]=useState(null);const [att703T,setAtt703T]=useState(0);/* [giro 703 PO-907] attesa con curiosita' fra il clic d'avvio e la scena pronta */
   const _on703=()=>{try{if(typeof window==='undefined'||window.__CPM_NO_G703)return false;if(_CPM_TEST&&!window.__CPM_COMEVERO703&&!window.__CPM_ATT703)return false;return true;}catch(_e){return false;}};
   /* [giro 714 PO-936] LA SCENA SI PREPARA MENTRE GUARDI LE FORMAZIONI. Misurato (misura-703, percorso vero): dal clic su «Ingresso in campo»
@@ -4726,6 +4746,16 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
   useEffect(()=>{const _onRestore=()=>{try{setGlbTry(t=>t+1);}catch(_e){}};
     window.addEventListener('cpm-gl-restored',_onRestore);
     return()=>window.removeEventListener('cpm-gl-restored',_onRestore);},[]);
+  /* [giro 3980b · PO-4207, collaudo sulla 829] IL VELO PARTE QUANDO LA GRAFICA SI PERDE, non quando torna: chiuso il processo grafico in un momento, al rientro la scena restava nera ~2 s con le
+     scelte attive e la pressione che correva. Ora la scena persa si copre subito (anche al ritorno sulla pagina, se l'evento tarda) coi tempi fermi; il rimontaggio tiene il velo fino ai corpi
+     pronti. Se la grafica non torna decide la rete 3707; senza rimontaggio il velo si toglie dopo 15 s. Rosso __CPM_NO_G3980B. */
+  const perso3980Ref=useRef(0);
+  useEffect(()=>{const copri=()=>{try{if(window.__CPM_NO_G3980||window.__CPM_NO_G3980B||!_g196On()||avviso209Ref.current||modo2D196Ref.current||window.__CPM_GLB===false||!/^hl_|^walkout$/.test(phaseRef.current||''))return;
+      setAtt196({pct:0.05,motivo:'regular'});att196Ref.current.k='3980';setCopre3980(true);clearTimeout(perso3980Ref.current);perso3980Ref.current=setTimeout(()=>{setCopre3980(false);if(window.__CPM_ATT196!==true){att196Ref.current.k='';setAtt196(null);}},15000);}catch(_e){}};
+    const torna=()=>{try{const r=window.__CPM_R3707;if(!document.hidden&&r&&r.domElement&&r.domElement.isConnected&&r.getContext().isContextLost())copri();}catch(_e){}};
+    window.addEventListener('cpm-gl-lost',copri);document.addEventListener('visibilitychange',torna);
+    return()=>{clearTimeout(perso3980Ref.current);window.removeEventListener('cpm-gl-lost',copri);document.removeEventListener('visibilitychange',torna);};},[]);// eslint-disable-line
+  useEffect(()=>{clearTimeout(perso3980Ref.current);},[glbTry]);
   // [7.13.0 Sprint «Presentazione» — backlog PO] SERATA DI PRESENTAZIONE: il PRIMO match CASALINGO di lega
   //   della stagione (S≥2) apre con lo speaker che annuncia la squadra durante il walkout (che è già la scena
   //   3D con orbita a 360° sullo stadio) + fuochi d'artificio (riuso pirotecnica big-match). Per costruzione
@@ -4962,7 +4992,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
        esattamente il path del giocatore. Test-only (il blocco intero vive sotto ?cpmtest=1). */
     let _apT=null;
     window.__CPM_SUBOFF=()=>({at:subOffAtRef.current,off:subbedOffRef.current,min:subOffMinRef.current,bench:onBenchRef.current,fat:player.fatigue,ctx:context,bs:!!benchStart});/* [7.38.0] hook test sub-off (solo cpmtest, cleanup sotto) */
-    window.__CPM_FORCE_SUBOFF=()=>{try{subbedOffRef.current=true;setSubbedOff(true);setOnBench(true);subOffMinRef.current=clockRef.current|0;return true;}catch(e){return false;}};/* [7.543.0] leva di COLLAUDO: mette la scena nello stato «uscito dal campo», l'unico in cui il tasto Salta convive con la telecronaca. Senza, il guardiano dell'accavallamento dovrebbe aspettare una sostituzione vera — cioe' non misurare mai il caso che il PO ha segnalato. */
+    window.__CPM_FORCE_SUBOFF=(k)=>{try{if(k==='rosso')sentOffRef.current=true;/* [bug 30/12] solo collaudo: l'uscita per espulsione */if(k&&typeof window!=='undefined'&&window.__CPM_NO_GESCE3012)_sovra1987(k==='rosso'?'espulsione':'esce',_surnBG(player.name||''),true,clockRef.current|0);/* rosso: la linguetta doppia, come sui percorsi veri */subbedOffRef.current=true;setSubbedOff(true);setOnBench(true);subOffMinRef.current=clockRef.current|0;return true;}catch(e){return false;}};/* [7.543.0] leva di COLLAUDO: mette la scena nello stato «uscito dal campo», l'unico in cui il tasto Salta convive con la telecronaca. Senza, il guardiano dell'accavallamento dovrebbe aspettare una sostituzione vera — cioe' non misurare mai il caso che il PO ha segnalato. */
     window.__CPM_FORCE_BENCH=(warm)=>{try{setOnBench(true);setBenchPhase(warm?"warmup":"watch");}catch(_e){}return true;};/* [7.135.0] hook test: forza la panchina d'attesa (A DISPOSIZIONE / RISCALDAMENTO) per il collaudo visivo */
     window.__CPM_MM=()=>{try{return JSON.parse(JSON.stringify(matchMemRef.current||null));}catch(e){return null;}};/* [BL-07 diagnosi cpmadapt] memoria narrativa (byFlank) */
     /* [7.545.0] I TRE PALLONI: bersaglio (dove il gioco lo manda), logico (dove il modello lo
@@ -6264,7 +6294,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
     const _mm=hideDirCursor(st)?0:cappedMM(st);movesLeftRef.current=_mm;setMovesLeft(_mm);return _mm;}catch(_e){return null;}};
   // hl_intro auto-advance → hl_move after 2.5s (tap/key to skip)
   useEffect(()=>{
-    if(phase!=="hl_intro"||paused||tiene2986)return;/* [giro 2986] il testo d'apertura parte quando la scena si vede */
+    if(phase!=="hl_intro"||paused||tiene2986||copre3980)return;/* [giro 2986] il testo d'apertura parte quando la scena si vede */
     const _fd292=forceDst292Ref.current;
     const go=_fd292?(()=>{forceDst292Ref.current=null;setPhase(_fd292.dst);}):startHL;
     const _introMs51=_fd292?_fd292.ms:(typeof window!=='undefined'&&window.__CPM_REVIEW&&situations[hlIdx]&&situations[hlIdx]._chainDepth)?1200:intro2986.current;/* [7.234.0 #51] in REVISIONE l'intro del SECONDO TEMPO è metà: il contesto è già noto, la conclusione deve arrivare mentre il PO sta ancora guardando */
@@ -6281,7 +6311,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
     const onKey=e=>{if(_scrive386(e))return;if(e.key===" "||e.key==="Enter"){clearTimeout(t);go();}};
     document.addEventListener("keydown",onKey);
     return()=>{clearTimeout(t);document.removeEventListener("keydown",onKey);};
-  },[phase,hlIdx,situations,paused,tiene2986]);// eslint-disable-line
+  },[phase,hlIdx,situations,paused,tiene2986,copre3980]);// eslint-disable-line
 
   // Pressure timer during hl_move — depletes over ~8s, auto-advances on expiry
   useEffect(()=>{
@@ -7826,7 +7856,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
             {try{const _exS=Math.abs(hashStr((player.name||"x")+"_ext_"+nx+"_"+(player.season||1)+"_"+(opponent?.id||opponent?.n||"")));const _exSet=_mgmt38?[0,1,2]:[4,3,2];setSubExitVar(_exSet[_exS%_exSet.length]);}catch(_e){setSubExitVar(0);}setSubExitKey(k=>k+1);}
             const _why38=_mgmt38?"il mister ti risparmia per la prossima — esci tra gli applausi":"sei senza benzina, il mister ti richiama";
             subOffWhyRef.current=_why38;
-            try{AudioMgr.cronaca("cambio",true);}catch(_a){}pushMatchEvent(nx,"sub",(em)=>`🔁 ${em}' Sostituzione: ${player.name} esce — ${_why38}.`);_sovra1987("esce",_surnBG(player.name||""),true,nx);
+            try{AudioMgr.cronaca("cambio",true);}catch(_a){}pushMatchEvent(nx,"sub",(em)=>`🔁 ${em}' Sostituzione: ${player.name} esce — ${_why38}.`);if(typeof window!=='undefined'&&window.__CPM_NO_GESCE3012)_sovra1987("esce",_surnBG(player.name||""),true,nx);/* [bug 30/12] l'uscita la dice il cartello «Sostituito al» */
             addCom(`🔁 Sostituito al ${nx}': ${_why38}.`,"#94a3b8",nx);
           }
         }
@@ -12276,7 +12306,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
     if(_du98||_fc98||_dr112)_outKind="dispossessed";
     const _du98tx=_dr112?["🌀 La finta non inganna il difensore: legge il cambio di passo e ti porta via il pallone.","🛡️ Il marcatore non abbocca alla finta e chiude: palla persa nel duello."]:_fc98?["😤 Resisti alla carica, ma l'arbitro lascia correre: il difensore ti porta via il pallone.","🛡️ Niente fallo: il marcatore entra pulito e recupera il pallone."]:_du98?["💪 Il marcatore vince il corpo a corpo e ti porta via il pallone.","😤 Spinto via dal difensore: palla persa prima dello scarico.","🛡️ Provi a coprirla col corpo, ma il marcatore la sporca e la recupera."]:null;
     const _TAT2112=["⚠️ Fallo tattico: il contropiede muore lì. Punizione per loro.","🛡️ Lo fermi con le cattive a metà campo: azione spezzata.","🧠 Fallo intelligente — la ripartenza è fermata sul nascere."];
-    let txt=_tat2112?_TAT2112[_seedOvl%_TAT2112.length]:_du98tx?_du98tx[(((_seedOvl|0)%_du98tx.length)+_du98tx.length)%_du98tx.length]:_sp298?_txSpreca298(_sp298,action.label,_ricNome298(castBrainRef.current),_seedOvl):(!_isDefHL76&&_tiene3556(key,ok,action.label))?_TIENE_TX3556[(((_seedOvl|0)%3)+3)%3]:(!ok&&key==='intercept'&&!_isDefHL76&&_solo3556('build',null,action.label)&&!/conduc/i.test(action.label))?_PERSO_TX3556[(((_seedOvl|0)%3)+3)%3]/* [giro 3556] portava il pallone: «Passaggio intercettato» parlava di un passaggio mai fatto */:_ch241?_ch241[_seedOvl%_ch241.length]:_cond70?_COND70[_seedOvl%_COND70.length]:_woodTx?_woodTx[_seedOvl%_woodTx.length]:_txP218?_txP218[_seedOvl%_txP218.length]:(_nkTx&&_MISS_TX[_nkTx])?((_nkTx==="wide"&&!(typeof window!=='undefined'&&window.__CPM_NO_G2112B))?_WIDE_TX2112:_MISS_TX[_nkTx])[((_nkTx==="saved"&&!(typeof window!=='undefined'&&window.__CPM_NO_G1351))?hashStr("parata1351|"+_seedOvl):_seedOvl)%_MISS_TX[_nkTx].length]/* [giro hl2112] tiro fuori: la riga dice il lato, come il 3D *//* [giro 1120 PO-1351] la frase della parata si rimescola: in partita col solo _seedOvl uscivano sempre le prime tre (0 tuffi su 7) */:(_reb840?_reb840[_seedOvl%_reb840.length]:(_chanceDrb?OUTCOME_TX.chance_dribble[_seedOvl%OUTCOME_TX.chance_dribble.length]:((typeof window!=='undefined'&&window.__CPM_OUTTX_FORZA&&OUTCOME_TX[key]&&OUTCOME_TX[key].find(x=>x.indexOf(window.__CPM_OUTTX_FORZA)>=0))||pick(OUTCOME_TX[key]||["Azione completata."]))));/* __CPM_OUTTX_FORZA: solo sonde, impone la frase che contiene il testo dato */// [5.90.0] cronaca dedicata all'uomo saltato
+    let txt=_tat2112?_TAT2112[_seedOvl%_TAT2112.length]:_du98tx?_du98tx[(((_seedOvl|0)%_du98tx.length)+_du98tx.length)%_du98tx.length]:_sp298?_txSpreca298(_sp298,action.label,_ricNome298(castBrainRef.current),_seedOvl):(!_isDefHL76&&_tiene3556(key,ok,action.label))?_TIENE_TX3556[(((_seedOvl|0)%3)+3)%3]:(!ok&&key==='intercept'&&!_isDefHL76&&_solo3556('build',null,action.label)&&!/conduc/i.test(action.label))?_PERSO_TX3556[(((_seedOvl|0)%3)+3)%3]/* [giro 3556] portava il pallone: «Passaggio intercettato» parlava di un passaggio mai fatto */:_ch241?_ch241[_seedOvl%_ch241.length]:_cond70?_COND70[_seedOvl%_COND70.length]:_woodTx?_woodTx[_seedOvl%_woodTx.length]:_txP218?_txP218[_seedOvl%_txP218.length]:(_nkTx&&_MISS_TX[_nkTx])?((_nkTx==="wide"&&!(typeof window!=='undefined'&&window.__CPM_NO_G2112B))?_WIDE_TX2112:_MISS_TX[_nkTx])[((_nkTx==="saved"&&!(typeof window!=='undefined'&&window.__CPM_NO_G1351))?hashStr("parata1351|"+_seedOvl):_seedOvl)%_MISS_TX[_nkTx].length]/* [giro hl2112] tiro fuori: la riga dice il lato, come il 3D *//* [giro 1120 PO-1351] la frase della parata si rimescola: in partita col solo _seedOvl uscivano sempre le prime tre (0 tuffi su 7) */:(_reb840?_reb840[_seedOvl%_reb840.length]:(_chanceDrb?OUTCOME_TX.chance_dribble[_seedOvl%OUTCOME_TX.chance_dribble.length]:((typeof window!=='undefined'&&window.__CPM_OUTTX_FOR3979&&OUTCOME_TX[key]&&OUTCOME_TX[key].find(x=>x.indexOf(window.__CPM_OUTTX_FOR3979)>=0))||pick(OUTCOME_TX[key]||["Azione completata."]))));/* __CPM_OUTTX_FOR3979: solo sonde, impone la frase che contiene il testo dato */// [5.90.0] cronaca dedicata all'uomo saltato
     /* [giro 2699 PO-2926, rosso __CPM_NO_G2699] LA FRASE DEL GOL NOMINA IL COLPO GIUSTO. Fra le otto righe del gol (OUTCOME_TX.goal) c'e'
        «Destro perfetto»: usciva anche sui colpi di testa (banco gi76 «Colpo di testa sul primo palo», angolo sul primo palo) e coi mancini.
        Ora sul colpo di testa diventa «Stacco perfetto», col piede sinistro «Sinistro perfetto». */
@@ -12317,7 +12347,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
       if(_card)_carta9=_card==="yellow"?"yellow":"red";
       if(_card==="yellow"){heroYellowsRef.current++;flashScreen({col:"rgba(250,204,21,0.22)",dur:600});pushMatchEvent(_ckC,"yellow",em=>"🟨 Ammonizione "+al2797(em)+"'"+(heroYellowsRef.current>=2?" — attento!":""));_sovra1987("ammonizione",_surnBG(player.name||""),true,_ckC);try{notify("🟨 Ammonito "+al2797(_ckC)+"'","#f59e0b");}catch(_e){}}
       else if(_card){heroRedRef.current=true;sentOffRef.current=true;flashScreen({col:"rgba(220,38,38,0.30)",dur:800});
-        pushMatchEvent(_ckC,"red",em=>(_card==="red_2y"?"🟥 ESPULSO! Doppia ammonizione al ":"🟥 ESPULSO! Rosso diretto al ")+em+"'");_sovra1987("espulsione",_surnBG(player.name||""),true,_ckC);
+        pushMatchEvent(_ckC,"red",em=>(_card==="red_2y"?"🟥 ESPULSO! Doppia ammonizione al ":"🟥 ESPULSO! Rosso diretto al ")+em+"'");if(typeof window!=='undefined'&&window.__CPM_NO_GESCE3012)_sovra1987("espulsione",_surnBG(player.name||""),true,_ckC);/* [bug 30/12] l'espulsione la dice il cartello «Espulso al» */
         try{notify("🟥 ESPULSO "+al2797(_ckC)+"'! Lasci il campo — squalifica in arrivo.","#dc2626");}catch(_e){}
         // uscita dal campo: riusa il binario SOSTITUITO (l'eroe esce, la squadra chiude in 10)
         subbedOffRef.current=true;setSubbedOff(true);setOnBench(true);subOffMinRef.current=_ckC;subOffWhyRef.current="Espulso "+al2797(_ckC)+"'";}
@@ -13490,8 +13520,15 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
      e' la regola; il centro-campo resta il rosso. */
   const _sot695=(_sal689||!(typeof window!=='undefined'&&window.__CPM_NO892))&&!(typeof window!=='undefined'&&window.__CPM_NO695);/* [7.695.0] la cronaca in sottopancia: era acceso solo dentro la scena saliente; [7.892] sempre */
   /* [giro 2989] soli momenti salienti: scritta e tasto stanno in una fascia sotto il campo, che si stringe per farle posto (sopra il tasto «Salta» quando c'e') */
+  /* [bug 30/12 · foto di Antonio «quando l'eroe esce, la schermata sale sopra per fare spazio a salta il fischio finale. E' un brutto gradino»]
+     all'uscita (sostituzione, infortunio, espulsione) il tasto «Salta al fischio finale» faceva salire «Salienti» di un piano (modo campo) o
+     stringeva il campo di 66 px (modo salienti). Da fuori i due comandi portano allo stesso posto (nei salienti la partita corre gia' al
+     fischio): in modo campo «Salta» prende il posto di «Salienti», in modo salienti resta solo «Torna al campo». Niente si sposta.
+     E l'uscita si annuncia una volta sola: niente linguetta «ESCE» sopra la striscia, il cartello «Sostituito al» sfuma dopo 5 s.
+     Rosso window.__CPM_NO_GESCE3012. Guardiano npm run esce-3012. */
+  const _esce3012=!!subbedOff&&!(typeof window!=='undefined'&&window.__CPM_NO_GESCE3012);
   const _fs2989=_solo166&&(phase==="playing"||tiene2986)&&!(_g253&&onBench&&benchPhase==="entering")&&!(typeof window!=='undefined'&&window.__CPM_NO_G2989);
-  const _b2989=(subbedOff||onBench)?`(14px + var(--salta498h, 52px) + ${SP.sm}px)`:SP.sm+"px";
+  const _b2989=((subbedOff||onBench)&&!_esce3012)?`(14px + var(--salta498h, 52px) + ${SP.sm}px)`:SP.sm+"px";
   const _f1545b=isNarrow&&(phase==="playing"||tiene2986)&&_sot695&&!vis204&&!(typeof window!=='undefined'&&window.__CPM_NO917)&&!(subbedOff||(benchStart&&onBench))&&testoGrande1545();/* [giro 1545] telecronaca sotto il campo col testo grande */
   /* [giro 3190] telefono in verticale: fascia fissa della telecronaca, sempre */
   const _f3190=isNarrow&&(phase==="playing"||tiene2986)&&_sot695&&!vis204&&!_fs2989&&!(typeof window!=='undefined'&&(window.__CPM_NO917||window.__CPM_NO_G3190||window.innerHeight<=window.innerWidth));
@@ -13527,6 +13564,10 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
   // Pitch kit colors: homeCol=squadra dell eroe (attacca sempre dal lato "home"), oppCol=avversario
   const homeKitCol=heroKitCol;
   const awayKitCol=(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_FORCE_OPPKIT)||(_plIsKitHome?_mkits.awayShirt:_mkits.homeShirt);/* [giro 124b] hook di collaudo come __CPM_FORCE_HEROKIT */
+  /* [bug 30/12, guardiano portieri-3012] i pallini degli avversari nel 2D partono dalla stessa maglia che il 3D fa vestire: il 3D passa la
+     maglia ospite per resolveKitConflict (FC Nerazzurri contro FC Croydon: due blu, nel 3D Croydon va in giallo, nel 2D era bianco).
+     Rosso window.__CPM_NO_GGK3012. */
+  const _osp3012=(!(typeof window!=='undefined'&&window.__CPM_NO_GGK3012)&&typeof resolveKitConflict==='function')?resolveKitConflict(heroKitCol||'#2563eb',awayKitCol||'#dc2626'):null;
   /* [23/09 POC — FIGURINE NEI COLORI DELLE SQUADRE] durante la partita le figurine di compagni e avversari prendono i colori delle maglie in campo */
   if(typeof window!=='undefined'){try{window.__CPM_PARTITA23={casa:{c:homeKitCol,c2:(player&&player.club&&player.club.c2)||null},avv:{c:awayKitCol,c2:(opponent&&(opponent.c2||opponent.c))||null}};}catch(_e){}}
   React.useEffect(()=>()=>{try{window.__CPM_PARTITA23=null;}catch(_e){}},[]);
@@ -13577,9 +13618,10 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
   ing854Ref.current=_ing206;/* [giro 854] il tipo di partita per lo spogliatoio */
   /* [giro 3444 · PO-3671, Antonio 28/12 «Spingi tanto sull'ottimizzazione delle scene 3D perché il caricamento è molto lento»] lo spogliatoio si prepara mentre si leggono pre-partita e
      formazioni, e si butta se la partita comincia senza passarci. Rosso __CPM_NO_G3444 */
-  const stage3444=tp=>(<Spogliatoio854 trofei={isMatchHome===false?null:(player.trophies||null)} tipo={tp} memo2397={spogliatoio2397(player,tp)}/* [giro 2397] */ club={isMatchHome===false?awayTeamObj:homeTeamObj} avatarId={player.avatarId|0} heroNum={player.jerseyNum||10} heroName={player.name||""} compagni={isMatchHome===false?awayRoster:homeRoster} mister={(typeof misterInPartita==='function'&&misterInPartita(player,context))||player.coach||null} onFine={()=>{setSpog854(null);_avvia703("walkout");}} cap854={(()=>{try{const f=(typeof fascia299==='function')?fascia299(player,isMatchHome===false?awayRoster:homeRoster):null;return f?(f.cap===player.name?f.vice:f.cap):null;}catch(_e){return null;}})()}/>);
+  const _gk3012=(typeof portieri3012==='function'&&typeof resolveKitConflict==='function')?(function(){try{return portieri3012(heroKitCol,resolveKitConflict(heroKitCol||'#2563eb',awayKitCol||'#dc2626')).casa;}catch(_e){return null;}})():null;/* [bug 31/12] il portiere dello spogliatoio con la maglia della partita */
+  const stage3444=tp=>(<Spogliatoio854 gk3012={_gk3012} trofei={isMatchHome===false?null:(player.trophies||null)} tipo={tp} memo2397={spogliatoio2397(player,tp)}/* [giro 2397] */ club={isMatchHome===false?awayTeamObj:homeTeamObj} avatarId={player.avatarId|0} heroNum={player.jerseyNum||10} heroName={player.name||""} compagni={isMatchHome===false?awayRoster:homeRoster} mister={(typeof misterInPartita==='function'&&misterInPartita(player,context))||player.coach||null} onFine={()=>{setSpog854(null);_avvia703("walkout");}} cap854={(()=>{try{const f=(typeof fascia299==='function')?fascia299(player,isMatchHome===false?awayRoster:homeRoster):null;return f?(f.cap===player.name?f.vice:f.cap):null;}catch(_e){return null;}})()}/>);
   /* [giro 3604] festa o sconfitta pesante nello spogliatoio, a partita finita */
-  const stage3604=(o,fine)=>(<Spogliatoio854 trofei={isMatchHome===false?null:(player.trophies||null)} tipo={o.festa?"festa":"sconfitta"} festa={o.festa||null} dopo={o.dopo||null} club={_heroSideClub} avatarId={player.avatarId|0} heroNum={player.jerseyNum||10} heroName={player.name||""} compagni={o.rosa} mister={o.mister||null} onFine={fine}/>);
+  const stage3604=(o,fine)=>(<Spogliatoio854 gk3012={_gk3012} trofei={isMatchHome===false?null:(player.trophies||null)} tipo={o.festa?"festa":"sconfitta"} festa={o.festa||null} dopo={o.dopo||null} club={_heroSideClub} avatarId={player.avatarId|0} heroNum={player.jerseyNum||10} heroName={player.name||""} compagni={o.rosa} mister={o.mister||null} onFine={fine}/>);
   const firma3604=o=>{try{return JSON.stringify([o.festa||o.dopo,(_heroSideClub||{}).id,player.jerseyNum||10,player.avatarId|0,player.name,(o.rosa||[]).map(c=>c&&c.name)]);}catch(_e){return '';}};
   dopo3604Ref.current=()=>{let o=_on879()?dati879():null;if(!o&&_on882())o=dati882();return !!o&&preparaScena3441('dopopartita',stage3604(o.sc,null),firma3604(o.sc));};
   const firma3444=tp=>{try{const m=(typeof misterInPartita==='function'&&misterInPartita(player,context))||player.coach;return JSON.stringify([tp,(isMatchHome===false?awayTeamObj:homeTeamObj||{}).id,player.jerseyNum||10,player.avatarId|0,player.name,m&&m.name,(isMatchHome===false?awayRoster:homeRoster||[]).map(c=>c&&c.name)]);}catch(_e){return '';}};
@@ -13849,7 +13891,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
      eroe in campo, testo del telefono sotto il 150% (oltre, la telecronaca a 375 px non ci starebbe: misurato). Altrove resta il tasto della
      testata. Dove i tre tasti ci sono, la testata non ha la velocita' nemmeno nelle scene (li' i minuti sono fermi): cosi' la pausa sta
      sempre accanto al punteggio e non si sposta. */
-  const _tel3972=_g3972()&&_g475&&_g476&&isNarrow&&!(typeof window!=='undefined'&&(window.innerHeight<=window.innerWidth||window.__CPM_NO917||window.__CPM_NO_G3190))&&scalaTesto1545()<1.5&&Math.min(altaFascia3190(),tetto3190||9999)>=90&&!onBench&&!subbedOff&&!_so214;
+  const _tel3972=_g3972()&&_g475&&_g476&&isNarrow&&!(typeof window!=='undefined'&&(window.innerHeight<=window.innerWidth||window.__CPM_NO917||window.__CPM_NO_G3190))&&scalaTesto1545()<1.5&&Math.min(altaFascia3190(),tetto3190||9999)>=90&&!((onBench||subbedOff)&&!_esce3012)&&!_so214;/* [bug 31/12] da fuori la partita continua: le velocita' restano dove sono, e «Salta» prende il posto di Salienti */
   const _v3972=_tel3972&&_f3190&&!_solo166;
   const _tre3972=_v3972&&<div data-cpm="vel3972" role="group" aria-label="Velocità della partita" style={{position:"absolute",right:SP.sm,bottom:Math.round((_h3190-88)/2)+46,zIndex:26,width:114,height:42,boxSizing:"border-box",display:"flex",gap:1,padding:0,borderRadius:RAD.xs,overflow:"hidden",background:"rgba(244,241,234,0.22)",boxShadow:"0 2px 8px rgba(0,0,0,0.35)"}}>
     {MATCH_SPEEDS.map(v=>{const on=v===matchSpeed,t=v===1.5?"1,5×":v+"×";return <button key={v} data-vel={v} data-ripeti3891="" aria-pressed={on?"true":"false"} aria-label={"Velocità della partita "+t} title={"Velocità "+t} onClick={()=>{setMatchSpeed(v);try{localStorage.setItem("cpm-match-speed",String(v));}catch(_e){}}}
@@ -14244,14 +14286,14 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
               {(()=>{const _c2d=!(typeof window!=='undefined'&&window.__CPM_NO917)&&((phase==="playing"&&!vis204)||(modo2D196&&show3D))/* [giro 204] durante la scena di sola visione del rigore il campo dall'alto cede il posto al 3D, che rifa' il calcio *//* [giro 196] partita 2D: oltre il tetto d'attesa dei corpi anche le scene dell'eroe si giocano sul campo dall'alto */;
                 try{if(typeof window!=='undefined')window.__CPM_SOSP917=_c2d;}catch(_e){}
                 if(!_c2d&&!tiene2986)return null;/* [giro 2986] sotto il campo la scena 3D si prepara: non e' sospesa */
-                if(modo2D196&&(phase==="shootout"||phase==="ceremony")&&!(typeof window!=='undefined'&&window.__CPM_NO_G205))return(<Riserva2D205 fase={phase} soState={soState} soFx={soFx} ceremony={ceremony} kitCasa={heroKitCol||"#8e1f33"} kitOspiti={awayKitCol||"#e2e8f0"} golCasa={_hVal901} golOsp={isMatchHome?score.away:score.home} siglaCasa={((homeTeamObj&&(homeTeamObj.a||homeTeamObj.n))||"").toString().slice(0,3).toUpperCase()} siglaOsp={((awayTeamObj&&(awayTeamObj.a||awayTeamObj.n))||"").toString().slice(0,3).toUpperCase()} squadra={(_heroClubObj&&(_heroClubObj.n||_heroClubObj.name))||""} stretto={isNarrow}/>);/* [giro 205] in 2D rigori e premiazione hanno la loro vista, non il campo congelato */
+                if(modo2D196&&(phase==="shootout"||phase==="ceremony")&&!(typeof window!=='undefined'&&window.__CPM_NO_G205))return(<Riserva2D205 fase={phase} soState={soState} soFx={soFx} ceremony={ceremony} kitCasa={heroKitCol||"#8e1f33"} kitOspiti={_osp3012||awayKitCol||"#e2e8f0"} golCasa={_hVal901} golOsp={isMatchHome?score.away:score.home} siglaCasa={((homeTeamObj&&(homeTeamObj.a||homeTeamObj.n))||"").toString().slice(0,3).toUpperCase()} siglaOsp={((awayTeamObj&&(awayTeamObj.a||awayTeamObj.n))||"").toString().slice(0,3).toUpperCase()} squadra={(_heroClubObj&&(_heroClubObj.n||_heroClubObj.name))||""} stretto={isNarrow}/>);/* [giro 205] in 2D rigori e premiazione hanno la loro vista, non il campo congelato */
                 const _f1545=_f1545b;
                 return(<div data-cpm="vista2d" data-fascia1545={(_f1545||_f3190)?"1":undefined} data-fascia3190={_f3190?_h3190:undefined} ref={el=>{if(!el||!_f3190)return;const t=tettoFascia3190(el);if(t!=null&&t!==tetto3190)setTetto3190(t);}} style={_f3190?{position:"absolute",inset:0,zIndex:1,overflow:"hidden",boxSizing:"border-box",paddingBottom:_h3190,background:"#071019"}:(_f1545||_fs2989)?{position:"absolute",inset:0,zIndex:1,overflow:"hidden",boxSizing:"border-box",paddingBottom:_fs2989?`calc(${_b2989} + ${_no3194()?(testoGrande1545()?116:80):alt3194()+8}px)`:Math.max(88,ris1545),background:"#071019"}:{position:"absolute",inset:0,zIndex:1,overflow:"hidden"}}>
                   {/* [7.918.0 — LA MAGLIA GIUSTA AL PALLINO GIUSTO] Nel motore «casa» non e' la squadra di casa
                       dello stadio: e' il verso del campo, cioe' SEMPRE la squadra dell'eroe (per questo
                       `homeKitCol` e' `heroKitCol`). La prima stesura passava i colori e le sigle dello
                       stadio: in trasferta i ventidue pallini uscivano con le divise scambiate. */}
-                  <Campo2D padre852={(_vis852&&_vis852.tribuna)?_vis852.nome:null} folla={crowdCtx} tifoCasa={_tifo171.c} tifoCasa2={_tifo171.c2} tifoOsp={_tifo171.o} tifoOsp2={_tifo171.o2}/* [giro 171] colori del club, non la maglia del giorno */ golCasa={_hVal901} golOsp={isMatchHome?score.away:score.home} tempo={_tempo143} pressione={(typeof window!=="undefined"&&window.__CPM_NO_G752)?null:momentum>=88?{col:_phCol752(scoreHomeCol||homeKitCol),dur:2.8}:momentum<=12?{col:"rgba(239,68,68,0.16)",dur:2.6}:null}/* [giro 752] il bordo di pressione disegnato nella tela *//* [giro 92 PO-297] gli spalti: colori e gol della squadra di casa dello STADIO e di quella ospite */ clubPrato={homeTeamObj} meteo={weather} bigGame={mw>=7} motore={motoreRef.current} kitCasa={heroKitCol||"#8e1f33"} kitOspiti={awayKitCol||"#e2e8f0"} eroeLato="home" nomeEroe={(player&&player.name)?(_surnBG(player.name)||String(player.name).split(" ").pop()).slice(0,10):null} numeroEroe={player&&player.jerseyNum?player.jerseyNum:((typeof window!=='undefined'&&window.__CPM_NO_G639)?null:10)} siglaCasa={((_heroClubObj&&(_heroClubObj.a||_heroClubObj.n))||"NOI").slice(0,3).toUpperCase()} siglaOspiti={((_oppClubObj&&(_oppClubObj.a||_oppClubObj.n))||"OSP").slice(0,3).toUpperCase()} rosaCasa={isMatchHome?homeRoster:awayRoster} rosaOsp={isMatchHome?awayRoster:homeRoster} />
+                  <Campo2D padre852={(_vis852&&_vis852.tribuna)?_vis852.nome:null} folla={crowdCtx} tifoCasa={_tifo171.c} tifoCasa2={_tifo171.c2} tifoOsp={_tifo171.o} tifoOsp2={_tifo171.o2}/* [giro 171] colori del club, non la maglia del giorno */ golCasa={_hVal901} golOsp={isMatchHome?score.away:score.home} tempo={_tempo143} pressione={(typeof window!=="undefined"&&window.__CPM_NO_G752)?null:momentum>=88?{col:_phCol752(scoreHomeCol||homeKitCol),dur:2.8}:momentum<=12?{col:"rgba(239,68,68,0.16)",dur:2.6}:null}/* [giro 752] il bordo di pressione disegnato nella tela *//* [giro 92 PO-297] gli spalti: colori e gol della squadra di casa dello STADIO e di quella ospite */ clubPrato={homeTeamObj} meteo={weather} bigGame={mw>=7} motore={motoreRef.current} kitCasa={heroKitCol||"#8e1f33"} kitOspiti={_osp3012||awayKitCol||"#e2e8f0"} eroeLato="home" nomeEroe={(player&&player.name)?(_surnBG(player.name)||String(player.name).split(" ").pop()).slice(0,10):null} numeroEroe={player&&player.jerseyNum?player.jerseyNum:((typeof window!=='undefined'&&window.__CPM_NO_G639)?null:10)} siglaCasa={((_heroClubObj&&(_heroClubObj.a||_heroClubObj.n))||"NOI").slice(0,3).toUpperCase()} siglaOspiti={((_oppClubObj&&(_oppClubObj.a||_oppClubObj.n))||"OSP").slice(0,3).toUpperCase()} rosaCasa={isMatchHome?homeRoster:awayRoster} rosaOsp={isMatchHome?awayRoster:homeRoster} />
                   {!(typeof window!=='undefined'&&window.__CPM_NO918)&&!_panCol292&&!(_pc&&!(typeof window!=='undefined'&&window.__CPM_NO_G3771))/* [giro 3771] su PC sta gia' nella colonna: nell'attesa dell'azione se ne vedeva una copia dietro la fascia dei momenti salienti */&&!(ht1986&&!_no1986()&&!(typeof window!=='undefined'&&window.__CPM_NO_G1986B))/* [giro 1986b] con la grafica dell'intervallo il pannello delle statistiche si toglie di mezzo: niente dati doppi */&&_pan918el()}
                 </div>);})()}
               {/* [giro 2756] il primo ingresso nel 3D: il campo dall'alto se n'e' andato e la tela non ha ancora disegnato niente (misurato: 1,4 s di nero
@@ -14634,7 +14676,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                 <div data-cpm="testo3194" ref={testo3194b=>testo3194(testo3194b)} style={_no3194()?undefined:{flex:"1 1 0",minHeight:0,overflow:"hidden",fontSize:golAvv173&&_sh173?FS.subhead:FS.small,lineHeight:1.25}}><div>
                 {golAvv173&&_sh173
                   ?<div data-cpm="gol-173" data-lato={golAvv173.lato} role="status" style={{fontSize:_no3194()?FS.subhead:"inherit",fontWeight:FW.black,color:golAvv173.lato==="noi"?TINTE.oro:TINTE.testo,lineHeight:_no3194()?1.3:"inherit"}}>{golAvv173.lato==="noi"?("GOL! "+golAvv173.nome+" "+golAvv173.min+"'"):("Gol subito · "+golAvv173.nome+" "+golAvv173.min+"'")}</div>
-                  :<div data-cpm="solo-253-testo" style={{fontSize:_no3194()?FS.small:"inherit",color:TINTE.testo}}>{_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_FASCIA3194?String(window.__CPM_FASCIA3194)/* solo collaudo: la frase piu' lunga */:(_g253&&onBench&&!subbedOff)?"Sei in panchina: la partita scorre veloce fino al tuo ingresso":tiene2986?(_g2986b()&&curSit?titoloScena2821(curSit,_scoreDiff,clock,_cx2418()):"Eccolo: tocca a te"):"Si va al prossimo momento"}</div>}
+                  :<div data-cpm="solo-253-testo" style={{fontSize:_no3194()?FS.small:"inherit",color:TINTE.testo}}>{_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_FASCIA3194?String(window.__CPM_FASCIA3194)/* solo collaudo: la frase piu' lunga */:(_g253&&onBench&&!subbedOff)?"Sei in panchina: la partita scorre veloce fino al tuo ingresso":tiene2986?(_g2986b()&&curSit?titoloScena2821(curSit,_scoreDiff,clock,_cx2418()):"Eccolo: tocca a te"):(_esce3012?"Si va al fischio finale":"Si va al prossimo momento")}</div>}
                 </div></div>
               </div>}
               {/* [giro 476 · PO-706] il pulsante del passaggio a caldo 2D <-> momenti salienti. Stessa famiglia dei comandi della testata
@@ -14643,7 +14685,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                  Nel 2D sta in basso a destra (in alto c'e' il pannello Statistiche/Pagelle, di altezza variabile: misurato in foto, lo copriva),
                  nelle scene in alto a destra (in basso c'e' il pannello della giocata). */}
               {_tre3972}
-              {_g476&&!_so214&&["playing","hl_intro","hl_move","hl_choose","hl_result"].includes(phase)&&!(phase==="playing"&&vis204)&&(()=>{const _sc=phase!=="playing"&&!tiene2986;
+              {_g476&&!_so214&&!(_esce3012&&!_solo166&&phase==="playing")/* [bug 30/12] da fuori, in modo campo, il suo posto e' di «Salta» */&&["playing","hl_intro","hl_move","hl_choose","hl_result"].includes(phase)&&!(phase==="playing"&&vis204)&&(()=>{const _sc=phase!=="playing"&&!tiene2986;
                 /* [giro 490 · PO-706 «troppo invasivo nella scena 3D», foto 477-tel-salienti.png] nelle scene il tasto e' discreto come i
                    tasti della testata (giro 475): quadrato 44x44 (tutta area di tocco), fondo scuro semitrasparente, SOLO icona (il modo
                    che arrivera' dopo la scena), niente scritta. Acceso (dopo la scena i salienti) = bordo oro, icona oro e puntino oro, MAI
@@ -14816,17 +14858,17 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                   <button onClick={()=>{try{window.__CPM_GLB_FAIL=null;}catch(_e){}setGlbFail(null);setKickoffHold(false);if(_g196On()){_vai2D196('scelta');return;}/* [giro 196] mai i modelli di ripiego: si gioca in 2D */try{if(typeof window!=='undefined'&&window.__CPM_SHOW_PROC)window.__CPM_SHOW_PROC();}catch(_e2){}}}
                     style={{padding:"9px 18px",borderRadius:RAD.sm,border:"1px solid rgba(255,255,255,0.22)",background:"transparent",color:"rgba(255,255,255,0.62)",fontWeight:700,fontSize:FS.caption,cursor:"pointer",fontFamily:"inherit"}}>{_g196On()?"Gioca la partita in 2D":"Gioca comunque senza modelli 3D"}</button>
                 </div>)}
-              {att196&&!modo2D196&&(phase==="walkout"||phase==="playing")&&(_g1175a()?
-                <AttesaScena1175a marca="attesa196" nome="partita" pct={att196.pct} sotto={att196.motivo==="compila"||att196.motivo==="testa"||att196.motivo==="corpi"?"Ultimi ritocchi: i giocatori si preparano…":null}/>:
+              {(att196||copre3980)&&!modo2D196&&!avviso209&&(phase==="walkout"||phase==="playing"||copre3980)&&(A196=>_g1175a()?
+                <AttesaScena1175a marca="attesa196" nome="partita" pct={A196.pct} sotto={A196.motivo==="compila"||A196.motivo==="testa"||A196.motivo==="corpi"?"Ultimi ritocchi: i giocatori si preparano…":null}/>:
                 <div data-cpm="attesa196" style={{position:"absolute",inset:0,background:"#050814",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",zIndex:42,padding:"0 26px",textAlign:"center"}}>{/* [giro 196 PO-449] schermata d'attesa OPACA: dietro non si vede nessun corpo finche' non sono tutti CGTrader con clip */}
                   <div style={{fontSize:34,marginBottom:8}}>🏟️</div>
                   <div style={{fontSize:FS.bodyLg,fontWeight:900,color:"#f59e0b",letterSpacing:1.6,textTransform:"uppercase",marginBottom:8}}>Caricamento dei giocatori</div>
-                  <div style={{fontSize:FS.small,color:"rgba(255,255,255,0.78)",lineHeight:1.5,maxWidth:320,marginBottom:14}}>{att196.motivo==="compila"||att196.motivo==="testa"||att196.motivo==="corpi"?"Ultimi ritocchi: i giocatori si preparano…":"Stiamo scaricando i giocatori 3D. Con una connessione lenta serve qualche secondo."}</div>
+                  <div style={{fontSize:FS.small,color:"rgba(255,255,255,0.78)",lineHeight:1.5,maxWidth:320,marginBottom:14}}>{A196.motivo==="compila"||A196.motivo==="testa"||A196.motivo==="corpi"?"Ultimi ritocchi: i giocatori si preparano…":"Stiamo scaricando i giocatori 3D. Con una connessione lenta serve qualche secondo."}</div>
                   <div style={{width:"min(260px,70%)",height:8,background:"rgba(255,255,255,0.14)",borderRadius:RAD.pill,overflow:"hidden"}}>
-                    <div data-cpm="attesa196-barra" style={{height:"100%",width:Math.max(4,Math.round((att196.pct||0)*100))+"%",background:"#f59e0b",borderRadius:RAD.pill,transition:"width 0.3s linear"}}/>
+                    <div data-cpm="attesa196-barra" style={{height:"100%",width:Math.max(4,Math.round((A196.pct||0)*100))+"%",background:"#f59e0b",borderRadius:RAD.pill,transition:"width 0.3s linear"}}/>
                   </div>
-                  <div style={{marginTop:8,fontSize:FS.caption,color:"rgba(255,255,255,0.6)",fontVariantNumeric:"tabular-nums"}}>{Math.round((att196.pct||0)*100)}%</div>
-                </div>)}
+                  <div style={{marginTop:8,fontSize:FS.caption,color:"rgba(255,255,255,0.6)",fontVariantNumeric:"tabular-nums"}}>{Math.round((A196.pct||0)*100)}%</div>
+                </div>)(att196||{pct:0.95,motivo:'corpi'})}
               {(()=>{/* [giro 209 PO-470] AVVISO «la partita in 3D non si carica»: tetto superato, caricamento fallito o CH38 fermo. Opaco
                   (dietro non si vede nessun corpo), tasti grandi, area sicura del telefono rispettata. */
                 const _ch209=kickoffHold&&phase==="playing"&&glbFail&&_g196On()&&!_ris2D209();
@@ -15017,7 +15059,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                       if(!el||(typeof window!=='undefined'&&window.__CPM_NO_G1372)||!(!(typeof window!=='undefined'&&window.__CPM_NO918)&&phase==="playing"))return;
                       const f=()=>{try{const pa=el.offsetParent||el.parentElement;const li=document.querySelector('[data-cpm="linguette918"]');if(!pa||!li)return;const pb=pa.getBoundingClientRect(),lb=li.getBoundingClientRect();if(!lb.height)return;
                         const t=Math.round(lb.bottom-pb.top+SP.sm);el.style.top=Math.max(78,t)+"px";}catch(_e){}};f();requestAnimationFrame(f);}}
-                      style={{position:"absolute",top:(!(typeof window!=='undefined'&&window.__CPM_NO918)&&phase==="playing")?78:SP.sm,left:SP.sm,right:SP.sm,zIndex:9,pointerEvents:"none",display:"flex",justifyContent:"center"}}>
+                      style={{position:"absolute",top:(!(typeof window!=='undefined'&&window.__CPM_NO918)&&phase==="playing")?78:SP.sm,left:SP.sm,right:SP.sm,zIndex:9,pointerEvents:"none",display:"flex",justifyContent:"center",...(_esce3012?{animation:"via2756 .6s ease 5s forwards"}:{})/* [bug 30/12] sfuma: non copre piu' portiere e targa */}}>
                       <div style={{display:"inline-flex",alignItems:"center",gap:SP.sm,maxWidth:"100%",padding:"7px 13px",borderRadius:RAD.md,background:_COL918.vetro,border:"1px solid "+_COL918.bordo,borderLeft:"3px solid "+(sentOffRef.current?"#ef4444":"#f0b33a"),boxShadow:"0 6px 20px rgba(0,0,0,0.45)"}}>
                         <span style={{fontSize:FS.bodyLg,lineHeight:1}}>{sentOffRef.current?"\uD83D\uDFE5":"\uD83D\uDD01"}</span>
                         <span style={{minWidth:0}}>
@@ -15026,7 +15068,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                         </span>
                       </div>
                     </div>
-                    <button ref={_rifSalta498} onClick={()=>{clockRef.current=Math.max(clockRef.current,89);setClock(c=>Math.max(c,89));}} data-cpm="salta" style={_f3190?_salta3190:{position:"absolute",bottom:14,right:14,zIndex:25,padding:_dito292?"13px 18px":"9px 16px",borderRadius:RAD.xl,border:"1px solid rgba(255,255,255,0.35)",background:"rgba(0,0,0,0.45)",color:"#fff",fontWeight:700,fontSize:FS.body,cursor:"pointer",backdropFilter:"blur(4px)",fontFamily:"inherit"}}>Salta al fischio finale →</button>
+                    {!(_esce3012&&_solo166)&&<button ref={_rifSalta498} onClick={()=>{clockRef.current=Math.max(clockRef.current,89);setClock(c=>Math.max(c,89));}} data-cpm="salta" style={_f3190?((_esce3012&&_v3972)?{..._salta3190,bottom:Math.round((_h3190-88)/2),width:114,height:42,minHeight:42}:_salta3190):{position:"absolute",bottom:14,right:14,zIndex:25,padding:_dito292?"13px 18px":"9px 16px",borderRadius:RAD.xl,border:"1px solid rgba(255,255,255,0.35)",background:"rgba(0,0,0,0.45)",color:"#fff",fontWeight:700,fontSize:FS.body,cursor:"pointer",backdropFilter:"blur(4px)",fontFamily:"inherit"}}>Salta al fischio finale →</button>}
                   </React.Fragment>
                 );
                 // [7.135.0 collaudo PO «anche quando inizio dalla panchina togliere il livello nero e fare il tasto salta

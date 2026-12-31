@@ -20,7 +20,7 @@ for(const o of corpi.slice(0,3)){let a=o;while(a.parent&&!(a.userData&&a.userDat
  RM.forEach(([x,m])=>{x.material.dispose();x.material=m;});}
 r.setRenderTarget(pt);rt.dispose();P0.salta=true;if(S)S.on=on;window.salva2183(R);`;
 const srv = await startServer(), b = await launchBrowser();
-const gira = async rosso => { let out = null; const r = await apri(b, srv.address().port, 'autografi', { sec: 2, eti: '-g2183' + (rosso ? 1 : 0), flag: rosso ? ['__CPM_NO_G2183'] : [], conta, pagina: p => p.exposeFunction('salva2183', d => { out = d; }) }); return { out: out || [], err: r.pe || [] }; };
+const gira = async rosso => { let out = null; const r = await apri(b, srv.address().port, 'autografi', { sec: 2, eti: '-g2183' + (rosso ? 1 : 0), flag: ['__CPM_NO_G3987'/* giro 3987: qui si giudica la forma del pantalone di prima, che resta la rete di sicurezza */, ...(rosso ? ['__CPM_NO_G2183'] : [])], conta, pagina: p => p.exposeFunction('salva2183', d => { out = d; }) }); return { out: out || [], err: r.pe || [] }; };
 const [V, R] = await Promise.all([gira(false), gira(true)]); await b.close(); srv.close();
 const buoni = o => o.filter(x => x.vita >= 5000);/* i lati coperti da un tavolo o da un altro corpo non si giudicano */
 const sunto = o0 => { const o = buoni(o0); return { n: o.length, conf: o.reduce((a, x) => a + x.conf, 0) / (o.length || 1), max: Math.max(0, ...o.map(x => x.conf)), pezzi: o.reduce((a, x) => a + x.pezzi, 0), area: o.reduce((a, x) => a + x.area, 0) }; }, v = sunto(V.out), q = sunto(R.out);
