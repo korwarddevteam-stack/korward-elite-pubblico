@@ -19563,6 +19563,42 @@ function Modal({open=true,onClose,children,testa,title,footer,width=440,dismissa
     <Chi2797.Provider value={_q?_setChi:null}><ModalPannello testa={testa} title={title} footer={footer} onClose={onClose} dismissable={dismissable} width={width} style={style} cpm={pannelloCpm}>{children}</ModalPannello></Chi2797.Provider>
   </div>);
 }
+/* [conferma Simula · Antonio 31/12 «Il simula questa partita deve avere un messaggio di conferma, perché un giocatore per sbaglio può premerlo»]
+   UNA SOLA FINESTRA DI CONFERMA PER OGNI «SIMULA» DI UNA PARTITA (club, Nazionale, Coppa delle Nazioni, Europeo/Mondiale, pre-partita, 3D che
+   non arriva). Dice avversario e competizione e che non si torna indietro; «Annulla» a sinistra e «Simula» a destra, lontani; Annulla, il velo e
+   Indietro del telefono (data-indietro3984, letto da __CPM_BACK_APP) chiudono senza toccare niente. Un tocco nei primi 450 ms dall'apertura non
+   conta: il secondo tocco di un doppio tocco cade a vuoto. Testi in italiano e in inglese (cpm-lang). Rosso __CPM_NO_GSIMCONF = si simula al
+   primo tocco come prima. Guardiano conferma-simula. */
+const _gSimConf=()=>!(typeof window!=='undefined'&&window.__CPM_NO_GSIMCONF);
+const _enSimConf=()=>{try{return (typeof safeLS!=='undefined'&&safeLS.get("cpm-lang"))==="EN";}catch(_e){return false;}};
+function compSimConf(md,en){const t=md&&md.type;if(t==="national")return en?"National team":"Nazionale";if(t==="cup")return (en?"National Cup":"Coppa Nazionale")+(md.cupRoundName?" · "+md.cupRoundName:"");
+  if(t==="euro_group"||t==="euro")return en?"European cup":"Coppa europea";const g=md&&+md.matchday;return (en?"League":"Campionato")+(g>0?(en?" · matchday "+g:" · "+g+"ª giornata"):"");}
+function ConfermaSimula({info,onSi,onNo}){
+  const en=_enSimConf(),t0=React.useRef(Date.now()),fatto=React.useRef(false);
+  /* il dito che tocca due volte: i tocchi arrivati mentre la pagina disegna la finestra vengono consegnati dopo il disegno, quindi i 450 ms contano dal disegno, non dal calcolo */
+  React.useEffect(()=>{t0.current=Date.now();const r=requestAnimationFrame(()=>{t0.current=Date.now();});return()=>cancelAnimationFrame(r);},[]);
+  const si=()=>{if(fatto.current||Date.now()-t0.current<450){try{window.__CPM_SIMCONF_VUOTO=(window.__CPM_SIMCONF_VUOTO|0)+1;}catch(_e){}return;}fatto.current=true;onSi();};
+  const no=()=>{if(fatto.current)return;fatto.current=true;onNo();};
+  const opp=info&&info.opp,comp=info&&info.comp;
+  return(<Modal open dismissable onClose={no} width={400} z={10060} cpm="simconf" pannelloCpm="simconf-pannello" quadro={{cinema:0}} title={en?"Simulate this match?":"Simulare questa partita?"}>
+    <div data-cpm="simconf-corpo" style={{display:"flex",flexDirection:"column",gap:SP.md}}>
+      {(opp||comp)&&<div style={{display:"flex",flexDirection:"column",gap:2}}>
+        {opp&&<div data-cpm="simconf-avv" style={{fontSize:FS.bodyLg,fontWeight:FW.bold,color:TH.text,lineHeight:1.25}}>{(en?"vs ":"contro ")+opp}</div>}
+        {comp&&<div data-cpm="simconf-comp" style={{fontSize:FS.small,fontWeight:FW.semibold,color:TH.muted,lineHeight:1.3}}>{comp}</div>}</div>}
+      <div style={{fontSize:FS.small,color:TH.text,lineHeight:1.45}}>{en?"The result is decided by the simulation. You won't be able to go back and play it.":"Il risultato lo decide la simulazione. Non potrai tornare indietro a giocarla."}</div>
+      {info&&info.nota&&<div data-cpm="simconf-nota" style={{fontSize:FS.small,color:TH.muted,lineHeight:1.45}}>{info.nota}</div>}
+      <div style={{display:"flex",justifyContent:"space-between",gap:SP.xl,marginTop:SP.xs}}>
+        <Btn data-cpm="simconf-no" data-indietro3984="1" v="secondary" onClick={no} style={{flex:"0 1 42%",minHeight:48}}>{en?"Cancel":"Annulla"}</Btn>
+        <Btn data-cpm="simconf-si" v="primary" onClick={si} style={{flex:"0 1 42%",minHeight:48}}>{en?"Simulate":"Simula"}</Btn>
+      </div>
+    </div>
+  </Modal>);}
+function useConfermaSimula(){
+  const[c,setC]=useState(null);
+  const chiedi=(info,fn,annulla)=>{if(!_gSimConf()||(_CPM_TEST&&window.__CPM_SIMCONF_SALTA===1)/* sul banco (harness) le prove di prima simulano al primo tocco: chi prova la finestra scrive __CPM_SIMCONF_SALTA = 0 */){fn();return;}try{(window.__CPM_SIMCONF=window.__CPM_SIMCONF||[]).push({t:Date.now(),opp:info&&info.opp||null,comp:info&&info.comp||null});}catch(_e){}setC({info:info||{},fn,annulla});};
+  const nodo=c?<ConfermaSimula key={c.info.opp||"x"} info={c.info} onSi={()=>{const f=c.fn;setC(null);f();}} onNo={()=>{const a=c.annulla;setC(null);if(a)a();}}/>:null;
+  return{chiedi,nodo,aperta:!!c};
+}
 /* [7.999.162 PO-230, foto PO sulla 7.999.160: «La tua storia» in finestra mostrava il titolo con la freccia della fisarmonica e poi
    «LA TUA STORIA» dentro, con l'aspetto del riquadro della home] UNA CARD DELLA HOME IN FINESTRA DIVENTA UN MODAL. Si smonta la Card:
    titolo = il titolo della fisarmonica (momento) o, se manca, l'occhiello maiuscolo in testa (o il titolo in grassetto in testa); l'occhiello
@@ -54346,6 +54382,7 @@ function _testi917(dallaPanchina){
   if(!dallaPanchina)return{gioca:"Formazioni, ingresso in campo e tutti i 90 minuti.",solo:(typeof window!=="undefined"&&window.__CPM_NO_G2987)?"Solo le tue azioni, il resto scorre veloce: stesso risultato.":"Solo le tue azioni, senza vedere il campo tra una e l'altra."/* [giro 2987 PO-3214] dice che cosa non si vedra' */};
   return{gioca:"Dalla panchina: entri quando il mister ti chiama.",solo:"Gara veloce fino al tuo ingresso, poi solo le tue azioni."};}
 function MatchdayCard({homeTeam,awayTeam,stadium,stadiumKind=null,attendance,league,onContinue,onSkip,scoutReport,scoutLoading,onShowScout,matchWeight=1,trial2653=false,matchContext,weatherObj=null,kickoffHour=null,onBack=null,onSimulate=null,roundLabel=null,exClub=null,mySide=null,onSolo243=null,padre852=null,benchMin=null}){/* [giro 852] padre852: {nome,consiglio,tribuna} il consiglio del padre nei momenti chiave */const _T917=_testi917(!!benchMin);/* [giro 243 PO-508] onSolo243: «Gioca solo i momenti salienti» da titolare in ogni gara (LiveMatch decide quando) *//* [7.999.49 parte A] mySide: quale delle due e' la squadra del giocatore *//* [7.313.0] exClub: l'avversario e' una EX squadra dell'eroe *//* [7.32.7 collaudo PO] roundLabel: giornata/turno della competizione *//* [7.14.0 collaudo PO «non posso simulare!»] onSimulate: le gare di NAZIONALE entrate dal CTA finivano su questa schermata SENZA uscita né Simula (6.80 vieta l'abbandono) → ora il bottone c'è qui *//* [6.77.0 collaudo PO] onBack: ritorno alla dashboard in caso di cambio idea (prima solo ESC da desktop) */
+  const _simConf13=useConfermaSimula();const _chiediSim13=()=>_simConf13.chiedi({opp:((mySide==="away"?homeTeam:awayTeam)||{}).n||null,comp:roundLabel||league||null},onSimulate);/* [conferma Simula · Antonio 31/12] anche il Simula della pre-partita chiede conferma */
   /* [6.3.3 BUG-WX] meteo/orario REALI (seedati) della partita, passati da LiveMatch → niente più valori
      casuali che cambiavano entrando in campo e a ogni reload. Fallback ai vecchi pick() se assenti. */
   /* [giro 1256 · Antonio 22/12 «bisogna evitarlo assolutamente» lo scorrimento] LA PRE-PARTITA SI ADATTA ALL'ALTEZZA. Dopo ogni disegno,
@@ -54520,7 +54557,7 @@ function MatchdayCard({homeTeam,awayTeam,stadium,stadiumKind=null,attendance,lea
       :<><Btn data-cpm="solo-243" data-pesante213="" onClick={onSolo243} v="secondary" fw style={_g114()?{minHeight:44}:undefined}>Gioca solo i momenti salienti</Btn>
       <div data-cpm="solo-243-nota" style={{fontSize:FS.small,color:TH.muted,lineHeight:1.45}}>{_T917.solo}</div></>)}
       </>)}
-      {onSimulate&&<Btn onClick={onSimulate} v={_b1256?"secondary":"ghost"} fw style={_b1256?_sec1240:(_g114()?{minHeight:44}:undefined)}>Simula la partita</Btn>}{/* [giro 1256] pieno come gli altri secondari */}
+      {_simConf13.nodo}{onSimulate&&<Btn onClick={_chiediSim13} v={_b1256?"secondary":"ghost"} fw style={_b1256?_sec1240:(_g114()?{minHeight:44}:undefined)}>Simula la partita</Btn>}{/* [giro 1256] pieno come gli altri secondari */}
       {onBack&&!_n1233&&<Btn onClick={onBack} v="ghost" fw style={_g114()?{minHeight:44}:undefined}>Torna alla home</Btn>}
       </div>
     </div>);
@@ -54621,8 +54658,8 @@ function MatchdayCard({homeTeam,awayTeam,stadium,stadiumKind=null,attendance,lea
         <Btn onClick={onSkip} v="ghost" style={{flex:0,padding:"7px 12px",fontSize:FS.small}}>Salta →</Btn>
         <Btn onClick={onContinue} fw style={{padding:"13px",fontSize:FS.body}}>📋 Formazioni →</Btn>
       </div>
-      {onSimulate&&(
-        <Btn onClick={onSimulate} v="ghost" fw style={{marginTop:8,padding:"10px",fontSize:FS.small}}>⏩ Simula partita</Btn>
+      {_simConf13.nodo}{onSimulate&&(
+        <Btn onClick={_chiediSim13} v="ghost" fw style={{marginTop:8,padding:"10px",fontSize:FS.small}}>⏩ Simula partita</Btn>
       )}
       {onBack&&(
         <button onClick={onBack} style={{width:"100%",marginTop:10,padding:"9px",borderRadius:RAD.sm,border:"none",background:"transparent",cursor:"pointer",fontFamily:"inherit",fontSize:FS.small,color:TH.muted,fontWeight:600}}>{_no190("A")?"← Torna alla dashboard":"← Torna alla Home"}</button>
@@ -60971,6 +61008,7 @@ const _g3896=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3896);
 function Tic3896({reg,f}){const [n,setN]=useState(0);useEffect(()=>{const g=()=>setN(k=>k+1);reg.current=g;return()=>{if(reg.current===g)reg.current=null;};},[reg]);
   try{const W=window.__CPM_W3896||(window.__CPM_W3896={tic:0,partita:0,saltati:0});W.tic++;}catch(_e){}return f(n);}
 function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN=0,onMatchEnd,isMatchHome=true,benchStart,benchReason="",entryMinute=60,titleStakes=null,mdEuroPhase=null,onQuit=null,onSimulateNat=null,resumeState=null,soloHL=false,onSimula209=null,prePartita246=false,modo903=null,onModo903=null,onTip929=null,onFine3506=null,torneo3770=null}){/* [giro 903 · PO-454] modo903: il modo ricordato («intera»/«salta»/«solo»), scelto col tasto unico della finestra della settimana: la pre-partita si salta e si applica quel modo · onModo903(m): la pre-partita dice alla carriera quale modo hai scelto *//* [giro 929 PO-714] onTip929(k): segna nel salvataggio un suggerimento del primo giorno gia' visto (solo carriera) *//* [giro 246 PO-508] prePartita246: il provino vero (src/17) passa dalla schermata pre-partita *//* [giro 209 PO-470] onSimula209: «Simula» dall'avviso «3D non caricabile» (CareerApp: stesso percorso del tasto Simula) *//* [giro 166 PO-364 C] soloHL: partita a SOLI HIGHLIGHT, scelta nel prompt per le gare senza posta *//* [7.150.0] resumeState: ripresa DENTRO la partita dopo background (clock/punteggio salvati → rientra in fase playing) *//* [7.14.0] onSimulateNat: Simula dal pre-partita per le gare di Nazionale (entrate dal CTA, senza altra uscita) *//* [6.77.0] onQuit: uscita pulita dal matchday (pre-partita, nessuno stato toccato) *//* [6.74.0 QA-28] mdEuroPhase: fase KO della voce calendario → il banner rigori usa lo STESSO seed della risoluzione */
+  const _simConf15=useConfermaSimula();/* [conferma Simula · Antonio 31/12] anche il Simula dell'avviso «la partita in 3D non si carica» chiede conferma */
   const _rsCk138=resumeState?clamp(resumeState.clock|0,1,88):0;/* [7.150.0] minuto di ripresa dopo background (0 = partita normale) */
   /* [giro 3795 · PO-4022] CHI PARTE DALLA PANCHINA (O E' GIA' USCITO) RITROVA LA PARTITA DOV'ERA. L'istantanea si scriveva solo con l'eroe in campo:
      app chiusa mentre era in panchina = partita dal primo minuto; chiusa dopo il cambio = si tornava in campo a prima del cambio, coi minuti da
@@ -73125,10 +73163,10 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                       style={{..._b209,border:"none",background:"#f59e0b",color:"#1a1206"}}>
                       <span style={{fontSize:FS.subhead,fontWeight:FW.black}}>↻ Riprova</span>
                       <span style={{fontSize:FS.caption,fontWeight:FW.semibold,opacity:0.85}}>Carica di nuovo la partita in 3D</span></button>
-                    <button type="button" data-cpm="avviso3d209-simula" className="cpm-press" onClick={_simula209}
+                    <button type="button" data-cpm="avviso3d209-simula" className="cpm-press" onClick={()=>_simConf15.chiedi({opp:(opponent&&(opponent.n||opponent.name))||null,comp:context==="national"||/^euroMondiale/.test(String(context))?(_enSimConf()?"National team":"Nazionale"):context==="cup"?(_enSimConf()?"National Cup":"Coppa Nazionale"):null},_simula209)}
                       style={{..._b209,border:"1px solid rgba(255,255,255,0.35)",background:"rgba(255,255,255,0.08)",color:"#fff"}}>
                       <span style={{fontSize:FS.subhead,fontWeight:FW.black}}>Simula</span>
-                      <span style={{fontSize:FS.caption,fontWeight:FW.semibold,opacity:0.8}}>La partita si gioca da sola: vedi subito il risultato</span></button>
+                      <span style={{fontSize:FS.caption,fontWeight:FW.semibold,opacity:0.8}}>La partita si gioca da sola: vedi subito il risultato</span></button>{_simConf15.nodo}
                   </div>
                 </div>);})()}
               {phase==="walkout"&&walkHold74&&(
@@ -106328,6 +106366,7 @@ function BarraGioca1939({cs,onGo}){
 function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLang,onNewGamePlusCB,onExitToMenu}){
   React.useEffect(()=>{try{if(typeof prepara233==='function')prepara233('partita');}catch(_e){}},[]);/* [giro 233 PO-453] entrando nella carriera (non all'apertura del menu) si chiedono i corpi della partita, con la pillola d'avanzamento: arrivano prima della prima scena 3D */
   const L=LOCALE[lang]||LOCALE.IT;
+  const _simConf=useConfermaSimula();/* [conferma Simula · Antonio 31/12] la finestra di conferma di ogni «Simula» di una partita (src/11) */
   /* [giro 3456 · PO-3683] le aperture in ritardo di questa schermata (40-800 ms) lasciano scritto fino a quando farsi aspettare: «Vai al
      prossimo momento» non cambia settimana prima (vedi _presto3456). Salvataggio e preparazioni usano window.setTimeout: non si aspettano. Il conto e' solo un orario: chi annulla il ritardo non deve dirlo. */
   const _att3456=useRef(0),_g3456=()=>!(window.__CPM_NO_G3456||window.__CPM_NO_G3449);
@@ -108596,7 +108635,7 @@ const getThisWeekMatchday=()=>{
     else if(coachDecision.status==="not_called"&&!_c912){az="non_convocato";}
     else az="gioca";
     try{if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST))(window.__CPM_G1006=window.__CPM_G1006||[]).push({w:player.week||1,az,dec:coachDecision.status,modo:player.modoPartita903||null});}catch(_e){}
-    if(az==="simula")return _sim(null);
+    if(az==="simula"){if(simula302&&!player.injured&&_gSimConf()){const _md=showMatchPrompt;_simConf.chiedi({opp:_md.opponentName,comp:compSimConf(_md,_enSimConf())},()=>_sim(null),()=>{setSimula302(false);setShowMatchPrompt(null);});return;}return _sim(null);}/* [conferma Simula · Antonio 31/12] il Simula della Home chiede prima conferma (rosso __CPM_NO_GSIMCONF) */
     if(az==="primavera")return _sim("Questa settimana la Primavera gioca senza di te");
     if(az==="squalifica")return _sim("Sei squalificato: la partita viene simulata");
     if(az==="non_convocato")return _sim(coachDecision.reason?("Non convocato: "+coachDecision.reason):"Non convocato: la partita viene simulata");
@@ -116032,7 +116071,7 @@ const getThisWeekMatchday=()=>{
           onSkip={()=>{setGuida922(false);setPlayer(p=>({...p,tutorialDone:true,casa3772:arrivo3772(p)}));}}
         />
       )}
-      {_g55c.nodo}{_casa3772.nodo}{/* [giro 2655] */}
+      {_g55c.nodo}{_casa3772.nodo}{_simConf.nodo}{/* [giro 2655] */}
       {simula929&&_sett2655.current!==player.season+"|"+player.week&&guardia929Ref.current&&<Suggerimento929 k="veloce" onChiudi={()=>{setSimula929(false);setPlayer(p=>({...p,suggerimenti929:{...(p.suggerimenti929||{}),veloce:true}}));if(typeof window!=='undefined'){try{(window.__CPM_SUGG929=window.__CPM_SUGG929||[]).push({k:"veloce",chiuso:1});}catch(_e){}}}}/>/* [giro 929 · PO-714] */}
       {/* Week event toast */}
       {weekEvent&&<div style={{position:"fixed",top:70,left:"50%",transform:"translateX(-50%)",background:TH.card,border:"1px solid "+TH.cardBorder,color:TH.text,padding:"12px 20px",borderRadius:RAD.md,fontSize:FS.small,fontWeight:600,zIndex:9998,boxShadow:TH.shadow,maxWidth:340,textAlign:"center"}}>{weekEvent.txt}</div>}
@@ -117797,7 +117836,7 @@ const getThisWeekMatchday=()=>{
                 </button>
                 {/* [giro 2546 · PO-2773] «Simula» spento accanto al tasto giusto era il secondo comando da leggere e non faceva niente: finche' non si puo'
                     usare non si disegna (resta nel documento, spento, col motivo) e il tasto principale prende tutta la larghezza */}
-                <button data-cpm="simula-v2" onClick={_mot?undefined:_natSim?()=>_natSim():()=>handleContinua(true)} disabled={!!_mot} aria-disabled={!!_mot} className={_mot?"":"cpm-press"}
+                <button data-cpm="simula-v2" onClick={_mot?undefined:_natSim?()=>_simConf.chiedi({opp:_natSim===simulateNationsCupMatch?((_nq.opponents||[])[_nq.matchIdx||0]||null):null,comp:_natSim===simulateNationsCupMatch?(_enSimConf()?"Nations Cup":"Coppa delle Nazioni"):((_em&&_em.type)||(_enSimConf()?"National team":"Nazionale"))},_natSim):()=>handleContinua(true)} disabled={!!_mot} aria-disabled={!!_mot} className={_mot?"":"cpm-press"}
                   style={{flex:_g263?"1 1 0":"0 1 auto",minWidth:_g263?0:96,minHeight:_fil?46:52,borderRadius:RAD.md,border:_mot?("1px dashed "+_v(0.5)):_fil?"1px solid "+TINTE.sec:"none",background:_mot?"rgba(0,0,0,0.18)":_fil?"transparent":TINTE.tasto,color:_mot?_ink:TINTE.testo,cursor:_mot?"not-allowed":"pointer",display:(_mot&&_g2544(2546))?"none":"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:2,padding:"6px 12px",fontFamily:"inherit"}}>
                   <span style={{...fsTV(FS.subhead,FW.black),letterSpacing:_fil?"0.01em":"0.06em",textTransform:_fil?"none":"uppercase",lineHeight:1.05}}>{_fil?"Simula questa partita":"Simula"}</span>
                   {_mot&&<span data-cpm="simula-motivo" data-motivo221="" style={{fontSize:FS.caption,fontWeight:FW.semibold,textAlign:"center",lineHeight:1.2}}>{_mot}</span>}
@@ -122481,7 +122520,7 @@ const getThisWeekMatchday=()=>{
                   <span style={{fontWeight:700,fontSize:FS.small}}>{nationalCallupData.opp}</span>
                 </div>
                 {(typeof window!=='undefined'&&window.__CPM_NO_G707)?<Btn v="primary" fw onClick={()=>setScreen("nationalCallup")}>🏟️ Vai alla Convocazione</Btn>
-                :<div style={{display:"flex",gap:8,alignItems:"stretch"}}><Btn data-cpm="gioca-naz707" v="primary" fw onClick={()=>startNationalMatch()} style={{flex:1}}>Gioca la partita</Btn>{!(typeof window!=='undefined'&&window.__CPM_NO_GSIMNAZ)&&<Btn data-cpm="simula-naz" v="ghost" onClick={()=>simulateAndAdvance()} style={{flexShrink:0,whiteSpace:"nowrap"}}>⏩ Simula</Btn>/* [giro Simula-Nazionale] come il club e come Euro/Mondiale/Coppa Nazioni */}</div>/* [giro 707] dritto alla pre-partita, come il club */}
+                :<div style={{display:"flex",gap:8,alignItems:"stretch"}}><Btn data-cpm="gioca-naz707" v="primary" fw onClick={()=>startNationalMatch()} style={{flex:1}}>Gioca la partita</Btn>{!(typeof window!=='undefined'&&window.__CPM_NO_GSIMNAZ)&&<Btn data-cpm="simula-naz" v="ghost" onClick={()=>_simConf.chiedi({opp:nationalCallupData.opp,comp:_enSimConf()?"National team":"Nazionale"},()=>simulateAndAdvance())} style={{flexShrink:0,whiteSpace:"nowrap"}}>⏩ Simula</Btn>/* [giro Simula-Nazionale] come il club e come Euro/Mondiale/Coppa Nazioni */}</div>/* [giro 707] dritto alla pre-partita, come il club */}
               </Card>
             )}
 
@@ -122589,7 +122628,7 @@ const getThisWeekMatchday=()=>{
                 </div>
                 <div style={{display:"flex",gap:8,alignItems:"stretch"}}>{/* [7.9.0 direttiva PO] anche la Coppa delle Nazioni è simulabile */}
                   <Btn v="primary" fw onClick={()=>startNationsCupMatch()} style={{flex:1}}>⚽ Gioca Partita</Btn>
-                  <Btn v="ghost" onClick={simulateNationsCupMatch} style={{flexShrink:0,whiteSpace:"nowrap"}}>⏩ Simula</Btn>
+                  <Btn v="ghost" onClick={()=>_simConf.chiedi({opp:(q.opponents||[])[q.matchIdx||0]||null,comp:_enSimConf()?"Nations Cup":"Coppa delle Nazioni"},simulateNationsCupMatch)} style={{flexShrink:0,whiteSpace:"nowrap"}}>⏩ Simula</Btn>
                 </div>
                 {!player.injured&&<AvvisoSalienti290 style={{marginTop:6}}/>/* [giro 290] */}
                 {!_g246()&&_g229()&&!player.injured&&<Btn data-cpm="solo-229-nc" v="secondary" fw onClick={()=>{soloChiesta166Ref.current=true;startNationsCupMatch();}} style={{marginTop:8}}>Gioca solo i momenti salienti</Btn>/* [giro 229] anche nei tornei della Nazionale */}
@@ -122696,7 +122735,7 @@ const getThisWeekMatchday=()=>{
                       ⚽ Gioca {em.phase==="qualificazioni"?`Qualificazione ${qual1662(player,em).g}/${qual1662(player,em).tot}`:em.phase==="group"?`Girone · Giornata ${(em.groupMatchIdx||0)+1}/3`:(EM_KO_LABEL[em.koPhase]||"Fase KO")}
                     </Btn>
                     {/* [6.56.0 collaudo PO «le partite della nazionale perché non si possono simulare??»] */}
-                    <Btn v="ghost" onClick={simulaEM3246} style={{flexShrink:0,whiteSpace:"nowrap"}}>⏩ Simula</Btn>
+                    <Btn v="ghost" onClick={()=>_simConf.chiedi({opp:null,comp:(em.type||(_enSimConf()?"National team":"Nazionale"))+" · "+(em.phase==="qualificazioni"?(_enSimConf()?"qualifier":"qualificazione"):em.phase==="group"?(_enSimConf()?"group":"girone"):(EM_KO_LABEL[em.koPhase]||"KO"))},simulaEM3246)} style={{flexShrink:0,whiteSpace:"nowrap"}}>⏩ Simula</Btn>
                   </div>
                 )}
                 {!em.champion&&!em.eliminated&&!em.done&&!player.injured&&<AvvisoSalienti290 style={{marginTop:6}}/>/* [giro 290] */}
@@ -124560,7 +124599,7 @@ function App(){
         const testo=b=>((b.getAttribute("aria-label")||"")+"|"+(b.innerText||"").trim()).toLowerCase();
         const esce=b=>testo(b).split("|").some(t=>/^\W*(chiudi|salta|annulla|indietro|torna|rimanda a dopo|più tardi|ci penso|ho capito|continua|tocca per continuare)\b/.test(t)||/^[×✕‹←]$/.test(t.trim()));
         if(q&&!(campo&&vis(campo))){const bt=[...q.querySelectorAll('button,[role="button"]')].filter(vis);
-          const x=bt.find(b=>/^\W*(chiudi|annulla|indietro|torna|rimanda a dopo|più tardi)\b/.test(testo(b).split("|")[1])||/^chiudi/.test(testo(b))||/^[×✕‹←]$/.test((b.innerText||"").trim()))||bt.find(esce)||(bt.length===1&&!/firm|accett|confer|rinnov|trasfer|compr|pag|acquist|rifiut|scegli/i.test(bt[0].textContent||"")?bt[0]:null);
+          const x=bt.find(b=>b.hasAttribute("data-indietro3984"))/* [conferma Simula] Indietro = Annulla, anche in inglese */||bt.find(b=>/^\W*(chiudi|annulla|indietro|torna|rimanda a dopo|più tardi)\b/.test(testo(b).split("|")[1])||/^chiudi/.test(testo(b))||/^[×✕‹←]$/.test((b.innerText||"").trim()))||bt.find(esce)||(bt.length===1&&!/firm|accett|confer|rinnov|trasfer|compr|pag|acquist|rifiut|scegli/i.test(bt[0].textContent||"")?bt[0]:null);
           if(x){x.click();return "handled";}
           if(!bt.length){q.click();return "handled";}
           _avv1570("Scegli una risposta per andare avanti.");return "stay";}
@@ -124570,7 +124609,7 @@ function App(){
         const _vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0;};
         const _dl=[...document.querySelectorAll('[role="dialog"]')].filter(_vis);const _d=_dl[_dl.length-1];
         if(_d){const _bt=[..._d.querySelectorAll("button")].filter(_vis);
-          const _x=_bt.find(b=>b.getAttribute("aria-label")==="Chiudi"||/^(chiudi|[×✕])$/i.test((b.textContent||"").trim()));
+          const _x=_bt.find(b=>b.hasAttribute("data-indietro3984")||b.getAttribute("aria-label")==="Chiudi"||/^(chiudi|[×✕])$/i.test((b.textContent||"").trim()));
           const _unico=_bt.length===1&&!/firm|accett|confer|rinnov|trasfer|compr|pag|acquist|rifiut|scegli/i.test(_bt[0].textContent||"")?_bt[0]:null;
           if(_x||_unico){(_x||_unico).click();return "handled";}
           _avv1570("Scegli una risposta per chiudere la finestra.");return "stay";}

@@ -1078,6 +1078,42 @@ function Modal({open=true,onClose,children,testa,title,footer,width=440,dismissa
     <Chi2797.Provider value={_q?_setChi:null}><ModalPannello testa={testa} title={title} footer={footer} onClose={onClose} dismissable={dismissable} width={width} style={style} cpm={pannelloCpm}>{children}</ModalPannello></Chi2797.Provider>
   </div>);
 }
+/* [conferma Simula · Antonio 31/12 «Il simula questa partita deve avere un messaggio di conferma, perché un giocatore per sbaglio può premerlo»]
+   UNA SOLA FINESTRA DI CONFERMA PER OGNI «SIMULA» DI UNA PARTITA (club, Nazionale, Coppa delle Nazioni, Europeo/Mondiale, pre-partita, 3D che
+   non arriva). Dice avversario e competizione e che non si torna indietro; «Annulla» a sinistra e «Simula» a destra, lontani; Annulla, il velo e
+   Indietro del telefono (data-indietro3984, letto da __CPM_BACK_APP) chiudono senza toccare niente. Un tocco nei primi 450 ms dall'apertura non
+   conta: il secondo tocco di un doppio tocco cade a vuoto. Testi in italiano e in inglese (cpm-lang). Rosso __CPM_NO_GSIMCONF = si simula al
+   primo tocco come prima. Guardiano conferma-simula. */
+const _gSimConf=()=>!(typeof window!=='undefined'&&window.__CPM_NO_GSIMCONF);
+const _enSimConf=()=>{try{return (typeof safeLS!=='undefined'&&safeLS.get("cpm-lang"))==="EN";}catch(_e){return false;}};
+function compSimConf(md,en){const t=md&&md.type;if(t==="national")return en?"National team":"Nazionale";if(t==="cup")return (en?"National Cup":"Coppa Nazionale")+(md.cupRoundName?" · "+md.cupRoundName:"");
+  if(t==="euro_group"||t==="euro")return en?"European cup":"Coppa europea";const g=md&&+md.matchday;return (en?"League":"Campionato")+(g>0?(en?" · matchday "+g:" · "+g+"ª giornata"):"");}
+function ConfermaSimula({info,onSi,onNo}){
+  const en=_enSimConf(),t0=React.useRef(Date.now()),fatto=React.useRef(false);
+  /* il dito che tocca due volte: i tocchi arrivati mentre la pagina disegna la finestra vengono consegnati dopo il disegno, quindi i 450 ms contano dal disegno, non dal calcolo */
+  React.useEffect(()=>{t0.current=Date.now();const r=requestAnimationFrame(()=>{t0.current=Date.now();});return()=>cancelAnimationFrame(r);},[]);
+  const si=()=>{if(fatto.current||Date.now()-t0.current<450){try{window.__CPM_SIMCONF_VUOTO=(window.__CPM_SIMCONF_VUOTO|0)+1;}catch(_e){}return;}fatto.current=true;onSi();};
+  const no=()=>{if(fatto.current)return;fatto.current=true;onNo();};
+  const opp=info&&info.opp,comp=info&&info.comp;
+  return(<Modal open dismissable onClose={no} width={400} z={10060} cpm="simconf" pannelloCpm="simconf-pannello" quadro={{cinema:0}} title={en?"Simulate this match?":"Simulare questa partita?"}>
+    <div data-cpm="simconf-corpo" style={{display:"flex",flexDirection:"column",gap:SP.md}}>
+      {(opp||comp)&&<div style={{display:"flex",flexDirection:"column",gap:2}}>
+        {opp&&<div data-cpm="simconf-avv" style={{fontSize:FS.bodyLg,fontWeight:FW.bold,color:TH.text,lineHeight:1.25}}>{(en?"vs ":"contro ")+opp}</div>}
+        {comp&&<div data-cpm="simconf-comp" style={{fontSize:FS.small,fontWeight:FW.semibold,color:TH.muted,lineHeight:1.3}}>{comp}</div>}</div>}
+      <div style={{fontSize:FS.small,color:TH.text,lineHeight:1.45}}>{en?"The result is decided by the simulation. You won't be able to go back and play it.":"Il risultato lo decide la simulazione. Non potrai tornare indietro a giocarla."}</div>
+      {info&&info.nota&&<div data-cpm="simconf-nota" style={{fontSize:FS.small,color:TH.muted,lineHeight:1.45}}>{info.nota}</div>}
+      <div style={{display:"flex",justifyContent:"space-between",gap:SP.xl,marginTop:SP.xs}}>
+        <Btn data-cpm="simconf-no" data-indietro3984="1" v="secondary" onClick={no} style={{flex:"0 1 42%",minHeight:48}}>{en?"Cancel":"Annulla"}</Btn>
+        <Btn data-cpm="simconf-si" v="primary" onClick={si} style={{flex:"0 1 42%",minHeight:48}}>{en?"Simulate":"Simula"}</Btn>
+      </div>
+    </div>
+  </Modal>);}
+function useConfermaSimula(){
+  const[c,setC]=useState(null);
+  const chiedi=(info,fn,annulla)=>{if(!_gSimConf()||(_CPM_TEST&&window.__CPM_SIMCONF_SALTA===1)/* sul banco (harness) le prove di prima simulano al primo tocco: chi prova la finestra scrive __CPM_SIMCONF_SALTA = 0 */){fn();return;}try{(window.__CPM_SIMCONF=window.__CPM_SIMCONF||[]).push({t:Date.now(),opp:info&&info.opp||null,comp:info&&info.comp||null});}catch(_e){}setC({info:info||{},fn,annulla});};
+  const nodo=c?<ConfermaSimula key={c.info.opp||"x"} info={c.info} onSi={()=>{const f=c.fn;setC(null);f();}} onNo={()=>{const a=c.annulla;setC(null);if(a)a();}}/>:null;
+  return{chiedi,nodo,aperta:!!c};
+}
 /* [7.999.162 PO-230, foto PO sulla 7.999.160: «La tua storia» in finestra mostrava il titolo con la freccia della fisarmonica e poi
    «LA TUA STORIA» dentro, con l'aspetto del riquadro della home] UNA CARD DELLA HOME IN FINESTRA DIVENTA UN MODAL. Si smonta la Card:
    titolo = il titolo della fisarmonica (momento) o, se manca, l'occhiello maiuscolo in testa (o il titolo in grassetto in testa); l'occhiello

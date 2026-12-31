@@ -2305,6 +2305,7 @@
     "guida-riunione-3965": "node guida-riunione-3965.mjs && CPM_ROSSO=1 node guida-riunione-3965.mjs",
     "copertina-3967": "node copertina-3967.mjs && CPM_ROSSO=1 node copertina-3967.mjs",
     "maglia-3966": "node maglia-3966.mjs && CPM_ROSSO=1 node maglia-3966.mjs",
+    "conferma-simula": "node conferma-simula.mjs",
     "tu-825": "node tu-825.mjs && CPM_ROSSO=1 node tu-825.mjs",
     "menu-salva-3012": "node menu-salva-3012.mjs && CPM_ROSSO=1 node menu-salva-3012.mjs",
     "espulso-3012": "CPM_ESP=1 CPM_CASI=titolare CPM_PARTE=verde node simula-215.mjs && ! CPM_ESP=1 CPM_ESPROSSO=1 CPM_CASI=titolare CPM_PARTE=verde node simula-215.mjs",

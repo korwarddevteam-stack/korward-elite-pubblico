@@ -104,7 +104,7 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.
    decidere il gioco. */
 const _SEGNO2797 = Buffer.from('<script>if(window.__CPM_G2794==null&&!/[?&]filo=1/.test(location.search))window.__CPM_G2794=0;</script>');
 /* [giro 3926] la guida dei cronisti nelle carriere gia' avviate coprirebbe i tasti a centinaia di guardiani che aprono salvataggi: sul banco e' spenta. Chi la prova scrive __CPM_NO_G3926 = 0 */
-const _SEGNO3926 = Buffer.from('<script>if(window.__CPM_NO_G3926==null)window.__CPM_NO_G3926=1;</script>');
+const _SEGNO3926 = Buffer.from('<script>if(window.__CPM_NO_G3926==null)window.__CPM_NO_G3926=1;if(window.__CPM_SIMCONF_SALTA==null)window.__CPM_SIMCONF_SALTA=1;</script>');/* [conferma Simula] anche la conferma prima di Simula e' saltata sul banco */
 function _filo2797(d) { const b = Buffer.isBuffer(d) ? d : Buffer.from(d); const i = b.indexOf('<head>'); return i < 0 ? b : Buffer.concat([b.subarray(0, i + 6), _SEGNO3926, ...(process.env.CPM_FILO === '1' ? [] : [_SEGNO2797]), b.subarray(i + 6)]); }
 export function startServer(root = ROOT) {
   return new Promise(resolve => {
@@ -182,6 +182,8 @@ export async function installCdnRoutes(page) {
   /* [giro 2797] i guardiani vecchi misurano l'interfaccia a sei schede anche quando «Il filo» e' acceso per tutti (ACCESO2794 in src/17): chi prova il filo
      scrive __CPM_G2794 = 1 di suo o apre con ?filo=1; CPM_FILO=1 lascia decidere il gioco */
   await page.addInitScript(() => { if (window.__CPM_NO_G3926 == null) window.__CPM_NO_G3926 = 1; });
+  /* [conferma Simula · Antonio 31/12] la conferma prima di «Simula» spezzerebbe le 36 prove che premono Simula una volta: sul banco si salta. Chi la prova scrive __CPM_SIMCONF_SALTA = 0 (guardiano conferma-simula) */
+  await page.addInitScript(() => { if (window.__CPM_SIMCONF_SALTA == null) window.__CPM_SIMCONF_SALTA = 1; });
   if (process.env.CPM_FILO !== '1') await page.addInitScript(() => { if (window.__CPM_G2794 == null && !/[?&]filo=1/.test(location.search)) window.__CPM_G2794 = 0; });
   await page.route(/^https?:\/\/(cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net)\//, route => {
     const url = route.request().url();
