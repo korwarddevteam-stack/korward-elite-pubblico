@@ -16,7 +16,7 @@ const SRC = fs.readFileSync(path.join(REPO, 'src/12-three-match-view.jsx'), 'utf
 const i0 = SRC.indexOf('/* STERZATA570-INIZIO */'), i1 = SRC.indexOf('/* STERZATA570-FINE */'), j0 = SRC.indexOf('/* TUNNEL585-INIZIO */'), j1 = SRC.indexOf('/* TUNNEL585-FINE */');
 const f0 = SRC.indexOf('const DUR577='), f1 = SRC.indexOf('\n', SRC.indexOf('function _fermo577('));
 if (i0 < 0 || i1 < 0 || j0 < 0 || j1 < 0 || f0 < 0 || f1 < 0) { console.log('marcatori STERZATA570/TUNNEL585/_fermo577 assenti in src/12'); process.exit(2); }
-const FN = SRC.slice(i0, i1) + '\n' + SRC.slice(j0, j1) + '\n' + SRC.slice(f0, SRC.indexOf('\n', f0)) + '\n' + SRC.slice(SRC.indexOf('function _fermo577('), f1) + '\nwindow._tunnel585=_tunnel585;window._gambe585=(idle,root)=>_sterzata570(_fermo577(idle),root,1,"gambe585",CHIAVI585D);';
+const FN = "\nfunction _sterzata570(base,root,lato,nome,K){return _sterzata570v(base,root,lato,nome,K);}\n" + SRC.slice(i0, i1) + '\n' + SRC.slice(j0, j1) + '\n' + SRC.slice(f0, SRC.indexOf('\n', f0)) + '\n' + SRC.slice(SRC.indexOf('function _fermo577('), f1) + '\nwindow._tunnel585=_tunnel585;window._gambe585=(idle,root)=>_sterzata570(_fermo577(idle),root,1,"gambe585",CHIAVI585D);';
 const CORPO = path.join(REPO, 'assets/cgtrader-review-lod1-kit-adapter.glb');
 export async function provini(out = OUT) {
   fs.mkdirSync(out, { recursive: true });
