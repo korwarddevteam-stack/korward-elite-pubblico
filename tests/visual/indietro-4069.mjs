@@ -7,7 +7,7 @@
    SCELTA   una finestra con due risposte non si chiude e non sceglie da sola: domanda, «Resta» la lascia aperta
    PROVINI  pre-partita del provino: domanda, «Esci» → Home con «Riprendi i provini» → di nuovo nel provino · OFFERTE uguale, con lo stesso salvataggio libero
    APP      gli stessi passi con la pagina in modalita' app (rientro in partita, pausa, domanda, uscita; provini)
-   ROSSO (CPM_ROSSO=1, __CPM_NO_G4069): dall'analisi la freccia non torna indietro. Uso: node indietro-4069.mjs · CPM_FOTO=<cartella> · CPM_PARTI=partita,provini,offerte,app */
+   ROSSO (CPM_ROSSO=1, __CPM_NO_G4069): dalle offerte dei club cinque Indietro non hanno effetto. Uso: node indietro-4069.mjs · CPM_FOTO=<cartella> · CPM_PARTI=partita,provini,offerte,app */
 if (!process.env.CPM_CHROME) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 import fs from 'node:fs';
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
@@ -23,17 +23,19 @@ const apri = async (memoria, app) => { const c = await b.newContext({ viewport: 
 const st = p => p.evaluate(() => { const V = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden'; }, M = window.__CPM_BACK_MATCH, z = document.querySelector('[data-cpm="pausa475"]');
   return { fase: M ? M.fase : null, domanda: (document.querySelector('[data-cpm="esci4069-pannello"]') || {}).innerText || '', analisi: !!document.querySelector('[data-cpm="analisi217"]'), nav: !!document.querySelector('.cpm-nav-tabs'), pausa: z && V(z) ? z.getAttribute('aria-pressed') : null, testo: document.body.innerText.replace(/\s+/g, ' ') }; }).catch(() => null);
 const indietro = async (p, t = 700) => { await p.goBack({ timeout: 4000 }).catch(() => null); await sleep(t); return st(p); };
-const tocca = (p, re, sel = 'button') => p.evaluate(([r, s]) => { const x = [...document.querySelectorAll(s)].filter(e => e.getBoundingClientRect().width > 0 && !e.disabled).find(e => new RegExp(r, 'i').test((e.innerText || '').trim()) || new RegExp(r, 'i').test(e.getAttribute('data-cpm') || '')); if (x) x.click(); return !!x; }, [re, sel]);
+const tocca = (p, re, sel = 'button') => p.evaluate(([r, s]) => { const x = [...document.querySelectorAll(s)].filter(e => e.getBoundingClientRect().width > 0 && !e.disabled).find(e => new RegExp(r, 'i').test((e.innerText || '').trim()) || new RegExp(r, 'i').test(e.getAttribute('data-cpm') || '')); if (x) { document.body.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));/* il dito vero riarma la guardia dell'Indietro */ x.click(); } return !!x; }, [re, sel]);
 const finche = async (p, f, n = 60) => { for (let i = 0; i < n; i++) { const s = await st(p); if (s && f(s)) return s; await sleep(500); } return st(p); };
 const foto = async (p, n) => { if (FOTO) await p.screenshot({ path: `${FOTO}/${n}.png` }).catch(() => null); };
 const alPre = async p => { await p.evaluate(() => { window.__CPM_CAREER.dismiss(); return window.__CPM_CAREER.playMatch(); }); const s = await finche(p, s => s.fase === 'matchday'); await sleep(2500); return s; };
 let memoriaPartita = null;
-if (PARTI.includes('partita') || PARTI.includes('app') || ROSSO) { const p = await apri({ 'cpm-v3': JSON.stringify(SAVE) });
+if (ROSSO) { const p = await apri({ 'cpm-trial-prog': JSON.stringify({ ph: 'offers', p: { ...SAVE.player, proStatus: 'u18', season: 1, week: 1, matchHistory: [], calendar: [], club: null }, res: [1, 2, 3].map(() => ({ goals: 1, assists: 1, rating: 7, gf: 2, gs: 1 })), slot: 1 }) }, true);
+  await sleep(2500); let s = await st(p); const t0 = s.testo; for (let i = 0; i < 5; i++) s = await indietro(p); const cade = !s.domanda && /offert|club/i.test(t0) && !/Nuova carriera/.test(s.testo);
+  console.log(cade ? '✅ indietro-4069 rosso: dalle offerte cinque Indietro non portano da nessuna parte' : '❌ indietro-4069 rosso: non cade (' + s.testo.slice(0, 160) + ')'); await b.close(); srv.close(); process.exit(cade ? 0 : 1); }
+if (PARTI.includes('partita') || PARTI.includes('app')) { const p = await apri({ 'cpm-v3': JSON.stringify(SAVE) });
   await tocca(p, '^Continua'); await p.waitForFunction(() => !!document.querySelector('.cpm-nav-tabs button') && !!window.__CPM_CAREER, null, { timeout: 60000 }); await sleep(800);
   await alPre(p); await tocca(p, "^Studia l.avversario"); let s = await finche(p, s => s.analisi, 20); await foto(p, 'analisi');
   if (!s.analisi) dice(false, 'NON GIUDICATO: analisi non aperta (' + s.testo.slice(0, 120) + ')');
   s = await indietro(p);
-  if (ROSSO) { const cade = s.analisi; console.log(cade ? '✅ indietro-4069 rosso: dall\'analisi la freccia non torna indietro' : '❌ indietro-4069 rosso: non cade'); await b.close(); srv.close(); process.exit(cade ? 0 : 1); }
   dice(!s.analisi && s.fase === 'matchday', 'analisi → pre-partita'); 
   await tocca(p, 'gioca-336'); s = await finche(p, s => s.fase === 'formations'); await sleep(1500); dice(s.fase === 'formations', 'si arriva alle formazioni');
   for (let i = 0; i < 4 && s && s.fase === 'formations'; i++) s = await indietro(p); dice(s && s.fase === 'matchday', 'formazioni → pre-partita (e non in campo)');

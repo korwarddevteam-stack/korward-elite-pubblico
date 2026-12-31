@@ -28,6 +28,6 @@ await b.close(); srv.close();
 console.log(JSON.stringify(r)); if (errs && errs.length) console.log('errori: ' + errs.slice(0, 3).join(' | '));
 const giud = !!(r.tip && r.tip.k);
 const verde = giud && r.tip.tag === 'BUTTON' && r.tip.h >= 44 && r.back === 'handled' && r.dopo === false && r.salvata === true;
-const vecchio = giud && r.tip.tag !== 'BUTTON' && r.back === 'stay' && r.dopo === true;
+const vecchio = giud && r.tip.tag !== 'BUTTON' && (r.back === 'stay' || r.back === 'handled'/* [giro 4069] ora si apre la domanda «Vuoi uscire?», il suggerimento resta */) && r.dopo === true;
 console.log(`[${ROSSO ? 'rosso' : 'verde'}] sugg-1574: ${giud ? (verde ? 'Indietro chiude il suggerimento' : vecchio ? 'Indietro NON chiude il suggerimento' : 'altro: ' + JSON.stringify(r)) : 'non giudicato (nessun suggerimento)'}`);
 process.exit(ROSSO ? (vecchio ? 0 : 1) : (verde && !(errs && errs.length) ? 0 : 1));

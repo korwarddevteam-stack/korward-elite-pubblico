@@ -407,5 +407,20 @@
 "Mancano {0} settimane al salto": "{0} weeks until the big step",
 "Il salto è adesso": "The big step is now",
 "A fine stagione diventi professionista. Se convinci sali in prima squadra, altrimenti ti aspetta un posto da titolare in Lega B.": "At the end of the season you turn professional. Impress and you move up to the first team; otherwise a starting place in League B is waiting for you.",
-"Sei in Primavera: si apre quando diventi professionista": "You're in the youth team: this opens when you turn professional"
+"Sei in Primavera: si apre quando diventi professionista": "You're in the youth team: this opens when you turn professional",
+"Vuoi uscire?": "Leave now?",
+"Le offerte dei club restano valide: le ritrovi dalla schermata iniziale.": "The clubs' offers stay open: you'll find them on the home screen.",
+"Vuoi uscire dal provino?": "Leave this trial?",
+"Questo provino si rigioca dall'inizio. Quelli già finiti restano: li ritrovi dalla schermata iniziale.": "You'll replay this trial from the start. The ones you've finished are kept: you'll find them on the home screen.",
+"Vuoi uscire dai provini?": "Leave the trials?",
+"Li ritrovi dalla schermata iniziale, da dove sei arrivato.": "You can pick them up from the home screen, right where you left off.",
+"Vuoi uscire dalla partita?": "Leave the match?",
+"La partita si ferma al {0}' e la riprendi con «Continua».": "The match stops at {0}' and you resume it with \"Continue\".",
+"I rigori non si possono riprendere: la partita si rigioca dall'inizio.": "A shootout can't be resumed: you'll replay the match from the start.",
+"La partita si rigioca dall'inizio, quando vuoi.": "You'll replay the match from the start, whenever you like.",
+"Per andare avanti qui serve una risposta. Se esci, la carriera resta salvata fino a questo punto, ma questa domanda potrebbe non tornare.": "You need to answer to go on here. If you leave, your career is saved up to this point, but this question may not come back.",
+"Resta": "Stay",
+"Esci": "Leave",
+"Riprendi i provini": "Resume the trials",
+"Torna alle offerte dei club": "Back to the club offers"
 }
