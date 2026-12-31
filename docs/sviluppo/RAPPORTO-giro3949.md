@@ -28,9 +28,9 @@ Vale dopo lo stop, dopo la girata e sul tiro di prima da cross basso. Esiti, pro
 
 **Guardiani adeguati.** piede-pallone-1887: il tiro nuovo tocca il pallone a 0,43 s di clip, non a meta' durata. girata-compagno-3914 e gira-pallone-2934: 3949 spento nei due bracci (giudicano la girata di riserva).
 
-gol-compagno-veloce-2957: 3949 spento nei due bracci, col tiro nuovo il braccio rosso non separava (il pallone parte un metro piu' avanti); il braccio verde e' verde anche col tiro nuovo (22,3-22,9 u/s, minimo 19).
+gol-compagno-veloce-2957: il braccio rosso balla (anche col 3949 spento: a volte il fotogramma cade dopo il rallentamento), ora si ripete fino a 3 volte; il braccio verde non cambia ed e' sempre verde (22,0-22,9 u/s, minimo 19).
 
-**Verdi.** calcio-compagno-3949, girata-vera-3948, girata-compagno-3914, gira-pallone-2934, stop-1891, piede-pallone-1887 (7 scene, piede a 0,09-0,33 u), tiro-compagno-1888, tiro-compagno-2721, doppio-calcio-1885, testa-lontana-2966, gira-passi-3763, consegna-1892, consegna-2140, compagno-sbaglia-2141, molla-compagno-3484, marcatore-vero-3169, tiro-centrocampo-3653, frozen-mate, volano-366, accompagna-ripartenza-3913, parata-prato-3915, squad-react, gol-compagno-2779, gol-compagno-fermo-3532, palo-compagno-3859, finalizzatore-415 (un braccio per processo), mappa-unica, test:logic.
+**Verdi.** calcio-compagno-3949, girata-vera-3948, girata-compagno-3914, gira-pallone-2934, stop-1891, piede-pallone-1887 (7 scene, piede a 0,09-0,33 u), tiro-compagno-1888, tiro-compagno-2721, doppio-calcio-1885, testa-lontana-2966, gira-passi-3763, consegna-1892, consegna-2140, compagno-sbaglia-2141, molla-compagno-3484, marcatore-vero-3169, tiro-centrocampo-3653, frozen-mate, volano-366, accompagna-ripartenza-3913, parata-prato-3915, squad-react, gol-compagno-2779, gol-compagno-veloce-2957, gol-compagno-fermo-3532, palo-compagno-3859, finalizzatore-415 (un braccio per processo), mappa-unica, test:logic.
 
 **Da sapere.** aim-latch: rosso alla prima corsa (134 rilasci), poi verde in 6 corse su 6, l'ultima da 400 s con gli stessi 19 rilasci del gioco senza 3949. La causa di quella prima corsa non l'ho trovata.
 
