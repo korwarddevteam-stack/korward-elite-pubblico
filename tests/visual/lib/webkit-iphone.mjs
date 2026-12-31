@@ -14,7 +14,8 @@ export const FORMATO = F, NOME = Q;
 const dev = { ...devices[F.d], viewport: { width: F.vp[0], height: F.vp[1] }, screen: devices[F.d].screen }; delete dev.defaultBrowserType; if (process.env.CPM_DSF) dev.deviceScaleFactor = +process.env.CPM_DSF;
 const err = [];
 /* in Safari 100vh e' l'altezza SENZA la sua barra: piu' alta di cio' che si vede (dvh e innerHeight no). Qui 80 px in piu' nei due formati col browser */
-const alto = t => F.m ? t : t.replace(/(?<![\w.}])(\d+(?:\.\d+)?)vh\b/g, (_, n) => `calc(${n}vh + ${+(n * .8).toFixed(1)}px)`);
+const alto = t => F.m ? t : t.replace(/(?<![\w.}])(\d+(?:\.\d+)?)vh\b/g, (_, n) => `calc(${n}vh + ${+(n * .8).toFixed(1)}px)`)
+  .replace(/const alto(4044)\s*=[^;]+;/, "const alto$1 = n => _ios$1() ? n + 'dvh' : 'calc(' + n + 'vh + ' + n * .8 + 'px)';");
 const margini = t => F.m ? t.replace(/env\(\s*safe-area-inset-(top|bottom|left|right)\s*(?:,\s*0(?:px)?\s*)?\)/g, (_, k) => F.m[k] + 'px') : t;
 const _cr = chromium.launch.bind(chromium);
 chromium.launch = async (op) => { const b = process.env.CPM_MOTORE === 'chromium' ? await _cr({ executablePath: process.env.CPM_CHROME, args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--ignore-gpu-blocklist'], ...op }) : await webkit.launch(), nuovo = b.newContext.bind(b);

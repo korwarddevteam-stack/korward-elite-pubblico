@@ -1534,7 +1534,7 @@ function App(){
            finestra sale (al massimo tutta l'altezza meno i margini). Il telefono (<768) non cambia. Rosso __CPM_NO_G373A = com'era. */
         @media(min-width:768px){.cpm-velo150.cpm-scena150{flex-direction:column!important;justify-content:flex-start!important;padding-top:${SP.lg}px!important;}.cpm-velo150.cpm-scena150::before{content:"";display:block;flex:0 1 31vh;min-height:0;}.cpm-velo150.cpm-scena150>.cpm-pan150{flex-shrink:0;margin-top:auto!important;margin-bottom:auto!important;max-height:calc(100vh - ${2*SP.lg}px)!important;}}`}
         ${_noG160()?'':`/* [giro 160, aperto dal giro 150] SUL TELEFONO le finestre dentro lo scorrimento della home (.cpm-scroll, zoom 1,12) uscivano di 3-4 px sopra e sotto: il pannello porta maxHeight 90vh, che sotto lo zoom diventa ~101vh (misurato 806 px su 800 al 360, 851 su 844 al 390: offerta e privacy). Stessa correzione del giro 150 per PC e tablet: la misura si divide per 1,12. Rosso: banco noG160. */
-        @media(max-width:767px){.cpm-scroll .cpm-velo150>.cpm-pan150{max-height:calc(90vh / 1.12)!important;}}`}
+        @media(max-width:767px){.cpm-scroll .cpm-velo150>.cpm-pan150{max-height:calc(${alto4044(90)} / 1.12)!important;}}`}
         .cpm-page{width:100%;}
         @media(min-width:900px){.cpm-page{max-width:960px;margin:0 auto;}}
         @media(min-width:1280px){.cpm-page{max-width:1140px;}}

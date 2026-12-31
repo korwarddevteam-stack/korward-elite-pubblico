@@ -30,6 +30,12 @@ const{useState,useEffect,useRef,useCallback}=React;
    La OffscreenCanvas dipinta in memoria resta intera: da qui ogni tela creata dal codice (sono tutte trame o tele d'appoggio) nasce cosi'. Il canvas che sta nella pagina
    (campo 2D) si chiede con 'CANVAS'. Chi non ha OffscreenCanvas resta come prima. Rosso __CPM_NO_G3981. */
 const _CANVAS3981='CANVAS';
+/* [giro 4044 · PO-4272] SU IPHONE LE FINESTRE STANNO NELLO SCHERMO CHE SI VEDE. In Safari «vh» conta anche lo spazio sotto le sue barre: una finestra alta 90vh su un iPhone
+   piccolo usciva di 17 px in alto e l'intestazione restava tagliata (offerta, crediti). Solo su iPhone e iPad la misura diventa «dvh», cio' che si vede davvero.
+   Altrove non cambia niente. Guardiano iphone-finestre-4044, rosso __CPM_NO_G4044; __CPM_IOS4044 lo accende sul banco. */
+let _io4044=null;
+const _ios4044=()=>{try{if(window.__CPM_NO_G4044)return false;if(window.__CPM_IOS4044)return true;if(_io4044==null)_io4044=!!(window.CSS&&CSS.supports('-webkit-touch-callout','none')&&CSS.supports('height','1dvh'));return _io4044;}catch(_e){return false;}};
+const alto4044=n=>n+(_ios4044()?'dvh':'vh');
 (function(){try{if(typeof window==='undefined'||typeof document==='undefined'||typeof OffscreenCanvas==='undefined'||typeof HTMLCanvasElement==='undefined'||document.__g3981)return;
   const O=OffscreenCanvas.prototype,H=HTMLCanvasElement.prototype;if(!O.getContext||!O.convertToBlob||!new OffscreenCanvas(1,1).getContext('2d'))return;document.__g3981=1;
   const crea=document.createElement,ctx=O.getContext,html=()=>crea.call(document,'CANVAS');
