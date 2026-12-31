@@ -13888,7 +13888,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
      eroe in campo, testo del telefono sotto il 150% (oltre, la telecronaca a 375 px non ci starebbe: misurato). Altrove resta il tasto della
      testata. Dove i tre tasti ci sono, la testata non ha la velocita' nemmeno nelle scene (li' i minuti sono fermi): cosi' la pausa sta
      sempre accanto al punteggio e non si sposta. */
-  const _tel3972=_g3972()&&_g475&&_g476&&isNarrow&&!(typeof window!=='undefined'&&(window.innerHeight<=window.innerWidth||window.__CPM_NO917||window.__CPM_NO_G3190))&&scalaTesto1545()<1.5&&Math.min(altaFascia3190(),tetto3190||9999)>=90&&!onBench&&!subbedOff&&!_so214;
+  const _tel3972=_g3972()&&_g475&&_g476&&isNarrow&&!(typeof window!=='undefined'&&(window.innerHeight<=window.innerWidth||window.__CPM_NO917||window.__CPM_NO_G3190))&&scalaTesto1545()<1.5&&Math.min(altaFascia3190(),tetto3190||9999)>=90&&!((onBench||subbedOff)&&!_esce3012)&&!_so214;/* [bug 31/12] da fuori la partita continua: le velocita' restano dove sono, e «Salta» prende il posto di Salienti */
   const _v3972=_tel3972&&_f3190&&!_solo166;
   const _tre3972=_v3972&&<div data-cpm="vel3972" role="group" aria-label="Velocità della partita" style={{position:"absolute",right:SP.sm,bottom:Math.round((_h3190-88)/2)+46,zIndex:26,width:114,height:42,boxSizing:"border-box",display:"flex",gap:1,padding:0,borderRadius:RAD.xs,overflow:"hidden",background:"rgba(244,241,234,0.22)",boxShadow:"0 2px 8px rgba(0,0,0,0.35)"}}>
     {MATCH_SPEEDS.map(v=>{const on=v===matchSpeed,t=v===1.5?"1,5×":v+"×";return <button key={v} data-vel={v} data-ripeti3891="" aria-pressed={on?"true":"false"} aria-label={"Velocità della partita "+t} title={"Velocità "+t} onClick={()=>{setMatchSpeed(v);try{localStorage.setItem("cpm-match-speed",String(v));}catch(_e){}}}
@@ -15065,7 +15065,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
                         </span>
                       </div>
                     </div>
-                    {!(_esce3012&&_solo166)&&<button ref={_rifSalta498} onClick={()=>{clockRef.current=Math.max(clockRef.current,89);setClock(c=>Math.max(c,89));}} data-cpm="salta" style={_f3190?_salta3190:{position:"absolute",bottom:14,right:14,zIndex:25,padding:_dito292?"13px 18px":"9px 16px",borderRadius:RAD.xl,border:"1px solid rgba(255,255,255,0.35)",background:"rgba(0,0,0,0.45)",color:"#fff",fontWeight:700,fontSize:FS.body,cursor:"pointer",backdropFilter:"blur(4px)",fontFamily:"inherit"}}>Salta al fischio finale →</button>}
+                    {!(_esce3012&&_solo166)&&<button ref={_rifSalta498} onClick={()=>{clockRef.current=Math.max(clockRef.current,89);setClock(c=>Math.max(c,89));}} data-cpm="salta" style={_f3190?((_esce3012&&_v3972)?{..._salta3190,bottom:Math.round((_h3190-88)/2),width:114,height:42,minHeight:42}:_salta3190):{position:"absolute",bottom:14,right:14,zIndex:25,padding:_dito292?"13px 18px":"9px 16px",borderRadius:RAD.xl,border:"1px solid rgba(255,255,255,0.35)",background:"rgba(0,0,0,0.45)",color:"#fff",fontWeight:700,fontSize:FS.body,cursor:"pointer",backdropFilter:"blur(4px)",fontFamily:"inherit"}}>Salta al fischio finale →</button>}
                   </React.Fragment>
                 );
                 // [7.135.0 collaudo PO «anche quando inizio dalla panchina togliere il livello nero e fare il tasto salta
