@@ -10309,6 +10309,10 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
               const gl=u>0.62&&r()<0.45;H.P[b]=s.x[b];H.P[b+1]=gl?-99:s.x[b+1];H.P[b+2]=s.x[b+2];
               for(let m=1;m<=2;m++){const tb=(i*2+m-1)*3,k=0.065*m;Tr.P[tb]=s.x[b]-s.v[b]*k;Tr.P[tb+1]=s.x[b+1]-s.v[b+1]*k;Tr.P[tb+2]=s.x[b+2]-s.v[b+2]*k;}}
             const fl=Math.max(0,1-s.u/0.12);H.m.color.copy(s.c).lerp(O._w||(O._w=new THREE.Color(0xffffff)),fl*0.85);Tr.m.color.copy(s.c);H.m.size=2.1*(1+fl*1.8);H.m.opacity=Math.max(0,1-Math.pow(u,1.6));Tr.m.opacity=0.6*Math.max(0,1-u*1.25);
+            /* [giro 3980b, collaudo sulla 829: «macchie bianche sfocate» nell'ingresso] lo scoppio e' voluto, ma l'orbita puo' portarci la camera addosso: le scintille vicine diventavano
+               macchie bianche. Quando la camera si avvicina al centro (da 40 a 24 u) lo scoppio sfuma. Rosso __CPM_NO_G3980C */
+            {const dc=Math.hypot(s.q[0]-camera.position.x,s.q[1]-camera.position.y,s.q[2]-camera.position.z);if(!(typeof window!=='undefined'&&window.__CPM_NO_G3980C)){const k=Math.max(0,Math.min(1,(dc-24)/16));H.m.opacity*=k;Tr.m.opacity*=k;}
+              if(W&&H.m.opacity>0.15)W.scoppioVicino=Math.min(W.scoppioVicino==null?1e9:W.scoppioVicino,+dc.toFixed(1));}
             if(u>=1){s.st=0;H.o.visible=false;Tr.o.visible=false;}}
           H.g.attributes.position.needsUpdate=true;Tr.g.attributes.position.needsUpdate=true;}}
       if(W){W.ms=(W.ms||0)+performance.now()-_t0;W.nt=(W.nt||0)+1;W.msMax=Math.max(W.msMax||0,performance.now()-_t0);}/* costo del calcolo per fotogramma, solo sul banco */};
