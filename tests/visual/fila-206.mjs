@@ -24,7 +24,7 @@ async function braccio(rosso) {
   /* [giro 534] il walkout si segue fino alla sua FINE (tempo di scena), non per 90 s di parete: sul treno del 04/12 la scena avanzava a ~1/7
      del reale e a 90 s i corpi erano ancora in cammino (182 letture ferme contro le 200 richieste; sul banco con la CPU contesa 97, la scena
      a 6,9 s di 16). Tetto 90 s per VEDERE il walkout, poi fino a 480 s di parete per finirlo. */
-  while (Date.now() - t0 < (visto ? 480000 : 90000)) { await sleep(500);
+  while (Date.now() - t0 < (visto ? 480000 : 90000)) { await sleep(200);/* [controlli rossi 31/12] campione piu' fitto: a 500 ms le letture ferme erano 157-195 contro le 200 richieste (copertura, non soglia) */
     const r = await page.evaluate(() => ({ ph: window.__CPM_PHASE && window.__CPM_PHASE(), c: Object.values((window.__CPM_WALK197 || {}).c || {}) }));
     if (r.ph !== 'walkout') { if (visto) break; continue; } visto = true; inWalk++; corpi = Math.max(corpi, r.c.length);
     for (const x of r.c) { if (x.it == null || x.sp >= 0.5 || (x.run || 0) > 0.3) continue; fermi++; if (x.it <= 1.05) calmi++; } }
