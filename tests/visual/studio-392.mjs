@@ -2,7 +2,7 @@
 /* [PO-392, scelta di Antonio 21/12 «Sì, falla»] GUARDIANO: LO STUDIO DELL'AVVERSARIO CHE PAGA.
    Partita di CAMPIONATO vera (salvataggio sintetico di lib/partita-166, prompt vero, pre-partita vera, poi «Gioca solo i momenti
    salienti» col pilota automatico di sonda, politica «studio392» = sceglie la giocata suggerita quando c'e'). Due bracci, pagina nuova ciascuno:
-     studiato     : in pre-partita si apre «Analisi dell'avversario» e si torna con «Entra in campo» → la nota dice «Avversario studiato» ·
+     studiato     : in pre-partita si apre «Analisi dell'avversario» e si torna con «Torna alla partita» → la nota dice «Avversario studiato» ·
                     in partita 1 o 2 suggerimenti («Dallo studio: …», riga e etichetta sulla scelta) · la giocata suggerita vale +10%.
      non studiato : l'analisi non si apre → la nota invita ad aprirla · nessun suggerimento · nessuna scelta a +10%.
    Un braccio «studiato» senza suggerimenti e' «non giudicato» = rosso (PROCESSO, regola 7).

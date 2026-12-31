@@ -36,7 +36,7 @@ for (const w of LARGHEZZE) {
   try { await page.getByText(/Analisi completa|Analisi dell'avversario/).first().click({ timeout: 6000 }); await sleep(1000); } catch (_e) { R.errori.push(`apertura analisi ${w}px non riuscita`); }
   const m = await page.evaluate(() => {
     const c = document.querySelector('[data-cpm=scout23]'); if (!c) return null;
-    const btn = [...c.querySelectorAll('button')].find(b => /Entra in campo/.test(b.innerText || '')) || c.lastElementChild;
+    const btn = [...c.querySelectorAll('button')].find(b => /Torna alla partita/.test(b.innerText || '')) || c.lastElementChild;
     const cr = c.getBoundingClientRect(), br = btn.getBoundingClientRect();
     return { altezzaContenitore: Math.round(cr.height), topContenitore: Math.round(cr.top), scrollY: Math.round(window.scrollY), inizioPulsante: Math.round(br.top), finePulsante: Math.round(br.bottom), vh: window.innerHeight, scroll: document.documentElement.scrollWidth, larg: window.innerWidth };
   });
