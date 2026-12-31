@@ -20,3 +20,8 @@ Antonio, 31/12: «le punizioni non sono molto fluide, sembrano ancora costruite 
 **Trovato strada facendo.** Chi pensava a lungo prima di scegliere avrebbe visto il corpo saltare sul punto nuovo: il tempo d'attesa contava come strada fatta. Corretto, caso «attesa» nel guardiano.
 
 **Guardiano** `punizione-stile-3890` (verde + rosso, eroe destro e mancino, compagno). In `rincorsa-punizione-3888` il tempo massimo dalla scelta al tocco passa da 2,4 a 3,1 s (da 3,5 a 4,1 se si sceglie subito): i passi del tiro scelto vengono dopo la scelta; il nuovo guardiano misura che nel mezzo non si resti fermi (0,45 s al massimo, misurati 0,3).
+
+## Prove finali
+- 47 prove sui calci piazzati sul banco: 44 verdi. Allungata la finestra di barriera-viva-2365 (5 s), mischia-2702 (7 s) e testa-libera-2866 (4,5 s): il calcio arriva 0,5-0,9 s piu' tardi.
+- Rosse, con lo stesso risultato sulla 7.999.838 senza il 3890 (misurato): shot-apex (non trova il blocco nel sorgente), setpiece-celebration (rigore senza piano d'esultanza), corpo-tiro-2314 (il braccio rosso non separa).
+- Su GitHub rosse rigore-verso-2035 (gia' nel BLOCCO; sul banco il rigore potente non giudicato una volta su tre, verde nelle altre due) e angolo-117 (braccio rosso che non riproduce, calcio d'angolo): non toccate.
