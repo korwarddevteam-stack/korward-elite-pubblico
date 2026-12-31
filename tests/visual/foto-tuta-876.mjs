@@ -28,10 +28,10 @@ await page.waitForFunction((t) => window.__CPM_BC876W.t >= t + 3, t0, { timeout:
 const st = await page.evaluate(() => JSON.parse(JSON.stringify(window.__CPM_BC876W)));
 const el = await page.$('[data-cpm="bordocampo876"]'); const bb = await el.boundingBox();
 await page.screenshot({ path: new URL(nome + '.png', OUT).pathname, clip: { x: bb.x, y: bb.y, width: bb.width, height: Math.min(bb.height, 430) } });
-console.log(nome, JSON.stringify({ abito: st.abito, clip: st.clip, vita: st.vita, ali: st.ali, mov: st.mov, pe }));
+console.log(nome, JSON.stringify({ abito: st.abito, clip: st.clip, vita: st.vita, ali: st.ali, fianco: st.fianco3987, mov: st.mov, pe }));
 let esito = 0;
 if (process.env.CPM_GIUDICA) { const v = st.vita || {}, m = st.mov || {}, mx = Math.max(m.hand_l || 0, m.hand_r || 0, m.head || 0), rosso = !!flag;
-  const vitaOk = v.cintura && v.cintura === v.pantaloni && v.chiusa, fermo = mx <= 1.5, mosso = mx > 5, ali = st.ali, aliOk = typeof ali === 'number' && ali <= 0.115, soloAli = flag === '__CPM_NO_G957';
+  const vitaOk = v.cintura && v.cintura === v.pantaloni && v.chiusa, fermo = mx <= 1.5, mosso = mx > 5, ali = st.ali, aliOk = st.fianco3987 ? st.fianco3987 <= 0.19 : typeof ali === 'number' && ali <= 0.115/* giro 3987: sul pantalone intero si misura il fianco dal centro del corpo */, soloAli = (flag || '').startsWith('__CPM_NO_G957');
   /* [giro 957 PO-1163] «ali» sui fianchi: raggio della gamba vestita fra 0,78 e 0,88 (verde 0,110 · rosso __CPM_NO_G957 0,123) */
   const ok = pe.length === 0 && (soloAli ? (typeof ali === 'number' && ali > 0.118) : rosso ? (!vitaOk && mosso) : (vitaOk && fermo && aliOk));
   console.log(`${ok ? '✅' : '❌'} braccio ${rosso ? 'ROSSO' : 'VERDE'}: fascia ${v.cintura} pantaloni ${v.pantaloni} vita chiusa ${v.chiusa} · escursione max ${mx} cm in 3 s · ali ${ali} · errori ${pe.length}`); esito = ok ? 0 : 1; }

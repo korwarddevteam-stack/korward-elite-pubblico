@@ -584,6 +584,7 @@ function _testi917(dallaPanchina){
   if(!dallaPanchina)return{gioca:"Formazioni, ingresso in campo e tutti i 90 minuti.",solo:(typeof window!=="undefined"&&window.__CPM_NO_G2987)?"Solo le tue azioni, il resto scorre veloce: stesso risultato.":"Solo le tue azioni, senza vedere il campo tra una e l'altra."/* [giro 2987 PO-3214] dice che cosa non si vedra' */};
   return{gioca:"Dalla panchina: entri quando il mister ti chiama.",solo:"Gara veloce fino al tuo ingresso, poi solo le tue azioni."};}
 function MatchdayCard({homeTeam,awayTeam,stadium,stadiumKind=null,attendance,league,onContinue,onSkip,scoutReport,scoutLoading,onShowScout,matchWeight=1,trial2653=false,matchContext,weatherObj=null,kickoffHour=null,onBack=null,onSimulate=null,roundLabel=null,exClub=null,mySide=null,onSolo243=null,padre852=null,benchMin=null}){/* [giro 852] padre852: {nome,consiglio,tribuna} il consiglio del padre nei momenti chiave */const _T917=_testi917(!!benchMin);/* [giro 243 PO-508] onSolo243: «Gioca solo i momenti salienti» da titolare in ogni gara (LiveMatch decide quando) *//* [7.999.49 parte A] mySide: quale delle due e' la squadra del giocatore *//* [7.313.0] exClub: l'avversario e' una EX squadra dell'eroe *//* [7.32.7 collaudo PO] roundLabel: giornata/turno della competizione *//* [7.14.0 collaudo PO «non posso simulare!»] onSimulate: le gare di NAZIONALE entrate dal CTA finivano su questa schermata SENZA uscita né Simula (6.80 vieta l'abbandono) → ora il bottone c'è qui *//* [6.77.0 collaudo PO] onBack: ritorno alla dashboard in caso di cambio idea (prima solo ESC da desktop) */
+  const _simConf13=useConfermaSimula();const _chiediSim13=()=>_simConf13.chiedi({opp:((mySide==="away"?homeTeam:awayTeam)||{}).n||null,comp:roundLabel||league||null},onSimulate);/* [conferma Simula · Antonio 31/12] anche il Simula della pre-partita chiede conferma */
   /* [6.3.3 BUG-WX] meteo/orario REALI (seedati) della partita, passati da LiveMatch → niente più valori
      casuali che cambiavano entrando in campo e a ogni reload. Fallback ai vecchi pick() se assenti. */
   /* [giro 1256 · Antonio 22/12 «bisogna evitarlo assolutamente» lo scorrimento] LA PRE-PARTITA SI ADATTA ALL'ALTEZZA. Dopo ogni disegno,
@@ -758,7 +759,7 @@ function MatchdayCard({homeTeam,awayTeam,stadium,stadiumKind=null,attendance,lea
       :<><Btn data-cpm="solo-243" data-pesante213="" onClick={onSolo243} v="secondary" fw style={_g114()?{minHeight:44}:undefined}>Gioca solo i momenti salienti</Btn>
       <div data-cpm="solo-243-nota" style={{fontSize:FS.small,color:TH.muted,lineHeight:1.45}}>{_T917.solo}</div></>)}
       </>)}
-      {onSimulate&&<Btn onClick={onSimulate} v={_b1256?"secondary":"ghost"} fw style={_b1256?_sec1240:(_g114()?{minHeight:44}:undefined)}>Simula la partita</Btn>}{/* [giro 1256] pieno come gli altri secondari */}
+      {_simConf13.nodo}{onSimulate&&<Btn onClick={_chiediSim13} v={_b1256?"secondary":"ghost"} fw style={_b1256?_sec1240:(_g114()?{minHeight:44}:undefined)}>Simula la partita</Btn>}{/* [giro 1256] pieno come gli altri secondari */}
       {onBack&&!_n1233&&<Btn onClick={onBack} v="ghost" fw style={_g114()?{minHeight:44}:undefined}>Torna alla home</Btn>}
       </div>
     </div>);
@@ -859,8 +860,8 @@ function MatchdayCard({homeTeam,awayTeam,stadium,stadiumKind=null,attendance,lea
         <Btn onClick={onSkip} v="ghost" style={{flex:0,padding:"7px 12px",fontSize:FS.small}}>Salta →</Btn>
         <Btn onClick={onContinue} fw style={{padding:"13px",fontSize:FS.body}}>📋 Formazioni →</Btn>
       </div>
-      {onSimulate&&(
-        <Btn onClick={onSimulate} v="ghost" fw style={{marginTop:8,padding:"10px",fontSize:FS.small}}>⏩ Simula partita</Btn>
+      {_simConf13.nodo}{onSimulate&&(
+        <Btn onClick={_chiediSim13} v="ghost" fw style={{marginTop:8,padding:"10px",fontSize:FS.small}}>⏩ Simula partita</Btn>
       )}
       {onBack&&(
         <button onClick={onBack} style={{width:"100%",marginTop:10,padding:"9px",borderRadius:RAD.sm,border:"none",background:"transparent",cursor:"pointer",fontFamily:"inherit",fontSize:FS.small,color:TH.muted,fontWeight:600}}>{_no190("A")?"← Torna alla dashboard":"← Torna alla Home"}</button>
@@ -1924,6 +1925,23 @@ const selectMatchKits=(homeClub,awayClub)=>{
   if(!pick)pick=cands.reduce((b,k,i)=>colorDist(homePerc,_perc(k,i))>colorDist(homePerc,_perc(b,cands.indexOf(b)))?k:b,cands[0]);
   return {homeShirt,homeAccent:hk.home.accent,awayShirt:pick.shirt,awayAccent:pick.accent,awayKitName:pick.name};
 };
+/* [bug 30/12 · Antonio «Il colore dei portieri, delle maglie dei portieri nella partita 2D è differente da quella della partita 3D»]
+   UN COLORE DEI PORTIERI PER TUTTI. Il 2D sceglieva da cinque tinte sue (_gk917: giallo, ciano, rosa, lime, arancio, soglia 170), il 3D da
+   sette (nero, giallo, verde, fucsia, bianco, ciano, arancio, il piu' lontano dalle due maglie), presentazione e parata da altre due liste:
+   lo stesso portiere cambiava maglia passando dal campo 2D alla scena. Ora decide questa funzione, con la regola del 3D (che e' il
+   riferimento), per i due portieri: casa = portiere della squadra sul lato «home» del 3D, osp = l'altro. Due vincoli in piu' per il 2D, che
+   valgono anche nel 3D perche' il colore e' uno: niente verde come l'erba (il verde #16a34a sul prato spariva) e lontano anche dai pallini
+   del 2D (_kit917, che schiarisce le maglie verdi e separa le maglie vicine). Rosso window.__CPM_NO_GGK3012 = le liste di prima.
+   Guardiano npm run portieri-3012. */
+const GK_POOL3012=['#1d1d1f','#facc15','#16a34a','#db2777','#e5e7eb','#06b6d4','#f97316'];
+function erbaGk3012(h){try{const c=hexToRgb(h);if(!c)return false;const L=(0.2126*c.r+0.7152*c.g+0.0722*c.b)/255;return c.g>c.r+12&&c.g>c.b+12&&Math.abs(L-0.36)<0.20;}catch(_e){return false;}}
+function portieri3012(casa,osp){try{const A=casa||'#2563eb',B=osp||'#dc2626',ev=[A,B];
+    try{if(typeof _kit917==='function'){const k=_kit917(A,B),hx=r=>'#'+r.map(v=>('0'+Math.max(0,Math.min(255,Math.round(v))).toString(16)).slice(-2)).join('');ev.push(hx(k.casa),hx(k.osp));}}catch(_e){}
+    const pool=GK_POOL3012.filter(c=>!erbaGk3012(c));
+    let a=pool[0],ba=-1;for(const k of pool){const m=Math.min.apply(null,ev.map(e=>colorDist(e,k)));if(m>ba){ba=m;a=k;}}
+    let b=pool[1],bb=-1;for(const k of pool){const m=Math.min.apply(null,ev.map(e=>colorDist(e,k)).concat([colorDist(a,k)]));if(m>bb){bb=m;b=k;}}
+    return{casa:a,osp:b};}catch(_e){return{casa:'#facc15',osp:'#db2777'};}}
+if(typeof window!=='undefined'&&!window.__CPM_STORE_BUILD){window.__CPM_GK3012=portieri3012;}
 if(typeof window!=='undefined'&&!window.__CPM_STORE_BUILD){window.__CPM_clubKits=clubKits;window.__CPM_kitSel=selectMatchKits;window.__CPM_kitsClash=kitsClash;/* [7.192.0] predicato esposto alla probe divise */}
 // 3D-VARIETY (Step B): aspetto deterministico per giocatore (CH38 consente altezza/corporatura/pelle/capelli/calvizie).
 // I toni pelle/capelli MOLTIPLICANO la texture reale del modello → restano plausibili.

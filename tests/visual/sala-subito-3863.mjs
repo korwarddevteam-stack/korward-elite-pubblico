@@ -10,7 +10,7 @@
 import fs from 'node:fs';
 if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 const { startServer, launchBrowser, installCdnRoutes, sleep } = await import('./lib/harness.mjs');
-const CPU = +(process.env.CPM_CPU || 2), QUOTA = 0.6, ROSSO = process.env.CPM_ROSSO === '1', srv = await startServer(), b = await launchBrowser(), ko = [], testo = fs.readFileSync(new URL('./fixtures/carriera-2483.json', import.meta.url), 'utf8');
+const CPU = +(process.env.CPM_CPU || 5),/* [30/12] a x2 le sale oggi si costruiscono in 0,2 s: due pezzi soli e niente da giudicare */ QUOTA = 0.6, ROSSO = process.env.CPM_ROSSO === '1', srv = await startServer(), b = await launchBrowser(), ko = [], testo = fs.readFileSync(new URL('./fixtures/carriera-2483.json', import.meta.url), 'utf8');
 const ok = (l, c, m) => { if (!c) ko.push(l); console.log((c ? '  ✓ ' : '  ✗ ') + l + ' · ' + m); };
 async function braccio(rosso, meta) {
   const ctx = await b.newContext({ viewport: { width: 384, height: 758 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' }); await installCdnRoutes(ctx); const page = await ctx.newPage(), err = [], R = {}; page.on('pageerror', e => err.push(String(e.message).slice(0, 160))); page.on('console', m => { if (/CPM-1521|festa1185|1177|gala1757/.test(m.text())) err.push(m.text().slice(0, 160)); });

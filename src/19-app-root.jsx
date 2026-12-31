@@ -1393,7 +1393,7 @@ function App(){
         const testo=b=>((b.getAttribute("aria-label")||"")+"|"+(b.innerText||"").trim()).toLowerCase();
         const esce=b=>testo(b).split("|").some(t=>/^\W*(chiudi|salta|annulla|indietro|torna|rimanda a dopo|più tardi|ci penso|ho capito|continua|tocca per continuare)\b/.test(t)||/^[×✕‹←]$/.test(t.trim()));
         if(q&&!(campo&&vis(campo))){const bt=[...q.querySelectorAll('button,[role="button"]')].filter(vis);
-          const x=bt.find(b=>/^\W*(chiudi|annulla|indietro|torna|rimanda a dopo|più tardi)\b/.test(testo(b).split("|")[1])||/^chiudi/.test(testo(b))||/^[×✕‹←]$/.test((b.innerText||"").trim()))||bt.find(esce)||(bt.length===1&&!/firm|accett|confer|rinnov|trasfer|compr|pag|acquist|rifiut|scegli/i.test(bt[0].textContent||"")?bt[0]:null);
+          const x=bt.find(b=>b.hasAttribute("data-indietro3984"))/* [conferma Simula] Indietro = Annulla, anche in inglese */||bt.find(b=>/^\W*(chiudi|annulla|indietro|torna|rimanda a dopo|più tardi)\b/.test(testo(b).split("|")[1])||/^chiudi/.test(testo(b))||/^[×✕‹←]$/.test((b.innerText||"").trim()))||bt.find(esce)||(bt.length===1&&!/firm|accett|confer|rinnov|trasfer|compr|pag|acquist|rifiut|scegli/i.test(bt[0].textContent||"")?bt[0]:null);
           if(x){x.click();return "handled";}
           if(!bt.length){q.click();return "handled";}
           _avv1570("Scegli una risposta per andare avanti.");return "stay";}
@@ -1403,7 +1403,7 @@ function App(){
         const _vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0;};
         const _dl=[...document.querySelectorAll('[role="dialog"]')].filter(_vis);const _d=_dl[_dl.length-1];
         if(_d){const _bt=[..._d.querySelectorAll("button")].filter(_vis);
-          const _x=_bt.find(b=>b.getAttribute("aria-label")==="Chiudi"||/^(chiudi|[×✕])$/i.test((b.textContent||"").trim()));
+          const _x=_bt.find(b=>b.hasAttribute("data-indietro3984")||b.getAttribute("aria-label")==="Chiudi"||/^(chiudi|[×✕])$/i.test((b.textContent||"").trim()));
           const _unico=_bt.length===1&&!/firm|accett|confer|rinnov|trasfer|compr|pag|acquist|rifiut|scegli/i.test(_bt[0].textContent||"")?_bt[0]:null;
           if(_x||_unico){(_x||_unico).click();return "handled";}
           _avv1570("Scegli una risposta per chiudere la finestra.");return "stay";}
@@ -1545,6 +1545,7 @@ function App(){
         .cpm-dash-grid{display:flex;flex-direction:column;gap:${_sb(12)}px;}
         ${(typeof window!=='undefined'&&window.__CPM_NO_SPAZIO296)?'':'[style*="flex-direction: column"][style*="gap"]>[data-cpm-fis]{margin-bottom:0!important;}'}/* [giro 91 PO-296] in una colonna con gap lo spazio fra fisarmoniche e' il gap: senza questa regola margine e gap si sommavano (12+8 = ~22 px a schermo) */
         ${(typeof window!=='undefined'&&window.__CPM_NO_G299)?'':'[data-corpo299]>:first-child{border-top-left-radius:0!important;border-top-right-radius:0!important;border-top-width:0!important;margin-top:0!important;}[data-corpo299]>:last-child{border-bottom-left-radius:var(--r299)!important;border-bottom-right-radius:var(--r299)!important;}'}/* [giro 299 PO-564] regola unica degli angoli (RAGGI299, src/11): il corpo di una fisarmonica e' attaccato alla testata — squadrato sopra, tondo sotto con lo stesso raggio della testata */
+        ${(typeof window!=='undefined'&&window.__CPM_NO_G3987)?'':'[data-corpo299]>:first-child{border-color:'+TH.cardBorder+'!important;border-left-width:1px!important;}'}/* [giro 3987 · PO-4214 · Antonio 31/12 «Bordo giallo che stona con il resto»] il corpo di una fisarmonica ha il bordo della testata, continuo: niente filo colorato ne' striscia solo sul corpo (il colore resta nel fondo e nelle scritte). Rosso __CPM_NO_G3987, guardiano bordo-3987 */
         @media(min-width:900px){.cpm-dash-grid{display:grid;grid-template-columns:1fr 1fr;align-items:start;}}
         ${(typeof window!=='undefined'&&window.__CPM_NO_G156)?'':'@media(min-width:900px){.cpm-dash-grid>*{grid-column:1/-1;}}'}/* [giro 156 PO-361 «ultime notizie, graficamente tagliato...uniforma»] la griglia a due colonne ha un figlio solo («Ultime notizie», src/18 ~9129): misurato a 1428 px 533 contro 1074 px delle altre card. Ogni card della griglia prende la riga piena, come il resto della Home. Rosso __CPM_NO_G156, guardiano home-larghezza-156 */
         ${(typeof window!=='undefined'&&window.__CPM_NO_G289)?'':`/* [giro 289 · PO-548, decisioni PO 19/11 «Censimento PC di tutte» e «Riquadro compatto»] REGOLA UNICA DA PC (>= 1024 px; telefono e tablet verticale invariati):

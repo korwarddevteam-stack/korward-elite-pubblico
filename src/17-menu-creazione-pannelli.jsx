@@ -5212,9 +5212,21 @@ function _tasto2940(p){const s=p.style,_v2943=/linear-gradient\([^#]*rgba\(255,\
    viola pieni, che questa tabella non contiene. */
 const _CHIARI2943={"#a78bfa":1,"#c4b5fd":1,"#818cf8":1,"#a5b4fc":1,"#93c5fd":1,"#c7d2fe":1,"#e0e7ff":1,"#bfdbfe":1,"#60a5fa":0,"#4338ca":1,"#3730a3":1,"#eef2ff":2,"#eff6ff":2},_GIALLI2943=/#(?:fbbf24|fcd34d|f5c542|f0b33a|fde68a|d4a017|fde047)/gi,
   _SFUMA2943=/#(?:1e1b4b|312e81|0f172a|1a1535|172554|3b2a07|5b420c|1e3a8a|141b2e|2e1065)/i,_memo2943=new Map();
-function _colore2943(k,v){const m=(k==="color"?"t":/^b.*C|^border|^outl/.test(k)&&!/^back/.test(k)?"o":"f")+v;let r=_memo2943.get(m);if(r!==undefined)return r;r=v;const testo=k==="color",fondo=/^background/.test(k);if(!fondo)r=r.replace(/#(?:f59e0b|ca8a04|b45309|92400e|d97706|eab308)/gi,TINTE.oro);
+/* [bug 30/12 · foto di Antonio, Derby MCR-MCH: «MCH giallo nella testata e nel possesso, azzurro nello stemma e nelle pedine»] la
+   tabella qui sotto contiene l'azzurro #93c5fd, che e' anche la maglia di sette club (FC Manchester, FC Flaminio, FC Vigues, FC Le Havre,
+   FC Coventry, FC Queensway...), e l'arancio #f59e0b di 42 club: fondi e bordi coi colori di un club (striscia della testata, filo del
+   possesso, barre delle statistiche) diventavano oro, mentre stemmi e pedine (disegnati fuori da qui) restavano del club. Un colore di
+   club o di nazionale resta suo su fondi e bordi; il testo segue la tavolozza come prima. Rosso window.__CPM_NO_GCLUB3012. */
+let _club3012=null;
+function _diClub3012(x){try{if(typeof window!=='undefined'&&window.__CPM_NO_GCLUB3012)return false;
+  if(!_club3012){const S=new Set(),m=v=>{if(typeof v==="string"&&/^#[0-9a-f]{6}$/i.test(v))S.add(v.toLowerCase());};
+    if(typeof CLUBS!=="undefined")for(const c of CLUBS){m(c.c);m(c.c2);}
+    if(typeof NAT_CLUB_DATA!=="undefined")for(const k in NAT_CLUB_DATA){const d=NAT_CLUB_DATA[k];if(d){m(d.c);m(d.c2);}}
+    if(!S.size)return false;_club3012=S;}
+  return _club3012.has(x);}catch(_e){return false;}}
+function _colore2943(k,v){const m=(k==="color"?"t":/^b.*C|^border|^outl/.test(k)&&!/^back/.test(k)?"o":"f")+v;let r=_memo2943.get(m);if(r!==undefined)return r;r=v;const testo=k==="color",fondo=/^background/.test(k);if(!fondo)r=r.replace(/#(?:f59e0b|ca8a04|b45309|92400e|d97706|eab308)/gi,h=>(!testo&&_diClub3012(h.toLowerCase()))?h:TINTE.oro);
   if(fondo&&/gradient\(/.test(r)){if(_SFUMA2943.test(r)&&!/#[0-9a-f]{6}(?:b0|55)\b/i.test(r))r=/^radial/.test(r)?TINTE.bg:TINTE.sup;}
-  else{r=r.replace(_GIALLI2943,TINTE.oro).replace(/#[0-9a-f]{6}/gi,h=>{const x=h.toLowerCase(),c=_CHIARI2943[x];
+  else{r=r.replace(_GIALLI2943,h=>(!testo&&_diClub3012(h.toLowerCase()))?h:TINTE.oro).replace(/#[0-9a-f]{6}/gi,h=>{const x=h.toLowerCase(),c=_CHIARI2943[x];if(!testo&&_diClub3012(x))return h;
       if(x===TH.bgBlue||x===TH.bgPurple||x===TH.bgAmber||x===TH.primaryTint)return TINTE.tasto;if(x===TH.bdBlue||x===TH.bdPurple||x===TH.bdAmber||x===TH.primaryBorder)return "#3a4150";
       if(x===TH.primary&&!testo&&!fondo)return TINTE.oro;if(!c)return h;return c===2&&fondo?TINTE.tasto:testo?TINTE.testo:TINTE.oro;})
     .replace(/rgba\(165,\s*180,\s*252,\s*([\d.]+)\)/g,(_,a)=>testo?TINTE.sec:"rgba(255,255,255,"+Math.min(0.2,+a)+")").replace(/rgba\((?:99,\s*102,\s*241|124,\s*58,\s*237|139,\s*92,\s*246|167,\s*139,\s*250|196,\s*181,\s*253),/g,"rgba(232,180,74,");}
@@ -5286,7 +5298,7 @@ function Filo2794({player,chiave,onCalendario,destra}){
 function fatto3956(p){try{
   const s=p.season||1,w=p.week||1,cl=p.club||{},H=(p.matchHistory||[]).filter(m=>m&&(m.season==null||m.season===s)),m=H[H.length-1],gio=x=>+x.rating>0,ora=m&&m.week>=w-1&&m.week<=w,io=ora&&gio(m)&&!p.injured,g=io?+m.goals||0:0,a=io?+m.assists||0:0,O=m&&m.opponent||"",con=O?artClub1426(O,"contro"):"",vinta=ora&&!!m.won;
   const cal=(p.calendar||[]).filter(x=>x&&!x.type),arr=p.clubArrivo409,da=arr&&arr.s===s&&arr.id===cl.id?+arr.w||1:1,fatte=cal.filter(x=>x.played&&x.result&&x.week>=da).sort((x,y)=>x.week-y.week),coda=f=>{let n=0;for(let i=fatte.length-1;i>=0&&f(fatte[i].result);i--)n++;return n;},fresca=fatte.length&&fatte[fatte.length-1].week>=w-1;
-  const vinte=fresca?coda(r=>r.won):0,imb=fresca?coda(r=>r.won||r.drew):0,prox=cal.find(x=>!x.played&&x.week===w),nome=cl.n||cl.name||"",tg=p.totalGoals||0,tm=p.totalMatches||0,T=[...(p.standings||[])].sort((x,y)=>y.pts-x.pts),primo=T.length>1&&T[0].id===cl.id&&T[0].pts>T[1].pts,scarto=primo?T[0].pts-T[1].pts:0;
+  const vinte=fresca?coda(r=>r.won):0,imb=fresca?coda(r=>r.won||r.drew):0,prox=cal.find(x=>!x.played&&x.week===w),nome=cl.n||cl.name||"",tg=p.totalGoals||0,tm=p.totalMatches||0,T=ordinaClassifica259([...(p.standings||[])],(x,y)=>y.pts-x.pts)/* [bug 31/12] la classifica della funzione unica (classifica-259) */,primo=T.length>1&&T[0].id===cl.id&&T[0].pts>T[1].pts,scarto=primo?T[0].pts-T[1].pts:0;
   let serie=0;for(let i=H.length-1;i>=0;i--){if(!gio(H[i]))continue;if(!(H[i].goals>0))break;serie++;}
   const idO=O&&(CLUBS.find(c=>c.n===O)||{}).id,dv=vinta&&idO&&isDerby(cl.id,idO),dp=prox&&!p.injured&&!p.isSuspended&&isDerby(cl.id,prox.opponentId),R=[],di=(k,...v)=>R.push({k,v});
   const tr=[10,25,50,75,100,150,200,250,300,350,400,450,500].find(x=>g>0&&tg>=x&&tg-g<x),pr=[50,100,150,200,250,300,400,500].find(x=>io&&tm===x),gol=n=>n===1?"un gol":n+" gol";
