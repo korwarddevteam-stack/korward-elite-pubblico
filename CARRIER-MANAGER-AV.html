@@ -109649,7 +109649,7 @@ const getThisWeekMatchday=()=>{
             const _ti0=Array.from(_tx).slice(0,40).join(""),_fr=_fin1100.current;if(_fr.k===_ti0)_fr.n++;else{_fr.k=_ti0;_fr.n=1;}
             if(_bs.length&&_fr.n<=3&&!_FERMA1100.test(_tx)){const _ti=_ti0,_u=(Math.abs(hashStr("ps153|fin1100|"+(player.name||"")+"|"+(player.season||1)+"|"+(player.week||1)+"|"+_ti))%1000)/1000;
               const _b=/^finestra/.test(_c)?_bs[0]/* il colloquio col mister: il tono positivo, come le interviste */:_bs[Math.min(_bs.length-1,Math.floor(_u*_bs.length))],_bt=String(_b.innerText||"").replace(/\s+/g," ").replace(/→/g,"").trim();
-              setSalta163(s=>s?{...s,scelte:[...(s.scelte||[]),{s:player.season||1,w:player.week||1,txt:_fil?(x=>(x?x+": ":"")+_bt.replace(_EMO2797,"").replace(/^(.)(.*)$/,(m,a,b)=>m===m.toUpperCase()?a+b.toLowerCase():m))(((_v.querySelector('[data-cpm="testa1266-titolo"],[data-cpm="finestra-titolo"]')||{}).textContent||"").replace(_EMO2797,"").trim())/* [giro 2797] il titolo vero della finestra e la risposta intera: i primi 32 caratteri tagliavano a meta' parola */:Array.from(_ti.replace(/«[^»]*$/,"").trim()).slice(0,32).join("")+": "+Array.from(_bt).slice(0,40).join("")}]}:s);
+              setSalta163(s=>s?{...s,scelte:[...(s.scelte||[]),{s:player.season||1,w:player.week||1,txt:_fil?(x=>(x?x+": ":"")+_bt.replace(_EMO2797,"").replace(/^(.)(.*)$/,(m,a,b)=>m===m.toUpperCase()?a+b.toLowerCase():m))(((_v.querySelector('[data-cpm="testa1266-titolo"],[data-cpm="finestra-titolo"]')||(!(typeof window!=='undefined'&&window.__CPM_NO_GSPO3112)&&_v.querySelector('[data-titolo3112]'))||{})/* [bug 31/12] lo spogliatoio non ha la testata: nel riepilogo restava solo il tasto, senza cosa era successo. Rosso __CPM_NO_GSPO3112 */.textContent||"").replace(_EMO2797,"").trim())/* [giro 2797] il titolo vero della finestra e la risposta intera: i primi 32 caratteri tagliavano a meta' parola */:Array.from(_ti.replace(/«[^»]*$/,"").trim()).slice(0,32).join("")+": "+Array.from(_bt).slice(0,40).join("")}]}:s);
               if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){try{(window.__CPM_G1100=window.__CPM_G1100||[]).push({c:_c.slice(0,60),t:_bt.slice(0,40),w:player.week||1});}catch(_e){}}
               _b.click();return;}}catch(_e){}}
           return _saltaStop163(/pop224|patto|spogliat/i.test(_c)?"scelta da fare":/confronto|procurat|agent/i.test(_c)?"mercato":"momento importante",{chi:"finestra "+_c});}}
@@ -118846,7 +118846,7 @@ const getThisWeekMatchday=()=>{
           <div style={{display:"flex",gap:8,alignItems:"flex-start",marginBottom:8}}>
             <span style={{fontSize:FS.title,lineHeight:1}}>{be.e}</span>
             <div style={{flex:1,minWidth:0}}>
-              <div style={{fontSize:FS.small,fontWeight:900,color:_n30("#fff",TH.text),marginBottom:3}}>{be.t}</div>
+              <div data-titolo3112="1" style={{fontSize:FS.small,fontWeight:900,color:_n30("#fff",TH.text),marginBottom:3}}>{be.t}</div>
               <div style={{fontSize:FS.caption,color:_n30("rgba(255,255,255,0.78)",TH.muted),lineHeight:1.5}}>{be.d}</div>
             </div>
           </div>
