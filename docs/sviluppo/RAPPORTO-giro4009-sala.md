@@ -7,5 +7,5 @@ Antonio 30/12: «migliora la grafica della riunione tecnica!», con due foto dal
 - **Primo piano finale**: più largo, si leggono titolo e schema.
 - **Riga sul bordo destro**: sul banco NON riprodotta; correzione precauzionale (la tela resta larga il 100%, fondo scuro).
 
-Guardiano `sala-3988`: 60 avversari, 240 lavagne, 0 pedine che si toccano (nel braccio rosso 240 su 240). `riunione-2789` verde.
+Guardiano `sala-4009`: 60 avversari, 240 lavagne, 0 pedine che si toccano (nel braccio rosso 240 su 240). `riunione-2789` verde.
 NON provato: telefono vero.
