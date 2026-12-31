@@ -259,3 +259,8 @@ Nessun testo tagliato, nessuno scorrimento orizzontale, nessuna sovrapposizione 
 - «Salienti» che saltava dopo la sostituzione: corretto da «Correggere gli ultimi difetti del backlog» (3c2d7d93).
 - Catena grafica verde (test:logic, save-compat, design-system, griglia-mobile). La catena completa non è girata in sessione: è UI della
   partita, il motore non è toccato.
+- 412 px: partita intera senza testi tagliati o sovrapposti; «Continua» fermo anche qui; resta solo «Salienti» (già corretto altrove).
+- Infortunio, espulsione, rigori controllati coi loro guardiani sul ramo: infortunio-263 verde, espulso-3012 verde (rosso bocciato),
+  rigori-296 parti A e C verdi (la B supera da sola i 10 minuti della chiamata; le sue prime tre corse erano verdi). Nessuna foto di
+  queste schermate: il banco non sa provocarle in una partita vera.
+- Partita della Nazionale non giocata: il salvataggio di prova (save-2729) ha la settimana già vissuta e il robot torna alla Home.
