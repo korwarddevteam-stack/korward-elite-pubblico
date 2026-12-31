@@ -51,11 +51,18 @@ const res = await page.evaluate(() => {
     const bx0 = x0 + (x1 - x0) * 0.25, bx1 = x0 + (x1 - x0) * 0.75, by0 = y0 + (y1 - y0) * 0.12, by1 = y0 + (y1 - y0) * 0.6;
     /* [giro 1742] le scritte non stanno piu' nella trama ma nello shader: si contano sulla foto vera, contro il colore di mezzo del petto */
     const scr = !!window.__CPM_SCR1742, FD = foto.getContext('2d').getImageData(0, 0, W, H).data, md = [0, 1, 2].map(k => { const v = []; for (let y = Math.floor(by0); y < by1; y += 3) for (let x = Math.floor(bx0); x < bx1; x += 3) { const o = 4 * (y * W + x); if (Math.abs(UV[o + 2] - 128) < 3) v.push(FD[o + k]); } v.sort((a, b) => a - b); return v[v.length >> 1] || 0; });
-    let nb = 0, nt = 0; const col = new Map(), row = new Map();
+    let nb = 0, nt = 0; const col = new Map(), row = new Map(), pts = [];
     for (let y = Math.floor(by0); y < by1; y++) for (let x = Math.floor(bx0); x < bx1; x++) { const o = 4 * (y * W + x); if (Math.abs(UV[o + 2] - 128) >= 3) continue; nb++;
-      const t = 4 * (UV[o + 1] * 256 + UV[o]); const dd = scr ? Math.hypot(FD[o] - md[0], FD[o + 1] - md[1], FD[o + 2] - md[2]) : Math.hypot(TD[t] - base[0], TD[t + 1] - base[1], TD[t + 2] - base[2]); if (dd < 90) continue; nt++; col.set(x, (col.get(x) || 0) + 1); row.set(y, (row.get(y) || 0) + 1); }
+      const t = 4 * (UV[o + 1] * 256 + UV[o]); const dd = scr ? Math.hypot(FD[o] - md[0], FD[o + 1] - md[1], FD[o + 2] - md[2]) : Math.hypot(TD[t] - base[0], TD[t + 1] - base[1], TD[t + 2] - base[2]); if (dd < 90) continue; nt++; col.set(x, (col.get(x) || 0) + 1); row.set(y, (row.get(y) || 0) + 1); pts.push(x, y); }
     /* forma robusta: colonne e righe con almeno 2 pixel di scritta (un puntino isolato non allunga il riquadro) */
-    const larg = [...col.values()].filter(v => v >= 2).length, alt = [...row.values()].filter(v => v >= 2).length;
+    /* [bug 31/12] dal giro 1838 lo stemma sta sul petto sopra lo sponsor: contati insieme facevano una «scritta» alta quanto larga anche con lo
+       sponsor leggibile (foto: VELATOUR al centro del petto, forma 1,3). Ora si misura la FASCIA di righe con piu' scritta (righe contigue con
+       almeno 2 pixel; uno stacco di 3 righe separa stemma e sponsor). La striscia della cucitura resta una fascia sola, alta e stretta. */
+    const righe = [...row.entries()].filter(([, v]) => v >= 2).map(([y]) => y).sort((a, b) => a - b), fasce = [];
+    for (const y of righe) { const f = fasce[fasce.length - 1]; if (f && y - f.y1 <= 3) { f.y1 = y; } else fasce.push({ y0: y, y1: y }); }
+    let fb = null, fn = -1; for (const f of fasce) { let n = 0; for (let i = 1; i < pts.length; i += 2) if (pts[i] >= f.y0 && pts[i] <= f.y1) n++; if (n > fn) { fn = n; fb = f; } }
+    const cf = new Map(); if (fb) for (let i = 0; i < pts.length; i += 2) if (pts[i + 1] >= fb.y0 && pts[i + 1] <= fb.y1) cf.set(pts[i], (cf.get(pts[i]) || 0) + 1);
+    const larg = [...cf.values()].filter(v => v >= 2).length, alt = fb ? fb.y1 - fb.y0 + 1 : 0;
     out.push({ num: a.proc._num, quota: nb ? +(nt / nb).toFixed(4) : 0, forma: alt ? +(larg / alt).toFixed(2) : 0, foto: foto.toDataURL('image/jpeg', 0.85) });
   }
   return out;

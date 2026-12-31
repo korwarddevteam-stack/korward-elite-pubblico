@@ -109,8 +109,10 @@ async function vista(browser, port, v, o) {
     await page.evaluate(() => window.__CPM_FORCE_BENCH(true)); await sleep(500); await aspettaGioco(); await campiona('riscaldamento-salienti');
     await metti('2d'); await aspettaGioco(); await campiona('riscaldamento-2d');
     /* 3) sostituito */
-    await page.evaluate(() => window.__CPM_FORCE_SUBOFF()); await sleep(700); await aspettaGioco(); await campiona('sostituito-2d');
-    await metti('salienti'); await aspettaGioco(); await campiona('sostituito-salienti');
+    /* [bug 30/12] da fuori in modo campo «Salta» prende il posto di «Salienti» (il tasto dei modi non c'e' piu'): si esce dai salienti
+       e si torna al campo con «Torna al campo» */
+    await metti('salienti'); await page.evaluate(() => window.__CPM_FORCE_SUBOFF()); await sleep(700); await aspettaGioco(); await campiona('sostituito-salienti');
+    await metti('2d'); await aspettaGioco(); await campiona('sostituito-2d');
     /* 4) una scena (hl_*) mentre si e' fuori: il Salta della panchina non c'e', il tasto dei salienti sta in alto */
     await page.evaluate(() => { try { window.__CPM_FORCE_SIT(3); } catch (e) {} });
     await page.waitForFunction(() => /^hl_/.test(window.__CPM_PHASE && window.__CPM_PHASE() || ''), null, { timeout: 20000 }).catch(() => {});
@@ -121,7 +123,9 @@ async function vista(browser, port, v, o) {
   S.errs = errs; await ctx.close(); return S;
 }
 
-const OBBLIGATORI = ['panchina-2d', 'panchina-salienti', 'riscaldamento-2d', 'riscaldamento-salienti', 'sostituito-2d', 'sostituito-salienti'];
+const OBBLIGATORI = ['panchina-2d', 'panchina-salienti', 'riscaldamento-2d', 'riscaldamento-salienti'];
+/* [bug 30/12, guardiano esce-3012] da sostituito c'e' UN tasto solo: «Salta» in modo campo, «Torna al campo» nei salienti */
+const SOLI = { 'sostituito-2d': 'salta', 'sostituito-salienti': 'sal' };
 function giudica(r, o_rosso = false) {
   const ko = { A: [], B: [], C: [], D: [], E: [], NG: [] }; let interMax = 0; const righe = [];
   for (const [v, S] of Object.entries(r)) {
@@ -145,6 +149,10 @@ function giudica(r, o_rosso = false) {
       else if (OBBLIGATORI.includes(st) && !puliti.length && !o_rosso) ko.D.push(`${v} ${st}: mai i due centri liberi (sempre sotto un dialogo: non giudicato)`);
     }
     for (const st of OBBLIGATORI) if (!S.stati[st]) ko.D.push(`${v} ${st}: stato non raggiunto`);
+    for (const [st, chi] of Object.entries(SOLI)) { const L = S.stati[st] || [];
+      const uno = L.filter(m => chi === 'salta' ? (m.salte.length && !m.sal) : (m.sal && !m.salte.length));
+      if (!L.length) ko.D.push(`${v} ${st}: stato non raggiunto`); else if (!uno.length) ko.D.push(`${v} ${st}: mai il solo tasto ${chi === 'salta' ? '«Salta»' : '«Torna al campo»'}`);
+      else if (uno.every(m => (chi === 'salta' ? m.salte.some(q => q.centro !== 'si') : m.sal.centro !== 'si')) && !o_rosso) ko.D.push(`${v} ${st}: il tasto solo ha sempre il centro coperto`); }
   }
   return { ko, interMax, righe };
 }
