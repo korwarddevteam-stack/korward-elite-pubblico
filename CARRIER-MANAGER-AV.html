@@ -76898,7 +76898,8 @@ const _P192={v:null};
 /* [giro 3199 · PO-3426] LA MANO DELLA FILA GIRAVA PIANO PIANO. A clip in pausa nessuno riscrive braccia e mani: ogni fotogramma ripartiva da quello che le regole avevano scritto prima e l'avambraccio
    si avvitava di circa 10 gradi al secondo (misurato: la mano sinistra del secondo da +11 a -127 gradi in 14 s, un braccio vero arriva a 77). In testa al fotogramma le ossa del braccio tornano a com'erano
    prima delle regole, a meno che la clip non le abbia riscritte. fine=1 a fine fotogramma: ricorda cio' che e' stato scritto. Rosso __CPM_NO_G3198. */
-function _base3199(av,fine){if(typeof window!=='undefined'&&window.__CPM_NO_G3198)return;const A=av.userData.br3199||(av.userData.br3199=(()=>{const o=[];av.traverse(b=>{if(b.isBone&&/^(upperarm|lowerarm|hand)_[lr]$/.test(b.name))o.push({b,i:b.quaternion.clone(),o:null});});return o;})());
+const _g4005=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G4005);
+function _base3199(av,fine){if(typeof window!=='undefined'&&window.__CPM_NO_G3198)return;const A=av.userData.br3199||(av.userData.br3199=(()=>{const o=[];av.traverse(b=>{if(b.isBone&&(_g4005()?/^(upperarm|lowerarm|hand|upperarm_twist_01|lowerarm_twist_01)_[lr]$/:/^(upperarm|lowerarm|hand)_[lr]$/).test(b.name))o.push({b,i:b.quaternion.clone(),o:null});});return o;})());
   for(const x of A){if(fine){if(x.o)x.o.copy(x.b.quaternion);else x.o=x.b.quaternion.clone();}else if(x.o&&x.b.quaternion.equals(x.o))x.b.quaternion.copy(x.i);else x.i.copy(x.b.quaternion);}}
 function _posa192(av,i,salutaR,osc,parte){/* [giro 261] parte 1 = solo la spalla (clavicola), PRIMA della regola delle spalle; parte 2 = solo le braccia, dopo; senza = tutto, come prima */const T=THREE;if(!_P192.v)_P192.v={a:new T.Vector3(),b:new T.Vector3(),c:new T.Vector3(),d:new T.Vector3(),up:new T.Vector3(0,1,0),q:new T.Quaternion(),qp:new T.Quaternion(),qb:new T.Quaternion()};
   const V=_P192.v,B=av.userData._b192||(av.userData._b192=(()=>{const o={};av.traverse(x=>{if(x.isBone&&/^(pelvis|neck_01|clavicle_[lr]|upperarm_[lr]|lowerarm_[lr]|hand_[lr]|ball_[lr])$/.test(x.name))o[x.name]=x;});return o;})());
@@ -81628,6 +81629,10 @@ function PresentationStage3D({club,beat=0,total=6,seed=7,youth=false,avatarId=0,
          solo a braccio abbassato. Chi non e' piu' chiamato finisce di abbassare il braccio e torna camminando. */
       if(_t225){const _no192c=!!(typeof window!=='undefined'&&window.__CPM_NO_G192C);const _len256=(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_LENTO256>0&&window.__CPM_LENTO256<=1)?+window.__CPM_LENTO256:1;
         for(let i=0;i<men.length;i++){const m=men[i],cm=m.userData.cam225,S=m.userData.st225||(m.userData.st225={lin:0,ts:0,fatto:false,w:0,ww:0});
+          /* [giro 4005 · PO-4232, Antonio 31/12 «tutti i giocatori hanno un braccio all'incontrario, il braccio sinistro»] dopo il secondo saluto (applauso e braccia in alto) l'avambraccio sinistro restava girato di
+             circa 30 gradi e la mano di 60, fino alla fine della serata. La riga sotto disfa la cerniera e cambia le ossa: _base3199, che veniva dopo, le credeva riscritte dalla clip e prendeva la fine del saluto come posa
+             di riposo. Ora la posa di riposo torna per prima. Rosso __CPM_NO_G4005, guardiano braccio-serata-4005 */
+          if(_g4005())_base3199(m,0);
           if(m.userData.ris256){try{m.userData.ris256(0);}catch(_e){}}/* [giro 256] IN TESTA al fotogramma, prima di ogni altra posa (misurato: il primo passaggio della regola delle spalle lavorava sulla posa gia' risolta del fotogramma prima e l'omero oscillava di 20 gradi a fotogramma): via cio' che la risoluzione della cerniera ha scritto */
           if(cm&&cm.ap)cm.ap.disfa();/* [giro 1718] in testa: via le gambe portate all'appoggio */
           _gambeGiu1821(m);/* [giro 2833] e quelle strette */

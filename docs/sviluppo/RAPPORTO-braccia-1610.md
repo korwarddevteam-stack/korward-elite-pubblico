@@ -1948,3 +1948,14 @@ Tutti e due avevano ragione: sbagliava il gioco. Soglie non toccate, muscoli del
 - Misure: gigante-212 cerimonie-tel verde, parata 1,68-1,88 m; mani a 0,8 e 0,5 cm dal centro del volante (max 3), polsi 26,6 e 25,2 gradi (max 35).
 - Guardiano: autista-2450, voce G (scala fra 0,95 e 1,05). Rosso `__CPM_NO_G4003` (1,35).
 - Non girati: gate completo, partita-vera, telefono.
+
+## Giro 4005 · PO-4232 · braccio sinistro al contrario nella serata di presentazione (31/12)
+
+Antonio 31/12 15:29 UTC: «tutti i giocatori hanno un braccio all'incontrario, il braccio sinistro».
+
+- **Quando succede**: la serata alterna due saluti, uno per stagione. Dopo il secondo (applauso e braccia in alto) l'avambraccio sinistro di tutta la fila restava girato di circa 30 gradi e la mano di 50-65, fino alla fine della serata. Prima dell'applauso le braccia sono giuste, come nelle due foto di Antonio.
+- **Causa**: in testa al fotogramma la regola della cerniera (giro 256) disfaceva la sua correzione, poi `_base3199` (giro 3199) trovava le ossa cambiate, le credeva riscritte dalla clip e prendeva la posa del saluto come posa di riposo.
+- **Correzione** (src/16): la posa di riposo torna prima che la cerniera si disfi; dentro la posa di riposo ci sono anche le ossa di torsione. Rosso `__CPM_NO_G4005`.
+- **Misura**: osso più lontano dal riposo dopo l'applauso 49-65 gradi prima, 2-7 dopo.
+- **Perché i controlli non l'hanno visto**: provavano solo il primo saluto. Nuovo guardiano `braccio-serata-4005` (tutt'e due i saluti, verde + rosso).
+- **Altre scene**: il secondo saluto con quella cerniera è usato solo dalla serata e dall'arrivo nel club nuovo, che è la stessa scena. La partita usa la cerniera con un'altra strada (la clip riscrive le ossa a ogni fotogramma).
