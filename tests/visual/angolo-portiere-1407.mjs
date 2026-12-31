@@ -31,7 +31,7 @@ async function braccio(rosso) {
         (k.visualRoot || k.root).traverse(o => { if (o.isBone && /^hand_[lr]$/i.test(o.name)) { o.getWorldPosition(v); hd = Math.min(hd, Math.hypot(v.x - B.x, v.y - B.y, v.z - B.z)); } });
         let dv = 0; try { k.mx._actions.forEach(a => { if (/div/i.test(a.getClip().name)) dv = Math.max(dv, a.getEffectiveWeight()); }); } catch (e) {}
         return { st: window.__CPM_SCENET, ph: window.__CPM_PHASE(), bx: +B.x.toFixed(2), bz: +B.z.toFixed(2), hd: +hd.toFixed(2), dv: +dv.toFixed(2), kind: (window.__CPM_TIMELINE() || []).filter(e => e.type === 'ActionResolved').slice(-1).map(e => e.key)[0] }; } catch (e) { return null; } });
-      if (s) S.push(s); if (s && s.ph === 'hl_result') { if (sc0 == null) sc0 = s.st; else if (s.st - sc0 > 4 && Date.now() - t0 > 8000) break; } if (s && s.ph === 'playing' && S.length > 5) break; await sleep(80);
+      if (s) S.push(s); if (s && s.ph === 'hl_result') { if (sc0 == null) sc0 = s.st; else if ((s.st - sc0 > 4 && s.bx > 48.9 /* [giro 3650+] si aspetta l'evento: il pallone fuori dalla linea; sul runner lento a 4 s di scena era ancora a 45,3 */ || s.st - sc0 > 12) && Date.now() - t0 > 8000) break; } if (s && s.ph === 'playing' && S.length > 5) break; await sleep(80);
     }
     const res = S.filter(s => s.ph === 'hl_result');
     const fin = res.length ? res.reduce((a, c) => c.bx > a.bx ? c : a) : null; const rete = res.filter(s => s.bx > 48.6 && Math.abs(s.bz) < 3.66).length;
