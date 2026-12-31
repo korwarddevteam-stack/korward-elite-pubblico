@@ -669,16 +669,16 @@ function voltoUrl(tipo,chiave,voltoId){
 function _g236(){return !(typeof window!=='undefined'&&window.__CPM_NO_G236);}
 function Figurina({tipo="giocatore",chiave,nome,ruolo,col,col2,larg=64,ritratto,style={},titolo,voltoId,...rest}){
   const w=Math.max(FIG.minW,Math.round(larg)), h=Math.round(w*FIG.h/FIG.w);
-  const _fis369=rest.fisico369;delete rest.fisico369;const _fa3839=rest.fascia3839;delete rest.fascia3839;/* [giro 3838b] altezza minima della fascia KORWARD chiesta da chi disegna *//* [giro 369] statura/peso dichiarati da chi disegna (creazione) */
+  const _fis369=rest.fisico369;delete rest.fisico369;const _fa3839=rest.fascia3839;delete rest.fascia3839;const _tv=(rest.volto4043&&!(typeof window!=='undefined'&&window.__CPM_NO_G4043))?rest.volto4043:tipo;delete rest.volto4043;/* [giro 4043] il gruppo da cui viene il VOLTO, quando non e' quello del ruolo in pagina: nelle formazioni l'avversario tiene colori e scritte sue, ma la faccia e' quella che ha in campo e nella pre-partita. Rosso __CPM_NO_G4043 *//* [giro 3838b] altezza minima della fascia KORWARD chiesta da chi disegna *//* [giro 369] statura/peso dichiarati da chi disegna (creazione) */
   const [,_rif23]=React.useReducer(x=>x+1,0);
   React.useEffect(()=>{if(VOLTI23.idx)return;VOLTI23.ascolta.add(_rif23);_caricaVolti23();return ()=>{VOLTI23.ascolta.delete(_rif23);};},[]);
   const _sc23=React.useContext(ScenaCtx23);
   let _vid23=voltoId;
-  if(_sc23&&_vid23==null&&VOLTI23.idx&&!(typeof window!=='undefined'&&window.__CPM_NO_SCENA23)){const _k23=(tipo||"giocatore")+"/"+_slugVolto(chiave!=null?chiave:nome);
+  if(_sc23&&_vid23==null&&VOLTI23.idx&&!(typeof window!=='undefined'&&window.__CPM_NO_SCENA23)){const _k23=(_tv||"giocatore")+"/"+_slugVolto(chiave!=null?chiave:nome);
     if(_sc23.perChiave.has(_k23))_vid23=_sc23.perChiave.get(_k23);
-    else{let n=voltoId23(tipo,chiave!=null?chiave:nome,0),z=0;while(n!=null&&_sc23.chi.has(n)&&_sc23.chi.get(n)!==_k23&&z<24){z++;n=voltoId23(tipo,chiave!=null?chiave:nome,z);}
+    else{let n=voltoId23(_tv,chiave!=null?chiave:nome,0),z=0;while(n!=null&&_sc23.chi.has(n)&&_sc23.chi.get(n)!==_k23&&z<24){z++;n=voltoId23(_tv,chiave!=null?chiave:nome,z);}
       if(n!=null){_sc23.chi.set(n,_k23);_sc23.perChiave.set(_k23,n);}_vid23=n;}}
-  const url=voltoUrl(tipo,chiave!=null?chiave:nome,_vid23);
+  const url=voltoUrl(_tv,chiave!=null?chiave:nome,_vid23);
   /* [7.999.133 PO-208, collaudo PO 04/10 «Tutte le figurine devono avere lo stesso contorno, questo e' fuori standard» (carta del procuratore
      con la cornice rossa nel Confronto); scelta PO: lo standard e' la CORNICE SOTTILE GRIGIA come il riquadro dell'eroe nella home. Quel
      riquadro e' la stessa carta, con la cornice nel colore del club che sullo sfondo della testata scompare: la carta resta (volto pieno,
