@@ -86,6 +86,19 @@ async function prossima1235() { /* entra nella prossima partita di carriera; rit
   }
   console.log('DIAG1235 prossima partita non raggiunta, ultimo esito:', r, JSON.stringify(await page.evaluate(() => ({ fase: window.__CPM_PHASE && window.__CPM_PHASE(), bottoni: [...document.querySelectorAll('button')].filter(b => b.offsetParent !== null).map(b => (b.textContent || '').trim().slice(0, 30)).slice(0, 15), testo: document.body.innerText.slice(0, 500) }))));
   return false; }
+/* [giro 4011 · PO-4238] STESSO PUNTO PER TUTTE LE PARTITE: IL 3D DI QUESTA PARTITA E' MONTATO. Sulla 833 la 3ª era misurata PRIMA del montaggio (0 maglie in cache,
+   177 oggetti disegnati: 191 MB) e la 4ª DOPO (23 maglie, 2757 oggetti: 292 MB): il «+101 MB» era la partita montata, non memoria rimasta. La fase «playing» da sola
+   non basta; la cache delle maglie si svuota allo smontaggio e si riempie al montaggio, quindi dice se il 3D e' di questa partita. Non montata = sonda cieca. */
+let _cieca4011 = false;
+/* La partita gioca mentre si misura: un momento 3D appena aperto pesa fino a 15 MB in piu' (misurato su sei partite: 288, 274, 289, 280), poi li rende. Per la penultima
+   e l'ultima vale la lettura piu' BASSA di quattro a 6 s l'una dall'altra, tutte dopo raccolta: cio' che resta davvero non scende mai. Tetto invariato. */
+async function bassa4011(t) { const L = [t.post]; for (let i = 0; i < 3; i++) { await sleep(6000); L.push(await page.evaluate(async () => { for (let k = 0; k < 3; k++) { window.gc(); await new Promise(r => setTimeout(r, 200)); } return Math.round(performance.memory.usedJSHeapSize / 1e6); })); }
+  t.post = Math.min(...L); console.log(`${t.nome}: letture ${L.join(', ')} MB, vale ${t.post}`); return t; }
+async function montata4011(g) { const t0 = Date.now(); let st = null;
+  while (Date.now() - t0 < 180000) { st = await page.evaluate(() => { try { const r = window.__CPM_PRONTI196 && window.__CPM_PRONTI196(); return { maglie: Object.keys(_kitTexCache).length, pronti: !!(r && r.pronti), fase: window.__CPM_PHASE && window.__CPM_PHASE() }; } catch (e) { return { err: String(e.message) }; } });
+    if (st.maglie > 0 && st.pronti) { console.log(`partita ${g + 2} montata dopo ${((Date.now() - t0) / 1000).toFixed(1)} s ${JSON.stringify(st)}`); return true; }
+    await page.evaluate(s => { try { window.__CPM_AUTOPLAY(true, { seed: s, policy: 'seeded', tickMs: 300 }); } catch (e) {} }, 555 + g * 99); await sleep(3000); }
+  console.log(`partita ${g + 2} NON montata`, JSON.stringify(st)); _cieca4011 = true; return false; }
 if (CARRIERA) {
   await page.addInitScript(pl => { localStorage.setItem('cpm-v3', JSON.stringify({ phase: 'career', player: pl })); }, salva1235());
   await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 90000 });
@@ -128,6 +141,7 @@ for (let g = 0; g < PARTITE; g++) {
     await sleep(2500); const f = await fase(); if (f === 'playing' || f === 'walkout' || f === 'matchday') ok = true;
   }
   await page.waitForFunction(() => typeof window.__CPM_AUTOPLAY === 'function' && window.__CPM_PHASE && window.__CPM_PHASE() === 'playing', null, { timeout: 120000 }).catch(() => {});
+  if (PIANO3091) await montata4011(g);
   T.push(await tappa(`avvio-${g + 2}`));
   if (process.env.CPM_PULISCI275) { /* esperimento: chi trattiene la partita vecchia? si tolgono gli agganci di collaudo e si rimisura */
     const n = await page.evaluate(re => { let k = 0; for (const key of Object.keys(window)) if (new RegExp(re).test(key) && typeof window[key] === 'function') { try { delete window[key]; k++; } catch (e) {} } return k; }, process.env.CPM_PULISCI275);
@@ -158,16 +172,16 @@ for (let g = 0; g < PARTITE; g++) {
       await page.evaluate(s => { try { window.__CPM_AUTOPLAY(true, { seed: s, policy: 'seeded', tickMs: 300 }); } catch (e) {} }, 555 + g * 99); /* l'autoplay porta da solo la scheda prepartita e le formazioni fino al gioco */
       await sleep(4000); }
     await sleep(2000); }
-  if (PIANO3091 && g + 3 === PARTITE) { /* [giro 3091 · PO-3318] avvio della penultima: tolti gli agganci di collaudo TRANNE autoplay, fase e carriera (servono a giocarla e ad arrivare alla prossima);
+  if (PIANO3091 && (g + 3 === PARTITE || (process.env.CPM_OGNI3091 && g + 2 < PARTITE))) { /* [giro 3091 · PO-3318] avvio della penultima: tolti gli agganci di collaudo TRANNE autoplay, fase e carriera (servono a giocarla e ad arrivare alla prossima);
      quelli che il montaggio della prossima partita rimette si tolgono di nuovo al suo avvio. Cosi' la penultima e l'ultima si misurano entrambe pulite. */
     const n = await page.evaluate(() => { let k = 0; for (const key of Object.getOwnPropertyNames(window)) if (/^__CPM/.test(key) && !/^__CPM_(AUTOPLAY|PHASE|CAREER)$/.test(key)) { try { window[key] = null; delete window[key]; k++; } catch (e) {} } return k; });
-    console.log('agganci __CPM* tolti (penultima, restano autoplay, fase e carriera)', n); T.push(await tappa(`avvio-${g + 2}-senza-__CPM`)); }
+    console.log('agganci __CPM* tolti (penultima, restano autoplay, fase e carriera)', n); T.push(await bassa4011(await tappa(`avvio-${g + 2}-senza-__CPM`))); }
   if (process.env.CPM_VIAHOOK275 && g + 2 === PARTITE) { /* [giro rallentamenti] solo all'avvio dell'ULTIMA partita: tolti gli agganci l'autoplay non c'e' piu' (con CPM_PARTITE275=3 la sonda moriva alla 2ª) */ /* tutti gli agganci di collaudo window.__CPM* (funzioni E oggetti): quello che resta e' produzione */
     const n = await page.evaluate(() => { let k = 0; for (const key of Object.getOwnPropertyNames(window)) if (/^__CPM/.test(key)) { try { window[key] = null; delete window[key]; k++; } catch (e) {} } return k; });
     console.log('agganci __CPM* tolti', n);
     if (CARRIERA) { /* [giro 1038] diagnosi: cosa c'e' sullo schermo subito dopo, e dopo 3 s (la partita e' ancora montata?) */
       for (const w of [0, 3000]) { await sleep(w); const d = await page.evaluate(() => ({ canvas: document.querySelectorAll('canvas').length, testo: (document.body.innerText || '').replace(/\s+/g, ' ').slice(0, 260) })); console.log('DIAG1235 dopo-rimozione +' + w + 'ms', JSON.stringify(d)); } }
-    T.push(await tappa(`avvio-${g + 2}-senza-__CPM`)); }
+    { const t = await tappa(`avvio-${g + 2}-senza-__CPM`); T.push(PIANO3091 ? await bassa4011(t) : t); } }
   if (process.env.CPM_SNAP275 && g + 2 === PARTITE) { /* solo all'avvio dell'ultima, dopo aver tolto gli agganci */ await page.evaluate(() => window.gc()); const ws = (await import('fs')).createWriteStream(process.env.CPM_SNAP275);
     cdp.on('HeapProfiler.addHeapSnapshotChunk', e => ws.write(e.chunk)); await cdp.send('HeapProfiler.takeHeapSnapshot', { reportProgress: false }); await new Promise(r => ws.end(r)); console.log('snapshot scritto', process.env.CPM_SNAP275); }
   if (process.env.CPM_STOP275) break;
@@ -191,12 +205,12 @@ if (process.argv.includes('--guardiano')) {
      Misurato 317 MB sul 7.999.287 (prima delle correzioni 282-286: 581 MB gia' alla 2ª). Verde = una scena sola E heap <= budget;
      rosso (CPM_ROSSO=__CPM_NO_GLOFF o altra correzione tolta) = scene >= 2 O heap > budget. Blocca il rilascio se la memoria torna a crescere. */
   if (PIANO3091) { /* [giro 3091 · PO-3318] LA MEMORIA SI FERMA. Misurato sulla 754: la cache dei volti si riempie (48 teste) alla 3ª partita, poi il robot
-       coi tocchi veri resta a 392-393 MB fino alla 7ª. Verde = all'avvio dell'ultima una scena sola e heap <= penultima + CPM_PIANO_MB3091 MB (10).
-       Rosso (CPM_ROSSO, es. __CPM_NO_G2482: la scena vecchia resta) = scene >= 2 o heap oltre la penultima + 10. */
+       coi tocchi veri resta a 392-393 MB fino alla 7ª. Verde = a partita montata nessuna scena vecchia e heap <= penultima + CPM_PIANO_MB3091 MB (10).
+       Rosso (CPM_ROSSO, es. __CPM_NO_G2482: la scena vecchia resta) = scene in piu' o heap oltre la penultima + 10. */
     const p = T.find(t => t.nome === `avvio-${PARTITE - 1}-senza-__CPM`), D = +(process.env.CPM_PIANO_MB3091 || 10);
-    if (!p) { console.log('❌ sonda cieca: penultima pulita non misurata'); await b.close(); srv.close(); process.exit(2); }
-    const v = g.Scene === 1 && g.post <= p.post + D, okP = ROSSO ? !v : v;
-    console.log(`${okP ? '✅' : '❌'} ${ROSSO ? (okP ? 'ROSSO come atteso' : 'il rosso non riproduce') : (okP ? 'PASS piano-3091' : 'FAIL piano-3091')}: heap dopo GC ${PARTITE - 1}ª ${p.post} MB → ${PARTITE}ª ${g.post} MB (tetto +${D}) · scene ${p.Scene} → ${g.Scene} · ritratti ${p.rit && p.rit.n} → ${g.rit && g.rit.n} · avvio-1 ${a1.post} MB`);
+    if (!p || _cieca4011) { console.log(`❌ sonda cieca: ${p ? 'una partita misurata senza il 3D montato' : 'penultima pulita non misurata'}`); await b.close(); srv.close(); process.exit(2); }
+    const sMax = Math.max(1, a1.Scene) + 1/* [giro 4011] a partita montata le scene sono quelle dell'avvio della 1ª (campo e due piccole) piu' al massimo UNA preparata in anticipo: la sala stampa, tenuta apposta sui telefoni con memoria (src/15, giro 3658). La penultima vale quanto l'ultima: nel rosso ne tiene 9 */, v = Math.max(p.Scene, g.Scene) <= sMax && g.post <= p.post + D, okP = ROSSO ? !v : v;
+    console.log(`${okP ? '✅' : '❌'} ${ROSSO ? (okP ? 'ROSSO come atteso' : 'il rosso non riproduce') : (okP ? 'PASS piano-3091' : 'FAIL piano-3091')}: heap dopo GC ${PARTITE - 1}ª ${p.post} MB → ${PARTITE}ª ${g.post} MB (tetto +${D}) · scene ${p.Scene} → ${g.Scene} (max ${sMax}) · ritratti ${p.rit && p.rit.n} → ${g.rit && g.rit.n} · avvio-1 ${a1.post} MB`);
     await b.close(); srv.close(); process.exit(okP ? 0 : 1);
   }
   if (process.env.CPM_MB938) {
