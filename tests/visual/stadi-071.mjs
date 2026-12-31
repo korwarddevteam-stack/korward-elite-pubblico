@@ -21,7 +21,11 @@ const TV = { x: 0, y: 16, z: 34, lx: 0, ly: 4, lz: -30 };
 async function apri(o) {
   const page = await b.newPage({ viewport: { width: 412, height: 915 } }); await installCdnRoutes(page);
   const errs = []; page.on('pageerror', e => errs.push(String(e.message).slice(0, 140)));
-  await page.addInitScript(o => { window.__CPM_GLB = false; window.__CPM_TOD = 'night'; if (o.tpl) window.__CPM_STADIUM_TPL_FORCE = o.tpl; if (o.cap) window.__CPM_STADIUM_CAP_FORCE = o.cap; if (o.r) window.__CPM_NO_STADI246 = 1; }, o);
+  /* [bug 31/12] dal giro 3528 (Antonio 28/12 «È corretto lo stadio?», «riesci a fare tutti gli stadi?») ogni club ha lo stadio della sua tabella
+     vera (capienza, tetti, angoli; arena con la corona che segue l'angolo: 16 lati invece di 8): le regole di assegnazione e la firma di questo
+     controllo sono quelle del giro 246, che restano il ripiego quando la tabella vera e' spenta. Qui si giudica il ripiego (__CPM_NO_G3528);
+     lo stadio vero lo giudica stadi-veri-3528. */
+  await page.addInitScript(o => { window.__CPM_NO_G3528 = 1; window.__CPM_GLB = false; window.__CPM_TOD = 'night'; if (o.tpl) window.__CPM_STADIUM_TPL_FORCE = o.tpl; if (o.cap) window.__CPM_STADIUM_CAP_FORCE = o.cap; if (o.r) window.__CPM_NO_STADI246 = 1; }, o);
   await openMatch(page, port, { skipLoadAll: true, name: 'Stadi071' }); await sleep(800);
   return { page, errs };
 }

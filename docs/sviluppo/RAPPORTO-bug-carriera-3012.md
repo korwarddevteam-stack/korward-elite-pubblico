@@ -264,3 +264,37 @@ Nessun testo tagliato, nessuno scorrimento orizzontale, nessuna sovrapposizione 
   rigori-296 parti A e C verdi (la B supera da sola i 10 minuti della chiamata; le sue prime tre corse erano verdi). Nessuna foto di
   queste schermate: il banco non sa provocarle in una partita vera.
 - Partita della Nazionale non giocata: il salvataggio di prova (save-2729) ha la settimana già vissuta e il robot torna alla Home.
+
+## Collaudo finale, primo giro (31/12 notte, base 7.999.830)
+Provato, tutto in sessione (le corse sugli handler sono veloci, GitHub Actions lasciato al treno):
+- carriere-intere-1245, Primavera da centrocampista (seme 41) e grande club da difensore (seme 43), 6 stagioni e 3 partite vere ciascuna: 0 difetti.
+- giocatore-casuale-3012, salvataggio vecchio del 25/12 (r706, versione 706) portato avanti di 2 stagioni (70 settimane): 0 violazioni, 0 errori di pagina.
+- giocatore-casuale-3012, due carriere nuove a caso (difensore 31 anni in Championship, ala 23 anni in Liga Lusitana) per 4 stagioni,
+  312 settimane, 60 scelte, 8 offerte, 3 cambi di club: 0 violazioni, 0 errori. I due salti di saldo segnalati (-140 mila, -240 mila) sono
+  l'acquisto di auto e casa (beni24), non difetti.
+- Nazionale: nazionale-giocata-768 verde (qualificazione giocata nella sosta W.9 e gara del girone in estate W.39, tabellone = registro,
+  ritorno alla Home, 0 errori). La Nazionale simulata la fanno i due robot a ogni sosta (__CPM_SIM_NAT=1), senza difetti.
+Non provato: partite 3D (i robot girano col 3D spento), la conferma di «Simula» sulla Nazionale dal tasto (è nella 831), le schermate a misura di telefono durante le carriere.
+
+## Collaudo finale, secondo giro (31/12 notte, base 7.999.831)
+Provato:
+- carriere-intere-1245 sulla 831: Primavera da centrocampista (seme 51) e grande club da difensore (seme 53), 6 stagioni e 3 partite vere: 0 difetti.
+- giocatore-casuale-3012: salvataggio vecchio r706 portato avanti di 2 stagioni (70 settimane): 0 violazioni, 0 errori.
+- Corpi 3D accesi (CPM_3D=1) a 384 px con foto ogni 25 passi (CPM_FOTO): attaccante in un club piccolo (seme 62, 2 stagioni, partite vere giocate) e
+  veterano centrocampista IN INGLESE (CPM_LINGUA=en, seme 64, 8 stagioni, partite vere giocate): 0 errori di pagina, foglio in
+  giri/bug-carriera-3012/carriere-3d-384-foglio.png. Opzioni nuove della sonda: CPM_VP, CPM_3D, CPM_LINGUA, CPM_FOTO; «CONTINUE» in inglese.
+- Nazionale simulata dal tasto: conferma-simula-naz (nuovo).
+Difetti trovati e corretti (462f43c2, voce nuova da numerare):
+- La conferma di «Simula» sulla Nazionale (Home e scheda Europeo/Mondiale) non diceva l'avversario né la fase; con la lingua inglese del gioco
+  (cpm-lingua, giro 3410) la finestra restava in italiano, perché leggeva la vecchia cpm-lang e i testi non erano nel dizionario.
+  Ora «contro Francia · Mondiale · qualificazione» / «against France · World Cup · qualifier» (tools/lingua/diz/zz-simconf.json).
+  Rosso __CPM_NO_GSIMCONF2; guardiano conferma-simula-naz (verde + rosso, 384 px IT ed EN), nella riga src/12|src/13.
+Prova riparata (28526df6): conferma-simula era rossa sulla 831 e anche sul commit a5e67ad5 che l'ha introdotta: dopo Annulla ritoccava
+  Simula dentro il freno di 1,2 s della Home (giro 23 POC, voluto). Ora ritocca finché la finestra non si apre.
+Visti e non corretti:
+- Una volta (veterano col 3D, S7W1) un rinnovo di 3 anni a 35 anni, contro PO-438. Rifatta la stessa carriera 4 volte (con e senza partite,
+  in italiano e in inglese): non si ripresenta. Non riprodotto, quindi non toccato; la sonda ora stampa RINNOVO-DETT se ricapita.
+- Il veterano resta svincolato dai 34 anni: è il robot, che lascia aperte le feste («Coppa vinta», «Coppa Nazioni») e non arriva a firmare.
+- Una partita 3D in inglese non finita in 5 minuti (fase hl_move): sul banco una partita 3D col GL software dura fino a 8 minuti, non giudicato.
+Catena grafica verde: test:logic, save-compat, design-system, griglia-mobile 14x5, career-critical; dizionario aggiornato (lingua-3410 verde).
+Non provato: la conferma sulla Coppa delle Nazioni e sul prepartita in inglese; le schermate a 384 px le ho viste a campione dal foglio.

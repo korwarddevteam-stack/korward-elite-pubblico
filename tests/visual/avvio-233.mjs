@@ -2,7 +2,7 @@
 /* [giro 233 PO-453 «primo avvio leggero»] GUARDIANO avvio-233. Tre misure, tutte giudicate («non giudicato» = rosso):
    (1) BYTE PRIMA DEL MENU — telefono 375x667, primo avvio senza salvataggi, dalla navigazione al menu + 12 s di ozio, rete letta
        dal protocollo del browser (sonda misura-233, server che comprime i testi come un sito statico). Soglie DICHIARATE:
-         · sul filo ≤ 3,5 MB (misurato 2,62: pagina 2,5 MB compressa + icona + indice dei volti; prima 52,1)
+         · sul filo ≤ 1,6 MB cio' che il menu aspetta e ≤ 4,2 MB in tutto [giro 3923; prima 3,5 in tutto] (misurato 2,62: pagina 2,5 MB compressa + icona + indice dei volti; prima 52,1)
          · file ≤ 8,5 MB (misurato 7,4: la pagina non compressa pesa 7,3; prima 57,0)
          [giro 1130] misura sul SITO costruito (dist-web, come il deploy): 2,12 MB sul filo · 6,91 MB di file (pagina 0,26 +
          lib 0,81 + app 5,79, codice compatto). Il sorgente di sviluppo era 3,54 / 10,1 (nessun giocatore lo scarica dal giro 237).
@@ -29,7 +29,10 @@ import { misura, serverGzip } from './misura-233.mjs';
 if (!process.env.CPM_CHROME) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
 const ROSSO = !!process.env.CPM_PROVA_ROSSO, PARTE = process.env.CPM_PARTE || '', FOTO = process.env.CPM_FOTO || '';
 const FLAGS = ROSSO ? ['__CPM_NO_G233'] : [];
-const SOGLIA_FILO = 3.5 * 1048576, SOGLIA_FILE = 8.5 * 1048576, SOGLIA_PARTITA_TEL = 26 * 1048576;
+/* [giro 3923 · PO-4150] il tetto sul filo e' in due, come quello dei file dal 3170: cio' che il menu ASPETTA (app2 escluso, tetto stretto 1,6: prima
+   non lo sorvegliava nessuno da solo) e il totale con app2, che arriva a menu gia' aperto (4,2). Il totale era a 3,5 dal 3170 e il codice delle scene e' cresciuto:
+   3,35 sulla 759, 3,80 sulla 829. Provato ad alleggerire: accorciare i nomi col compattatore toglie il 2-3 % (0,08 MB), togliere i nomi degli agganci l'1,6 %. */
+const SOGLIA_ATTESO = 1.6 * 1048576, SOGLIA_FILO = 4.2 * 1048576, SOGLIA_FILE = 8.5 * 1048576, SOGLIA_PARTITA_TEL = 26 * 1048576;
 fs.mkdirSync('out', { recursive: true }); if (FOTO) fs.mkdirSync(FOTO, { recursive: true });
 const MB = b => (b / 1048576).toFixed(2);
 const esiti = { 1: [], 2: [], 3: [] }; const g = (n, ok, msg) => { esiti[n].push(!!ok); console.log(`  ${ok ? '✓' : '✗'} (${n}) ${msg}`); };
@@ -54,7 +57,9 @@ if (!PARTE || PARTE === '1') {
   const filo = R.reduce((s, r) => s + r.filo, 0), file = R.filter(r => !eApp2(r)).reduce((s, r) => s + r.corpo, 0); const M = R.filter(r => eModello(r.url));
   console.log(`  menu dopo ${(o.T.menu / 1000).toFixed(1)} s · ${R.length} richieste nei primi ${((o.T.menuOzio) / 1000).toFixed(0)} s · ${R.filter(r => /\.(html|js)(\?|$)/.test(r.url)).map(r => r.url.split('/').pop() + ' ' + MB(r.corpo) + '/' + MB(r.filo)).join(' · ')}`);
   g(1, R.length >= 2 && R.some(r => /CARRIER-MANAGER-AV\.html/.test(r.url) && r.corpo > 1e4) && R.some(r => /\/app1?-[0-9a-f]+\.js/.test(r.url) && r.corpo > 1e6), `misura valida: la pagina del sito e il codice del gioco (app-<impronta>.js) visti dal protocollo (${R.length} richieste)`);
-  g(1, filo <= SOGLIA_FILO, `byte sul filo prima del menu + 12 s: ${MB(filo)} MB (soglia ${MB(SOGLIA_FILO)})`);
+  const atteso = R.filter(r => !eApp2(r)).reduce((s, r) => s + r.filo, 0);
+  g(1, atteso <= SOGLIA_ATTESO, `byte sul filo che il menu aspetta (secondo file escluso): ${MB(atteso)} MB (soglia ${MB(SOGLIA_ATTESO)})`);
+  g(1, filo <= SOGLIA_FILO, `byte sul filo in tutto, col secondo file, menu + 12 s: ${MB(filo)} MB (soglia ${MB(SOGLIA_FILO)})`);
   g(1, file <= SOGLIA_FILE, `byte di file che il menu aspetta (+12 s, secondo file escluso): ${MB(file)} MB (soglia ${MB(SOGLIA_FILE)})${A2.length ? ' · secondo file ' + MB(A2.reduce((s, r) => s + r.corpo, 0)) + ' MB, ' + MB(A2.reduce((s, r) => s + r.filo, 0)) + ' sul filo (contato nel tetto sul filo)' : ''}`);
   g(1, M.length === 0, `modelli 3D e capelli chiesti senza che il giocatore tocchi nulla: ${M.length} richieste, ${MB(M.reduce((s, r) => s + r.corpo, 0))} MB${M.length ? ' · primo a +' + M[0].t + ' ms: ' + M[0].url : ''}`);
   if (o.errs.length) g(1, false, `errori di pagina: ${o.errs.slice(0, 2).join(' | ')}`);
