@@ -11,3 +11,5 @@ Antonio 31/12: «Nella serata di presentazione ci sono due bug evidenti. I tifos
 **Misure** (Manchester Rovers, 72.476 spettatori scritti): prima 0 tifosi della partita, dipinti; dopo 22.913, spalti occupati al 96%. Dal tocco alla serata: 0,38-0,44 s prima, 0,54-0,60 s dopo (banco senza scheda grafica, densita' 2: e' il disegno dei tifosi veri).
 
 **Guardiano** `npm run tifosi-serata-4036` (e `:rosso`): Home → «Vivi la settimana» → passi d'apertura → «Vai allo stadio».
+
+**Controlli.** Verdi: tifosi-serata-4036 (e rosso), tifosi-3907, presentazione-1313, presentazione-1758, presentazione-225 (verde alla seconda corsa: la prima un viso a 12,7 contro 12, poi 5,9; ripiego verde), parete-3925, serata-314, pronta-3442, pronta-3466, pronta-3693, design-system, mappa-unica. Rosso gia' prima: presentazione-3773 (463 disegni contro 384 sul tema «droni», numeri uguali senza questo giro). Non girati: catena completa, telefono vero.
