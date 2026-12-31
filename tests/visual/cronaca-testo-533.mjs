@@ -87,8 +87,10 @@ for (const w of LARG) {
     let m = null;
     for (let tent = 0; tent < 6; tent++) {
       await page.waitForFunction(() => { try { return window.__CPM_PHASE() === 'playing'; } catch (e) { return false; } }, null, { timeout: 90000 }).catch(() => {});
-      await page.evaluate(riga => window.__CPM_HUD_FORCE && window.__CPM_HUD_FORCE({ com: riga, coach: '«Stringete le linee e ripartite!»' }), RIGA);
-      await sleep(450);
+      /* [giro 3972] due volte: il riquadro legge la misura nuova del testo al disegno dopo, che ora arriva col minuto (1,7 s) e non piu' a 2x */
+      for (const ms of [300, 450]) {
+        await page.evaluate(riga => window.__CPM_HUD_FORCE && window.__CPM_HUD_FORCE({ com: riga, coach: '«Stringete le linee e ripartite!»' }), RIGA);
+        await sleep(ms); }
       m = await page.evaluate(MISURA, RIGA).catch(e => ({ errore: String(e.message).slice(0, 80) }));
       if (m && m.suo) break;
     }
