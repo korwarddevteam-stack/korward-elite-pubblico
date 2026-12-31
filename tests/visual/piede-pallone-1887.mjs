@@ -17,7 +17,7 @@ const d = JSON.parse(fs.readFileSync(OUT + '/scene.json', 'utf8'));
 let scene = 0, lontani = 0, oltre2 = 0; const righe = [];
 for (const [gk, fr] of Object.entries(d)) {
   let best = null;
-  for (const f of fr) for (const m of (f.mate || [])) if (m.gn === 'kick' && m.gw >= 0.3 && m.t != null && m.dur && m.pd != null) { const e = Math.abs(m.t - m.dur * 0.5); if (!best || e < best.e) best = { e, pd: m.pd }; }
+  for (const f of fr) for (const m of (f.mate || [])) if (m.gn === 'kick' && m.gw >= 0.3 && m.t != null && m.dur && m.pd != null) { const e = Math.abs(m.t - (m.dur > 0.7 ? 0.43 : m.dur * 0.5)); /* [giro 3949] il tiro nuovo tocca il pallone a 0,43 s di clip, non a meta' */ if (!best || e < best.e) best = { e, pd: m.pd }; }
   if (!best) { righe.push(`gi${gk}: nessun calcio`); continue; }
   scene++; if (best.pd > 1.2) lontani++; if (best.pd > 2) oltre2++; righe.push(`gi${gk}: ${best.pd.toFixed(2)} u`);
 }
