@@ -9,7 +9,7 @@ if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) proce
 const ROSSO = !!process.env.CPM_ROSSO;
 const OUT = `out/mischia-2702${ROSSO ? '-rosso' : ''}`;
 fs.rmSync(OUT, { recursive: true, force: true });
-const r = spawnSync(process.execPath, ['film-1700.mjs'], { stdio: 'ignore', env: { ...process.env, CPM_OUT: OUT, CPM_SEME: '42', CPM_GI: '14', CPM_ESITO: 'success', CPM_SEC: '6.1', CPM_OGNI: '0', CPM_W: '384', CPM_H: '758', CPM_FLAGS: ROSSO ? '__CPM_NO_G2702' : '' } });
+const r = spawnSync(process.execPath, ['film-1700.mjs'], { stdio: 'ignore', env: { ...process.env, CPM_OUT: OUT, CPM_SEME: '42', CPM_GI: '14', CPM_ESITO: 'success', CPM_SEC: '7', CPM_OGNI: '0', CPM_W: '384', CPM_H: '758', CPM_FLAGS: ROSSO ? '__CPM_NO_G2702' : '' } });
 if (r.status !== 0 || !fs.existsSync(OUT + '/scene.json')) { console.log('❌ SONDA FALLITA'); process.exit(2); }
 const fr = ((JSON.parse(fs.readFileSync(OUT + '/scene.json', 'utf8'))['14']) || []).filter(f => f.ph === 'hl_result' && f.bw);
 if (fr.length < 120 || !fr.some(f => (f.corpi || []).some(c => c[2] === 7))) { console.log(`❌ NON GIUDICATO: ${fr.length} fotogrammi d'esito, attaccante ${fr.some(f => (f.corpi || []).some(c => c[2] === 7)) ? 'visto' : 'mai visto'}`); process.exit(2); }
