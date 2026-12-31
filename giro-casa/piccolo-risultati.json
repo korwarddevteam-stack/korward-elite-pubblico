@@ -1,0 +1,37 @@
+{
+ "apertura": {
+  "ms": 27092,
+  "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/603.1.30 (KHTML, like G",
+  "offscreen": "function",
+  "g3981": true,
+  "gl2": true,
+  "dpr": 2,
+  "w": 375,
+  "h": 553,
+  "audioSession": "undefined",
+  "versione": "7.999.840",
+  "largo": 0
+ },
+ "nuova-carriera": {
+  "largo": 0
+ },
+ "salvataggio": {
+  "prima": "Samuelito Vairo|12|38|93|FC Merseyside",
+  "ricarica": true,
+  "chiusura": true,
+  "largo": 0,
+  "tagliati": [
+   "Adesso"
+  ]
+ },
+ "audio-primo-tocco": {
+  "prima": {
+   "stati": []
+  },
+  "dopo": {
+   "stati": [
+    "running"
+   ]
+  }
+ }
+}

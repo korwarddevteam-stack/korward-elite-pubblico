@@ -1,0 +1,44 @@
+{
+ "scheda-dashboard": {
+  "largo": 0,
+  "tagliati": [
+   "Adesso"
+  ]
+ },
+ "scheda-calendar": {
+  "largo": 0,
+  "tagliati": [
+   "Squadra: calendario"
+  ]
+ },
+ "scheda-standings": {
+  "largo": 0,
+  "tagliati": [
+   "Carriera"
+  ]
+ },
+ "scheda-training": {
+  "largo": 0,
+  "tagliati": [
+   "Carriera"
+  ]
+ },
+ "scheda-club": {
+  "largo": 0,
+  "tagliati": [
+   "Squadra: club"
+  ]
+ },
+ "scheda-ufficio": {
+  "largo": 0,
+  "tagliati": [
+   "Affari: conto e staff"
+  ]
+ },
+ "scheda-profile": {
+  "largo": 0,
+  "tagliati": [
+   "Tu: attributi, storia e trofei"
+  ]
+ }
+}
