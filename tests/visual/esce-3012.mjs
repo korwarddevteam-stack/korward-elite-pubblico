@@ -23,7 +23,7 @@ const base = j['cpm-v3'] ? JSON.parse(j['cpm-v3']) : j.player ? j : { phase: 'ca
 base.player.coachPactSeason = base.player.season; base.player.tutorialDone = true;
 /* elementi che nascono o cambiano da soli nel minuto (coro, linguette, voci): non giudicano A */
 /* com661-testo e' la riga della telecronaca: cambia testo e quindi altezza dentro la sua fascia, che resta ferma */
-const VIVI = /^(coro|coro-pill|sovra1987|voci|uscito1372|salta|salienti476|com661-testo)$/;
+const VIVI = /^(coro|coro-pill|sovra1987|voci|uscito1372|salta|salienti476|com661-testo|pillola-esito)$/;/* pillola-esito: la pillola dell esito di una giocata, che si spegne da sola */
 const CASI = [
   { k: '384-campo-sub', w: 384, h: 853, sal: false, perche: 'sub' },
   { k: '384-salienti-sub', w: 384, h: 853, sal: true, perche: 'sub' },
@@ -72,6 +72,7 @@ async function caso(c) {
     else { await page.evaluate(k => window.__CPM_FORCE_SUBOFF(k), c.perche); await sleep(1500); }
     const d = await rect(); if (FOTO) await page.screenshot({ path: `${OUT}/${c.k}-dopo.png` });
     R.fase2 = await page.evaluate(() => window.__CPM_PHASE && window.__CPM_PHASE());
+    R.spariti = Object.keys(a.o).filter(k => !VIVI.test(k) && !d.o[k]);/* [bug 31/12] i tasti velocita' della 829 sparivano all'uscita */
     R.mossi = {}; for (const k of Object.keys(a.o)) if (!VIVI.test(k) && d.o[k] && (a.o[k][0] !== d.o[k][0] || a.o[k][1] !== d.o[k][1])) R.mossi[k] = [a.o[k].join(), d.o[k].join()];
     if (a.o.salienti476 && d.o.salienti476 && (a.o.salienti476[0] !== d.o.salienti476[0] || a.o.salienti476[1] !== d.o.salienti476[1])) R.mossi.salienti476 = [a.o.salienti476.join(), d.o.salienti476.join()];
     R.salta = d.salta; R.sal = d.sal; R.saltaR = d.o.salta || null; R.salPrima = a.o.salienti476 || null;
@@ -90,7 +91,7 @@ await b.close(); srv.close();
 const ko = [], koR = [];
 for (const r of ris) {
   const c = CASI.find(x => x.k === r.k);
-  console.log(`  [${r.k}] min ${r.min} modo ${r.modo} · mossi ${JSON.stringify(r.mossi)} · salta ${r.salta ? 'si' : 'no'} · salienti ${r.sal ? '«' + r.sal + '»' : 'no'} · linguette ${JSON.stringify(r.sv)} · cartello ${r.cartello}${r.err ? ' · ERRORE ' + r.err : ''}${r.errori.length ? ' · pagina: ' + r.errori.join(' | ') : ''}`);
+  console.log(`  [${r.k}] min ${r.min} modo ${r.modo} · mossi ${JSON.stringify(r.mossi)} · spariti ${JSON.stringify(r.spariti || [])} · salta ${r.salta ? 'si' : 'no'} · salienti ${r.sal ? '«' + r.sal + '»' : 'no'} · linguette ${JSON.stringify(r.sv)} · cartello ${r.cartello}${r.err ? ' · ERRORE ' + r.err : ''}${r.errori.length ? ' · pagina: ' + r.errori.join(' | ') : ''}`);
   const L = c.rosso ? koR : ko;
   if (r.err || r.errori.length || r.fase !== 'playing') { L.push(`${r.k}: non giudicato (${r.err || r.errori.join(' | ') || r.fase})`); continue; }
   if (r.fase2 !== 'playing') { L.push(`${r.k}: dopo l'uscita fase ${r.fase2} (non giudicato)`); continue; }
@@ -98,6 +99,7 @@ for (const r of ris) {
   if (r.modo !== (c.sal ? 'salienti' : '2d')) { L.push(`${r.k}: modo ${r.modo}, atteso ${c.sal ? 'salienti' : '2d'} (non giudicato)`); continue; }
   if (c.rosso) continue;
   if (Object.keys(r.mossi).length) ko.push(`${r.k} A: si spostano ${Object.keys(r.mossi).join(', ')}`);
+  if ((r.spariti || []).length) ko.push(`${r.k} A: spariscono ${r.spariti.join(', ')}`);
   if (!c.sal) { if (!r.salta) ko.push(`${r.k} B: manca «Salta»`); if (r.sal) ko.push(`${r.k} B: «Salienti» ancora a schermo`);
     if (r.saltaR && r.salPrima && Math.abs((r.saltaR[0] + r.saltaR[1]) - (r.salPrima[0] + r.salPrima[1])) / 2 > 2) ko.push(`${r.k} B: Salta non sta nella riga di Salienti (${r.saltaR} contro ${r.salPrima})`); }
   else { if (r.salta) ko.push(`${r.k} B: «Salta» a schermo nei salienti`); if (!r.sal) ko.push(`${r.k} B: manca «Torna al campo»`); }
