@@ -13169,6 +13169,24 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
               </div>
             </div>;
   const [det2990,setDet2990]=useState(false);/* «Tutti i dettagli» aperti sopra la schermata unica */
+  /* [giro 4069 · Antonio 31/12 «Deve essere sempre possibile tornare indietro con il tasto freccia indietro del cellulare»] la partita dice a src/19
+     che cosa vuol dire Indietro in OGNI sua fase. indietro(): torna di un passo dove si puo' senza perdere niente (analisi → pre-partita →
+     Home, formazioni → pre-partita, dettagli → fine partita → carriera, premiazione saltata) e risponde true; altrimenti false e src/19 chiede
+     se uscire. salva(): scrive l'istantanea e risponde il minuto da cui si riprende (0 = la gara si rigioca dall'inizio). */
+  useEffect(()=>{if(typeof window==="undefined")return;
+    window.__CPM_BACK_MATCH={fase:phase,prova:context==="trial",
+      indietro:()=>{
+        if(phase==="matchday"&&showScout){setShowScout(false);return true;}
+        if(phase==="matchday"&&context!=="trial"&&onQuit){onQuit();return true;}
+        if(phase==="formations"){_indietro294();return true;}
+        if(phase==="ended"){if(det2990)setDet2990(false);else if(!_g2990()&&sk200>0)setSk200(sk200-1);else handleEnd();return true;}
+        if(phase==="ceremony"){skipCeremony();return true;}
+        return false;},
+      pausa:v=>setPaused(!!v),
+      salva:()=>{if(!["playing","hl_intro","hl_move","hl_choose","hl_result"].includes(phaseRef.current))return 0;/* rigori e ingresso: nessuna istantanea */
+        try{if(snap3795Ref.current)snap3795Ref.current();const s=JSON.parse(safeLS.get("cpm-match-resume")||"null");return s&&s.v===1&&s.context===context?(s.clock|0):0;}catch(_e){return 0;}},
+      lascia:()=>{if(onQuit)onQuit();}};});// eslint-disable-line
+  useEffect(()=>()=>{try{window.__CPM_BACK_MATCH=null;}catch(_e){}},[]);
   const dati2990=()=>{const W=winning||(_drawShootout&&_shootoutWon),P=!W&&!losing&&!_drawShootout,mai=benchStart&&onBench&&!subbedOff,v=mai?null:_voto2238(),cl=player.club||{};
     let c=null;try{c=rassegnaComp232(player,context,{mg:score.home|0,og:score.away|0,vinta:W,rig:_drawShootout,fase:mdEuroPhase,avv:(opponent&&(opponent.n||opponent.name))||""});}catch(_e){c=null;}
     let pos=null,posL="In classifica",mossa=0;try{if(torneo3770){pos=torneo3770.posCon(score.home,score.away);posL="Nel torneo";}/* [giro 3770] */

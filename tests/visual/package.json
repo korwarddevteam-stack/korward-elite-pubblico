@@ -268,6 +268,7 @@
     "albo-122": "node albo-122.mjs",
     "albo-340": "node albo-340.mjs",
     "twa-120": "node twa-120.mjs",
+    "indietro-4069": "node indietro-4069.mjs && CPM_ROSSO=1 node indietro-4069.mjs",
     "indietro-1570": "node indietro-1570.mjs && CPM_ROSSO=1 node indietro-1570.mjs",
     "avvio-1572": "node ../../tools/build-dist.mjs --web && node avvio-1572.mjs && CPM_ROSSO=1 node avvio-1572.mjs && CPM_ROSSO=3172 node avvio-1572.mjs",
     "segnala-1573": "node segnala-1573.mjs && CPM_ROSSO=1 node segnala-1573.mjs",
