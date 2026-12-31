@@ -2418,9 +2418,9 @@ function ex3244(p){try{if(_no3244()||!p||!p.club)return[];return(p.exArrivi||[])
    storico dice che sei stato nel suo club quando lui c'era (history[].mates, o la rosa di quella stagione). Nessun campo salvato.
    Rosso window.__CPM_NO_G3243: liste vuote. */
 function _no3243(){try{return typeof window!=='undefined'&&!!window.__CPM_NO_G3243;}catch(_e){return false;}}
-function convocati3243(p){const vuoto={club:[],ex:[]};try{
+function convocati3243(p,naz3989){/* [giro 3989] naz3989 = un'altra Nazionale: chi conosci fra gli avversari */const vuoto={club:[],ex:[]};try{
   if(_no3243()||!p||(p.proStatus||"u18")!=="pro"||!p.club)return vuoto;
-  const nt=(typeof NAT_CLUB_DATA!=="undefined"&&NAT_CLUB_DATA[p.nation||"Italia"])||null;if(!nt)return vuoto;
+  const nt=(typeof NAT_CLUB_DATA!=="undefined"&&NAT_CLUB_DATA[naz3989||p.nation||"Italia"])||null;if(!nt)return vuoto;
   const sn=p.season||1;const naz=generateTeamRoster(nt,sn,true)||[];
   const H=(p.history||[]).filter(h=>h&&h.clubId&&h.clubId!==p.club.id);const memo={};
   const rosaDi=(h)=>{const k=h.clubId+"|"+(h.season||1);if(!memo[k]){const c=_club3244(h.clubId);const R=c?generateTeamRoster(c,h.season||1,true)||[]:[];
@@ -2434,6 +2434,13 @@ function convocati3243(p){const vuoto={club:[],ex:[]};try{
     const L=H.filter(h=>h.clubId===q.clubId&&rosaDi(h).has(q.name));
     if(L.length)out.ex.push({nome:q.name,club:L[L.length-1].club,id:L[L.length-1].clubId,anni:L.length});}
   return out;}catch(_e){return vuoto;}}
+/* [giro 3989 · PO-4216, Antonio 31/12 «soprattutto quali compagni o ex compagni di squadra incontrerò nella competizione»] CHI RITROVI DA
+   AVVERSARIO: per ogni Nazionale data, nell'ordine delle gare, i compagni di oggi e gli ex che il CT avversario ha convocato. Stessa regola di
+   convocati3243 (la rosa vera di quella Nazionale contro il tuo club e il tuo storico): le Nazionali senza giocatori di club noti danno una
+   lista vuota, mai un nome inventato. Pura, nessun campo salvato. */
+function incroci3989(p,avversari){const visti=new Set();return(avversari||[]).map(a=>typeof a==="string"?{n:a}:a).filter(a=>a&&a.n&&!visti.has(a.n)&&visti.add(a.n)).map(a=>{
+  const C=convocati3243(p,a.n),nd=(typeof NAT_DATA!=="undefined"&&NAT_DATA[a.n])||{},nc=(typeof NAT_CLUB_DATA!=="undefined"&&NAT_CLUB_DATA[a.n])||{};
+  return{n:a.n,f:nd.flag||nc.nat||"🏳️",gara:a.gara||"",persone:[...C.club.map(x=>({n:x.nome,club:x.club,id:x.id||null,anni:x.anni||1,tipo:"compagno",naz:a.n})),...C.ex.map(x=>({n:x.nome,club:x.club,id:x.id||null,anni:x.anni||1,tipo:"ex",naz:a.n}))]};});}
 /* al massimo due frasi (compagni di club, ex compagni), diverse fra una convocazione e l'altra; [] se non c'e' nessuno */
 function frasi3243(p,opp){try{
   const C=convocati3243(p);const out=[];if(!C.club.length&&!C.ex.length)return out;
