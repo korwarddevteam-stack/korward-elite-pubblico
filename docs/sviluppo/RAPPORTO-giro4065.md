@@ -8,3 +8,9 @@
 
 
 Gesti resi piu' naturali su richiesta di Antonio (31/12 21:28): vedi RAPPORTO-giro4063.
+
+## Terza versione (31/12 notte): movimenti registrati
+- Il corpo viene da persone vere: corsa CMU 16_35, poi saltelli, un salto e l'arrivo della 142_09 (gioia). `tools/mocap-4063/giubilo.py` li unisce; il file `giubilo.glb` sta nel repo privato.
+- L'eroe si toglie la maglia correndo, la fa girare in alto e salta mostrando il numero ai tifosi. A mano solo le braccia, che hanno la stoffa (`_passo4065`, `_mescola4066`).
+- Guardiano verde: braccia fuori limite 1,8% (limite 3; avambraccio 26 gradi oltre per pochi fotogrammi mentre sfila), maglia in mano 6,5 s, presa 0,15, mano 1,74. Rosso: 0 fotogrammi.
+- Non fatto: telefono lento, catena completa, altri gol oltre a gi20.
