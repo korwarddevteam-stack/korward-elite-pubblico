@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import { apriCarriera166, sleep } from './lib/partita-166.mjs';
 const T = process.argv[2] || 'europeo', OUT = (process.env.CPM_OUT || new URL('./out/foto-3988/', import.meta.url).pathname) + '/'; fs.mkdirSync(OUT, { recursive: true });
-const A = await apriCarriera166({ init: { __CPM_SCENE3988: 1, __CPM_SCENE2569: 1, __CPM_G2794: 1, __CPM_TIENI1095: 1, __CPM_TETTO1050: 900000 }, nome: 'Marco Ferrante', reseed: 3988, vp: { width: 384, height: 758 }, dsf: +(process.env.CPM_DSF || 2), glb: T !== 'coppa' }), P = A.page;
+const A = await apriCarriera166({ init: { __CPM_SCENE3988: 1, __CPM_SCENE2569: 1, __CPM_G2794: 1, __CPM_TIENI1095: 1, __CPM_TETTO1050: 900000 }, nome: 'Marco Ferrante', reseed: 3988, vp: { width: 384, height: 758 }, mobile: true, dsf: +(process.env.CPM_DSF || 2), glb: T !== 'coppa' }), P = A.page;
 console.log(await P.evaluate(T => { const s = 6, avv = T === 'coppa' ? ['Francia', 'Portogallo', 'Germania'] : ['Belgio', 'Francia', 'Spagna'], c0 = CLUBS.filter(c => !c.isU18), io = window.__CPM_CAREER.snapshot();
   const base = { season: s, week: 39, weekLived: true, proStatus: 'pro', nation: 'Italia', nationalCaps: 14, nationalGoals: 5, ovr: 84, injured: false, injuryWeeks: 0, injury: null, convocazioni848: { prima: true, tornei: [] }, nationsCupQueue: null, euroMondiale: null };
   /* due club veri che danno pochi incontri, su piu' Nazionali, e un compagno con lui */
