@@ -61,7 +61,7 @@ const MAPPA = [/* [giro 308 PO-527] MAPPA UNICA: una riga per gruppo di file (le
   [/^tests\/visual\/recupero-dietro-3158\.mjs$/, ['recupero-dietro-3158']],
   [/^tests\/visual\/parato-porta-3159\.mjs$/, ['parato-porta-3159']],
   [/^tests\/visual\/angolo-eroe-3165\.mjs$/, ['angolo-eroe-3165']],
-  [/^tests\/visual\/assist-marcatore-3166\.mjs$/, ['assist-marcatore-3166']],
+  [/^tests\/visual\/assist-marcatore-3166\.mjs$/, ['assist-marcatore-3166', 'punizione-stile-3890']],
   [/^tests\/visual\/festa-avversario-3167\.mjs$/, ['festa-avversario-3167']],
   [/^tests\/visual\/passaggio-lungo-3168\.mjs$/, ['passaggio-lungo-3168']],
   [/^tests\/visual\/marcatore-vero-3169\.mjs$/, ['marcatore-vero-3169']],
