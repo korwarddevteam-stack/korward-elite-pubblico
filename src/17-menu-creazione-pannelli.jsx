@@ -1898,7 +1898,7 @@ function scaldaVolti3988(S){try{if(!S)return;const L=[...(S.compagni||[]),...[].
   const vai=()=>{VOLTI23.ascolta.delete(vai);L.forEach(x=>{const u=voltoUrl("giocatore",x.n);if(u){prendiVolto3003(u);ritaglia2797(u,"#2a3346",undefined,1).catch(()=>{});}});};
   if(VOLTI23.idx)vai();else{VOLTI23.ascolta.add(vai);_caricaVolti23();}}catch(_e){}}
 function Emblema3988({nome,size=150}){const r=React.useRef(null);React.useEffect(()=>{const c=r.current;if(!c)return;try{const g=c.getContext("2d");g.clearRect(0,0,320,320);emblemaComp1360(g,160,160,146,COMP3988[nome]||COMP3988["Coppa delle Nazioni"]);}catch(_e){}},[nome]);
-  return <canvas ref={r} data-cpm="emblema3988" width={320} height={320} style={{width:size,height:size,display:"block",filter:"drop-shadow(0 14px 30px rgba(0,0,0,.55))"}}/>;}
+  return <_CANVAS3981 ref={r} data-cpm="emblema3988" width={320} height={320} style={{width:size,height:size,display:"block",filter:"drop-shadow(0 14px 30px rgba(0,0,0,.55))"}}/>;}
 /* la sigla del torneo: l'Europeo e' una corona di dodici stelle d'oro che si compone sul blu, il Mondiale un globo con le orbite d'oro */
 function Sigla3988({S}){const eu=S.torneo==="Europeo",oro="#f5c542",R=122,naz=(eu?EU3988:["Brasile","Argentina","Francia","Spagna","Giappone","Marocco","Stati Uniti","Senegal","Australia"]).filter(n=>n!==S.nation);
   const st="M0-10 2.5-3.2 9.5-3.1 3.9 1.2 5.9 8.1 0 4 -5.9 8.1 -3.9 1.2 -9.5-3.1 -2.5-3.2Z";
