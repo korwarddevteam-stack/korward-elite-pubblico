@@ -1,0 +1,26 @@
+#!/usr/bin/env node
+/* [giro 3948 · PO-4175] LA GIRATA SPALLE ALLA PORTA HA PESO E PASSI. Partita vera a passo fisso, seme 1001 (assist riusciti): hl 3 prima girata (dalla ruleta, 164 gradi), hl 1 seconda girata
+   (dalla frenata, __CPM_V3948=2, ~120 gradi) e hl 3 col rosso __CPM_NO_G3948. Sul corpo disegnato, da quando il pallone gli arriva addosso (sotto 1 u) a quando si monta il calcio:
+   strada del corpo · quanto si abbassa il bacino · massimo scarto fra spalle e bacino · scivolata del piede piu' fermo · gradi · pallone · durata fino al calcio (non deve allungarsi).
+   Soglie dalla prima misura. Si ripete al massimo una volta. ~2 min. */
+import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { spawn } from 'node:child_process';
+const LETTORE = s => `(()=>{window.__GV48=[];let sc=0,pf='',t0=0,M=null,B=null;const T=window.requestAnimationFrame;window.requestAnimationFrame=f=>T(t=>{const r=f(t);try{const ph=window.__CPM_PHASE&&window.__CPM_PHASE(),n=performance.now();if(ph!==pf){if(ph==='hl_intro')sc++;t0=n;pf=ph;}
+if(ph==='hl_result'&&sc===${s}){const b=window.__CPM_G96().bw;if(!M){let d=1;for(const q of window.__CPM_AV1029()){if(!q||!q.proc||q._team==='away'||q._isGk||q.proc._isHero)continue;const e=Math.hypot(q.root.position.x-b[0],q.root.position.z-b[2]);if(e<d){d=e;M=q;}}}
+if(M){if(!B){B={};M.root.traverse(o=>{if(o.isBone&&!B[o.name])B[o.name]=o;});}M.root.updateMatrixWorld(true);const p=k=>{const e=B[k].matrixWorld.elements;return [e[12],e[13],e[14]];},w=(a,c)=>Math.atan2(-(a[2]-c[2]),a[0]-c[0]);
+window.__GV48.push([(n-t0)/1000,M._gName||0,M.root.rotation.y,M.root.position.x,M.root.position.z,p('pelvis')[1],w(p('upperarm_l'),p('upperarm_r')),w(p('thigh_l'),p('thigh_r')),p('foot_l'),p('foot_r'),Math.hypot(M.root.position.x-b[0],M.root.position.z-b[2]),M.proc._nf||0]);}}}catch(e){}return r;});})();`;
+const N = a => Math.atan2(Math.sin(a), Math.cos(a));
+const film = (hl, flag) => new Promise(fine => { const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gv3948-'));
+  const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: 'ignore', env: { ...process.env, CPM_INIT: LETTORE(hl), CPM_OUT: dir, CPM_SEME: '1001', CPM_HL: '' + hl, CPM_POLITICA: 'assist', CPM_OGNI: '0', CPM_W: '384', CPM_H: '758', CPM_TETTO: '300000', CPM_ARRAY: '__GV48', CPM_FLAGS: flag } });
+  p.on('exit', () => { let S = []; try { S = JSON.parse(fs.readFileSync(dir + '/array.json')); } catch (e) {} fs.rmSync(dir, { recursive: true, force: true });
+    const k = S.findIndex(r => String(r[1]).split('~')[0] === 'kick'); if (process.env.CPM_VEDI) for (const r of S.slice(0, k + 14)) console.log(r[0].toFixed(2), r[1], Math.round(r[2] * 57.3), 'xz', r[3].toFixed(2), r[4].toFixed(2), 'bac', r[5].toFixed(2), 'sb', Math.round(N(r[6] - r[7]) * 57.3), 'pL', r[8].map(v => v.toFixed(2)).join(' '), 'pR', r[9].map(v => v.toFixed(2)).join(' '), 'pal', r[10].toFixed(2));
+    if (k < 4) return fine({ n: S.length });
+    let g = 0, str = 0, sb = 0, sci = 0, lon = 0, bm = 9, sotto = 9; for (let i = 0; i <= k; i++) { bm = Math.min(bm, S[i][5]); sotto = Math.min(sotto, S[i][8][1], S[i][9][1]); lon = Math.max(lon, S[i][10]); sb = Math.max(sb, Math.abs(N(S[i][6] - S[i][7]))); if (!i) continue; g += N(S[i][2] - S[i - 1][2]); str += Math.hypot(S[i][3] - S[i - 1][3], S[i][4] - S[i - 1][4]);
+      sci += Math.min(...[8, 9].map(f => Math.hypot(S[i][f][0] - S[i - 1][f][0], S[i][f][2] - S[i - 1][f][2]))); }
+    fine({ chi: S[0][11], gesto: (S[k >> 1] || [])[1], secondi: +(S[k][0] - S[0][0]).toFixed(2), gradi: Math.round(Math.abs(g) * 57.3), strada: +str.toFixed(2), abbassa: +(S[0][5] - bm).toFixed(2), spalle: Math.round(sb * 57.3), scivola: +sci.toFixed(2), pallone: +lon.toFixed(2), suola: +sotto.toFixed(2) }); }); });
+const giro = async () => { const [v, w] = await Promise.all([film(3, ''), film(1, '__CPM_V3948=2')]), r = await film(3, '__CPM_NO_G3948'); console.log(`prima ${JSON.stringify(v)}\nseconda ${JSON.stringify(w)}\nrosso ${JSON.stringify(r)}`); const g = [];
+  if (!v.chi || !w.chi || !r.chi) { g.push('non giudicato: nessun compagno riceve e calcia'); return g; }
+  for (const [n, x, st, ab, sp] of [['prima', v, 0.7, 0.1, 9], ['seconda', w, 0.2, 0.2, 18]]) { if (x.gesto !== 'giraV') g.push(n + ': gesto ' + x.gesto); if (x.gradi < 90) g.push(`${n}: gira solo ${x.gradi} gradi`); if (x.strada < st) g.push(`${n}: gira sul posto (${x.strada} u)`); if (x.abbassa < ab) g.push(`${n}: non si abbassa (${x.abbassa} u)`);
+    if (x.spalle < sp) g.push(`${n}: busto e bacino in blocco (${x.spalle} gradi)`); if (x.scivola > 0.75) g.push(`${n}: il piede piu' fermo scivola di ${x.scivola} u`); if (x.pallone > 1) g.push(`${n}: pallone a ${x.pallone} u`); if (x.suola < 0.05) g.push(`${n}: suola sotto il prato (${x.suola})`); if (x.secondi > r.secondi + 0.12) g.push(`${n}: dura ${x.secondi} s contro ${r.secondi}`); }
+  if (!(r.strada < 0.55 && r.abbassa < 0.1)) g.push('il rosso non separa'); return g; };
+let g = await giro(); if (g.length) { console.log('ripeto una volta: ' + g.join(' · ')); g = await giro(); }
+console.log(g.length ? '❌ girata-vera-3948 ROSSO: ' + g.join(' · ') : '✅ girata-vera-3948: passi, peso sulla gamba e pallone al piede, nello stesso tempo di prima'); process.exit(g.length ? 1 : 0);

@@ -7322,7 +7322,19 @@ function _attesa3441(tela){try{for(const e of _VIA3576)if(e.contains(tela))retur
 /* [giro 3464 · PO-3691] le scene senza velo (pullman, aereo). Mentre stanno dietro la schermata, quando i corpi ci sono si disegnano a fette, anche gli oggetti ancora fuori
    quadro (il pullman arriva da lontano: i suoi programmi si compilavano a scena aperta). st.ok = tutto pronto, non si disegna piu' niente finche' non si apre */
 function _prepara3464(r,s,c,st,pronti){if(st.ok||(!pronti&&performance.now()-(st.t0||(st.t0=performance.now()))<12000)||(st.n=(st.n|0)+1)%2)return;const V=[];s.traverse(o=>{if(o.frustumCulled){V.push(o);o.frustumCulled=false;}});
-  try{if(_fette3441(st,s,c,(a,b)=>r.render(a,b),r)){st.ok=true;_pronta3441(r.domElement);}}catch(_e){st.ok=true;}finally{for(const o of V)o.frustumCulled=true;}}
+  try{if(!st.f41)_visti3464(s,st);if(st.f41)st.F=st.f41;if(_fette3441(st,s,c,(a,b)=>r.render(a,b),r)){_visti3464(s,st,st.F);st.ok=true;_pronta3441(r.domElement);}}catch(_e){st.ok=true;}finally{for(const o of V)o.frustumCulled=true;}}
+/* [giro 4033 · PO-4260] CHI ARRIVA DOPO «PRONTA» SI PREPARA DIETRO LA SCHERMATA. La scena si dichiarava pronta e non guardava piu' niente: l'autista col suo volto e i materiali copiati dalla passata
+   anti-sfarfallio dei 4 e 10 s nascevano al primo disegno, dopo il tocco (3-9 programmi, 0,6-1,9 s contro 0,3). Ora, finche' nessuno la apre, ogni mezzo secondo si cerca chi e' nuovo:
+   solo lui rifa' la resa di prova, a fette. Rosso window.__CPM_NO_G4033, testimone __CPM_W3441.arrivo.resti (al massimo 12 riprese) */
+/* chi c'era all'inizio della resa di prova resta segnato con la versione di allora, chi e' entrato durante solo se e' davvero passato (F.visti): un materiale cambiato o sostituito nel frattempo
+   (e' arrivato il volto, la passata anti-sfarfallio ha messo la copia) si rifa' */
+/* chi aspetta ancora il suo volto non si disegna (_viso3397), nemmeno nella resa di prova: i suoi materiali contano come nuovi quando il volto e' pronto. Non si chiede a _spento3500: il suo segno sp3500 si aggiorna solo quando si disegna, e qui non si disegna */
+function _vedi3464(s,f,via){const g=(o,x)=>{if(!o.visible)return;const u=o.userData,t=u.chi240&&u.testa470;if(!x&&t&&!t.pronta&&!u.pres3470&&_g3397()){if(!via)return;x=1;}if((o.isMesh||o.isPoints||o.isLine||o.isSprite)&&o.material&&(!via||x))f(o,Array.isArray(o.material)?o.material:[o.material]);for(const q of o.children)g(q,x);};g(s,0);}
+function _visti3464(s,st,F){const P0=st.P0||(st.P0=new Map());if(!F){s.traverseVisible(o=>{if(o.material)for(const m of Array.isArray(o.material)?o.material:[o.material])if(m&&!P0.has(m))P0.set(m,m.version);});return;}
+  const P=st.P=new WeakMap();if(F.visti)for(const m of F.visti)P.set(m,P0.has(m)?P0.get(m):m.version);_vedi3464(s,(o,M)=>{for(const m of M)P.delete(m);},1);st.P0=st.F=null;}
+function _resto3464(r,s,c,st,nome){if((typeof window!=='undefined'&&window.__CPM_NO_G4033)||_VELATI1029>0||_passa3687()||(st.resti>=12&&!st.f41))return;const P=st.P||(st.P=new WeakMap());try{
+  if(!st.f41){const t=performance.now();if(t-(st.r||0)<60)return;st.r=t;_antiZ1241(s,nome,r);if(t-(st.r2||0)<500)return;st.r2=t;const A=[],B=[],visti=new Set();_vedi3464(s,(o,M)=>{let n=false;for(const m of M)if(m){if(P.get(m)===m.version)visti.add(m);else n=true;}(n?B:A).push(o);});if(!B.length)return;st.f41={L:A.concat(B),i:A.length,visti};st.resti=(st.resti|0)+1;_w3441('arrivo',{resti:st.resti});}
+  if(st.f41)st.F=st.f41;if(_fette3441(st,s,c,(a,b)=>r.render(a,b),r)&&st.F){for(const m of st.F.visti)P.set(m,m.version);_vedi3464(s,(o,M)=>{for(const m of M)P.delete(m);},1);st.F=null;}}catch(_e){st.f41=null;}}
 /* [giro 3559 · PO-3786] LE SCENE IN ATTESA FANNO LA FILA. C'era un posto solo: chi arrivava dopo buttava la scena che si stava montando, chi trovava occupato rinunciava. Misurato con un robot
    su una carriera vera (processore a un quarto): zona mista aperta fredda in 6,6 s, riunione a meta' in 10,7 s, presidente mai preparato. Ora se ne monta una alla volta e chi arriva aspetta il
    suo turno (al massimo 60 s); da 6 GB in su due possono restare pronte insieme. Le scene che si aprono da sole appena pronte (_SUB3559) passano davanti: quella che si stava montando torna in fila.
@@ -16005,7 +16017,7 @@ function Pullman1020({club=null,opp=null,stadio="",onFine=null,neutro=false,comp
       if(C26)/* la citta' resta nel quadro mentre il pullman le passa davanti, poi si va all'insegna */mira.x=Math.min(16,Math.max(8.5,x*0.6+1.5))*(1-kpe)-4.9*kpe;else mira.x=Math.min(16,Math.max(-2,x*0.6+1.5))-(_g1900()?6.4:6.3)*kpe;mira.set(mira.x,2.4+ke*(_g1900()?2.2:2.6),ZB-2.5*ke);cam.lookAt(mira);};
     if(_CPM_TEST&&G)try{for(let q=0;q<TEMPI1020.fermo;q+=0.05){posa26(q,posBus(q));cam.updateMatrixWorld(true);_v.set(186,34,-74).project(cam);if(_v.z<1&&Math.abs(_v.x)<0.92&&Math.abs(_v.y)<0.92)G.finoCitta2601=+q.toFixed(2);}}catch(_e){}/* [giro 2601] fino a quando il centro della citta' sta nel quadro: letto dalla regia a passi di 0,05 s, non dai fotogrammi (sul banco uno ogni due secondi) */
     let fot=0,tPrec=performance.now(),giro=0,wP=W(),hP=H();const onR=()=>{try{cam.aspect=W()/H();cam.fov=fovV();cam.updateProjectionMatrix();renderer.setSize(W(),H());}catch(_e){}};
-    const tick=()=>{if(!alive)return;raf=requestAnimationFrame(tick);const now=performance.now(),dt=Math.min(0.1,(now-tPrec)/1000);tPrec=now;const n3464=_attesa3441(renderer.domElement);if(n3464){tAvvio=G.t0=now;if(st3464.ok)return;}/* [giro 3464] */
+    const tick=()=>{if(!alive)return;raf=requestAnimationFrame(tick);const now=performance.now(),dt=Math.min(0.1,(now-tPrec)/1000);tPrec=now;const n3464=_attesa3441(renderer.domElement);if(n3464){tAvvio=G.t0=now;if(st3464.ok){if(!PAR)_resto3464(renderer,scene,cam,st3464,'pullman');return;}}/* [giro 3464] */
       const s=ritmo();const sc=Math.max(0,s);if(PAR){const w=W(),h=H();if(w!==wP||h!==hP){wP=w;hP=h;onR();}if(imb&&imb.passo&&(G.pronta||typeof window!=='undefined'&&window.__CPM_NO_G3499))/* [giro 3499] si sale quando la scena si vede, non mentre si prepara */imb.passo(dt);}const sv=PAR?(now-tAvvio)/1000:sc;/* il tempo della piazza (folla, bandiere, fumo) */
       const x=posBus(sc);const vx=PAR?(sc>0?2.7*sc:0):sc>0&&sc<TEMPI1020.arrivo?(posBus(sc)-posBus(sc+0.02))/0.02:0;giro+=vx*dt/0.52;
       bus.position.x=x;bus.position.y=Math.max(0,0.03*Math.sin(sc*9)*Math.min(1,vx/6));bus.rotation.z=PAR?0.008*Math.sin(Math.min(1,sc/1.2)*Math.PI):sc>=TEMPI1020.arrivo&&sc<TEMPI1020.arrivo+0.5?-0.012*Math.sin((sc-TEMPI1020.arrivo)*Math.PI*4)*(1-(sc-TEMPI1020.arrivo)/0.5):0;/* il beccheggio della frenata */
@@ -16486,7 +16498,7 @@ function Aereo1348({club=null,opp=null,stadio="",onFine=null}){
     const camA=new T.Vector3(-28,1.5,19),camB=_g1900()?new T.Vector3(-27.4,1.6,20.6):new T.Vector3(-34,2.3,17),mira=new T.Vector3(),camP=new T.Vector3();
     const _v=new T.Vector3(),_t=new T.Vector3(),_b=new T.Vector3();
     let fot=0;
-    const tick=()=>{if(!alive)return;raf=requestAnimationFrame(tick);const n3464=_attesa3441(renderer.domElement);if(n3464){tAvvio=G.t0=performance.now();if(st3464.ok)return;}/* [giro 3464] */
+    const tick=()=>{if(!alive)return;raf=requestAnimationFrame(tick);const n3464=_attesa3441(renderer.domElement);if(n3464){tAvvio=G.t0=performance.now();if(st3464.ok){_resto3464(renderer,scene,cam,st3464,'aereo');return;}}/* [giro 3464] */
       const s=ritmo();const sc=Math.max(0,s);
       const x=posA(sc);const vx=sc>0&&sc<TEMPI1348.arrivo?(posA(sc)-posA(sc+0.02))/0.02:0;
       aereo.position.x=x;aereo.rotation.z=sc>=TEMPI1348.arrivo&&sc<TEMPI1348.arrivo+0.6?-0.008*Math.sin((sc-TEMPI1348.arrivo)*Math.PI*3.3)*(1-(sc-TEMPI1348.arrivo)/0.6):0;/* il beccheggio della frenata sul carrello anteriore */
