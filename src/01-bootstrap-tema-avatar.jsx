@@ -30,6 +30,16 @@ const{useState,useEffect,useRef,useCallback}=React;
    La OffscreenCanvas dipinta in memoria resta intera: da qui ogni tela creata dal codice (sono tutte trame o tele d'appoggio) nasce cosi'. Il canvas che sta nella pagina
    (campo 2D) si chiede con 'CANVAS'. Chi non ha OffscreenCanvas resta come prima. Rosso __CPM_NO_G3981. */
 const _CANVAS3981='CANVAS';
+/* [giro 4044 · PO-4271] SU IPHONE LE FINESTRE STANNO NELLO SCHERMO CHE SI VEDE. In Safari «vh» conta anche lo spazio sotto le sue barre: una finestra alta 90vh su un iPhone
+   piccolo usciva di 17 px in alto e l'intestazione restava tagliata (offerta, crediti). Solo su iPhone e iPad la misura diventa «dvh», cio' che si vede davvero.
+   Altrove non cambia niente. Guardiano iphone-finestre-4044, rosso __CPM_NO_G4044; __CPM_IOS4044 lo accende sul banco. */
+let _io4044=null;
+const _ios4044=()=>{try{if(window.__CPM_NO_G4044)return false;if(window.__CPM_IOS4044)return true;if(_io4044==null)_io4044=!!(window.CSS&&CSS.supports('-webkit-touch-callout','none')&&CSS.supports('height','1dvh'));return _io4044;}catch(_e){return false;}};
+const alto4044=n=>n+(_ios4044()?'dvh':'vh');
+/* [giro 4045 · PO-4272] iPhone con meno di 600 px visibili (i modelli piccoli in Safari): gli stacchi vuoti si stringono. Rosso __CPM_NO_G4045, guardiano iphone-finestre-4044 */
+const _corto4045=()=>{try{return !window.__CPM_NO_G4045&&_ios4044()&&window.innerHeight<600;}catch(_e){return false;}};
+/* [giro 4046 · PO-4273] gioco installato sulla schermata Home dell'iPhone: in partita l'ultima giocata e «CONTINUA» finivano sotto la barretta di sistema (34 px). La scheda della partita si ferma sopra, tranne i 10 px di margine che i pannelli hanno gia'. In Safari il margine vale 0. Android invariato. Rosso __CPM_NO_G4046 */
+const _barra4046=()=>{try{return !window.__CPM_NO_G4046&&_ios4044()?{paddingBottom:'max(0px, calc(env(safe-area-inset-bottom,0px) - 10px))'}:{};}catch(_e){return {};}};
 (function(){try{if(typeof window==='undefined'||typeof document==='undefined'||typeof OffscreenCanvas==='undefined'||typeof HTMLCanvasElement==='undefined'||document.__g3981)return;
   const O=OffscreenCanvas.prototype,H=HTMLCanvasElement.prototype;if(!O.getContext||!O.convertToBlob||!new OffscreenCanvas(1,1).getContext('2d'))return;document.__g3981=1;
   const crea=document.createElement,ctx=O.getContext,html=()=>crea.call(document,'CANVAS');
