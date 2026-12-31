@@ -5992,6 +5992,7 @@ const CELEBRATIONS=[
   {id:"bachata",      clip:"lift", gesto:"ballo577", show:"bachata", mute:1, raro:1, heat:[0,3], run:8, toward:"crowd", dur:11.9, desc:"balla la bachata sotto la curva coi compagni"},
   {id:"maglia_testa", clip:"lift", gesto:"ballo577", show:"cappuccio", mute:1, raro:1, heat:[0,3], run:8, toward:"crowd", dur:11.2, desc:"si tira la maglia sulla testa e corre a braccia aperte"},
   {id:"maglia_via",   clip:"lift", gesto:"ballo577", show:"maglia", mute:1, raro:1, heat:[1,3], run:8, toward:"crowd", dur:11.5, desc:"si toglie la maglia, la fa girare in aria e mostra nome e numero"},
+  {id:"trenino",      clip:"lift", gesto:"ballo577", show:"treno", mute:1, raro:1, heat:[0,3], run:8, toward:"crowd", dur:14.2, desc:"si mette carponi e fa il trenino coi compagni"},
 ];
 /* [giro 4063 PO-4290] una volta ogni tanto, solo sul gol dell'eroe: piu' il gol pesa, piu' spesso; mai la stessa due volte di fila (`ultima`). Stesso seme, stessa scelta. */
 function esultanzaRara4063(ctx,opt){
