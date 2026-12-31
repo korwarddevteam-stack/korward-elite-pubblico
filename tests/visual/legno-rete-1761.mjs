@@ -13,7 +13,7 @@ import { startServer, launchBrowser, sleep, apriPartita780 } from './lib/harness
 
 /* [giro 3888 · PO-4115] chi batte la punizione prende la rincorsa (passi indietro, pausa, corsa): dalla scelta al tocco 2,15 s, 3,4 s nel caso peggiore (rapporto 3888). Il tetto passa da 3 a 4 s;
    il rosso (__CPM_NO_G1762: il tiro non parte mai, 6,6 s di attesa) resta lontano. */
-const TETTO_A = 4;
+const TETTO_A = 4.6; /* [giro 4040] col 3890 (tiro a giro: due passi in piu, corsa curva) 4,1 s su GitHub; il rosso non parte mai in 6,6 s */
 const CASI = { R: { gi: 5, kind: 'goal', no: 1761 }, P: { gi: 5, kind: 'post', no: 1763, passo: 20 }, A: { gi: 161, kind: 'post', no: 1762, prov: true }, B: { gi: 161, kind: 'post', no: 1764, intro: true } };
 const SOLO = process.env.CPM_SOLO || '', SCELTI = (process.env.CPM_CASI || 'R,P,A,B').split(',');
 const srv = await startServer(); const port = srv.address().port;
