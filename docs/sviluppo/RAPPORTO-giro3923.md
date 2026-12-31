@@ -18,3 +18,13 @@ Composizione: pagina 0,02 + librerie 0,21 + primo file 0,95 + caratteri e icona 
 Alleggerire, provato: accorciare i nomi col compattatore toglie il 2-3 % (app2 2.518 -> 2.459 KB), togliere i nomi degli agganci l'1,6 %. Non vale il rischio nei giorni di stabilizzazione.
 Non chiedere il secondo file prima del menu sposterebbe l'attesa sul primo ingresso in carriera: scartato.
 Il tetto e' ora in due: 1,60 MB per cio' che il menu aspetta (prima nessuno lo sorvegliava) e 4,20 in tutto.
+
+## Aggiunta: memoria-2483 parte A (scena viva dopo beni.casamare e vita.matrimonio)
+
+- Misura: istantanea della memoria a scena chiusa. L'unica via dalla radice alla scena è `window.__CPM_PALCO_DBG` (Palco2570, src/16), un appiglio scritto solo sotto `cpmtest`. Nel gioco dei giocatori non esiste: nessuna perdita per loro.
+- Correzione: alla chiusura il palco stacca il proprio appiglio.
+- Dopo: parte A verde, 0 scene vive a ogni chiusura, il secondo giro di scene aggiunge 3 MB (tetto 20). Prima restava 1 scena.
+- Catena del giro sul commit 92a008b41 (prima di questa riga): 20/20 verdi (memoria-275, salto-scena-758, salto-scena-1231 e 17 sentinelle). Dopo questa riga rifatte solo memoria-2483 parte A e passeggio-3819.
+- passeggio-3819 parte A è rossa in modo identico con e senza questa riga: «borsoni posati, contro un piede» 3 %, «ritiro arrivo» NO. Non viene da questo giro, non corretta qui.
+- avvio-233 parte 1, braccio rosso: cade (33,12 MB attesi dal menu contro 1,60).
+- memoria-2483 braccio rosso (__CPM_NO_G2482): cade ancora (scene vive 1 dopo le chiusure).
