@@ -1,0 +1,26 @@
+# Giri 3988-3990 · PO-4215, 4216, 4217 · Le convocazioni di ogni torneo, e chi ritrovi
+
+Richiesta (31/12): «Anche le convocazioni all'europeo devono essere spettacolari, non solo ai mondiali, mentre per le altre competizioni tipo la Coppa delle
+Nazioni meno spettacolari ma sempre carine. Non deve partire una competizione senza la diramazione delle convocazioni e soprattutto quali compagni o ex
+compagni di squadra incontrerò nella competizione.»
+
+## Misurato prima
+Europeo e Mondiale aprivano già la stessa scena, uguale tranne le scritte. La Coppa delle Nazioni e le qualificazioni avevano un avviso, e solo se giocate;
+simulate, da infortunato o da non convocato lontano dalla soglia non c'era nessuna lista. Nessuna scena diceva chi si ritrova da avversario.
+
+## Cosa cambia
+- **Europeo e Mondiale**: sigla propria (`Sigla3988`) e, dopo il girone, il quadro «Chi ritrovi al torneo» con i compagni di oggi e gli ex sotto la Nazionale
+  che si incontra, nell'ordine delle gare, più «Più avanti potresti trovare». Se nel girone non c'è nessuno, una frase.
+- **Versione breve** (circa 10 secondi): Coppa delle Nazioni e prima gara di ogni ciclo di qualificazione. Ottavi e quarti: solo il quadro, se c'è qualcuno.
+- **Sempre**: anche con «Simula», da infortunato (lista senza di lui e motivo) e in estate da non convocato.
+- I nomi vengono da `convocati3243(p, nazione)`: rosa vera della Nazionale avversaria contro club di oggi e storico. Le Nazionali senza giocatori di club
+  del gioco danno lista vuota, mai un nome inventato.
+
+Nessun campo nuovo nel salvataggio: le chiavi vanno in `convocazioni848.tornei` (tetto da 12 a 24). Le regole di convocazione non cambiano.
+
+## Fuori ambito, dichiarato
+- Le amichevoli restano un avviso. In Primavera, da non convocato, non c'è lista.
+- Sul banco la versione breve si accende con `__CPM_SCENE3988`: i controlli che giocano la Nazionale misurano altro.
+
+## Controlli
+Guardiano `npm run convocazioni-3988` (10 casi a 384x758, due anche a 360x640), rosso `__CPM_NO_G3988`. Suono e telefono vero: non provati.
