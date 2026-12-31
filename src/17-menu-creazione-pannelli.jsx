@@ -1367,7 +1367,7 @@ function riempi440(c){let x=c;(c&&c.turni||[]).forEach(t=>{if(!t.ris)x=registra4
 function camminoDi440(p,em){const c=p&&p.cammino440;if(_no440()||!c||!em)return null;return(c.sT===(em.season||p.season)&&c.tipo===em.type)?c:null;}
 function turnoSosta440(p,season,w){const c=p&&p.cammino440;if(_no440()||!c||c.fatto)return null;return(c.turni||[]).find(t=>t.s===season&&t.w===w&&!t.ris)||null;}
 function CardCammino440({player,onChiudi,sempre}){
-  const c=player&&player.cammino440;if(_no440()||!c)return null;
+  player=vela4026(player);const c=player&&player.cammino440;if(_no440()||!c)return null;
   const s=player.season||1,w=player.week||1;
   if(c.fatto&&(c.visto||s!==c.sT)&&!sempre)return null;
   /* [giro 1666] la card dell'esito delle qualificazioni («siamo all'Europeo! La fase finale si gioca in estate») esce in Home solo
@@ -1586,7 +1586,7 @@ function convocazione848(p,k){/* k: {tipo:'national'|'nationsCup'|'euroMondiale'
         facce:[{eroe:true,id:p.avatarId||0}],voci:[{n:(caps+1)+"ª",et:"presenza",oro:true},{n:p.nationalGoals||0,et:"gol in Nazionale"}],k848:1,
         scena2461:scena2461(p,k,{torneo:tt,host:tt?((p.euroMondiale||{}).host||null):null,gruppo:tt?((p.euroMondiale||{}).groupOpponents||[]):[],comp,idx:tt?((p.euroMondiale||{}).groupMatchIdx|0):0,
           ...(_g3988()?{avv3989:tt?_gare3988((p.euroMondiale||{}).groupOpponents).slice((p.euroMondiale||{}).groupMatchIdx|0):_br3988?_br3988.avv:[{n:opp,gara:""}],dopo3989:tt||null}:{})})}};}/* [giro 2461] la scena */
-    if(!inizio)return null;
+    if(!inizio||(p.vista4026===(p.season||1)+"|"+(p.week||1)&&_g4026()))return null;/* [giro 4026] la lista l'hai appena vista */
     return{avviso:"📞 Convocato dal CT: "+nation+" contro "+opp+" · "+comp};
   }catch(_e){return null;}}
 /* [giro 3247 · PO-3474, Antonio 28/12 «Fai anche la versione da non convocato, dispiaciuto ma carico a convincere il CT per le prossime
@@ -1602,7 +1602,7 @@ function fuoriLista3247(p){try{if(!_g3247()||!_g848()||!p||(p.proStatus||"u18")!
     const soglia=(NAT_CALL_LEVEL_1485[p.nation||"Italia"]||72)-8,o=Math.round(p.ovr||60),caps=p.nationalCaps||0;if(!caps&&o<soglia-6)return null;
     const motivo=o<soglia?"Al CT serve un valore di almeno "+soglia+": tu sei a "+o+".":caps<3?(caps?"Hai solo "+caps+(caps===1?" presenza":" presenze")+" in Nazionale":"Non hai ancora presenze in Nazionale")+": il CT ha scelto chi ne ha di più.":"Il CT ha scelto altri: fagli cambiare idea sul campo.";
     const sc=scena2461(p,{opp:""},{torneo:c.tipo,host:null,gruppo:[],fuori:1,motivo});return sc?{chiavi:["t:"+k],torneo:c.tipo,motivo,dati:{titolo:"Fuori dalla lista",scena2461:sc}}:null;}catch(_e){return null;}}
-function segnaFuori3247(p,r){const k=r.chiavi[0].slice(2);if(((p.convocazioni848||{}).tornei||[]).includes(k))return p;const n=segnaConvocazione848(p,r.chiavi),e=r.torneo==="Coppa delle Nazioni"?"la Coppa delle Nazioni":r.torneo==="Mondiale"?"il Mondiale":"l'Europeo";
+function segnaFuori3247(p,r){const k=r.chiavi[0].slice(2);if(((p.convocazioni848||{}).tornei||[]).includes(k))return p;const n=segnaConvocazione848(p,r.chiavi),e=r.per?r.per:r.torneo==="Coppa delle Nazioni"?"la Coppa delle Nazioni":r.torneo==="Mondiale"?"il Mondiale":"l'Europeo";
   return{...n,log:["😔 Lista per "+e+": il CT non ti ha chiamato. "+r.motivo,...(p.log||[])].slice(0,60),diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"fuori3247",e:"😔",headline:"Fuori dalla lista per "+e,body:r.motivo+" Alla prossima ci voglio essere.",color:TH.warning}])};}
 function segnaConvocazione848(p,chiavi){const f=p.convocazioni848||{};let prima=!!f.prima;const tornei=(f.tornei||[]).slice();
   (chiavi||[]).forEach(c=>{if(c==="prima")prima=true;else if(c.indexOf("t:")===0&&!tornei.includes(c.slice(2)))tornei.push(c.slice(2));});
@@ -1892,7 +1892,7 @@ function breve3988(p,k,senza){try{if(!_breve3988()||!p||(p.proStatus||"u18")!=="
   else if(k.tipo==="national"){const md=(p.calendar||[]).find(m=>m&&m.type==="national"&&!m.played&&m.week===(p.week||1)&&m.q440);if(!md)return null;const c=p.cammino440||{},t=(/(Mondiale|Europeo)/.exec(md.competition||"")||[])[1]||c.tipo;if(t!=="Europeo"&&t!=="Mondiale")return null;
     comp="Qualificazioni "+t;chiave=comp+"|"+(c.sT||s);const w=p.week||1;avv=_gare3988([...new Set((c.turni||[]).filter(x=>x&&!x.ris&&(x.s>s||(x.s===s&&x.w>=w))).map(x=>x.avv))]);if(!avv.length)avv=[{n:k.opp,gara:"1ª gara"}];}
   if(!chiave||fatte.includes(chiave))return null;return{comp,chiave,avv,solo,turno};}catch(_e){return null;}}
-const PER3988={Europeo:"l'Europeo",Mondiale:"il Mondiale","Coppa delle Nazioni":"la Coppa delle Nazioni","Qualificazioni Europeo":"le qualificazioni all'Europeo","Qualificazioni Mondiale":"le qualificazioni al Mondiale"};
+const PER3988={Europeo:"l'Europeo",Mondiale:"il Mondiale","Coppa delle Nazioni":"la Coppa delle Nazioni","Qualificazioni Europeo":"le qualificazioni all'Europeo","Qualificazioni Mondiale":"le qualificazioni al Mondiale",Amichevoli:"la sosta delle Nazionali"};
 function _per3988(comp){return PER3988[comp]||comp;}
 /* i dati della scena breve: gli stessi della scena grande (rosa vera, CT, compagni), piu' le avversarie con chi ritrovi */
 function dati3988(p,b,opp,senza){const base=scena2461(p,{opp:opp||""},{torneo:null,comp:b.comp,...(senza?{fuori:1,motivo:senza}:{})});if(!base)return null;
@@ -1910,6 +1910,45 @@ function fuoriBreve3988(p){try{if(!_breve3988()||!p||(p.proStatus||"u18")!=="pro
   if(cdn){if((q&&(q.season||s)===s)||wm.some(m=>m&&m.type==="nations_cup"&&m.season===s))return null;if((p.nationalCaps||0)>=2&&!p.contractExpired&&!assente1482(p))return null;}
   else{const c=p.cammino440;if((em&&em.season===s)||wm.some(m=>m&&m.type==="euro_mondiale"&&m.season===s))return null;if(!c||c.sT!==s||!c.fatto||!(c.esito&&c.esito.q)||c.tipo!==t)return null;}
   const motivo=motivo3988(p,cdn?2:3),dati=dati3988(p,{comp:t,avv:[]},"",motivo);return dati?{chiavi:["t:"+k],torneo:t,motivo,dati}:null;}catch(_e){return null;}}
+/* [giro 4026 · PO-4253, Antonio 31/12 «prima della scena della convocazione, già c'era gioca partita X e quello è uno spoiler»] FINCHÉ LA LISTA NON È USCITA NIENTE LA RIVELA.
+   attesa4026: la lista che sta per uscire ({nome,per,pronta,fuori?,r}) per chi e' chiamato e per chi non lo e', con le stesse parole. vela4026: il giocatore come lo si puo' mostrare
+   prima della lista (senza la gara e senza il torneo): la leggono la Home, il calendario, le schede, il commento e i racconti della settimana. Tutto puro. Rosso __CPM_NO_G4026. */
+function _g4026(){try{return _breve3988()&&!(typeof window!=='undefined'&&window.__CPM_NO_G4026)&&!(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&!window.__CPM_SCENE4026);}catch(_e){return false;}}
+const _viste4026=p=>((p&&p.convocazioni848)||{}).tornei||[];
+/* la gara della Nazionale in calendario che la lista non ha ancora annunciato: la prima di un ciclo di qualificazione, o la prima chiamata di sempre */
+function coperta4026(p,m){if(!m||m.type!=="national"||m.played)return false;if(!(p.nationalCaps||0)&&!(p.convocazioni848||{}).prima)return true;if(!m.q440)return false;
+  const t=(/(Mondiale|Europeo)/.exec(m.competition||"")||[])[1]||(p.cammino440||{}).tipo;return !!t&&!_viste4026(p).includes("Qualificazioni "+t+"|"+(m.s440||(p.cammino440||{}).sT||p.season||1));}
+/* la sosta di questa settimana aspetta la sua lista? {comp,chiave} o null. chiamato: la gara va in calendario; altrimenti al massimo una lista senza di te per ciclo (o per stagione) */
+function sosta4026(p,w,chiamato){if(!_g4026())return null;const s=p.season||1,V=_viste4026(p),em=p.euroMondiale,c=p.cammino440,t=typeof turnoSosta440==='function'?turnoSosta440(p,s,w):null;
+  if(t&&c){const comp="Qualificazioni "+c.tipo,k=comp+"|"+c.sT;if(V.includes(k)||(!chiamato&&(V.includes(k+"|fuori")||(em&&em.active&&!em.done&&em.phase==="qualificazioni"))))return null;return{comp,chiave:k+(chiamato?"":"|fuori")};}
+  if((p.nationalCaps||0)>0||(p.convocazioni848||{}).prima)return null;const k="Amichevoli|"+s+"|fuori";return !chiamato&&V.includes(k)?null:{comp:"Amichevoli",chiave:k};}
+const _mem4026=new WeakMap();
+function _calc4026(p){try{if(!_g4026()||!p||(p.proStatus||"u18")!=="pro")return null;const w=p.week||1,s=p.season||1,est=w>38,viva=est||!!p.weekLived,q=p.nationsCupQueue,em=p.euroMondiale;
+  const chiama=(tipo,opp,nome)=>{const r=convocazione848(p,{tipo,opp:opp||"Avversario"});return r&&r.grande&&r.dati&&r.dati.scena2461?{tipo,opp,nome,per:_per3988(nome),r,pronta:viva}:null;};
+  if(q&&q.active&&!q.done){if((q.matchIdx||0)>0||_viste4026(p).includes("Coppa delle Nazioni|"+(q.season||s)))return null;return _ncqInAttesa(q,p)?null:chiama("nationsCup",(q.opponents||[])[0],"Coppa delle Nazioni");}
+  if(em&&em.active&&!em.done&&!_emInAttesa(em,p)){const k=(em.phase==="qualificazioni"?"Qualificazioni ":"")+em.type+"|"+(em.season||s),V=_viste4026(p);
+    if((em.phase!=="qualificazioni"&&em.phase!=="group")||V.includes(k)||V.includes(k+"|senza"))return null;
+    return em.phase==="group"?chiama("euroMondiale",(em.groupOpponents||[])[em.groupMatchIdx||0],em.type):chiama("euroMondiale",(em.qualOpponents||[])[em.qualMatchIdx||0],"Qualificazioni "+em.type);}
+  if(est){const r=fuoriLista3247(p)||fuoriBreve3988(p);return r?{fuori:1,nome:r.torneo,per:_per3988(r.torneo),r,pronta:true}:null;}
+  if(p.injured)return null;
+  const m=(p.calendar||[]).find(x=>x&&x.week===w&&coperta4026(p,x));if(m){const t=m.q440&&(/(Mondiale|Europeo)/.exec(m.competition||"")||[])[1];return chiama("national",m.opponentName,t?"Qualificazioni "+t:"Amichevoli");}
+  const L=p.lista4026;if(L&&L.motivo&&L.s===s&&L.w===w&&!_viste4026(p).includes(L.chiave)){const dati=dati3988(p,{comp:L.comp,avv:[]},"",L.motivo);return dati?{fuori:1,nome:L.comp,per:_per3988(L.comp),pronta:viva,r:{chiavi:["t:"+L.chiave],torneo:L.comp,per:_per3988(L.comp),motivo:L.motivo,dati}}:null;}
+  return null;}catch(_e){return null;}}
+function attesa4026(p){if(!p||!_g4026())return null;if(!_mem4026.has(p))_mem4026.set(p,{});const M=_mem4026.get(p);if(M.a===undefined)M.a=_calc4026(p);return M.a;}
+function vela4026(p){if(!p||!_g4026()||(p.proStatus||"u18")!=="pro")return p;try{const a=attesa4026(p),M=_mem4026.get(p);if(M.v)return M.v;const w=p.week||1,s=p.season||1,em=p.euroMondiale,V=_viste4026(p),sua=t=>!!a&&!a.fuori&&a.tipo===t;
+    const cal=(p.calendar||[]).filter(m=>!(coperta4026(p,m)&&((m.week||0)>w||((m.week||0)===w&&sua("national"))))),n={};if(cal.length!==(p.calendar||[]).length)n.calendar=cal;
+    if(sua("nationsCup"))n.nationsCupQueue=null;
+    /* la fase finale qualificata ma ancora lontana: che la nazione ci va si sa, che ci vai tu no */
+    if(sua("euroMondiale")||(em&&em.active&&!em.done&&_emInAttesa(em,p)&&(em.phase==="group"||(em.phase==="qualificazioni"&&em.qualDone&&em.qualQualified))&&!V.includes(em.type+"|"+(em.season||s)))||(em&&em.active&&!em.done&&_emInAttesa(em,p)&&em.phase==="qualificazioni"&&!em.qualDone&&!(em.qualMatchIdx||0)&&!V.includes("Qualificazioni "+em.type+"|"+(em.season||s))))n.euroMondiale=null;
+    M.v=Object.keys(n).length?{...p,...n}:p;_mem4026.set(M.v,{a,v:M.v});return M.v;}catch(_e){return p;}}
+/* la lista si e' aperta: la riga di registro rimasta in attesa si scrive adesso, e in campo non si ripete l'avviso */
+function rivela4026(p){const L=p.lista4026,n={...p,vista4026:(p.season||1)+"|"+(p.week||1)};delete n.lista4026;return L&&L.log?{...n,log:[L.log,...(p.log||[])].slice(0,60)}:n;}
+/* nella Home, al posto della prossima partita: la stessa carta per tutti */
+function Lista4026({player,per,nome}){const nd=NAT_DATA[player.nation||"Italia"]||{flag:"🏳️"};
+  return(<section data-cpm="lista4026" style={{marginBottom:_sb(SP.md),padding:"18px 18px 16px",borderRadius:RAD.xl,background:TINTE.sup,border:"1px solid "+TINTE.bordo,display:"flex",flexDirection:"column",gap:SP.sm}}>
+    <span style={{display:"flex",alignItems:"center",gap:SP.md}}><span aria-hidden="true" style={{fontSize:44,lineHeight:1}}>{nd.flag}</span><span style={{flex:"1 1 0",minWidth:0}}><span style={{display:"block",fontSize:FS.small,color:TINTE.sec,lineHeight:1.3}}>{nome}</span><span style={{display:"block",...fsTV(FS.display,FW.black),lineHeight:1.05,color:TINTE.testo,overflowWrap:"anywhere"}}>Sta per uscire la lista del CT</span></span></span>
+    <span style={{fontSize:FS.body,color:TINTE.testo,lineHeight:1.4}}>{"Il CT annuncia chi va e chi resta a casa per "+per+". Ci sarà il tuo nome?"}</span>
+  </section>);}
 /* i volti di chi si vedra' si preparano prima: mai un volto che manca */
 function scaldaVolti3988(S){try{if(!S)return;const L=[...(S.compagni||[]),...[].concat(...(S.incroci||[]).concat(S.dopo||[]).map(x=>x.persone))].slice(0,14);if(!L.length)return;
   const vai=()=>{VOLTI23.ascolta.delete(vai);L.forEach(x=>{const u=voltoUrl("giocatore",x.n);if(u){prendiVolto3003(u);ritaglia2797(u,"#2a3346",undefined,1).catch(()=>{});}});};
@@ -2201,7 +2240,7 @@ function Convocati2461({dati,onChiudi}){
       padding:"calc(env(safe-area-inset-top,0px) + "+SP.md+"px) "+SP.lg+"px calc(env(safe-area-inset-bottom,0px) + "+SP.lg+"px)",boxSizing:"border-box",overflow:"hidden",cursor:"pointer",userSelect:"none"}}>
       <style>{_CSS2461}</style>
       <div style={{display:"flex",alignItems:"center",gap:SP.sm,minHeight:44}}>
-        <div style={{...occh,letterSpacing:1,color:_C2461.oro,flex:1,minWidth:0,lineHeight:1.3}}>{dati.titolo}</div>
+        <div style={{...occh,letterSpacing:1,color:_C2461.oro,flex:1,minWidth:0,lineHeight:1.3}}>{_g4026()&&["annuncio","apertura","reparto","lista"].includes(k)?"La lista del CT"/* [giro 4026] il titolo non dice com'e' andata prima dei nomi */:dati.titolo}</div>
         <button data-cpm="salta2461" onClick={e=>{e.stopPropagation();if((!S.dopoSalotto||armatoS())/* il «Salta» del salotto sta nello stesso punto */&&(!fermo(b)||armato()))chiudi();}} style={{minHeight:44,minWidth:64,padding:"0 "+SP.md+"px",borderRadius:RAD.pill,
           border:"1px solid rgba(255,255,255,0.28)",background:"rgba(0,0,0,0.35)",color:_C2461.testo,fontSize:FS.small,fontWeight:FW.bold,cursor:"pointer"}}>Salta</button>
       </div>
@@ -5418,7 +5457,7 @@ function segniSoli2797(){try{for(const x of document.querySelectorAll('.cpm-velo
 function Spoglia2797(){React.useLayoutEffect(()=>{spoglia2797(document,".cpm-velo150");spoglia2797(document,'[data-cpm="conferma2794"]');if(document.querySelector('[data-cpm="barra2794"]'))spoglia2797(document,".cpm-root",_EMOF2797);segniSoli2797();});return null;}
 /* il filo: una casella per settimana, la tua in bianco, il risultato in ordine casa-trasferta, l'oro sulle partite che contano */
 function Filo2794({player,chiave,onCalendario,destra}){
-  const w=Math.min(38,player.week||1),rif=useRef(null);const[ap,setAp]=useState(null);
+  player=vela4026(player);const w=Math.min(38,player.week||1),rif=useRef(null);const[ap,setAp]=useState(null);
   const per={};(player.calendar||[]).forEach(m=>{if(m&&m.week>=1&&m.week<=38)(per[m.week]=per[m.week]||[]).push(m);});
   /* la settimana di adesso al centro: si misura a schermo e si rimette a posto se la striscia cambia misura (dopo un'intervista a tutto schermo
      mostrava le settimane 32-38) */
@@ -5546,7 +5585,7 @@ const GRANDI3956=["campioni","fine","arrivo","ritorno","primo-gol","traguardo","
 function nadia3956(p){const r=fatto3956(p);if(!r||GRANDI3956.includes(r.k)||(p.week||1)<=2)return r;try{const w=p.week-1,via=(p.matchHistory||[]).filter(m=>m&&m.week>=w&&(m.season==null||m.season===(p.season||1))),som=k=>via.reduce((n,m)=>n+(+m[k]||0),0);
   return nadia3956({...p,week:w,injured:false,isSuspended:false,matchHistory:(p.matchHistory||[]).filter(m=>via.indexOf(m)<0),totalGoals:(p.totalGoals||0)-som("goals"),goals:(p.goals||0)-som("goals"),totalMatches:(p.totalMatches||0)-via.filter(m=>+m.rating>0).length,calendar:(p.calendar||[]).map(m=>m&&m.week>=w&&m.played?{...m,played:false,result:null}:m)})?null:r;}catch(_e){return r;}}
 const _g3956=()=>_g3759()&&!(typeof window!=='undefined'&&window.__CPM_NO_G3956);
-function Nadia3956({player}){const r=React.useMemo(()=>_g3956()?nadia3956(player):null,[player]);if(!r)return null;const cor=r.chi==="c",nome=cor?"Corrado Bertelli":"Nadia Fracassi";
+function Nadia3956({player}){const r=React.useMemo(()=>_g3956()?nadia3956(vela4026(player)):null,[player]);if(!r)return null;const cor=r.chi==="c",nome=cor?"Corrado Bertelli":"Nadia Fracassi";
   return(<section data-cpm="nadia3956" data-fatto={r.k} data-chi={r.chi} aria-label={"Il commento di "+nome} style={{display:"flex",alignItems:"flex-end",gap:12,marginBottom:_sb(SP.md),padding:"0 14px 0 10px",minHeight:72,borderRadius:RAD.lg,border:"1px solid "+TINTE.bordo,background:TINTE.sup,overflow:"hidden"}}>
     <span style={{flexShrink:0,width:68,height:68,display:"block"}}><Volto2797 tipo={cor?"giornalista":"giornalista_f"} chiave={nome} h={cor?84:68}/* il suo ritratto ha piu' aria sopra la testa */ style={cor?{margin:"-16px 0 0 -8px"}:undefined}/></span>
     <span style={{flex:"1 1 0",minWidth:0,alignSelf:"center",padding:"9px 0"}}><span style={{display:"block",fontSize:FS.small,color:TINTE.sec,lineHeight:1.3}}>{nome}</span><span data-cpm="nadia3956-testo" style={{display:"block",fontSize:FS.body,lineHeight:1.35,color:TINTE.testo}}>{r.t}</span></span></section>);}
@@ -5917,7 +5956,7 @@ function Cima3005(){return(<div data-cpm="cima3005" style={{order:-3,flexShrink:
   <span style={{display:"flex",alignItems:"center",gap:6,...fsTV(FS.bodyLg,FW.bold),lineHeight:1.15}}><Ico2797 k={v.ico} d={20} col={v.col||TINTE.testo}/>{v.t}</span><span style={{fontSize:FS.small,lineHeight:1.3}}>{v.s}</span></button>)}</div>);}
 function Barra2794({bassa,cs,onGo,freccia,onFreccia,onFerma,corsa,ferma}){
   const b={minHeight:bassa?44:52,borderRadius:RAD.md,fontFamily:"inherit",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:1,padding:"3px 10px",minWidth:0};
-  const sub=/^\W*vivi la settimana/i.test(String(cs.label||""))?(cs.riposo?"niente partita":"poi la partita"):cs.sub;
+  const sub=/^\W*vivi la settimana/i.test(String(cs.label||""))?(cs.lista4026?"poi la lista del CT":cs.riposo?"niente partita":"poi la partita"):cs.sub;
   return(<div data-cpm="barra2794" style={{display:"flex",gap:8,padding:"6px 10px",background:TINTE.bg,borderTop:"1px solid "+TH.cardBorder}}>
     {corsa?<button type="button" data-cpm="ferma2794" onClick={onFerma} className="cpm-press" style={{...b,flex:"1 1 0",border:"1px solid "+TINTE.testo,background:"transparent",color:TINTE.testo,...fsTV(FS.bodyLg,FW.bold),cursor:"pointer"}}>{ferma?"Mi fermo a fine settimana…":"Ferma il salto"}</button>:<>
     <button type="button" data-cpm="gioca2794" onClick={cs.disabled?undefined:onGo} disabled={!!cs.disabled} className={cs.disabled?"":"cpm-press"} style={{...b,flex:"1 1 0",border:0,background:cs.disabled?TH.track:TINTE.testo,color:cs.disabled?TH.faint:TINTE.bg,cursor:cs.disabled?"not-allowed":"pointer"}}>
@@ -6135,7 +6174,7 @@ function Club2795({vista,albero,player,vai,dati}){albero=disegni2798(albero);
     {v==="mister"&&sf&&titolo("In sede","Direttore sportivo "+sf.ds+", medico sociale dottor "+sf.med+".","sede2795")}
   </div>);}
 /* il calendario: raccolti i risultati, poi la settimana di adesso, poi le prossime. `morta` = _isStaleMd di src/18 (turni di coppa non piu' da giocare) */
-function Calendario2795({player,morta}){
+function Calendario2795({player,morta}){player=vela4026(player);
   const w=player.week||1,[ap,setAp]=useState(false),[tutte,setTutte]=useState(false),O={league:0,cup:1,euro_group:2,euro:2,national:3};
   const C=(player.calendar||[]).filter(m=>m&&(m.played||!morta(m))).slice().sort((a,b)=>a.week-b.week||(O[a.type||"league"]??4)-(O[b.type||"league"]??4));
   const ris=m=>m.played&&m.result&&m.result.homeScore!=null?m.result:null,mio=m=>(player.matchHistory||[]).find(h=>h&&h.week===m.week&&h.opponent===m.opponentName&&(h.season==null||h.season===(player.season||1)));
@@ -6258,7 +6297,7 @@ function Affari2796({vista:v,albero,player,vai,apri,dati:d}){albero=disegni2798(
     if(v==="compra"){const L=trova2796(albero,x=>/^bene24-/.test(x.props["data-cpm"]||"")&&x.props["data-own"]===0);return carta("compra",L.map((x,i)=>React.cloneElement(x,{style:{...x.props.style,padding:"10px 0",borderTop:i?"1px solid "+TINTE.bordo:"none"}})),{padding:"4px 14px"});}
     return null;};
   return(<div className="f2796" data-cpm="affari2796" data-vista={v} style={{display:"flex",flexDirection:"column",gap:_sb(9),paddingBottom:_sb(SP.sm)}}>{pagina()}{!VISTE2796[v].da&&v!=="staff"&&v!=="prop"&&resto.map(nudo)}{finestre.map((x,i)=><React.Fragment key={"f"+i}>{x}</React.Fragment>)}</div>);}
-function Coppe2796({vista:v,albero,player,vai,morta,turni,ex}){albero=disegni2798(albero);
+function Coppe2796({vista:v,albero,player,vai,morta,turni,ex}){albero=disegni2798(albero);player=vela4026(player);
   const pro=(player.proStatus||"u18")==="pro",cup=player.cup,eu=player.euro&&player.euro.active?player.euro:null,em=player.euroMondiale&&player.euroMondiale.active?player.euroMondiale:null,w=player.week||1,P=id=>uno2796(albero,id),basso=t=>{t=String(t||"");return t.charAt(0).toLowerCase()+t.slice(1).replace(" di Finale"," di finale");};
   const fis=trova2796(albero,x=>x.type===Fisarmonica).map(x=>x.props.id),note=new Set(FUORI2796.concat(...Object.values(VISTE2796).map(x=>x.p||[]))),resto=fis.filter(x=>!note.has(x));
   if(typeof window!=="undefined"&&window.__CPM_V2796)window.__CPM_V2796={vista:v,pezzi:fis,resto};
