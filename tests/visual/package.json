@@ -2402,6 +2402,7 @@
     "provino-1641": "node provino-1641.mjs",
     "titolo-2752": "node titolo-2752.mjs && node titolo-2752.mjs --rosso",
     "provini-915": "node provini-915.mjs",
+    "provini-4048": "node provini-4048.mjs",
     "offerte-924": "node offerte-924.mjs",
     "scelte-201": "node scelte-201.mjs && (CPM_ROSSO332=1 node scelte-201.mjs; test $? -eq 1)",
     "figurina-199": "node figurina-199.mjs",

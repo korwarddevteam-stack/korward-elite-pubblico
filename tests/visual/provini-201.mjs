@@ -2,9 +2,9 @@
 /* [giro 201 · PO-418 (G189-06)] GUARDIANO provini-201 — le offerte dei provini sono STABILI e SPIEGATE.
    Gioco vero, percorso del giocatore (SENZA ?cpmtest=1: la ripresa dei provini da cpm-trial-prog vale solo fuori dal banco).
    Si scrive la busta dei provini finiti (ph:"offers", tre risultati, slot 0) come la scrive il gioco, si apre l'app, si leggono le
-   offerte; poi si RICARICA la pagina tre volte e si rileggono. Due casi: provini sotto la soglia (2 gol, voto 7,3 → due offerte) e
-   sopra (8 gol, voto 8,5 → tre offerte).
-   Verde: stesse offerte, nello stesso ordine, a ogni riapertura; la riga del motivo c'e', dice gol, voto, punti e la soglia, e
+   offerte; poi si RICARICA la pagina tre volte e si rileggono. Due casi: provini discreti (2 gol, voto 7,3) e ottimi (8 gol, voto 8,5); dal giro 4048
+   le offerte sono sempre tre, cambia la loro forza.
+   Verde: stesse offerte, nello stesso ordine, a ogni riapertura; la riga del motivo c'e', dice gol e voto, e
    nomina la lega delle offerte; il numero di offerte e' quello della regola; zero errori di pagina.
    Rosso window.__CPM_NO_G201 (sorteggio Math.random, nessun motivo) → DEVE essere bocciato.
    Uscita 0 solo se il verde passa E il rosso e' bocciato.
@@ -19,8 +19,8 @@ const ok = (c, m) => { if (!c) fails.push(m); console.log((c ? '  ✓ ' : '  ✗
 const P = { name: 'Dario Ferrante', nation: 'Italia', avatarId: 0, age: 16, position: 'ATT', proStatus: 'u18', season: 1, week: 1,
   stats: { 'velocità': 60, tecnica: 60, fisico: 60, 'mentalità': 60, tiro: 60, passaggio: 60, dribbling: 60, posizionamento: 60 }, ovr: 60, totalGoals: 0, totalAssists: 0, totalMatches: 3 };
 const CASI = [
-  { id: 'sotto', res: [{ goals: 0, assists: 1, rating: 7.0 }, { goals: 0, assists: 1, rating: 7.0 }, { goals: 2, assists: 0, rating: 7.8 }], attese: 2, re: /Con 2 gol e media 7,3 ti cercano due club.*Primavera 2.*serviva un provino migliore/ },
-  { id: 'sopra', res: [{ goals: 3, assists: 1, rating: 8.6 }, { goals: 3, assists: 0, rating: 8.4 }, { goals: 2, assists: 2, rating: 8.5 }], attese: 3, re: /Con 8 gol e media 8,5 ti cercano tre club fra i più forti/ },
+  { id: 'sotto', res: [{ goals: 0, assists: 1, rating: 7.0 }, { goals: 0, assists: 1, rating: 7.0 }, { goals: 2, assists: 0, rating: 7.8 }], attese: 3, re: /Con 2 gol e media 7,3 ti cercano tre club, (anche di Primavera 1|c'è anche una grande)\./ },
+  { id: 'sopra', res: [{ goals: 3, assists: 1, rating: 8.6 }, { goals: 3, assists: 0, rating: 8.4 }, { goals: 2, assists: 2, rating: 8.5 }], attese: 3, re: /Con 8 gol e media 8,5 ti cercano tre club, c'è anche una grande\./ },
 ];
 const srv = await startServer(); const port = srv.address().port;
 const browser = await launchBrowser();

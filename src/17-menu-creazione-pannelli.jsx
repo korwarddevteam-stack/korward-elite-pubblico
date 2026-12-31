@@ -842,6 +842,31 @@ function CreateScreen({onCreate,legacyBonus,onClearLegacy,onBack}){
        predestinato!» compare se e solo se arrivano le tre offerte dei club piu' forti.
    Rosso __CPM_NO_G915 = come prima (titolo dal voto del singolo provino, nessuna promessa, mister a caso, nessuna crescita). */
 function _g915(){return !(typeof window!=="undefined"&&window.__CPM_NO_G915);}
+/* [giro 4048 · PO-4275, Antonio 31/12 «il risultato dei provini è un po' troppo severo… Non deve essere facilissimo andare nel top club di Serie A in primavera, però nemmeno
+   difficilissimo»] LE OFFERTE CRESCONO COL TORNEO. Prima: oltre 50 punti (gol ×2 + voto medio ×5: 6 gol con media 7,8) tre club forti, sotto SEMPRE le due piu' deboli
+   delle 36. Nei tornei giocati davvero (sonda misura-4048) si sta fra 33 e 47 punti: usciva sempre Lariano o Bruzio. Ora arrivano sempre tre club, scelti attorno a un
+   posto della graduatoria delle 36 Primavere che sale coi punti (gol ×2 + assist + voto medio ×5): uno piu' in alto, uno alla portata, uno piu' sicuro. Un grande club
+   (i primi cinque) e' raro a 40 punti, uno su cinque a 44, uno su due a 48, certo da 50. Stessi provini = stesse offerte. Titoli e frasi leggono le offerte vere.
+   Rosso __CPM_NO_G4048 = la regola di prima. */
+function _g4048(){return !(typeof window!=="undefined"&&window.__CPM_NO_G4048);}
+const CURVA4048=[[30,34],[35,24],[38,17.5],[42,12],[46,8],[50,4.5],[56,2]],GRANDI4048=5;
+function punti4048(res){const r=(res||[]).slice(0,3),k=Math.max(1,r.length),t=f=>r.reduce((a,m)=>a+(+m[f]||0),0);/* dopo il primo e il secondo provino: gol e assist al passo tenuto finora */
+  return Math.round(((t("goals")*2+t("assists"))*3/k+Math.round(t("rating")/k*10)/10*5)*10)/10;}
+function classe4048(){return [...ALL_U18_CLUBS].sort((a,b)=>b.p-a.p);}/* a pari forza resta l'ordine dei club */
+function offerte4048(player,res){const p=punti4048(res),l=classe4048(),grandi=l.slice(0,GRANDI4048),C=CURVA4048,n=C.length-1;
+  const rn=seededRng((Math.abs(hashStr("offerte4048|"+(player&&player.name||"")+"|"+(player&&player.nation||"")+"|"+(res||[]).slice(0,3).map(m=>(m.goals||0)+"-"+(m.assists||0)+"-"+(m.rating||0)).join(",")))>>>0)||1);
+  let posto=C[n][1];if(p<=C[0][0])posto=C[0][1];else for(let i=1;i<=n;i++)if(p<=C[i][0]){const[a,x]=C[i-1],[b,y]=C[i];posto=x+(y-x)*(p-a)/(b-a);break;}
+  const out=[];for(const[da,a]of[[0.28,1.12],[0.7,1.3],[1.1,1.7]]){let k=Math.round(posto*(da+(a-da)*rn()));k=clamp(p>=34?Math.min(k,31-out.length):k,0,l.length-1);/* da 34 punti in su mai le ultime quattro */out.push(l.splice(k,1)[0]);}
+  if(p>=50&&!out.some(c=>grandi.includes(c))){out.pop();out.push(grandi[Math.floor(rn()*GRANDI4048)]);}
+  const vid=(!_no850()&&player&&player.famiglia&&player.famiglia.padre&&player.famiglia.padre.vivaioId)||null,v=vid?ALL_U18_CLUBS.find(c=>c.id===vid):null;
+  const o=out.sort((a,b)=>b.p-a.p);return v?[v,...o.filter(c=>c.id!==v.id).slice(0,2)]:o;}/* [giro 850] il vecchio club del padre resta in testa, al posto del meno forte */
+/* cosa sono le tre offerte, detto dalle offerte: 3 c'e' un grande club · 2 c'e' la Primavera 1 · 0 solo Primavera 2 */
+function livello4048(offerte){const g=classe4048().slice(0,GRANDI4048).map(c=>c.id);return offerte.some(c=>g.includes(c.id))?3:offerte.some(c=>c.lg==="Primavera 1")?2:0;}
+function dette4048(offerte){const l=livello4048(offerte);return l===3?"tre club, c'è anche una grande.":l===2?"tre club, anche di Primavera 1.":"tre club di Primavera 2. Per i più forti serviva un torneo migliore.";}
+function misura4048(res,player){const r=(res||[]).slice(0,3),p=punti4048(r),fatti=r.length>=3;let fascia=p>=50?3:p>=42?2:p>=36?1:0,off=null;
+  if(fatti){off=offerte4048(player,r);const l=livello4048(off);fascia=l===3?3:l===2?Math.max(1,Math.min(2,fascia)):Math.min(1,fascia);}
+  return{...misuraProvini915(r),proj:p,fascia,off};}
+if(typeof window!=="undefined"){window.__CPM_OFF4048=offerte4048;window.__CPM_MIS4048=misura4048;}/* solo collaudo */
 function misuraProvini915(res){const r=(res||[]).slice(0,3),k=Math.max(1,r.length);const g=r.reduce((a,m)=>a+(m.goals||0),0);
   const avg=Math.round(r.reduce((a,m)=>a+(+m.rating||0),0)/k*10)/10;const proj=Math.round(((g*3/k)*2+avg*5)*10)/10;
   const fascia=proj>50?3:proj>42?2:proj>34?1:0;return{k:r.length,g,avg,proj,fascia};}
@@ -873,7 +898,7 @@ function OffersScreen({player,trialStats,onChoose}){
      risultati dei tre provini: stessi provini = stesse offerte. La regola resta quella di prima (punteggio = gol×2 + voto medio×5; oltre 50
      tre offerte dalle squadre piu' forti, altrimenti due dalle meno forti), ma ora e' SCRITTA sulla schermata. Rosso __CPM_NO_G201 = come prima. */
   const _no201=(typeof window!=="undefined"&&window.__CPM_NO_G201);
-  const[offers]=useState(()=>{const _rn=_no201?Math.random:seededRng((Math.abs(hashStr("offerte201|"+(player&&player.name||"")+"|"+(player&&player.nation||"")+"|"+trialStats.map(m=>(m.goals||0)+"-"+(m.assists||0)+"-"+(m.rating||0)).join(",")))>>>0)||1);
+  const[offers]=useState(()=>{if(_g4048()&&!_no201)return offerte4048(player,trialStats);const _rn=_no201?Math.random:seededRng((Math.abs(hashStr("offerte201|"+(player&&player.name||"")+"|"+(player&&player.nation||"")+"|"+trialStats.map(m=>(m.goals||0)+"-"+(m.assists||0)+"-"+(m.rating||0)).join(",")))>>>0)||1);
     const _nz={};ALL_U18_CLUBS.forEach(c=>{_nz[c.id]=c.p+(_rn()-.5)*30;});
     const _l=[...ALL_U18_CLUBS].sort((a,b)=>{const sa=_nz[a.id],sb=_nz[b.id];return perf>50?sb-sa:sa-sb;}).slice(0,perf>50?3:2);
     /* [giro 850 · PO-954] il vecchio club del padre cerca il figlio per primo: in testa, le altre restano quelle dei provini */
@@ -886,7 +911,8 @@ function OffersScreen({player,trialStats,onChoose}){
   const _lg201=[...new Set(offers.map(o=>o.lg).filter(Boolean))].join(" e ");
   /* [giro PO-1178] UNA FRASE BREVE, senza formule: «Con 1 gol e media 6,4 ti cercano due club di Primavera 2. Per i club più forti serviva un provino migliore.» Stessa forma nei due casi. */
   const _gol201=total+" gol",_media201=avg.toFixed(1).replace(".",","),_inLg201=_lg201?(new Set(offers.map(o=>o.lg).filter(Boolean)).size===1?" di "+_lg201:" ("+_lg201+")"):"";
-  const _mot201=perf>50
+  const _on4048=_g4048()&&!_no201,_liv4048=_on4048?livello4048(offers):0,_forti4048=_on4048?_liv4048===3:perf>50;
+  const _mot201=_on4048?`Con ${_gol201} e media ${_media201} ti cercano ${dette4048(offers)}`:perf>50
     ?`Con ${_gol201} e media ${_media201} ti cercano tre club fra i più forti${_lg201?" ("+_lg201+")":""}.`
     :`Con ${_gol201} e media ${_media201} ti cercano due club${_inLg201}. Per i club più forti serviva un provino migliore.`;
   /* [7.999.49 parte A] «Consigliata» alla squadra di prestigio PIÙ ALTO (a pari merito nessuna), non alla prima di una lista ordinata con rumore */
@@ -905,7 +931,7 @@ function OffersScreen({player,trialStats,onChoose}){
     window.addEventListener("keydown",onKey);
     return()=>window.removeEventListener("keydown",onKey);
   },[offers,selIdx,onChoose]);// eslint-disable-line
-  if(_g3000(3002))return <Offerte3002 {...{player,offers,prom:prom915,top:_top49,sel:selIdx,setSel:setSelIdx,gol:total,media:_media201,forti:perf>50,vivaio:_vid850,onChoose}}/>;/* [giro 3002] */
+  if(_g3000(3002))return <Offerte3002 {...{player,offers,prom:prom915,top:_top49,sel:selIdx,setSel:setSelIdx,gol:total,media:_media201,forti:_forti4048,vivaio:_vid850,onChoose}}/>;/* [giro 3002] */
   return(
     <div className={piena114()/* [giro 114 G184-03] offerte a schermata piena */+" cpm-pc289"/* [giro 289] da PC: colonna compatta e centrata (src/19) */} style={{width:"100%"}}>
       {_g401()&&<Passi401 n={3} lati={_F2794()?44:0}/>}
@@ -1030,13 +1056,13 @@ function TrialFlow({player:initPlayer,onComplete,resume}){
   if(phase==="match")return<div style={{width:"100%",height:"100%",display:"flex",flexDirection:"column"}}><div style={{textAlign:"center",padding:"6px 0",flexShrink:0}}><div style={{display:"inline-block",padding:"4px 16px",borderRadius:RAD.xl,background:TH.bgBlue,border:"1px solid "+(_no115("24")?"#bfdbfe":TH.bdBlue),fontSize:FS.caption,color:TH.brandText,fontWeight:700}} data-cpm="provino-cartellino">🎯 PROVINO {trialNum+1}/3</div></div><div className={(typeof window!=="undefined"&&window.__CPM_NO_G253)?undefined:"cpm-match-wrap"}/* [giro 253] LiveMatch apre la finestra nelle fasi DOM (pre-partita, formazioni) come in carriera */ style={{flex:1,minHeight:0,overflow:"hidden",display:"flex",flexDirection:"column"}}><MatchErrorBoundary><LiveMatch player={player} opponent={opp} context="trial" provinoN={trialNum} primoProvino={trialNum===0} torneo3770={_tor3770} titleStakes={_tor3770&&trialNum===2?{name:TORNEO3770,kind:"cup",vince3770:_tor3770.vince}:null}/* [giro 3770] la coppa in campo solo se il girone e' vinto */ prePartita246={true}/* [giro 246] il provino passa dalla schermata pre-partita */ onMatchEnd={onMatchEnd}/></MatchErrorBoundary></div></div>;
   if(phase==="post"){const last=results[results.length-1],done=trialNum>=2;
     const _r=+(last.rating||6),_g=last.goals||0,_a=last.assists||0;
-    const _m915=misuraProvini915(results),_on915=_g915();/* [giro 915 · PO-467 d] il titolo segue la misura delle offerte, non il voto del singolo provino */
+    const _on4048=_g4048(),_m915=_on4048?misura4048(results,player):misuraProvini915(results),_on915=_g915();/* [giro 915 · PO-467 d] il titolo segue la misura delle offerte, non il voto del singolo provino */
     const _fa=_on915?_m915.fascia:(_r>=7.5?3:_r>=6.5?2:_r>=5.5?1:0);
     const _emoji=["😕","🙂","👏","🌟"][_fa];
     const _title=(_on915&&!(typeof window!=="undefined"&&window.__CPM_NO_G2752)?["I club per ora restano alla finestra","I club ti stanno valutando","Gli scout ti hanno notato","I club più forti ti vogliono"]:["Provino in salita","Prova sufficiente","Bella prova, gli scout ti hanno notato","Prestazione da predestinato!"])[_fa];/* [giro 2752 · PO-2979] la fascia misura l'interesse dei club sui tre provini insieme: il titolo lo dice con parole di club, non con un giudizio sulla prova («Prova sufficiente» dopo un 8 sembrava un brutto voto). Rosso __CPM_NO_G2752 */
     const _mis915=!_on915?null:_m915.k>=3
-      ?`Con ${_m915.g} gol e media ${_m915.avg.toFixed(1).replace(".",",")} ${_m915.proj>50?"ti cercheranno tre club fra i più forti.":"ti cercheranno due club di fascia più bassa: per i più forti serviva un provino migliore."}`
-      :`${_g2653()&&_m915.k<=1?"":`Finora ${_m915.g} gol e media ${_m915.avg.toFixed(1).replace(".",",")}. `}${_m915.proj>50?"Così ti cercheranno i club più forti.":"Per i club più forti serve ancora qualcosa in più."}`;
+      ?`Con ${_m915.g} gol e media ${_m915.avg.toFixed(1).replace(".",",")} ${_on4048?"ti cercheranno "+dette4048(_m915.off):_m915.proj>50?"ti cercheranno tre club fra i più forti.":"ti cercheranno due club di fascia più bassa: per i più forti serviva un provino migliore."}`
+      :`${_g2653()&&_m915.k<=1?"":`Finora ${_m915.g} gol e media ${_m915.avg.toFixed(1).replace(".",",")}. `}${_on4048&&_m915.fascia===2?"Continua così e può arrivare un grande club.":(_on4048?_m915.fascia===3:_m915.proj>50)?"Così ti cercheranno i club più forti.":"Per i club più forti serve ancora qualcosa in più."}`;
     const _react=(_on915&&_m915.k>=3)?["Non la tua giornata migliore. I club però decidono sul totale dei tre provini.","Una prova onesta. I club ora pesano il totale dei tre provini.","Diversi osservatori annuiscono in tribuna. Sei sul taccuino dei club.","Gli osservatori prendono appunti freneticamente: un talento così non passa inosservato."][_fa]/* [giro 915] dopo il terzo non ci sono «prossimi provini» */:_on915?["Non la tua giornata migliore. Testa alta: hai ancora occasioni per ribaltare il giudizio.","Una prova onesta. C'è margine per convincere del tutto i club nei prossimi provini.","Diversi osservatori annuiscono in tribuna. Sei sul taccuino dei club.","Gli osservatori prendono appunti freneticamente: un talento così non passa inosservato."][_fa]:_r>=7.5?"Gli osservatori prendono appunti freneticamente: un talento così non passa inosservato.":_r>=6.5?"Diversi osservatori annuiscono in tribuna. Sei sul taccuino dei club.":_r>=5.5?"Una prova onesta. C'è margine per convincere del tutto i club nei prossimi provini.":"Non la tua giornata migliore. Testa alta: hai ancora occasioni per ribaltare il giudizio.";
     const _pieno02=!_no115("02"),_rie20=done&&!_no115("20")&&results.length>=3;
     if(_rie20&&_tor3770&&fin3770)return <Finale3770 key="finale3770" t={_tor3770} onAvanti={()=>setFin3770(false)}/>;
@@ -6540,10 +6566,10 @@ function EsitoProvino3001({player,club,n,last,results,opps,titolo,misura,fine,gu
     {torneo&&!fine&&<Classifica3770 t={torneo} fitta/>}
   </Scena3000>{guida.nodo}</>);}
 /* ---- 3002 · le offerte ---- */
-function Offerte3002({player,offers,prom,top,sel,setSel,gol,media,forti,vivaio,onChoose}){const s=offers[sel]||offers[0],nome=c=>String(c.name||c.n).replace(/ U18$/,"");
+function Offerte3002({player,offers,prom,top,sel,setSel,gol,media,forti,vivaio,onChoose}){const s=offers[sel]||offers[0],nome=c=>String(c.name||c.n).replace(_g4048()?/ (U18|Primavera)$/:/ U18$/,"");/* [giro 4048] «Primavera 1» e' gia' la riga sotto: col nome lungo tre offerte non stavano a 360x640 */
   const riga=(t,x)=><div style={{display:"flex",gap:SP.sm,fontSize:FS.body,lineHeight:1.4}}><span style={{width:72,flexShrink:0,color:TINTE.sec}}>{t}</span><span style={{minWidth:0}}>{x}</span></div>;
   return(<Scena3000 cpm="offerte3002" stretta={offers.length>2&&_g3000(3018)}/* [giro 3018] tre offerte a 360x640: la terza finiva sotto il tasto */ luogo="ufficio" club={{c:s.c,c2:s.c2}} sopra={_g3094()?<Cosa3094 c={{che:"contratto"}} club={s}/>:<Busto3000 chiave={player.name} voltoId={player.voltoEroe} tinta={s.c}/>} titolo={offers.length+" club ti vogliono"}
-    sotto={gol+" gol e media "+media+" nei provini."+(forti?" Sono fra i più forti.":"")} chi={1} voce="Tocca un club e guarda se parti titolare e quanto cresci."
+    sotto={gol+" gol e media "+media+" nei provini."+(forti?(_g4048()?" C'è anche una grande!":" Sono fra i più forti."):"")} chi={1} voce={forti&&_g4048()?"C'è anche una grande! Tocca un club e guarda se parti titolare.":"Tocca un club e guarda se parti titolare e quanto cresci."}
     piede={<Tasto3000 cpm="firma3002" dati={{"data-pesante213":""}} onClick={()=>onChoose(s,prom[offers.indexOf(s)])}>{"Firma con "+nome(s)}</Tasto3000>}>
     <div role="radiogroup" aria-label="Scegli il club" style={{display:"flex",flexDirection:"column",gap:SP.sm,marginTop:SP.md}}>{offers.map((c,i)=>{const on=i===offers.indexOf(s),p=prom[i];return(
       <button key={c.id} type="button" role="radio" aria-checked={on} data-cpm="offerta915" onClick={()=>setSel(i)} className="cpm-press cpm-focus" style={{width:"100%",padding:"10px 14px",borderRadius:RAD.lg,border:"2px solid "+(on?TINTE.oro:"rgba(255,255,255,0.16)"),background:on?"rgba(16,20,29,0.9)":"rgba(16,20,29,0.66)",color:TINTE.testo,fontFamily:"inherit",textAlign:"left",cursor:"pointer"}}>

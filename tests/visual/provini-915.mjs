@@ -3,9 +3,9 @@
    il titolo dopo il provino usa la MISURA DELLE OFFERTE.
    Gioco vero, percorso del giocatore (senza ?cpmtest=1: la ripresa dei provini da cpm-trial-prog vale solo fuori dal banco), 412x915.
    (d) Si riapre sul riepilogo del terzo provino (busta ph:"trial" con tre risultati), si legge il titolo, si tocca «Vedi le offerte»
-       e si contano le offerte. Caso «voti alti, pochi gol» (1 gol, voto medio 7,8 = 41 punti: due offerte della fascia bassa; il voto
-       dell'ultimo provino e' 7,9, che col vecchio titolo dava «predestinato») e caso «sopra» (8 gol, 8,5 = 58,5: tre offerte).
-       Verde: «Prestazione da predestinato!» se e solo se le offerte sono tre; la riga della misura c'e'. Piu' i provini 1 e 2
+       e si contano le offerte. Caso «voti alti, pochi gol» (1 gol, 2 assist, voto medio 7,8 = 43 punti: di regola senza una grande; il voto
+       dell'ultimo provino e' 7,9, che col vecchio titolo dava «predestinato») e caso «sopra» (8 gol, 8,5: una grande c'e' sempre). [giro 4048] Le offerte sono sempre tre.
+       Verde: «Prestazione da predestinato!» se e solo se fra le offerte c'e' una delle cinque Primavere piu' forti; la riga della misura c'e'. Piu' i provini 1 e 2
        giudicati sulla funzione del titolo (__CPM_MIS915): la proiezione del provino 3 coincide col punteggio delle offerte.
    (c) Ogni offerta ha ruolo, mister, stadio e crescita uguali alle funzioni del gioco; si sceglie la prima e nel salvataggio il
        mister e' quello promesso e la crescita della prima stagione e' quella promessa.
@@ -24,7 +24,7 @@ const P = { name: 'Dario Ferrante', nation: 'Italia', avatarId: 0, age: 16, posi
   totalGoals: 0, totalAssists: 0, totalMatches: 0, goals: 0, assists: 0, matches: 0, morale: 70, form: 70, coachTrust: 60, fatigue: 0, popularity: 20,
   log: [], history: [], matchHistory: [], transferOffers: [], offerHistory: [], contract: { duration: 1, wage: 577, expiresAtSeason: 2 }, trialsDone: 0, trialStats: [], u18Seasons: 0 };
 const CASI = [
-  { id: 'alti-pochi-gol', res: [{ goals: 0, assists: 1, rating: 7.8 }, { goals: 1, assists: 0, rating: 7.7 }, { goals: 0, assists: 1, rating: 7.9 }], attese: 2 },
+  { id: 'alti-pochi-gol', res: [{ goals: 0, assists: 1, rating: 7.8 }, { goals: 1, assists: 0, rating: 7.7 }, { goals: 0, assists: 1, rating: 7.9 }], attese: 3 },
   { id: 'sopra', res: [{ goals: 3, assists: 1, rating: 8.6 }, { goals: 3, assists: 0, rating: 8.4 }, { goals: 2, assists: 2, rating: 8.5 }], attese: 3 },
 ];
 const PRED = ['Prestazione da predestinato!', 'I club più forti ti vogliono']; /* [giro 2752] titolo nuovo nel verde, vecchio nel rosso 915 */
@@ -78,7 +78,8 @@ try {
       const firmaOk = !!(a0 && car && car.coach && a0.mister && car.coach.name === a0.mister.name && car.gb && car.gb.pct === a0.crescita);
       console.log(`    ${braccio} ${c.id}: titolo «${post.testo.split('\n').find(l => /predestinato|Bella prova|sufficiente|salita|I club|Gli scout/.test(l))}» · offerte ${off.length} · misura «${post.misura}»`);
       console.log(`       scelta ${primo}: mister salvato ${car && car.coach && car.coach.name} (promesso ${a0 && a0.mister && a0.mister.name}) · crescita ${car && car.gb && car.gb.pct} (promessa ${a0 && a0.crescita}) · errori ${errors.length}${errors.length ? ' ' + errors[0] : ''}`);
-      const titoloOk = pred === (off.length === 3) && !!post.misura;
+      const grande = await page.evaluate(n => [...ALL_U18_CLUBS].sort((a, b) => b.p - a.p).slice(0, 5).some(c => n.includes(c.name || c.n)), off.map(o => o.nome)).catch(() => null);
+      const titoloOk = grande !== null && pred === grande && !!post.misura;
       esiti.push({ id: c.id, titoloOk, promOk, firmaOk, err: errors.length });
       await page.close();
     }
@@ -87,18 +88,18 @@ try {
     if (braccio === 'verde') {
       const page = await browser.newPage(); await installCdnRoutes(page);
       await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html`, { waitUntil: 'load', timeout: 60000 });
-      await page.waitForFunction(() => typeof window.__CPM_MIS915 === 'function', null, { timeout: 60000 });
-      funz = await page.evaluate((casi) => casi.map(c => { const perf = c.res.reduce((a, m) => a + m.goals, 0) * 2 + Math.round(c.res.reduce((a, m) => a + m.rating, 0) / 3 * 10) / 10 * 5;
-        const m3 = window.__CPM_MIS915(c.res), m1 = window.__CPM_MIS915(c.res.slice(0, 1)), m2 = window.__CPM_MIS915(c.res.slice(0, 2));
-        return { id: c.id, perf: Math.round(perf * 10) / 10, p3: m3.proj, f3: m3.fascia, p1: m1.proj, f1: m1.fascia, p2: m2.proj, f2: m2.fascia }; }), CASI);
+      await page.waitForFunction(() => typeof window.__CPM_MIS4048 === 'function', null, { timeout: 60000 });
+      funz = await page.evaluate(([casi, pl]) => casi.map(c => { const perf = c.res.reduce((a, m) => a + m.goals * 2 + (m.assists || 0), 0) + Math.round(c.res.reduce((a, m) => a + m.rating, 0) / 3 * 10) / 10 * 5;
+        const m3 = window.__CPM_MIS4048(c.res, pl), m1 = window.__CPM_MIS4048(c.res.slice(0, 1), pl), m2 = window.__CPM_MIS4048(c.res.slice(0, 2), pl), top = [...ALL_U18_CLUBS].sort((a, b) => b.p - a.p).slice(0, 5).map(x => x.id);
+        return { id: c.id, perf: Math.round(perf * 10) / 10, grande: m3.off.some(x => top.includes(x.id)), p3: m3.proj, f3: m3.fascia, p1: m1.proj, f1: m1.fascia, p2: m2.proj, f2: m2.fascia }; }), [CASI, P]);
       for (const f of funz) console.log(`    funzione ${f.id}: provino1 ${f.p1} (fascia ${f.f1}) · provino2 ${f.p2} (fascia ${f.f2}) · provino3 ${f.p3} (fascia ${f.f3}) · offerte ${f.perf}`);
       await page.close();
     }
     if (braccio === 'verde') {
-      for (const e of esiti) { ok(e.titoloOk && !e.err, `verde ${e.id}: «predestinato» se e solo se tre offerte, misura mostrata`);
+      for (const e of esiti) { ok(e.titoloOk && !e.err, `verde ${e.id}: «predestinato» se e solo se c'e' una grande, misura mostrata`);
         ok(e.promOk, `verde ${e.id}: ogni offerta promette ruolo, mister, stadio e crescita come le funzioni del gioco`);
         ok(e.firmaOk, `verde ${e.id}: dopo la scelta mister e crescita nel salvataggio sono quelli promessi`); }
-      ok(funz && funz.every(f => Math.abs(f.p3 - f.perf) < 0.05 && (f.f3 === 3) === (f.perf > 50)), 'verde: al provino 3 la misura del titolo E\' il punteggio delle offerte');
+      ok(funz && funz.every(f => Math.abs(f.p3 - f.perf) < 0.05 && (f.f3 === 3) === f.grande), 'verde: al provino 3 la misura del titolo E\' il punteggio delle offerte');
     } else {
       const bocciato = esiti.some(e => !e.titoloOk || !e.promOk || !e.firmaOk);
       ok(bocciato, `rosso bocciato (titolo coerente ${esiti.map(e => e.titoloOk).join('/')}, promesse ${esiti.map(e => e.promOk).join('/')})`);
