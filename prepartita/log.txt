@@ -1,0 +1,8 @@
+  verde EXa liv 5 «Il ritorno da ex» [{"n":"3","l":"stagioni con loro"},{"n":"90","l":"presenze"},{"n":"27","l":"gol con quella maglia"}] ok
+  verde COPPAc liv 6 «Dentro o fuori» [{"k":"gol","n":"8","l":"tuoi gol in stagione"},{"k":"ass","n":"4","l":"tuoi assist"},{"k":"tot","n":"61","l":"tuoi gol in carriera"}] ok
+  verde KOFINALEa liv 5 «È la finale» [{"k":"gol","n":"8","l":"tuoi gol in stagione"},{"k":"caps","n":"12","l":"tue presenze in Nazionale"},{"k":"cgol","n":"5","l":"tuoi gol in Nazionale"}] ok
+  verde DERBYa liv 5 «Derby dell'Antica Via» [{"k":"gol","n":"8","l":"tuoi gol in stagione"},{"k":"ass","n":"4","l":"tuoi assist"},{"k":"tot","n":"61","l":"tuoi gol in carriera"}] ok
+VERDE: PASSA
+ROSSO: CADE come deve
+[iphone piccolo] memoria piu' alta della pagina 795 MB (WPEWebProcess) · errori di pagina 0: 
+uscita 0

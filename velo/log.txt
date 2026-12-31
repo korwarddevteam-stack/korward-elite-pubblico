@@ -1,0 +1,5 @@
+  FERMO su: S5W20v(tocco al centro)
+settimane-3112 save-c177-s5w20.json seme 8: da S5W20 a S5W21v · tocchi … · strati insieme 0 · errori ResizeObserver loop completed with undelivered notifications.
+  ultime azioni: S5W21v Salta formazioni e ingresso | S5W21v (tocco al centro) | S5W21v (tocco al centro) | S5W21v (tocco al centro) | S5W21v (tocco al centro) | S5W21v (tocco al centro) | S5W21v (tocco al centro) | S5W21v (tocco al centro) | S5W21v (tocco al centro) | S5W21v (tocco al centro)
+[iphone piccolo] memoria piu' alta della pagina 4698 MB (WPEWebProcess) · errori di pagina 1: pageerror ResizeObserver loop completed with undelivered notifications.
+uscita 0
