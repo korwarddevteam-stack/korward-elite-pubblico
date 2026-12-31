@@ -24,3 +24,10 @@ Nessun campo nuovo nel salvataggio: le chiavi vanno in `convocazioni848.tornei` 
 
 ## Controlli
 Guardiano `npm run convocazioni-3988` (10 casi a 384x758, due anche a 360x640), rosso `__CPM_NO_G3988`. Suono e telefono vero: non provati.
+
+## 31/12, braccia e mani del CT (giro 3990 · PO-4217)
+- Antonio: «nelle convocazioni c'è un problema grafico sul CT, non si vedono le braccia e mani».
+- Causa misurata: col salotto preparato dietro la Home il banco dello studio non era ancora stato disegnato, quindi la lista risultava al centro del salotto: polsi 0,47 m DIETRO le spalle, mani a 0,78 m dalla lista. Montando la scena da sola era giusta, per questo i controlli non lo vedevano.
+- Correzione: `polsoLista3246` aggiorna prima la posizione dei genitori del foglio. Ora mani a 0,12 m dal centro della lista, 0,25 m davanti alle spalle, a Europeo e Mondiale. Coppa delle Nazioni e qualificazioni non hanno il CT in scena.
+- Guardiano `mani-ct-3990` (carriera vera, verde e rosso `__CPM_NO_GCT3990`); `viso-ct-3248` misura anche le mani.
+- Unione con main 7.999.833: la finestra di conferma di «Simula» viene prima, poi la lista.
