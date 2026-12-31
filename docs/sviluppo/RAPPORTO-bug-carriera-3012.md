@@ -227,3 +227,13 @@ guardiani nuovi verdi e rossi.
 Verde sulla base 829 (36/36, rosso bocciato): sul banco l'avviso dopo «Simula» c'è. Il rosso del treno non si riproduce qui.
 
 Catena grafica sul ramo: test:logic, save-compat 15/15, design-system, griglia-mobile 14×5 verdi.
+
+### avvio-233 (rosso sulla 828 senza padrone)
+- Parte (2), DIFETTO DEL GIOCO: con la rete lenta l'intro restava senza corpi e senza copertura per ~9 s (copertura tolta a 15,8 s
+  dal tocco su «Inizia i provini», corpi a 24,7 s). Causa: la copertura dell'intro nasce già sulla schermata di creazione (scena
+  preparata in anticipo) e il tetto di 20 s del giro 1202 partiva da lì. Ora il tetto conta da quando la copertura è davvero a
+  video (tetto di sicurezza 60 s dalla nascita). Rosso `__CPM_NO_GTETTO` (tetto dalla nascita): 18 campioni scoperti; verde 0.
+  Guardiano: avvio-233 parte 2. scene-sito-1202 verde nel braccio verde; il suo braccio rosso «non separa» come già nel
+  BLOCCO-RILASCI (non toccato qui).
+- Parte (1), peso: 3,80 MB sul filo prima del menu contro la soglia 3,50 (app1 3,04/0,95 · app2 7,98/2,42). Non è un errore della
+  prova: il codice è cresciuto. Passato a «Velocizzare avvio, schermate e partite lunghe».
