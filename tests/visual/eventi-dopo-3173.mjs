@@ -9,8 +9,8 @@
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import zlib from 'node:zlib';
 import { execFileSync } from 'node:child_process'; import { chromium } from 'playwright';
 const QUI = path.dirname(new URL(import.meta.url).pathname), ROOT = path.resolve(QUI, '..', '..'), DIR = path.join(ROOT, 'dist-web');
-const ROSSO = process.env.CPM_ROSSO === '1';
-const costruisci = rosso => execFileSync(process.execPath, ['tools/build-dist.mjs', '--web'], { cwd: ROOT, env: { ...process.env, ...(rosso ? { CPM_NO_G3173: '1' } : {}) }, stdio: ['ignore', 'pipe', 'inherit'], maxBuffer: 1 << 26 });
+const R4011 = process.env.CPM_ROSSO === '4011', ROSSO = process.env.CPM_ROSSO === '1' || R4011;
+const costruisci = rosso => execFileSync(process.execPath, ['tools/build-dist.mjs', '--web'], { cwd: ROOT, env: { ...process.env, ...(rosso ? (R4011 ? { CPM_NO_G4011: '1' } : { CPM_NO_G3173: '1' }) : {}) }, stdio: ['ignore', 'pipe', 'inherit'], maxBuffer: 1 << 26 });
 if (!process.env.CPM_NO_BUILD3173) costruisci(ROSSO);
 const esiti = []; const g = (k, ok, msg) => { esiti.push([k, ok]); console.log(`${ok ? '✓' : '✗'} ${k} ${msg}`); };
 const files = fs.readdirSync(DIR); const a1 = files.find(f => /^app1-[0-9a-f]{12}\.js$/.test(f)), a2 = files.find(f => /^app2-[0-9a-f]{12}\.js$/.test(f));
@@ -19,6 +19,10 @@ const gz1 = t1 ? zlib.gzipSync(t1, { level: 6 }).length : 0;
 const dichiara = (t, n) => new RegExp(`(const|let|var|function)\\s+${n}\\b`).test(t);
 const nel2 = ['SEGUITI_2393', 'IV_TONE_LBL'].every(n => dichiara(t2, n) && !dichiara(t1, n));
 g('A', !!(a1 && a2 && nel2 && gz1 <= 0.93 * 1048576), `primo file ${(gz1 / 1048576).toFixed(2)} MB compresso (tetto 0,93) · SEGUITI_2393 e IV_TONE_LBL solo nel secondo ${nel2}`);
+
+/* [giro 4011 · PO-4238] le funzioni che il primo file non chiama mai stanno solo nel secondo (rosso: CPM_ROSSO=4011, sito costruito con CPM_NO_G4011=1) */
+const solo2 = ['buildStadiumG3588', 'Scena3838', 'CareerEndScreen'], fuori = solo2.filter(n => !dichiara(t2, n) || dichiara(t1, n));
+g('C', !!(t1 && t2) && !fuori.length, `stadio, scena delle formazioni e fine carriera solo nel secondo file${fuori.length ? ': NO ' + fuori.join(', ') : ''}`);
 
 const M = { '.js': 'text/javascript', '.html': 'text/html; charset=utf-8', '.json': 'application/json', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2' };
 let tieni = true; const attesi = [];
@@ -44,5 +48,5 @@ try {
 } finally { await br.close(); srv.close(); }
 if (ROSSO && !process.env.CPM_NO_BUILD3173) costruisci(false);/* rimette il sito come si pubblica */
 const rossi = esiti.filter(e => !e[1]).map(e => e[0]);
-console.log(`${ROSSO ? 'braccio rosso (03 e 07 nel primo file)' : 'braccio verde'}: ${rossi.length ? 'ROSSO (' + rossi.join(',') + ')' : 'VERDE'}`);
-process.exit(ROSSO ? (rossi.length ? 0 : 1) : (rossi.length ? 1 : 0));
+console.log(`${ROSSO ? (R4011 ? 'braccio rosso (funzioni mai chiamate nel primo file)' : 'braccio rosso (03 e 07 nel primo file)') : 'braccio verde'}: ${rossi.length ? 'ROSSO (' + rossi.join(',') + ')' : 'VERDE'}`);
+process.exit(ROSSO ? ((R4011 ? rossi.includes('C') : rossi.length) ? 0 : 1) : (rossi.length ? 1 : 0));

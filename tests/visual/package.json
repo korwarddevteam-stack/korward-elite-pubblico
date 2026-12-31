@@ -555,7 +555,7 @@
     "icone-3038": "node icone-3038.mjs && CPM_ROSSO=1 node icone-3038.mjs",
     "avvio-diviso-3039": "node avvio-diviso-3039.mjs && CPM_ROSSO=1 node avvio-diviso-3039.mjs",
     "carriera-dopo-3171": "node carriera-dopo-3171.mjs && CPM_ROSSO=1 node carriera-dopo-3171.mjs && CPM_ROSSO3448=1 node carriera-dopo-3171.mjs",
-    "eventi-dopo-3173": "node eventi-dopo-3173.mjs && CPM_ROSSO=1 node eventi-dopo-3173.mjs",
+    "eventi-dopo-3173": "node eventi-dopo-3173.mjs && CPM_ROSSO=1 node eventi-dopo-3173.mjs && CPM_ROSSO=4011 node eventi-dopo-3173.mjs",
     "caratteri-3040": "node caratteri-3040.mjs && CPM_ROSSO=1 node caratteri-3040.mjs",
     "suoni-3041": "node suoni-3041.mjs && CPM_NO_BUILD3041=1 CPM_ROSSO=1 node suoni-3041.mjs",
     "impronte-3638": "node impronte-3638.mjs && ! CPM_ROSSO=1 node impronte-3638.mjs",
