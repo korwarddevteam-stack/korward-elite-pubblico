@@ -31181,7 +31181,7 @@ function ThreeMatchView(props){
     try{const _gl535=renderer.domElement;
       if(typeof window!=='undefined'&&window.__CPM_NO535GL)throw new Error("rosso 7.535: nessun ascolto del contesto");/* prova del rosso: si torna al mondo pre-7.535 (perdita muta, nessun ripristino) */
       const _lost535=(ev)=>{try{ev.preventDefault();}catch(_e){}try{if(_aa3216&&!isDesktop){if(_no3979())localStorage.setItem('cpm-aa3216','no');else _persa3979();}}catch(_e){}/* [giro 3216] contesto perso con l'antialias del telefono: dalla prossima partita senza */
-        try{if(typeof window!=='undefined'){window.__CPM_GLLOST=(window.__CPM_GLLOST||0)+1;console.warn("[CPM-GL] contesto grafico perso: la scena verrà ricostruita al ripristino");}}catch(_e){}};
+        try{if(typeof window!=='undefined'){window.__CPM_GLLOST=(window.__CPM_GLLOST||0)+1;console.warn("[CPM-GL] contesto grafico perso: la scena verrà ricostruita al ripristino");window.dispatchEvent(new CustomEvent('cpm-gl-lost'));/* [giro 3980b] il velo parte subito */}}catch(_e){}};
       const _rest535=()=>{try{if(typeof window!=='undefined'){window.__CPM_GLRESTORED=(window.__CPM_GLRESTORED||0)+1;window.dispatchEvent(new CustomEvent('cpm-gl-restored'));}}catch(_e){}};
       _gl535.addEventListener('webglcontextlost',_lost535,false);_gl535.addEventListener('webglcontextrestored',_rest535,false);
       _off535=()=>{try{_gl535.removeEventListener('webglcontextlost',_lost535,false);_gl535.removeEventListener('webglcontextrestored',_rest535,false);}catch(_e){}};
@@ -35712,6 +35712,10 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
               const gl=u>0.62&&r()<0.45;H.P[b]=s.x[b];H.P[b+1]=gl?-99:s.x[b+1];H.P[b+2]=s.x[b+2];
               for(let m=1;m<=2;m++){const tb=(i*2+m-1)*3,k=0.065*m;Tr.P[tb]=s.x[b]-s.v[b]*k;Tr.P[tb+1]=s.x[b+1]-s.v[b+1]*k;Tr.P[tb+2]=s.x[b+2]-s.v[b+2]*k;}}
             const fl=Math.max(0,1-s.u/0.12);H.m.color.copy(s.c).lerp(O._w||(O._w=new THREE.Color(0xffffff)),fl*0.85);Tr.m.color.copy(s.c);H.m.size=2.1*(1+fl*1.8);H.m.opacity=Math.max(0,1-Math.pow(u,1.6));Tr.m.opacity=0.6*Math.max(0,1-u*1.25);
+            /* [giro 3980b, collaudo sulla 829: «macchie bianche sfocate» nell'ingresso] lo scoppio e' voluto, ma l'orbita puo' portarci la camera addosso: le scintille vicine diventavano
+               macchie bianche. Quando la camera si avvicina al centro (da 40 a 24 u) lo scoppio sfuma. Rosso __CPM_NO_G3980C */
+            {const dc=Math.hypot(s.q[0]-camera.position.x,s.q[1]-camera.position.y,s.q[2]-camera.position.z);if(!(typeof window!=='undefined'&&window.__CPM_NO_G3980C)){const k=Math.max(0,Math.min(1,(dc-24)/16));H.m.opacity*=k;Tr.m.opacity*=k;}
+              if(W&&H.m.opacity>0.15)W.scoppioVicino=Math.min(W.scoppioVicino==null?1e9:W.scoppioVicino,+dc.toFixed(1));}
             if(u>=1){s.st=0;H.o.visible=false;Tr.o.visible=false;}}
           H.g.attributes.position.needsUpdate=true;Tr.g.attributes.position.needsUpdate=true;}}
       if(W){W.ms=(W.ms||0)+performance.now()-_t0;W.nt=(W.nt||0)+1;W.msMax=Math.max(W.msMax||0,performance.now()-_t0);}/* costo del calcolo per fotogramma, solo sul banco */};
@@ -62860,7 +62864,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
      pronti e la scena non ha fatto 3 disegni, coi tempi della scelta fermi; e un'uscita forzata dell'attesa (giro 1200) non vale piu' per il 3D rimontato dopo.
      Restano i tetti di prima (20 s ai ritocchi, 120 s in tutto). Rosso __CPM_NO_G3980. Guardiano scoperta-3980. */
   React.useLayoutEffect(()=>{if(!glbTry||(typeof window!=='undefined'&&window.__CPM_NO_G3980)||!_g196On()||modo2D196Ref.current)return;const c=att196Ref.current;c.via1200=0;c.t=0;
-    if(window.__CPM_GLB===false||!/^hl_/.test(phaseRef.current||''))return;
+    if(window.__CPM_GLB===false||!/^hl_|^walkout$/.test(phaseRef.current||'')){setCopre3980(false);return;}
     try{window.__CPM_ATT196=true;}catch(_e){}c.k='3980';setAtt196({pct:0.05,motivo:'regular'});setCopre3980(true);let da=0,n0=0;
     const chiudi=()=>{clearInterval(iv);setCopre3980(false);};
     const iv=setInterval(()=>{try{if(avviso209Ref.current||modo2D196Ref.current){chiudi();return;}if(!da){if(typeof window.__CPM_PRONTI196!=='function')return;const e=_chk196(phaseRef.current);if(e==='attesa')return;if(e!=='pronti'){chiudi();return;}da=performance.now();n0=(window.__CPM_R3707&&window.__CPM_R3707.__n3707)|0;return;}
@@ -63079,6 +63083,16 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
   useEffect(()=>{const _onRestore=()=>{try{setGlbTry(t=>t+1);}catch(_e){}};
     window.addEventListener('cpm-gl-restored',_onRestore);
     return()=>window.removeEventListener('cpm-gl-restored',_onRestore);},[]);
+  /* [giro 3980b · PO-4207, collaudo sulla 829] IL VELO PARTE QUANDO LA GRAFICA SI PERDE, non quando torna: chiuso il processo grafico in un momento, al rientro la scena restava nera ~2 s con le
+     scelte attive e la pressione che correva. Ora la scena persa si copre subito (anche al ritorno sulla pagina, se l'evento tarda) coi tempi fermi; il rimontaggio tiene il velo fino ai corpi
+     pronti. Se la grafica non torna decide la rete 3707; senza rimontaggio il velo si toglie dopo 15 s. Rosso __CPM_NO_G3980B. */
+  const perso3980Ref=useRef(0);
+  useEffect(()=>{const copri=()=>{try{if(window.__CPM_NO_G3980||window.__CPM_NO_G3980B||!_g196On()||avviso209Ref.current||modo2D196Ref.current||window.__CPM_GLB===false||!/^hl_|^walkout$/.test(phaseRef.current||''))return;
+      setAtt196({pct:0.05,motivo:'regular'});att196Ref.current.k='3980';setCopre3980(true);clearTimeout(perso3980Ref.current);perso3980Ref.current=setTimeout(()=>{setCopre3980(false);if(window.__CPM_ATT196!==true){att196Ref.current.k='';setAtt196(null);}},15000);}catch(_e){}};
+    const torna=()=>{try{const r=window.__CPM_R3707;if(!document.hidden&&r&&r.domElement&&r.domElement.isConnected&&r.getContext().isContextLost())copri();}catch(_e){}};
+    window.addEventListener('cpm-gl-lost',copri);document.addEventListener('visibilitychange',torna);
+    return()=>{clearTimeout(perso3980Ref.current);window.removeEventListener('cpm-gl-lost',copri);document.removeEventListener('visibilitychange',torna);};},[]);// eslint-disable-line
+  useEffect(()=>{clearTimeout(perso3980Ref.current);},[glbTry]);
   // [7.13.0 Sprint «Presentazione» — backlog PO] SERATA DI PRESENTAZIONE: il PRIMO match CASALINGO di lega
   //   della stagione (S≥2) apre con lo speaker che annuncia la squadra durante il walkout (che è già la scena
   //   3D con orbita a 360° sullo stadio) + fuochi d'artificio (riuso pirotecnica big-match). Per costruzione
