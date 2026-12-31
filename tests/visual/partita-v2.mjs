@@ -18,7 +18,8 @@ if (!process.env.PLAYWRIGHT_BROWSERS_PATH) process.env.PLAYWRIGHT_BROWSERS_PATH 
 const ROSSO = !!process.env.CPM_PROVA_ROSSO;
 const FORMATI = { tel360: { k: 'tel360', w: 360, h: 780, touch: true }, tabv: { k: 'tabv', w: 820, h: 1180, touch: true }, pc: { k: 'pc', w: 1440, h: 900, touch: false } };
 const SCELTI = (process.env.CPM_FORMATI || 'tel360,tabv,pc').split(',').map(k => FORMATI[k]).filter(Boolean);
-const C = { BG: '13, 15, 20', SUP: '26, 30, 39', TESTO: '244, 241, 234', ORO: '232, 180, 74' };
+/* [bug carriera 31/12] PIENO3330: dal giro 3330 (Antonio 29/12 02:02 «pannello statistiche e pagelle ... buttato un po' li' a casaccio») striscia e linguette sono UNA fascia a fondo pieno rgba(17,21,30,0.96) (_PIENO3330 in src/15): la prova chiedeva ancora il vetro di prima */
+const C = { PIENO3330: '17, 21, 30', BG: '13, 15, 20', SUP: '26, 30, 39', TESTO: '244, 241, 234', ORO: '232, 180, 74' };
 const GIUDICI = {
   ingresso: ({ C }) => { const n = [...document.querySelectorAll('[data-cpm="ingresso-nome-v2"]')], sk = document.querySelector('[data-cpm="salta-ingresso-v2"]');
     return [[n.length < 2 ? 'nomi delle squadre: ' + n.length : null, n[0] && !/Barlow Condensed/.test(getComputedStyle(n[0]).fontFamily) ? 'nomi non in carattere TV' : null, !sk ? 'manca Salta ingresso' : null],
@@ -30,7 +31,7 @@ const GIUDICI = {
       [ba && !getComputedStyle(ba).backgroundColor.includes(C.BG) ? 'tabellone non sul fondo V2' : null,
        sc && tr(getComputedStyle(sc).backgroundColor) ? 'blocco di casa senza il colore del club' : null, so && tr(getComputedStyle(so).backgroundColor) ? 'blocco ospite senza il colore del club' : null,
        ri && !getComputedStyle(ri).backgroundColor.includes(C.TESTO) ? 'risultato non su piastrella #f4f1ea' : null, mi && !getComputedStyle(mi).color.includes(C.ORO) ? 'minuto non in oro' : null,
-       st && !getComputedStyle(st).backgroundColor.includes(C.SUP) ? 'striscia statistiche non su superficie V2' : null], []]; },
+       st && !(getComputedStyle(st).backgroundColor.includes(C.SUP) || getComputedStyle(st).backgroundColor.includes(C.PIENO3330)) ? 'striscia statistiche non su superficie V2' : null], []]; },
   highlight: ({ C }) => { const sc = document.querySelector('[data-cpm="scelte"]');
     if (sc) { const o = sc.querySelector('[data-cpm="occhiello-hl-v2"]'), t = sc.querySelector('[data-cpm="titolo-hl-v2"]'), r = [...sc.querySelectorAll('[data-cpm="scelta-v2"]')], tb = sc.querySelector('[data-cpm="tempo-hl-v2"]');
       return [[!o ? 'manca l\'occhiello «La tua giocata»' : null, !t || !/Barlow Condensed/.test(getComputedStyle(t).fontFamily) ? 'titolo non in carattere TV' : null, r.length < 2 ? 'scelte: ' + r.length : null],

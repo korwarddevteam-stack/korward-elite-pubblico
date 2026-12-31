@@ -1760,6 +1760,21 @@ function _nomeCorto2461(n){const s=String(n||"").trim().split(/\s+/);if(s.length
      · card: la pagina del diario porta volti e stemmi (r3243 sulla voce);
      · l'ex compagno comprato dal club: Arrivo3244 a schermo intero (una volta per stagione al massimo) e card nel mercato.
    Rosso window.__CPM_NO_G3243V: tornano la scritta e l'avviso di prima. */
+/* [giro 4025 · PO-4252, Antonio 31/12 13:02 «Mi devi dare il tempo di leggere ritrovi x ex compagni»] i quadri da leggere (lista, reparto, facce conosciute, chi ritrovi) restano fermi
+   finche' il giocatore tocca «Avanti»: niente tempo che scade, e un tocco qualunque non li chiude. Nei primi 0,7 s il tasto non risponde: e' il tocco dato alla scena prima.
+   Vale anche per Ritrovo3243 e Arrivo3244. Rosso __CPM_NO_G4025. */
+function _gLeggi(){return !(typeof window!=='undefined'&&window.__CPM_NO_G4025);}
+const _ARMA_LEGGI=700;
+function useArmato(chiave){const r=useRef(0);React.useLayoutEffect(()=>{r.current=performance.now();},[chiave]);return()=>!_gLeggi()||performance.now()-r.current>=_ARMA_LEGGI;}
+/* il quadro fermo scorre se i nomi non ci stanno (telefono piccolo, testo grande), e dice che c'e' altro sotto */
+function Leggi({children}){const rif=useRef(null),[altro,setAltro]=useState(false);
+  const nato=useRef(performance.now());/* finche' i nomi entrano (animazione) l'invito non lampeggia */
+  const vedi=()=>{const e=rif.current;if(e&&performance.now()-nato.current>850)setAltro(e.scrollHeight-e.clientHeight-e.scrollTop>6);};
+  useEffect(()=>{const tm=setTimeout(vedi,950),e=rif.current,ro=e&&typeof ResizeObserver!=="undefined"?new ResizeObserver(vedi):null;if(ro){ro.observe(e);if(e.firstElementChild)ro.observe(e.firstElementChild);}return()=>{clearTimeout(tm);if(ro)ro.disconnect();};},[]);// eslint-disable-line
+  return(<div style={{flex:1,minHeight:0,position:"relative",display:"flex",flexDirection:"column",margin:"0 -"+SP.lg+"px"}}>
+    <div ref={rif} data-cpm="leggi" className="cpm-leggi" onScroll={vedi} onAnimationEnd={vedi} style={{flex:1,minHeight:0,overflowY:"auto",overflowX:"hidden",padding:"0 "+SP.lg+"px",display:"flex",flexDirection:"column"}}>{children}</div>
+    {altro&&<div data-cpm="leggi-altro" aria-hidden style={{position:"absolute",left:0,right:0,bottom:0,height:52,display:"flex",alignItems:"flex-end",justifyContent:"center",pointerEvents:"none",background:"linear-gradient(rgba(4,8,18,0),rgba(4,8,18,.95))",color:_C2461.oro,fontSize:FS.small,fontWeight:FW.bold}}>Scorri, ce ne sono altri</div>}
+  </div>);}
 function _g3243v(){return !(typeof window!=='undefined'&&window.__CPM_NO_G3243V);}
 function _club3243(id,n){try{return CLUBS.find(c=>c&&!c.isU18&&((id&&c.id===id)||(!id&&n&&c.n===n)))||null;}catch(_e){return null;}}
 function _cog3243(n){const s=String(n||"").trim().split(/\s+/);return s.length>1?s.slice(1).join(" "):s[0]||"";}
@@ -1771,7 +1786,8 @@ function storia3243(x){const c=x.club||"";
 function ritrovo3243(p){try{const C=convocati3243(p);const visti=new Set((p&&p.ritrovi3243)||[]);
   const nc=Math.min(C.club.length,C.ex.length?2:3);/* sempre almeno un ex, se c'e' */
   const L=C.club.slice(0,nc).map(x=>({...x,tipo:"compagno"})).concat(C.ex.slice(0,3-nc).map(x=>({...x,tipo:"ex"}))).map(x=>({n:x.nome,tipo:x.tipo,club:x.club,id:x.id||null,anni:x.anni||1,nuovo:!visti.has(x.nome)}));
-  return{persone:L,nuovi:L.filter(x=>x.nuovo),tutti:C.club.length+C.ex.length};}catch(_e){return{persone:[],nuovi:[],tutti:0};}}
+  const vis=new Set(L.map(x=>x.n)),altri=_gLeggi()?C.club.concat(C.ex).map(x=>x.nome).filter(n=>!vis.has(n)):[];/* oltre i tre volti: gli altri si leggono per nome */
+  return{persone:L,altri,nuovi:L.filter(x=>x.nuovo),tutti:C.club.length+C.ex.length};}catch(_e){return{persone:[],nuovi:[],tutti:0};}}
 function segnaRitrovo3243(p,nomi){const v=(p.ritrovi3243||[]).slice();(nomi||[]).forEach(n=>{if(n&&!v.includes(n))v.push(n);});return{...p,ritrovi3243:v.slice(-60)};}
 /* la frase di chi ritrovi: scelta dal seme, mai a caso */
 function battuta3243(p,x){const h=Math.abs(hashStr((p&&p.name||"x")+"|bt3243|"+x.n+"|"+((p&&p.season)||1)));const c=x.club||"";
@@ -1802,25 +1818,26 @@ function Righe3243({persone,chiaro}){return(<div data-cpm="righe3243" style={{ma
       <span style={{display:"block",fontSize:FS.body,lineHeight:1.35,color:chiaro?TINTE.sec:TINTE.testo,overflowWrap:"anywhere"}}>{storia3243(x)}</span></span>
     <span style={{flexShrink:0,...fsTV(FS.caption,FW.bold),letterSpacing:"0.06em",textTransform:"uppercase",color:x.tipo==="ex"?TINTE.oro:TINTE.sec}}>{x.tipo==="ex"?"Ex":"Club"}</span>
   </div>);})}</div>);}
+function Altri3243({altri}){return altri&&altri.length?(<div data-cpm="altri3243" style={{fontSize:FS.body,lineHeight:1.4,padding:"8px 0",borderTop:"1px solid rgba(255,255,255,0.14)",color:TINTE.testo,overflowWrap:"anywhere"}}><b style={{color:TINTE.oro}}>E poi</b> <span data-nomi>{altri.join(", ")}</span></div>):null;}
 /* la frase detta da chi ritrovi, col suo volto piccolo */
 function Battuta3243({x,testo}){return(<div data-cpm="battuta3243" style={{display:"flex",gap:10,alignItems:"flex-start",marginTop:SP.sm,padding:"10px 12px",borderRadius:RAD.lg,background:"rgba(16,20,29,0.72)",border:"1px solid rgba(255,255,255,0.14)"}}>
   <span style={{width:40,height:40,flexShrink:0,borderRadius:RAD.pill,overflow:"hidden",background:"#2a3346",display:"flex",alignItems:"flex-end",justifyContent:"center"}}><Volto2797 tipo="giocatore" chiave={x.n} tinta="#2a3346" h={40}/></span>
   <span style={{minWidth:0}}><b style={{display:"block",fontSize:FS.small,color:TINTE.oro,lineHeight:1.3}}>{_cog3243(x.n)}</b><span style={{display:"block",fontSize:FS.bodyLg,lineHeight:1.35,color:TINTE.testo}}>«{testo}»</span></span></div>);}
 /* LA PRIMA VOLTA CHE TI RITROVI CON LORO IN NAZIONALE: schermata intera, un tocco per andare al raduno */
 function Ritrovo3243({player,persone,onChiudi}){const nation=(player&&player.nation)||"Italia",nd=(typeof NAT_DATA!=="undefined"&&NAT_DATA[nation])||{col:"#1e3a8a",col2:"#ffffff"};
-  const fatto=useRef(false);const chiudi=()=>{if(fatto.current)return;fatto.current=true;try{onChiudi&&onChiudi();}catch(_e){}};
+  const armato=useArmato(0);const fatto=useRef(false);const chiudi=()=>{if(fatto.current||!armato())return;fatto.current=true;try{onChiudi&&onChiudi();}catch(_e){}};
   const uno=persone.length===1,x0=persone.find(x=>x.tipo==="ex")||persone[0];
   const titolo=uno?(persone[0].tipo==="ex"?"Ritrovi "+_cog3243(persone[0].n):"Con te c'è "+_cog3243(persone[0].n)):"Facce conosciute";
   useEffect(()=>{try{window.__CPM_RITROVO3243={n:persone.length,nomi:persone.map(x=>x.n)};}catch(_e){}},[]);// eslint-disable-line
   return(<Scena3000 cpm="ritrovo3243" z={9998} luogo="campo" club={{c:nd.col||"#1e3a8a",c2:nd.col2||"#ffffff"}} indietro={chiudi}
     sopra={<Facce3243 persone={persone}/>} occhiello={"Raduno della Nazionale · "+nation} titolo={titolo}
     piede={<Tasto3000 cpm="ritrovo3243-avanti" onClick={chiudi}>Al raduno</Tasto3000>}>
-    <Righe3243 persone={persone}/>
+    <Righe3243 persone={persone}/><Altri3243 altri={ritrovo3243(player).altri}/>
     {x0&&<Battuta3243 x={x0} testo={battuta3243(player,x0)}/>}
   </Scena3000>);}
 /* L'EX COMPAGNO CHE IL CLUB HA COMPRATO: schermata intera al centro sportivo */
 function Arrivo3244({player,a,onChiudi}){const club=(player&&player.club)||{};const c={c:club.c||club.col||"#8e1f33",c2:club.c2||club.col2||"#f4f1ea"};
-  const fatto=useRef(false);const chiudi=()=>{if(fatto.current)return;fatto.current=true;try{onChiudi&&onChiudi();}catch(_e){}};
+  const armato=useArmato(0);const fatto=useRef(false);const chiudi=()=>{if(fatto.current||!armato())return;fatto.current=true;try{onChiudi&&onChiudi();}catch(_e){}};
   const da=_club3243(a.daId,a.da),ins=_club3243(null,a.insieme);const x={n:a.nome,tipo:"ex",club:a.insieme,id:ins&&ins.id,anni:a.anni||1};
   const riga=(cl,t,s)=><div style={{display:"flex",alignItems:"center",gap:SP.md,padding:"8px 0",borderTop:"1px solid rgba(255,255,255,0.14)"}}><span style={{flexShrink:0,width:34,display:"flex",justifyContent:"center"}}>{cl?<TeamBadge team={cl} size={32}/>:null}</span><span style={{minWidth:0}}><b style={{display:"block",fontSize:FS.bodyLg,lineHeight:1.25}}>{t}</b><span style={{display:"block",fontSize:FS.body,lineHeight:1.35}}>{s}</span></span></div>;
   const torna=!a.gia&&!!club.n&&a.insieme===club.n;/* «Torna» solo se ha gia' giocato in QUESTO club */
@@ -1920,7 +1937,7 @@ function Persona3989({x,i=0,stretta}){const cl=_club3243(x.id,x.club),f=stretta?
   {cl&&<span style={{flexShrink:0,display:"flex"}}><TeamBadge team={cl} size={stretta?22:28}/></span>}
 </div>);}
 /* le avversarie nell'ordine delle gare, sotto ognuna chi ritrovi */
-function Avversarie3989({S,tutte}){const L=(S.incroci||[]).filter(x=>tutte||x.persone.length),g=L.filter(x=>x.persone.length).length,n=L.reduce((a,x)=>a+x.persone.length,0),per=g===1?3:n>4?1:2,st=typeof window!=="undefined"&&window.innerHeight<700&&g>1,_a=st?5:SP.sm;let j=0;/* schermi bassi: righe piu' strette */
+function Avversarie3989({S,tutte}){const L=(S.incroci||[]).filter(x=>tutte||x.persone.length),g=L.filter(x=>x.persone.length).length,n=L.reduce((a,x)=>a+x.persone.length,0),per=_gLeggi()?99:g===1?3:n>4?1:2/* [giro 4025] il quadro aspetta e scorre: tutti col volto, il nome intero e la storia */,st=typeof window!=="undefined"&&window.innerHeight<700&&g>1,_a=st?5:SP.sm;let j=0;/* schermi bassi: righe piu' strette */
   return(<div data-cpm="avversarie3989" style={{display:"flex",flexDirection:"column",gap:_a,maxWidth:380,width:"100%",margin:"0 auto"}}>
     {L.map((x,i)=>(<div key={x.n} style={{padding:_a+"px "+SP.md+"px",borderRadius:RAD.md,background:"rgba(6,11,24,0.82)",border:"1px solid "+(x.persone.length?"rgba(252,211,77,0.55)":_C2461.riga),animation:"cpm2461In .4s ease-out "+(0.12+i*0.22).toFixed(2)+"s both"}}>
       <div style={{display:"flex",alignItems:"center",gap:SP.sm}}><span style={{fontSize:FS.h,lineHeight:1}}>{x.f}</span><b style={{flex:1,minWidth:0,textAlign:"left",fontSize:FS.bodyLg,color:_C2461.testo,overflowWrap:"anywhere"}}>{x.n}</b>{x.gara&&!S.solo&&<span style={{fontSize:FS.caption,fontWeight:FW.black,color:_C2461.oro,textTransform:"uppercase",whiteSpace:"nowrap"}}>{x.gara}</span>}</div>
@@ -1941,12 +1958,12 @@ function scena2461(p,k,info){try{if(!_g2461()||!p)return null;
   const meta=Math.floor(G[rep].length/2);G[rep].splice(meta,0,{n:p.name||"Tu",c:(p.club&&p.club.n)||"",eroe:true});}
   const ct=(typeof ctDiNazione==="function"&&ctDiNazione(nation,p.season||1))||null;
   const nomiOpp=(info.gruppo||[]).map(o=>typeof o==="string"?o:(o&&(o.n||o.name))||"").filter(Boolean).slice(0,3);
-  return{...(info.avv3989?{incroci:incroci3989(p,info.avv3989),dopo:info.dopo3989?dopo3989(p,info.dopo3989,(info.gruppo||[])):[]}:{}),compagni:compagniConvocati(p),...(info.fuori?{fuori:1,motivo:info.motivo||""}:{}),tipo:info.torneo?"torneo":"prima",torneo:info.torneo||null,host:info.host||null,comp:info.comp||"",opp:k.opp||"Avversario",
+  return{...(info.avv3989?{incroci:incroci3989(p,info.avv3989),dopo:info.dopo3989?dopo3989(p,info.dopo3989,(info.gruppo||[])):[]}:{}),compagni:compagniConvocati(p),altri3243:ritrovo3243(p).altri||[],...(info.fuori?{fuori:1,motivo:info.motivo||""}:{}),tipo:info.torneo?"torneo":"prima",torneo:info.torneo||null,host:info.host||null,comp:info.comp||"",opp:k.opp||"Avversario",
     nation,flag:nd.flag,col:nd.col||"#1e3a8a",col2:nd.col2||"#ffffff",ct:(ct&&ct.name)||"Il CT",
     gruppi:[["P","Portieri"],["D","Difensori"],["C","Centrocampisti"],["A","Attaccanti"]].map(([r,t])=>({r,t,l:G[r]})),
     rep,n:ros.length||23,num:p.jerseyNum||10,idx:info.idx|0,eroe:p.name||"Tu",caps:p.nationalCaps||0,
     girone:nomiOpp.map(o=>({n:o,f:(NAT_DATA[o]||{}).flag||((typeof NAT_CLUB_DATA!=="undefined"&&NAT_CLUB_DATA[o])||{}).nat||"🏳️"}))};}catch(_e){return null;}}
-const _CSS2461="@keyframes cpm2461In{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}"+
+const _CSS2461=".cpm-leggi>div{flex:1 0 auto!important;min-height:auto!important}.cpm-leggi [data-cpm=facce3243]{contain:size;min-height:104px!important}.cpm-leggi [data-cpm=persona3989] *{white-space:normal!important}"+"@keyframes cpm2461In{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}"+
   "@keyframes cpm2461Flash{0%{opacity:0;transform:scale(.4)}12%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.6)}}"+
   "@keyframes cpm2461Ticker{from{transform:translateX(8px)}to{transform:translateX(-100%)}}"+
   "@keyframes cpm2461Zoom{0%{opacity:0;transform:scale(1.18);letter-spacing:5px}100%{opacity:1;transform:none;letter-spacing:2px}}"+
@@ -1956,7 +1973,7 @@ const _CSS2461="@keyframes cpm2461In{from{opacity:0;transform:translateY(14px)}t
   "@keyframes cpm2461Squillo{0%,100%{transform:rotate(0)}20%{transform:rotate(-14deg)}40%{transform:rotate(12deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(6deg)}}"+
   "@keyframes cpm2461Onda{0%{transform:scale(.6);opacity:.7}100%{transform:scale(2.2);opacity:0}}"+
   "@keyframes cpm3988Gira{to{transform:rotate(360deg)}}@keyframes cpm3988Stella{from{opacity:0;transform:scale(5) rotate(-140deg)}to{opacity:1;transform:scale(1.35) rotate(0)}}@keyframes cpm3988Orbita{from{stroke-dashoffset:700;opacity:0}to{stroke-dashoffset:0;opacity:.8}}@keyframes cpm3988Raggio{from{opacity:.15}to{opacity:1}}";
-const _PASSO2461=95,_SOSTA2461=1500;
+const _PASSO2461=_gLeggi()?150:95,_SOSTA2461=1500;
 function Convocati2461({dati,onChiudi}){
   const S=dati&&dati.scena2461;const torneo=!!S&&S.tipo==="torneo",bre=!!S&&S.tipo==="breve",vig=!!S&&S.tipo==="vigilia",chi=!!S&&S.tipo==="chiusura";
   /* le righe della lista nell'ordine di lettura; nella prima chiamata solo il tuo reparto */
@@ -1971,9 +1988,12 @@ function Convocati2461({dati,onChiudi}){
   const beats=bre?(S.solo?[["incroci",5200]]:[["apertura",2700],["reparto",S.fuori?4600:Math.max(2600,righe.length*110+1500)],...(rit3243.length?[["ritrovo",3400]]:[]),...(S.avversarie?[["incroci",Math.min(7600,3800+n3989*700)]]:[])]):chi?[...(S.premiata?[]:[["fine",3200]]),["cammino",1100+(S.cammino||[]).length*450+1500],["numeri",3600],["tifosi",4400]]:vig?[["notte",3000],["cammino",1100+(S.cammino||[]).length*450+1900],["ct",4300],...(S.notte2804?[]:[["tifosi",4600]])/* [giro 2804] i messaggi si leggono nella camera */]:torneo?[...(S.dopoSalotto?(_g3988()?[["sigla",3400]]:[]):[["annuncio",_g3988()?3400:2700]]),["lista",S.dopoSalotto?((S.compagni||[]).length?5200:3600):durLista],...rit3243,["maglia",2900],["girone",5200],...inc3989]/* [giro 3246] dopo il salotto la lista e' gia' stata letta: si rivede intera */:[["telefono",2700],["lista",durLista],...rit3243,["maglia",3400],...inc3989];
   const[b,setB]=React.useState(0);const[t,setT]=React.useState(0);
   const fatto=React.useRef(false);const chiudi=()=>{if(fatto.current)return;fatto.current=true;try{onChiudi&&onChiudi();}catch(_e){}};
+  const fermo=i=>_gLeggi()&&["lista","reparto","ritrovo","incroci"].includes(beats[i][0]);
+  const corri=React.useRef(0),armato=useArmato(b),armatoS=useArmato(0);
   const avanti=()=>{if(b>=beats.length-1)chiudi();else{setB(b+1);setT(0);}};
-  React.useEffect(()=>{let t0=performance.now(),id=setInterval(()=>{const dt=performance.now()-t0;setT(dt);
-      if(dt>=beats[b][1]){clearInterval(id);if(b>=beats.length-1)chiudi();else{setB(v=>v+1);setT(0);}}},50);
+  const tocca=()=>{if(!fermo(b))return avanti();if(armato()&&beats[b][0]==="lista"&&!S.dopoSalotto)corri.current=1e6;};/* sul quadro fermo il tocco non passa oltre: sulla lista che scorre la mostra tutta */
+  React.useEffect(()=>{corri.current=0;let t0=performance.now(),id=setInterval(()=>{const dt=performance.now()-t0+corri.current;setT(dt);
+      if(dt>=beats[b][1]){clearInterval(id);if(fermo(b))return;if(b>=beats.length-1)chiudi();else{setB(v=>v+1);setT(0);}}},50);
     try{if(typeof window!=='undefined')window.__CPM_SCENA2461={tipo:S&&S.tipo,beat:beats[b][0],nBeat:beats.length,righe:righe.length,iEroe:iE};}catch(_e){}
     return()=>clearInterval(id);},[b]);// eslint-disable-line
   /* [giro 3514] la lista si legge sui tamburi, coi fotografi in sala; la sigla parte quando il lettore arriva al tuo nome */
@@ -2045,7 +2065,7 @@ function Convocati2461({dati,onChiudi}){
       <div style={{fontSize:FS.bodyLg,color:_C2461.testo,opacity:t>1300?1:0,transition:"opacity .4s",maxWidth:320,lineHeight:1.35}}>«Ti voglio con noi. Sei nella lista della Nazionale.»</div>
     </div>);
   else if(k==="lista"){const perGruppo=S.gruppi.filter(g=>torneo||g.r===S.rep);let pos=0;
-    /* [giro 3246] dopo il salotto i nomi stanno su un fondo scuro: sui puntini della folla si leggevano male */const _scuro3246=S.dopoSalotto?{background:"rgba(4,8,18,0.84)",boxShadow:"0 0 18px 14px rgba(4,8,18,0.84)",borderRadius:RAD.sm}:null;
+    /* [giro 3246] dopo il salotto i nomi stanno su un fondo scuro: sui puntini della folla si leggevano male */const _scuro3246=S.dopoSalotto||_gLeggi()?{background:"rgba(4,8,18,0.84)",boxShadow:"0 0 18px 14px rgba(4,8,18,0.84)",borderRadius:RAD.sm}:null;
     corpo=(<div key="li" style={{flex:1,display:"flex",flexDirection:"column",minHeight:0,position:"relative",..._scuro3246}}>
       {sosta&&flash(7,3)}{sosta&&<span style={{position:"absolute",inset:-40,background:"#ffffff",pointerEvents:"none",opacity:0,animation:"cpm2461Lampo .7s ease-out"}}/>}
       <div style={{...occh,color:_C2461.fioco,textAlign:"center",marginBottom:SP.sm}}>{torneo?"La lista dei "+S.n+" convocati":"I convocati · "+perGruppo[0].t}</div>
@@ -2078,9 +2098,11 @@ function Convocati2461({dati,onChiudi}){
     </div>);}
   else if(k==="ritrovo")corpo=(<div key="ri" data-cpm="ritrovo2461" style={{flex:1,display:"flex",flexDirection:"column",minHeight:0,animation:"cpm2461In .45s ease-out"}}>
       <Facce3243 persone={S.compagni}/>
-      <div style={{...occh,color:_C2461.oro,marginTop:SP.md}}>Facce conosciute</div>
-      <div style={{fontSize:FS.title,fontWeight:FW.black,color:_C2461.testo,lineHeight:1.15}}>{S.fuori?"A rappresentare il tuo spogliatoio":S.compagni.length===1?"Con te c'è anche "+_cog3243(S.compagni[0].n):"Non parti da solo"}</div>
-      <Righe3243 persone={S.compagni}/>
+      {(()=>{const tit=<>
+        <div style={{...occh,color:_C2461.oro,marginTop:SP.md}}>Facce conosciute</div>
+        <div style={{fontSize:FS.title,fontWeight:FW.black,color:_C2461.testo,lineHeight:1.15}}>{S.fuori?"A rappresentare il tuo spogliatoio":S.compagni.length===1?"Con te c'è anche "+_cog3243(S.compagni[0].n):"Non parti da solo"}</div>
+        <Righe3243 persone={S.compagni}/></>;
+        return _gLeggi()?<div style={{margin:SP.sm+"px -"+SP.sm+"px 0",padding:"0 "+SP.sm+"px "+SP.xs+"px",borderRadius:RAD.lg,background:"rgba(6,11,24,0.86)",overflow:"hidden",flexShrink:0}}>{tit}<Altri3243 altri={S.altri3243}/></div>:tit;})()}
     </div>);
   else if(k==="maglia"){const cog=String(S.eroe).trim().split(/\s+/).slice(-1)[0].toUpperCase().slice(0,12);
     corpo=(<div key="ma" style={{flex:1,display:"flex",flexDirection:"column",justifyContent:_giu,alignItems:"center",textAlign:"center",gap:SP.md}}>
@@ -2175,12 +2197,12 @@ function Convocati2461({dati,onChiudi}){
     </div>);
   const ultimo=b>=beats.length-1;
   return(
-    <div data-cpm="festa2461" onClick={avanti} style={{position:"fixed",inset:0,zIndex:9997,background:fondo,color:_C2461.testo,display:"flex",flexDirection:"column",
+    <div data-cpm="festa2461" data-fermo={fermo(b)?k:undefined} onClick={tocca} style={{position:"fixed",inset:0,zIndex:9997,background:fondo,color:_C2461.testo,display:"flex",flexDirection:"column",
       padding:"calc(env(safe-area-inset-top,0px) + "+SP.md+"px) "+SP.lg+"px calc(env(safe-area-inset-bottom,0px) + "+SP.lg+"px)",boxSizing:"border-box",overflow:"hidden",cursor:"pointer",userSelect:"none"}}>
       <style>{_CSS2461}</style>
       <div style={{display:"flex",alignItems:"center",gap:SP.sm,minHeight:44}}>
         <div style={{...occh,letterSpacing:1,color:_C2461.oro,flex:1,minWidth:0,lineHeight:1.3}}>{dati.titolo}</div>
-        <button data-cpm="salta2461" onClick={e=>{e.stopPropagation();chiudi();}} style={{minHeight:44,minWidth:64,padding:"0 "+SP.md+"px",borderRadius:RAD.pill,
+        <button data-cpm="salta2461" onClick={e=>{e.stopPropagation();if((!S.dopoSalotto||armatoS())/* il «Salta» del salotto sta nello stesso punto */&&(!fermo(b)||armato()))chiudi();}} style={{minHeight:44,minWidth:64,padding:"0 "+SP.md+"px",borderRadius:RAD.pill,
           border:"1px solid rgba(255,255,255,0.28)",background:"rgba(0,0,0,0.35)",color:_C2461.testo,fontSize:FS.small,fontWeight:FW.bold,cursor:"pointer"}}>Salta</button>
       </div>
       {(torneo||vig||chi)&&<div style={{display:"flex",alignItems:"stretch",borderRadius:RAD.xs,overflow:"hidden",marginBottom:SP.sm,height:24}}>
@@ -2190,11 +2212,13 @@ function Convocati2461({dati,onChiudi}){
             {chi?(S.flag+" "+S.nation+" · "+S.titoloGrande.toLowerCase()+" "+(S.al||("al "+S.torneo))+(S.host?" in "+S.host:"")+(S.gol>0?" · "+S.gol+" gol per "+S.eroe:"")):vig?(S.flag+" "+S.nation+" – "+S.opp+" "+S.oppFlag+" · "+(S.fase==="final"?"finale":"semifinale")+" "+(S.del||("del "+S.torneo))+" domani"+(S.host?" in "+S.host:"")+" · "+S.ct+" ha deciso la formazione"):<>{S.flag} {S.nation} · {S.ct} ha scelto i {S.n} per {S.torneo==="Europeo"?"l'":"il "}{S.torneo}{S.host?" in "+S.host:""} · c'è anche {S.eroe}</>}</span>
         </div>
       </div>}
-      {corpo}
+      {fermo(b)?<Leggi key={"l"+b}>{corpo}</Leggi>:corpo}
       <div style={{display:"flex",justifyContent:"center",gap:SP.xs,marginTop:SP.sm}}>
         {beats.map((x,i)=><span key={"p"+i} style={{width:i===b?22:8,height:6,borderRadius:RAD.pill,background:i<=b?_C2461.oro:"rgba(255,255,255,0.25)",transition:"width .25s"}}/>)}
       </div>
-      {ultimo&&<button data-cpm="vai2461" onClick={e=>{e.stopPropagation();chiudi();}} style={{marginTop:SP.md,minHeight:48,borderRadius:RAD.md,border:"none",
+      {fermo(b)&&!ultimo&&<button data-cpm="avanti-leggi" disabled={k==="lista"&&visti<righe.length} onClick={e=>{e.stopPropagation();if(armato())avanti();}} style={{marginTop:SP.md,minHeight:48,flexShrink:0,borderRadius:RAD.md,border:"none",visibility:k==="lista"&&visti<righe.length?"hidden":"visible",
+        background:_C2461.oro,color:_C2461.oroScuro,fontSize:FS.bodyLg,fontWeight:FW.black,cursor:"pointer",animation:"cpm2461In .4s ease-out"}}>Avanti</button>}
+      {ultimo&&<button data-cpm="vai2461" onClick={e=>{e.stopPropagation();if(!fermo(b)||armato())chiudi();}} style={{marginTop:SP.md,minHeight:48,borderRadius:RAD.md,border:"none",
         background:_C2461.oro,color:_C2461.oroScuro,fontSize:FS.bodyLg,fontWeight:FW.black,cursor:"pointer",animation:"cpm2461In .4s ease-out"}}>{chi?"Torna al club":bre&&S.fuori?"Avanti":vig?(S.notte2804?"In camera, è quasi mezzanotte":S.fase==="final"?"Verso la finale":"Verso la semifinale"):torneo?(S.idx>0?"Verso la partita":"Verso la prima partita"):"Verso la partita"}</button>}
     </div>);
 }
