@@ -1446,6 +1446,7 @@
     "luci-3112": "node luci-3112.mjs && CPM_ROSSO=1 node luci-3112.mjs",
     "corsa-una-3112": "node corsa-una-3112.mjs && CPM_ROSSO=1 node corsa-una-3112.mjs",
     "scena-sola-4032": "node scena-sola-4032.mjs && node scena-sola-4032.mjs --rosso",
+    "zeri-orfani-4068": "node zeri-orfani-4068.mjs && node zeri-orfani-4068.mjs --rosso",
     "nomi-testo-3012": "node nomi-testo-3012.mjs && CPM_ROSSO=1 node nomi-testo-3012.mjs",
     "retro-2260": "node retro-2260.mjs",
     "piazzale-2294": "node piazzale-2294.mjs",
