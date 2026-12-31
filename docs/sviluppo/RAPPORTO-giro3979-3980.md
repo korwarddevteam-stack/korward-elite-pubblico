@@ -26,3 +26,6 @@ Grafica persa in un momento: disegni con burattini o braccia a T 3 → 0.
 
 ## Non confermabile
 Se i bordi lisci fossero attivi sul telefono di Antonio prima della perdita. Il nero di maglie e arredi è del giro 3981.
+
+## 3980b · niente nero al rientro (collaudo sulla 829)
+Chiuso il processo grafico in un momento saliente, fra la perdita e il ritorno della grafica la scena era nera (~2 s) con le scelte attive e la pressione che correva: il velo del 3980 partiva solo al rimontaggio. Ora parte alla perdita (anche nell'ingresso, e al ritorno sulla pagina se l'evento tarda) e ferma i tempi. Prova `CPM_GPU=1 scoperta-3980`: controlli neri senza velo 0 (senza la correzione 8). Rosso `__CPM_NO_G3980B`. Verdi anche rete-3707, rete-velo-3726, ingresso-lento-3706.

@@ -5778,7 +5778,7 @@ function ThreeMatchView(props){
     try{const _gl535=renderer.domElement;
       if(typeof window!=='undefined'&&window.__CPM_NO535GL)throw new Error("rosso 7.535: nessun ascolto del contesto");/* prova del rosso: si torna al mondo pre-7.535 (perdita muta, nessun ripristino) */
       const _lost535=(ev)=>{try{ev.preventDefault();}catch(_e){}try{if(_aa3216&&!isDesktop){if(_no3979())localStorage.setItem('cpm-aa3216','no');else _persa3979();}}catch(_e){}/* [giro 3216] contesto perso con l'antialias del telefono: dalla prossima partita senza */
-        try{if(typeof window!=='undefined'){window.__CPM_GLLOST=(window.__CPM_GLLOST||0)+1;console.warn("[CPM-GL] contesto grafico perso: la scena verrà ricostruita al ripristino");}}catch(_e){}};
+        try{if(typeof window!=='undefined'){window.__CPM_GLLOST=(window.__CPM_GLLOST||0)+1;console.warn("[CPM-GL] contesto grafico perso: la scena verrà ricostruita al ripristino");window.dispatchEvent(new CustomEvent('cpm-gl-lost'));/* [giro 3980b] il velo parte subito */}}catch(_e){}};
       const _rest535=()=>{try{if(typeof window!=='undefined'){window.__CPM_GLRESTORED=(window.__CPM_GLRESTORED||0)+1;window.dispatchEvent(new CustomEvent('cpm-gl-restored'));}}catch(_e){}};
       _gl535.addEventListener('webglcontextlost',_lost535,false);_gl535.addEventListener('webglcontextrestored',_rest535,false);
       _off535=()=>{try{_gl535.removeEventListener('webglcontextlost',_lost535,false);_gl535.removeEventListener('webglcontextrestored',_rest535,false);}catch(_e){}};
