@@ -149,7 +149,39 @@ voce('parata-legibility-test.mjs', ["new Function('homeHex', 'awayHex', 'euroWin
 
 /* — testi presi dal sorgente del gioco e valutati in node — */
 /* [7.999.279] tolto il difetto noto «e» di catene-possesso.mjs: corretto dal giro 818 (PO-1062, d.daFuorigioco in registra). */
-voce('catene-possesso.mjs', ["new Function('window', '_CPM_TEST', 'al2797', SRC"], 'nodo', () => [['src/14-motore-possesso.jsx', avvolgi(['window', '_CPM_TEST', 'al2797'/* [giro 3059] */], SRC('14-motore-possesso.jsx') + '\n;return creaMotorePossesso;'), {}]]);
+voce('catene-possesso.mjs', ["new Function('window', '_CPM_TEST', 'al2797', SRC"], 'nodo', () => [['src/14-motore-possesso.jsx', avvolgi(['window', '_CPM_TEST', 'al2797'/* [giro 3059] */], SRC('14-motore-possesso.jsx') + '\n;return creaMotorePossesso;'), { extra: ['legaDopoTrasferimento212'] /* [giro rossi 30/12] chiamata solo dentro le funzioni del motore, non nel sandbox dei testi */ }]]);
+/* [giro rossi 30/12] sonde nate dopo l'ultimo censimento: ognuna dichiara il testo che valuta e l'ambiente in cui lo valuta */
+voce('possesso-inizio.mjs', ["new Function('window', '_CPM_TEST', 'al2797', SRC"], 'nodo', () => [['src/14-motore-possesso.jsx', avvolgi(['window', '_CPM_TEST', 'al2797'], SRC('14-motore-possesso.jsx') + '\n;return creaMotorePossesso;'), { extra: ['legaDopoTrasferimento212'] }]]);
+voce('porta-palla-3556.mjs', ["new Function(riga + ';return _tiene3556;')"], 'nodo', () => {
+  const m = SRC('05-cronaca-stadi-formazioni.jsx').match(/^function _tiene3556\(.*$/m); if (!m) throw new Error('_tiene3556 non trovata');
+  return [['_tiene3556 (src/05)', avvolgi([], m[0] + ';return _tiene3556;'), {}]];
+});
+voce('parete-3925.mjs', ["const SCENE = eval('(' +"], 'nodo', () => {
+  const s = SONDA('scene-sito-1202.mjs'), i = s.indexOf('const SCENE = {'); if (i < 0) throw new Error('SCENE non trovata');
+  return [['SCENE (scene-sito-1202)', '(' + s.slice(i + 14, s.indexOf('};', i) + 1) + ')', { extra: ['CLUB', 'OPP'] }]];
+});
+voce('asta-bandierina-3286.mjs', ['React.createElement(eval(c), p)'], 'pagina', () => [['componente della scena (nome)', 'Pullman1020', {}]]);
+voce('scena-campagna.mjs', ['const C = window[comp] || eval(comp)'], 'pagina', () => [['componente della scena (nome)', 'SalaStampa1187', {}]]);
+voce('stadio-3588.mjs', ['const imp = eval(IMP)'], 'pagina', () => {
+  const m = SONDA('lib/impronta-3588.mjs').match(/IMPRONTA_3588 = `([\s\S]*?)`;/); if (!m) throw new Error('IMPRONTA_3588 non trovata');
+  return [['IMPRONTA_3588', m[1], {}]];
+});
+voce('sonda-214.mjs', ["eval('(' + f + ')')"], 'pagina', () => {
+  const s = SONDA('sonda-214.mjs'), ast = B.parser.parse(s, { sourceType: 'module', allowAwaitOutsideFunction: true, plugins: [] }); let t = null;
+  const giro = (n) => { if (!n || t || typeof n.type !== 'string') return; if (n.type === 'VariableDeclarator' && n.id.name === 'leggiFn') { t = s.slice(n.init.start, n.init.end); return; }
+    for (const k of Object.keys(n)) { const v = n[k]; if (Array.isArray(v)) v.forEach(giro); else if (v && typeof v.type === 'string') giro(v); } };
+  giro(ast.program); if (!t) throw new Error('leggiFn non trovata in sonda-214');
+  return [['leggiFn', '(' + t + ')', {}]];
+});
+voce('gesture-window-test.mjs', ['const p = eval(src)'], 'pagina', () => {
+  /* i testi sono le frecce passate come primo argomento di attendi(...): si prendono dall'albero del file, non a occhio */
+  const s = SONDA('gesture-window-test.mjs'), ast = B.parser.parse(s, { sourceType: 'module', allowAwaitOutsideFunction: true, plugins: [] }), out = [];
+  const giro = (n) => { if (!n || typeof n.type !== 'string') return;
+    if (n.type === 'CallExpression' && n.callee.name === 'attendi' && n.arguments[0]) { const a = n.arguments[0]; for (const f of a.type === 'ConditionalExpression' ? [a.consequent, a.alternate] : [a]) if (/Function/.test(f.type)) out.push(['attendi#' + out.length, '(' + s.slice(f.start, f.end) + ')', {}]); }
+    for (const k of Object.keys(n)) { const v = n[k]; if (Array.isArray(v)) v.forEach(giro); else if (v && typeof v.type === 'string') giro(v); } };
+  giro(ast.program); if (!out.length) throw new Error('nessun attendi() trovato');
+  return out;
+});
 /* [giro 1375] i test di logica dei giri 381 e 392 valutano in node un tratto di src/09: liberi solo i nomi che passano come parametri */
 voce('test/logic/piano-mister-381.test.mjs', ["s.indexOf('const _noPiano381=')", "new Function('hashStr'"], 'nodo', () => {
   const s = SRC('09-audio-scout-anagrafiche.jsx'), i0 = s.indexOf('const _noPiano381='), i1 = s.indexOf('function testo381(');
@@ -169,8 +201,8 @@ voce('conferenza-192.mjs', ["const a = S7.indexOf('const INTERVIEW_QS=['", "cons
 });
 /* [giro 1133] passo-1071 valuta in node la sola espressione del ritardo della corsa, estratta da src/18 con la stessa regex della sonda */
 voce('passo-1071.mjs', ['return eval(m[1])'], 'nodo', () => {
-  const m = SRC('18-career-app.jsx').match(/setTimeout\(\(\)=>setSaltaTick163\(x=>x\+1\),(.+?)\);(?:\/\*|return)/); if (!m) throw new Error('ritardo della corsa non trovato');
-  return [['ritardo corsa (src/18)', avvolgi(['window', '_CPM_TEST'], 'return ' + m[1]), {}]];
+  const m = SRC('18-career-app.jsx').match(/let _ms=(\(typeof window!=="undefined"&&window\.__CPM_SALTA_MS\).+?);\n/); if (!m) throw new Error('ritardo della corsa non trovato');
+  return [['ritardo corsa (src/18)', avvolgi(['window', '_CPM_TEST', '_g3456'], 'return ' + m[1]), {}]];
 });
 voce('npd-756.mjs', ["new Function('return ' + m[0]"], 'nodo', () => {
   const m = SONDA('lib/partita-166.mjs').match(/export function seq166\(ev\) \{[^\n]*/); if (!m) throw new Error('seq166 non trovata');
@@ -253,7 +285,7 @@ voce('archivio/kit-diversity-test.mjs', ["const G=new Function(parts+"], 'nodo',
   const s = SONDA('archivio/kit-diversity-test.mjs'); const help = fetta(s, 'function extract(name)', null);
   const fine = help.indexOf(".join('\\n');") + ".join('\\n');".length;
   const parts = new Function('SRC', help.slice(0, fine) + '\nreturn parts;')(HTML);
-  return [['divise (clubKits/selectMatchKits...)', avvolgi([], parts + '\nreturn {clubKits,selectMatchKits,kitsClash,colorDist,resolveKitConflict,_hueOf,_satOf,KIT_PALETTE,kitPerceived,kitPatternFor};'), {}]]; });
+  return [['divise (clubKits/selectMatchKits...)', avvolgi([], parts + '\nreturn {clubKits,selectMatchKits,kitsClash,colorDist,resolveKitConflict,_hueOf,_satOf,KIT_PALETTE,kitPerceived,kitPatternFor};'), { extra: ['NAZ_DIVISE', '_naz3939'] }]]; });
 voce('test/logic/indice-primavera-163.test.mjs', ["const i0 = s.indexOf('const IP153_TACCHE=')", "const j0 = s9.indexOf('function _no259(')", "new Function('_g1913', '_mix32', 'CLUBS'", "'_ovrToWageWeekly133', 'hashStr', 'seededRng', 'artNaz1426'"], 'nodo', () => {
   const s = SRC('08-panchina-derby-meteo-cori.jsx'), s9 = SRC('09-audio-scout-anagrafiche.jsx');
   const i0 = s.indexOf('const IP153_TACCHE='), i1 = s.indexOf('function partitaChiave163('), i2 = s.indexOf('}catch(_e){return null;}}', i1) + '}catch(_e){return null;}}'.length;

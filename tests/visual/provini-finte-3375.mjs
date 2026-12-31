@@ -6,7 +6,7 @@ import fs from 'node:fs'; import path from 'node:path';
 import { conPrivacy542 } from './lib/privacy-542.mjs';
 const REPO = path.resolve(import.meta.dirname, '../..'), S = fs.readFileSync(path.join(REPO, 'src/12-three-match-view.jsx'), 'utf8');
 const tra = (a, b) => { const i = S.indexOf(a), j = S.indexOf(b); if (i < 0 || j < i) throw new Error('marcatore assente ' + a); return S.slice(i, j); };
-const FN = tra('/* STERZATA570-INIZIO */', '/* RIENTROFINTA575-FINE */') + tra('/* VELO578-INIZIO */', '/* VELO578-FINE */') + tra('/* DIFESA582-INIZIO */', '/* DIFESA582-FINE */') + '\nwindow._fin3375=(n,base,idle,root,l,v)=>v?({doppio:_doppio572,velo:_velo578,hocus:_hocus588,finta:_finta575})[n](base,root,l):_daFermo3375(n,idle,root,l);';
+const FN = "\nfunction _sterzata570(base,root,lato,nome,K){return _sterzata570v(base,root,lato,nome,K);}\n" + tra('/* STERZATA570-INIZIO */', '/* RIENTROFINTA575-FINE */') + tra('/* VELO578-INIZIO */', '/* VELO578-FINE */') + tra('/* DIFESA582-INIZIO */', '/* DIFESA582-FINE */') + '\nwindow._fin3375=(n,base,idle,root,l,v)=>v?({doppio:_doppio572,velo:_velo578,hocus:_hocus588,finta:_finta575})[n](base,root,l):_daFermo3375(n,idle,root,l);';
 const br = await chromium.launch(conPrivacy542({ executablePath: process.env.CPM_CHROME || undefined, args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] }));
 const page = await br.newPage(); page.on('pageerror', e => console.log('ERRORE', e.message));
 await page.route('http://cpm.local/**', r => { const p = decodeURIComponent(new URL(r.request().url()).pathname); return p === '/' ? r.fulfill({ contentType: 'text/html', body: '<!doctype html><body></body>' }) : r.fulfill({ body: fs.readFileSync(p.slice(3)), contentType: 'application/octet-stream' }); });

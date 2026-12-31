@@ -24,6 +24,20 @@
 /* CMAV-SRC-HEADER-END */
 const React=window.React;const ReactDOM=window.ReactDOM;const THREE=window.THREE;
 const{useState,useEffect,useRef,useCallback}=React;
+/* [giro 3981 · PO-4208, Antonio 31/12 00:15 «Errore caricamento scena 3d»] LE TRAME DIPINTE NON SI SVUOTANO PIU' CAMBIANDO APP. Quando Android butta la grafica del browser
+   (si passa a un'altra app) ogni <canvas> 2D perde cio' che c'era dipinto, anche con willReadFrequently: volti, maglie, divise dei bambini, arredi. Il gioco li tiene in memoria e li
+   ridava alla scena vuoti: spogliatoio nero, teste senza occhi ne' bocca. Riprodotto uguale uccidendo il processo grafico (sonda e guardiano trame-3981), 827 e 828.
+   La OffscreenCanvas dipinta in memoria resta intera: da qui ogni tela creata dal codice (sono tutte trame o tele d'appoggio) nasce cosi'. Il canvas che sta nella pagina
+   (campo 2D) si chiede con 'CANVAS'. Chi non ha OffscreenCanvas resta come prima. Rosso __CPM_NO_G3981. */
+const _CANVAS3981='CANVAS';
+(function(){try{if(typeof window==='undefined'||typeof document==='undefined'||typeof OffscreenCanvas==='undefined'||typeof HTMLCanvasElement==='undefined'||document.__g3981)return;
+  const O=OffscreenCanvas.prototype,H=HTMLCanvasElement.prototype;if(!O.getContext||!O.convertToBlob||!new OffscreenCanvas(1,1).getContext('2d'))return;document.__g3981=1;
+  const crea=document.createElement,ctx=O.getContext,html=()=>crea.call(document,'CANVAS');
+  O.getContext=function(t,o){return t==='2d'?ctx.call(this,t,Object.assign({willReadFrequently:true},o)):ctx.apply(this,arguments);};
+  O.toDataURL=function(t,q){const c=html();c.width=this.width;c.height=this.height;c.getContext('2d').drawImage(this,0,0);return c.toDataURL(t,q);};
+  O.toBlob=function(f,t,q){this.convertToBlob({type:t||'image/png',quality:q}).then(f,()=>f(null));};
+  Object.defineProperty(HTMLCanvasElement,Symbol.hasInstance,{configurable:true,value:v=>!!v&&(Object.prototype.isPrototypeOf.call(H,v)||Object.prototype.isPrototypeOf.call(O,v))});
+  document.createElement=function(n){return n==='canvas'&&!window.__CPM_NO_G3981?new OffscreenCanvas(300,150):crea.apply(document,arguments);};}catch(_e){}})();
 const _SIT_TEST=(typeof window!=='undefined')&&!window.__CPM_STORE_BUILD&&/[?&]sit=\d/.test((window.location&&window.location.search)||"");// [5.85.0 ARC-5] test-mode SPENTO nella build store// 5.43.1 Situation Test Mode: blocca la fine-partita così il match resta vivo nell'highlight forzato (mai attivo in gioco normale)
 const _CPM_TEST=(typeof window!=='undefined')&&!window.__CPM_STORE_BUILD&&/[?&]cpmtest=1\b/.test((window.location&&window.location.search)||"");// [5.85.0 ARC-5]// gate visivo (?cpmtest=1): il gate forza le situation e valida l'AI off-ball → il read-freeze d'avvio highlight (presentazione) è disattivato qui per non mascherare la liveness; in gioco normale è attivo.
 /* [giro 155 · bassi del collaudo 177 verificati nel giro 140] UN interruttore rosso per tutte le correzioni del giro:

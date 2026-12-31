@@ -1923,3 +1923,28 @@ Restano aperti: conduzione-1498 (piccolo), padrone-visibile-3487 (braccio rosso 
 Non girati: gate completo, partita-vera, telefono.
 
 **Aggiunta, deviazione-628.** A passo fisso di 1/60 il controllo ha mostrato un caso vero: 0,26 s di volo, difensore a 4,3 u, al tocco piede a 0,73 u dal punto e pallone a 0,61 u (limite 0,60). Il piede ammesso scende da 1,2 a 0,9 u più la corsa: 7 tocchi su 7 fra 0,05 e 0,23 u. I bracci verde e rosso girano ora a passo fisso su tre scene; il rosso spegne anche i giri 2313 e 2318 (dal 2318 chi non devia allunga la gamba in piedi) e misura 1,88-7,96 u. Prima della correzione, a passo variabile, il rosso del banco era 0,83 u.
+
+## Giro 3944 (PO-4171): gli ultimi tre controlli rossi della partita
+
+- **spalle-146, alzata della coppa** (gioco, src/12 `_tiene1711`, rosso `__CPM_NO_G3944`). Misurato: in circa metà delle partenze il trapezio stava 0,046-0,047 della statura sopra il mento (tetto 0,045). La clavicola di chi regge la coppa in alto sale meno (0,38 → 0,12), le mani restano sui manici. Dopo: 0,040 e 0,043 nelle due posizioni in cui l'alzata si ferma, spalle/anche 2,41-2,42. Quattro prove verdi su quattro, poi il guardiano intero coi rossi. Nessuna soglia toccata.
+- **conduzione-1498** (solo controllo). A passo fisso su gi130: l'eroe si ferma a 4,9 u dal battuto, poi il battuto si rialza e torna a pressarlo fino a 2,8 u. La distanza si leggeva solo alla fine. Ora: massima dopo l'arresto ≥ 3 u (limite di prima) e alla fine ≥ 2,5 u. Verde con tre partenze.
+- **padrone-visibile-3487** (solo controllo). Verde sempre al 100%. Il rosso era coperto dalla regola 3735 (camera più larga sul pallone vinto): spenta solo nel rosso, e il rosso si ripete fino a 5 volte perché il difetto dipende da quanto la camera passa vicino (0% o 100%). Con 3765 e 3735 spenti ma 3487 acceso resta al 100%, quindi conta lei.
+- Resta: in spalle-146 un campione del gesto negli highlight a 2,256 e uno a 2,296 (minimo 2,30), visti in alcune corse e non nelle ultime cinque; non corretto.
+- Non girati: gate completo, partita-vera, telefono.
+- **premiazione-132** (solo controllo). Rosso a tratti a computer carico, coi due corpi: il tempo della cerimonia si scriveva una volta e poi correva, e le mani si leggevano mentre la clip saliva ancora (seguito: -0,08, 0,22, 0,37 u sopra la testa mentre la clip va da 0,08 a 0,45). Ora il tempo si tiene fermo e si legge a clip arrivata. Soglie invariate, stampata la fase della clip.
+
+## Giro 3945 · PO-4172 (31/12): braccia-1580 e braccia-sempre-3199 rossi sulla 829
+Tutti e due avevano ragione: sbagliava il gioco. Soglie non toccate, muscoli del giro 3960 non toccati. Rosso `__CPM_NO_G3945`.
+- **Investimento riuscito** (src/16, `K3927.pugno`; xinv1-3): i pugni erano dritti in alto mentre l'avambraccio andava in avanti. Polso di lato 53 gradi a sinistra e 48 a destra (limite 32). Ora la mano segue l'avambraccio in alto e in basso, e il pugno e' quello chiuso dell'esultanza (2021/2981): quello della clip lasciava fuori pollice e indice. Nessuna causa oltre soglia nelle due varianti del guadagno e nelle due della perdita (resta +1 grado a mani giunte, gia' prima).
+- **Scambio di maglia, primo fotogramma** (src/12, `_braccio3940`): la chiamata a `_ik1025` che prepara i vettori muoveva anche il braccio, e il gomito destro dell'eroe piegava di lato di 61 gradi. Succedeva una volta sola, nel primo fotogramma della scena. Ora il braccio torna dov'era.
+- Verdi coi rossi: braccia-1580, braccia-sempre-3199, scambio-3940, scambio-1025, abbraccio-3323. Verdi save-compat, tema-unico, mappa-unica, una-traduzione, test:logic 81/0.
+- Non girati: gate completo, partita-vera, telefono.
+- **Unito alla 830**: braccia-sempre-3199 ha segnalato anche «festa: l'eroe si avvita di 49 gradi», una volta su cinque. Falso: l'eroe passa da una posa all'altra (torsione da -36 a +13, tutta naturale) e il controllo confrontava inizio e fine anche a braccio in movimento. Ora la deriva conta solo se la torsione cambia a braccio fermo, come dice la sua regola; limite di 25 gradi invariato, il rosso cade ancora (fino a 108 gradi). Parte delle scene verde due volte di fila; braccia-1580, scambio-3940, abbraccio-3323, dettagli-3927 e save-compat rifatti verdi sulla 830.
+
+## Giro 4003 · PO-4230 — l'autista della parata alto come gli altri
+
+- Difetto (gigante-212, parte cerimonie-tel, rosso sulla 831): l'autista del pullman della parata era alto 2,42 m, i compagni 1,68-1,81. Era montato a scala 1,35.
+- Correzione (src/16, solo la riga che lo monta): scala 1. Corpo, sedile e volante sono un gruppo solo, quindi la presa non cambia. Il gruppo sale di 0,29 e avanza di 0,17: il volante resta dove stava. Cabina, cruscotto e pullman dell'arrivo non toccati.
+- Misure: gigante-212 cerimonie-tel verde, parata 1,68-1,88 m; mani a 0,8 e 0,5 cm dal centro del volante (max 3), polsi 26,6 e 25,2 gradi (max 35).
+- Guardiano: autista-2450, voce G (scala fra 0,95 e 1,05). Rosso `__CPM_NO_G4003` (1,35).
+- Non girati: gate completo, partita-vera, telefono.

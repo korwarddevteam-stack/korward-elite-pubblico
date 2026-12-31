@@ -199,3 +199,102 @@ Prove senza difetti di gioco:
 
 Catena grafica sul ramo: `test:logic`, `save-compat` 15/15, `design-system`, `griglia-mobile` 14×5 verdi; i quattro
 guardiani nuovi verdi e rossi.
+
+## Settimo giro (31/12, base 7.999.829)
+
+### Conferma prima di «Simula» (richiesta di Antonio 31/12 00:12)
+«Il simula questa partita deve avere un messaggio di conferma, perché un giocatore per sbaglio può premerlo.»
+
+- Finestra unica `ConfermaSimula` / `useConfermaSimula` (src/11): titolo «Simulare questa partita?», avversario, competizione
+  (campionato con la giornata, Coppa Nazionale col turno, Nazionale, Coppa delle Nazioni, Europeo/Mondiale), «Il risultato lo
+  decide la simulazione. Non potrai tornare indietro a giocarla.»; tasti «Annulla» a sinistra e «Simula» a destra, 44 px di
+  distanza a 360 px, alti 54 px. Testi in inglese con cpm-lang EN.
+- Punti coperti: Simula della Home (club e Nazionale), convocazione in Nazionale, Coppa delle Nazioni, Europeo/Mondiale
+  (src/18), Simula del prepartita (src/13), Simula dell'avviso «la partita in 3D non si carica» (src/15).
+- Annulla e Indietro del telefono lasciano tutto com'era (Indietro preme Annulla, con e senza il filo: src/19). Un tocco su
+  Simula nei primi 450 ms dal disegno della finestra non conferma (doppio tocco); i 450 ms contano dal disegno, perché su un
+  telefono lento i tocchi arrivati durante il calcolo vengono consegnati dopo.
+- Rosso `__CPM_NO_GSIMCONF = 1`: Simula parte al primo tocco come prima.
+- Sul banco (`?cpmtest=1` col banco dei controlli) la conferma è saltata (`__CPM_SIMCONF_SALTA = 1` in lib/harness.mjs), così le 36
+  prove che premono Simula una volta restano come sono: simula-v2, simula-home-940, partita-1006 verdi.
+- Guardiano `npm run conferma-simula`: statico sui sette punti + Home vera a 360/384/412, italiano e inglese (finestra nello schermo,
+  tasti lontani e non coperti, doppio tocco, Annulla, Indietro, Simula che simula davvero) + rosso bocciato.
+  Il prepartita e la Nazionale sono controllati solo nel codice (sul banco la strada fino al prepartita passa da conferenza e
+  finestre che il guardiano non attraversa in tempo).
+- Foto: giri/bug-carriera-3012/conferma-simula-360-384-412.png.
+
+### avviso3d-209
+Verde sulla base 829 (36/36, rosso bocciato): sul banco l'avviso dopo «Simula» c'è. Il rosso del treno non si riproduce qui.
+
+Catena grafica sul ramo: test:logic, save-compat 15/15, design-system, griglia-mobile 14×5 verdi.
+
+### avvio-233 (rosso sulla 828 senza padrone)
+- Parte (2), DIFETTO DEL GIOCO: con la rete lenta l'intro restava senza corpi e senza copertura per ~9 s (copertura tolta a 15,8 s
+  dal tocco su «Inizia i provini», corpi a 24,7 s). Causa: la copertura dell'intro nasce già sulla schermata di creazione (scena
+  preparata in anticipo) e il tetto di 20 s del giro 1202 partiva da lì. Ora il tetto conta da quando la copertura è davvero a
+  video (tetto di sicurezza 60 s dalla nascita). Rosso `__CPM_NO_GTETTO` (tetto dalla nascita): 18 campioni scoperti; verde 0.
+  Guardiano: avvio-233 parte 2. scene-sito-1202 verde nel braccio verde; il suo braccio rosso «non separa» come già nel
+  BLOCCO-RILASCI (non toccato qui).
+- Parte (1), peso: 3,80 MB sul filo prima del menu contro la soglia 3,50 (app1 3,04/0,95 · app2 7,98/2,42). Non è un errore della
+  prova: il codice è cresciuto. Passato a «Velocizzare avvio, schermate e partite lunghe».
+
+### Partita 2D a 360 e 384 (robot giocatore, due partite intere con prepartita, discorso del mister, sostituzione, fischio finale)
+Nessun testo tagliato, nessuno scorrimento orizzontale, nessuna sovrapposizione di testi rilevata dalla sonda. Visti e NON corretti:
+- «Salienti» salta di ~98 px dalla barra in basso sul campo quando, dopo la sostituzione, compare «Salta al fischio finale»
+  (e spariscono 1x/1,5x/2x). Zona di «Correggere gli ultimi difetti del backlog» (passo di Salta al fischio finale): passato a loro.
+- Tiri del riquadro un minuto indietro alla telecronaca: al 5' «Tiro centrale — parata facile» con tiri 0-0, al 6' 0-1. Effetto del
+  tick del tabellino; non toccato (motore: catena completa).
+- «Continua» in hl_result scende di 14 px una volta all'apertura del risultato (minore).
+- Possesso 80-20 al 6' sopra le 40 passate: è il conto dei passaggi, non il difetto corretto il 30/12.
+412 px non girato in questo giro. Foto: giri/bug-carriera-3012/partita2d-384-finale.png, partita2d-360-inizio.png.
+
+### Seguito (coordinatore 01:18): riquadro dei tiri e «Continua»
+- Tiri «un minuto dopo la telecronaca», MISURATO su una partita vera (registro a 50 ms): il motore conta il tiro 1-4 s PRIMA della
+  riga di telecronaca. Il difetto era il riquadro (striscia di PannelloLive2D): a ogni ritorno al campo 2D dopo un highlight rinasceva
+  e per 20-150 ms scriveva tiri 0-0, in porta 0-0 (9 ritorni su 9). Ora il primo disegno legge subito il tabellino. Rosso
+  `__CPM_NO_GZERI`. Guardiano `npm run riquadro-zeri` (partita vera dal salvataggio Salerno, verde 0 ritorni a zero su 3, rosso 1 su 1).
+- «Continua» dell'esito scendeva di 14 px: era l'entrata del riquadro (translateY 14 px). Ora compare sul posto, solo dissolvenza.
+  Rosso `__CPM_NO_GFERMO14`. Lo stesso guardiano pretende 0 spostamenti nel verde (prima 1 per partita, 2 su 2); il braccio rosso non
+  lo pretende perché il campionamento a 700 ms lo prende solo a volte (dichiarato).
+- «Salienti» che saltava dopo la sostituzione: corretto da «Correggere gli ultimi difetti del backlog» (3c2d7d93).
+- Catena grafica verde (test:logic, save-compat, design-system, griglia-mobile). La catena completa non è girata in sessione: è UI della
+  partita, il motore non è toccato.
+- 412 px: partita intera senza testi tagliati o sovrapposti; «Continua» fermo anche qui; resta solo «Salienti» (già corretto altrove).
+- Infortunio, espulsione, rigori controllati coi loro guardiani sul ramo: infortunio-263 verde, espulso-3012 verde (rosso bocciato),
+  rigori-296 parti A e C verdi (la B supera da sola i 10 minuti della chiamata; le sue prime tre corse erano verdi). Nessuna foto di
+  queste schermate: il banco non sa provocarle in una partita vera.
+- Partita della Nazionale non giocata: il salvataggio di prova (save-2729) ha la settimana già vissuta e il robot torna alla Home.
+
+## Collaudo finale, primo giro (31/12 notte, base 7.999.830)
+Provato, tutto in sessione (le corse sugli handler sono veloci, GitHub Actions lasciato al treno):
+- carriere-intere-1245, Primavera da centrocampista (seme 41) e grande club da difensore (seme 43), 6 stagioni e 3 partite vere ciascuna: 0 difetti.
+- giocatore-casuale-3012, salvataggio vecchio del 25/12 (r706, versione 706) portato avanti di 2 stagioni (70 settimane): 0 violazioni, 0 errori di pagina.
+- giocatore-casuale-3012, due carriere nuove a caso (difensore 31 anni in Championship, ala 23 anni in Liga Lusitana) per 4 stagioni,
+  312 settimane, 60 scelte, 8 offerte, 3 cambi di club: 0 violazioni, 0 errori. I due salti di saldo segnalati (-140 mila, -240 mila) sono
+  l'acquisto di auto e casa (beni24), non difetti.
+- Nazionale: nazionale-giocata-768 verde (qualificazione giocata nella sosta W.9 e gara del girone in estate W.39, tabellone = registro,
+  ritorno alla Home, 0 errori). La Nazionale simulata la fanno i due robot a ogni sosta (__CPM_SIM_NAT=1), senza difetti.
+Non provato: partite 3D (i robot girano col 3D spento), la conferma di «Simula» sulla Nazionale dal tasto (è nella 831), le schermate a misura di telefono durante le carriere.
+
+## Collaudo finale, secondo giro (31/12 notte, base 7.999.831)
+Provato:
+- carriere-intere-1245 sulla 831: Primavera da centrocampista (seme 51) e grande club da difensore (seme 53), 6 stagioni e 3 partite vere: 0 difetti.
+- giocatore-casuale-3012: salvataggio vecchio r706 portato avanti di 2 stagioni (70 settimane): 0 violazioni, 0 errori.
+- Corpi 3D accesi (CPM_3D=1) a 384 px con foto ogni 25 passi (CPM_FOTO): attaccante in un club piccolo (seme 62, 2 stagioni, partite vere giocate) e
+  veterano centrocampista IN INGLESE (CPM_LINGUA=en, seme 64, 8 stagioni, partite vere giocate): 0 errori di pagina, foglio in
+  giri/bug-carriera-3012/carriere-3d-384-foglio.png. Opzioni nuove della sonda: CPM_VP, CPM_3D, CPM_LINGUA, CPM_FOTO; «CONTINUE» in inglese.
+- Nazionale simulata dal tasto: conferma-simula-naz (nuovo).
+Difetti trovati e corretti (462f43c2, voce nuova da numerare):
+- La conferma di «Simula» sulla Nazionale (Home e scheda Europeo/Mondiale) non diceva l'avversario né la fase; con la lingua inglese del gioco
+  (cpm-lingua, giro 3410) la finestra restava in italiano, perché leggeva la vecchia cpm-lang e i testi non erano nel dizionario.
+  Ora «contro Francia · Mondiale · qualificazione» / «against France · World Cup · qualifier» (tools/lingua/diz/zz-simconf.json).
+  Rosso __CPM_NO_GSIMCONF2; guardiano conferma-simula-naz (verde + rosso, 384 px IT ed EN), nella riga src/12|src/13.
+Prova riparata (28526df6): conferma-simula era rossa sulla 831 e anche sul commit a5e67ad5 che l'ha introdotta: dopo Annulla ritoccava
+  Simula dentro il freno di 1,2 s della Home (giro 23 POC, voluto). Ora ritocca finché la finestra non si apre.
+Visti e non corretti:
+- Una volta (veterano col 3D, S7W1) un rinnovo di 3 anni a 35 anni, contro PO-438. Rifatta la stessa carriera 4 volte (con e senza partite,
+  in italiano e in inglese): non si ripresenta. Non riprodotto, quindi non toccato; la sonda ora stampa RINNOVO-DETT se ricapita.
+- Il veterano resta svincolato dai 34 anni: è il robot, che lascia aperte le feste («Coppa vinta», «Coppa Nazioni») e non arriva a firmare.
+- Una partita 3D in inglese non finita in 5 minuti (fase hl_move): sul banco una partita 3D col GL software dura fino a 8 minuti, non giudicato.
+Catena grafica verde: test:logic, save-compat, design-system, griglia-mobile 14x5, career-critical; dizionario aggiornato (lingua-3410 verde).
+Non provato: la conferma sulla Coppa delle Nazioni e sul prepartita in inglese; le schermate a 384 px le ho viste a campione dal foglio.

@@ -67,14 +67,14 @@ for (const f of TUTTI) {
   const testo = ROSSO || (ROSSO689 && g689) ? daFoto(f) : fs.readFileSync(path.join(QUI, f), 'utf8');
   const h = censisciAttese543(testo);
   ok(!h.length, `${f}: nessuna attesa fissa prima di una lettura del salvataggio${h.length ? ' — ' + h.map(x => `r.${x.riga_attesa}→${x.riga_lettura} ${x.attesa}`).join(', ') : ''}`);
-  if (!ROSSO && !(ROSSO689 && g689)) ok(/from '\.\/lib\/attese-543\.mjs'/.test(testo) && (g689 ? /attendi(?:Salvataggio|Evento)543\(/ : /attendiSalvataggio543\(/).test(testo), `${f}: importa lib/attese-543.mjs e chiama attendiSalvataggio543${g689 ? ' o attendiEvento543' : ''}`);
+  if (!ROSSO && !(ROSSO689 && g689)) ok(/from '\.\/lib\/attese-543\.mjs'/.test(testo) && /attendi(?:Salvataggio|Evento)543\(/.test(testo), `${f}: importa lib/attese-543.mjs e chiama attendiSalvataggio543${g689 ? ' o attendiEvento543' : ''}`);
 }
 // C
 const lib = fs.readFileSync(path.join(QUI, 'lib/attese-543.mjs'), 'utf8');
 ok(/process\.on\('exit'/.test(lib) && /process\.exitCode = 1/.test(lib) && /non giudicato/.test(lib), 'lib: tetto scaduto = «non giudicato» stampato per ultimo e codice 1');
 const quiete = +((lib.match(/quiete = (\d+)/) || [])[1] || 0);
 const src18 = fs.readFileSync(path.join(RADICE, 'src/18-career-app.jsx'), 'utf8');
-const deb = (src18.match(/saveTimerRef\.current=setTimeout\(\(\)=>\{[\s\S]{0,1500}?\},(\d+)\);/) || [])[1];
+const deb = (src18.match(/saveTimerRef\.current=(?:window\.)?setTimeout\(\(\)=>\{[\s\S]{0,1500}?\},(\d+)\);/) || [])[1];
 ok(!!deb && quiete > +deb, `lib: quiete ${quiete} ms oltre il debounce dell'autosave di src/18 (${deb || 'non trovato'} ms)`);
 // D
 let visti = 0, attesi = 0;

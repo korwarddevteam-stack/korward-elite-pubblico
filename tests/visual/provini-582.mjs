@@ -19,7 +19,7 @@ const OUT = path.resolve(process.argv[2] || path.join(QUI, 'out', 'provini-582')
 const SRC = fs.readFileSync(path.join(REPO, 'src/12-three-match-view.jsx'), 'utf8');
 const i0 = SRC.indexOf('/* STERZATA570-INIZIO */'), i1 = SRC.indexOf('/* STERZATA570-FINE */'), j0 = SRC.indexOf('/* DIFESA582-INIZIO */'), j1 = SRC.indexOf('/* DIFESA582-FINE */');
 if (i0 < 0 || i1 < 0 || j0 < 0 || j1 < 0) { console.log('marcatori STERZATA570/DIFESA582 assenti in src/12'); process.exit(2); }
-const FN = SRC.slice(i0, i1) + '\n' + SRC.slice(j0, j1) + '\nwindow._difesa582=_difesa582;';
+const FN = "\nfunction _sterzata570(base,root,lato,nome,K){return _sterzata570v(base,root,lato,nome,K);}\n" + SRC.slice(i0, i1) + '\n' + SRC.slice(j0, j1) + '\nwindow._difesa582=_difesa582;';
 const CORPO = path.join(REPO, 'assets/cgtrader-review-lod1-kit-adapter.glb');
 export async function provini(out = OUT, { foto = true } = {}) {
   fs.mkdirSync(out, { recursive: true });

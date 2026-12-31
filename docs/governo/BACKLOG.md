@@ -1481,6 +1481,7 @@ Versioni 7.999.644-657 su main, 658 in gate. Blocchi assegnati e in corso (righe
 | PO-3933, PO-3968, PO-3900-3901, PO-3948, PO-3958-3960, PO-3924-3925 | 29/12 | giri 3706, 3741, 3673-3674, 3721, 3731-3733, 3697-3698 | giro (treno 29/12) | FATTO — sulla 7.999.811 (29/12) | — |
 | PO-3938-3982, PO-3984-4002, PO-4009, PO-3224, PO-3812 | 29/12 | giri 3711-3717, 3722-3724, 3734-3737, 3742-3745, 3751-3757, 3758, 3771-3772, 3775, 3781-3782, 2997, 3585 | giro (treno 29/12) | FATTO — sulla 7.999.812 (29/12) | — |
 | PO-4200 | 30/12 | giro 3973: auto aziendale prestata dal club secondo la sua importanza (utilitaria con lo stemma nei club piccoli, berlina nei medi, SUV elegante nei grandi; consegnata all'arrivo, restituita se cambi squadra, lasciata quando ne compri una tua) e auto sportiva a 250.000 € (oggi 150.000 €) acquistabile solo dopo la prima stagione da professionista; la supercar resta a 500.000 €. Antonio 30/12 19:05-19:06: «Sì, va bene.» | giro (treno 30/12) | IN CODA · dopo la produzione (3/1) | — | — |
+| PO-4148-4149, 4171, 4205-4210, 4208-4209 | 31/12 | giri 3921-3922, 3944, 3978-3983 | giro (treno 31/12) | FATTO — su main con la 7.999.830 (31/12) | — | — |
 | PO-4196-4199, 4132 | 30/12 | giri 3969-3972, 3905 | giro (treno 30/12) | FATTO — su main con la 7.999.829 (31/12) | — | — |
 | PO-4200-4204, 4201-4203, 4186-4187, 4170, 4162-4165 | 30/12 | giri 3973-3977, 3959-3960, 3943, 3935-3938 | giro (treno 30/12) | FATTO — su main con la 7.999.828 (30/12) | — | — |
 | PO-4158-4165 (parte), 4168-4169, 4185, 4188-4195, 4091, 4146-4147 | 30/12 | giri 3931-3934, 3961-3968, 3958, 3942, 3864, 3919-3920 | giro (treno 30/12) | FATTO — su main con la 7.999.827 (30/12) | — | — |
@@ -3138,3 +3139,7 @@ Orari in UTC, presi dal transcript della sessione.
 
 ## Idee parcheggiate, scelte del 21/12
 Si fanno: PO-386, 424, 387, 415, 416, 381, 389, 390, 392, 394, 395, 436, 382, 383, 425, 447, 434, 435, 437, 438, 439, 440, 441. Ridotte: PO-422 (solo testo e foto), PO-388 (solo premi speciali). Scartate: PO-413, PO-426. Piu' avanti: PO-429. Dettagli in DECISIONI.md.
+
+| PO-4211-4227 | 31/12 | giri 3984, 3987, 3991-4000 | giro (treno 31/12) | FATTO — su main con la 7.999.831 (31/12) |
+| PO-4150, 4171-4172, 4223-4224, 4230, 4237, 4240 | 31/12 | giri 3923, 3945, 3996-3997, 4003, 4010, 4013 | giro (treno 31/12) | FATTO — su main con la 7.999.832 (31/12) |
+| PO-4207, 4241 | 31/12 | giri 3980d, 4014 | giro (treno 31/12) | FATTO — su main con la 7.999.833 (31/12) |
