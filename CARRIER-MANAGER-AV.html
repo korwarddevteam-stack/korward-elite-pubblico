@@ -83621,6 +83621,9 @@ function _figCruda2450(av,chi,scena){try{av.userData.chi240={nome:chi,ruolo:'aut
   let re=resa240(scena,null,'autista');if(Array.isArray(re)){re=re.slice();re.corpo=re.map((v,i)=>v*[0.84,1.02,1.12][i]);}/* le mani, in questa scena senza correzione d'uscita, viravano all'arancio */if(fg.p)_pelle225(av,fg.p,false,re,false,null,fg.k);if(_g470())testa470(av,fg);return fg;}catch(_e){return null;}}
 function chiAutista2450(club){return 'autista-'+[6,12,13,17,18,26,23,24][Math.abs(hashStr(String((club&&club.id)||'x')+'|autista'))%8];}
 function _autista2450(o){return _drena720(_autista2450g(o));}
+/* [giro 4003 · PO-4230 — rosso __CPM_NO_G4003] L'AUTISTA DELLA PARATA HA LA STATURA DEGLI ALTRI. Era montato a scala 1,35: 2,42 m contro 1,68-1,81 dei compagni sul tetto. Ora scala 1: corpo,
+   sedile e volante sono un gruppo solo, quindi la presa non cambia; il gruppo sale di 29 cm e avanza di 17 cosi' il volante resta dov'era (3,36 da terra, dietro il cruscotto). */
+function _g4003(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G4003);}catch(_e){return true;}}
 /* [giro 3317 · PO-3544 — rosso __CPM_NO_G3317] L'AUTISTA DEL PULLMAN ARRIVA A PEZZI. Misurato (percorso vero, sito, CPU x2): nel pullman la scena si apre
    prima dell'autista (noVelo1029: il suo volto puo' arrivare a scena aperta) e il corpo si vestiva tutto in un compito solo (_drena720): 1,9 s di pagina
    ferma con la scena gia' a schermo (2,3-2,4 s il buco piu' lungo fra due fotogrammi). Qui lo stesso generatore va avanti a fette di 40 ms fra un
@@ -84253,7 +84256,7 @@ function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false,coachN
           _schiera3918();for(const m of men){try{if(m._cg23&&m._cg23.mx)m._cg23.mx.update(0);_suola1163(m,bus);}catch(_e){}}
           try{if(window.__CPM_PARATA)window.__CPM_PARATA.g1163={rosa:men.filter(m=>!m.userData.mister1163).length,mister:men.some(m=>m.userData.mister1163),suole:men.map(m=>m._s1163?+(m._s1163.suola0).toFixed(3):null)};}catch(_e){}}
         _schiera3918();/* senza la rosa del 1163 */
-        const autista3017=function*(){if(_g2450()&&_g705&&alive&&!autista2450)autista2450=yield* _autista2450g({T:THREE,parent:bus,pos:[1.35,2.24,6.45],k:1.35,pkg,club,scena:'parata',sole:9,ruolo:'tetto-sx',lontano:poi3017});},poi3017=_g3017()&&_g1521()&&_g705&&!!rohr705&&typeof urlLod233==='function';if(!poi3017)_drena720(autista3017());/* [giro 3017] l'autista, dietro al vetro, si veste dopo la squadra e prima della folla: la sua giacca costava quattro secondi prima dei volti della squadra (processore x4) */
+        const autista3017=function*(){if(_g2450()&&_g705&&alive&&!autista2450)autista2450=yield* _autista2450g({T:THREE,parent:bus,...(_g4003()?{pos:[1.35,2.53,6.62],k:1}:{pos:[1.35,2.24,6.45],k:1.35}),pkg,club,scena:'parata',sole:9,ruolo:'tetto-sx',lontano:poi3017});},poi3017=_g3017()&&_g1521()&&_g705&&!!rohr705&&typeof urlLod233==='function';if(!poi3017)_drena720(autista3017());/* [giro 3017] l'autista, dietro al vetro, si veste dopo la squadra e prima della folla: la sua giacca costava quattro secondi prima dei volti della squadra (processore x4) */
         men.forEach(m=>{if(m._cg23)m._cg23.apice=(m._cg23.vit192!=null)?m._cg23.vit192:apice;});
         if(eroe23){try{const hs=[];eroe23.traverse(o=>{if(o.isBone&&/^hand_[lr]$/.test(o.name))hs.push(o);});eroe23._mani23=hs;}catch(_e){}
           cped.visible=false;}
