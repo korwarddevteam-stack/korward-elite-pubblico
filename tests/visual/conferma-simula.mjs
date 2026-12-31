@@ -37,7 +37,11 @@ async function giro(rosso, W, H, lang) {
     const tocca = async sel => { const e = await page.$(sel); await e.scrollIntoViewIfNeeded(); const r = await e.boundingBox(); await page.mouse.click(r.x + r.width / 2, r.y + r.height / 2); };
     /* la Home finisce di disporsi qualche secondo dopo l'apertura: aspetto che il tasto stia fermo e non coperto, poi tocco */
     const fermo = async () => { let p = null; for (let i = 0; i < 40; i++) { const q = await page.evaluate(() => { const e = document.querySelector('[data-cpm="simula-v2"]'); if (!e) return null; const r = e.getBoundingClientRect(); const t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return { y: Math.round(r.top), x: Math.round(r.left), su: !!(t && t.closest('[data-cpm="simula-v2"]')) }; }); if (q && q.su && p && q.x === p.x && q.y === p.y) return; p = q; await sleep(400); } };
-    const home = () => page.evaluate(() => document.querySelector('[data-cpm="simula-v2"]').click());/* il tasto della Home lo premo dal documento: sotto la barra in basso la posizione dipende dallo scorrimento, e qui si prova la finestra */
+    /* [collaudo finale 31/12] dopo ogni tocco «Avanza/Simula» la Home tiene il tasto fermo 1,2 s (freno ai tocchi ripetuti, giro 23 POC): riaprire la finestra prima
+       non fa nulla per scelta. La prova aspettava un tempo che dipendeva dalla velocita' della pagina: ora aspetta che il freno sia passato. */
+    const FRENO = 1300; let tHome = 0;
+    /* si tocca di nuovo finche' la finestra non si apre (un tocco dentro il freno non fa nulla): si aspetta l'evento, non un tempo */
+    const home = async () => { const d = FRENO - (Date.now() - tHome); if (d > 0) await sleep(d); tHome = Date.now(); return page.evaluate(async (n) => { for (let i = 0; i < n; i++) { document.querySelector('[data-cpm="simula-v2"]').click(); const t = performance.now(); while (performance.now() - t < 700) { if (document.querySelector('[data-cpm="simconf"]')) return i; await new Promise(r => setTimeout(r, 20)); } } return -1; }, rosso ? 1 : 20); };/* col rosso un tocco solo: simula subito *//* il tasto della Home lo premo dal documento: sotto la barra in basso la posizione dipende dallo scorrimento, e qui si prova la finestra */
     await home();
     await sleep(300); if (!rosso && !(await aperta())) await page.screenshot({ path: `out/conferma-simula-NONAPERTA-${W}.png` });
     if (rosso) { let s1 = s0; for (let i = 0; i < 40 && JSON.stringify(s1) === JSON.stringify(s0) && !(await aperta()); i++) { await sleep(500); s1 = await stato(); } res.aperta = await aperta(); res.simulata = JSON.stringify(s1) !== JSON.stringify(s0); return res; }
@@ -58,8 +62,9 @@ async function giro(rosso, W, H, lang) {
     /* doppio tocco: il dito che preme due volte Simula non conferma */
     /* chiudo e riapro con un doppio tocco vero: Simula della Home e subito Simula della finestra, nello stesso giro della pagina */
     await tocca('[data-cpm="simconf-no"]'); await page.waitForFunction(() => !document.querySelector('[data-cpm="simconf"]'), null, { timeout: 20000 });
-    await page.evaluate(async () => { window.__CPM_SIMCONF_VUOTO = 0; document.querySelector('[data-cpm="simula-v2"]').click(); const t = performance.now();
-      while (!document.querySelector('[data-cpm="simconf-si"]') && performance.now() - t < 15000) await new Promise(r => setTimeout(r, 5));
+    { const d = FRENO - (Date.now() - tHome); if (d > 0) await sleep(d); tHome = Date.now(); }
+    await page.evaluate(async () => { window.__CPM_SIMCONF_VUOTO = 0; let t = performance.now();
+      for (let i = 0; i < 20 && !document.querySelector('[data-cpm="simconf-si"]'); i++) { document.querySelector('[data-cpm="simula-v2"]').click(); t = performance.now(); while (!document.querySelector('[data-cpm="simconf-si"]') && performance.now() - t < 700) await new Promise(r => setTimeout(r, 5)); }
       const e = document.querySelector('[data-cpm="simconf-si"]'); if (e) e.click(); });
     await sleep(300);
     ok(await aperta() && JSON.stringify(await stato()) === JSON.stringify(s0) && await page.evaluate(() => window.__CPM_SIMCONF_VUOTO >= 1), `${tag}: un tocco su Simula appena aperta non conferma`);

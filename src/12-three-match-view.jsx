@@ -12055,6 +12055,11 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
          accanto allo stacco nero. La domanda «chi lo fa» ha una risposta sola, e non e' una deduzione. */
       sr.current._ws524=0;/* [7.524.0 — strumento, pattern 7.404: la misura DOV'E' il fenomeno] codice dello SCRITTORE del pallone in questo fotogramma (0=nessuno): scalare sempre attivo, entra nell'anello del testimone cosi' la bozza del PO puo' dire CHI ha mosso la palla nel fotogramma incriminato — `_bj0` (la firma ricca) e' armata solo nei test e sul telefono non c'e' */
       if(ball){sr.current._f103x=ball.position.x;sr.current._f103y=ball.position.y;sr.current._f103z=ball.position.z;sr.current._g103p=sr.current._g103n;sr.current._g103n=false;}/* [giro 103] pallone a inizio fotogramma (la colla di conduzione limita lo scatto al passaggio volo→conduzione) */
+      /* [giro 3923 · PO-4150] PROVOCAZIONE solo banco (__CPM_PROV758): il ritardo di staging del giro 758 capita da solo una volta su otto scene sul server lento e la
+         prova restava cieca. Qui il commit di staging della scena si vede 220 ms dopo la chiave (almeno un fotogramma) e fino al ri-taglio il pallone resta dov'era. */
+      if(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_PROV758&&ball&&isHL&&P.hlSitKey!=null&&P.hlSitKey>=0){let Z=sr.current._z758;
+        if(!Z||Z.k!==P.hlSitKey)Z=sr.current._z758={k:P.hlSitKey,t0:performance.now(),x:ball.position.x,z:ball.position.z,s:0,f:0};
+        if(!Z.f){ball.position.x=Z.x;ball.position.z=Z.z;}}
       if(typeof window!=='undefined'&&(window.__CPM_REC||_CPM_TEST||_SIT_TEST))sr.current._bj0={x:ball.position.x,z:ball.position.z,src:null,srcs:[],aT0:+(+ballArcT).toFixed(3)/* [giro 77] tempo dell'arco a inizio fotogramma (testimone) */};else sr.current._bj0=null;
       if(P.hlSitKey!=null&&P.hlSitKey>=0&&sr.current._lastBallKey!==P.hlSitKey){sr.current._lastBallKey=P.hlSitKey;sr.current._ballSnap=true;}
       /* [giro 1231 PO-1458 «salto di scena: il pallone si piazza prima del nero»] Lo scatto di scena del pallone partiva nel primo
@@ -12109,6 +12114,8 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
         const _sc83=P.stagedSpot.current,_fr83=P.stagedSpot.k1283===P.hlSitKey&&(!_sc83||_sc83.at==='hero'||_sc83.x==null||Math.hypot((P.ballX==null?50:P.ballX)-_sc83.x,(P.ballY==null?50:P.ballY)-_sc83.y)<1.5);/* pronto = staging timbrato E il pallone dei props gia' sul punto (altrimenti l'inseguitore lo tira verso il punto vecchio per un paio di fotogrammi: misurato 3,9 u) */
         if(!_fr83){const _n83=performance.now(),H=sr.current._h1283;
           if(!H||H.k!==P.hlSitKey){sr.current._h1283={k:P.hlSitKey,t0:_n83};_tien1231=true;}else if(_n83-H.t0<400)_tien1231=true;}}
+      if(_CPM_TEST&&sr.current._z758&&typeof window!=='undefined'&&window.__CPM_PROV758){const Z=sr.current._z758;/* [giro 3923] solo banco: il pallone parte col ri-taglio, non prima */
+        if(Z.k===P.hlSitKey&&!Z.f&&(!Z.s||sr.current._pend758)&&performance.now()-Z.t0<4000)_tien1231=true;else if(!_tien1231)Z.f=1;}
       if(sr.current._ballSnap&&isHL&&!_tien1231){sr.current._ballSnap=false;
         ballArcActive=false;hlPostArcT=-1;hlPostArcType=null;sr.current._netOk535=false;/* [7.530.0] scena nuova = certificato-rete azzerato *//* [7.227.0 #45] un arco/post-arco ancora vivo QUI è della scena PRECEDENTE (lo snap si arma solo al cambio di chiave-scena): il wizard salta hl_intro — dove il 7.42.1 annullava gli archi — e il volo residuo bloccava lo snap e attraversava la scena nuova (misurato: frame d'apertura a y 3.3 in volo) */
         sr.current._preStrike=true;/* [7.220.0] nuova scena: il colpo deve ancora arrivare */
@@ -17394,7 +17401,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
            staging cambia — quanti ms dopo il taglio arriva, e quanti dei ventidue sono ancora
            inchiodati sui punti del commit VECCHIO in quell'istante. E' lo stesso strumento che
            misura il dopo: il numero di «far» deve collassare a zero perche' il taglio sia UNO. */
-        const _stgNew456=(P.stageStamp!==sr.current._lastStg456);
+        const _z758=(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_PROV758&&sr.current._z758&&sr.current._z758.k===P.hlSitKey)?sr.current._z758:null,_stgNew456=_z758?(!_z758.s&&!_hlSnap&&performance.now()-_z758.t0>=220&&!!(_z758.s=1)):(P.stageStamp!==sr.current._lastStg456);/* _z758: solo banco, giro 3923 */
         if(_stgNew456){sr.current._lastStg456=P.stageStamp;
           /* ⚠️ `_hlSnap` si registra INSIEME alla distanza, ed e' il punto di tutta la misura: in
              questo punto del fotogramma il taglio non e' ancora stato eseguito (il ciclo giocatori
@@ -21419,7 +21426,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
             sr.current._m868={k:_k868,t:0,om:_om,sc:0};ceremonyT=0;
             try{if(camera){camera.position.set(1.2,2.7,9.0);}}catch(_e){}
           }
-          const _S=sr.current._m868;_S.t+=aDt;
+          const _S=sr.current._m868;_S.t+=P.fermo3980?0:aDt;/* [giro 3980d] sotto il velo la scena aspetta */
           if(typeof window!=='undefined'&&window.__CPM_CERT_SET!=null&&(_CPM_TEST||_SIT_TEST)){_S.t=+window.__CPM_CERT_SET||0;window.__CPM_CERT_SET=null;}if(typeof window!=='undefined'&&window.__CPM_T868!=null&&(_CPM_TEST||_SIT_TEST))_S.t=+window.__CPM_T868;/* [giro 868] solo banco: tempo di scena inchiodato per misurare e fotografare *//* stesso varco di collaudo della premiazione: la sonda centra ogni tempo */
           const _t=_S.t,_om=_S.om;ceremonyT=_t;
           const _V=_sv868(),T8=TEMPI868,_n39=_S.n39!=null?_S.n39:(_S.n39=_g3940()),Z39=TEMPI3940;/* [scambio vero] le fasi nuove: togli · scambio (le maglie passano di mano) · indossa */
@@ -21497,7 +21504,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
             const _L=_mm.map((x,i)=>{const h=_mix32((_sd^((i+1)*104729))>>>0)>>>0,u=(h%1000)/1000,ph=((i*4)%11)/11,o=i-(_n-1)/2,fe=_tp==="festa",av1=x.eroe&&(_vC==='maglia'||_vC==='solo')/* [giro 2584] l'eroe un passo avanti */,D=av1?(fe?9.6:3.5):fe?9.2+1.9*u+(i%2?0.9:0):3.5+1.0*u+(i%2?0.8:0),v=fe?5.3:1.35,b=fe?1.7:0.5,del=fe?0.12*ph:0.25*ph;
               return {m:x.m,num:x.num,eroe:!!x.eroe,k:i,u,ph,o,D,v,b,del,tf:del+(D-b)/v+2*b/v,as:(h>>>12)&1?1:-1,gt:(((h>>>16)%200)/100-1)*0.32,zL:_zc+o*0.78,xL:_sC*(48.1-0.016*o*o+(av1?1.0:0))/* i cartelloni dietro la porta stanno a 50,2 e sono alti 1,95: ci si ferma davanti */,tipo:x.eroe?(fe?"V":"alte"):(fe?_TF:_TS)[(i+(_sd&3))%5]};});
             sr.current._c2583={k:_kC,s:_sC,tipo:_tp,var:_vC,mg:_vC==='maglia'||!!_C.dona,fischi:_C.tifo==="fischi",t:0,L:_L,zc:_zc,rip:null};ceremonyT=0;sr.current._bk57=null;}
-          const _S=sr.current._c2583,_t0=_S.t;_S.t+=Math.max(aDt,Math.min(_raw708||0,_t0<0.3?0.25:0.9));/* tempo vero (il tetto stretto vale solo all'apertura, dove un fotogramma lungo salterebbe la partenza; sotto i 4 fotogrammi al secondo 0,25 lasciava la festa a 4 s su 9,5): la fase dura 9,5 s di orologio, e sotto i 20 fotogrammi al secondo il tempo di scena (tagliato a 0,05) lasciava la scena a meta' */if(typeof window!=='undefined'&&window.__CPM_CERT_SET!=null&&(_CPM_TEST||_SIT_TEST)){_S.t=+window.__CPM_CERT_SET||0;window.__CPM_CERT_SET=null;}
+          const _S=sr.current._c2583,_t0=_S.t;_S.t+=P.fermo3980?0:Math.max(aDt,Math.min(_raw708||0,_t0<0.3?0.25:0.9));/* tempo vero (il tetto stretto vale solo all'apertura, dove un fotogramma lungo salterebbe la partenza; sotto i 4 fotogrammi al secondo 0,25 lasciava la festa a 4 s su 9,5): la fase dura 9,5 s di orologio, e sotto i 20 fotogrammi al secondo il tempo di scena (tagliato a 0,05) lasciava la scena a meta' */if(typeof window!=='undefined'&&window.__CPM_CERT_SET!=null&&(_CPM_TEST||_SIT_TEST)){_S.t=+window.__CPM_CERT_SET||0;window.__CPM_CERT_SET=null;}
           if(typeof window!=='undefined'&&window.__CPM_T2583!=null&&(_CPM_TEST||_SIT_TEST))_S.t=+window.__CPM_T2583;/* solo banco: tempo inchiodato */
           const _t=_S.t,_fe=_tp==="festa",_K=TEMPI2583[_tp];ceremonyT=_t;sr.current._cerSgn=_sC;const _salta=_nC||Math.abs(_t-_t0)>0.3;_S.sal=_salta;
           try{if(typeof _bShadow534!=='undefined'&&_bShadow534)_bShadow534.visible=false;}catch(_e){}
@@ -21542,7 +21549,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
                 hero.position.x=_x32;hero.position.z=_z32;}}
             _cerHx0=hero.position.x;_cerHz0=hero.position.z;
             try{ball.visible=false;ballHalo.visible=false;}catch(_e429){}/* [7.429.0 collaudo PO «palla che va appresso all'eroe» in premiazione] il pallone non partecipa alla cerimonia: la partita e' finita */}
-          ceremonyT+=aDt;
+          ceremonyT+=P.fermo3980?0:aDt;/* [giro 3980d] */
           /* [7.429.0 strumentazione] WARP del clock cerimonia (test-only): in headless il ritmo dei frame
              crolla (~4fps) e aDt e' cappato, quindi il clock dei beat corre a ~1/10 del reale mentre il
              timer React della fase corre in millisecondi VERI: la sonda vedeva morire la cerimonia dentro
@@ -22498,6 +22505,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
              nella fase d'annuncio restava dove l'aveva lasciato il tuffo precedente. Ora: attesa SULLA linea
              (x=48.0, z=0, eretto) anche tra un rigore e l'altro; il tuffo resta solo laterale (z) → mai avanti. */
           if(_gkS&&!_k){_gkS.position.x+=(48.0-_gkS.position.x)*Math.min(aDt*3,1);_gkS.position.z+=(0-_gkS.position.z)*Math.min(aDt*3,1);_gkS.position.y=0;_gkS.rotation.z=0;}
+          if(!_k&&P.fermo3980&&sr.current._soKey!=null)sr.current._soKey=-9;/* [giro 3980e] serie sospesa: il rigore in corso si rimette in scena da capo */
           if(_k&&sr.current._soKey!==_k.key){
             {const _H=sr.current._presa1022;if(_H&&_H.so68!=null){if(_H.m)_H.m._p1270=false;if(_H.sh2112){try{_bShadow534.visible=true;}catch(_eS){}}if(oppMesh===_H.m){oppActType=null;oppActT=0;}sr.current._presa1022=null;}}
             sr.current._soKey=_k.key;sr.current._soT0=now;sr.current._soShook=false;sr.current._calc67=null;sr.current._lat67=0;

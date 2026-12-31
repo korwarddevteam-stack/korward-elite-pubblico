@@ -8,6 +8,7 @@
      3819b: e lo tiene per mano (polso sinistro del padre a meno di 20 cm dalle nocche del bimbo, misurato 14 cm a presa chiusa, per meta' dei passi).
      3819d: in A chi e' arrivato al suo posto (almeno 3) non tiene le mani giunte al petto.
      3819e: in A chi porta il borsone lo tiene al polso col braccio giu', poi lo posa sul prato senza toccare piedi o polpacci; zaini con le cinghie sul petto zero (rosso __CPM_NO_G3819E).
+     4010: nessuno cammina attraverso un borsone gia' posato (rosso rossoP, __CPM_NO_G4010).
    Uscita 0 solo se il verde passa e il rosso cade su A e su B. */
 import { startServer, launchBrowser } from './lib/harness.mjs';
 import { apri } from './braccia-passi-1610.mjs';
@@ -34,12 +35,12 @@ const srv = await startServer(), b = await launchBrowser();
 const giro = async (caso, props, conta, fl, sec) => { let W; await apri(b, srv.address().port, caso, { props, sec, conta, flag: fl, pagina: async p => { const c = p.context(), k = c.close.bind(c); c.close = async () => { W = await p.evaluate(() => window.__G19); return k(); }; } }); return W; };
 const med = a => a.length ? a.reduce((s, x) => s + x, 0) / a.length : NaN;
 const esito = {};
-for (const [br, fl] of [['verde', []], ['rosso', ['__CPM_NO_G3819']], ['rossoE', ['__CPM_NO_G3819E']]]) {
+for (const [br, fl] of [['verde', []], ['rosso', ['__CPM_NO_G3819']], ['rossoE', ['__CPM_NO_G3819E']], ['rossoP', ['__CPM_NO_G4010']]]) {
   const A = await giro('ritiro', { modo: 'arrivo' }, contaA, fl, 8) || {};
   const bg = A.bg || { n: 0 }; delete A.bg;
   const okBG = bg.zaini === 0 && bg.n >= 30 && bg.mano / bg.n >= 0.95 && bg.giu / bg.n >= 0.9 && bg.pos >= 30 && bg.terra / bg.pos >= 0.95 && bg.tocco / bg.pos <= 0.02;
   console.log(`${br} A borsoni: zaini col petto ${bg.zaini} · in mano ${bg.n} (manico al polso ${(100 * bg.mano / (bg.n || 1)).toFixed(0)}% · braccio giu' ${(100 * bg.giu / (bg.n || 1)).toFixed(0)}%) · posati ${bg.pos || 0} (sul prato ${(100 * (bg.terra || 0) / (bg.pos || 1)).toFixed(0)}% · contro un piede ${(100 * (bg.tocco || 0) / (bg.pos || 1)).toFixed(0)}%) → ${okBG ? 'ok' : 'NO'}`);
-  if (br === 'rossoE') { esito[br] = { A: okBG }; continue; }
+  if (br === 'rossoE' || br === 'rossoP') { esito[br] = { A: okBG }; continue; }
   const R = Object.values(A).filter(r => !r.f && r.a.length > 40), av = med(R.map(r => med(r.a))), petto = R.filter(r => med(r.y) > 0.10).length;
   const F = Object.values(A).filter(r => r.f && r.a.length > 40), pettoF = F.filter(r => med(r.y) > 0.10).length;/* 3819d: chi e' arrivato non sta con le mani giunte al petto */
   const okA = okBG && R.length >= 3 && av <= 0.06 && petto === 0 && (br === 'rosso' || (F.length >= 3 && pettoF === 0));
@@ -53,4 +54,4 @@ for (const [br, fl] of [['verde', []], ['rosso', ['__CPM_NO_G3819']], ['rossoE',
 }
 console.log(JSON.stringify(esito));
 await b.close(); srv.close();
-const ok = esito.verde.A && esito.verde.B && !esito.rosso.A && !esito.rosso.B && !esito.rossoE.A; console.log(ok ? 'PASSEGGIO-3819 VERDE' : 'PASSEGGIO-3819 ROSSO'); process.exit(ok ? 0 : 1);
+const ok = esito.verde.A && esito.verde.B && !esito.rosso.A && !esito.rosso.B && !esito.rossoE.A && !esito.rossoP.A; console.log(ok ? 'PASSEGGIO-3819 VERDE' : 'PASSEGGIO-3819 ROSSO'); process.exit(ok ? 0 : 1);
