@@ -6496,7 +6496,7 @@ const getThisWeekMatchday=()=>{
   const [lastPressReport,setLastPressReport]=useState(null);
   const _ctxClub879=(r)=>{const c=r&&r.context;return !c||c==="career"||c==="cup"||c==="euro_group"||c==="euro_ko";};
   const onMatchEnd=result=>{
-    try{if(_semina745On()){window.__CPM_RESEED(hashStr("745|"+(player.season||1)+"|"+(player.week||1)+"|"+((result&&result.opponent)||"")+"|"+((result&&result.context)||"career")));window.__CPM_SEMINA745N=(window.__CPM_SEMINA745N|0)+1;}}catch(_e745){}/* [giro 745 PO-896] seme del dopo-partita sul banco */
+    try{if(_semina745On()){if(window.__CPM_RESEED745)window.__CPM_RESEED745(hashStr("745|"+(player.season||1)+"|"+(player.week||1)+"|"+((result&&result.opponent)||"")+"|"+((result&&result.context)||"career")));window.__CPM_RESEED(hashStr("745|"+(player.season||1)+"|"+(player.week||1)+"|"+((result&&result.opponent)||"")+"|"+((result&&result.context)||"career")));window.__CPM_SEMINA745N=(window.__CPM_SEMINA745N|0)+1;}}catch(_e745){}/* [giro 745 PO-896] seme del dopo-partita sul banco */
     /* [collaudo PO 9ª ricorrenza «di nuovo la partita gia' giocata» — G34 vs Bilbao, col titolo, su build
        7.443 con TUTTE le reti] IL SIDECAR DEVE SOPRAVVIVERE AL COMMIT, FINO ALLA PERSISTENZA. Qui il
        [7.24.3] lo rimuoveva SUBITO («commit vero») — ma il commit vive in memoria: l'autosave e' debounced
