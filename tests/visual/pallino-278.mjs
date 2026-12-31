@@ -2,7 +2,7 @@
 /* [giro 58 PO-278 «anche il pallino 2D», decisione PO 17/10] guardiano del pallino del pallone sulla lavagna 2D in `playing`.
    Testimone inerte __CPM_PALL2D (raggio pedina r e raggio pallino rb disegnati) + misura dei pixel sullo schermo 412x915:
    diametro della parte bianca del pallino (lato del riquadro dei pixel chiari attorno al centro) e nitidezza (quota dei pixel
-   di transizione grigia sul bordo, 0 = netto). VERDE: rb/r <= 0,40 e ≥ 0,25. ROSSO (__CPM_NO_PALL2D): rb/r ≥ 0,50.
+   di transizione grigia sul bordo, 0 = netto). VERDE: anello e rb/r <= 0,60 e ≥ 0,25. ROSSO (__CPM_NO_PALL2D): rb/r ≥ 0,50.
    Foto: out/pallino-278/{verde,rosso}.png (+ ingrandimento). Uso: node pallino-278.mjs */
 import fs from 'fs';
 import { startServer, launchBrowser, installCdnRoutes, openMatch, sleep } from './lib/harness.mjs';
@@ -30,7 +30,7 @@ async function braccio(rosso) {
       return { zoom: z.toDataURL('image/png'), w, k, dPx: x1 >= 0 ? Math.max(x1 - x0 + 1, y1 - y0 + 1) / k : 0, grigi, chiari }; });
     const w = m.w, cx = Math.round(st.c.x + w.x), cy = Math.round(st.c.y + w.y), grigi = m.grigi, chiari = m.chiari;
     const dPx = +m.dPx.toFixed(1);
-    misure.push({ r: w.r, rb: w.rb, rapp: w.rapp, dBianco: dPx, dPedina: +(2 * w.r).toFixed(1), rappPx: +(dPx / (2 * w.r)).toFixed(3), grigi: +(grigi / Math.max(1, grigi + chiari)).toFixed(2) });
+    misure.push({ r: w.r, rb: w.rb, rapp: w.rapp, anello: w.anello | 0, dBianco: dPx, dPedina: +(2 * w.r).toFixed(1), rappPx: +(dPx / (2 * w.r)).toFixed(3), grigi: +(grigi / Math.max(1, grigi + chiari)).toFixed(2) });
     if (!foto) { foto = 1; const nome = rosso ? 'rosso' : 'verde'; await page.screenshot({ path: OUT + nome + '.png' });
       fs.writeFileSync(OUT + nome + '-zoom.png', Buffer.from(m.zoom.split(',')[1], 'base64')); }/* ingrandimento x5 del campo 2D attorno al pallino, dallo stesso fotogramma della misura */
     await sleep(1500); }
@@ -41,6 +41,6 @@ const med = (a, k) => { const s = a.map(x => x[k]).sort((p, q) => p - q); return
 const sv = { n: v.misure.length, rapp: med(v.misure, 'rapp'), rappPx: med(v.misure, 'rappPx'), grigi: med(v.misure, 'grigi'), r: med(v.misure, 'r'), errori: v.errori };
 const sr = { n: r.misure.length, rapp: med(r.misure, 'rapp'), rappPx: med(r.misure, 'rappPx'), grigi: med(r.misure, 'grigi'), r: med(r.misure, 'r'), errori: r.errori };
 console.log('VERDE:', JSON.stringify(sv), JSON.stringify(v.misure)); console.log('ROSSO (__CPM_NO_PALL2D):', JSON.stringify(sr), JSON.stringify(r.misure));
-const ok = sv.n >= 3 && sr.n >= 3 && sv.rapp <= 0.40 && sv.rapp >= 0.25 && sr.rapp >= 0.50 && !v.errori;
+const ok = sv.n >= 3 && sr.n >= 3 && sv.rapp <= 0.60 && v.misure.every(m => m.anello) && !r.misure.some(m => m.anello)/* [giro 3969, Antonio 30/12 «far vedere di più il pallone»] era 0,40: sul telefono vero il pallone di 5 punti non si trovava. Ora 0,56 con l'anello staccato, che distingue i due bracci al posto della sola misura */ && sv.rapp >= 0.25 && sr.rapp >= 0.50 && !v.errori;
 await browser.close(); srv.close();
 console.log(ok ? '✅ pallino-278 verde (e il rosso si vede) — foto in out/pallino-278/' : '❌ pallino-278 ROSSO'); process.exit(ok ? 0 : 1);
