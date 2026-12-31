@@ -1914,6 +1914,23 @@ const selectMatchKits=(homeClub,awayClub)=>{
   if(!pick)pick=cands.reduce((b,k,i)=>colorDist(homePerc,_perc(k,i))>colorDist(homePerc,_perc(b,cands.indexOf(b)))?k:b,cands[0]);
   return {homeShirt,homeAccent:hk.home.accent,awayShirt:pick.shirt,awayAccent:pick.accent,awayKitName:pick.name};
 };
+/* [bug 30/12 · Antonio «Il colore dei portieri, delle maglie dei portieri nella partita 2D è differente da quella della partita 3D»]
+   UN COLORE DEI PORTIERI PER TUTTI. Il 2D sceglieva da cinque tinte sue (_gk917: giallo, ciano, rosa, lime, arancio, soglia 170), il 3D da
+   sette (nero, giallo, verde, fucsia, bianco, ciano, arancio, il piu' lontano dalle due maglie), presentazione e parata da altre due liste:
+   lo stesso portiere cambiava maglia passando dal campo 2D alla scena. Ora decide questa funzione, con la regola del 3D (che e' il
+   riferimento), per i due portieri: casa = portiere della squadra sul lato «home» del 3D, osp = l'altro. Due vincoli in piu' per il 2D, che
+   valgono anche nel 3D perche' il colore e' uno: niente verde come l'erba (il verde #16a34a sul prato spariva) e lontano anche dai pallini
+   del 2D (_kit917, che schiarisce le maglie verdi e separa le maglie vicine). Rosso window.__CPM_NO_GGK3012 = le liste di prima.
+   Guardiano npm run portieri-3012. */
+const GK_POOL3012=['#1d1d1f','#facc15','#16a34a','#db2777','#e5e7eb','#06b6d4','#f97316'];
+function erbaGk3012(h){try{const c=hexToRgb(h);if(!c)return false;const L=(0.2126*c.r+0.7152*c.g+0.0722*c.b)/255;return c.g>c.r+12&&c.g>c.b+12&&Math.abs(L-0.36)<0.20;}catch(_e){return false;}}
+function portieri3012(casa,osp){try{const A=casa||'#2563eb',B=osp||'#dc2626',ev=[A,B];
+    try{if(typeof _kit917==='function'){const k=_kit917(A,B),hx=r=>'#'+r.map(v=>('0'+Math.max(0,Math.min(255,Math.round(v))).toString(16)).slice(-2)).join('');ev.push(hx(k.casa),hx(k.osp));}}catch(_e){}
+    const pool=GK_POOL3012.filter(c=>!erbaGk3012(c));
+    let a=pool[0],ba=-1;for(const k of pool){const m=Math.min.apply(null,ev.map(e=>colorDist(e,k)));if(m>ba){ba=m;a=k;}}
+    let b=pool[1],bb=-1;for(const k of pool){const m=Math.min.apply(null,ev.map(e=>colorDist(e,k)).concat([colorDist(a,k)]));if(m>bb){bb=m;b=k;}}
+    return{casa:a,osp:b};}catch(_e){return{casa:'#facc15',osp:'#db2777'};}}
+if(typeof window!=='undefined'&&!window.__CPM_STORE_BUILD){window.__CPM_GK3012=portieri3012;}
 if(typeof window!=='undefined'&&!window.__CPM_STORE_BUILD){window.__CPM_clubKits=clubKits;window.__CPM_kitSel=selectMatchKits;window.__CPM_kitsClash=kitsClash;/* [7.192.0] predicato esposto alla probe divise */}
 // 3D-VARIETY (Step B): aspetto deterministico per giocatore (CH38 consente altezza/corporatura/pelle/capelli/calvizie).
 // I toni pelle/capelli MOLTIPLICANO la texture reale del modello → restano plausibili.

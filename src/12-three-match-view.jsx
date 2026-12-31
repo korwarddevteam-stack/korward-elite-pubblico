@@ -6318,6 +6318,8 @@ function ThreeMatchView(props){
     const GK_POOL=['#1d1d1f','#facc15','#16a34a','#db2777','#e5e7eb','#06b6d4','#f97316'];
     let gkCol=GK_POOL[0],gkBest=-1;
     try{GK_POOL.forEach(k=>{const m=Math.min(colorDist(_hCol,k),colorDist(_aCol,k));if(m>gkBest){gkBest=m;gkCol=k;}});}catch(e){gkCol='#facc15';}
+    const _gk3012=!(typeof window!=='undefined'&&window.__CPM_NO_GGK3012)&&typeof portieri3012==='function'?portieri3012(_hCol,_aCol):null;/* [bug 30/12] un colore dei portieri per 2D e 3D */
+    try{if(_CPM_TEST&&typeof window!=='undefined'&&!window.__CPM_GK3D3012)window.__CPM_GK3D3012={casa:_gk3012?_gk3012.casa:gkCol,osp:_gk3012?_gk3012.osp:gkCol,maglie:[_hCol,_aCol],corpi:'procedurali'};}catch(_e){}
 
     // item 1 (5.49.8): NUMERO DI MAGLIA sulla SCHIENA della maglia (come un vero numero) — un piano-numero figlio del modello,
     //   ruota col corpo ed è occluso correttamente (niente più disco confusionario sopra la testa). Bianco con contorno scuro → leggibile su ogni kit.
@@ -6360,7 +6362,7 @@ function ThreeMatchView(props){
     const _eCap1748=(l,nf)=>{const c=(!(typeof window!=='undefined'&&window.__CPM_NO_G1748)&&props&&props.capitani1748)||null;return !!(c&&c[l]&&nf&&c[l]===nf);};/* [giro 1748] chi porta la fascia */
     (allPlayers||[]).forEach((pl,i)=>{
       const isHome=pl.team==='home';
-      const col=pl.gk?gkCol:(isHome?_hCol:_aCol);
+      const col=pl.gk?(_gk3012?(isHome?_gk3012.casa:_gk3012.osp):gkCol):(isHome?_hCol:_aCol);
       const _ri=pl.gk?0:(i%11); // 0=GK, 1-4=DEF, 5-7=MID, 8-10=ATT
       const mesh=mkP(col,false,i+1,_ri);
       mesh.position.set(G2X(pl.x),0,G2Z(pl.y));mesh._px=mesh.position.x;mesh._pz=mesh.position.z;if(pl.gk)mesh._isGk=true;/* [7.153.0] portiere → ready stance in animOne */
@@ -7616,6 +7618,8 @@ function ThreeMatchView(props){
       // portieri: due colori distinti da entrambe le maglie (e tra loro) dal GK_POOL
       let _gkA='#facc15',_gkB='#1d1d1f',_gb=-1;GK_POOL.forEach(k=>{const m=Math.min(colorDist(_homeShirt,k),colorDist(_awayShirt,k));if(m>_gb){_gb=m;_gkA=k;}});
       {let _b2=-1;GK_POOL.forEach(k=>{const m=Math.min(colorDist(_homeShirt,k),colorDist(_awayShirt,k),colorDist(_gkA,k));if(m>_b2){_b2=m;_gkB=k;}});}
+      if(!(typeof window!=='undefined'&&window.__CPM_NO_GGK3012)&&typeof portieri3012==='function'){const _g3012=portieri3012(_homeShirt,_awayShirt);_gkA=_g3012.casa;_gkB=_g3012.osp;}/* [bug 30/12] lo stesso colore del campo 2D */
+      try{if(_CPM_TEST&&typeof window!=='undefined')window.__CPM_GK3D3012={casa:_gkA,osp:_gkB,maglie:[_homeShirt,_awayShirt]};}catch(_e){}/* testimone di collaudo */
       const _gkHomeKit=buildKit(_gkA),_gkAwayKit=buildKit(_gkB);try{_gkHomeKit.sponsor=sponsorMaglia1090(heroClub)||'';_gkAwayKit.sponsor=sponsorMaglia1090(oppClub)||'';}catch(_eg1090){}_gkHomeKit.stemma=heroClub||null;_gkAwayKit.stemma=oppClub||null;/* [giro 1090] anche i portieri portano il marchio del proprio club */
       /* [7.999.126 PO-201 collaudo PO 03/10 «I portieri non hanno i guanti»] i guanti: chiari su una divisa scura, scuri su una chiara
          (sempre distinti dalla pelle e dalla maglia). Rosso __CPM_NO_GUANTI_PO201. */
