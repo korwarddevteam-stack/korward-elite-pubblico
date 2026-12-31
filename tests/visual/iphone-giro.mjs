@@ -13,7 +13,7 @@ const SAVE = JSON.parse(fs.readFileSync(new URL('./fixtures/save-190-s12-ovr93.j
 const srv = await startServer(), port = srv.address().port, b = await chromium.launch(), R = {};
 const dice = (k, v) => { R[k] = v; console.log((v && v.ko ? 'KO  ' : 'OK  ') + k + ' ' + JSON.stringify(v).slice(0, 900) + ` · ${memoria()} MB`); };
 const pag = async (o = {}, init) => { const c = await b.newContext({ serviceWorkers: 'block', ...o }), p = await c.newPage(); await installCdnRoutes(p);
-  await p.addInitScript(() => { window.__acs = []; for (const k of ['AudioContext', 'webkitAudioContext']) { const A = window[k]; if (!A) continue; const W = function (...a) { const c = new A(...a); window.__acs.push(c); return c; }; W.prototype = A.prototype; try { window[k] = W; } catch (e) {} } });
+  await p.addInitScript(() => { window.__CPM_G2794 = 1;/* l'interfaccia che vede chi gioca (sotto ?cpmtest=1 resterebbe quella di prima) */ window.__acs = []; for (const k of ['AudioContext', 'webkitAudioContext']) { const A = window[k]; if (!A) continue; const W = function (...a) { const c = new A(...a); window.__acs.push(c); return c; }; W.prototype = A.prototype; try { window[k] = W; } catch (e) {} } });
   if (init) await p.addInitScript(init.f, init.a); return { c, p }; };
 const vivo = p => p.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 90000 });
 const guarda = async (p, n) => { await p.screenshot({ path: `${FOTO}/${NOME}-${n}.png`, scale: 'css' }).catch(e => console.log('foto', n, String(e.message).slice(0, 90)));

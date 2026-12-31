@@ -12,7 +12,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: iphone-3120
+  group: iphone-3120-${{ github.sha }}
   cancel-in-progress: true
 jobs:
   webkit:
@@ -24,7 +24,7 @@ jobs:
         gruppo: [giro, scene, prossima]
     runs-on: ubuntu-latest
     timeout-minutes: 50
-    env: { CPM_IPHONE: '${{ matrix.formato }}', FOTO: '${{ github.workspace }}/res' }
+    env: { CPM_IPHONE: '${{ matrix.formato }}', CPM_FILO: '1', FOTO: '${{ github.workspace }}/res' }
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/asset-privati
@@ -57,7 +57,7 @@ jobs:
       - name: Risultati su un ramo
         if: always()
         run: |
-          B="risultati/iphone-${{ matrix.formato }}-${{ matrix.gruppo }}"; mkdir -p /tmp/r && cp -R res/. /tmp/r/; cd /tmp/r && echo "${{ github.sha }} $(date -u +%FT%TZ)" > quando.txt
+          B="risultati/iphone-${{ github.run_number }}-${{ matrix.formato }}-${{ matrix.gruppo }}"; mkdir -p /tmp/r && cp -R res/. /tmp/r/; cd /tmp/r && echo "${{ github.sha }} $(date -u +%FT%TZ)" > quando.txt
           git init -q && git config user.name risultati && git config user.email risultati@users.noreply.github.com && git checkout -q -b "$B" && git add -A && git commit -qm "risultati prova iPhone"
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "$B"
   simulatore:
