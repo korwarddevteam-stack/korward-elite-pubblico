@@ -8,3 +8,7 @@ Antonio, 31/12: «è quella che è rimasta un po' indietro di tutte… molto sem
 **Controlli.** `npm run prepartita-4037`: verde su 12 casi (412x915, 360x640, testo +30 %, PC), rosso `__CPM_NO_G4037` cade. Verdi anche ritrovi-4027 (adattato: il primo ritrovato è il volto grande), mappa-unica, design-system, coerenza-2943, salienti-2987, tocco-doppio-2985 (braccio rosso ripetuto una volta: 384x758 non giudicato al primo giro), fascia-3194, conferma-simula-naz, test:logic.
 `volti-crea-3758` è rosso («numeri leggibili sulle maglie, 0 su 0») ma lo è anche su main 840: non viene da qui.
 **Non girati:** gate completo, sentinelle, treno grande.
+
+## Aggiunta del 31/12 sera: il volto dell'avversario
+- **Corretto:** il volto grande poteva essere di un attaccante diverso da quello che le formazioni mostrano un tocco dopo (Giappone: Tanaka qui, Inoue lì). Ora è lo stesso, preso dalla stessa rosa (`rosaAvv4037`); `prepartita-4037` lo controlla su girone, Senegal, Europa e derby. Le parole del mister cominciano con la maiuscola.
+- **Difetti di tutto il gioco, non toccati:** 1) `voltoId23` (src/01) sceglie il volto dal solo nome: la nazionalità non conta (Inoue ha i capelli rossi, Nwosu del Senegal è chiaro). 2) Le formazioni cercano gli avversari nel gruppo «avversario», mentre campo 3D (letto nel codice), «chi ritrovi» e questa schermata usano «giocatore»: lo stesso avversario ha due volti. 3) Il catalogo (930 calciatori) è diviso solo per carnagione: 224 scura, 244 ambrata, 229 olivastra, 233 chiara; nessuna voce per tratti asiatici.

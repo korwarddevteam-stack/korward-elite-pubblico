@@ -652,9 +652,9 @@ function storia4037(p,opp,ctx,o={}){const S=[],N=[],pl=(n,a,b)=>n===1?a:b,on=opp
   add(20,"base",casa?"Davanti alla tua gente":"Contro tutto lo stadio",o.gente>0?(casa?o.gente.toLocaleString("it-IT")+" persone sugli spalti.":o.gente.toLocaleString("it-IT")+" persone, quasi tutte contro di voi."):casa?"Lo stadio è dalla tua parte.":"Si gioca in casa loro.");
   S.sort((a,b)=>b.pri-a.pri);const s=S[0],num3=s.num.length?s.num.map(x=>({...x,n:String(x.n)})):N.filter(x=>!s.usa.includes(x.k)).slice(0,3);
   return{k:s.k,forma:{noi:fm,loro:fo},titolo:s.titolo,riga:s.riga,num:num3.length>=2?num3:[],tutte:S.map(x=>x.k)};}
-/* l'avversario col volto: chi ritrovi per primo, altrimenti il loro giocatore d'attacco piu' forte (la stessa rosa che scende in campo) */
-function faccia4037(p,opp,ctx,L){if(L&&L.length)return{nome:L[0].n,sotto:legame4027(L[0]),corto:L[0].tipo==="mister"?"Il tuo ex mister":L[0].tipo==="compagno"?"Tuo compagno":"Il tuo ex compagno",mister:L[0].tipo==="mister",rit:1};
-  try{const R=generateTeamRoster(opp,p.season||1)||[],T=(nomiPartita2356(p,opp,true)||[]).slice(12,23),i=[7,8,9,10].sort((x,y)=>((R[y]||{}).ovr||0)-((R[x]||{}).ovr||0)||y-x)[0];const n=T[i]||(R[i]||{}).name;return n?{nome:n,sotto:"Il loro "+(i===10?"centravanti":i===7?"trequartista":"attaccante")}:null;}catch(_e){return null;}}
+/* l'avversario col volto: chi ritrovi per primo, altrimenti l'attaccante che le formazioni, un tocco dopo, mostrano come «Il loro attaccante» (stessa rosa, stesse righe) */
+function faccia4037(p,opp,ctx,L,rosa){if(L&&L.length)return{nome:L[0].n,sotto:legame4027(L[0]),corto:L[0].tipo==="mister"?"Il tuo ex mister":L[0].tipo==="compagno"?"Tuo compagno":"Il tuo ex compagno",mister:L[0].tipo==="mister",rit:1};
+  try{const q=rosa&&rosa.length?((rosterRows(rosa)||[])[0]||[])[0]:null;if(q&&q.name)return{nome:q.name,sotto:"Il loro attaccante"};const R=generateTeamRoster(opp,p.season||1)||[],T=(nomiPartita2356(p,opp,true)||[]).slice(12,23),i=[7,8,9,10].sort((x,y)=>((R[y]||{}).ovr||0)-((R[x]||{}).ovr||0)||y-x)[0];const n=T[i]||(R[i]||{}).name;return n?{nome:n,sotto:"Il loro "+(i===10?"centravanti":i===7?"trequartista":"attaccante")}:null;}catch(_e){return null;}}
 /* due club dello stesso colore: il secondo prende l'altro suo colore, o uno piu' scuro */
 function tinte4037(a,b){const v=h=>{const x=tinta2797(h).slice(1);return[0,2,4].map(i=>parseInt(x.substr(i,2),16));},lon=(x,y)=>{const A=v(x),B=v(y);return Math.hypot(A[0]-B[0],A[1]-B[1],A[2]-B[2]);},A=a.c||"#8e1f33",B=b.c||"#334155";
   if(lon(A,B)>=70)return[tinta2797(A),tinta2797(B)];if(b.c2&&lon(A,b.c2)>=70)return[tinta2797(A),tinta2797(b.c2)];return[tinta2797(A),_misto509(tinta2797(B),TINTE.bg,.62)];}
@@ -666,7 +666,7 @@ const CSS4037="@keyframes a4037{from{transform:translateX(-14%);opacity:0}}@keyf
   +"@media (prefers-reduced-motion:reduce){.v4037 *{animation:none!important}}";
 function Vigilia4037({m,guardia,simula,simNodo}){const{homeTeam:H,awayTeam:A,mySide,player:p,opponent:opp}=m,alto=useAlto3000(),L=m.ritrovi4027||[],pc=typeof window!=="undefined"&&window.innerWidth>=900&&window.innerHeight>=560;
   const casa=mySide!=="away",T=React.useMemo(()=>tinte4037(H||{},A||{}),[H&&H.c,A&&A.c]),S=React.useMemo(()=>storia4037(p,opp,m.context,{casa,stadio:m.stadium,gente:m.attendance,giornata:m.roundLabel,lega:m.etichetta,ora:m.kickoffHour}),[p.week,opp&&opp.id]);
-  const E=React.useMemo(()=>faccia4037(p,opp,m.context,L),[p.week,opp&&opp.id]),io={nome:p.name,sotto:m.benchMin?"Parti dalla panchina":"Tu",voltoId:p.voltoEroe,mio:1},F=casa?[io,E]:[E,io];
+  const E=React.useMemo(()=>faccia4037(p,opp,m.context,L,m.rosaAvv4037),[p.week,opp&&opp.id,m.rosaAvv4037]),io={nome:p.name,sotto:m.benchMin?"Parti dalla panchina":"Tu",voltoId:p.voltoEroe,mio:1},F=casa?[io,E]:[E,io];
   /* si adatta da sola: finche' non ci sta, esce la cosa meno importante (mai i tasti, mai il titolo) */
   const rif=useRef(null),[liv,setLiv]=useState(0),MAX=9,via=k=>liv>=k,alta=e=>{const q=pc?[...e.querySelectorAll('[data-col4037]')]:[...e.children];return pc?Math.max(...q.map(x=>[...x.children].reduce((a,y)=>a+y.offsetHeight,0))):q.reduce((a,y)=>a+y.offsetHeight,0);};/* altezze di posa: i movimenti d'ingresso non contano */
   React.useLayoutEffect(()=>{const e=rif.current;if(e&&liv<MAX&&alta(e)-e.clientHeight>1)setLiv(l=>Math.min(MAX,l+1));});
