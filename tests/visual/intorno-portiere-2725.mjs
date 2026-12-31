@@ -18,13 +18,15 @@ const braccio = (gi, flag) => new Promise(ok => { const out = fs.mkdtempSync(pat
   const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: 'ignore', env: { ...process.env, CPM_INIT: INIT, CPM_ARRAY: '__VC', CPM_SEME: '42', CPM_GI: gi.join(','), CPM_AZ: '0', CPM_ESITO: 'fail', CPM_SEC: '4', CPM_OGNI: '0', CPM_W: '384', CPM_H: '600', CPM_DSF: '0.4', CPM_OUT: out, CPM_FLAGS: flag } });
   p.on('exit', () => { let A = []; try { A = JSON.parse(fs.readFileSync(out + '/array.json')); } catch (e) {} fs.rmSync(out, { recursive: true, force: true });
     ok(gi.map(g => { const D = A.filter(q => q[0] === g && q[6].length).map(q => q[6][0][0]); return { gi: g, letti: D.length, n: D.filter(d => d < 0.75).length, min: D.length ? Math.min(...D) : null }; })); }); });
+/* [giro 4000 · controlli rossi] una scena non giudicata (meno di 20 fotogrammi: sul runner con quattro film insieme il rosso 3700 ne aveva 0 su 0) si rifa' UNA volta, poi e' rossa */
+const braccio1 = braccio, braccio2 = async (gi, flag) => { const r = await braccio1(gi, flag); return r.some(q => q.letti < 20 && q.gi !== 97) ? braccio1(gi, flag) : r; };
 /* la stessa fila in tutti i bracci: la messa in scena dipende da quelle prima; gi97 fa solo da passaggio (a volte il portiere resta in piedi) */
-const FILA = [17, 43, 97, 16, 62], [V, R25, R04] = await Promise.all(['', '__CPM_NO_G2725', '__CPM_NO_G3304'].map(f => braccio(FILA, f)));
+const FILA = [17, 43, 97, 16, 62], [V, R25, R04] = await Promise.all(['', '__CPM_NO_G2725', '__CPM_NO_G3304'].map(f => braccio2(FILA, f)));
 let ok = true; const dico = (nome, q, va) => { const p = q.letti >= 20 && va(q.n); ok = ok && p; console.log(`${p ? '✅' : '❌'} ${nome} gi${q.gi}: ${q.letti < 20 ? 'non giudicata, ' : ''}${q.n} fotogrammi con un corpo dentro il portiere su ${q.letti} (minimo ${q.min} u)`); };
 for (const q of V) if (q.gi !== 97) dico('verde', q, n => n <= 2); dico('rosso 2725', R25[4], n => n >= 5); dico('rosso 3304', R04[4], n => n >= 5);
 /* [giro 3699] chi esce palla al piede col portiere davanti: lo mette in scena il gancio __CPM_K3365, uguale nei due bracci (da solo il caso non capita piu') */
 /* [giro 3700 PO-3927] chi va a prendere il pallone che rotola: partenza provocata da __CPM_K3700 (nelle scene naturali 1 volta su 5) */
-const [V65, R65, V70, R70] = await Promise.all([...['', ',__CPM_NO_G3365'].map(f => braccio([62, 3], '__CPM_OST2725=0,__CPM_K3365' + f)), ...['', ',__CPM_NO_G3700'].map(f => braccio([62, 62, 62, 62], '__CPM_OST2725=0,__CPM_K3700' + f))]);
+const [V65, R65, V70, R70] = await Promise.all([...['', ',__CPM_NO_G3365'].map(f => braccio2([62, 3], '__CPM_OST2725=0,__CPM_K3365' + f)), ...['', ',__CPM_NO_G3700'].map(f => braccio2([62, 62, 62, 62], '__CPM_OST2725=0,__CPM_K3700' + f))]);
 dico('verde pallone che rotola', V70[0], n => n === 0); dico('rosso 3700', R70[0], n => n >= 4);
 for (const q of V65) dico('verde palla al piede', q, n => n <= 2); for (const q of R65) dico('rosso 3365', q, n => n >= 5);
 console.log(ok ? '✅ intorno-portiere-2725' : '❌ intorno-portiere-2725'); process.exit(ok ? 0 : 1);
