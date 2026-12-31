@@ -1,0 +1,101 @@
+{
+ "fase-playing": {
+  "minuto": 1,
+  "tele": [
+   {
+    "w": 876,
+    "h": 1058,
+    "css": "438x529"
+   },
+   {
+    "w": 562,
+    "h": 673,
+    "css": "375x449"
+   }
+  ],
+  "foto": "46 KB",
+  "largo": 0
+ },
+ "tasti-velocita": {
+  "q": [
+   [
+    "1",
+    632,
+    674
+   ],
+   [
+    "1.5",
+    632,
+    674
+   ],
+   [
+    "2",
+    632,
+    674
+   ]
+  ]
+ },
+ "fase-hl_intro": {
+  "minuto": 6,
+  "tele": [
+   {
+    "w": 876,
+    "h": 1060,
+    "css": "438x530"
+   },
+   {
+    "w": 657,
+    "h": 933,
+    "css": "438x622"
+   }
+  ],
+  "foto": "45 KB",
+  "largo": 0
+ },
+ "highlight-dopo-rientro": {
+  "fase": "hl_intro",
+  "tele": [
+   {
+    "w": 657,
+    "h": 991,
+    "css": "438x661"
+   }
+  ],
+  "foto": "12 KB",
+  "largo": 0
+ },
+ "pausa-tolta": {},
+ "fase-hl_choose": {
+  "minuto": 6,
+  "tele": [
+   {
+    "w": 657,
+    "h": 991,
+    "css": "438x661"
+   }
+  ],
+  "foto": "44 KB",
+  "largo": 0
+ },
+ "fase-hl_result": {
+  "minuto": 6,
+  "tele": [
+   {
+    "w": 657,
+    "h": 991,
+    "css": "438x661"
+   }
+  ],
+  "foto": "45 KB",
+  "largo": 0
+ },
+ "partita": {
+  "fasi": [
+   "playing",
+   "hl_intro",
+   "hl_choose",
+   "scelte",
+   "hl_result"
+  ]
+ }
+}

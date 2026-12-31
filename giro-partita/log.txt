@@ -1,0 +1,12 @@
+OK  fase-playing {"minuto":1,"tele":[{"w":876,"h":1058,"css":"438x529"},{"w":562,"h":673,"css":"375x449"}],"foto":"46 KB","largo":0} · 2518 MB
+OK  tasti-velocita {"q":[["1",632,674],["1.5",632,674],["2",632,674]]} · 2518 MB
+OK  fase-hl_intro {"minuto":6,"tele":[{"w":876,"h":1060,"css":"438x530"},{"w":657,"h":933,"css":"438x622"}],"foto":"45 KB","largo":0} · 2832 MB
+OK  highlight-dopo-rientro {"fase":"hl_intro","tele":[{"w":657,"h":991,"css":"438x661"}],"foto":"12 KB","largo":0} · 2845 MB
+OK  pausa-tolta {} · 2850 MB
+OK  fase-hl_choose {"minuto":6,"tele":[{"w":657,"h":991,"css":"438x661"}],"foto":"44 KB","largo":0} · 2866 MB
+  scelte ["","🛡️ Proteggi palla e scarica su PERRIN F","💥 Conclusione potente TIRO · 61 Più ris","🔄 Girata secca e tiro TECNICA · 55 Risc"]
+OK  fase-hl_result {"minuto":6,"tele":[{"w":657,"h":991,"css":"438x661"}],"foto":"45 KB","largo":0} · 2866 MB
+OK  partita {"fasi":["playing","hl_intro","hl_choose","scelte","hl_result"]} · 2866 MB
+FINE grande: 8 controlli, da guardare 0: 
+[iphone grande] memoria piu' alta della pagina 2866 MB (WPEWebProcess) · errori di pagina 0: 
+uscita 0

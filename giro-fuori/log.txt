@@ -1,0 +1,6 @@
+OK  scena3d-gala {"tele":[{"w":628,"h":1089,"css":"440x763"},{"w":628,"h":443,"css":"440x310"}],"foto":"32 KB","largo":0} · 2165 MB
+OK  scena3d-dopo-rientro {"tele":[{"w":628,"h":1089,"css":"440x763"},{"w":628,"h":443,"css":"440x310"}],"foto":"34 KB","viva":4,"largo":0} · 2413 MB
+OK  scena3d-grafica-persa {"persa":"persa","tele":[{"w":628,"h":1089,"css":"440x763"},{"w":628,"h":443,"css":"440x310"}],"foto":"34 KB","largo":0} · 2413 MB
+FINE grande: 3 controlli, da guardare 0: 
+[iphone grande] memoria piu' alta della pagina 2413 MB (WPEWebProcess) · errori di pagina 0: 
+uscita 0

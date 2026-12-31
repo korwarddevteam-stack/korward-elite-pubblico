@@ -1,0 +1,7 @@
+OK  apertura {"ms":24679,"ua":"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like G","offscreen":"function","g3981":true,"gl2":true,"dpr":3,"w":440,"h":763,"audioSession":"undefined","versione":"7.999.840","largo":0} · 609 MB
+OK  nuova-carriera {"largo":0} · 1166 MB
+OK  salvataggio {"prima":"Samuelito Vairo|12|38|93|FC Merseyside","ricarica":true,"chiusura":true,"largo":0,"tagliati":["Adesso"]} · 1664 MB
+OK  audio-primo-tocco {"prima":{"stati":[]},"dopo":{"stati":["running"]}} · 1664 MB
+FINE grande: 4 controlli, da guardare 0: 
+[iphone grande] memoria piu' alta della pagina 1664 MB (WPEWebProcess) · errori di pagina 0: 
+uscita 0
