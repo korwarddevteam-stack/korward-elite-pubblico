@@ -19,7 +19,7 @@ const srv = await startServer(), b = await launchBrowser();
 async function giro([w, h]) {
   const T = w + 'x' + h, ctx = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: +(E.CPM_DPR || 1), isMobile: true, hasTouch: true, serviceWorkers: 'block' }); await installCdnRoutes(ctx);
   const page = await ctx.newPage(), err = []; page.on('pageerror', e => err.push(String(e.message).slice(0, 160)));
-  await page.addInitScript(([s, r]) => { Object.assign(window, { __CPM_GLB: true, __CPM_DISCO502: 1, __CPM_DISCO3034: 1, __CPM_PRES142: {} }, r ? { __CPM_NO_G4036: 1 } : {}); try { if (!localStorage.getItem('cpm-v3')) localStorage.setItem('cpm-v3', s); } catch (e) {} }, [JSON.stringify(S), ROSSO]);
+  await page.addInitScript(([s, r, f]) => { Object.assign(window, { __CPM_GLB: true, __CPM_DISCO502: 1, __CPM_DISCO3034: 1, __CPM_PRES142: {} }, f ? { __CPM_G2794: 1 } : {}, r ? { __CPM_NO_G4036: 1 } : {}); try { if (!localStorage.getItem('cpm-v3')) localStorage.setItem('cpm-v3', s); } catch (e) {} }, [JSON.stringify(S), ROSSO, E.CPM_FILO !== '0']);
   await page.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 });
   await page.waitForFunction(() => document.getElementById('root').children.length > 0, null, { timeout: 90000 }); await sleep(1500);
   await page.locator('button,[role=button]').filter({ hasText: /Continua/ }).first().click({ timeout: 20000 }); await page.waitForFunction(() => window.__CPM_CAREER, null, { timeout: 60000 }); await sleep(3000);
