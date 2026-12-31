@@ -247,3 +247,15 @@ Nessun testo tagliato, nessuno scorrimento orizzontale, nessuna sovrapposizione 
 - «Continua» in hl_result scende di 14 px una volta all'apertura del risultato (minore).
 - Possesso 80-20 al 6' sopra le 40 passate: è il conto dei passaggi, non il difetto corretto il 30/12.
 412 px non girato in questo giro. Foto: giri/bug-carriera-3012/partita2d-384-finale.png, partita2d-360-inizio.png.
+
+### Seguito (coordinatore 01:18): riquadro dei tiri e «Continua»
+- Tiri «un minuto dopo la telecronaca», MISURATO su una partita vera (registro a 50 ms): il motore conta il tiro 1-4 s PRIMA della
+  riga di telecronaca. Il difetto era il riquadro (striscia di PannelloLive2D): a ogni ritorno al campo 2D dopo un highlight rinasceva
+  e per 20-150 ms scriveva tiri 0-0, in porta 0-0 (9 ritorni su 9). Ora il primo disegno legge subito il tabellino. Rosso
+  `__CPM_NO_GZERI`. Guardiano `npm run riquadro-zeri` (partita vera dal salvataggio Salerno, verde 0 ritorni a zero su 3, rosso 1 su 1).
+- «Continua» dell'esito scendeva di 14 px: era l'entrata del riquadro (translateY 14 px). Ora compare sul posto, solo dissolvenza.
+  Rosso `__CPM_NO_GFERMO14`. Lo stesso guardiano pretende 0 spostamenti nel verde (prima 1 per partita, 2 su 2); il braccio rosso non
+  lo pretende perché il campionamento a 700 ms lo prende solo a volte (dichiarato).
+- «Salienti» che saltava dopo la sostituzione: corretto da «Correggere gli ultimi difetti del backlog» (3c2d7d93).
+- Catena grafica verde (test:logic, save-compat, design-system, griglia-mobile). La catena completa non è girata in sessione: è UI della
+  partita, il motore non è toccato.
