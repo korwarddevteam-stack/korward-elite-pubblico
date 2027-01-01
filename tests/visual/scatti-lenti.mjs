@@ -35,7 +35,7 @@ const ctx = await browser.newContext({ viewport: { width: 412, height: 816 }, de
 const page = await ctx.newPage(); const errori = []; page.on('pageerror', e => errori.push(String(e.message).slice(0, 140)));
 await page.route(/^https?:\/\//, r => /^https?:\/\/(localhost|127)/.test(r.request().url()) ? r.fallback() : r.abort());
 await page.addInitScript(o => { if (!sessionStorage.getItem('ps')) { sessionStorage.setItem('ps', '1'); localStorage.setItem('cpm-v3', o.s); if (o.l) { localStorage.setItem('cpm-qualita-auto', 'ridotta'); localStorage.setItem('cpm-folla-decl', '1'); } }
-  Object.assign(window, { __CPM_PRESENT: 1, __CPM_CINE: 1, __CPM_GLB: true, __CPM_TOD: 'night', __CPM_T196ON: 1, __CPM_GIOCO3919: 1, __CPM_REALWAIT: 1 }, o.f);
+  Object.assign(window, { __CPM_PRESENT: 1, __CPM_CINE: 1, __CPM_GLB: true, __CPM_TOD: 'night', __CPM_T196ON: 1, __CPM_GIOCO3919: 1, __CPM_REALWAIT: 1 }, o.i ? { __CPM_COMEVERO703: 1 } : {}, o.f);
   const F = window.__F = { on: false, fr: [], cur: null, vuoti: false };
   const RAF = window.requestAnimationFrame.bind(window);
   window.requestAnimationFrame = cb => RAF(ts => { if (!F.on) return cb(ts); if (!F.cur || F.cur.ts !== ts) { if (F.cur) F.fr.push(F.cur); let ph = null, k = null; try { ph = window.__CPM_PHASE(); k = window.__CPM_CURSIT().gi; } catch (e) {} const cop = ph === 'hl_intro' && !!document.querySelector('[data-cpm="vista2d"]'); F.cur = { cop, ts, a: performance.now(), js: 0, ph, k }; }
@@ -45,26 +45,30 @@ await page.addInitScript(o => { if (!sessionStorage.getItem('ps')) { sessionStor
   const G = WebGL2RenderingContext.prototype; const dE = G.drawElements, dA = G.drawArrays, dI = G.drawElementsInstanced, aI = G.drawArraysInstanced;
   G.drawElements = function (m, c, t, x) { if (F.cur) { F.cur.dc = (F.cur.dc | 0) + 1; F.cur.tri = (F.cur.tri | 0) + c / 3; } return dE.call(this, m, F.vuoti ? 0 : c, t, x); }; G.drawArrays = function (m, f, c) { return dA.call(this, m, f, F.vuoti ? 0 : c); };
   G.drawElementsInstanced = function (m, c, t, x, n) { if (F.cur) { F.cur.dc = (F.cur.dc | 0) + 1; F.cur.tri = (F.cur.tri | 0) + c / 3 * n; } return dI.call(this, m, F.vuoti ? 0 : c, t, x, n); }; G.drawArraysInstanced = function (m, f, c, n) { return aI.call(this, m, f, F.vuoti ? 0 : c, n); };
-}, { s: SAVE, f: FL, l: process.env.CPM_RIDOTTA === '1', c: process.env.CPM_CENSO === '1' });
+}, { s: SAVE, f: FL, l: process.env.CPM_RIDOTTA === '1', c: process.env.CPM_CENSO === '1', i: process.env.CPM_FASE === 'ingresso' });
 await page.goto(`http://localhost:${port}/?cpmtest=1`, { waitUntil: 'load' });
 await page.waitForFunction(() => [...document.querySelectorAll('button')].some(b => /continua/i.test(b.textContent || '')), null, { timeout: 60000 });
 await page.getByText('Continua', { exact: false }).first().click({ timeout: 5000 });
 await page.waitForFunction(() => !!window.__CPM_CAREER, null, { timeout: 60000 }); await sleep(1500);
 await page.evaluate(() => { try { window.__CPM_CAREER.dismiss(); } catch (e) {} window.__CPM_CAREER.playMatch(); });
-const cdp = await ctx.newCDPSession(page); let via = false, n = 0, ult = null, tCh = 0; const t0 = Date.now(), fasi = [];
+const cdp = await ctx.newCDPSession(page); let via = false; const ING = process.env.CPM_FASE === 'ingresso';/* misura l'ingresso in campo invece degli highlight */ const parti = async () => { via = true;
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: CPU }); if (PROF) { await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', { interval: 1000 }); await cdp.send('Profiler.start'); }
+    await page.evaluate(f => { __F.vuoti = f; window.segna4054 = function segna4054() { const a = performance.now(); while (performance.now() - a < 30); return a; }; __F.t0 = window.segna4054(); __F.on = true; }, FREDDA); };
+let n = 0, ult = null, tCh = 0; const t0 = Date.now(), fasi = [];
 while (Date.now() - t0 < +(process.env.CPM_TETTO || 300) * 1000) {
   const ph = await page.evaluate(() => window.__CPM_PHASE && window.__CPM_PHASE()).catch(() => null);
   if (ph !== ult) { fasi.push(ph + '@' + Math.round((Date.now() - t0) / 1000)); if (/^hl_/.test(ult || '') && !/^hl_/.test(ph || '') || ult === 'hl_result' && ph === 'hl_intro') { n++; if (n >= NHL) break; } ult = ph; tCh = Date.now(); }
+  if (ING && ph === 'walkout' && !via && await page.evaluate(() => !!(window.__CPM_ATT703V && window.__CPM_ATT703V.tolta))) { await parti(); }
+  if (ING && via && ph !== 'walkout') break;
   if (ph === 'matchday') { await page.locator('[data-cpm="solo-243"]').first().tap({ timeout: 3000 }).catch(() => {}); await sleep(800); }
   else if (ph === 'formations') await page.evaluate(() => { const bs = [...document.querySelectorAll('button')].filter(b => b.offsetParent !== null); const x = bs.find(b => /Ingresso in campo|Siamo pronti|Diplomatico|Continua/i.test(b.textContent || '') && !/Salta/i.test(b.textContent || '')); if (x) x.click(); });
-  else if (ph === 'playing' && !via) { via = true; await sleep(300);
-    await cdp.send('Emulation.setCPUThrottlingRate', { rate: CPU }); if (PROF) { await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', { interval: 1000 }); await cdp.send('Profiler.start'); }
-    await page.evaluate(f => { __F.vuoti = f; window.segna4054 = function segna4054() { const a = performance.now(); while (performance.now() - a < 30); return a; }; __F.t0 = window.segna4054(); __F.on = true; }, FREDDA); }
+  else if (ph === 'playing' && !via) { await sleep(300); await parti(); }
   else if (ph === 'playing') await page.evaluate(() => { window.__CPM_QUEUE_REACTIVE && window.__CPM_QUEUE_REACTIVE(); }).catch(() => {});
   else if (ph === 'hl_choose' && Date.now() - tCh > 4000) await page.evaluate(() => window.__CPM_RESOLVE && window.__CPM_RESOLVE(0)).catch(() => {});
   await sleep(250);
 }
-const D = await page.evaluate(() => { __F.on = false; if (window.__SY) console.log('x'); return { sy: window.__SY && Object.entries(__SY).map(([k, v]) => [k, v[0], v[1].size]).sort((a, b) => b[1] - a[1]).slice(0, 45), t0: __F.t0, fr: __F.fr, q: window.__CPM_Q1632 && __CPM_Q1632.scena, ada: window.__CPM_ADA547 && __CPM_ADA547.pr }; });
+page.on('console', m => { if (/^ingresso/.test(m.text())) console.log(m.text()); });
+const D = await page.evaluate(() => { __F.on = false; console.log("ingresso "+JSON.stringify([window.__CPM_I4058&&{li:__CPM_I4058.li,da:__CPM_I4058.da,ms:__CPM_I4058.ms,c:__CPM_I4058.copiati,p:__CPM_I4058.propri}])); if (window.__SY) console.log('x'); return { sy: window.__SY && Object.entries(__SY).map(([k, v]) => [k, v[0], v[1].size]).sort((a, b) => b[1] - a[1]).slice(0, 45), t0: __F.t0, fr: __F.fr, q: window.__CPM_Q1632 && __CPM_Q1632.scena, ada: window.__CPM_ADA547 && __CPM_ADA547.pr }; });
 let prof = null; if (PROF) prof = (await cdp.send('Profiler.stop')).profile;
 await browser.close(); srv.close();
 /* tratti: ingresso = primo secondo di hl_intro · preparazione = resto fino alla scelta · scelta · calcio = primi 1,5 s dell'esito · esito = resto */
