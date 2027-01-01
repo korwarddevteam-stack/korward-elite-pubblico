@@ -15,3 +15,7 @@ GitHub ha mostrato due limiti del 4071: in scena 17 il compagno scendeva a 0,138
 Ora lo sguardo parte prima (quando chi riceve è a metà strada dal bordo), l'ottica si apre solo se pallone e compagno non ci stanno insieme, e dopo il colpo si richiude più in fretta. Otto punti di cross: bordo 0,77-0,92, altezza 0,146-0,175 (misurati con la chiusura a 4/s; la consegna usa 2,5/s, più prudente sul bordo: scena 17 0,81 e 0,168; dal fondo 0,88-0,90 e 0,135-0,141).
 
 **deviazione-804**: su GitHub una deviazione su cinque non si vedeva, ogni volta in una partita diversa. Il difensore parte da 2,1 a 3,7 u, al limite della corsa vera fissata dal 3943; appena oltre il 3D rinuncia, ed è giusto. La prova rigioca una volta la sola partita con una rinuncia «lontano»; ogni altro motivo resta rosso.
+
+# Giro 4073 · PO-4300 — cross-area-1281 provoca i suoi cross (solo prova)
+
+Su GitHub (corsa 53085542953) la partita vera col seme 7 è finita senza nessun cross: «non giudicato», dopo nove minuti. Due ore prima, stessa prova e quasi stesso codice, era verde. Ora la prova provoca tre cross riusciti (gi16, gi17, gi46) e gira anche il braccio rosso: 50 secondi. Soglie invariate; il compagno si giudica fino a un secondo dopo il suo colpo, perché dopo la camera segue il pallone in rete.

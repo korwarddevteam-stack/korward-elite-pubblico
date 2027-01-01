@@ -1,67 +1,33 @@
 #!/usr/bin/env node
-/* [giro 1281 PO-1508] GUARDIANO «stacco sull'area dopo il tuo cross». Partita vera (salvataggio S12, pilota automatico, corpi accesi,
-   teatro e costruzione accesi, notte, 412x915): il seme 7 ha due cross riusciti dell'eroe con conclusione del compagno.
-   Il testimone __CPM_W1281 (src/12, in entrambi i bracci) annota per fotogramma, dal cross partito alla fine della scena, pallone e
-   compagno che attacca il cross nel fotogramma DISEGNATO e l'altezza apparente del compagno.
-   Verde: almeno uno stacco (__CPM_C1281), pallone nel quadro >= 90% dei fotogrammi, compagno nel quadro >= 85%, altezza mediana del
-   compagno >= 0,07 (prima dello stacco era una figurina in cima allo schermo), eroe mai oltre 0,40 dello schermo (la camera non gli passa addosso).
-   Rosso: CPM_ROSSO1281=1 arma __CPM_NO_G1281 e il guardiano deve uscire rosso. Uso: npm run cross-area-1281 */
+/* [giro 1281 PO-1508] GUARDIANO «stacco sull'area dopo il tuo cross».
+   [giro 4073 PO-4300] I cross si PROVOCANO (film-1700.mjs a passo fisso, corpi accesi, 412 px: gi16, gi17 e gi46, cross riuscito dell'eroe). Prima si giocava una partita vera col seme 7: nove minuti, e su GitHub
+   (corsa 53085542953) nessun cross arrivava, cioe' «non giudicato». Le soglie sono quelle di prima.
+   Il testimone __CPM_W1281 (src/12, in entrambi i bracci) annota per fotogramma, dal cross partito alla fine della scena, pallone e compagno che attacca il cross nel fotogramma DISEGNATO.
+   Verde: uno stacco per scena (__CPM_C1281), pallone nel quadro >= 90% dei fotogrammi, compagno nel quadro >= 85%, altezza mediana del compagno >= 0,07, eroe mai oltre 0,40 dello schermo.
+   Rosso (__CPM_NO_G1281), nella stessa corsa: nessuno stacco, e almeno una delle tre misure deve cadere. Uso: npm run cross-area-1281 */
+import { spawn } from 'node:child_process';
 import fs from 'node:fs';
-if (!process.env.CPM_CHROME && fs.existsSync('/opt/pw-browsers/chromium')) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
-const { startServer, launchBrowser, installCdnRoutes, sleep } = await import('./lib/harness.mjs');
-const save = JSON.parse(fs.readFileSync(new URL('./fixtures/save-190-s12-ovr93.json', import.meta.url)));
-const ROSSO = process.env.CPM_ROSSO1281 === '1', SEMI = (process.env.CPM_SEMI || '7').split(',').map(Number);
-const srv = await startServer(); const b = await launchBrowser();
-async function gioca(sd) {
-  const ctx = await b.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 1 });
-  const page = await ctx.newPage(); await installCdnRoutes(page);
-  const errori = []; page.on('pageerror', e => errori.push(String(e).slice(0, 200)));
-  const sv = JSON.parse(JSON.stringify(save)); const pl = sv.player || sv; pl.name = pl.name + ' ' + sd;
-  await page.addInitScript(([s, rosso]) => { window.__CPM_GLB = true; window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; window.__CPM_TOD = 'night';
-    window.__CPM_NO_G2253 = 1; window.__CPM_NO_G2822 = 1; /* il 2253 ridistribuisce le scene dell'eroe: spento, il seme ritrova i due cross su cui sono tarate le soglie */
-    window.__CPM_NO_G2275 = 1; /* [giro 2275] dopo una respinta lunga la camera resta su chi ha tirato e lascia andare il pallone: lo giudica respinta-lunga-2275, qui si misura la sola regola 1281 */
-    window.__CPM_NO_G2658 = 1; /* [giro 2658] sul cross parato il primo piano resta sul portiere e lascia andare la respinta: lo giudica parata-cross-2658 */
-    window.__CPM_REC1281 = 1; if (rosso) window.__CPM_NO_G1281 = 1; localStorage.setItem('cpm-match-speed', '1');
-    if (!sessionStorage.getItem('__p1281')) { localStorage.setItem('cpm-v3', JSON.stringify(s)); sessionStorage.setItem('__p1281', '1'); } }, [sv, ROSSO]);
-  await page.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 90000 });
-  await page.waitForFunction(() => !!document.getElementById('root').children.length, null, { timeout: 60000 }); await sleep(1200);
-  try { await page.getByText('Continua', { exact: false }).first().click({ timeout: 5000 }); } catch (e) {}
-  await page.waitForFunction(() => !!window.__CPM_CAREER, null, { timeout: 20000 }); await sleep(1500);
-  try { await page.evaluate(() => window.__CPM_CAREER.dismiss()); } catch (e) {}
-  await page.evaluate(() => window.__CPM_CAREER.playMatch());
-  await page.waitForFunction(() => window.__CPM_PHASE && window.__CPM_PHASE() === 'playing', null, { timeout: 90000 }).catch(() => {});
-  await page.evaluate(s => window.__CPM_AUTOPLAY && window.__CPM_AUTOPLAY(true, { seed: s, policy: 'shot', tickMs: 150 }), sd);
-  const t0 = Date.now(); let ph = '', hl = 0, prev = '';
-  while (Date.now() - t0 < 420000) {
-    try { ph = await page.evaluate(() => window.__CPM_PHASE && window.__CPM_PHASE()); } catch (e) { break; }
-    if (ph === 'ended' || ph === 'ceremony') break;
-    if (ph && ph.startsWith('hl_') && !(prev || '').startsWith('hl_')) { hl++; if (hl > 7) break; }
-    prev = ph || ''; await sleep(300);
-  }
-  const W = await page.evaluate(() => ({ w: window.__CPM_W1281 || [], c: window.__CPM_C1281 | 0 })).catch(() => ({ w: [], c: 0 }));
-  await ctx.close().catch(() => {});
-  return { sd, hl, errori, ...W };
-}
-const ris = []; for (const sd of SEMI) ris.push(await gioca(sd));
-await b.close().catch(() => {}); srv.close();
-if (process.env.CPM_DUMP) fs.writeFileSync(process.env.CPM_DUMP, JSON.stringify(ris.map(r => r.w)));
-const W = ris.flatMap(r => r.w), C = ris.reduce((a, r) => a + r.c, 0), err = ris.flatMap(r => r.errori);
-const dentro = p => p && p[2] < 1 && Math.abs(p[0]) <= 0.95 && Math.abs(p[1]) <= 0.95;
-const conR = W.filter(w => w.r), scene = new Set(W.map(w => w.k)).size;
-const qb = W.length ? W.filter(w => dentro(w.b)).length / W.length : 0, qr = conR.length ? conR.filter(w => dentro(w.r)).length / conR.length : 0;
-const hs = conR.filter(w => dentro(w.r)).map(w => w.h).sort((a, b) => a - b), hm = hs.length ? hs[Math.floor(hs.length / 2)] : 0;
-console.log(`scene di cross ${scene} · fotogrammi ${W.length} (con compagno ${conR.length}) · stacchi ${C} · errori ${err.length}`);
-console.log(`pallone nel quadro ${(qb * 100).toFixed(1)}% · compagno nel quadro ${(qr * 100).toFixed(1)}% · altezza mediana compagno ${hm.toFixed(3)}`);
-const motivi = [];
-if (scene < 1 || W.length < 20) motivi.push('nessuna scena di cross giudicabile (non giudicato)');
-if (err.length) motivi.push('errori di pagina: ' + err[0]);
-if (C < 1) motivi.push('nessuno stacco');
-if (qb < 0.9) motivi.push(`pallone nel quadro ${(qb * 100).toFixed(1)}% < 90%`);
-if (qr < 0.85) motivi.push(`compagno nel quadro ${(qr * 100).toFixed(1)}% < 85%`);
-const em = Math.max(0, ...W.filter(w => w.e != null).map(w => w.e));
-console.log(`eroe nel quadro dopo lo stacco: altezza massima ${em.toFixed(3)}`);
-if (!ROSSO && em > 0.4) motivi.push(`eroe gigante in primo piano: ${em.toFixed(3)} > 0,40`);
-if (hm < 0.07) motivi.push(`compagno piccolo: ${hm.toFixed(3)} < 0,07`);
-const braccio = ROSSO ? 'ROSSO (__CPM_NO_G1281)' : 'VERDE';
-if (motivi.length) { console.log(`❌ ${braccio}: ` + motivi.join(' · ')); process.exit(1); }
-console.log(`✅ ${braccio}: stacco sull'area, pallone e compagno nel quadro`);
+import os from 'node:os';
+import path from 'node:path';
+const SCENE = (process.env.CPM_GI || '16,17,46').split(',');
+const film = (gi, rosso) => new Promise(ok => {
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'ca1281-'));
+  const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: ['ignore', 'ignore', 'inherit'], env: { ...process.env, CPM_OUT: d, CPM_GI: gi, CPM_AZ: 0, CPM_ESITO: 'success', CPM_OGNI: 0, CPM_SEC: '6',
+    CPM_ARRAY: '__CPM_W1281,__CPM_C1281', CPM_FLAGS: '__CPM_REC1281' + (rosso ? ',__CPM_NO_G1281' : '') } });
+  p.on('exit', () => { let S = {}; try { S = JSON.parse(fs.readFileSync(d + '/array.json')); } catch (e) {} fs.rmSync(d, { recursive: true, force: true }); ok({ gi, W: S.__CPM_W1281 || [], c: S.__CPM_C1281 | 0 }); });
+});
+const dentro = p => !!p && p[2] < 1 && Math.abs(p[0]) <= 0.95 && Math.abs(p[1]) <= 0.95;
+/* il compagno si giudica dal cross fino a un secondo (30 fotogrammi) dopo il suo colpo: poi la camera segue il pallone in rete e lui esce (misurato 58 fotogrammi dopo, uguale con e senza il giro 4071) */
+const misura = ({ gi, W, c }) => { let q = 0; for (let i = 1; i < W.length; i++) { if (W[i].d < W[q].d) q = i; else if (W[q].d < 2 && W[i].d > W[q].d + 0.3) break; }
+  const R = W.slice(0, q + 31).filter(w => w.r), h = R.filter(w => dentro(w.r)).map(w => w.h).sort((a, b) => a - b);
+  return { scena: 'gi' + gi, n: W.length, conR: R.length, stacchi: c, pallone: W.length ? +(W.filter(w => dentro(w.b)).length / W.length).toFixed(2) : 0, compagno: R.length ? +(R.filter(w => dentro(w.r)).length / R.length).toFixed(2) : 0,
+    alto: h.length ? +h[h.length >> 1].toFixed(3) : 0, eroe: +Math.max(0, ...W.filter(w => w.e != null).map(w => w.e)).toFixed(3) }; };
+let ko = 0; const no = m => { console.log('✗ ' + m); ko++; };
+const M = { verde: [], rosso: [] };
+for (const r of [false, true]) M[r ? 'rosso' : 'verde'] = (await Promise.all(SCENE.map(g => film(g, r)))).map(misura);
+for (const b of ['verde', 'rosso']) for (const s of M[b]) { console.log(`  ${b} ${JSON.stringify(s)}`); if (s.n < 20 || s.conR < 8) no(`${b} ${s.scena}: non giudicato (${s.n} fotogrammi, ${s.conR} col compagno)`); }
+for (const s of M.verde) { if (s.stacchi < 1) no(`${s.scena}: nessuno stacco`); if (s.pallone < 0.9) no(`${s.scena}: pallone nel quadro ${s.pallone}`); if (s.compagno < 0.85) no(`${s.scena}: compagno nel quadro ${s.compagno}`);
+  if (s.alto < 0.07) no(`${s.scena}: compagno piccolo ${s.alto}`); if (s.eroe > 0.4) no(`${s.scena}: eroe gigante in primo piano ${s.eroe}`); }
+for (const s of M.rosso) { if (s.stacchi) no(`rosso ${s.scena}: c'e' ancora lo stacco`); if (s.pallone >= 0.9 && s.compagno >= 0.85 && s.alto >= 0.07) no(`rosso ${s.scena}: non mostra il difetto`); }
+console.log(ko ? '❌ cross-area-1281 ROSSO' : '✅ cross-area-1281 verde');
+process.exit(ko ? 1 : 0);
