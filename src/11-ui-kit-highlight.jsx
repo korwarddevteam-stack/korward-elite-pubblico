@@ -2717,6 +2717,22 @@ function torce1733(parent,liste,alto){
       "gl_PointSize=clamp(uH*1.05*projectionMatrix[1][1]*0.5/-mv.z,5.0,30.0)*step(0.01,on);}",
     fragmentShader:"varying float vA;\nvoid main(){float d=length(gl_PointCoord-0.5)*2.0;if(d>1.0)discard;float c=smoothstep(0.34,0.10,d),h=pow(1.0-d,2.6)*0.55;gl_FragColor=vec4(vec3(0.93,0.97,1.0)*(c+h)*vA,1.0);}"}));
   m.frustumCulled=false;m.raycast=()=>{};m.visible=false;m.renderOrder=6;m.name='torce1733';parent.add(m);return {m,U,n:S.length};}
+/* [giro 4070 · coreografie nuove — rosso __CPM_NO_G4070] LE STELLE. Di notte ogni tifoso della curva alza il telefono acceso: chi sta dentro il disegno
+   (maschera(u,v) = 1) ha la luce bianca, gli altri la coprono col cartoncino colorato del club. Prima si accendono dal basso verso l'alto, poi il disegno
+   respira e ogni tanto un'onda di luce corre da un capo all'altro. Un punto per tifoso vero (niente luci sui posti vuoti), una sola geometria. */
+function stelle4070(posti,uvDi,maschera,c1){
+  const P=[],A=[],col=new THREE.Color(c1);for(let i=0;i<posti.length;i+=4){const uv=uvDi(posti[i],posti[i+1],posti[i+2]);if(!uv)continue;const h=(Math.imul((i>>2)+7,2654435761)>>>0)/4294967296;
+    P.push(posti[i]+Math.sin(posti[i+3])*0.3,posti[i+1]+1.85+h*0.35,posti[i+2]+Math.cos(posti[i+3])*0.3);A.push(uv[0],uv[1],maschera(uv[0],uv[1])?1:0,h);}
+  if(P.length<90)return null;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('aS',new THREE.Float32BufferAttribute(A,4));
+  const U={uT:{value:0},uA:{value:0},uH:{value:900},uC:{value:new THREE.Vector3(col.r,col.g,col.b)}};
+  const m=new THREE.Points(g,new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+    vertexShader:"attribute vec4 aS;uniform float uT;uniform float uA;uniform float uH;uniform vec3 uC;varying vec3 vC;\nvoid main(){vec3 p=position;float w=uT*1.3+aS.w*6.28;p.z+=0.05*sin(w);p.y+=0.04*cos(w*1.7);\n"+
+      "vec4 mv=modelViewMatrix*vec4(p,1.0);gl_Position=projectionMatrix*mv;float on=smoothstep(aS.y*0.55+aS.w*0.12,aS.y*0.55+aS.w*0.12+0.18,uA*1.4-0.15);"+
+      "float on2=smoothstep(0.0,0.6,uT-3.4-aS.y*1.2);float cy=mod(uT-6.0,6.5),dq=(cy*0.55-aS.x)*9.0,ond=step(6.0,uT)*exp(-dq*dq);"+
+      "float lit=aS.z*on2;vec3 bi=vec3(1.0,0.97,0.90),cl=uC*1.35+vec3(0.06);vC=mix(bi*0.55,mix(cl,bi*1.15,lit),on2)*on*(0.82+0.18*sin(uT*2.1+aS.w*40.0))*(1.0+1.1*ond);\n"+
+      "gl_PointSize=clamp(uH*(0.95+0.45*lit)*projectionMatrix[1][1]*0.5/-mv.z,4.0,26.0)*step(0.01,on);}",
+    fragmentShader:"varying vec3 vC;\nvoid main(){float d=length(gl_PointCoord-0.5)*2.0;if(d>1.0)discard;float c=smoothstep(0.55,0.15,d),h=pow(1.0-d,2.2)*0.5;gl_FragColor=vec4(vC*(c+h),1.0);}"}));
+  m.frustumCulled=false;m.raycast=()=>{};m.visible=false;m.renderOrder=7;m.name='stelle4070';return {m,U,n:A.length/4,accese:A.filter((v,i)=>i%4===2&&v>0).length};}
 /* [giro 1736 · PO-1963 — rosso __CPM_NO_G1736] LE GARE CHE CONTANO. Il bandierone copre-settore: una tela sola stesa sulle teste dell'anello basso, che si
    srotola dall'alto e ondeggia sotto le mani di chi la regge. a/b = [x,y] del bordo alto e basso (l'anello e' un piano inclinato), semi = mezza larghezza. */
 function _g1736(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1736);}
@@ -2843,21 +2859,28 @@ function tessere1732(posti,tx,modo,uvDi,cella){
   const m=new THREE.InstancedMesh(g,mat,n),M=new THREE.Matrix4(),q=new THREE.Quaternion(),E=new THREE.Euler(),P=new THREE.Vector3(),S=new THREE.Vector3(1,1,1);
   Q.forEach((c,k)=>{const i=c[0],yw=posti[i+3],h=(Math.imul(k+1,2654435761)>>>0)/4294967296;E.set(0,yw,0);q.setFromEuler(E);P.set(posti[i]+Math.sin(yw)*0.26,posti[i+1]+1.08,posti[i+2]+Math.cos(yw)*0.26);M.compose(P,q,S);m.setMatrixAt(k,M);iT.set([c[1],c[2],h,Math.abs(c[1]-0.5)*2],k*4);});
   g.setAttribute("iT",new THREE.InstancedBufferAttribute(iT,4));
-  const gira=(modo==='gira'||modo==='svela')?1:0,svela=modo==='svela'?1:0,netta=modo==='netta'?1:0,uA={get value(){return Math.min(1,mat.opacity/0.94);}},uT={get value(){return (typeof performance!=='undefined'?performance.now():0)*0.001;}};
+  const gira=(modo==='gira'||modo==='svela')?1:0,svela=modo==='svela'?1:0,netta=modo==='netta'?1:0,film=modo==='film'?1:0,f4=v=>(+v).toFixed(5),uA={get value(){return Math.min(1,mat.opacity/0.94);}},uT={get value(){return (typeof performance!=='undefined'?performance.now():0)*0.001;}};
   mat.onBeforeCompile=sh=>{sh.uniforms.uA=uA;sh.uniforms.uTm=uT;sh.uniforms.uOf={value:tx.offset};
     sh.vertexShader="attribute vec4 iT;uniform float uA;uniform float uTm;uniform vec2 uOf;varying vec2 vC;varying float vO;\n"+sh.vertexShader.replace("#include <begin_vertex>",[
       "float ap=clamp(uA*1.7-0.45*iT.w-0.25*iT.z,0.0,1.0);ap=ap*ap*(3.0-2.0*ap);",
       "vec3 p=vec3(position);float a=mix(1.75,-0.10+0.22*(iT.z-0.5)+0.05*sin(uTm*2.3+iT.z*40.0),ap);",
       "float lato=0.0,gy=0.10*(fract(iT.z*7.3)-0.5);",
+      /* [giro 4070 · coreografie nuove — rosso __CPM_NO_G4070] IL CARTONE: la tela e' un foglio di NC x NR fotogrammi e uOf.x conta i fotogrammi passati.
+         Ogni colonna cambia fotogramma con un fronte che corre lungo la curva (SP = quanti fotogrammi di ritardo fra un capo e l'altro); il cartoncino si chiude
+         di taglio prima del cambio e si riapre dopo, come le mani che lo girano. Dopo l'ultimo fotogramma se ne tengono HO fermi, poi si ricomincia. */
+      film?("float lf=max(0.0,uOf.x-"+f4(cella[4])+"*iT.x-0.05*iT.z);float L=float("+(cella[2]*cella[3])+"+"+cella[5]+"),fs=mod(floor(lf),L),fr=min(fs,float("+(cella[2]*cella[3]-1)+")),ff=fract(lf);"+
+        "float ch0=step(fs,float("+(cella[2]*cella[3]-1)+"))*step(0.5,lf),ch1=(fs+1.0>float("+(cella[2]*cella[3]-1)+")&&fs+1.0<L)?0.0:1.0;float sp=min(mix(1.0,smoothstep(0.0,0.12,ff),ch0),mix(1.0,1.0-smoothstep(0.88,1.0,ff),ch1));"+
+        "gy+=acos(clamp(0.04+0.96*sp,0.0,1.0));"):"",
       gira?"float kk=floor(uOf.x),f=(uOf.x-kk)*1.15,st=1.0-smoothstep(f-0.07,f+0.001,"+(svela?"iT.w*0.93+0.04*iT.z":"iT.x+0.04*(iT.z-0.5)")+");if(mod(kk,2.0)>0.5)st=1.0-st;gy+=st*3.14159;lato=step(0.5,st);":"",
       sci?"float ond=sin(6.2832*(uOf.x+iT.x*1.6)+iT.z*0.7);a*=1.0-ap;p.y-=0.05*(1.0-abs(position.x)*2.5);p.x+=0.16*ond*ap;p.y+=0.10*ap*abs(ond)+position.x*0.30*ond*ap;gy*=0.4;":"",
       "p.x=p.x*cos(gy);p.z+=position.x*sin(gy);",
       "p=vec3(p.x,p.y*cos(a),p.z+p.y*sin(a));p*=step(0.01,ap);p.y-=(1.0-ap)*0.35;",
+      film?("float fc=mod(fr,"+cella[2]+".0),fw=float("+(cella[3]-1)+")-floor(fr/"+cella[2]+".0);vC=vec2((clamp(iT.x+(uv.x-0.5)*"+f4(cella[0])+",0.003,0.997)+fc)/"+cella[2]+".0,(clamp(iT.y+(uv.y-0.5)*"+f4(cella[1])+",0.006,0.994)+fw)/"+cella[3]+".0);"):
       svela?("vC=vec2((iT.x+(uv.x-0.5)*"+cella[0].toFixed(5)+"*(1.0-2.0*lato))*0.5+lato*0.5,iT.y+(uv.y-0.5)*"+cella[1].toFixed(5)+");"):sci?"vC=vec2(uv.x,(floor(iT.z*2.999)+0.04+0.92*uv.y)/3.0);":gira?"vC=vec2(iT.x*0.5+lato*0.5,iT.y);":netta?("vC=iT.xy+vec2(uv.x-0.5,uv.y-0.5)*vec2("+cella[0].toFixed(5)+","+cella[1].toFixed(5)+");"):"vC=iT.xy+vec2(uOf.x,0.0);",
-      "vO=(0.86+0.16*fract(iT.z*13.7))*(0.90+0.10*uv.y);",
+      "vO=(0.86+0.16*fract(iT.z*13.7))*(0.90+0.10*uv.y);",film?"vO*=0.55+0.45*sp;":"",
       "vec3 transformed=p;"].join("\n"));
     sh.fragmentShader="varying vec2 vC;varying float vO;\n"+sh.fragmentShader.replace("#include <map_fragment>","vec4 tc=mapTexelToLinear(texture2D(map,vC));diffuseColor=vec4("+(largo2472()>0.7?"max(tc.rgb,vec3(0.020))":"tc.rgb")+"*vO,1.0);");};/* [giro 2472] un cartoncino nero prende luce: a zero sembrava un buco nella curva */
-  mat.customProgramCacheKey=()=>"tessere1732"+modo+(largo2472()>0.7?"n":"")+(netta||svela?cella.join():"");
+  mat.customProgramCacheKey=()=>"tessere1732"+modo+(largo2472()>0.7?"n":"")+(netta||svela||film?cella.join():"");
   m.frustumCulled=false;m.raycast=()=>{};m.userData.n1732=n;return m;
 }
 /* [giro 1671 PO-1898] IL PRATO SI LEGGEVA COME UN PANNO VERDE. Misurato a 412 px: rosso del pixel a zero (verde fluorescente), due sole fasce in
