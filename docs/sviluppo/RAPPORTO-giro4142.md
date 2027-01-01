@@ -28,7 +28,9 @@ Richieste di Antonio (1/1/2027): «l'azione può continuare dopo la respinta del
 Il primo giro delle prove ha trovato un difetto vero: nel seguito la camera cambiava verso fino a 3 volte (parata-quadro-3731, gi61). Ora durante il seguito si sposta più piano e cambia lato solo se conviene davvero: al massimo 2, guardiano verde.
 
 ## Guardiani cambiati
-- `respinta-1686` e la sola scena gi88 di `pallone-libero-2660` girano coi bracci senza 4142: giudicano chi si ferma sul pallone, che ora viene giocato di prima (lo giudica `respinta-4142`).
+- `respinta-1686`, `raccolta-1687` e `pallone-libero-2660` girano coi bracci senza 4142: giudicano chi si ferma sul pallone, che ora viene giocato di prima (lo giudica `respinta-4142`).
+
+Effetto da sapere: quando il portiere respinge restando in piedi (gi10), prima andava lui sul pallone 4 volte su 4, ora 1 su 4: nelle altre lo gioca prima qualcuno.
 
 ## Rossi che non vengono da qui (provati sulla 859)
 - `parata-vicina-2712`: rosso uguale sulla 859.
