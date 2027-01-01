@@ -1004,6 +1004,7 @@ const _FETTE23={mister:[0,0.30],procuratore:[0.30,0.50],giornalista:[0.50,0.70],
 /* volti dello staff classificati A VISTA (23/09, l'indice non ha il sesso); gli incerti 30, 244, 330, 344, 730 non stanno in nessuno dei due */
 const _LUCIDI1099=new Set([587]);/* [giro 1099] volti con riflesso di studio sul contorno: fuori dallo staff (vedi voltoId23) */
 const _STAFF_M23=new Set([7,59,73,87,101,159,173,187,201,259,273,287,301,359,373,387,401,459,473,487,501,559,573,587,601,659,673,687,701,759,773,787,801,859,873,887,901,955,973,991]);
+const _PROC_F4098=new Set([44,116,216,316,430,616,716,830]);/* [giro 4098] i volti delle procuratrici, solo loro */
 const _STAFF_F23=new Set([8,16,44,116,130,144,216,230,316,416,430,444,516,530,544,616,630,644,716,744,816,830,844,918,936]);
 /* [Antonio 29/12/2026 «Il presidente delle squadre non deve avere sempre lo stesso volto, a volte e' un po' cicciottello, a volte e' magro slanciato, un po' come nella realta'»]
    I PRESIDENTI. Tutti i club si dividevano CINQUE ritratti, e in 3D un corpo solo. Ora 32 ritratti loro (tools/ritratti/presidenti.py, ricavati dai nostri: nessuna persona vera), ognuno col
@@ -1061,6 +1062,9 @@ function voltoId23(tipo,chiave,salto){
     if(/^avatar-\d+$/.test(sl)){const c=candidatiEroe23(+sl.slice(7));return c.length?c[0]:null;}
     if(/^eroe(-|$)/.test(sl)||(E&&E.nome&&sl===_slugVolto(E.nome)))return voltoEroeId23();}
   if(t==="dirigente"&&/^presidente-/.test(sl)){const n=voltoPres(sl);if(n!=null)return n;}
+  /* [giro 4098 · PO-4325] ogni procuratore e procuratrice del gruppo ha il SUO volto (uomini fra gli uomini, donne fra le donne):
+     le donne sono otto volti dello staff tolti alle giornaliste, cosi' la tua procuratrice non fa anche le domande in sala stampa */
+  if(t==="procuratore"&&typeof AGENTI4098!=="undefined"&&!(typeof window!=='undefined'&&window.__CPM_NO_G4098)){for(const a of AGENTI4098)if(_slugVolto(a.n)===sl)return a.vo;}
   const riservato=voltoEroeId23();
   let pool;
   /* [giro 1095 · PO-1325, Antonio 20/12 «Le scene con i bambini devono essere credibili!»] i BAMBINI pescano solo fra i volti di 18-19
@@ -1074,7 +1078,7 @@ function voltoId23(tipo,chiave,salto){
      testa); procuratore/arbitro/dirigente/giornalista fra gli uomini piu' giovani; «giornalista_f» fra le donne (prima le
      giornaliste restavano senza volto). Rosso __CPM_NO_MISTER23 (le vecchie fette per indice). */
   if((_FETTE23[t]||t==="giornalista_f")&&!(typeof window!=='undefined'&&window.__CPM_NO_MISTER23)){
-    if(t==="giornalista_f")pool=I.s.filter(r=>_STAFF_F23.has(r.n));
+    if(t==="giornalista_f")pool=I.s.filter(r=>_STAFF_F23.has(r.n)&&!((typeof window==='undefined'||!window.__CPM_NO_G4098)&&_PROC_F4098.has(r.n)));
     else if(t==="mister")pool=I.s.filter(r=>r.e>=52&&_STAFF_M23.has(r.n)).sort((x,y)=>(y.e-x.e)||(x.n-y.n));
     else{const alt=I.s.filter(r=>r.e<52&&_STAFF_M23.has(r.n));const F={procuratore:[0,0.3],giornalista:[0.3,0.6],arbitro:[0.6,0.8],dirigente:[0.8,1]}[t]||[0,1];pool=alt.slice(Math.floor(F[0]*alt.length),Math.floor(F[1]*alt.length));}}
   else if(_FETTE23[t]){const [a,b]=_FETTE23[t];pool=I.s.slice(Math.floor(a*I.s.length),Math.floor(b*I.s.length));}
@@ -8097,6 +8101,76 @@ const AGENT_AMBITIONS=[
    in futuro non deve poter far cambiare procuratore a chi ce l'ha gia'. */
 const AGENT_NAME_POOL=["Marco Gestini","Luigi Pastore","Gianni Ferretti","Roberto Manconi","Fabio Lanzi","Sergio Donato","Andrea Turati","Claudio Venturi"];
 function agentNameFor(p){try{return AGENT_NAME_POOL[Math.abs(hashStr((p&&p.name)||"x"))%AGENT_NAME_POOL.length];}catch(_e){return AGENT_NAME_POOL[0];}}
+/* [giro 4098 · PO-4325, Antonio 01/01 «Vedo sempre lo stesso quasi per tutte le carriere, il famoso Lanzi. Può esserci anche un procuratore donna»]
+   MISURATO: il procuratore dipendeva SOLO dal nome del giocatore (hash del nome su 8 nomi, tutti uomini, e il volto su 6 ritratti):
+   chi ricomincia col suo nome ritrova sempre la stessa persona. Ora ogni carriera NUOVA sorteggia una volta (e salva) una persona vera
+   del gioco: nome, uomo o donna, Paese, volto fisso e modo di parlare; quasi sempre del Paese dell'eroe, a volte di fuori (e
+   l'«Internazionale» del catalogo viene da fuori). Le carriere in corso tengono chi hanno: il campo `agent` salvato non si riscrive.
+   Nomi inventati. Nessun effetto economico: archetipo, onorario e commissione restano quelli di prima. Rosso __CPM_NO_G4098. */
+const AGENTI4098=[
+  {n:"Ettore Bandinelli",s:"m",naz:"Italia",vo:7,voce:"diretta"},{n:"Sandro Moltrasi",s:"m",naz:"Italia",vo:173,voce:"formale"},
+  {n:"Dario Scalzotto",s:"m",naz:"Italia",vo:73,voce:"ironica"},{n:"Giada Ferraris",s:"f",naz:"Italia",vo:44,voce:"calorosa"},
+  {n:"Lucia Vantaggiato",s:"f",naz:"Italia",vo:316,voce:"diretta"},{n:"Rossana Pieroni",s:"f",naz:"Italia",vo:216,voce:"formale"},
+  {n:"Carla Mezzadri",s:"f",naz:"Italia",vo:430,voce:"ironica"},
+  {n:"Íñigo Larrazábal",s:"m",naz:"Spagna",vo:287,voce:"calorosa"},{n:"Nuria Castellví",s:"f",naz:"Spagna",vo:716,voce:"diretta"},
+  {n:"Tomás Albendea",s:"m",naz:"Spagna",vo:7,voce:"formale"},{n:"Marta Ezquerra",s:"f",naz:"Spagna",vo:830,voce:"ironica"},
+  {n:"Maryse Lacombe",s:"f",naz:"Francia",vo:616,voce:"formale"},{n:"Karim Belhadi",s:"m",naz:"Francia",vo:201,voce:"diretta"},
+  {n:"Antoine Perrichon",s:"m",naz:"Francia",vo:173,voce:"ironica"},{n:"Nadia Ouazzani",s:"f",naz:"Francia",vo:116,voce:"calorosa"},
+  {n:"Jutta Vogelsang",s:"f",naz:"Germania",vo:44,voce:"formale"},{n:"Henrik Wassermeyer",s:"m",naz:"Germania",vo:173,voce:"diretta"},
+  {n:"Birte Haldenwang",s:"f",naz:"Germania",vo:830,voce:"calorosa"},{n:"Lukas Brandhorst",s:"m",naz:"Germania",vo:73,voce:"ironica"},
+  {n:"Fiona Ashcombe",s:"f",naz:"Inghilterra",vo:830,voce:"ironica"},{n:"Gareth Pembley",s:"m",naz:"Inghilterra",vo:7,voce:"calorosa"},
+  {n:"Nadine Okafor-Lewis",s:"f",naz:"Inghilterra",vo:116,voce:"diretta"},{n:"Darren Whitlow",s:"m",naz:"Inghilterra",vo:359,voce:"formale"},
+  {n:"Inês Valadares",s:"f",naz:"Portogallo",vo:316,voce:"calorosa"},{n:"Rui Tavira",s:"m",naz:"Portogallo",vo:73,voce:"diretta"},
+  {n:"Filipa Casqueiro",s:"f",naz:"Portogallo",vo:716,voce:"formale"},
+  {n:"Cleide Amorim",s:"f",naz:"Brasile",vo:116,voce:"calorosa"},{n:"Jefferson Maciel",s:"m",naz:"Brasile",vo:359,voce:"ironica"},
+  {n:"Luciana Bittencourt",s:"f",naz:"Brasile",vo:430,voce:"formale"},{n:"Wagner Tolentino",s:"m",naz:"Brasile",vo:201,voce:"diretta"},
+  {n:"Verónica Iturralde",s:"f",naz:"Argentina",vo:430,voce:"diretta"},{n:"Gustavo Arrieta",s:"m",naz:"Argentina",vo:287,voce:"ironica"},
+  {n:"Silvina Echagüe",s:"f",naz:"Argentina",vo:216,voce:"calorosa"},
+  {n:"Marloes Verhagen",s:"f",naz:"Olanda",vo:44,voce:"diretta"},{n:"Joost Hendriksma",s:"m",naz:"Olanda",vo:173,voce:"calorosa"},
+  {n:"Femke Oosterwijk",s:"f",naz:"Olanda",vo:830,voce:"formale"},
+  {n:"Sofie Vanderhaeghen",s:"f",naz:"Belgio",vo:216,voce:"ironica"},{n:"Olivier Lambrechts",s:"m",naz:"Belgio",vo:7,voce:"formale"},
+  {n:"Yasmina Bouzidi",s:"f",naz:"Belgio",vo:116,voce:"calorosa"},
+];
+/* il modo di parlare: frasi d'apertura senza accordi di genere (valgono per lei e per lui) */
+const VOCI4098={
+  diretta:["Vado dritto al punto.","Due parole, chiare.","Senza giri di parole."],
+  calorosa:["Come stai? Prima di tutto questo.","Ti seguo sempre, lo sai.","Ci tengo a te, e si vede."],
+  formale:["Ho preparato un quadro preciso della situazione.","Metto in ordine i fatti, come sempre.","Ti riassumo la situazione con calma."],
+  ironica:["Il telefono ce l'ho io, tu pensa a segnare.","Ti porto buone notizie e un caffè.","Io tratto, tu giochi: funziona così."],
+};
+function _g4098(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G4098);}catch(_e){return true;}}
+function _mix4098(s){let h=hashStr(String(s))|0;h=Math.imul(h^(h>>>16),0x45d9f3b);h=Math.imul(h^(h>>>16),0x45d9f3b);return (h^(h>>>16))>>>0;}
+function agente4098(nome){if(!nome)return null;for(const a of AGENTI4098)if(a.n===nome)return a;return null;}
+/* il sorteggio di chi ti segue dal primo giorno: una volta per carriera (poi e' salvato). Sul banco il seme e' il nome
+   (riproducibile) o window.__CPM_SORTE4098; nel gioco vero un numero a caso, cosi' lo stesso nome non ritrova la stessa persona. */
+function scegliAgente4098(p){
+  const _p=p||{},W=typeof window!=='undefined'?window:{};
+  const sorte=W.__CPM_SORTE4098!=null?W.__CPM_SORTE4098:((typeof _CPM_TEST!=='undefined'&&_CPM_TEST)?0:Math.floor(Math.random()*1e9));
+  const h=_mix4098((_p.name||"x")+"|"+(_p.nation||"")+"|"+sorte);
+  const casa=AGENTI4098.filter(a=>a.naz===(_p.nation||"Italia")),fuori=AGENTI4098.filter(a=>a.naz!==(_p.nation||"Italia"));
+  const L=(casa.length&&(h%100)>=12)||!fuori.length?casa:fuori;/* circa una volta su otto arriva qualcuno da fuori */
+  return L[(h>>>8)%L.length];
+}
+function femArch4098(n){return n==="Economico"?"Economica":n==="Ambizioso"?"Ambiziosa":n;}
+function voceAgente4098(ag,k){const a=ag||{};const V=VOCI4098[a.voce]||null;if(!V)return "";return V[Math.abs(k|0)%V.length];}
+/* gli accordi al femminile dei testi che parlano del TUO procuratore (li applica lo strato di src/19 a cio' che va a schermo,
+   solo quando chi ti segue e' una donna). «un procuratore», «nessun procuratore» e il plurale restano generici. */
+function femProc4098(s){
+  if(typeof s!=='string'||(s.indexOf('rocurat')<0&&s.indexOf('ROCURAT')<0&&s.indexOf('ispondigli')<0&&s.indexOf('icenziandolo')<0&&s.indexOf('starei tranquillo')<0))return s;
+  const ART={il:"la",al:"alla",del:"della",dal:"dalla",nel:"nella",sul:"sulla"};
+  const cap=(a,x)=>a[0]===a[0].toUpperCase()?x[0].toUpperCase()+x.slice(1):x;
+  let t=s;
+  t=t.replace(/\b([Ii]l|[Aa]l|[Dd]el|[Dd]al|[Nn]el|[Ss]ul) (tuo|mio) ([Pp])rocuratore\b/g,(m,a,b,P)=>cap(a,ART[a.toLowerCase()])+" "+(b==="tuo"?"tua":"mia")+" "+P+"rocuratrice");
+  t=t.replace(/\b([Cc]ol|[Cc]on il) (tuo|mio) ([Pp])rocuratore\b/g,(m,a,b,P)=>cap(a,"con")+" la "+(b==="tuo"?"tua":"mia")+" "+P+"rocuratrice");
+  t=t.replace(/\b([Ii]l|[Aa]l|[Dd]el|[Dd]al|[Nn]el|[Ss]ul) ([Pp])rocuratore\b/g,(m,a,P)=>cap(a,ART[a.toLowerCase()])+" "+P+"rocuratrice");
+  t=t.replace(/\b([Cc]ol|[Cc]on il) ([Pp])rocuratore\b/g,(m,a,P)=>cap(a,"con")+" la "+P+"rocuratrice");
+  t=t.replace(/\b(tuo|mio|Tuo|Mio) ([Pp])rocuratore\b/g,(m,a,P)=>({tuo:"tua",mio:"mia",Tuo:"Tua",Mio:"Mia"}[a])+" "+P+"rocuratrice");
+  t=t.replace(/\brispondigli\b/g,"rispondile").replace(/\bLicenziandolo\b/g,"Licenziandola").replace(/\bIo starei tranquillo\b/g,"Io starei tranquilla");
+  /* cio' che resta al singolare e' il ruolo del tuo (Cambia procuratore, Procuratore): tranne dopo «un»/«nessun» */
+  t=t.replace(/([Pp])rocuratore\b/g,(m,P,o,str)=>/\b([Uu]n|[Nn]essun) $/.test(str.slice(Math.max(0,o-8),o))?m:P+"rocuratrice");
+  return t.replace(/PROCURATORE\b/g,"PROCURATRICE");
+}
+if(typeof window!=='undefined'){window.AGENTI4098=AGENTI4098;window.scegliAgente4098=scegliAgente4098;window.femProc4098=femProc4098;window.agente4098=agente4098;window.voceAgente4098=voceAgente4098;}
 
 /* L'INGAGGIO, in una funzione sola. Prima viveva inline dentro il bottone della card: da quando il
    reminder (§2) offre un secondo punto d'ingresso, avere due copie della stessa logica economica
@@ -8110,7 +8184,11 @@ function agentHirePatch(p,fee,amb,archId,nomeSc){
   const _ar=archId||(p.agentStyle==="global"?"commerciale":"prudente");/* [7.379.0 R6] col catalogo l'archetipo lo sceglie l'Eroe; senza, resta la deduzione dello stile */
   /* [7.376.0 R3] l'ambizione dichiarata all'incontro entra SUBITO nella memoria: e' il primo
      ricordo della relazione, e da li' in avanti piega i consigli (R1 `agentAdvice`). */
-  const _ag=(typeof agentInit==="function")?agentInit({id:_ar,arch:_ar,name:nomeSc||agentNameFor(p),season:p.season||1,week:p.week||1}):null;
+  /* [giro 4098] chi arriva: il candidato scelto (oggetto o nome) o, il primo giorno, una persona sorteggiata e salvata */
+  const _pers4098=_g4098()?(nomeSc&&typeof nomeSc==="object"?nomeSc:(nomeSc?agente4098(nomeSc):scegliAgente4098(p))):null;
+  const _nomeSc=nomeSc&&typeof nomeSc==="object"?(nomeSc.n||nomeSc.name):nomeSc;
+  const _ag=(typeof agentInit==="function")?agentInit({id:_ar,arch:_ar,name:(_pers4098&&_pers4098.n)||_nomeSc||agentNameFor(p),season:p.season||1,week:p.week||1}):null;
+  if(_ag&&_pers4098){_ag.sesso=_pers4098.s;_ag.naz=_pers4098.naz;_ag.voce=_pers4098.voce;}
   if(_ag&&amb&&typeof agentRemember==="function")_ag.memory=agentRemember(_ag.memory,{k:"ambizione",v:amb});
   return{..._np,
     agent:_ag||undefined,
@@ -8723,6 +8801,14 @@ function agentCandidates(p,escludi){
     const a=pool[i];if(a.id===ex)continue;
     let nm=AGENT_NAME_POOL[0];
     try{nm=AGENT_NAME_POOL[Math.abs(hashStr((_p.name||"x")+"|"+a.id))%AGENT_NAME_POOL.length];}catch(_e){}
+    /* [giro 4098] i candidati sono persone del gruppo: del tuo Paese, tranne l'«Internazionale» che viene da fuori; mai chi hai
+       adesso, mai due con lo stesso volto, la stessa carriera ritrova le stesse persone */
+    if(_g4098()){const naz=_p.nation||"Italia",ora=(_p.agent&&_p.agent.name)||null;
+      const usati=new Set(out.map(o=>o.pers4098&&o.pers4098.vo));const ag0=agente4098(ora);if(ag0)usati.add(ag0.vo);
+      const L=AGENTI4098.filter(x=>(a.id==="internazionale"?x.naz!==naz:x.naz===naz)&&x.n!==ora&&!usati.has(x.vo)&&!out.some(o=>o.name===x.n));
+      const L2=L.length?L:AGENTI4098.filter(x=>x.n!==ora&&!usati.has(x.vo)&&!out.some(o=>o.name===x.n));
+      if(L2.length){const x=L2[_mix4098((_p.name||"x")+"|"+a.id+"|"+(_p.season||1))%L2.length];
+        out.push({arch:a.id,nome:a.nome,desc:a.desc,forte:a.forte,name:x.n,sesso:x.s,naz4098:x.naz!==naz?x.naz:null,pers4098:x});continue;}}
     out.push({arch:a.id,nome:a.nome,desc:a.desc,forte:a.forte,name:nm});
   }
   return out;
@@ -98085,7 +98171,7 @@ AMB2576.mercato2805=(c)=>{const {T,V,scene,X,bx,cl,F,tela,piano,casa,due,sigla,s
   /* l'orologio a muro: le lancette sono di mesh e corrono */
   const OX=0.80,OY=1.96,OZ=ZF+0.05;cl(0.235,0.235,0.05,0x20242a,OX,OY,OZ-0.02,Math.PI/2,0,0,40);{const q=new T.Mesh(new T.CircleGeometry(0.212,40),new T.MeshStandardMaterial({roughness:0.6,emissive:0x5a554c,map:tela(256,256,(g,w,h)=>{g.fillStyle="#f7f3ea";g.fillRect(0,0,w,h);g.translate(w/2,h/2);for(let i=0;i<60;i++){g.save();g.rotate(i*Math.PI/30);g.fillStyle="#22262c";g.fillRect(i%5?-1:-3,-118,i%5?2:6,i%5?8:16);g.restore();}g.fillStyle="#22262c";g.font="800 40px 'Barlow Condensed',Arial,sans-serif";g.textAlign="center";g.textBaseline="middle";for(const [n,x,y] of [["12",0,-80],["3",82,3],["6",0,84],["9",-82,3]])g.fillText(n,x,y);})}));q.position.set(OX,OY,OZ+0.008);scene.add(q);q.name='quadrante';}
   const lancia=(l,w,col,z)=>{const g=new T.Group(),m=new T.Mesh(new T.BoxGeometry(w,l,0.006),new T.MeshStandardMaterial({color:col,roughness:0.5}));m.position.y=l/2-0.025;g.add(m);g.position.set(OX,OY,z);scene.add(g);return g;},ore=lancia(0.13,0.016,0x1c2025,OZ+0.016),mi=lancia(0.185,0.011,0x1c2025,OZ+0.024),se=lancia(0.205,0.005,0xd6342c,OZ+0.032);cl(0.013,0.013,0.012,0xd6342c,OX,OY,OZ+0.038,Math.PI/2,0,0,14);
-  const tM=tela(136,288,(g,w,h)=>{const a=g.createLinearGradient(0,0,0,h);a.addColorStop(0,"#17324a");a.addColorStop(1,"#0a1722");g.fillStyle=a;g.fillRect(0,0,w,h);g.fillStyle="#3e6d8f";g.beginPath();g.arc(w/2,92,36,0,7);g.fill();g.fillStyle="#dcebf6";g.beginPath();g.arc(w/2,82,14,0,7);g.fill();g.beginPath();g.ellipse(w/2,116,24,16,0,Math.PI,0);g.fill();g.fillStyle="#fff";g.textAlign="center";g.font="800 21px 'Barlow Condensed',Arial,sans-serif";g.fillText("PROCURATORE",w/2,160,w-14);g.font="600 17px 'Barlow Condensed',Arial,sans-serif";g.fillStyle="#9fd0a8";g.fillText("viva voce",w/2,184);g.fillStyle="#e03c36";g.beginPath();g.arc(w/2,240,21,0,7);g.fill();}),tel=_telefono2804(T,tM);tel.userData.schermo.color.setScalar(1);scene.add(tel);const lTel=new T.PointLight(0x9cc4ff,0.4,1.3,1.4);scene.add(lTel);
+  const tM=tela(136,288,(g,w,h)=>{const a=g.createLinearGradient(0,0,0,h);a.addColorStop(0,"#17324a");a.addColorStop(1,"#0a1722");g.fillStyle=a;g.fillRect(0,0,w,h);g.fillStyle="#3e6d8f";g.beginPath();g.arc(w/2,92,36,0,7);g.fill();g.fillStyle="#dcebf6";g.beginPath();g.arc(w/2,82,14,0,7);g.fill();g.beginPath();g.ellipse(w/2,116,24,16,0,Math.PI,0);g.fill();g.fillStyle="#fff";g.textAlign="center";g.font="800 21px 'Barlow Condensed',Arial,sans-serif";g.fillText((typeof window!=="undefined"&&window.__CPM_PROC_F4098)?"PROCURATRICE":"PROCURATORE",w/2,160,w-14);/* [giro 4098] */g.font="600 17px 'Barlow Condensed',Arial,sans-serif";g.fillStyle="#9fd0a8";g.fillText("viva voce",w/2,184);g.fillStyle="#e03c36";g.beginPath();g.arc(w/2,240,21,0,7);g.fill();}),tel=_telefono2804(T,tM);tel.userData.schermo.color.setScalar(1);scene.add(tel);const lTel=new T.PointLight(0x9cc4ff,0.4,1.3,1.4);scene.add(lTel);
   let ge=null,P=null,VAL=null;const p1=V(),gu=V(),tmp=V(),qt=new T.Quaternion(),pt=V(),mv=V(),oro=V(OX,OY,OZ);
   const testa=(g,o)=>{const h=g.av.userData.tb||(g.av.userData.tb=(()=>{let h=null;g.av.traverse(q=>{if(!h&&q.isBone&&q.name==='head')h=q;});return h;})());return h?o.setFromMatrixPosition(h.matrixWorld):o;};
   const da=(av,B,l,p)=>V(p[0],p[1],p[2]).applyAxisAngle(V(0,1,0),av.rotation.y).add(B['upperarm_'+l].getWorldPosition(V()));
@@ -108604,13 +108690,16 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
      quando il secondo tocco non e' piu' un duplicato ma una nuova intenzione. Nessun blocco permanente
      possibile: il rilascio non dipende dalla riuscita dell'operazione. */
   const _tapAdv449=useRef(false),_tapEvt449=useRef(false);
+  /* [giro 4098 · PO-4325] chi ti segue e' una donna? lo legge lo strato dei testi al femminile (src/19) */
+  try{if(typeof window!=='undefined')window.__CPM_PROC_F4098=!window.__CPM_NO_G4098&&!!(player&&player.hasAgent&&player.agent&&player.agent.sesso==="f");}catch(_e){}
   /* [23/09 POC — collaudo PO «una cavolata questi fondi insufficienti, mettine uno di default»] IL PROCURATORE C'E'
      DAL PRIMO GIORNO. Chi non ne ha uno lo riceve senza onorario d'ingaggio (resta la commissione sullo
      stipendio, come per tutti): niente piu' «Fondi insufficienti» a un diciassettenne con 1.000 € sul conto.
      Il procuratore si puo' sempre cambiare dal catalogo. Rosso __CPM_NO_AGENTE23. */
   useEffect(()=>{try{if(typeof window!=='undefined'&&window.__CPM_NO_AGENTE23)return;
     if(player&&!player.hasAgent&&typeof agentHirePatch==="function")
-      setPlayer(p=>p.hasAgent?p:({...agentHirePatch(p,0,null,null),agentDefault23:true,log:["🤵 "+agentNameFor(p)+" segue la tua carriera dal primo giorno.",...(p.log||[])].slice(0,60)}));
+      setPlayer(p=>{if(p.hasAgent)return p;const _h=agentHirePatch(p,0,null,null);/* [giro 4098] il nome e' quello della persona sorteggiata, non la vecchia derivazione dal nome */
+        const _n=(_h.agent&&_h.agent.name)||agentNameFor(p);return {..._h,agentDefault23:true,log:["🤵 "+_n+" segue la tua carriera dal primo giorno.",...(p.log||[])].slice(0,60)};});
   }catch(_e){}},[player&&player.hasAgent]);
   useEffect(()=>{_tapAdv449.current=false;_tapEvt449.current=false;});
   const[lastMatch,setLastMatch]=useState(null);
@@ -120338,7 +120427,7 @@ const getThisWeekMatchday=()=>{
                 }
                 const _f=agentIntro.fee||agentHireFee(player);
                 if((player.bankBalance||0)<_f){notify("💸 Fondi insufficienti: l'ingaggio costa "+_f.toLocaleString("it-IT")+"€",TH.danger);setAgentIntro(null);return;}
-                setPlayer(p=>({...agentHirePatch(p,_f,_a),log:[`🤵 Hai ingaggiato ${_nm376}.`,...(p.log||[])].slice(0,60)}));
+                setPlayer(p=>({...agentHirePatch(p,_f,_a,null,_nm376)/* [giro 4098] si ingaggia chi la card ha presentato */,log:[`🤵 Hai ingaggiato ${_nm376}.`,...(p.log||[])].slice(0,60)}));
                 notify("🤵 Agente ingaggiato! (onorario d'ingaggio "+_f.toLocaleString("it-IT")+"€)",TH.success);
                 setAgentIntro(null);
               };
@@ -123509,6 +123598,8 @@ const getThisWeekMatchday=()=>{
            solo l'ultima gara di campionato; ora vale la partita piu' recente giocata, qualunque competizione. Rosso __CPM_NO_VOTO12. */
         var _uv12=player.ultimoVoto12;if(!(typeof window!=='undefined'&&window.__CPM_NO_VOTO12)&&_uv12&&_uv12.r>0&&(!lastRated||((_uv12.s||0)*100+(_uv12.w||0))>=((lastRated.season||0)*100+(lastRated.week||0))))lastRating=_uv12.r;
         var speechLine=lastRating>=8?"Sei il giocatore più richiesto sul mercato. Aspettiamo le offerte giuste.":lastRating>=7?"Momento positivo. Sto spingendo il tuo nome nei posti giusti.":lastRating>=6?"Rendimento regolare. Serve il salto di qualità per attirare top club.":lastRating>0?(_fil?"Le ultime prestazioni mi preoccupano: serve una partita buona.":"Dobbiamo parlare. Le ultime prestazioni mi preoccupano."):"Sono qui per te. Dimmi i tuoi obiettivi per questa stagione.";
+        /* [giro 4098] ognuno ha il suo modo di parlare: la frase d'apertura viene dalla sua voce */
+        if(_g4098()&&player.agent&&player.agent.voce&&speechLine)speechLine=voceAgente4098(player.agent,(player.week||1)+(player.season||1)*7)+" "+speechLine;
         // Contract stats
         var wage=player.contract?.wage||577;
         var wageYear=_eur49(wage*52); // Sprint 133: formatted annual wage · [7.999.49 parte A] «€11,4 mln»
@@ -123917,15 +124008,15 @@ const getThisWeekMatchday=()=>{
                               <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:7}}>
                                 <Figurina tipo="procuratore" chiave={c.name} larg={34} col={TH.primary}/>
                                 <div style={{flex:1}}><div style={{fontSize:FS.body,fontWeight:900,color:TH.text}}>{c.name}</div>
-                                  <div style={{fontSize:FS.caption,color:TH.brandText,fontWeight:700}}>{c.nome} · {c.forte}</div></div>
+                                  <div style={{fontSize:FS.caption,color:TH.brandText,fontWeight:700}}>{c.sesso==="f"?femArch4098(c.nome):c.nome} · {c.forte}{c.naz4098?" · "+c.naz4098:""}</div></div>
                               </div>
                               <div style={{fontSize:FS.caption,color:TH.muted,lineHeight:1.55,marginBottom:8}}>{c.desc}</div>
                               <Btn v="primary" fw style={{padding:"10px"}} onClick={()=>{
                                 const _f=agentHireFee(player);
                                 if((player.bankBalance||0)<_f){notify("💸 Fondi insufficienti: l'ingaggio costa "+_f.toLocaleString("it-IT")+"€",TH.danger);return;}
-                                setPlayer(p=>({...agentHirePatch(p,_f,null,c.arch,c.name),log:[`🤵 Hai ingaggiato ${c.name}.`,...(p.log||[])].slice(0,60)}));
+                                setPlayer(p=>({...agentHirePatch(p,_f,null,c.arch,c.pers4098||c.name),log:[`🤵 Hai ingaggiato ${c.name}.`,...(p.log||[])].slice(0,60)}));
                                 setSw379(null);setAgentIntro({fee:0,amb:null,solo:true});/* §25: la nuova relazione riparte dalle ambizioni */
-                              }}>Scelgo lui · {fmtEuro23(agentHireFee(player))}</Btn>
+                              }}>{c.sesso==="f"?"Scelgo lei":"Scelgo lui"} · {fmtEuro23(agentHireFee(player))}</Btn>
                             </Card>))}
                         </div>
                       </>)}
@@ -126400,6 +126491,7 @@ function _B1451(){return _no1451()?"(max-width:899px)":"(max-width:899px) and (m
 function _C1451(){return _no1451()?"(pointer:coarse) and (max-width:899px)":"(pointer:coarse) and (max-width:899px) and (min-height:501px),(pointer:coarse) and (max-width:639px),(pointer:coarse) and (orientation:portrait) and (max-width:899px)";}
 function App(){
   const[phase,setPhase]=useState("loading");
+  try{if(phase!=="career")window.__CPM_PROC_F4098=false;}catch(_e){}/* [giro 4098] fuori dalla carriera nessuna procuratrice */
   if(phase!=="career")_TP235.c=null;/* [giro 235] fuori dalla carriera il tasto principale e' crema (src/11, tasto235) */
   /* [giro 1295 · PO-1522] lo scorritore .cpm-scroll e' uno solo per tutte le fasi: chi scendeva nel menu per toccare «Nuova carriera»
      arrivava alla creazione a meta' pagina, senza titolo ne' passi (misurato: scrollTop 743 su 744). Al cambio di fase fuori dalla carriera
@@ -127218,6 +127310,20 @@ function Misura1250({riga}){const [on,setOn]=React.useState(()=>{try{return loca
   new MutationObserver(m=>{for(const r of m){if(r.addedNodes.length||r.removedNodes.length){pianifica();return;}}}).observe(document.body,{childList:true,subtree:true});
 }catch(_e){}})();
 try{if(window.__LINGUA)window.__LINGUA.installa(React);}catch(_e){}/* [giro 3410] solo in inglese: si traduce cio' che va a schermo */
+/* [giro 4098 · PO-4325] LA PROCURATRICE. Quando chi ti segue e' una donna (window.__CPM_PROC_F4098, lo scrive CareerApp a ogni disegno)
+   i testi che parlano del tuo procuratore vanno a schermo al femminile (femProc4098, src/06). Sta FUORI dallo strato dell'inglese:
+   prima l'accordo in italiano, poi la traduzione (il dizionario ha le frasi al femminile). Senza procuratrice non tocca niente. */
+try{(function(){if(typeof femProc4098!=="function")return;const ce=React.createElement;if(ce.__g4098)return;
+  const ATT=["title","aria-label","placeholder","alt"];
+  const f=function(t,p){if(!window.__CPM_PROC_F4098||window.__CPM_NO_G4098)return ce.apply(this,arguments);
+    let q=p,cambia=false;const n=arguments.length;
+    if(p){for(const k of ATT){const v=p[k];if(typeof v==="string"){const w=femProc4098(v);if(w!==v){if(q===p)q=Object.assign({},p);q[k]=w;}}}
+      if(n<3&&p.children!=null){const c=p.children;if(typeof c==="string"){const w=femProc4098(c);if(w!==c){if(q===p)q=Object.assign({},p);q.children=w;}}
+        else if(Array.isArray(c)){let d=null;c.forEach((x,i)=>{if(typeof x==="string"){const w=femProc4098(x);if(w!==x){d=d||c.slice();d[i]=w;}}});if(d){if(q===p)q=Object.assign({},p);q.children=d;}}}}
+    if(n>2){const L=Array.prototype.slice.call(arguments,2);for(let i=0;i<L.length;i++){const x=L[i];if(typeof x==="string"){const w=femProc4098(x);if(w!==x){L[i]=w;cambia=true;}}}
+      if(cambia||q!==p)return ce.apply(this,[t,q].concat(L));return ce.apply(this,arguments);}
+    return q===p?ce.apply(this,arguments):ce.call(this,t,q);};
+  f.__g4098=true;Object.keys(ce).forEach(k=>{try{f[k]=ce[k];}catch(_e){}});React.createElement=f;})();}catch(_e){}
 ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(RootErrorBoundary,null,React.createElement(App)));
 requestAnimationFrame(window._hide);
 </script>

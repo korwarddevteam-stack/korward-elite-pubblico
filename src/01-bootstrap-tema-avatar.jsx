@@ -554,6 +554,7 @@ const _FETTE23={mister:[0,0.30],procuratore:[0.30,0.50],giornalista:[0.50,0.70],
 /* volti dello staff classificati A VISTA (23/09, l'indice non ha il sesso); gli incerti 30, 244, 330, 344, 730 non stanno in nessuno dei due */
 const _LUCIDI1099=new Set([587]);/* [giro 1099] volti con riflesso di studio sul contorno: fuori dallo staff (vedi voltoId23) */
 const _STAFF_M23=new Set([7,59,73,87,101,159,173,187,201,259,273,287,301,359,373,387,401,459,473,487,501,559,573,587,601,659,673,687,701,759,773,787,801,859,873,887,901,955,973,991]);
+const _PROC_F4098=new Set([44,116,216,316,430,616,716,830]);/* [giro 4098] i volti delle procuratrici, solo loro */
 const _STAFF_F23=new Set([8,16,44,116,130,144,216,230,316,416,430,444,516,530,544,616,630,644,716,744,816,830,844,918,936]);
 /* [Antonio 29/12/2026 «Il presidente delle squadre non deve avere sempre lo stesso volto, a volte e' un po' cicciottello, a volte e' magro slanciato, un po' come nella realta'»]
    I PRESIDENTI. Tutti i club si dividevano CINQUE ritratti, e in 3D un corpo solo. Ora 32 ritratti loro (tools/ritratti/presidenti.py, ricavati dai nostri: nessuna persona vera), ognuno col
@@ -611,6 +612,9 @@ function voltoId23(tipo,chiave,salto){
     if(/^avatar-\d+$/.test(sl)){const c=candidatiEroe23(+sl.slice(7));return c.length?c[0]:null;}
     if(/^eroe(-|$)/.test(sl)||(E&&E.nome&&sl===_slugVolto(E.nome)))return voltoEroeId23();}
   if(t==="dirigente"&&/^presidente-/.test(sl)){const n=voltoPres(sl);if(n!=null)return n;}
+  /* [giro 4098 · PO-4325] ogni procuratore e procuratrice del gruppo ha il SUO volto (uomini fra gli uomini, donne fra le donne):
+     le donne sono otto volti dello staff tolti alle giornaliste, cosi' la tua procuratrice non fa anche le domande in sala stampa */
+  if(t==="procuratore"&&typeof AGENTI4098!=="undefined"&&!(typeof window!=='undefined'&&window.__CPM_NO_G4098)){for(const a of AGENTI4098)if(_slugVolto(a.n)===sl)return a.vo;}
   const riservato=voltoEroeId23();
   let pool;
   /* [giro 1095 · PO-1325, Antonio 20/12 «Le scene con i bambini devono essere credibili!»] i BAMBINI pescano solo fra i volti di 18-19
@@ -624,7 +628,7 @@ function voltoId23(tipo,chiave,salto){
      testa); procuratore/arbitro/dirigente/giornalista fra gli uomini piu' giovani; «giornalista_f» fra le donne (prima le
      giornaliste restavano senza volto). Rosso __CPM_NO_MISTER23 (le vecchie fette per indice). */
   if((_FETTE23[t]||t==="giornalista_f")&&!(typeof window!=='undefined'&&window.__CPM_NO_MISTER23)){
-    if(t==="giornalista_f")pool=I.s.filter(r=>_STAFF_F23.has(r.n));
+    if(t==="giornalista_f")pool=I.s.filter(r=>_STAFF_F23.has(r.n)&&!((typeof window==='undefined'||!window.__CPM_NO_G4098)&&_PROC_F4098.has(r.n)));
     else if(t==="mister")pool=I.s.filter(r=>r.e>=52&&_STAFF_M23.has(r.n)).sort((x,y)=>(y.e-x.e)||(x.n-y.n));
     else{const alt=I.s.filter(r=>r.e<52&&_STAFF_M23.has(r.n));const F={procuratore:[0,0.3],giornalista:[0.3,0.6],arbitro:[0.6,0.8],dirigente:[0.8,1]}[t]||[0,1];pool=alt.slice(Math.floor(F[0]*alt.length),Math.floor(F[1]*alt.length));}}
   else if(_FETTE23[t]){const [a,b]=_FETTE23[t];pool=I.s.slice(Math.floor(a*I.s.length),Math.floor(b*I.s.length));}

@@ -1258,6 +1258,7 @@ function _B1451(){return _no1451()?"(max-width:899px)":"(max-width:899px) and (m
 function _C1451(){return _no1451()?"(pointer:coarse) and (max-width:899px)":"(pointer:coarse) and (max-width:899px) and (min-height:501px),(pointer:coarse) and (max-width:639px),(pointer:coarse) and (orientation:portrait) and (max-width:899px)";}
 function App(){
   const[phase,setPhase]=useState("loading");
+  try{if(phase!=="career")window.__CPM_PROC_F4098=false;}catch(_e){}/* [giro 4098] fuori dalla carriera nessuna procuratrice */
   if(phase!=="career")_TP235.c=null;/* [giro 235] fuori dalla carriera il tasto principale e' crema (src/11, tasto235) */
   /* [giro 1295 · PO-1522] lo scorritore .cpm-scroll e' uno solo per tutte le fasi: chi scendeva nel menu per toccare «Nuova carriera»
      arrivava alla creazione a meta' pagina, senza titolo ne' passi (misurato: scrollTop 743 su 744). Al cambio di fase fuori dalla carriera
@@ -2076,5 +2077,19 @@ function Misura1250({riga}){const [on,setOn]=React.useState(()=>{try{return loca
   new MutationObserver(m=>{for(const r of m){if(r.addedNodes.length||r.removedNodes.length){pianifica();return;}}}).observe(document.body,{childList:true,subtree:true});
 }catch(_e){}})();
 try{if(window.__LINGUA)window.__LINGUA.installa(React);}catch(_e){}/* [giro 3410] solo in inglese: si traduce cio' che va a schermo */
+/* [giro 4098 · PO-4325] LA PROCURATRICE. Quando chi ti segue e' una donna (window.__CPM_PROC_F4098, lo scrive CareerApp a ogni disegno)
+   i testi che parlano del tuo procuratore vanno a schermo al femminile (femProc4098, src/06). Sta FUORI dallo strato dell'inglese:
+   prima l'accordo in italiano, poi la traduzione (il dizionario ha le frasi al femminile). Senza procuratrice non tocca niente. */
+try{(function(){if(typeof femProc4098!=="function")return;const ce=React.createElement;if(ce.__g4098)return;
+  const ATT=["title","aria-label","placeholder","alt"];
+  const f=function(t,p){if(!window.__CPM_PROC_F4098||window.__CPM_NO_G4098)return ce.apply(this,arguments);
+    let q=p,cambia=false;const n=arguments.length;
+    if(p){for(const k of ATT){const v=p[k];if(typeof v==="string"){const w=femProc4098(v);if(w!==v){if(q===p)q=Object.assign({},p);q[k]=w;}}}
+      if(n<3&&p.children!=null){const c=p.children;if(typeof c==="string"){const w=femProc4098(c);if(w!==c){if(q===p)q=Object.assign({},p);q.children=w;}}
+        else if(Array.isArray(c)){let d=null;c.forEach((x,i)=>{if(typeof x==="string"){const w=femProc4098(x);if(w!==x){d=d||c.slice();d[i]=w;}}});if(d){if(q===p)q=Object.assign({},p);q.children=d;}}}}
+    if(n>2){const L=Array.prototype.slice.call(arguments,2);for(let i=0;i<L.length;i++){const x=L[i];if(typeof x==="string"){const w=femProc4098(x);if(w!==x){L[i]=w;cambia=true;}}}
+      if(cambia||q!==p)return ce.apply(this,[t,q].concat(L));return ce.apply(this,arguments);}
+    return q===p?ce.apply(this,arguments):ce.call(this,t,q);};
+  f.__g4098=true;Object.keys(ce).forEach(k=>{try{f[k]=ce[k];}catch(_e){}});React.createElement=f;})();}catch(_e){}
 ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(RootErrorBoundary,null,React.createElement(App)));
 requestAnimationFrame(window._hide);
