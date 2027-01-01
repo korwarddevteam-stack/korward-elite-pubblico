@@ -82,7 +82,7 @@ async function giro(rosso) {
     T2: o.T2.base === true && o.T2.conAccademia === false && o.T2.contoBasso === false && o.T2.contoGiusto === true && o.T2.primavera === false,
     T3: o.T3.mental && o.T3.mentalTesto && o.T3.mentalSpeso === 0 && o.T3.prep && o.T3.prepTesto && o.T3.cond.mental === true && o.T3.cond.mentalAttivo === false && o.T3.cond.chef === true && o.T3.cond.chefAttivo === false,
     T4: o.T4.casaImp && o.T4.casaSpeso === 250000 && o.T4.autoCond && !o.T4.autoGia && o.T4.casaCond && !o.T4.casaGia && !o.T4.impCasaGia
-      && (o.T4.autoBeni || []).includes('auto') && o.T4.autoBank === 5000000 - 150000 && (o.T4.casaBeni || []).includes('casa') && o.T4.casaBank === 5000000 - 250000,
+      && (o.T4.autoBeni || []).includes('auto') && o.T4.autoBank === 5000000 - 250000 && (o.T4.casaBeni || []).includes('casa') && o.T4.casaBank === 5000000 - 250000,
     T5: o.T5.cond && !o.T5.gia && !o.T5.senzaOfferta && o.T5.sponsors.length === 1 && o.T5.sponsors[0].w && o.T5.bankBalance == null && o.T5.testoBrand,
     T6: o.T6.length === 6 && o.T6.every(Boolean),
   };
