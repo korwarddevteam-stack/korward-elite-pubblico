@@ -88,7 +88,7 @@ for (const f of scelti()) {
       if (!(await fase(page))) { await page.evaluate(() => window.__CPM_CAREER.dismiss()); await page.evaluate(() => window.__CPM_CAREER.playMatch()); }
       await aspettaFase(page, /./, 30000); await sleep(1200);
       await passo('prepartita', async () => { await M(page, 'prepartita', { vivo: true, fermaMs: 1500 }); });
-      await passo('analisi', async () => { if (await premi(page, 'Analisi')) { await sleep(900); await M(page, 'analisi-avversario', { vivo: true, fermaMs: 1500 }); await premi(page, 'Entra in campo'); await sleep(1500); } else mancanti.push('analisi-avversario'); });
+      await passo('analisi', async () => { if (await premi(page, 'Analisi')) { await sleep(900); await M(page, 'analisi-avversario', { vivo: true, fermaMs: 1500 }); await premi(page, 'Torna alla partita'); await sleep(1500); } else mancanti.push('analisi-avversario'); });
       if (!/formations/.test(await fase(page) || '')) { await premi(page, 'Vedi le formazioni'); await sleep(1500); }
       await passo('formazioni', async () => { if (/formations/.test(await fase(page) || '')) await M(page, 'formazioni', { vivo: true, fermaMs: 1500 }); else mancanti.push('formazioni (fase ' + await fase(page) + ')'); });
       await page.keyboard.press('Enter'); await sleep(1200); if (/formations/.test(await fase(page) || '')) { await page.keyboard.press('Enter'); await sleep(1200); }

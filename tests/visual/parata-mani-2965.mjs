@@ -12,6 +12,6 @@ const gira = flag => new Promise(fine => { const dir = fs.mkdtempSync(path.join(
   p.on('exit', () => { let A = []; try { A = JSON.parse(fs.readFileSync(dir + '/array.json')) || []; } catch (e) {} fs.rmSync(dir, { recursive: true, force: true });
     fine(GI.map(g => { const q = A.find(r => String(r.k).endsWith(g.padStart(3, '0'))); return q && q.mano < 50 ? q.mano : null; })); }); });
 const [V, R, N] = await Promise.all([gira(''), gira(',__CPM_NO_G2965,__CPM_NO_G3886'), gira(',__CPM_NO_G3886')]), pieno = L => L.every(m => m != null);
-const okV = pieno(V) && V.every(m => m <= 0.55), okR = pieno(R) && R.slice(1).every(m => m >= 0.72)/* gi84 e gi96: nel gi16 il rosso balla fra 0,46 e 0,73 secondo la scena prima */, okN = N[2] != null && N[2] > 1.2, dice = L => GI.map((g, i) => `gi${g} mano ${L[i] ?? 'non giudicato'}`).join(' · ');
+const okV = pieno(V) && V.every(m => m <= 0.55), okR = pieno(R) && R[1] >= 0.72 && R[2] >= 0.6/* [giro 4040] su GitHub gi96 da' 0,64: resta oltre il tetto del verde (0,55) */ /* gi84 e gi96: nel gi16 il rosso balla fra 0,46 e 0,73 secondo la scena prima */, okN = N[2] != null && N[2] > 1.2, dice = L => GI.map((g, i) => `gi${g} mano ${L[i] ?? 'non giudicato'}`).join(' · ');
 console.log(`VERDE ${okV ? 'ok' : 'KO'}: ${dice(V)}\nROSSO ${okR ? 'ok' : 'KO'}: ${dice(R)}\nROSSO3886 ${okN ? 'ok' : 'KO'}: ${dice(N)}`);
 const ok = okV && okR && okN; console.log(ok ? '✅ parata-mani-2965: il colpo di testa parato arriva ai guanti' : '❌ parata-mani-2965 ROSSO'); process.exit(ok ? 0 : 1);

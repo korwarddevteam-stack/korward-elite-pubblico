@@ -1039,7 +1039,7 @@ function Pannello2940({children,testa:_te,title,footer,onClose,dismissable,width
   const chiudi=dismissable&&onClose?onClose:null;
   React.useLayoutEffect(()=>{spoglia2797(rif.current,null,_EMOF2797);});
   const{border:_b,borderRadius:_r,background:_g,boxShadow:_o,...st}=style||{};
-  return(<div ref={rif} data-cpm={cpm} data-pan2940="1" onClick={e=>e.stopPropagation()} role="dialog" aria-modal="true" {...(testa?{"aria-labelledby":idT}:{"aria-label":"Finestra"})} className="cpm-rise cpm-pan150" style={{...finestraStd(),maxWidth:width,width:"100%",maxHeight:"90vh",overflow:"auto",...st,...(foglia||{})}}>
+  return(<div ref={rif} data-cpm={cpm} data-pan2940="1" onClick={e=>e.stopPropagation()} role="dialog" aria-modal="true" {...(testa?{"aria-labelledby":idT}:{"aria-label":"Finestra"})} className="cpm-rise cpm-pan150" style={{...finestraStd(),maxWidth:width,width:"100%",maxHeight:alto4044(90),overflow:"auto",...st,...(foglia||{})}}>
     {testa&&<Testa2940 cpm="finestra-testa" id={idT} occhiello={testa.occhiello} titolo={testa.titolo} sotto={testa.sotto.join(" · ")} vis={testa.vis} ico={testa.ico} club={testa.club} onClose={chiudi}/>}
     <Dentro2940.Provider value={true}><div data-cpm="finestra-corpo" style={{padding:`${SP.lg}px ${SP.lg}px`,position:"relative"}}>{!testa&&chiudi&&<button type="button" onClick={chiudi} aria-label="Chiudi" className="cpm-press cpm-focus" style={{float:"right",minWidth:44,minHeight:44,padding:0,background:"transparent",border:0,color:TINTE.sec,fontSize:FS.title,lineHeight:1,cursor:"pointer"}}>×</button>}{corpo}</div></Dentro2940.Provider>
     {footer!=null&&<div data-cpm="finestra-piede" style={{padding:`${SP.md}px ${SP.lg}px`,borderTop:"1px solid "+TINTE.bordo,display:"flex",gap:SP.sm,justifyContent:"flex-end",position:"sticky",bottom:0,zIndex:4,background:TINTE.sup,borderRadius:`0 0 ${RAD.xl}px ${RAD.xl}px`}}>{footer}</div>}
@@ -1048,7 +1048,7 @@ function ModalPannello({children,testa,title,footer,onClose,dismissable=true,wid
   useEffect(()=>{_modali256.n++;_avvisaModali256();return()=>{_modali256.n=Math.max(0,_modali256.n-1);_avvisaModali256();};},[]);
   if(_filo2940())return <Pannello2940 {...{testa,title,footer,onClose,dismissable,width,style,cpm}}>{children}</Pannello2940>;
   const g=_g234(),idT=React.useMemo(()=>"fin234-"+Math.random().toString(36).slice(2,8),[]);/* [giro 234 PO-459 · G195-06] ogni finestra del kit e' un dialog modale col suo titolo come nome (prima: 0 segnali di finestra aperta). Solo attributi. Rosso __CPM_NO_G234 */
-  return(<div data-cpm={cpm} onClick={e=>e.stopPropagation()} {...(g?{role:"dialog","aria-modal":"true",...(title!=null?{"aria-labelledby":idT}:{"aria-label":"Finestra"})}:{})} className="cpm-rise cpm-pan150" style={{...finestraStd(),maxWidth:width,width:"100%",maxHeight:"90vh",overflow:"auto",...style}}>
+  return(<div data-cpm={cpm} onClick={e=>e.stopPropagation()} {...(g?{role:"dialog","aria-modal":"true",...(title!=null?{"aria-labelledby":idT}:{"aria-label":"Finestra"})}:{})} className="cpm-rise cpm-pan150" style={{...finestraStd(),maxWidth:width,width:"100%",maxHeight:alto4044(90),overflow:"auto",...style}}>
       {title!=null&&<div data-cpm="finestra-testa" style={{padding:`${SP.lg}px ${SP.xl}px`,borderBottom:`1px solid ${TH.divider}`,display:"flex",alignItems:"center",justifyContent:"space-between"}}>
         <div data-cpm="finestra-titolo" id={g?idT:undefined} role={g?"heading":undefined} aria-level={g?2:undefined} style={{fontSize:FS.subhead,fontWeight:FW.bold,color:TH.text}}>{title}</div>
         {dismissable&&onClose&&<button onClick={onClose} aria-label={g?"Chiudi":undefined} className="cpm-press cpm-focus cpm-t40" style={{background:"none",border:"none",fontSize:FS.title,color:TH.faint,cursor:"pointer",lineHeight:1,padding:4,...(_tocco292()?{minWidth:44,minHeight:44}:{})}}>×</button>}
@@ -1177,9 +1177,9 @@ function BottomSheet({open=true,onClose,children,title,style={}}){
   if(!open)return null;
   if(_filo2940())return(<div onClick={onClose} className="cpm-fade cpm-velo150 cpm-foglio114" style={{position:"fixed",inset:0,background:TINTE.bg,zIndex:9998,display:"flex",alignItems:"flex-end",justifyContent:"center"}}>
     {!(typeof window!=="undefined"&&window.__CPM_NO_G2797Q)&&<Quadro2797/>}
-    <Pannello2940 title={title} onClose={onClose} dismissable={true} width={640} style={{maxHeight:"88vh",...style}}>{children}</Pannello2940></div>);
+    <Pannello2940 title={title} onClose={onClose} dismissable={true} width={640} style={{maxHeight:alto4044(88),...style}}>{children}</Pannello2940></div>);
   return(<div onClick={onClose} className="cpm-fade" style={{position:"fixed",inset:0,background:TH.scrim,zIndex:9998,display:"flex",alignItems:"flex-end",justifyContent:"center"}}>
-    <div onClick={e=>e.stopPropagation()} style={{background:TH.surface3,borderRadius:`${RAD.xl}px ${RAD.xl}px 0 0`,boxShadow:TH.el3,width:"100%",maxWidth:640,maxHeight:"88vh",overflow:"auto",animation:`cpmSheetUp ${MO.slow}ms ${MO.easeOut} both`,...style}}>
+    <div onClick={e=>e.stopPropagation()} style={{background:TH.surface3,borderRadius:`${RAD.xl}px ${RAD.xl}px 0 0`,boxShadow:TH.el3,width:"100%",maxWidth:640,maxHeight:alto4044(88),overflow:"auto",animation:`cpmSheetUp ${MO.slow}ms ${MO.easeOut} both`,...style}}>
       <div style={{display:"flex",justifyContent:"center",padding:"8px 0 2px"}}><div style={{width:36,height:4,borderRadius:RAD.pill,background:TH.divider}}/></div>
       {title!=null&&<div style={{padding:`4px ${SP.xl}px ${SP.sm}px`,fontSize:FS.subhead,fontWeight:FW.bold,color:TH.text}}>{title}</div>}
       <div style={{padding:`${SP.sm}px ${SP.xl}px ${SP.xxl}px`}}>{children}</div>

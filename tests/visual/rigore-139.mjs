@@ -25,7 +25,7 @@ import path from 'node:path';
 const N = 5, TESTE = 'r187d-56', SEME_TESTE = '57', PROVOCA = '89';
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rig139-'));
 function corri(env, out) { return new Promise((res) => { const p = spawn(process.execPath, [new URL('./sonda-rigore-139.mjs', import.meta.url).pathname],
-  { env: { ...process.env, CPM_K: '1', CPM_SPEED: '2', CPM_OUT: out, ...env }, stdio: ['ignore', 'pipe', 'pipe'] }); let log = '';
+  { env: { ...process.env, CPM_K: '1', CPM_SPEED: '2', CPM_CAP: '1020000' /* [giro 4039] su GitHub tre partite su quattro erano ancora in corso ai 420 s del tetto: non giudicato, non un doppio */, CPM_OUT: out, ...env }, stdio: ['ignore', 'pipe', 'pipe'] }); let log = '';
   p.stdout.on('data', d => { log += d; }); p.stderr.on('data', d => { log += d; }); p.on('close', c => res({ c, log })); }); }
 const fv = path.join(dir, 'verde.json'), fr = path.join(dir, 'rosso.json');
 const ft = path.join(dir, 'teste.json');

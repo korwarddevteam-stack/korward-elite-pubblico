@@ -61,7 +61,7 @@ function ProTransitionScreen({player,onChoose}){
           </div>
           {/* [7.999.49 parte A] il conteggio delle stagioni Under 18 resta solo nella barra qui sotto */}
         </div>
-        {_e4050&&<div data-cpm="esito4050" data-esito={_e4050.k} style={{marginTop:SP.md,paddingTop:SP.md,borderTop:"1px solid "+TINTE.bordo}}><b style={{display:"block",fontSize:FS.h,fontWeight:FW.bold,lineHeight:1.2,color:TINTE.oro}}>{_e4050.t}</b><span style={{display:"block",marginTop:6,fontSize:FS.body,lineHeight:1.45,color:TH.text}}>{_e4050.s}</span></div>}
+        {_e4050&&<div data-cpm="esito4050" data-esito={_e4050.k} style={{marginTop:SP.md,paddingTop:SP.md,borderTop:"1px solid "+TINTE.bordo}}><b style={{display:"block",fontSize:FS.h,fontWeight:FW.bold,lineHeight:1.2,color:TINTE.oro}}>{_e4050.t}</b><span style={{display:"block",marginTop:6,fontSize:FS.body,lineHeight:1.45,color:TH.text}}>{_e4050.s}</span>{_g4051()&&player.sogno4051&&player.sogno4051.s&&<span data-cpm="sogno4051" style={{display:"block",marginTop:SP.md,fontSize:FS.body,lineHeight:1.45,color:TH.muted}}>Il tuo sogno: <b style={{color:TH.text}}>{player.sogno4051.s}</b></span>}</div>}
         {forced&&!_u4050&&<div style={{marginTop:10,padding:"8px 10px",background:TH.lossBg,borderRadius:RAD.sm,fontSize:FS.caption,color:TH.danger,fontWeight:600}}>{_g236()?"⚠️ Limite massimo raggiunto: non puoi restare in Primavera. Scegli il prossimo passo.":"⚠️ Limite massimo raggiunto: non puoi restare in Under 18. Scegli il prossimo passo."}</div>}
         {!forced&&u18S>=1&&<div style={{marginTop:8,fontSize:FS.caption,color:TH.warning,background:TH.bgAmber,padding:"6px 10px",borderRadius:RAD.xs}}>{(typeof window!=="undefined"&&window.__CPM_NO_PICCOLI85)?"⏳ Questa è la tua ultima stagione U18 disponibile.":(_g236()?"⏳ Se resti in Primavera, sarà la tua ultima stagione disponibile.":"⏳ Se resti in U18, sarà la tua ultima stagione disponibile.")}</div>}
       </Card>
@@ -5653,16 +5653,39 @@ function chiedi1035(rn,tex){const gl=_asc1035(rn);if(!gl||Q1035.has(tex))return 
 function _lasciaGl2482(gl){try{Q1035.forEach((q,tex)=>{if(q&&q.gl===gl)Q1035.delete(tex);});}catch(_e){}}
 /* raccoglie le letture arrivate: [[tex,esito]] (esito come gpu590); quelle ancora in viaggio restano in coda (tetto 40 giri) */
 function raccogli1035(rn){const gl=_asc1035(rn),out=[];Q1035.forEach((q,tex)=>{try{if(q.fatta){Q1035.delete(tex);out.push([tex,q.fatta]);return;}
-    if(!gl||q.gl!==gl){Q1035.delete(tex);return;}const w=gl.clientWaitSync(q.sy,0,0);
+    if(!gl||q.gl!==gl){Q1035.delete(tex);return;}
+    if(q.G){const G=q.G;if(!G.dati){const w=G.w!=null?G.w:gl.clientWaitSync(G.sy,0,0);
+        if(w===gl.TIMEOUT_EXPIRED){if(DIF520.giri-q.giro>40){Q1035.delete(tex);_via4055(gl,q);}return;}
+        G.w=w;if(w!==gl.WAIT_FAILED){const pb0=gl.getParameter(gl.PIXEL_PACK_BUFFER_BINDING);G.dati=new Uint8Array(G.tot);gl.bindBuffer(gl.PIXEL_PACK_BUFFER,G.pb);gl.getBufferSubData(gl.PIXEL_PACK_BUFFER,0,G.dati,0,G.tot);gl.bindBuffer(gl.PIXEL_PACK_BUFFER,pb0);}}
+      Q1035.delete(tex);const row=G.dati&&G.dati.subarray(q.off,q.off+q.W*4);_via4055(gl,q);if(!row||tex.version!==q.ver||!tex.image||!tex.image.getContext&&!_punti3072(tex.image))return;
+      const d=tex.image.getContext?_rigaTela1039(tex.image,q.y,q.W):_riga3072(tex.image,q.y,q.W);if(!d)return;const e={st:1,conf:0,div:0,nero:0,g:[],t:[]};_conf590(e,row,d,q.W);
+      e.persa=e.conf>=2&&e.div>=Math.ceil(e.conf*0.6);DIF520.letti1035=(DIF520.letti1035|0)+1;out.push([tex,e]);return;}
+    const w=gl.clientWaitSync(q.sy,0,0);
     if(w===gl.TIMEOUT_EXPIRED){if(DIF520.giri-q.giro>40){_lascia1035(gl,q);Q1035.delete(tex);}return;}
     Q1035.delete(tex);if(w===gl.WAIT_FAILED||tex.version!==q.ver||!tex.image||!tex.image.getContext&&!_punti3072(tex.image)){_lascia1035(gl,q);return;}
     const S=TESTE470,row=S.row590&&S.row590.length>=q.W*4?S.row590:(S.row590=new Uint8Array(q.W*4)),pb0=gl.getParameter(gl.PIXEL_PACK_BUFFER_BINDING);
     gl.bindBuffer(gl.PIXEL_PACK_BUFFER,q.pb);gl.getBufferSubData(gl.PIXEL_PACK_BUFFER,0,row,0,q.W*4);gl.bindBuffer(gl.PIXEL_PACK_BUFFER,pb0);_lascia1035(gl,q);
     const d=tex.image.getContext?_rigaTela1039(tex.image,q.y,q.W):_riga3072(tex.image,q.y,q.W);if(!d)return;const e={st:1,conf:0,div:0,nero:0,g:[],t:[]};_conf590(e,row,d,q.W);
     e.persa=e.conf>=2&&e.div>=Math.ceil(e.conf*0.6);DIF520.letti1035=(DIF520.letti1035|0)+1;out.push([tex,e]);}catch(_e){Q1035.delete(tex);}});return out;}
+/* [giro 4055 · PO-4282, Antonio 31/12 «le azioni scattano un po'»] UNA DOMANDA SOLA ALLA SCHEDA GRAFICA. Contate nelle scene: ogni secondo e mezzo la difesa
+   chiedeva otto trame, e per ognuna isFramebuffer + checkFramebufferStatus + getBufferSubData, tre domande che fermano il gioco finche' la scheda non
+   risponde; ogni 20 giri in piu' isTexture su tutte le teste (26 nello stesso fotogramma). Misurato a CPU x4: 22-49 ms in un fotogramma da 67, un gradino
+   regolare in mezzo all'azione. Ora le otto righe finiscono in UN buffer con una barriera e si leggono con una lettura; la cornice di lettura si rifa'
+   solo dopo una perdita del contesto; una trama non agganciabile lascia la riga a zero e il confronto la vede diversa come prima; isTexture passa da
+   tutte ogni 20 giri a due per giro (stessa copertura, 25 teste in 13 giri). Stessi confronti, stesse ricariche. Rosso __CPM_NO_G4055, guardiano lento-4054. */
+function _g4055(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G4055);}catch(_e){return true;}}
+function chiediTutte4055(rn,L){const gl=_asc1035(rn);if(!gl)return 0;const V=[];let tot=0;
+  for(const tex of L){const pr=rn.properties.get(tex),img=tex&&tex.image;if(Q1035.has(tex)||!pr||!pr.__webglTexture||!img||!(img.width|0)||!img.getContext&&!_punti3072(img))continue;const W=img.width|0;V.push({tex,W,y:(img.height|0)>>1,off:tot,wt:pr.__webglTexture});tot+=W*4;}
+  if(!V.length)return 0;try{const fb0=gl.getParameter(gl.FRAMEBUFFER_BINDING),pb0=gl.getParameter(gl.PIXEL_PACK_BUFFER_BINDING);let fb=_FB2482.get(gl);if(!fb){fb=gl.createFramebuffer();_FB2482.set(gl,fb);}
+    const G={pb:gl.createBuffer(),sy:null,n:V.length,dati:null,tot};gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.bindBuffer(gl.PIXEL_PACK_BUFFER,G.pb);gl.bufferData(gl.PIXEL_PACK_BUFFER,tot,gl.STREAM_READ);
+    for(const v of V){gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,v.wt,0);gl.readPixels(0,v.y,v.W,1,gl.RGBA,gl.UNSIGNED_BYTE,v.off);}
+    gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,null,0);gl.bindBuffer(gl.PIXEL_PACK_BUFFER,pb0);gl.bindFramebuffer(gl.FRAMEBUFFER,fb0);
+    G.sy=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);gl.flush();
+    for(const v of V){Q1035.set(v.tex,{gl,G,off:v.off,W:v.W,y:v.y,ver:v.tex.version,giro:DIF520.giri});DIF520.asc1035=(DIF520.asc1035|0)+1;}return V.length;}catch(_e){return 0;}}
+function _via4055(gl,q){const G=q.G;if(--G.n<=0&&!G.via){G.via=1;_lascia1035(gl,G);}}
 /* isTexture solo quando serve: dopo una perdita/ripresa del contesto, o un giro ogni 20 */
-function _vivi1035(rn){if(!_g1035())return true;try{const cv=rn.domElement;if(cv&&!_ev1035.has(cv)){_ev1035.add(cv);const f=()=>{DIF520.ctx1035=1;};cv.addEventListener('webglcontextlost',f);cv.addEventListener('webglcontextrestored',f);}}catch(_e){}
-  if(DIF520.ctx1035||(DIF520.giri%20)===1){DIF520.ctx1035=0;DIF520.vivi1035=(DIF520.vivi1035|0)+1;return true;}return false;}
+function _vivi1035(rn){if(!_g1035())return true;try{const cv=rn.domElement;if(cv&&!_ev1035.has(cv)){_ev1035.add(cv);const f=()=>{DIF520.ctx1035=1;try{_FB2482.delete(rn.getContext());}catch(_e){}};cv.addEventListener('webglcontextlost',f);cv.addEventListener('webglcontextrestored',f);}}catch(_e){}
+  if(DIF520.ctx1035||(!_g4055()&&(DIF520.giri%20)===1)){DIF520.ctx1035=0;DIF520.vivi1035=(DIF520.vivi1035|0)+1;return true;}return false;}
 function _ricuoci520(av,U,perche,giro){const S=TESTE470,k=U.n+'',F=U.fig520;DIF520.perse++;DIF520.motivi[perche]=(DIF520.motivi[perche]|0)+1;
   const R=S.rit[k];if(R&&R.tex===U.tex){delete S.rit[k];try{R.tex.dispose();}catch(_e){}}
   via470(av);DIF520.native++;/* i tre livelli di dettaglio dello stesso giocatore sono tre corpi con la stessa figurina: una perdita = un tentativo */if(!giro.has(k)){giro.add(k);DIF520.tent[k]=(DIF520.tent[k]|0)+1;}const t=DIF520.tent[k];
@@ -5685,19 +5708,21 @@ function _lista1337(sc){if(!_g1337()||!sc)return null;const L=[];
 function difesa520(rn,sc,cam){if(rn)_V520={rn,sc,cam};if(!_g520()||!rn||!sc)return 0;DIF520.giri++;const S=TESTE470,per=new Map();let lista=[];
   {const _l1337=_lista1337(sc);if(_l1337)lista=_l1337;else try{sc.traverse(o=>{const U=o.userData&&o.userData.testa470;if(U&&U.tex&&U.pronta)lista.push([o,U]);});}catch(_e){return 0;}}
   const tex=[];lista.forEach(([o,U])=>{if(tex.indexOf(U.tex)<0)tex.push(U.tex);});
-  const viv=_vivi1035(rn);tex.forEach(t=>{DIF520.controlli++;let m=_tela520(t.image);if(!m&&viv&&_glVivo520(rn,t)===false){try{t.dispose();DIF520.glTex++;}catch(_e){}}if(m)per.set(t,m);});
+  const viv=_vivi1035(rn),_due4055=!viv&&_g4055()&&tex.length?[tex[(2*DIF520.giri)%tex.length],tex[(2*DIF520.giri+1)%tex.length]]:null;tex.forEach(t=>{DIF520.controlli++;let m=_tela520(t.image);if(!m&&(viv||_due4055&&_due4055.indexOf(t)>=0)&&_glVivo520(rn,t)===false){try{t.dispose();DIF520.glTex++;}catch(_e){}}if(m)per.set(t,m);});
   const asc1039=_g1039()&&!!_asc1035(rn)&&_g590();/* [giro 1039] con la lettura asincrona e la riga di riferimento la tela vuota la vede il confronto sulla scheda: niente campione */
   for(let i=0;i<Math.min(3,tex.length);i++){const t=tex[(DIF520.rr++)%tex.length];if(per.has(t))continue;if(asc1039&&t.image&&t.image._rif1039&&t.image._camp1039){DIF520.saltati1039=(DIF520.saltati1039|0)+1;continue;}const c=_campione520(t.image);if(c&&c.a===0&&c.s===0)per.set(t,'vuota');else if(c&&t.image)t.image._camp1039=1;}
   if(_g590()){const esito590=(t,r)=>{if(!r||!r.persa)return;
     const k=t.uuid,v=(DIF520.ric590[k]|0);DIF520.motivi['gpu']=(DIF520.motivi['gpu']|0)+1;if(v<2){DIF520.ric590[k]=v+1;DIF520.gpuR=(DIF520.gpuR|0)+1;t.needsUpdate=true;try{rn.initTexture(t);}catch(_e){}}else per.set(t,'gpu');};
     const asc=!!_asc1035(rn);/* [giro 1035] con WebGL2 prima le letture arrivate, poi tre richieste nuove (nessuna attesa della scheda) */
     if(asc)raccogli1035(rn).forEach(([t,r])=>{if(t===S.atl478)DIF520.atlR1035=r;else if(tex.indexOf(t)>=0&&!per.has(t))esito590(t,r);});
+    const _in4055=asc&&_g4055()?[]:null;
     for(let i=0;i<Math.min(asc?8:3,tex.length);i++){const t=tex[(DIF520.rr590=(DIF520.rr590|0)+1)%tex.length];if(per.has(t))continue;DIF520.gpuC=(DIF520.gpuC|0)+1;/* [giro 1035] la lettura asincrona non ferma la scheda: 8 trame a giro invece di 3, cosi' il giro di tutte le teste (25 nella partita) resta piu' corto di prima nonostante l'esito arrivi al giro dopo (volti-gpu-590 sul runner: 5/25 ancora nere a 14 s con 3) */
-      if(asc){chiedi1035(rn,t);continue;}esito590(t,gpu590(rn,t));}}
+      if(_in4055){_in4055.push(t);continue;}if(asc){chiedi1035(rn,t);continue;}esito590(t,gpu590(rn,t));}
+    if(_in4055){if(S.atl478&&S.cv478&&(DIF520.giri%4)===2)_in4055.push(S.atl478);chiediTutte4055(rn,_in4055);}}
   let n=0;const giro=new Set();lista.forEach(([o,U])=>{const m=per.get(U.tex);if(m){_ricuoci520(o,U,m,giro);n++;}});
   /* l'atlante dei ricci (tela 256², condiviso da tutti i ricci) */
   try{if(S.atl478&&S.cv478){let m=_tela520(S.cv478);if(!m&&(DIF520.giri%4)===0&&!(_g1039()&&_g590()&&_asc1035(rn)&&S.cv478._rif1039&&S.cv478._camp1039)){const c=_campione520(S.cv478);if(c&&c.a===0)m='vuota';else if(c)S.cv478._camp1039=1;}
-    if(!m&&_g590()&&(DIF520.giri%4)===2&&_asc1035(rn)){chiedi1035(rn,S.atl478);DIF520.gpuC++;}/* [giro 1035] richiesta qui, esito al giro dopo */
+    if(!m&&_g590()&&(DIF520.giri%4)===2&&_asc1035(rn)){if(!_g4055())chiedi1035(rn,S.atl478);DIF520.gpuC++;}/* [giro 1035] richiesta qui, esito al giro dopo */
     if(!m&&_g590()&&(_asc1035(rn)?DIF520.atlR1035:(DIF520.giri%4)===2)){const r=_asc1035(rn)?DIF520.atlR1035:gpu590(rn,S.atl478);DIF520.atlR1035=null;if(!_asc1035(rn))DIF520.gpuC++;if(r&&r.persa){const v=DIF520.ric590.atl|0;DIF520.motivi['gpu-atl']=(DIF520.motivi['gpu-atl']|0)+1;if(v<2){DIF520.ric590.atl=v+1;DIF520.gpuR++;S.atl478.needsUpdate=true;try{rn.initTexture(S.atl478);}catch(_e){}}else m='gpu';}}
     if(m){const vecchia=S.atl478;S.atl478=null;const nuova=_atl478();sc.traverse(x=>{const ms=x.material?(Array.isArray(x.material)?x.material:[x.material]):[];ms.forEach(mt=>{if(mt&&mt.map===vecchia)mt.map=nuova;});});try{vecchia.dispose();}catch(_e){}DIF520.atl++;DIF520.motivi['atl-'+m]=(DIF520.motivi['atl-'+m]|0)+1;}}}catch(_e){}
   return n;}
@@ -10487,7 +10512,7 @@ function Stagione2992({d,occupato,avvisi,onVia,onPremi,onTutto,onRitiro}){
   const su=(n)=>fermo?undefined:"f2990su .45s cubic-bezier(.16,.9,.3,1) "+(n*0.09).toFixed(2)+"s both",occhio={fontSize:FS.caption,color:TINTE.sec,lineHeight:1.25};
   const cella=(k,v,l)=>(<div key={k} data-cpm={"s2992-"+k} style={{flex:"1 1 0",minWidth:0,textAlign:"center",padding:"6px 2px",borderRadius:RAD.md,background:"rgba(13,15,20,.62)",border:"1px solid rgba(255,255,255,.12)"}}>
     <b className="cpm-num" style={{display:"block",...fsTV(FS.h,FW.black),color:TINTE.testo}}>{v}</b><div style={{...occhio,color:TINTE.testo,opacity:.8}}>{l}</div></div>);
-  const riga=(r,i)=>{const El=r.k==="premi"||r.k==="avvisi"?"button":"div",f=r.k==="premi"?tocca(onPremi):r.k==="avvisi"?()=>setAvv(true):null;
+  const riga=(r,i)=>{const El=r.k==="premi"||r.k==="avvisi"||r.apri?"button":"div",f=r.apri?tocca(r.apri):r.k==="premi"?tocca(onPremi):r.k==="avvisi"?()=>setAvv(true):null;
     return(<El key={r.k} type={f?"button":undefined} onClick={f||undefined} data-cpm={"s2992-r-"+r.k} className={f?"cpm-press cpm-focus":undefined} style={{display:"flex",alignItems:"center",gap:10,width:"100%",boxSizing:"border-box",padding:liv>0?"6px 12px":"8px 12px",minHeight:44,textAlign:"left",border:0,borderTop:i?"1px solid "+TINTE.bordo:0,background:"transparent",color:TINTE.testo,fontFamily:"inherit",cursor:f?"pointer":undefined}}>
       <span style={{flexShrink:0,width:30,display:"flex",justifyContent:"center",color:r.oro?TINTE.oro:TINTE.sec}}><Ico2797 k={r.ico} d={24}/></span>
       <span style={{flex:1,minWidth:0}}>{(liv<5||r.k!=="premi")&&<span style={{display:"block",...occhio}}>{r.l}</span>}<b style={{display:"block",fontSize:FS.body,fontWeight:FW.bold,lineHeight:1.25,color:r.oro?TINTE.oro:TINTE.testo,overflowWrap:"anywhere"}}>{r.v}</b>{r.n&&liv<2&&<span style={{display:"block",...occhio}}>{r.n}</span>}</span>
@@ -10538,6 +10563,11 @@ function Foglio2992({titolo,sotto,club,onClose,cpm,children}){return(<div role="
   <Testa2940 titolo={titolo} sotto={sotto} club={club} onClose={onClose}/>
   <div style={{flex:1,minHeight:0,overflowY:"auto",WebkitOverflowScrolling:"touch"}}><div style={{maxWidth:900,margin:"0 auto",padding:12,boxSizing:"border-box"}}>{children}</div></div>
   <div style={{flexShrink:0,padding:"8px 14px calc(10px + env(safe-area-inset-bottom,0px))",borderTop:"1px solid "+TINTE.bordo}}><button type="button" data-cpm="s2992-torna" onClick={onClose} className="cpm-press cpm-focus" style={{display:"block",width:"100%",maxWidth:560,margin:"0 auto",minHeight:54,border:0,borderRadius:RAD.lg,background:TINTE.testo,color:TINTE.bg,...fsTV(FS.subhead,FW.bold),cursor:"pointer"}}>Torna alla stagione</button></div></div>);}
+/* [giro 4061 · PO-4288] IL QUADERNO, RIAPERTO A FINE STAGIONE: numeri veri, promessa, traguardi, e le persone dell'anno. A richiesta, dalla riga della sintesi. */
+function Quaderno4059({f}){return(<div data-cpm="quaderno4059" data-su={f.su?1:0} data-n={f.n} style={{display:"flex",flexDirection:"column",gap:12}}>
+  <p style={{margin:0,textAlign:"center",fontSize:FS.bodyLg,lineHeight:1.4,color:TINTE.testo,textWrap:"balance"}}>{[_al2456(f.pos).replace(/^al(l'| )/,"")+" finale",f.gare===1?"1 partita":f.gare+" partite",f.gol===0?null:f.gol===1?"1 gol":f.gol+" gol",f.ass===0?null:f.ass+" assist",f.media!=null?"voto medio "+(Math.round(f.media*10)/10).toFixed(1).replace(".",","):null].filter(Boolean).map(x=>x.replace(/ /g,"\u00a0")).join(" · ")}</p>
+  <div style={{..._carta2795,background:"#f3ead6",border:0,color:"#2b2418",padding:"16px 18px",display:"flex",flexDirection:"column",gap:12}}>{f.righe.map(r=><p key={r.k} data-cpm={"q4059-"+r.k} style={{margin:0,fontSize:FS.bodyLg,lineHeight:1.45}}>{r.t}</p>)}</div>
+  <section style={_carta2795}>{f.traguardi.map((t,i)=><Traguardo4059 key={t.k} t={t} prima={!i}/>)}</section></div>);}
 function SeasonAwardsScreen({awards,player,season,club,onContinue,richiesta}){/* [giro 2992] richiesta = aperta dalla sintesi: «vista» se la serata c'e' gia' stata */
   const{palloneOro,scarpaOro,leagueMvp,leagueTopScorer,leagueYoung,leagueTeamOfYear,youngPlayer,seasonRecord,allTime,rival,special}=awards;
   const lg=club?.lg||"Pro";
@@ -11259,16 +11289,18 @@ function SeasonEndScreen({data,player,onNewSeason,onRetire,notifBusy,farewell,av
     const _natT=_natWin25?(_natWin25.type==="nations_cup"?"Coppa delle Nazioni vinta":_natWin25.type_em==="Mondiale"?"Campioni del mondo":"Campioni d'Europa"):null;
     const _cop=[_cup&&"Coppa Nazionale vinta",euroChamp&&nomeEC1665(euro.competition)+" vinta",_natT].filter(Boolean),_dove=nomeEC1665(_isCL132?"UCL":_isEL132?"UEL":"UECL");
     const _kit=typeof kitPatternFor==="function"&&club&&club.c2?kitPatternFor(club):null;
+    const _b4059=typeof finale4059==="function"?finale4059({...player,club:club||player.club},playerPos+1):null;/* [giro 4061] il finale dell'anno in Lega B */
     const d={stagione:season,lega:club?.lg||"Campionato",club:club||{},nome:player.name,addio:!!farewell,posto:playerPos+1,su:numTeams,
       motivo:_kit&&_kit!=="solid"?_kit+"|"+club.c2:null,tono:isChampion||euroChamp||_natWin25?"grande":isPromoted||_isEuroZone132||_cup?"bella":isRelegated?"persa":"pari",
       esito:isChampion?"Campioni!":euroChamp?"Campioni d'Europa!":_natWin25?_natT+"!":isPromoted?"Promossi!":_isEuroZone132?"In Europa!":isRelegated?"Retrocessi":_cup?"Coppa vinta!":_justMissedEuro132?"A un soffio dall'Europa":"Stagione finita",
       sotto:isChampion?null:_isEuroZone132?"Qualificati in "+_dove:isPromoted&&_promoDestLg99?"L'anno prossimo in "+_promoDestLg99:isRelegated&&_relegDestLg99?"L'anno prossimo in "+_relegDestLg99:null,
       media:_v.length?_v.reduce((a,m)=>a+m.rating,0)/_v.length:null,titolo:String(headline||"").replace(/^"|"$/g,""),gol:playerStats.goals|0,assist:playerStats.assists|0,presenze:playerStats.matches|0,ovr:playerStats.ovr|0,
-      righe:[_pr.length?{k:"premi",ico:"coppe",oro:_miei.length>0,l:"La notte dei premi",v:_miei.length?_miei.join(" · "):_pod.length?(_pod[0].tu+1)+"° nel premio "+_pod[0].t:(/^MVP/.test(_mvp.t)?"MVP":_mvp.t)+": "+_mvp.chi}:null,
+      righe:[_b4059?{k:"anno4059",ico:"quaderno",oro:_b4059.su||_b4059.n>=3,l:"Il tuo anno in "+_b4059.lg,v:_b4059.n===1?"1 traguardo su 5":_b4059.n+" traguardi su 5",n:"Riapri il quaderno",apri:()=>setVista2992("anno4059")}:null,_pr.length?{k:"premi",ico:"coppe",oro:_miei.length>0,l:"La notte dei premi",v:_miei.length?_miei.join(" · "):_pod.length?(_pod[0].tu+1)+"° nel premio "+_pod[0].t:(/^MVP/.test(_mvp.t)?"MVP":_mvp.t)+": "+_mvp.chi}:null,
         _cop.length?{k:"coppa",ico:"coppe",oro:true,l:"Coppe",v:_cop.join(" · ")}:euroActive?{k:"coppa",ico:"coppe",l:nomeEC1665(euro.competition),v:_dv||(euroElim?"Fuori nella fase a gironi":euroPhaseLabel||"In corsa")}:null,
         objs.length?{k:"obiettivi",ico:"piano",l:"Obiettivi della stagione",v:_ok===objs.length?(objs.length===1?"Centrato":"Centrati tutti e "+objs.length):_ok+" su "+objs.length+(_ok===1?" centrato":" centrati"),n:_ok<objs.length?(objs.length-_ok>1?"Mancati: ":"Mancato: ")+objs.filter(o=>!o.done).map(o=>pulito2992(o.label)).join(" · "):null}:null,
         !farewell&&contractExpiredNow?{k:"contratto",ico:"contratto",l:"Contratto",v:"In scadenza",n:"Tratta il rinnovo o trova una squadra"}:null].filter(Boolean)};
     return(<><Stagione2992 d={d} occupato={!!notifBusy} avvisi={avvisi1548||[]} onVia={onNewSeason} onRitiro={onRetire} onPremi={()=>setVista2992("premi")} onTutto={()=>setVista2992("tutto")}/>
+      {vista2992==="anno4059"&&_b4059&&<Foglio2992 cpm="s2992-anno4059" titolo={_b4059.titolo} sotto={"Il tuo anno in "+_b4059.lg} club={club} onClose={()=>setVista2992("")}><Quaderno4059 f={_b4059}/></Foglio2992>}
       {vista2992==="premi"&&<Foglio2992 cpm="s2992-premi" titolo="Premi della stagione" sotto={"Stagione "+season+" · "+(club?.lg||"")} club={club} onClose={()=>setVista2992("")}><SeasonAwardsScreen awards={awards} player={player} season={season} club={club} onContinue={()=>setVista2992("")} richiesta={podio2992(awards)?"vista":"si"}/></Foglio2992>}</>);}
   const _foglio=(c)=>_tt?<Foglio2992 cpm="s2992-dettagli" titolo="Tutti i dettagli" sotto={"Stagione "+season+" · "+(club?.lg||"")} club={club} onClose={()=>setVista2992("")}>{c}</Foglio2992>:c;
   return _foglio(

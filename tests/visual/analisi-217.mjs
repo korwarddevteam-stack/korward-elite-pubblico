@@ -11,7 +11,7 @@
      G1 gerarchia — la difficolta' e' il numero piu' grande (>= FS.display 32) e il nome dell'avversario >= FS.title 20,
         piu' grandi del corpo delle card;
      M1 voce del mister — la figurina del mister e' dentro la card del consiglio;
-     B1 pulsante — «Entra in campo» e' l'ultimo blocco e sta dentro lo schermo senza scorrere.
+     B1 pulsante — «Torna alla partita» e' l'ultimo blocco e sta dentro lo schermo senza scorrere.
    Rosso: CPM_ROSSO=1 accende window.__CPM_NO_PRE217 (la schermata di prima) e il guardiano deve fallire.
    Foto: docs/sviluppo/foto/analisi217/<tag>-<larg>[-scuro].png. CPM_TEMA=scuro forza TH_DARK prima di aprire l'analisi
    (dal 7.947 il gioco ha un solo tema: lo scuro qui e' una prova di robustezza dei token, non una schermata del gioco).
@@ -72,7 +72,7 @@ for (const [w, h] of TAGLIE) {
     /* [giro 278] dal giro 235 (PO-458, regola unica del tasto principale da PO-411: carattere TV MAIUSCOLO) innerText
        restituisce «ENTRA IN CAMPO» (textTransform:uppercase) e la ricerca sensibile alle maiuscole non trovava il tasto
        (B1 «null», rosso nato nella 197 in 5fe24f5e). Si legge il testo del DOM (textContent) senza badare alle maiuscole. */
-    const btn = [...c.querySelectorAll('button')].find(b => /Entra in campo/i.test(b.textContent || ''));
+    const btn = [...c.querySelectorAll('button')].find(b => /Torna alla partita/i.test(b.textContent || ''));
     const br = btn ? btn.getBoundingClientRect() : null;
     const raggi = new Set(), corpi = new Set(), oltre = [];
     let maxDiff = 0, corpoMax = 0;
