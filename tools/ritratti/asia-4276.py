@@ -115,4 +115,4 @@ for nome, gruppo in (('lotto-asia', tutti[:48]), ('lotto-mondo', tutti[48:])):
         d = ' '.join(f"{n+1}. Uomo {x['paese']} di {x['eta']} anni, carnagione {x['carnagione']}, capelli {x['capelli']}, {x['barba'] if x['barba']=='rasato' else 'barba: '+x['barba']}, viso {x['viso']}, {x['tratto']}." for n, x in enumerate(q))
         fogli.append(dict(numero=f+1, prompt=R + d + " I quattro volti devono essere chiaramente diversi per tratti del viso, naso, occhi, sopracciglia e forma della testa.", volti=q))
     p = pathlib.Path(__file__).parent / f'lotti/{nome}.json'
-    p.write_text(json.dumps(dict(lotto=nome, modello='gpt-image-1-mini', qualita='medium', dimensione='1024x1024', fogli=fogli), ensure_ascii=False, indent=2) + '\n')
+    p.write_text(json.dumps(dict(lotto=nome, modello='gpt-image-2', qualita='medium', dimensione='1024x1024', fogli=fogli), ensure_ascii=False, indent=2) + '\n')
