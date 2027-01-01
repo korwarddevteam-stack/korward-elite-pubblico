@@ -32,7 +32,19 @@ async function pronta(page) {
   await page.waitForFunction(() => !!window.__CPM_CAREER, null, { timeout: 60000 }); await sleep(800);
   await page.evaluate(() => { const C = window.__CPM_CAREER; C.dismiss && C.dismiss(); }); await sleep(600);
 }
-const tocca = async (page, sel) => { const t = await page.$(sel); if (!t || !(await t.isVisible())) return false; await t.scrollIntoViewIfNeeded(); await t.click(); return true; };
+/* tocco robusto sotto carico: si aspetta che il tasto sia fermo (stesso rettangolo per 3 letture di fila a 150 ms), poi click normale;
+   se nel frattempo la pagina lo ridisegna («not stable» / staccato) si riprova, fino a 8 volte. Mai click forzato. */
+const tocca = async (page, sel) => {
+  for (let k = 0; k < 8; k++) {
+    const t = await page.$(sel); if (!t || !(await t.isVisible().catch(() => false))) { if (k === 0) return false; await sleep(300); continue; }
+    try {
+      await t.scrollIntoViewIfNeeded({ timeout: 5000 });
+      let prima = null, fermo = 0;
+      for (let i = 0; i < 60 && fermo < 3; i++) { const r = await t.boundingBox(); const k2 = r ? [r.x, r.y, r.width, r.height].map(Math.round).join(',') : null; fermo = k2 && k2 === prima ? fermo + 1 : 0; prima = k2; await sleep(150); }
+      await t.click({ timeout: 8000 }); return true;
+    } catch (e) { await sleep(400); }
+  }
+  return false; };
 const stato = page => page.evaluate(() => { const p = window.__CPM_CAREER.snapshot(); return { s: p.season || 1, w: p.week || 1 }; });
 /* una corsa: tocco, conferma, attesa della fermata. interrompi = numero di settimane dopo cui si ricarica la pagina (app chiusa a meta'). */
 async function corsa(page, nome, interrompi) {
