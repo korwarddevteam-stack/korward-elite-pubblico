@@ -6213,7 +6213,9 @@ function Club2795({vista,albero,player,vai,dati}){albero=disegni2798(albero);
     {v==="presidente"&&[pj&&titolo(pj.t,pj.d,"progetto2795"),pezzo("presidente1008"),pezzo("promesse873")]}
     <GruppoCtx235.Provider value={true}>{L.map((x,i)=><React.Fragment key={x.k+i}>{L.length>1||v==="presidente"?x.el:nudo2795(x.el)}</React.Fragment>)}</GruppoCtx235.Provider>
     {v==="stadio"&&cv&&titolo("La curva: "+cv.st.l.charAt(0).toLowerCase()+cv.st.l.slice(1),cv.contest?"Sette gare senza gol: la curva non canta più per te. Un gol e tornerà a farlo.":"È quello che sei per chi canta dietro la porta. Cresce con gli anni nel club, i gol e i trofei.","curva2795")}
-    {v==="mister"&&sf&&titolo("In sede","Direttore sportivo "+sf.ds+", medico sociale dottor "+sf.med+".","sede2795")}
+    {v==="mister"&&sf&&titolo("In sede",(()=>{const d=!(typeof window!=='undefined'&&window.__CPM_NO_G4109)&&dsDelClub(player.club),m=d&&medicoDelClub(player.club);/* [giro 4109 · PO-4336] chi sono e che cosa fanno, non solo due cognomi */
+      if(!d||!m)return "Direttore sportivo "+sf.ds+", medico sociale dottor "+sf.med+".";
+      return "Direttore sportivo: "+d.completo+". "+({paterno:"Ex giocatore, protegge i suoi",diretto:"Poche parole e patti chiari",manager:"Giovane, tutto progetto e numeri"})[d.tratto]+": è lui che tratta con te rinnovi, offerte e prestiti. Medico sociale: "+m.completo+", ti segue negli infortuni e ti dice quanto rischi a rientrare prima.";})(),"sede2795")}
   </div>);}
 /* il calendario: raccolti i risultati, poi la settimana di adesso, poi le prossime. `morta` = _isStaleMd di src/18 (turni di coppa non piu' da giocare) */
 function Calendario2795({player,morta}){player=vela4026(player);
@@ -6636,3 +6638,11 @@ function Titolo3019({onVai,onCrediti,provini=null}){
       <PwaInstallBanner/><BottoneLeggende382/>
       {crediti238On()&&<button data-cpm="crediti254-pulsante" onClick={onCrediti} className="cpm-press cpm-focus" style={{alignSelf:"center",minHeight:44,margin:"-8px 0",padding:"0 20px",border:"none",background:"transparent",color:TINTE.testo,fontFamily:"inherit",fontSize:FS.small,fontWeight:FW.semibold,cursor:"pointer"}}>Crediti</button>}
     </div></div>);}
+/* [giro 4109 · PO-4336] LA VOCE DI UNA PERSONA DEL CLUB (direttore sportivo, medico): ruolo, nome e cio' che dice, nato dai fatti veri
+   (paroleDS/paroleMedico in src/09). Il nome sta in un nodo suo: la traduzione inglese riconosce le frasi intere. */
+function Voce4109({ruolo,nome,frasi,tinta,cpm}){if(!frasi||!frasi.length)return null;return(
+  <div data-cpm={cpm||"voce4109"} style={{background:TH.surface2,borderRadius:RAD.sm,padding:"9px 12px",marginBottom:10,borderLeft:"3px solid "+(tinta||TH.primary)}}>
+    <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,fontWeight:FW.bold}}>{ruolo}</div>
+    <div style={{fontSize:FS.body,fontWeight:FW.bold,color:TH.text,marginBottom:4}}>{nome}</div>
+    {frasi.map((f,i)=><div key={i} style={{fontSize:FS.body,color:TH.text,lineHeight:1.55,fontStyle:"italic",marginTop:i?4:0}}>{f}</div>)}
+  </div>);}

@@ -2025,6 +2025,58 @@ function _auditCopyrightSafety(){
 }
 if(typeof window!=="undefined"){window._auditCopyright=_auditCopyrightSafety;try{if(localStorage.getItem("cpm-debug")==="1")_auditCopyrightSafety();}catch(e){}}
 function hashStr(s){let h=5381;for(let i=0;i<s.length;i++){h=((h<<5)+h)^s.charCodeAt(i);h=h>>>0;}return h;}
+/* [giro 4109 · Antonio 1/1 «il direttore sportivo e il medico sociale sono contorno, una frase buttata li' senza senso. Diamogli un
+   senso: che cosa fa, che ruolo ha, a che serve? Rendiamolo umano e veritiero». Rosso __CPM_NO_G4109]
+   LE DUE PERSONE DEL CLUB. Una sola fonte nel codice per chi sono, pura e derivata dal club (nessun campo nel salvataggio per la
+   persona): il cognome e' quello che il gioco mostrava gia' in sede dal 7.30 (stesso seme di staffNames), quindi le carriere in corso
+   ritrovano la stessa persona; si aggiungono nome e carattere. Il direttore generale non c'e' di proposito: nel gioco il lavoro del
+   dirigente di vertice (ambizioni, budget, promesse di mercato) lo fa gia' il presidente, un terzo dirigente lo ripeterebbe.
+   Ruoli, per non sovrapporsi: il PRESIDENTE chiama e promette, il MISTER decide chi gioca, il PROCURATORE fa i tuoi interessi, il
+   DIRETTORE SPORTIVO e' l'uomo del club al tavolo (rinnovi, offerte, prestiti) e ricorda cio' che ti ha detto; il MEDICO dice come
+   stai, quanto manca e quanto rischi se rientri prima, coi numeri del gioco. */
+const TRATTI_DS=["paterno","diretto","manager"];
+function _dsmNo(){return typeof window!=="undefined"&&!!window.__CPM_NO_G4109;}
+function dsDelClub(club){try{if(!club||!club.id)return null;const names=NAME_BY_NAT[club.nat]||NAME_BY_NAT["🇮🇹"];const seed=hashStr(club.id+"_staff");
+  const cognome=names.last[seed%names.last.length],nome=names.first[(seed>>>9)%names.first.length];
+  return{nome,cognome,completo:nome+" "+cognome,tratto:TRATTI_DS[(seed>>>13)%3]};}catch(_e){return null;}}
+function medicoDelClub(club){try{if(!club||!club.id)return null;const names=NAME_BY_NAT[club.nat]||NAME_BY_NAT["🇮🇹"];const seed=hashStr(club.id+"_staff");
+  let cognome=names.last[(seed>>>4)%names.last.length];const ds=names.last[seed%names.last.length];if(cognome===ds)cognome=names.last[((seed>>>4)+1)%names.last.length];
+  return{nome:names.first[(seed>>>17)%names.first.length],cognome,completo:"dottor "+cognome};}catch(_e){return null;}}
+/* cio' che il direttore sportivo ti ha detto: p.dsMem [{k,s,w,cid}], campo pigro (nessun bump del salvataggio), vale nel club in cui e'
+   stato detto. k: "rinnovo" (ti ha anticipato che vuole rinnovarti) · "intoccabile" (ti ha detto che non sei in vendita). */
+function ricordaDS(p,k){try{if(_dsmNo()||!p||!p.club||!p.club.id)return null;const L=Array.isArray(p.dsMem)?p.dsMem:[];const sn=p.season||1;
+  if(L.some(x=>x&&x.k===k&&x.s===sn&&x.cid===p.club.id))return null;return[...L.filter(x=>x&&x.s>=sn-3),{k,s:sn,w:p.week||1,cid:p.club.id}].slice(-12);}catch(_e){return null;}}
+function dsHaDetto(p,k,stagioni){const L=Array.isArray(p&&p.dsMem)?p.dsMem:[],sn=(p&&p.season)||1,cid=p&&p.club&&p.club.id;return L.find(x=>x&&x.k===k&&x.cid===cid&&sn-x.s<(stagioni||1))||null;}
+/* LE PAROLE DEL DIRETTORE SPORTIVO. Pure: nascono solo da fatti veri del salvataggio. occasione: "rinnovo" (al tavolo della trattativa) o
+   "offerta" (un altro club ti vuole: che cosa ne pensa il tuo club). Ritorna {ds, frasi[]} o null. Le frasi sono testo fisso (niente nomi
+   dentro: la traduzione inglese le riconosce intere). */
+function paroleDS(p,occ,o){try{if(_dsmNo()||!p||(p.proStatus||"u18")!=="pro"||!p.club||p.contractExpired)return null;const ds=dsDelClub(p.club);if(!ds)return null;const t=ds.tratto,F=[];
+  const gol=p.goals||0,pres=p.matches||0,sn=p.season||1;
+  if(occ==="rinnovo"){
+    if(dsHaDetto(p,"rinnovo"))F.push("«Te l'avevo anticipato qualche settimana fa: volevo rinnovarti. Adesso lo mettiamo nero su bianco.»");
+    else if((p.rinnRif165b||0)===sn)F.push("«L'altra volta non ci siamo trovati. Io sono ancora qui: ripartiamo dalle cifre.»");
+    else F.push(t==="paterno"?"«Qui sei a casa. Dimmi che cosa ti serve per restare e vediamo di arrivarci.»":t==="diretto"?"«Ti faccio una proposta seria. Se vuoi di più, dimmelo in faccia: non mi offendo.»":"«Il club ha un progetto e lei ne fa parte. Le condizioni sono queste: ne parliamo.»");
+    if(pres>=10&&gol>=8)F.push("«I tuoi numeri li conosco: quest'anno hai fatto la differenza.»");
+    else if(pres<6&&(p.week||1)>=20)F.push("«Quest'anno hai giocato poco, lo so. Il rinnovo è una scommessa anche per noi.»");
+    return{ds,frasi:F};}
+  if(occ==="offerta"){if(p.loan)return null;const tipo=String((o&&o.type)||"");
+    if(/prestito/i.test(tipo))F.push("«Un prestito ti fa giocare. Vai, fatti vedere e torna più forte: qui il posto te lo teniamo.»");
+    else if(p.transferListed)F.push("«Sei in lista, non ti trattengo. Però scegli un posto dove giochi, non solo dove ti pagano di più.»");
+    else if(dsHaDetto(p,"intoccabile",2))F.push("«Ti avevo detto che qui eri intoccabile, e lo penso ancora. La scelta però è tua: se vai, dimmelo guardandomi in faccia.»");
+    else if(((p.contract&&p.contract.duration)||2)<=1)F.push("«Hai un anno di contratto. Se non rinnovi, per il club è meglio chiudere adesso che perderti a zero.»");
+    else F.push(t==="paterno"?"«Non ti spingo da nessuna parte. Pensaci con la tua famiglia, poi vieni a dirmelo.»":t==="diretto"?"«Per me resti. Se vuoi andare, il prezzo lo fanno loro con me, non i giornali.»":"«È un'offerta che valutiamo. Per noi lei resta centrale: la decisione finale è sua.»");
+    return{ds,frasi:F};}
+  return null;}catch(_e){return null;}}
+/* LE PAROLE DEL MEDICO sull'infortunio: diagnosi, tempi e rischio del rientro anticipato letti dallo stato vero (settimane, gravita',
+   percentuale di ricaduta calcolata dal gioco, preparatore). rischio: 0..1 dal chiamante (injuryRelapseRisk). */
+function paroleMedico(p,rischio){try{if(_dsmNo()||!p||!p.injured||!p.club)return null;const med=medicoDelClub(p.club);if(!med)return null;const F=[],sev=p.injurySeverity||"lieve",wk=p.injuryWeeks||0;
+  const orig=Math.max(1,p.originalInjuryWeeks||wk||1),rec=(orig-wk)/orig;
+  F.push(sev==="grave"?"«Non è una corsa: questo infortunio si guarisce una volta sola, e bene.»":sev==="medio"?"«Se rispetti i tempi, torni come prima.»":"«Poca cosa, ma non bruciamo le tappe.»");
+  if(rec>=0.8&&wk>0)F.push("«Ci siamo quasi: gli ultimi giorni sono quelli in cui ci si fa male di nuovo.»");
+  if(wk>=2&&typeof rischio==="number"){const r=Math.round(rischio*100);/* la stessa percentuale del tasto «Forza il rientro» */
+    F.push(r>55?"«Se rientri adesso, una ricaduta è più probabile di no.»":r>=40?"«Se rientri adesso, è quasi una volta su due che ti rifai male.»":r>=20?"«Rientrare prima si può, ma il rischio è concreto.»":"«A questo punto il rischio di rientrare prima è contenuto. Decidi tu, io ti ho detto come stai.»");}
+  return{med,frasi:F};}catch(_e){return null;}}
+if(typeof window!=="undefined"){window.__CPM_DSM={dsDelClub,medicoDelClub,paroleDS,paroleMedico,ricordaDS};}
 /* [giro 112b PO-314 — PO 07/11 «Ma giocano tutti con il 4-3-3??» · «Ma anche nell'anteprima della partita è sempre 433». Rosso __CPM_NO_G112]
    MISURATO: generateTeamRoster dava a OGNI club gli stessi ruoli dei titolari (4-3-3), quindi rosa, anteprima e modulo dedotto erano
    sempre 4-3-3; il campo 2D (matchPlayers, DRIFT_PRESETS, posti del motore) aveva sagome fisse 4-3-3; il modulo «dichiarato»
