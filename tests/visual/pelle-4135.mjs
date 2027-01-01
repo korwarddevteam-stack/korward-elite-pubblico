@@ -1,4 +1,4 @@
-/* [giro 4135] SONDA: la PELLE vera (vertici deformati) di braccia e corpi nelle feste nuove: chi entra dentro chi, e quanto; piano della cerniera dei gomiti, piega e torsione dei polsi.
+/* [giro 4135] SONDA (usata dal guardiano feste-nuove-4135): la PELLE vera (vertici deformati) di braccia e corpi nelle feste nuove: chi entra dentro chi, e quanto; piano della cerniera dei gomiti, piega e torsione dei polsi.
    node pelle-4135.mjs <scena> [da] [a] [ogni n] */
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
 const [, , SC = 'mischia', DA = '0.1', A = '4.9', OGNI = '2'] = process.argv;
@@ -30,4 +30,5 @@ const R = await page.evaluate(async ([p, DA, A, OGNI]) => {
   const q = (L, f) => { if (!L.length) return null; const S = L.slice().sort((a, b) => a[0] - b[0]), x = S[Math.min(S.length - 1, Math.floor(S.length * f))]; return [Math.round(x[0]), x[1]]; }; const AN = {}; for (const k in ANG) AN[k] = Object.fromEntries(Object.entries(ANG[k]).map(([h, L]) => [h, [q(L, 0.5)?.[0], q(L, 0.9)?.[0], q(L, 1)]]));
   return { n, O, AN, OSSI, err: window.__CPM_G854.errore };
 }, [{ club: CLUB, avatarId: 2, heroNum: 9, heroName: 'Giro Prova', compagni: COMP, tipo: 'festa', mister: { name: 'Carlo Bruni', style: 'Offensivo' }, festa: { io: 2, lo: 1, tipo: 'coppa', etichetta: 'Coppa', marcEroe: true, marcNome: 'Giro Prova', marcInRosa: true, minuto: 78, misterNome: 'Carlo Bruni', risata: 'Bravi.', avv: 'AC Lombarda', seme: 1 } }, +DA, +A, +OGNI]);
+if (process.env.CPM_JSON) { console.log('JSON' + JSON.stringify(R)); await b.close(); srv.close(); process.exit(0); }
 console.log(SC, 'fotogrammi', R.n, 'vertici', JSON.stringify(R.OSSI), R.err || ''); for (const [k, x] of Object.entries(R.O).sort((a, b) => b[1].cm * b[1].fot - a[1].cm * a[1].fot).slice(0, 32)) console.log(' ', k, JSON.stringify(x)); console.log(' angoli [mediana, 90%, [max, s]]'); for (const k in R.AN) console.log('  ', k, JSON.stringify(R.AN[k])); await b.close(); srv.close();

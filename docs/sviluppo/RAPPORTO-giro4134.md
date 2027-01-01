@@ -1,5 +1,7 @@
 # Giro 4134 · PO-4361 · Tre feste nuove nello spogliatoio
 
+> SUPERATO dal giro 4135: i balli sono stati bocciati da Antonio e tolti dal codice.
+
 Richiesta di Antonio, 1/1/2027: «Ripetitiva la scena del secchio in testa. Genera nuovi festeggiamenti negli spogliatoi».
 
 **Le feste.** «balletto» (la squadra balla la stessa mossa, chi ha segnato davanti), «twist» (il mister balla in mezzo, la squadra batte il tempo), «assolo» (chi ha segnato balla, il cerchio batte il tempo).
