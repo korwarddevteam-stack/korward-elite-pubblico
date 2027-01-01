@@ -20617,5 +20617,1925 @@
       "magliaNeutra": true,
       "possibiliDoppioni": []
     }
+  },
+  {
+    "id": "ai-1101",
+    "categoria": "giocatore",
+    "eta": 19,
+    "carnagione": "chiara",
+    "capelli": "neri corti lisci con ciuffo sulla fronte",
+    "barba": "rasato",
+    "viso": "ovale",
+    "tratto": "occhi sottili e naso piccolo",
+    "file": "assets/portraits/ai/lotto-asia/volto-1101.webp",
+    "lotto": "lotto-asia",
+    "foglio": 1,
+    "posizione": "alto-sinistra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1102",
+    "categoria": "giocatore",
+    "eta": 24,
+    "carnagione": "media dorata",
+    "capelli": "neri corti ai lati e testurizzati sopra",
+    "barba": "rasato",
+    "viso": "quadrato",
+    "tratto": "mascella larga",
+    "file": "assets/portraits/ai/lotto-asia/volto-1102.webp",
+    "lotto": "lotto-asia",
+    "foglio": 1,
+    "posizione": "alto-destra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1103",
+    "categoria": "giocatore",
+    "eta": 28,
+    "carnagione": "olivastra",
+    "capelli": "neri medi mossi pettinati indietro",
+    "barba": "pizzetto corto",
+    "viso": "allungato",
+    "tratto": "zigomi alti",
+    "file": "assets/portraits/ai/lotto-asia/volto-1103.webp",
+    "lotto": "lotto-asia",
+    "foglio": 1,
+    "posizione": "basso-sinistra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1104",
+    "categoria": "giocatore",
+    "eta": 33,
+    "carnagione": "abbronzata",
+    "capelli": "neri rasati",
+    "barba": "barba di tre giorni",
+    "viso": "largo",
+    "tratto": "collo robusto e naso largo",
+    "file": "assets/portraits/ai/lotto-asia/volto-1104.webp",
+    "lotto": "lotto-asia",
+    "foglio": 1,
+    "posizione": "basso-destra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1105",
+    "categoria": "giocatore",
+    "eta": 21,
+    "carnagione": "chiara",
+    "capelli": "castano scuro tinti a ciuffo lungo",
+    "barba": "rasato",
+    "viso": "triangolare",
+    "tratto": "mento sottile",
+    "file": "assets/portraits/ai/lotto-asia/volto-1105.webp",
+    "lotto": "lotto-asia",
+    "foglio": 2,
+    "posizione": "alto-sinistra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1106",
+    "categoria": "giocatore",
+    "eta": 26,
+    "carnagione": "media dorata",
+    "capelli": "neri con riga laterale",
+    "barba": "rasato",
+    "viso": "tondo",
+    "tratto": "guance piene",
+    "file": "assets/portraits/ai/lotto-asia/volto-1106.webp",
+    "lotto": "lotto-asia",
+    "foglio": 2,
+    "posizione": "alto-destra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1107",
+    "categoria": "giocatore",
+    "eta": 30,
+    "carnagione": "abbronzata",
+    "capelli": "neri corti spettinati",
+    "barba": "baffi e pizzetto leggeri",
+    "viso": "ovale",
+    "tratto": "naso dritto e sopracciglia folte",
+    "file": "assets/portraits/ai/lotto-asia/volto-1107.webp",
+    "lotto": "lotto-asia",
+    "foglio": 2,
+    "posizione": "basso-sinistra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1108",
+    "categoria": "giocatore",
+    "eta": 23,
+    "carnagione": "olivastra",
+    "capelli": "neri lunghi raccolti dietro",
+    "barba": "rasato",
+    "viso": "allungato",
+    "tratto": "occhi grandi a mandorla",
+    "file": "assets/portraits/ai/lotto-asia/volto-1108.webp",
+    "lotto": "lotto-asia",
+    "foglio": 2,
+    "posizione": "basso-destra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1109",
+    "categoria": "giocatore",
+    "eta": 20,
+    "carnagione": "media dorata",
+    "capelli": "neri a scodella corta con frangia",
+    "barba": "rasato",
+    "viso": "tondo",
+    "tratto": "orecchie un po' sporgenti",
+    "file": "assets/portraits/ai/lotto-asia/volto-1109.webp",
+    "lotto": "lotto-asia",
+    "foglio": 3,
+    "posizione": "alto-sinistra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1110",
+    "categoria": "giocatore",
+    "eta": 27,
+    "carnagione": "chiara",
+    "capelli": "neri sfumati ai lati con cresta bassa",
+    "barba": "rasato",
+    "viso": "quadrato",
+    "tratto": "palpebra liscia senza piega",
+    "file": "assets/portraits/ai/lotto-asia/volto-1110.webp",
+    "lotto": "lotto-asia",
+    "foglio": 3,
+    "posizione": "alto-destra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1111",
+    "categoria": "giocatore",
+    "eta": 31,
+    "carnagione": "abbronzata",
+    "capelli": "neri cortissimi",
+    "barba": "barba corta rada sul mento",
+    "viso": "ovale",
+    "tratto": "occhi infossati",
+    "file": "assets/portraits/ai/lotto-asia/volto-1111.webp",
+    "lotto": "lotto-asia",
+    "foglio": 3,
+    "posizione": "basso-sinistra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1112",
+    "categoria": "giocatore",
+    "eta": 35,
+    "carnagione": "olivastra",
+    "capelli": "neri brizzolati corti",
+    "barba": "barba di tre giorni",
+    "viso": "allungato",
+    "tratto": "lievi rughe sulla fronte",
+    "file": "assets/portraits/ai/lotto-asia/volto-1112.webp",
+    "lotto": "lotto-asia",
+    "foglio": 3,
+    "posizione": "basso-destra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1113",
+    "categoria": "giocatore",
+    "eta": 22,
+    "carnagione": "abbronzata",
+    "capelli": "neri ricci per permanente, corti",
+    "barba": "rasato",
+    "viso": "ovale",
+    "tratto": "labbra piene",
+    "file": "assets/portraits/ai/lotto-asia/volto-1113.webp",
+    "lotto": "lotto-asia",
+    "foglio": 4,
+    "posizione": "alto-sinistra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1114",
+    "categoria": "giocatore",
+    "eta": 25,
+    "carnagione": "chiara",
+    "capelli": "neri medi con riga in mezzo",
+    "barba": "rasato",
+    "viso": "a cuore",
+    "tratto": "sopracciglia dritte",
+    "file": "assets/portraits/ai/lotto-asia/volto-1114.webp",
+    "lotto": "lotto-asia",
+    "foglio": 4,
+    "posizione": "alto-destra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1115",
+    "categoria": "giocatore",
+    "eta": 29,
+    "carnagione": "media dorata",
+    "capelli": "neri pettinati all'indietro",
+    "barba": "rasato",
+    "viso": "largo",
+    "tratto": "naso ampio e zigomi larghi",
+    "file": "assets/portraits/ai/lotto-asia/volto-1115.webp",
+    "lotto": "lotto-asia",
+    "foglio": 4,
+    "posizione": "basso-sinistra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1116",
+    "categoria": "giocatore",
+    "eta": 32,
+    "carnagione": "olivastra",
+    "capelli": "neri corti lisci",
+    "barba": "baffi sottili",
+    "viso": "triangolare",
+    "tratto": "sguardo severo",
+    "file": "assets/portraits/ai/lotto-asia/volto-1116.webp",
+    "lotto": "lotto-asia",
+    "foglio": 4,
+    "posizione": "basso-destra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1117",
+    "categoria": "giocatore",
+    "eta": 18,
+    "carnagione": "chiara",
+    "capelli": "neri corti a spazzola",
+    "barba": "rasato",
+    "viso": "tondo",
+    "tratto": "viso da ragazzo, piccole lentiggini",
+    "file": "assets/portraits/ai/lotto-asia/volto-1117.webp",
+    "lotto": "lotto-asia",
+    "foglio": 5,
+    "posizione": "alto-sinistra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1118",
+    "categoria": "giocatore",
+    "eta": 24,
+    "carnagione": "abbronzata",
+    "capelli": "neri corti testurizzati",
+    "barba": "rasato",
+    "viso": "quadrato",
+    "tratto": "mento pronunciato",
+    "file": "assets/portraits/ai/lotto-asia/volto-1118.webp",
+    "lotto": "lotto-asia",
+    "foglio": 5,
+    "posizione": "alto-destra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1119",
+    "categoria": "giocatore",
+    "eta": 27,
+    "carnagione": "olivastra",
+    "capelli": "neri mossi medi fino alle orecchie",
+    "barba": "barba rada",
+    "viso": "ovale",
+    "tratto": "naso leggermente aquilino",
+    "file": "assets/portraits/ai/lotto-asia/volto-1119.webp",
+    "lotto": "lotto-asia",
+    "foglio": 5,
+    "posizione": "basso-sinistra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1120",
+    "categoria": "giocatore",
+    "eta": 30,
+    "carnagione": "media dorata",
+    "capelli": "neri rasati quasi a zero",
+    "barba": "rasato",
+    "viso": "ovale",
+    "tratto": "testa rotonda e orecchie piccole",
+    "file": "assets/portraits/ai/lotto-asia/volto-1120.webp",
+    "lotto": "lotto-asia",
+    "foglio": 5,
+    "posizione": "basso-destra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1121",
+    "categoria": "giocatore",
+    "eta": 21,
+    "carnagione": "olivastra",
+    "capelli": "neri folti dritti verso l'alto",
+    "barba": "rasato",
+    "viso": "allungato",
+    "tratto": "collo lungo",
+    "file": "assets/portraits/ai/lotto-asia/volto-1121.webp",
+    "lotto": "lotto-asia",
+    "foglio": 6,
+    "posizione": "alto-sinistra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1122",
+    "categoria": "giocatore",
+    "eta": 26,
+    "carnagione": "abbronzata",
+    "capelli": "neri corti sfumati",
+    "barba": "pizzetto",
+    "viso": "largo",
+    "tratto": "fronte bassa e sopracciglia folte",
+    "file": "assets/portraits/ai/lotto-asia/volto-1122.webp",
+    "lotto": "lotto-asia",
+    "foglio": 6,
+    "posizione": "alto-destra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1123",
+    "categoria": "giocatore",
+    "eta": 28,
+    "carnagione": "chiara",
+    "capelli": "castano scuro mossi corti",
+    "barba": "rasato",
+    "viso": "quadrato",
+    "tratto": "zigomi alti e occhi sottili",
+    "file": "assets/portraits/ai/lotto-asia/volto-1123.webp",
+    "lotto": "lotto-asia",
+    "foglio": 6,
+    "posizione": "basso-sinistra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1124",
+    "categoria": "giocatore",
+    "eta": 34,
+    "carnagione": "media dorata",
+    "capelli": "neri radi sulle tempie, corti",
+    "barba": "barba corta",
+    "viso": "tondo",
+    "tratto": "mascella piena",
+    "file": "assets/portraits/ai/lotto-asia/volto-1124.webp",
+    "lotto": "lotto-asia",
+    "foglio": 6,
+    "posizione": "basso-destra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1125",
+    "categoria": "giocatore",
+    "eta": 20,
+    "carnagione": "molto chiara",
+    "capelli": "neri lisci con frangia pettinata in avanti",
+    "barba": "rasato",
+    "viso": "ovale",
+    "tratto": "naso sottile e mento delicato",
+    "file": "assets/portraits/ai/lotto-asia/volto-1125.webp",
+    "lotto": "lotto-asia",
+    "foglio": 7,
+    "posizione": "alto-sinistra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1126",
+    "categoria": "giocatore",
+    "eta": 25,
+    "carnagione": "media dorata",
+    "capelli": "neri corti con riga laterale netta",
+    "barba": "rasato",
+    "viso": "largo",
+    "tratto": "zigomi larghi e occhi stretti",
+    "file": "assets/portraits/ai/lotto-asia/volto-1126.webp",
+    "lotto": "lotto-asia",
+    "foglio": 7,
+    "posizione": "alto-destra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1127",
+    "categoria": "giocatore",
+    "eta": 29,
+    "carnagione": "chiara",
+    "capelli": "neri medi mossi divisi in mezzo",
+    "barba": "rasato",
+    "viso": "allungato",
+    "tratto": "ponte del naso alto",
+    "file": "assets/portraits/ai/lotto-asia/volto-1127.webp",
+    "lotto": "lotto-asia",
+    "foglio": 7,
+    "posizione": "basso-sinistra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1128",
+    "categoria": "giocatore",
+    "eta": 32,
+    "carnagione": "abbronzata",
+    "capelli": "neri cortissimi",
+    "barba": "barba di tre giorni",
+    "viso": "quadrato",
+    "tratto": "mascella forte",
+    "file": "assets/portraits/ai/lotto-asia/volto-1128.webp",
+    "lotto": "lotto-asia",
+    "foglio": 7,
+    "posizione": "basso-destra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1129",
+    "categoria": "giocatore",
+    "eta": 22,
+    "carnagione": "media dorata",
+    "capelli": "neri ricci per permanente",
+    "barba": "rasato",
+    "viso": "tondo",
+    "tratto": "guance piene, palpebra singola",
+    "file": "assets/portraits/ai/lotto-asia/volto-1129.webp",
+    "lotto": "lotto-asia",
+    "foglio": 8,
+    "posizione": "alto-sinistra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1130",
+    "categoria": "giocatore",
+    "eta": 27,
+    "carnagione": "chiara",
+    "capelli": "castano caldo tinti corti",
+    "barba": "rasato",
+    "viso": "quadrato",
+    "tratto": "sopracciglia dritte e folte",
+    "file": "assets/portraits/ai/lotto-asia/volto-1130.webp",
+    "lotto": "lotto-asia",
+    "foglio": 8,
+    "posizione": "alto-destra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1131",
+    "categoria": "giocatore",
+    "eta": 24,
+    "carnagione": "abbronzata",
+    "capelli": "neri sfumati ai lati, lisci sopra",
+    "barba": "rasato",
+    "viso": "triangolare",
+    "tratto": "naso piccolo",
+    "file": "assets/portraits/ai/lotto-asia/volto-1131.webp",
+    "lotto": "lotto-asia",
+    "foglio": 8,
+    "posizione": "basso-sinistra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1132",
+    "categoria": "giocatore",
+    "eta": 36,
+    "carnagione": "olivastra",
+    "capelli": "neri brizzolati sulle tempie, corti",
+    "barba": "barba corta rada",
+    "viso": "largo",
+    "tratto": "rughe leggere agli occhi",
+    "file": "assets/portraits/ai/lotto-asia/volto-1132.webp",
+    "lotto": "lotto-asia",
+    "foglio": 8,
+    "posizione": "basso-destra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1133",
+    "categoria": "giocatore",
+    "eta": 19,
+    "carnagione": "chiara",
+    "capelli": "neri a scodella corta",
+    "barba": "rasato",
+    "viso": "ovale",
+    "tratto": "palpebra singola e labbra sottili",
+    "file": "assets/portraits/ai/lotto-asia/volto-1133.webp",
+    "lotto": "lotto-asia",
+    "foglio": 9,
+    "posizione": "alto-sinistra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1134",
+    "categoria": "giocatore",
+    "eta": 26,
+    "carnagione": "olivastra",
+    "capelli": "neri lunghi raccolti a mezza coda",
+    "barba": "pizzetto leggero",
+    "viso": "allungato",
+    "tratto": "zigomi scavati",
+    "file": "assets/portraits/ai/lotto-asia/volto-1134.webp",
+    "lotto": "lotto-asia",
+    "foglio": 9,
+    "posizione": "alto-destra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1135",
+    "categoria": "giocatore",
+    "eta": 30,
+    "carnagione": "media dorata",
+    "capelli": "neri pettinati di lato con volume",
+    "barba": "rasato",
+    "viso": "ovale",
+    "tratto": "naso largo in punta",
+    "file": "assets/portraits/ai/lotto-asia/volto-1135.webp",
+    "lotto": "lotto-asia",
+    "foglio": 9,
+    "posizione": "basso-sinistra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1136",
+    "categoria": "giocatore",
+    "eta": 23,
+    "carnagione": "abbronzata",
+    "capelli": "neri a spazzola",
+    "barba": "rasato",
+    "viso": "quadrato",
+    "tratto": "orecchie sporgenti",
+    "file": "assets/portraits/ai/lotto-asia/volto-1136.webp",
+    "lotto": "lotto-asia",
+    "foglio": 9,
+    "posizione": "basso-destra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1137",
+    "categoria": "giocatore",
+    "eta": 21,
+    "carnagione": "media dorata",
+    "capelli": "neri medi spettinati",
+    "barba": "rasato",
+    "viso": "a cuore",
+    "tratto": "occhi grandi",
+    "file": "assets/portraits/ai/lotto-asia/volto-1137.webp",
+    "lotto": "lotto-asia",
+    "foglio": 10,
+    "posizione": "alto-sinistra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1138",
+    "categoria": "giocatore",
+    "eta": 28,
+    "carnagione": "chiara",
+    "capelli": "neri corti sfumati alti",
+    "barba": "rasato",
+    "viso": "largo",
+    "tratto": "viso piatto e mento largo",
+    "file": "assets/portraits/ai/lotto-asia/volto-1138.webp",
+    "lotto": "lotto-asia",
+    "foglio": 10,
+    "posizione": "alto-destra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1139",
+    "categoria": "giocatore",
+    "eta": 31,
+    "carnagione": "abbronzata",
+    "capelli": "neri rasati a zero",
+    "barba": "baffi e barba corti",
+    "viso": "tondo",
+    "tratto": "sopracciglia rade",
+    "file": "assets/portraits/ai/lotto-asia/volto-1139.webp",
+    "lotto": "lotto-asia",
+    "foglio": 10,
+    "posizione": "basso-sinistra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1140",
+    "categoria": "giocatore",
+    "eta": 33,
+    "carnagione": "chiara",
+    "capelli": "neri corti ordinati",
+    "barba": "rasato",
+    "viso": "allungato",
+    "tratto": "fronte alta",
+    "file": "assets/portraits/ai/lotto-asia/volto-1140.webp",
+    "lotto": "lotto-asia",
+    "foglio": 10,
+    "posizione": "basso-destra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1141",
+    "categoria": "giocatore",
+    "eta": 18,
+    "carnagione": "olivastra",
+    "capelli": "neri folti corti",
+    "barba": "rasato",
+    "viso": "tondo",
+    "tratto": "viso da ragazzo",
+    "file": "assets/portraits/ai/lotto-asia/volto-1141.webp",
+    "lotto": "lotto-asia",
+    "foglio": 11,
+    "posizione": "alto-sinistra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1142",
+    "categoria": "giocatore",
+    "eta": 25,
+    "carnagione": "chiara",
+    "capelli": "neri medi divisi in mezzo",
+    "barba": "rasato",
+    "viso": "triangolare",
+    "tratto": "mento sottile e naso dritto",
+    "file": "assets/portraits/ai/lotto-asia/volto-1142.webp",
+    "lotto": "lotto-asia",
+    "foglio": 11,
+    "posizione": "alto-destra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1143",
+    "categoria": "giocatore",
+    "eta": 27,
+    "carnagione": "abbronzata",
+    "capelli": "neri mossi corti",
+    "barba": "barba rada",
+    "viso": "quadrato",
+    "tratto": "naso schiacciato da contrasti di gioco",
+    "file": "assets/portraits/ai/lotto-asia/volto-1143.webp",
+    "lotto": "lotto-asia",
+    "foglio": 11,
+    "posizione": "basso-sinistra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1144",
+    "categoria": "giocatore",
+    "eta": 29,
+    "carnagione": "olivastra",
+    "capelli": "neri con ciuffo alzato",
+    "barba": "rasato",
+    "viso": "ovale",
+    "tratto": "sopracciglia arcuate",
+    "file": "assets/portraits/ai/lotto-asia/volto-1144.webp",
+    "lotto": "lotto-asia",
+    "foglio": 11,
+    "posizione": "basso-destra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1145",
+    "categoria": "giocatore",
+    "eta": 22,
+    "carnagione": "chiara",
+    "capelli": "neri lisci lunghi fino agli occhi aperti ai lati",
+    "barba": "rasato",
+    "viso": "allungato",
+    "tratto": "collo sottile",
+    "file": "assets/portraits/ai/lotto-asia/volto-1145.webp",
+    "lotto": "lotto-asia",
+    "foglio": 12,
+    "posizione": "alto-sinistra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1146",
+    "categoria": "giocatore",
+    "eta": 24,
+    "carnagione": "media dorata",
+    "capelli": "neri cortissimi a pelle sui lati",
+    "barba": "rasato",
+    "viso": "largo",
+    "tratto": "collo taurino",
+    "file": "assets/portraits/ai/lotto-asia/volto-1146.webp",
+    "lotto": "lotto-asia",
+    "foglio": 12,
+    "posizione": "alto-destra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1147",
+    "categoria": "giocatore",
+    "eta": 30,
+    "carnagione": "chiara",
+    "capelli": "castano scuro con riga laterale",
+    "barba": "barba di tre giorni",
+    "viso": "ovale",
+    "tratto": "occhi sottili e sorriso accennato",
+    "file": "assets/portraits/ai/lotto-asia/volto-1147.webp",
+    "lotto": "lotto-asia",
+    "foglio": 12,
+    "posizione": "basso-sinistra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1148",
+    "categoria": "giocatore",
+    "eta": 34,
+    "carnagione": "abbronzata",
+    "capelli": "neri stempiati corti",
+    "barba": "rasato",
+    "viso": "quadrato",
+    "tratto": "zigomi alti",
+    "file": "assets/portraits/ai/lotto-asia/volto-1148.webp",
+    "lotto": "lotto-asia",
+    "foglio": 12,
+    "posizione": "basso-destra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1149",
+    "categoria": "giocatore",
+    "eta": 20,
+    "carnagione": "ambrata",
+    "capelli": "neri corti lisci",
+    "barba": "rasato",
+    "viso": "tondo",
+    "tratto": "tratti indigeni, zigomi larghi",
+    "file": "assets/portraits/ai/lotto-mondo/volto-1149.webp",
+    "lotto": "lotto-mondo",
+    "foglio": 1,
+    "posizione": "alto-sinistra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1150",
+    "categoria": "giocatore",
+    "eta": 24,
+    "carnagione": "bruna calda",
+    "capelli": "neri corti con ciuffo folto",
+    "barba": "rasato",
+    "viso": "quadrato",
+    "tratto": "naso aquilino e occhi scuri",
+    "file": "assets/portraits/ai/lotto-mondo/volto-1150.webp",
+    "lotto": "lotto-mondo",
+    "foglio": 1,
+    "posizione": "alto-destra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1151",
+    "categoria": "giocatore",
+    "eta": 27,
+    "carnagione": "ambrata",
+    "capelli": "neri medi pettinati indietro",
+    "barba": "pizzetto",
+    "viso": "ovale",
+    "tratto": "sopracciglia folte",
+    "file": "assets/portraits/ai/lotto-mondo/volto-1151.webp",
+    "lotto": "lotto-mondo",
+    "foglio": 1,
+    "posizione": "basso-sinistra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1152",
+    "categoria": "giocatore",
+    "eta": 31,
+    "carnagione": "bruna calda",
+    "capelli": "neri cortissimi, sfumati ai lati",
+    "barba": "baffi e barba corta",
+    "viso": "largo",
+    "tratto": "mascella piena",
+    "file": "assets/portraits/ai/lotto-mondo/volto-1152.webp",
+    "lotto": "lotto-mondo",
+    "foglio": 1,
+    "posizione": "basso-destra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1153",
+    "categoria": "giocatore",
+    "eta": 22,
+    "carnagione": "ambrata scura",
+    "capelli": "neri lisci con riga laterale",
+    "barba": "rasato",
+    "viso": "allungato",
+    "tratto": "tratti indigeni, naso importante",
+    "file": "assets/portraits/ai/lotto-mondo/volto-1153.webp",
+    "lotto": "lotto-mondo",
+    "foglio": 2,
+    "posizione": "alto-sinistra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1154",
+    "categoria": "giocatore",
+    "eta": 29,
+    "carnagione": "bruna calda",
+    "capelli": "neri cortissimi",
+    "barba": "barba di tre giorni",
+    "viso": "tondo",
+    "tratto": "guance piene e collo robusto",
+    "file": "assets/portraits/ai/lotto-mondo/volto-1154.webp",
+    "lotto": "lotto-mondo",
+    "foglio": 2,
+    "posizione": "alto-destra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1155",
+    "categoria": "giocatore",
+    "eta": 34,
+    "carnagione": "ambrata",
+    "capelli": "neri stempiati corti",
+    "barba": "baffi sottili",
+    "viso": "quadrato",
+    "tratto": "rughe leggere agli occhi",
+    "file": "assets/portraits/ai/lotto-mondo/volto-1155.webp",
+    "lotto": "lotto-mondo",
+    "foglio": 2,
+    "posizione": "basso-sinistra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1156",
+    "categoria": "giocatore",
+    "eta": 19,
+    "carnagione": "bruna calda",
+    "capelli": "neri lisci con frangia",
+    "barba": "rasato",
+    "viso": "ovale",
+    "tratto": "tratti andini, zigomi alti",
+    "file": "assets/portraits/ai/lotto-mondo/volto-1156.webp",
+    "lotto": "lotto-mondo",
+    "foglio": 2,
+    "posizione": "basso-destra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1157",
+    "categoria": "giocatore",
+    "eta": 23,
+    "carnagione": "ambrata scura",
+    "capelli": "neri corti a spazzola",
+    "barba": "rasato",
+    "viso": "largo",
+    "tratto": "tratti andini, naso aquilino largo",
+    "file": "assets/portraits/ai/lotto-mondo/volto-1157.webp",
+    "lotto": "lotto-mondo",
+    "foglio": 3,
+    "posizione": "alto-sinistra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1158",
+    "categoria": "giocatore",
+    "eta": 26,
+    "carnagione": "ambrata",
+    "capelli": "neri mossi corti",
+    "barba": "barba rada",
+    "viso": "allungato",
+    "tratto": "occhi infossati",
+    "file": "assets/portraits/ai/lotto-mondo/volto-1158.webp",
+    "lotto": "lotto-mondo",
+    "foglio": 3,
+    "posizione": "alto-destra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1159",
+    "categoria": "giocatore",
+    "eta": 30,
+    "carnagione": "bruna calda",
+    "capelli": "neri corti sfumati",
+    "barba": "rasato",
+    "viso": "quadrato",
+    "tratto": "mento largo e labbra piene",
+    "file": "assets/portraits/ai/lotto-mondo/volto-1159.webp",
+    "lotto": "lotto-mondo",
+    "foglio": 3,
+    "posizione": "basso-sinistra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1160",
+    "categoria": "giocatore",
+    "eta": 33,
+    "carnagione": "ambrata scura",
+    "capelli": "neri brizzolati corti",
+    "barba": "barba di tre giorni",
+    "viso": "tondo",
+    "tratto": "fronte bassa",
+    "file": "assets/portraits/ai/lotto-mondo/volto-1160.webp",
+    "lotto": "lotto-mondo",
+    "foglio": 3,
+    "posizione": "basso-destra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1161",
+    "categoria": "giocatore",
+    "eta": 21,
+    "carnagione": "ambrata",
+    "capelli": "neri medi lisci dietro le orecchie",
+    "barba": "rasato",
+    "viso": "triangolare",
+    "tratto": "occhi leggermente a mandorla",
+    "file": "assets/portraits/ai/lotto-mondo/volto-1161.webp",
+    "lotto": "lotto-mondo",
+    "foglio": 4,
+    "posizione": "alto-sinistra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1162",
+    "categoria": "giocatore",
+    "eta": 25,
+    "carnagione": "bruna calda",
+    "capelli": "neri folti dritti",
+    "barba": "rasato",
+    "viso": "largo",
+    "tratto": "tratti andini, guance arrossate dal sole",
+    "file": "assets/portraits/ai/lotto-mondo/volto-1162.webp",
+    "lotto": "lotto-mondo",
+    "foglio": 4,
+    "posizione": "alto-destra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1163",
+    "categoria": "giocatore",
+    "eta": 28,
+    "carnagione": "ambrata scura",
+    "capelli": "neri cortissimi",
+    "barba": "rasato",
+    "viso": "quadrato",
+    "tratto": "tratti andini, zigomi larghi e naso largo",
+    "file": "assets/portraits/ai/lotto-mondo/volto-1163.webp",
+    "lotto": "lotto-mondo",
+    "foglio": 4,
+    "posizione": "basso-sinistra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1164",
+    "categoria": "giocatore",
+    "eta": 32,
+    "carnagione": "bruna calda",
+    "capelli": "neri corti con riga laterale",
+    "barba": "baffi radi",
+    "viso": "ovale",
+    "tratto": "palpebre pesanti",
+    "file": "assets/portraits/ai/lotto-mondo/volto-1164.webp",
+    "lotto": "lotto-mondo",
+    "foglio": 4,
+    "posizione": "basso-destra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1165",
+    "categoria": "giocatore",
+    "eta": 20,
+    "carnagione": "ambrata",
+    "capelli": "neri corti ai lati, folti sopra",
+    "barba": "rasato",
+    "viso": "tondo",
+    "tratto": "viso giovane e naso piccolo largo",
+    "file": "assets/portraits/ai/lotto-mondo/volto-1165.webp",
+    "lotto": "lotto-mondo",
+    "foglio": 5,
+    "posizione": "alto-sinistra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1166",
+    "categoria": "giocatore",
+    "eta": 24,
+    "carnagione": "ambrata scura",
+    "capelli": "neri lunghi raccolti dietro",
+    "barba": "rasato",
+    "viso": "allungato",
+    "tratto": "tratti andini, naso aquilino",
+    "file": "assets/portraits/ai/lotto-mondo/volto-1166.webp",
+    "lotto": "lotto-mondo",
+    "foglio": 5,
+    "posizione": "alto-destra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1167",
+    "categoria": "giocatore",
+    "eta": 35,
+    "carnagione": "bruna calda",
+    "capelli": "neri rasati quasi a zero",
+    "barba": "pizzetto corto",
+    "viso": "largo",
+    "tratto": "rughe sulla fronte",
+    "file": "assets/portraits/ai/lotto-mondo/volto-1167.webp",
+    "lotto": "lotto-mondo",
+    "foglio": 5,
+    "posizione": "basso-sinistra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1168",
+    "categoria": "giocatore",
+    "eta": 22,
+    "carnagione": "ambrata",
+    "capelli": "neri corti testurizzati",
+    "barba": "rasato",
+    "viso": "ovale",
+    "tratto": "tratti andini, sopracciglia dritte",
+    "file": "assets/portraits/ai/lotto-mondo/volto-1168.webp",
+    "lotto": "lotto-mondo",
+    "foglio": 5,
+    "posizione": "basso-destra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1169",
+    "categoria": "giocatore",
+    "eta": 27,
+    "carnagione": "bruna calda",
+    "capelli": "neri ricci corti",
+    "barba": "barba corta",
+    "viso": "quadrato",
+    "tratto": "tratti misti, naso largo",
+    "file": "assets/portraits/ai/lotto-mondo/volto-1169.webp",
+    "lotto": "lotto-mondo",
+    "foglio": 6,
+    "posizione": "alto-sinistra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1170",
+    "categoria": "giocatore",
+    "eta": 29,
+    "carnagione": "ambrata scura",
+    "capelli": "neri lisci pettinati di lato",
+    "barba": "rasato",
+    "viso": "tondo",
+    "tratto": "zigomi pieni",
+    "file": "assets/portraits/ai/lotto-mondo/volto-1170.webp",
+    "lotto": "lotto-mondo",
+    "foglio": 6,
+    "posizione": "alto-destra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1171",
+    "categoria": "giocatore",
+    "eta": 25,
+    "carnagione": "bruna calda",
+    "capelli": "neri sfumati ai lati con cresta bassa",
+    "barba": "rasato",
+    "viso": "triangolare",
+    "tratto": "mento sottile",
+    "file": "assets/portraits/ai/lotto-mondo/volto-1171.webp",
+    "lotto": "lotto-mondo",
+    "foglio": 6,
+    "posizione": "basso-sinistra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1172",
+    "categoria": "giocatore",
+    "eta": 31,
+    "carnagione": "ambrata",
+    "capelli": "neri medi mossi",
+    "barba": "barba di tre giorni",
+    "viso": "largo",
+    "tratto": "collo robusto",
+    "file": "assets/portraits/ai/lotto-mondo/volto-1172.webp",
+    "lotto": "lotto-mondo",
+    "foglio": 6,
+    "posizione": "basso-destra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1173",
+    "categoria": "giocatore",
+    "eta": 19,
+    "carnagione": "olivastra",
+    "capelli": "neri ricci corti",
+    "barba": "rasato",
+    "viso": "ovale",
+    "tratto": "ciglia lunghe e naso dritto",
+    "file": "assets/portraits/ai/lotto-mondo/volto-1173.webp",
+    "lotto": "lotto-mondo",
+    "foglio": 7,
+    "posizione": "alto-sinistra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1174",
+    "categoria": "giocatore",
+    "eta": 23,
+    "carnagione": "bruna chiara",
+    "capelli": "neri ricci alti, sfumati ai lati",
+    "barba": "barba corta curata",
+    "viso": "allungato",
+    "tratto": "naso aquilino",
+    "file": "assets/portraits/ai/lotto-mondo/volto-1174.webp",
+    "lotto": "lotto-mondo",
+    "foglio": 7,
+    "posizione": "alto-destra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1175",
+    "categoria": "giocatore",
+    "eta": 26,
+    "carnagione": "olivastra chiara",
+    "capelli": "castano scuro mossi corti",
+    "barba": "barba di tre giorni",
+    "viso": "quadrato",
+    "tratto": "occhi nocciola",
+    "file": "assets/portraits/ai/lotto-mondo/volto-1175.webp",
+    "lotto": "lotto-mondo",
+    "foglio": 7,
+    "posizione": "basso-sinistra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1176",
+    "categoria": "giocatore",
+    "eta": 29,
+    "carnagione": "bruna chiara",
+    "capelli": "neri cortissimi",
+    "barba": "barba piena corta",
+    "viso": "tondo",
+    "tratto": "sopracciglia folte",
+    "file": "assets/portraits/ai/lotto-mondo/volto-1176.webp",
+    "lotto": "lotto-mondo",
+    "foglio": 7,
+    "posizione": "basso-destra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1177",
+    "categoria": "giocatore",
+    "eta": 32,
+    "carnagione": "olivastra",
+    "capelli": "neri stempiati corti",
+    "barba": "barba piena",
+    "viso": "largo",
+    "tratto": "fronte alta",
+    "file": "assets/portraits/ai/lotto-mondo/volto-1177.webp",
+    "lotto": "lotto-mondo",
+    "foglio": 8,
+    "posizione": "alto-sinistra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1178",
+    "categoria": "giocatore",
+    "eta": 21,
+    "carnagione": "bruna",
+    "capelli": "neri ricci fitti",
+    "barba": "rasato",
+    "viso": "triangolare",
+    "tratto": "labbra piene",
+    "file": "assets/portraits/ai/lotto-mondo/volto-1178.webp",
+    "lotto": "lotto-mondo",
+    "foglio": 8,
+    "posizione": "alto-destra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1179",
+    "categoria": "giocatore",
+    "eta": 24,
+    "carnagione": "chiara dorata",
+    "capelli": "castani mossi",
+    "barba": "barba rada",
+    "viso": "ovale",
+    "tratto": "occhi chiari e zigomi alti",
+    "file": "assets/portraits/ai/lotto-mondo/volto-1179.webp",
+    "lotto": "lotto-mondo",
+    "foglio": 8,
+    "posizione": "basso-sinistra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1180",
+    "categoria": "giocatore",
+    "eta": 27,
+    "carnagione": "bruna chiara",
+    "capelli": "neri lunghi ricci raccolti dietro",
+    "barba": "barba corta",
+    "viso": "allungato",
+    "tratto": "guance scavate",
+    "file": "assets/portraits/ai/lotto-mondo/volto-1180.webp",
+    "lotto": "lotto-mondo",
+    "foglio": 8,
+    "posizione": "basso-destra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1181",
+    "categoria": "giocatore",
+    "eta": 30,
+    "carnagione": "olivastra",
+    "capelli": "neri rasati a zero",
+    "barba": "barba piena scura",
+    "viso": "quadrato",
+    "tratto": "mascella forte",
+    "file": "assets/portraits/ai/lotto-mondo/volto-1181.webp",
+    "lotto": "lotto-mondo",
+    "foglio": 9,
+    "posizione": "alto-sinistra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1182",
+    "categoria": "giocatore",
+    "eta": 34,
+    "carnagione": "bruna chiara",
+    "capelli": "neri brizzolati corti",
+    "barba": "barba brizzolata corta",
+    "viso": "ovale",
+    "tratto": "rughe leggere agli occhi",
+    "file": "assets/portraits/ai/lotto-mondo/volto-1182.webp",
+    "lotto": "lotto-mondo",
+    "foglio": 9,
+    "posizione": "alto-destra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1183",
+    "categoria": "giocatore",
+    "eta": 20,
+    "carnagione": "olivastra chiara",
+    "capelli": "neri sfumati con ciuffo riccio",
+    "barba": "rasato",
+    "viso": "tondo",
+    "tratto": "orecchie un po' sporgenti",
+    "file": "assets/portraits/ai/lotto-mondo/volto-1183.webp",
+    "lotto": "lotto-mondo",
+    "foglio": 9,
+    "posizione": "basso-sinistra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1184",
+    "categoria": "giocatore",
+    "eta": 25,
+    "carnagione": "bruna",
+    "capelli": "neri corti ordinati",
+    "barba": "pizzetto",
+    "viso": "largo",
+    "tratto": "naso largo",
+    "file": "assets/portraits/ai/lotto-mondo/volto-1184.webp",
+    "lotto": "lotto-mondo",
+    "foglio": 9,
+    "posizione": "basso-destra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1185",
+    "categoria": "giocatore",
+    "eta": 20,
+    "carnagione": "bruna chiara",
+    "capelli": "neri ricci corti",
+    "barba": "rasato",
+    "viso": "ovale",
+    "tratto": "occhi grandi scuri",
+    "file": "assets/portraits/ai/lotto-mondo/volto-1185.webp",
+    "lotto": "lotto-mondo",
+    "foglio": 10,
+    "posizione": "alto-sinistra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1186",
+    "categoria": "giocatore",
+    "eta": 24,
+    "carnagione": "bruna",
+    "capelli": "neri ricci folti medi",
+    "barba": "barba corta",
+    "viso": "allungato",
+    "tratto": "naso dritto importante",
+    "file": "assets/portraits/ai/lotto-mondo/volto-1186.webp",
+    "lotto": "lotto-mondo",
+    "foglio": 10,
+    "posizione": "alto-destra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1187",
+    "categoria": "giocatore",
+    "eta": 28,
+    "carnagione": "olivastra",
+    "capelli": "neri cortissimi",
+    "barba": "barba di tre giorni",
+    "viso": "quadrato",
+    "tratto": "mento pronunciato",
+    "file": "assets/portraits/ai/lotto-mondo/volto-1187.webp",
+    "lotto": "lotto-mondo",
+    "foglio": 10,
+    "posizione": "basso-sinistra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1188",
+    "categoria": "giocatore",
+    "eta": 31,
+    "carnagione": "bruna chiara",
+    "capelli": "neri corti pettinati indietro",
+    "barba": "barba piena curata",
+    "viso": "tondo",
+    "tratto": "guance piene",
+    "file": "assets/portraits/ai/lotto-mondo/volto-1188.webp",
+    "lotto": "lotto-mondo",
+    "foglio": 10,
+    "posizione": "basso-destra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1189",
+    "categoria": "giocatore",
+    "eta": 22,
+    "carnagione": "bruna scura",
+    "capelli": "neri ricci fitti corti",
+    "barba": "rasato",
+    "viso": "ovale",
+    "tratto": "tratti nubiani, labbra piene",
+    "file": "assets/portraits/ai/lotto-mondo/volto-1189.webp",
+    "lotto": "lotto-mondo",
+    "foglio": 11,
+    "posizione": "alto-sinistra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1190",
+    "categoria": "giocatore",
+    "eta": 26,
+    "carnagione": "olivastra",
+    "capelli": "neri mossi corti",
+    "barba": "baffi e barba corti",
+    "viso": "triangolare",
+    "tratto": "sopracciglia unite quasi al centro",
+    "file": "assets/portraits/ai/lotto-mondo/volto-1190.webp",
+    "lotto": "lotto-mondo",
+    "foglio": 11,
+    "posizione": "alto-destra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1191",
+    "categoria": "giocatore",
+    "eta": 29,
+    "carnagione": "bruna",
+    "capelli": "neri sfumati alti",
+    "barba": "rasato",
+    "viso": "largo",
+    "tratto": "naso largo e collo robusto",
+    "file": "assets/portraits/ai/lotto-mondo/volto-1191.webp",
+    "lotto": "lotto-mondo",
+    "foglio": 11,
+    "posizione": "basso-sinistra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1192",
+    "categoria": "giocatore",
+    "eta": 33,
+    "carnagione": "bruna chiara",
+    "capelli": "neri radi sulla fronte, corti",
+    "barba": "barba corta",
+    "viso": "allungato",
+    "tratto": "occhiaie leggere",
+    "file": "assets/portraits/ai/lotto-mondo/volto-1192.webp",
+    "lotto": "lotto-mondo",
+    "foglio": 11,
+    "posizione": "basso-destra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1193",
+    "categoria": "giocatore",
+    "eta": 19,
+    "carnagione": "olivastra",
+    "capelli": "neri lisci corti con ciuffo",
+    "barba": "rasato",
+    "viso": "tondo",
+    "tratto": "viso giovane",
+    "file": "assets/portraits/ai/lotto-mondo/volto-1193.webp",
+    "lotto": "lotto-mondo",
+    "foglio": 12,
+    "posizione": "alto-sinistra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1194",
+    "categoria": "giocatore",
+    "eta": 25,
+    "carnagione": "bruna",
+    "capelli": "neri cortissimi, sfumati ai lati",
+    "barba": "pizzetto leggero",
+    "viso": "quadrato",
+    "tratto": "zigomi alti",
+    "file": "assets/portraits/ai/lotto-mondo/volto-1194.webp",
+    "lotto": "lotto-mondo",
+    "foglio": 12,
+    "posizione": "alto-destra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1195",
+    "categoria": "giocatore",
+    "eta": 27,
+    "carnagione": "olivastra chiara",
+    "capelli": "castano scuro ricci corti",
+    "barba": "barba rada",
+    "viso": "ovale",
+    "tratto": "occhi nocciola",
+    "file": "assets/portraits/ai/lotto-mondo/volto-1195.webp",
+    "lotto": "lotto-mondo",
+    "foglio": 12,
+    "posizione": "basso-sinistra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
+  },
+  {
+    "id": "ai-1196",
+    "categoria": "giocatore",
+    "eta": 35,
+    "carnagione": "bruna chiara",
+    "capelli": "neri rasati quasi a zero",
+    "barba": "barba corta brizzolata",
+    "viso": "largo",
+    "tratto": "rughe sulla fronte",
+    "file": "assets/portraits/ai/lotto-mondo/volto-1196.webp",
+    "lotto": "lotto-mondo",
+    "foglio": 12,
+    "posizione": "basso-destra",
+    "data": "2027-01-01",
+    "controlli": {
+      "fondaleBianco": null,
+      "magliaNeutra": null,
+      "possibiliDoppioni": []
+    }
   }
 ]

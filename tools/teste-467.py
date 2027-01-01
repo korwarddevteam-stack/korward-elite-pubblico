@@ -159,13 +159,23 @@ def foglio(R, dove):
     sh.save(dove)
 
 
+def forza_488(n):
+    """[giro 4049] dai volti 1101 in su occhi e bocca vengono da volti-488.json (letti meglio, 15 a mano): la lettura di qui prendeva spesso le
+    sopracciglia per occhi (40-170 millesimi piu' in alto) e la chioma finiva storta. I volti di prima restano come sono: le teste non cambiano."""
+    if n < 1101: return None
+    p = json.load(open(os.path.join(BASE, 'assets/teste470/volti-488.json')))['t'].get(str(n))
+    if not p: return None
+    q = [v * 0.512 for v in p[:5]]; iod = q[2] - q[0]; oy = (q[1] + q[3]) / 2; b = (q[4] - oy) / iod
+    return dict(cx=(q[0] + q[2]) / 2, iod0=iod, occhi=oy, pupille=((q[0], q[1]), (q[2], q[3])), bocca=(b - .03, b + .03))
+
+
 if __name__ == '__main__':
     solo = [int(x) for x in sys.argv[1:]]
     voci = [v for v in MAN if not solo or int(re.sub(r'\D', '', v['id'])) in solo]
     if solo: voci.sort(key=lambda v: solo.index(int(re.sub(r'\D', '', v['id']))))
     R = []
     for v in voci:
-        try: R.append(leggi(v))
+        try: R.append(leggi(v, forza=forza_488(int(re.sub(r'\D', '', v['id'])))))
         except Exception as e: print('NON LETTA', v['id'], e)
     if os.environ.get('TESTE467_FOGLIO'): foglio(R, os.environ['TESTE467_FOGLIO'])
     if solo:
