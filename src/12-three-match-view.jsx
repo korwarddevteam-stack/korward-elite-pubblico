@@ -19215,6 +19215,9 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
           /* [giro 3434 PO-3661, rosso __CPM_NO_G3434, guardiano portiere-265] NEANCHE SUL COLPO DI TESTA DELL'EROE. MISURATO (gi86, scelta dopo 1,2 s di scena): eroe defilato a z 20, il punto del motore finiva a
              z 5,8, due metri oltre il palo: il portiere restava fermo nella lettura e alla scelta usciva dalla porta di corsa (2,5 u/s al colpo). Resta fra i pali. */
           if(isHL&&gm===awayGkMesh&&!P.hlDef&&P.hlType==='header'&&!(typeof window!=='undefined'&&(window.__CPM_NO_G3434||(_CPM_TEST&&window.__CPM_GKAT119))))_gz=clamp(_gz,-2.9,2.9);
+          /* [giro 4074 PO-4301, rosso __CPM_NO_G4074, guardiano portiere-265] NEANCHE SU PASSAGGIO E DRIBBLING. MISURATO (gi86, scelta lasciata scadere): l'esito «Troppo tardi» risolve l'azione peggiore, che non e' un colpo di
+             testa: le tre regole qui intorno non valevano e il portiere correva a z 5,39, quasi due metri oltre il palo, a 3,2 u/s. */
+          if(isHL&&gm===awayGkMesh&&!P.hlDef&&!P.hlSetPiece&&P.hlType!=='header'&&P.hlType!=='cross'&&P.hlType!=='shot'&&!(typeof window!=='undefined'&&(window.__CPM_NO_G4074||(_CPM_TEST&&window.__CPM_GKAT119))))_gz=clamp(_gz,-2.9,2.9);
           /* [giro 3651 PO-3878, rosso __CPM_NO_G3651, guardiano portiere-223] NEANCHE SUL TIRO DELL'EROE. MISURATO (gi17 «Tiro a giro» fuori, telefono lento): partito il calcio il punto del motore segue il pallone,
              e se il pallone e' troppo lontano per tuffarsi il portiere camminava fino a z 6, piu' di due metri oltre il palo, addosso a un pallone che stava uscendo. Resta fra i pali. */
           if(isHL&&gm===awayGkMesh&&!P.hlDef&&P.hlType==='shot'&&!(typeof window!=='undefined'&&(window.__CPM_NO_G3651||(_CPM_TEST&&window.__CPM_GKAT119))))_gz=clamp(_gz,-2.9,2.9);

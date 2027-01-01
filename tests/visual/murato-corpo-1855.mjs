@@ -39,6 +39,7 @@ async function scena(gi, az, rosso) {
     await page.waitForFunction(() => window.__CPM_PHASE && window.__CPM_PHASE() === 'hl_choose', null, { timeout: 90000 }); await sleep(500);
     for (let k = 0; k < 8; k++) { try { await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now()) + 100 + k * 300)); break; } catch { /* l'orologio e' andato avanti: si riprova piu' in la' */ } }
     await page.clock.runFor(1200);
+    for (let k = 0; k < 40 && await page.evaluate(() => window.__CPM_PHASE()) !== 'hl_choose'; k++) { await page.clock.runFor(132); if (await page.evaluate(() => window.__CPM_PHASE()) === 'hl_choose') await page.clock.runFor(1000); }/* [giro 4074] sul banco carico l'introduzione era ancora in corso: la scelta veniva scartata e la scena restava «non giudicata» */
     await page.evaluate(a => { window.__CPM_FROZEN = false; window.__CPM_FORCE_OUTCOME = 'fail'; window.__CPM_FORCE_KIND = 'blocked'; window.__CPM_P598.length = 0; window.__CPM_G1855.length = 0; window.__CPM_RESOLVE(a); }, az);
     let via = -1, corpo = 9, imp = null, c = null, piede = null, prima = 9;
     for (let i = 0; i < 260 && (via < 0 || i - via < 37); i++) {

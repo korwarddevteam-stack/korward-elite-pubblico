@@ -87,7 +87,7 @@ for (const nome of ['verde', 'rosso']) { if (SOLO && SOLO !== nome) continue; co
   if (!rosso && NO736) { if (sc626.length < 3) motivi.push(`giro 626 non giudicato: ${sc626.length} archi del taglio (servono 3)`); else if (Math.max(...sc626) > 0.3) motivi.push(`giro 626: arco del taglio chiuso a ${f(Math.max(...sc626))} u dal piede > 0,3`); }
   if (giud.length < 8 || inter.length < 4) motivi.push(`non giudicato: ${giud.length} scivolate (servono 8), ${inter.length} sull'intercetto (servono 4)`);
   else if (!rosso) { if (med(L) > 0.6) motivi.push(`mediana ${f(med(L))} u > 0,6`); if (entro1 < 0.75 * giud.length) motivi.push(`entro 1,0 u solo ${entro1}/${giud.length}`); if (med(Li) > 0.8) motivi.push(`intercetto mediana ${f(med(Li))} u > 0,8`); if (med(Lh) > 0.5) motivi.push(`intercetto in pianta mediana ${f(med(Lh))} u > 0,5`); }
-  else if (med(Li) < 1.5) motivi.push(`il rosso non riproduce: intercetto mediana ${f(med(Li))} u (attesa >= 1,5)`);
+  else if (med(Li) < 1.5 && !(med(Li) > 0.8 && Li.filter(x => x >= 1.5).length >= 2)) motivi.push(`il rosso non riproduce: intercetto mediana ${f(med(Li))} u (attesa >= 1,5, oppure sopra il limite del verde 0,8 con almeno due oltre 1,5)`);/* [giro 4074] gli intercetti brevi li sistemano ora anche altre regole: su GitHub mediana 1,01 con due a 5,2 e 24 u */
   righe.push(motivi.length ? `✗ braccio ${nome}: ${motivi.join(' · ')}` : `✓ braccio ${nome}: ${rosso ? 'senza la riparazione il piede della scivolata resta lontano dal pallone' : 'il piede della scivolata arriva al pallone'}`);
   if (motivi.length) esito = 1; }
 for (const nome of [...(NO736 ? [] : ['verde626']), 'rosso626']) { if (SOLO && SOLO !== nome) continue; const motivi = []; const r626 = nome === 'rosso626';

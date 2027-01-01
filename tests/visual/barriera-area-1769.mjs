@@ -35,6 +35,7 @@ async function arbitro(gi, kind, esito, rosso) {
     await page.evaluate(g => window.__CPM_FORCE_SIT(g, true), gi); await page.waitForFunction(() => window.__CPM_PHASE && window.__CPM_PHASE() === 'hl_choose', null, { timeout: 60000 }); await sleep(500);
     for (let k = 0; k < 8; k++) { try { await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now()) + 100 + k * 300)); break; } catch (e) { if (k === 7) throw e; } }
     await page.clock.runFor(1200);
+    for (let k = 0; k < 40 && await page.evaluate(() => window.__CPM_PHASE()) !== 'hl_choose'; k++) { await page.clock.runFor(132); if (await page.evaluate(() => window.__CPM_PHASE()) === 'hl_choose') await page.clock.runFor(1000); }/* [giro 4074] sul banco carico l'introduzione era ancora in corso: la scelta veniva scartata e la scena restava «non giudicata» */
     await page.evaluate(([k, o]) => { window.__CPM_FROZEN = false; window.__CPM_FORCE_OUTCOME = o; window.__CPM_FORCE_KIND = k; window.__CPM_RESOLVE(0); }, [kind, esito]);
     let min = 99, n = 0;
     for (let i = 0; i < 56; i++) { await page.clock.runFor(60); // giro 3615: la rincorsa dell'eroe dura quasi un secondo di piu'

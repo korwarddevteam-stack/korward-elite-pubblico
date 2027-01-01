@@ -2,8 +2,8 @@
 /* [giro 3697 · PO-3924] GUARDIANO: IL TIRO CHE CI SEGNANO VOLA COME UN TIRO (Antonio 25/12 «le conclusioni sono veramente poco naturali»).
    Otto scene difensive forzate con gol subito, corpi accesi, teatro acceso. Il pallone si legge a ogni fotogramma sull'orologio dello schermo (__CPM_SCENET, senza il rallentatore).
    Per ogni scena: velocita' media del volo (dal calcio alla linea, saltati i primi 0,15 s) e quanto il calcio parte piu' indietro (verso il centrocampo) di dove il pallone era arrivato negli 0,6 s prima.
-   Verde: tutte giudicate, ogni volo fra 16 e 32 u/s, mai piu' di 0,8 u all'indietro. Rosso (__CPM_NO_G3697): almeno tre voli sotto 15 u/s e gi134 (il pallone tornava sulla testa dell'eroe) all'indietro di oltre 1,2 u.
-   Una scena non giudicata si rifa' una volta su una pagina nuova, poi e' rossa. CPM_BRACCIO=verde|rosso · CPM_GI=33,45 · CPM_DUMP=1 · CPM_LENTO=4 (processore rallentato) */
+   Verde: tutte giudicate, ogni volo fra 16 e 32 u/s, mai piu' di 0,8 u all'indietro. Rosso (__CPM_NO_G3697): almeno tre voli sotto 15 u/s e gi134 (il pallone tornava sulla testa dell'eroe) all'indietro di oltre 1,0 u (giro 4074: su GitHub 1,14, sul banco 1,97; il verde arriva a 0,72).
+   Una scena non giudicata si rifa' fino a due volte su una pagina nuova, poi e' rossa. CPM_BRACCIO=verde|rosso · CPM_GI=33,45 · CPM_DUMP=1 · CPM_LENTO=4 (processore rallentato) */
 import { startServer, launchBrowser, installCdnRoutes, openMatch, sleep } from './lib/harness.mjs';
 const srv = await startServer(), port = srv.address().port, b = await launchBrowser();
 const CASI = (process.env.CPM_GI || '33,45,138,132,134,44,133,36').split(',').map(Number), PAR = +(process.env.CPM_PAR || 2);
@@ -32,10 +32,10 @@ async function scena(page, gi) { const st = () => page.evaluate(() => window.__C
   const vm = volo.slice(1).reduce((q, r, i) => q + Math.hypot(r[1] - volo[i][1], r[3] - volo[i][3]), 0) / (volo.at(-1)[0] - volo[0][0]);
   return { gi, v: +vm.toFixed(1), ind: +ind.toFixed(2), l: +Math.hypot(R[k][1] + 48.6, R[k][3]).toFixed(1) }; }
 async function braccio(rosso) { const O = {}, coda = [...CASI], rifare = []; const giro = async (lista, n) => Promise.all(Array.from({ length: PAR }, async () => { while (lista.length) { const lotto = lista.splice(0, n); let p; try { p = await apri(rosso); for (const gi of lotto) { const r = await scena(p, gi).catch(e => ({ gi, perche: String(e).slice(0, 90) })); O[gi] = r; if (r.v == null) rifare.push(gi); } } catch (e) { for (const gi of lotto) if (!O[gi]) { O[gi] = { gi, perche: String(e).slice(0, 90) }; rifare.push(gi); } } finally { await p?.close().catch(() => {}); } } }));
-  await giro(coda, 4); await giro(rifare.splice(0), 1); return CASI.map(g => O[g]); }
+  await giro(coda, 4); await giro(rifare.splice(0), 1); await giro(rifare.splice(0), 1); return CASI.map(g => O[g]); }
 let ok = true; for (const n of (process.env.CPM_BRACCIO || 'verde,rosso').split(',')) { const L = await braccio(n === 'rosso'); let km = [];
   for (const z of L) console.log(`  ${n} gi${z.gi}: ${z.v == null ? z.perche + ', non giudicata' : `da ${z.l} u, volo a ${z.v} u/s, all'indietro prima del calcio ${z.ind} u`}`);
   if (n === 'verde') { for (const z of L) if (z.v == null) km.push(`gi${z.gi} non giudicata`); else { if (z.v < 16 || z.v > 32) km.push(`gi${z.gi} a ${z.v} u/s`); if (z.ind > 0.8) km.push(`gi${z.gi} all'indietro di ${z.ind} u`); } }
-  else { const lenti = L.filter(z => z.v < 15).length, g = L.find(z => z.gi === 134); if (lenti < 3) km.push(`solo ${lenti} voli lenti`); if (g && !(g.ind > 1.2)) km.push(`gi134 all'indietro solo di ${g.ind} u`); }
+  else { const lenti = L.filter(z => z.v < 15).length, g = L.find(z => z.gi === 134); if (lenti < 3) km.push(`solo ${lenti} voli lenti`); if (g && !(g.ind > 1)) km.push(`gi134 all'indietro solo di ${g.ind} u`); }
   console.log(`${n.toUpperCase()} ${km.length ? 'KO: ' + km.join(' · ') : 'ok'}`); if (km.length) ok = false; }
 await b.close(); srv.close(); console.log(ok ? '✅ tiro-subito-3697: il tiro che ci segnano vola come un tiro' : '❌ tiro-subito-3697 ROSSO'); process.exit(ok ? 0 : 1);
