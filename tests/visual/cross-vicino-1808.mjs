@@ -6,23 +6,27 @@ import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-const film = rosso => new Promise(ok => {
+const film = (flag, gi = '16,17,46') => new Promise(ok => {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), 'cv1808-'));
-  const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: ['ignore', 'inherit', 'inherit'], env: { ...process.env, CPM_OUT: d, CPM_GI: '16,17,46', CPM_AZ: 0,
-    CPM_ESITO: 'success', CPM_OGNI: 0, CPM_SEC: '6', CPM_ARRAY: '__CPM_W1281', CPM_FLAGS: '__CPM_REC1281' + (rosso ? ',__CPM_NO_G1808' : '') } });
+  const p = spawn(process.execPath, ['film-1700.mjs'], { cwd: import.meta.dirname, stdio: ['ignore', 'inherit', 'inherit'], env: { ...process.env, CPM_OUT: d, CPM_GI: gi, CPM_AZ: 0,
+    CPM_ESITO: 'success', CPM_OGNI: 0, CPM_SEC: '6', CPM_ARRAY: '__CPM_W1281', CPM_FLAGS: '__CPM_REC1281' + (flag ? ',' + flag : '') } });
   p.on('exit', () => { let S = []; try { S = JSON.parse(fs.readFileSync(d + '/array.json')); } catch (e) {} fs.rmSync(d, { recursive: true, force: true }); ok(S); });
 });
 const dentro = q => !!q && q[2] < 1 && Math.abs(q[0]) <= 1 && Math.abs(q[1]) <= 1;
 const misura = A => { const K = {}; for (const x of A) (K[x.k] = K[x.k] || []).push(x);
-  return Object.entries(K).map(([k, v]) => { let c = 0; v.forEach((x, i) => { if (x.d < v[c].d) c = i; }); const S = v.slice(Math.max(0, c - 6), c + 14), B = v.slice(Math.max(0, c - 6), c + 5);
+  return Object.entries(K).map(([k, v]) => { let c = 0; for (let i = 1; i < v.length; i++) { if (v[i].d < v[c].d) c = i; else if (v[c].d < 2 && v[i].d > v[c].d + 0.3) break; }/* [giro 4071] il primo arrivo: dopo il gol il pallone puo' ripassare piu' vicino */ const S = v.slice(Math.max(0, c - 6), c + 14), B = v.slice(Math.max(0, c - 6), c + 5);
     const q = (L, f) => +(L.filter(f).length / L.length).toFixed(2), h = S.filter(x => x.r8).map(x => +((x.r8[1][1] - x.r8[0][1]) / 2).toFixed(3)).sort((a, b) => a - b);
-    return { scena: 'gi' + (+k % 1000), n: v.length, alto: h.length ? h[h.length >> 1] : 0, compagno: q(B.slice(0, -2), x => x.r8 && dentro(x.r8[0]) && dentro(x.r8[1])), pallone: q(B, x => dentro(x.b)), palo: q(B, x => x.porta.some(dentro)) }; }); };
+    return { bordo: +Math.max(0, ...B.slice(0, -2).filter(x => x.r8).map(x => Math.max(Math.abs(x.r8[0][0]), Math.abs(x.r8[1][0])))).toFixed(2), scena: 'gi' + (+k % 1000), n: v.length, alto: h.length ? h[h.length >> 1] : 0, compagno: q(B.slice(0, -2), x => x.r8 && dentro(x.r8[0]) && dentro(x.r8[1])), pallone: q(B, x => dentro(x.b)), palo: q(B, x => x.porta.some(dentro)) }; }); };
+/* [giro 4071 PO-4298] CHI RICEVE NON ESCE DAL BORDO MENTRE IL PALLONE ARRIVA: gi17 giocata dopo la 16 (li' il compagno parte piu' lontano). «bordo» = quanto lontano dal centro arriva, 1 = bordo dello schermo.
+   Verde: gi17 fino a 0,9 (misurato 0,68-0,77). Rosso (__CPM_NO_G4071): oltre 0,93 (misurato 0,95-1,13). */
 let ko = 0; const no = m => { console.log('✗ ' + m); ko++; };
-const [V, R] = (await Promise.all([film(false), film(true)])).map(misura);
+const [V, R, T] = (await Promise.all([film(''), film('__CPM_NO_G1808'), film('__CPM_NO_G4071', '16,17')])).map(misura);
 for (const s of V) console.log('  verde ' + JSON.stringify(s)); for (const s of R) console.log('  rosso ' + JSON.stringify(s));
 if (V.length < 3 || R.length < 3 || [...V, ...R].some(s => s.n < 25)) no('non giudicato: scene o fotogrammi mancanti');
 for (const s of V) { if (s.alto < 0.14) no(`${s.scena}: compagno alto ${s.alto}`); for (const k of s.scena === 'gi46' ? ['compagno', 'pallone'] : ['compagno', 'pallone', 'palo']) if (s[k] < 0.9) no(`${s.scena}: ${k} nel quadro ${s[k]}`); }
 // [giro 2274] gi46 parte da posizioni diverse a ogni corsa: a codice uguale il rosso misura 0,130 o 0,139 (sei corse). Li' il rosso si giudica contro il verde della stessa scena (0,23-0,25): almeno un quarto piu' piccolo.
+{ const a = V.find(x => x.scena === 'gi17'), b = T.find(x => x.scena === 'gi17'); console.log('  rosso 4071 ' + JSON.stringify(b)); if (!a || !b) no('gi17: non giudicata');
+  else { if (a.bordo > 0.9) no(`gi17: chi riceve arriva al bordo (${a.bordo})`); if (b.bordo < 0.93) no(`gi17: il rosso 4071 non mostra il difetto (${b.bordo})`); } }
 for (const s of R) { const v = V.find(x => x.scena === s.scena), tetto = s.scena === 'gi46' ? (v ? v.alto * 0.75 : 0) : 0.135; if (s.alto > tetto) no(`${s.scena}: il rosso non cade (${s.alto} > ${tetto.toFixed(3)})`); }
 console.log(ko ? '❌ cross-vicino-1808 ROSSO' : '✅ cross-vicino-1808 verde');
 process.exit(ko ? 1 : 0);
