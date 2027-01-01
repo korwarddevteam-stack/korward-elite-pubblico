@@ -44,3 +44,4 @@ definizione-3216, tunnel-285, lento-4054.
 - ingresso-2149: «verde non giudicato» (la fila finisce prima delle letture) in ogni corsa di questo ramo e in tre su quattro della 844, stesso banco. Con letture ogni 0,2 s invece
   di 1,5 e' verde due volte su due su questo ramo, rosso confermato, stesse misure della 844. La sonda del repository non e' cambiata.
 - NON girati: gate completo, partita-vera, tunnel-245, prova-sito.
+- Dopo l'unione della 846: ingresso-lento-4058, mappa-unica, test:logic, quick-gate verdi.
