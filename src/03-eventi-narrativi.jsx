@@ -1993,6 +1993,105 @@ function finale4059(p,pos){const d=anno4059(p);if(!d||!(pos>0))return null;const
   R.push({k:"sogno",t:d.sogno?`Il sogno${d.sogno.chi?" che avevi detto a "+d.sogno.chi:" della Primavera"} è ancora quello: «${d.sogno.t}». ${n>=3?"Oggi è più vicino di un anno fa.":"La strada è lunga, e adesso sai com'è fatta."}`:`Il sogno è ancora quello: la ${d.su}. ${n>=3?"Oggi è più vicina di un anno fa.":"La strada è lunga, e adesso sai com'è fatta."}`});
   return{...d,pos,su,n,traguardi:T,righe:R,serie:d.su,titolo:su?"L'anno della promozione":pos<=7?"A un passo":n>=3?"L'anno in cui sei cresciuto":"L'anno della gavetta"};}
 if(typeof window!=='undefined'){try{window.__CPM_P4059={CAP:CAPITOLI_4059,cap:capitolo4059,dati:anno4059,passo:passo4059,finale:finale4059,vale:vale4059};}catch(_e){}}
+/* ══ [giri 4103-4105 · PO-4330-4332, Antonio 1/1/2027 «quando cambio squadra ci deve essere anche un momento in cui incontro i nuovi compagni, il presidente,
+   il direttore sportivo, il mister, mi fanno vedere il centro tecnico di allenamento, mi fanno fare il tour dello stadio, il museo del club»; «scoprire e girare la
+   città anche con la famiglia... Incontri con i tifosi»; «Più il club è importante, più fighe sono le cose da vedere. Poi, a prescindere dal club, più la città è
+   bella, interessante e i tifosi sono caldi, più c'è da fare vedere»; «devono essere armonici nel gioco, non dobbiamo mettere cose a caso»] L'ARRIVO NEL CLUB NUOVO ══
+   Solo testo, nessuna scena 3D nuova: prende il posto della scelta della settimana nelle prime 14 settimane dopo un cambio di club da professionista (timbro
+   clubArrivo409, src/06). Firma, visite mediche e presentazione restano come sono: il racconto parte dalla settimana dopo.
+   Due scale separate: l'importanza del club (livello2413) decide centro sportivo, stadio e museo; la città (CITTA4103, solo monumenti verificati nel giro 2598,
+   sorgente docs/sviluppo/RAPPORTO-giro2598.md) e il calore dei tifosi (clubProfile().passion, src/10) decidono la parte fuori, a prescindere dal club.
+   Ogni capitolo nasce da un fatto vero (compagni e mister veri, obiettivo del presidente, stadio, partite giocate); due scelte tornano dopo (casa → dove ti
+   fermano i tifosi, risposta al rivale di reparto → come finisce con lui). Prestito, rientro, ritorno in un ex club, estero, eroe solo, in coppia o con un figlio.
+   Si ricorda in impMem (come ogni impulso, con la settimana assoluta): vale per QUESTO arrivo, al trasferimento dopo riparte. Nessun bump del salvataggio.
+   Con «Vai al prossimo momento» escono solo i due capitoli chiave. Il primo anno in seconda serie ha il suo racconto (4059): qui non entra.
+   Il direttore sportivo è la stessa persona del resto del gioco (dsDelClub, giro del DS, src/09) se c'è. Rosso window.__CPM_NO_G4103. Guardiano arrivo-4103. */
+const _no4103=()=>{try{return typeof window!=="undefined"&&!!window.__CPM_NO_G4103;}catch(_e){return false;}};
+/* città vere: [nome, cosa si vede (frase), mare 0/1]. Solo ciò che il giro 2598 ha verificato su una fonte letta; le altre città non si nominano. */
+const CITTA4103={
+  sal:["Salerno","il castello di Arechi sul colle e il campanile del duomo",1],napoli:["Napoli","Castel Sant'Elmo sulla collina e il Vesuvio dall'altra parte del golfo",1],
+  roma:["Roma","il Colosseo e la cupola di San Pietro",0],juve:["Torino","la Mole e, sulla collina, la basilica di Superga",0],gen:["Genova","la Lanterna sul porto",1],
+  ven:["Venezia","la basilica della Salute e l'isola di San Giorgio",0],pis:["Pisa","la torre pendente",0],ata:["Bergamo","le mura della Città Alta",0],
+  ver:["Verona","la torre dei Lamberti e Castel San Pietro",0],udi:["Udine","il duomo e il castello sul colle",0],par:["Parma","il duomo e il battistero",0],
+  mod:["Modena","la Ghirlandina",0],cre:["Cremona","il Torrazzo",0],lec:["Lecce","il duomo",0],lec2:["Como","il duomo e il lago",0],
+  bres:["Brescia","il Duomo Nuovo e il castello",0],sdt:["Bolzano","il duomo, con le montagne tutto intorno",0],ces:["Cesena","la rocca",0],cit:["Cittadella","le mura",0],
+  bol:["Bologna","le Due Torri e, sul colle, San Luca",0],milan:["Milano","il Duomo",0],fio:["Firenze","il Duomo",0],pal:["Palermo","San Giovanni degli Eremiti e il Monte Pellegrino",1],
+  cag:["Cagliari",null,1],bar2:["Bari",null,1],spe:["La Spezia","il castello San Giorgio",1],cos:["Cosenza","il castello",0],
+  che:["Londra","il Big Ben, il London Eye e St Paul",0],mcy:["Manchester","il municipio",0],liv:["Liverpool","il Royal Liver Building sul porto",0],
+  new:["Newcastle","il Tyne Bridge e il castello",0],rma:["Madrid","l'edificio Metrópolis e la cattedrale dell'Almudena",0],bar:["Barcellona","la Sagrada Família e il Montjuïc",1],
+  sev:["Siviglia","la Giralda",0],val:["Valencia","il Miguelete",1],ath:["Bilbao","il ponte Zubizuri",0],psg:["Parigi","il Sacré-Cœur e gli Invalides",0],
+  marse:["Marsiglia","Notre-Dame de la Garde sulla collina",1],lyon:["Lione","la basilica di Fourvière",0],mon:["Monaco","il palazzo del Principe",1],
+  nice:["Nizza","la cattedrale con la cupola di tegole colorate",1],bay:["Monaco di Baviera","la Frauenkirche",0],bvb:["Dortmund","la torre con la U e San Reinoldo",0],
+  bsc:["Berlino","la torre della televisione e il Reichstag",0],kol:["Colonia","il duomo",0],hbu:["Amburgo","la chiesa di San Michele",0],
+  ben:["Lisbona","il ponte 25 de Abril e il castello",0],por:["Porto","la torre dei Clérigos e il ponte Dom Luís",0],ajax:["Amsterdam","la Westerkerk e il mulino De Gooyer",0],
+  feye:["Rotterdam","il ponte Erasmus",0],gal:["Istanbul","la torre di Galata e la Süleymaniye",0]};
+const _h4103=(p,k,n)=>Math.abs(hashStr(String(p.name||"x")+"|"+k+"|"+((p.club&&p.club.id)||"")+"|"+(p.season||1)))%n;
+let _mem4103=[null,null];
+function arrivo4103(p){if(_mem4103[0]===p)return _mem4103[1];let d=null;try{d=_arrivo4103(p);}catch(_e){d=null;}_mem4103=[p,d];return d;}
+function _arrivo4103(p){
+  if(_no4103()||!p||(p.proStatus||"u18")!=="pro"||!p.club||!p.club.id||p.contractExpired||p.injured||(p.week||1)>38)return null;
+  const a=typeof arrivoClub409==="function"?arrivoClub409(p):null;if(!a)return null;
+  const A=(a.s-1)*38+a.w,da=absW154(p)-A;if(da<0||da>14)return null;
+  if(typeof vale4059==="function"&&vale4059(p))return null;
+  const cid=p.club.id,S=p.season||1,senior=(p.history||[]).filter(h=>h&&h.clubId&&!h.youthHalf323&&h.league!=="Primavera"&&!/U18|Primavera/.test(String(h.club||"")));
+  const altrove=senior.filter(h=>h.clubId!==cid);if(!altrove.length&&!p.loan)return null;/* solo chi cambia club da professionista */
+  const ritorno=senior.some(h=>h.clubId===cid),rientro=!!(typeof rientro3814==="function"&&rientro3814(p));
+  const nat=String(p.club.nat||""),mia=PAESE_4051[p.nation||"Italia"],estero=!!(nat&&mia&&nat.indexOf(mia)!==0);
+  const liv=typeof livello2413==="function"?livello2413(p.club):1,pr=typeof clubProfile==="function"?clubProfile(p.club):{passion:60,history:50},tifo=pr.passion>=85?2:pr.passion>=68?1:0;
+  const C=CITTA4103[cid]||null,T=(p.teammates||[]).filter(t=>t&&t.name&&t.name!=="Compagno"),vet=vet4059(p.club,S)||{n:"Il più anziano",eta:0};
+  const cap=(T.find(t=>t.archetype==="capitano"||t.archetype==="ex_capitano")||{}).name||vet.n,riv=(T.find(t=>t.archetype==="conflittuale")||{}).name||null;
+  const mh=(p.matchHistory||[]).filter(m=>m&&m.rating!=null&&!m.national&&((m.season||1)-1)*38+(m.week||1)>=A),gol=mh.reduce((n,m)=>n+(m.goals||0),0);
+  const ob=(p.seasonObjectives||[]).find(o=>o&&o.type==="standing"&&o.target)||null,st=typeof stadiumConfigFor==="function"?stadiumConfigFor(p.club):null;
+  const L=p.life||{},fam=L.name&&L.stage==="genitore"?"figlio":L.name&&(L.stage==="coppia"||L.stage==="sposato")?"coppia":"solo";
+  const ds=typeof dsDelClub==="function"?(dsDelClub(p.club)||null):null;
+  const visto=k=>{const o=(p.impMem||{})["wi_arr_"+k];return !!(o&&(o.a||0)>=A);},sc=k=>{const o=(p.impMem||{})["wi_arr_"+k];return o&&(o.a||0)>=A&&o.c>=0?o.c:-1;};
+  return{p,S,W:p.week||1,A,da,cid,cn:p.club.n||p.club.name||"il club",liv,tifo,storia:pr.history||50,C,estero,ritorno,rientro,prestito:!!p.loan,trasl:new Set(altrove.map(h=>h.clubId)).size,
+    vet,cap,riv,mh,gol,ob,st,fam,lei:L.name||null,ds,mister:(p.coach&&p.coach.name)||null,visto,sc,diff:(p.ovr||60)-(+p.club.p||60)};}
+/* chi ti accoglie: il direttore sportivo del club, col nome se il gioco glielo dà */
+const _ds4103=d=>d.ds&&d.ds.completo?"Il direttore sportivo, "+d.ds.completo+",":"Il direttore sportivo";
+const _dsT4103=d=>d.ds&&d.ds.tratto||"diretto";
+/* il centro sportivo secondo l'importanza del club */
+const CENTRO_4103=["un campo in erba, uno sintetico e una palestra nel seminterrato","tre campi, la palestra con le vetrate sul prato e una piscina piccola per il recupero","dieci campi, due palestre, le piscine, una sala video che sembra un cinema e le camere per chi resta a dormire la sera prima"];
+const _casaDi4103=d=>d.fam==="figlio"?"con "+d.lei+" e il piccolo in braccio":d.fam==="coppia"?"con "+d.lei:null;
+const CAPITOLI_4103=[/* [chiave, da (settimane dopo l'arrivo), a, titolo, testo o false, scelte] ; ! davanti = va raccontato comunque (anche con «Vai al prossimo momento») */
+  ["!ds",0,4,"Le chiavi del centro sportivo.",d=>{const Tr=_dsT4103(d),chi=_ds4103(d);
+    if(d.ritorno)return `${chi} non ti fa fare il giro: «La strada la conosci». Poi ti accompagna lo stesso fino allo spogliatoio. ${d.rientro?"«Sei stato via a crescere. Adesso facci vedere quanto».":"«Quando sei andato via ho pensato che saresti tornato. Non così presto, però»."}`;
+    const apre=Tr==="manager"?"ti stringe la mano e ti dà del lei":Tr==="paterno"?"ti aspetta al cancello e ti dà una pacca sulla spalla":"ti aspetta al cancello, puntuale";
+    const dice=d.prestito?"«Sei qui in prestito, ma per noi non è un parcheggio. Sei qui per giocare, e io sono qui se qualcosa non va».":Tr==="manager"?"«Qui ogni cosa ha un numero: minuti, chilometri, recupero. Il suo lo scriviamo insieme. Per qualunque problema, fuori dal campo, passa da me».":Tr==="paterno"?"«Anch'io sono arrivato qui con una valigia. Casa, scuole, dottori: per tutto quello che non è pallone, chiami me».":"«Patti chiari. Tu pensi al campo, il resto lo sistemo io. Se c'è un problema lo voglio sapere prima io, non i giornali».";
+    return `${chi} ${apre}. Ti fa vedere il centro sportivo: ${CENTRO_4103[d.liv]||CENTRO_4103[1]}. ${dice}`;},[
+    {txt:"🏋️ Chiedo di vedere subito la palestra",ef:{form:3,coachTrust:1}},{txt:"🗂️ «Mi dica chi devo conoscere»",ef:{chem:3,morale:1}}]],
+  ["!spogliatoio",0,5,"Il primo giorno nello spogliatoio.",d=>{const acc=d.ritorno?`${d.cap} ti vede entrare e batte le mani: «Guarda chi si rivede».`:d.estero?`${d.cap} ti parla piano nella sua lingua, poi ripete a gesti e ride: l'armadietto è quello accanto al suo.`:`${d.cap} ti indica l'armadietto accanto al suo: «Qui ci si aiuta. Il resto lo impari».`;
+    return d.riv?`${acc} Dall'altra parte della stanza ${d.riv} si allaccia gli scarpini e non alza la testa. Gioca nel tuo ruolo, e lo sa anche lui.`:`${acc} Qualcuno ti presenta a tutti, nome per nome. Alla fine ne ricordi tre.`;},[
+    {txt:"🤝 Mi presento a tutti, uno a uno",ef:{chem:4,morale:1}},{txt:"⚽ «Vi conoscerete in campo»",ef:{form:4,chem:-1}}]],
+  ["mister",1,6,"Che cosa si aspetta il mister.",d=>{const m=d.mister||"Il mister",ob=d.ob?(d.ob.target===1?"Il presidente vuole vincere il campionato.":`Il presidente vuole i primi ${_n2631(d.ob.target)}.`):"",pal=d.sc("ds")===0?` Poi aggiunge: «Mi hanno detto che sei passato dalla palestra prima che dallo spogliatoio. Bene».`:"";
+    const io=d.prestito?"«Ti hanno mandato qui per giocare. Io ti faccio giocare, tu fammi vedere perché».":d.diff>=4?"«Sei arrivato per fare la differenza. Qui lo sanno tutti, e da te se l'aspettano dal primo giorno».":d.diff<=-5?"«Qui il posto nessuno te lo regala. Te lo prendi in allenamento, un giorno alla volta».":"«Da te voglio una cosa sola: che ogni settimana sia uguale alla prima».";
+    return `${m} ti chiude la porta dell'ufficio alle spalle. ${ob?ob+" ":""}${io}${pal}`;},[
+    {txt:"📋 «Mi dica dove mi vede in campo»",ef:{coachTrust:4}},{txt:"🔥 «Mi faccia giocare e vedrà»",ef:{form:3,coachTrust:1}}]],
+  ["stadio",1,8,"Lo stadio vuoto.",d=>{if(d.ritorno||!d.st||!d.st.name)return false;const cap=Math.round((+d.st.capacity||0)/500)*500,posti=cap>0?String(cap).replace(/\B(?=(\d{3})+(?!\d))/g,"."):null;
+    const nome=`Sulla facciata c'è scritto «${d.st.name}».`,giro=d.liv>=2?`Il magazziniere ti fa entrare allo stadio quando non c'è nessuno. ${nome} Poi il tunnel, la panchina, ${posti?posti+" seggiolini vuoti":"gli spalti vuoti"} e l'eco dei tuoi passi.`:d.liv===1?`Il magazziniere ti fa entrare allo stadio quando non c'è nessuno. ${nome} ${posti?posti+" posti":"Gli spalti sono vuoti"}: da bordo campo sembrano di più.`:`Lo stadio te lo apre il custode, con un mazzo di chiavi enorme. ${nome} ${posti?posti+" posti":"Pochi posti"}, e la tribuna è coperta da una parte sola.`;
+    const museo=d.storia>=72||d.liv>=2?" Alla fine c'è il museo del club: maglie di cent'anni, fotografie in bianco e nero, le coppe in vetrine alte fino al soffitto. In fondo c'è una vetrina vuota. «Quella la riempite voi».":d.storia>=55?" Nel corridoio ci sono le foto delle squadre di una volta e una bacheca con le coppe, lucidate ogni lunedì.":" Nel corridoio c'è una foto sola, di una squadra di tanti anni fa. «Quelli sì che erano giocatori», dice lui.";
+    return giro+museo;},[
+    {txt:"🏟️ Mi siedo un minuto in panchina",ef:{morale:4}},{txt:"📸 Una foto dal centro del campo, per casa",ef:{morale:3,popularity:1}}]],
+  ["citta",2,10,"La città nuova.",d=>{if(d.ritorno)return false;const con=_casaDi4103(d),N=d.C?d.C[0]:null,chi=con?`La prima domenica libera giri ${N||"la città"} ${con}.`:`Il primo fine settimana libero i tuoi arrivano in treno e girate ${N||"la città"} insieme.`;
+    const cosa=d.C&&d.C[1]?` Vi fermate davanti a ${d.C[1]}${d.C[2]?", e la sera finite sul lungomare":""}.`:d.C&&d.C[2]?" Camminate fino al mare e restate lì finché fa buio.":" Senza una meta: vi perdete due volte e trovate un posto dove si mangia bene.";
+    const lingua=d.estero?" Leggi i cartelli a metà e ordini indicando col dito.":"";const casa=d.prestito?"Serve una casa per un anno.":"Serve una casa.";
+    return `${chi}${cosa}${lingua} ${casa} Il club ve ne propone due.`;},[
+    {txt:"🏙️ In centro, in mezzo alla gente",ef:{morale:3,popularity:2}},{txt:"🌳 Fuori città, più tranquilla",ef:{morale:3,fatigue:-4}}]],
+  ["tifosi",3,12,"I tifosi.",d=>{if(d.mh.length<2)return false;const dove=d.sc("citta")===0?"Al bar sotto casa":d.sc("citta")===1?"Al cancello del centro sportivo":"Fuori dal campo",gol=d.gol>0;
+    if(d.ritorno)return `${dove} ti aspettano con la sciarpa e una maglia vecchia col tuo nome. «Lo sapevamo che tornavi».`;
+    return d.tifo>=2?`${dove} ci sono duecento persone. Cantano il tuo nome ${gol?"e il coro del tuo gol":"prima ancora che tu abbia segnato"}, e un bambino sulle spalle del papà piange perché non arriva a toccarti.`
+      :d.tifo===1?`${dove} ti aspettano in una ventina, con le maglie e i telefoni in mano. ${gol?"Uno ti mima il tuo gol, male.":"«Allora, quando ce lo fai vedere un gol?»"}`
+      :`${dove} una signora ti guarda a lungo. «Lei è quello nuovo? Mio nipote dice che è bravo». ${gol?"Poi ti chiede un autografo, per il nipote.":"Poi se ne va col pane sotto il braccio."}`;},[
+    {txt:"✍️ Resto finché l'ultimo ha la sua firma",ef:{popularity:3,fatigue:2}},{txt:"📣 «Ci vediamo allo stadio»",ef:{popularity:1,form:2}}]],
+  ["rivale",6,14,"Il rivale di reparto.",d=>{const c=d.sc("spogliatoio");if(!d.riv||c<0||d.mh.length<3)return false;
+    return c===0?`Il primo giorno ti eri presentato a tutti, anche a ${d.riv}. Oggi in partitella ti mette un pallone perfetto e ti indica col dito. Sotto la doccia dice solo: «Quello era per il primo giorno».`
+      :`Il primo giorno avevi detto che vi sareste conosciuti in campo. Il contrasto più duro della settimana è di ${d.riv}. Finita la partitella ti tende la mano, ancora col fiato corto: «Adesso sì che ce lo giochiamo, il posto».`;},[
+    {txt:"☕ Lo invito a prendere un caffè",ef:{chem:4,morale:2}},{txt:"💪 «Domani di nuovo»",ef:{form:4}}]]
+].map(([k0,da,a,txt,f,choices])=>{const k=k0.replace("!","");return{id:"wi_arr_"+k,arrivo4103:true,chiave:k0!==k,cat:"arrivo",txt,choices,
+  cond:p=>{const d=arrivo4103(p);if(!d||d.da<da||d.da>a||d.visto(k))return false;try{return !!f(d);}catch(_e){return false;}},f2457:p=>{const d=arrivo4103(p);try{return (d&&f(d))||txt;}catch(_e){return txt;}}};});
+/* il capitolo di questa settimana, o nessuno. Chiave: subito; gli altri a due settimane dall'ultimo momento speciale; con «Vai al prossimo momento» solo i chiave */
+function capitolo4103(p,veloce){try{if(_no4103()||!arrivo4103(p))return null;const c=CAPITOLI_4103.find(x=>(!veloce||x.chiave)&&x.cond(p));if(!c)return null;return puo2593(p,"arrivo4103",{ogni:c.chiave?1:2,dist:0}).si?c:null;}catch(_e){return null;}}
+if(typeof window!=='undefined'){try{window.__CPM_P4103={CAP:CAPITOLI_4103,cap:capitolo4103,dati:arrivo4103,CITTA:CITTA4103};}catch(_e){}}
 /* ══ [giro 4051 · PO-4278] I PRIMI PASSI: LA STAGIONE IN PRIMAVERA E' UN RACCONTO ══
    Prima, in Primavera, la settimana pescava dal mazzo comune: nessun filo, nessun sogno, nessuna casa lontana. Ora l'anno ha la sua storia:
    la stanza, il sogno detto a voce alta, la scuola, l'utilitaria del vivaio, il raccattapalle, i tuoi in tribuna, la mattina coi bambini, la partita
