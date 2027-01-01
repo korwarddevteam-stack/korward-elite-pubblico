@@ -18,3 +18,8 @@ Gesti resi piu' naturali su richiesta di Antonio (31/12 21:28): vedi RAPPORTO-gi
 - Partenza: nessuna attesa. Posti dati in ordine d'arrivo (`_coda4066`), ognuno mezzo passo dopo chi ha davanti; chi è fuori dal quadro viene avvicinato.
 - Guardiano `CPM_SOLO=treno`: braccia fuori limite 0%, presa massima 0,28, ginocchio 0,11, scivolata 0,012; rosso 0 fotogrammi. Guardato su tre gol.
 - Non misurato: telefono lento, catena completa.
+
+## Prima della consegna (1/1): due difetti del trenino corretti
+- **Mano staccata dalla caviglia.** La posa era giusta, ma dopo il calcolo la regola che tiene larghi i corpi (giro 96a, D5) spostava indietro di 35-45 cm il primo compagno DISEGNATO. Chi e' in coda ora non viene scostato. Tolta la spinta si vedeva un altro errore che lei copriva: ogni compagno avanzava con la lunghezza delle proprie gambe e con le gambe piu' lunghe finiva addosso all'eroe; la strada ora e' una sola, quella di chi sta in testa. Distanza fra un bacino e l'altro 0,96-1,02 per tutta la marcia; mani dalla caviglia al massimo 0,15 (prima 0,28).
+- **Eroe che marciava da solo.** In certe partite i compagni non venivano disegnati: si disegna chi sta vicino al pallone o ha un gesto montato, e loro non avevano ne' l'uno ne' l'altro. Ora chi balla o fa il treno con l'eroe si disegna sempre.
+- Il guardiano non se n'era accorto perche' leggeva i corpi prima dell'ultimo spostamento e anche se spenti: ora giudica solo i corpi visibili, misura lo spostamento finale (`scosta`, massimo 0,03) e la presa massima scende da 0,30 a 0,24.
