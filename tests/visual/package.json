@@ -2061,6 +2061,7 @@
     "testa-tratti-3446": "node testa-tratti-3446.mjs",
     "salto-1100": "node salto-1100.mjs",
     "salto-1101": "node salto-1101.mjs",
+    "salto-8sett": "node salto-8sett.mjs && CPM_ROSSO=1 node salto-8sett.mjs",
     "salto-323": "node salto-323.mjs",
     "resto-910": "node resto-910.mjs",
     "esordio-912": "node esordio-912.mjs",

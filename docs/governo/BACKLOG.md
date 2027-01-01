@@ -3183,3 +3183,5 @@ Si fanno: PO-386, 424, 387, 415, 416, 381, 389, 390, 392, 394, 395, 436, 382, 38
 | PO-4323b | 01/01 | stessa voce del primo giorno nel club nuovo (giro 4096) | — | DOPO LA PRODUZIONE. Antonio 01/01 01:09: «Altro aspetto carino sarebbe scoprire e girare la città anche con la famiglia per capire effettivamente dove mi sono trasferito. Incontri con i tifosi e così via.» Antonio 01:10: «Più il club è importante, più fighe sono le cose da vedere. Poi, a prescindere dal club, più la città è bella, interessante e i tifosi sono caldi, più c'è da fare vedere.» |
 
 | PO-4335 | 01/01 | giro 4108 (accanto a «ospite in TV», PO-4320) | — | Interviste semplici: thread «Variare domande e risposte delle interviste» (4078-4082). Studio 3D ed eventi del club: DOPO LA PRODUZIONE. Antonio 01/01 01:13: «I club più importanti e grandi hanno anche una propria TV e radio, quindi ogni tanto, sempre in maniera armonica, fare delle interviste oppure degli eventi legati al club.» |
+
+| PO-4324 | 01/01 | giro 4097 | giro (treno 01/01) | IN CORSO — sulla 7.999.847 |
