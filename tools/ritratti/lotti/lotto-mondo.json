@@ -1,0 +1,608 @@
+{
+  "lotto": "lotto-mondo",
+  "modello": "gpt-image-1-mini",
+  "qualita": "medium",
+  "dimensione": "1024x1024",
+  "fogli": [
+    {
+      "numero": 1,
+      "prompt": "Crea un'unica immagine quadrata 1024×1024 divisa in una griglia 2×2 di quattro ritratti fotografici realistici, senza bordi né spazi tra i riquadri. Regole uguali per tutti e quattro i ritratti: persona adulta inventata, calciatore professionista, non somigliante a nessuna persona reale o famosa; inquadratura a mezzo busto, testa e spalle, viso centrato, sguardo in camera, espressione neutra o leggero sorriso; fondale bianco pieno e uniforme, nessuna ombra sullo sfondo; maglietta sportiva grigio chiaro identica per tutti, girocollo, senza loghi, numeri, scritte, stemmi o sponsor; luce morbida frontale da studio, stessa luce, stessa distanza e stessa altezza di camera nei quattro riquadri; stile fotografico naturale, pelle realistica, niente filtri, niente effetto illustrazione; nessun testo, cornice o filigrana. I quattro volti (alto sinistra, alto destra, basso sinistra, basso destra): 1. Uomo messicano di 20 anni, carnagione ambrata, capelli neri corti lisci, rasato, viso tondo, tratti indigeni, zigomi larghi. 2. Uomo messicano di 24 anni, carnagione bruna calda, capelli neri corti con ciuffo folto, rasato, viso quadrato, naso aquilino e occhi scuri. 3. Uomo messicano di 27 anni, carnagione ambrata, capelli neri medi pettinati indietro, barba: pizzetto, viso ovale, sopracciglia folte. 4. Uomo messicano di 31 anni, carnagione bruna calda, capelli neri rasati ai lati, barba: baffi e barba corta, viso largo, mascella piena. I quattro volti devono essere chiaramente diversi per tratti del viso, naso, occhi, sopracciglia e forma della testa.",
+      "volti": [
+        {
+          "id": "ai-1149",
+          "categoria": "giocatore",
+          "eta": 20,
+          "carnagione": "ambrata",
+          "capelli": "neri corti lisci",
+          "barba": "rasato",
+          "viso": "tondo",
+          "tratto": "tratti indigeni, zigomi larghi",
+          "paese": "messicano"
+        },
+        {
+          "id": "ai-1150",
+          "categoria": "giocatore",
+          "eta": 24,
+          "carnagione": "bruna calda",
+          "capelli": "neri corti con ciuffo folto",
+          "barba": "rasato",
+          "viso": "quadrato",
+          "tratto": "naso aquilino e occhi scuri",
+          "paese": "messicano"
+        },
+        {
+          "id": "ai-1151",
+          "categoria": "giocatore",
+          "eta": 27,
+          "carnagione": "ambrata",
+          "capelli": "neri medi pettinati indietro",
+          "barba": "pizzetto",
+          "viso": "ovale",
+          "tratto": "sopracciglia folte",
+          "paese": "messicano"
+        },
+        {
+          "id": "ai-1152",
+          "categoria": "giocatore",
+          "eta": 31,
+          "carnagione": "bruna calda",
+          "capelli": "neri rasati ai lati",
+          "barba": "baffi e barba corta",
+          "viso": "largo",
+          "tratto": "mascella piena",
+          "paese": "messicano"
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "prompt": "Crea un'unica immagine quadrata 1024×1024 divisa in una griglia 2×2 di quattro ritratti fotografici realistici, senza bordi né spazi tra i riquadri. Regole uguali per tutti e quattro i ritratti: persona adulta inventata, calciatore professionista, non somigliante a nessuna persona reale o famosa; inquadratura a mezzo busto, testa e spalle, viso centrato, sguardo in camera, espressione neutra o leggero sorriso; fondale bianco pieno e uniforme, nessuna ombra sullo sfondo; maglietta sportiva grigio chiaro identica per tutti, girocollo, senza loghi, numeri, scritte, stemmi o sponsor; luce morbida frontale da studio, stessa luce, stessa distanza e stessa altezza di camera nei quattro riquadri; stile fotografico naturale, pelle realistica, niente filtri, niente effetto illustrazione; nessun testo, cornice o filigrana. I quattro volti (alto sinistra, alto destra, basso sinistra, basso destra): 1. Uomo messicano di 22 anni, carnagione ambrata scura, capelli neri lisci con riga laterale, rasato, viso allungato, tratti indigeni, naso importante. 2. Uomo messicano di 29 anni, carnagione bruna calda, capelli neri cortissimi, barba: barba di tre giorni, viso tondo, guance piene e collo robusto. 3. Uomo messicano di 34 anni, carnagione ambrata, capelli neri stempiati corti, barba: baffi sottili, viso quadrato, rughe leggere agli occhi. 4. Uomo peruviano di 19 anni, carnagione bruna calda, capelli neri lisci con frangia, rasato, viso ovale, tratti andini, zigomi alti. I quattro volti devono essere chiaramente diversi per tratti del viso, naso, occhi, sopracciglia e forma della testa.",
+      "volti": [
+        {
+          "id": "ai-1153",
+          "categoria": "giocatore",
+          "eta": 22,
+          "carnagione": "ambrata scura",
+          "capelli": "neri lisci con riga laterale",
+          "barba": "rasato",
+          "viso": "allungato",
+          "tratto": "tratti indigeni, naso importante",
+          "paese": "messicano"
+        },
+        {
+          "id": "ai-1154",
+          "categoria": "giocatore",
+          "eta": 29,
+          "carnagione": "bruna calda",
+          "capelli": "neri cortissimi",
+          "barba": "barba di tre giorni",
+          "viso": "tondo",
+          "tratto": "guance piene e collo robusto",
+          "paese": "messicano"
+        },
+        {
+          "id": "ai-1155",
+          "categoria": "giocatore",
+          "eta": 34,
+          "carnagione": "ambrata",
+          "capelli": "neri stempiati corti",
+          "barba": "baffi sottili",
+          "viso": "quadrato",
+          "tratto": "rughe leggere agli occhi",
+          "paese": "messicano"
+        },
+        {
+          "id": "ai-1156",
+          "categoria": "giocatore",
+          "eta": 19,
+          "carnagione": "bruna calda",
+          "capelli": "neri lisci con frangia",
+          "barba": "rasato",
+          "viso": "ovale",
+          "tratto": "tratti andini, zigomi alti",
+          "paese": "peruviano"
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "prompt": "Crea un'unica immagine quadrata 1024×1024 divisa in una griglia 2×2 di quattro ritratti fotografici realistici, senza bordi né spazi tra i riquadri. Regole uguali per tutti e quattro i ritratti: persona adulta inventata, calciatore professionista, non somigliante a nessuna persona reale o famosa; inquadratura a mezzo busto, testa e spalle, viso centrato, sguardo in camera, espressione neutra o leggero sorriso; fondale bianco pieno e uniforme, nessuna ombra sullo sfondo; maglietta sportiva grigio chiaro identica per tutti, girocollo, senza loghi, numeri, scritte, stemmi o sponsor; luce morbida frontale da studio, stessa luce, stessa distanza e stessa altezza di camera nei quattro riquadri; stile fotografico naturale, pelle realistica, niente filtri, niente effetto illustrazione; nessun testo, cornice o filigrana. I quattro volti (alto sinistra, alto destra, basso sinistra, basso destra): 1. Uomo peruviano di 23 anni, carnagione ambrata scura, capelli neri corti a spazzola, rasato, viso largo, tratti andini, naso aquilino largo. 2. Uomo peruviano di 26 anni, carnagione ambrata, capelli neri mossi corti, barba: barba rada, viso allungato, occhi infossati. 3. Uomo peruviano di 30 anni, carnagione bruna calda, capelli neri corti sfumati, rasato, viso quadrato, mento largo e labbra piene. 4. Uomo peruviano di 33 anni, carnagione ambrata scura, capelli neri brizzolati corti, barba: barba di tre giorni, viso tondo, fronte bassa. I quattro volti devono essere chiaramente diversi per tratti del viso, naso, occhi, sopracciglia e forma della testa.",
+      "volti": [
+        {
+          "id": "ai-1157",
+          "categoria": "giocatore",
+          "eta": 23,
+          "carnagione": "ambrata scura",
+          "capelli": "neri corti a spazzola",
+          "barba": "rasato",
+          "viso": "largo",
+          "tratto": "tratti andini, naso aquilino largo",
+          "paese": "peruviano"
+        },
+        {
+          "id": "ai-1158",
+          "categoria": "giocatore",
+          "eta": 26,
+          "carnagione": "ambrata",
+          "capelli": "neri mossi corti",
+          "barba": "barba rada",
+          "viso": "allungato",
+          "tratto": "occhi infossati",
+          "paese": "peruviano"
+        },
+        {
+          "id": "ai-1159",
+          "categoria": "giocatore",
+          "eta": 30,
+          "carnagione": "bruna calda",
+          "capelli": "neri corti sfumati",
+          "barba": "rasato",
+          "viso": "quadrato",
+          "tratto": "mento largo e labbra piene",
+          "paese": "peruviano"
+        },
+        {
+          "id": "ai-1160",
+          "categoria": "giocatore",
+          "eta": 33,
+          "carnagione": "ambrata scura",
+          "capelli": "neri brizzolati corti",
+          "barba": "barba di tre giorni",
+          "viso": "tondo",
+          "tratto": "fronte bassa",
+          "paese": "peruviano"
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "prompt": "Crea un'unica immagine quadrata 1024×1024 divisa in una griglia 2×2 di quattro ritratti fotografici realistici, senza bordi né spazi tra i riquadri. Regole uguali per tutti e quattro i ritratti: persona adulta inventata, calciatore professionista, non somigliante a nessuna persona reale o famosa; inquadratura a mezzo busto, testa e spalle, viso centrato, sguardo in camera, espressione neutra o leggero sorriso; fondale bianco pieno e uniforme, nessuna ombra sullo sfondo; maglietta sportiva grigio chiaro identica per tutti, girocollo, senza loghi, numeri, scritte, stemmi o sponsor; luce morbida frontale da studio, stessa luce, stessa distanza e stessa altezza di camera nei quattro riquadri; stile fotografico naturale, pelle realistica, niente filtri, niente effetto illustrazione; nessun testo, cornice o filigrana. I quattro volti (alto sinistra, alto destra, basso sinistra, basso destra): 1. Uomo peruviano di 21 anni, carnagione ambrata, capelli neri medi lisci dietro le orecchie, rasato, viso triangolare, occhi leggermente a mandorla. 2. Uomo boliviano di 25 anni, carnagione bruna calda, capelli neri folti dritti, rasato, viso largo, tratti andini, guance arrossate dal sole. 3. Uomo boliviano di 28 anni, carnagione ambrata scura, capelli neri cortissimi, rasato, viso quadrato, tratti andini, zigomi larghi e naso largo. 4. Uomo boliviano di 32 anni, carnagione bruna calda, capelli neri corti con riga laterale, barba: baffi radi, viso ovale, palpebre pesanti. I quattro volti devono essere chiaramente diversi per tratti del viso, naso, occhi, sopracciglia e forma della testa.",
+      "volti": [
+        {
+          "id": "ai-1161",
+          "categoria": "giocatore",
+          "eta": 21,
+          "carnagione": "ambrata",
+          "capelli": "neri medi lisci dietro le orecchie",
+          "barba": "rasato",
+          "viso": "triangolare",
+          "tratto": "occhi leggermente a mandorla",
+          "paese": "peruviano"
+        },
+        {
+          "id": "ai-1162",
+          "categoria": "giocatore",
+          "eta": 25,
+          "carnagione": "bruna calda",
+          "capelli": "neri folti dritti",
+          "barba": "rasato",
+          "viso": "largo",
+          "tratto": "tratti andini, guance arrossate dal sole",
+          "paese": "boliviano"
+        },
+        {
+          "id": "ai-1163",
+          "categoria": "giocatore",
+          "eta": 28,
+          "carnagione": "ambrata scura",
+          "capelli": "neri cortissimi",
+          "barba": "rasato",
+          "viso": "quadrato",
+          "tratto": "tratti andini, zigomi larghi e naso largo",
+          "paese": "boliviano"
+        },
+        {
+          "id": "ai-1164",
+          "categoria": "giocatore",
+          "eta": 32,
+          "carnagione": "bruna calda",
+          "capelli": "neri corti con riga laterale",
+          "barba": "baffi radi",
+          "viso": "ovale",
+          "tratto": "palpebre pesanti",
+          "paese": "boliviano"
+        }
+      ]
+    },
+    {
+      "numero": 5,
+      "prompt": "Crea un'unica immagine quadrata 1024×1024 divisa in una griglia 2×2 di quattro ritratti fotografici realistici, senza bordi né spazi tra i riquadri. Regole uguali per tutti e quattro i ritratti: persona adulta inventata, calciatore professionista, non somigliante a nessuna persona reale o famosa; inquadratura a mezzo busto, testa e spalle, viso centrato, sguardo in camera, espressione neutra o leggero sorriso; fondale bianco pieno e uniforme, nessuna ombra sullo sfondo; maglietta sportiva grigio chiaro identica per tutti, girocollo, senza loghi, numeri, scritte, stemmi o sponsor; luce morbida frontale da studio, stessa luce, stessa distanza e stessa altezza di camera nei quattro riquadri; stile fotografico naturale, pelle realistica, niente filtri, niente effetto illustrazione; nessun testo, cornice o filigrana. I quattro volti (alto sinistra, alto destra, basso sinistra, basso destra): 1. Uomo boliviano di 20 anni, carnagione ambrata, capelli neri corti ai lati, lunghi sopra, rasato, viso tondo, viso giovane e naso piccolo largo. 2. Uomo boliviano di 24 anni, carnagione ambrata scura, capelli neri lunghi raccolti dietro, rasato, viso allungato, tratti andini, naso aquilino. 3. Uomo boliviano di 35 anni, carnagione bruna calda, capelli neri rasati quasi a zero, barba: pizzetto corto, viso largo, rughe sulla fronte. 4. Uomo ecuadoriano di 22 anni, carnagione ambrata, capelli neri corti testurizzati, rasato, viso ovale, tratti andini, sopracciglia dritte. I quattro volti devono essere chiaramente diversi per tratti del viso, naso, occhi, sopracciglia e forma della testa.",
+      "volti": [
+        {
+          "id": "ai-1165",
+          "categoria": "giocatore",
+          "eta": 20,
+          "carnagione": "ambrata",
+          "capelli": "neri corti ai lati, lunghi sopra",
+          "barba": "rasato",
+          "viso": "tondo",
+          "tratto": "viso giovane e naso piccolo largo",
+          "paese": "boliviano"
+        },
+        {
+          "id": "ai-1166",
+          "categoria": "giocatore",
+          "eta": 24,
+          "carnagione": "ambrata scura",
+          "capelli": "neri lunghi raccolti dietro",
+          "barba": "rasato",
+          "viso": "allungato",
+          "tratto": "tratti andini, naso aquilino",
+          "paese": "boliviano"
+        },
+        {
+          "id": "ai-1167",
+          "categoria": "giocatore",
+          "eta": 35,
+          "carnagione": "bruna calda",
+          "capelli": "neri rasati quasi a zero",
+          "barba": "pizzetto corto",
+          "viso": "largo",
+          "tratto": "rughe sulla fronte",
+          "paese": "boliviano"
+        },
+        {
+          "id": "ai-1168",
+          "categoria": "giocatore",
+          "eta": 22,
+          "carnagione": "ambrata",
+          "capelli": "neri corti testurizzati",
+          "barba": "rasato",
+          "viso": "ovale",
+          "tratto": "tratti andini, sopracciglia dritte",
+          "paese": "ecuadoriano"
+        }
+      ]
+    },
+    {
+      "numero": 6,
+      "prompt": "Crea un'unica immagine quadrata 1024×1024 divisa in una griglia 2×2 di quattro ritratti fotografici realistici, senza bordi né spazi tra i riquadri. Regole uguali per tutti e quattro i ritratti: persona adulta inventata, calciatore professionista, non somigliante a nessuna persona reale o famosa; inquadratura a mezzo busto, testa e spalle, viso centrato, sguardo in camera, espressione neutra o leggero sorriso; fondale bianco pieno e uniforme, nessuna ombra sullo sfondo; maglietta sportiva grigio chiaro identica per tutti, girocollo, senza loghi, numeri, scritte, stemmi o sponsor; luce morbida frontale da studio, stessa luce, stessa distanza e stessa altezza di camera nei quattro riquadri; stile fotografico naturale, pelle realistica, niente filtri, niente effetto illustrazione; nessun testo, cornice o filigrana. I quattro volti (alto sinistra, alto destra, basso sinistra, basso destra): 1. Uomo ecuadoriano di 27 anni, carnagione bruna calda, capelli neri ricci corti, barba: barba corta, viso quadrato, tratti misti, naso largo. 2. Uomo ecuadoriano di 29 anni, carnagione ambrata scura, capelli neri lisci pettinati di lato, rasato, viso tondo, zigomi pieni. 3. Uomo ecuadoriano di 25 anni, carnagione bruna calda, capelli neri rasati ai lati con cresta bassa, rasato, viso triangolare, mento sottile. 4. Uomo ecuadoriano di 31 anni, carnagione ambrata, capelli neri medi mossi, barba: barba di tre giorni, viso largo, collo robusto. I quattro volti devono essere chiaramente diversi per tratti del viso, naso, occhi, sopracciglia e forma della testa.",
+      "volti": [
+        {
+          "id": "ai-1169",
+          "categoria": "giocatore",
+          "eta": 27,
+          "carnagione": "bruna calda",
+          "capelli": "neri ricci corti",
+          "barba": "barba corta",
+          "viso": "quadrato",
+          "tratto": "tratti misti, naso largo",
+          "paese": "ecuadoriano"
+        },
+        {
+          "id": "ai-1170",
+          "categoria": "giocatore",
+          "eta": 29,
+          "carnagione": "ambrata scura",
+          "capelli": "neri lisci pettinati di lato",
+          "barba": "rasato",
+          "viso": "tondo",
+          "tratto": "zigomi pieni",
+          "paese": "ecuadoriano"
+        },
+        {
+          "id": "ai-1171",
+          "categoria": "giocatore",
+          "eta": 25,
+          "carnagione": "bruna calda",
+          "capelli": "neri rasati ai lati con cresta bassa",
+          "barba": "rasato",
+          "viso": "triangolare",
+          "tratto": "mento sottile",
+          "paese": "ecuadoriano"
+        },
+        {
+          "id": "ai-1172",
+          "categoria": "giocatore",
+          "eta": 31,
+          "carnagione": "ambrata",
+          "capelli": "neri medi mossi",
+          "barba": "barba di tre giorni",
+          "viso": "largo",
+          "tratto": "collo robusto",
+          "paese": "ecuadoriano"
+        }
+      ]
+    },
+    {
+      "numero": 7,
+      "prompt": "Crea un'unica immagine quadrata 1024×1024 divisa in una griglia 2×2 di quattro ritratti fotografici realistici, senza bordi né spazi tra i riquadri. Regole uguali per tutti e quattro i ritratti: persona adulta inventata, calciatore professionista, non somigliante a nessuna persona reale o famosa; inquadratura a mezzo busto, testa e spalle, viso centrato, sguardo in camera, espressione neutra o leggero sorriso; fondale bianco pieno e uniforme, nessuna ombra sullo sfondo; maglietta sportiva grigio chiaro identica per tutti, girocollo, senza loghi, numeri, scritte, stemmi o sponsor; luce morbida frontale da studio, stessa luce, stessa distanza e stessa altezza di camera nei quattro riquadri; stile fotografico naturale, pelle realistica, niente filtri, niente effetto illustrazione; nessun testo, cornice o filigrana. I quattro volti (alto sinistra, alto destra, basso sinistra, basso destra): 1. Uomo marocchino di 19 anni, carnagione olivastra, capelli neri ricci corti, rasato, viso ovale, ciglia lunghe e naso dritto. 2. Uomo marocchino di 23 anni, carnagione bruna chiara, capelli neri ricci alti, rasati ai lati, barba: barba corta curata, viso allungato, naso aquilino. 3. Uomo marocchino di 26 anni, carnagione olivastra chiara, capelli castano scuro mossi corti, barba: barba di tre giorni, viso quadrato, occhi nocciola. 4. Uomo marocchino di 29 anni, carnagione bruna chiara, capelli neri cortissimi, barba: barba piena corta, viso tondo, sopracciglia folte. I quattro volti devono essere chiaramente diversi per tratti del viso, naso, occhi, sopracciglia e forma della testa.",
+      "volti": [
+        {
+          "id": "ai-1173",
+          "categoria": "giocatore",
+          "eta": 19,
+          "carnagione": "olivastra",
+          "capelli": "neri ricci corti",
+          "barba": "rasato",
+          "viso": "ovale",
+          "tratto": "ciglia lunghe e naso dritto",
+          "paese": "marocchino"
+        },
+        {
+          "id": "ai-1174",
+          "categoria": "giocatore",
+          "eta": 23,
+          "carnagione": "bruna chiara",
+          "capelli": "neri ricci alti, rasati ai lati",
+          "barba": "barba corta curata",
+          "viso": "allungato",
+          "tratto": "naso aquilino",
+          "paese": "marocchino"
+        },
+        {
+          "id": "ai-1175",
+          "categoria": "giocatore",
+          "eta": 26,
+          "carnagione": "olivastra chiara",
+          "capelli": "castano scuro mossi corti",
+          "barba": "barba di tre giorni",
+          "viso": "quadrato",
+          "tratto": "occhi nocciola",
+          "paese": "marocchino"
+        },
+        {
+          "id": "ai-1176",
+          "categoria": "giocatore",
+          "eta": 29,
+          "carnagione": "bruna chiara",
+          "capelli": "neri cortissimi",
+          "barba": "barba piena corta",
+          "viso": "tondo",
+          "tratto": "sopracciglia folte",
+          "paese": "marocchino"
+        }
+      ]
+    },
+    {
+      "numero": 8,
+      "prompt": "Crea un'unica immagine quadrata 1024×1024 divisa in una griglia 2×2 di quattro ritratti fotografici realistici, senza bordi né spazi tra i riquadri. Regole uguali per tutti e quattro i ritratti: persona adulta inventata, calciatore professionista, non somigliante a nessuna persona reale o famosa; inquadratura a mezzo busto, testa e spalle, viso centrato, sguardo in camera, espressione neutra o leggero sorriso; fondale bianco pieno e uniforme, nessuna ombra sullo sfondo; maglietta sportiva grigio chiaro identica per tutti, girocollo, senza loghi, numeri, scritte, stemmi o sponsor; luce morbida frontale da studio, stessa luce, stessa distanza e stessa altezza di camera nei quattro riquadri; stile fotografico naturale, pelle realistica, niente filtri, niente effetto illustrazione; nessun testo, cornice o filigrana. I quattro volti (alto sinistra, alto destra, basso sinistra, basso destra): 1. Uomo marocchino di 32 anni, carnagione olivastra, capelli neri stempiati corti, barba: barba piena, viso largo, fronte alta. 2. Uomo marocchino di 21 anni, carnagione bruna, capelli neri ricci fitti, rasato, viso triangolare, labbra piene. 3. Uomo marocchino berbero di 24 anni, carnagione chiara dorata, capelli castani mossi, barba: barba rada, viso ovale, occhi chiari e zigomi alti. 4. Uomo marocchino di 27 anni, carnagione bruna chiara, capelli neri lunghi ricci raccolti dietro, barba: barba corta, viso allungato, guance scavate. I quattro volti devono essere chiaramente diversi per tratti del viso, naso, occhi, sopracciglia e forma della testa.",
+      "volti": [
+        {
+          "id": "ai-1177",
+          "categoria": "giocatore",
+          "eta": 32,
+          "carnagione": "olivastra",
+          "capelli": "neri stempiati corti",
+          "barba": "barba piena",
+          "viso": "largo",
+          "tratto": "fronte alta",
+          "paese": "marocchino"
+        },
+        {
+          "id": "ai-1178",
+          "categoria": "giocatore",
+          "eta": 21,
+          "carnagione": "bruna",
+          "capelli": "neri ricci fitti",
+          "barba": "rasato",
+          "viso": "triangolare",
+          "tratto": "labbra piene",
+          "paese": "marocchino"
+        },
+        {
+          "id": "ai-1179",
+          "categoria": "giocatore",
+          "eta": 24,
+          "carnagione": "chiara dorata",
+          "capelli": "castani mossi",
+          "barba": "barba rada",
+          "viso": "ovale",
+          "tratto": "occhi chiari e zigomi alti",
+          "paese": "marocchino berbero"
+        },
+        {
+          "id": "ai-1180",
+          "categoria": "giocatore",
+          "eta": 27,
+          "carnagione": "bruna chiara",
+          "capelli": "neri lunghi ricci raccolti dietro",
+          "barba": "barba corta",
+          "viso": "allungato",
+          "tratto": "guance scavate",
+          "paese": "marocchino"
+        }
+      ]
+    },
+    {
+      "numero": 9,
+      "prompt": "Crea un'unica immagine quadrata 1024×1024 divisa in una griglia 2×2 di quattro ritratti fotografici realistici, senza bordi né spazi tra i riquadri. Regole uguali per tutti e quattro i ritratti: persona adulta inventata, calciatore professionista, non somigliante a nessuna persona reale o famosa; inquadratura a mezzo busto, testa e spalle, viso centrato, sguardo in camera, espressione neutra o leggero sorriso; fondale bianco pieno e uniforme, nessuna ombra sullo sfondo; maglietta sportiva grigio chiaro identica per tutti, girocollo, senza loghi, numeri, scritte, stemmi o sponsor; luce morbida frontale da studio, stessa luce, stessa distanza e stessa altezza di camera nei quattro riquadri; stile fotografico naturale, pelle realistica, niente filtri, niente effetto illustrazione; nessun testo, cornice o filigrana. I quattro volti (alto sinistra, alto destra, basso sinistra, basso destra): 1. Uomo marocchino di 30 anni, carnagione olivastra, capelli neri rasati a zero, barba: barba piena scura, viso quadrato, mascella forte. 2. Uomo marocchino di 34 anni, carnagione bruna chiara, capelli neri brizzolati corti, barba: barba brizzolata corta, viso ovale, rughe leggere agli occhi. 3. Uomo marocchino di 20 anni, carnagione olivastra chiara, capelli neri sfumati con ciuffo riccio, rasato, viso tondo, orecchie un po' sporgenti. 4. Uomo marocchino di 25 anni, carnagione bruna, capelli neri corti ordinati, barba: pizzetto, viso largo, naso largo. I quattro volti devono essere chiaramente diversi per tratti del viso, naso, occhi, sopracciglia e forma della testa.",
+      "volti": [
+        {
+          "id": "ai-1181",
+          "categoria": "giocatore",
+          "eta": 30,
+          "carnagione": "olivastra",
+          "capelli": "neri rasati a zero",
+          "barba": "barba piena scura",
+          "viso": "quadrato",
+          "tratto": "mascella forte",
+          "paese": "marocchino"
+        },
+        {
+          "id": "ai-1182",
+          "categoria": "giocatore",
+          "eta": 34,
+          "carnagione": "bruna chiara",
+          "capelli": "neri brizzolati corti",
+          "barba": "barba brizzolata corta",
+          "viso": "ovale",
+          "tratto": "rughe leggere agli occhi",
+          "paese": "marocchino"
+        },
+        {
+          "id": "ai-1183",
+          "categoria": "giocatore",
+          "eta": 20,
+          "carnagione": "olivastra chiara",
+          "capelli": "neri sfumati con ciuffo riccio",
+          "barba": "rasato",
+          "viso": "tondo",
+          "tratto": "orecchie un po' sporgenti",
+          "paese": "marocchino"
+        },
+        {
+          "id": "ai-1184",
+          "categoria": "giocatore",
+          "eta": 25,
+          "carnagione": "bruna",
+          "capelli": "neri corti ordinati",
+          "barba": "pizzetto",
+          "viso": "largo",
+          "tratto": "naso largo",
+          "paese": "marocchino"
+        }
+      ]
+    },
+    {
+      "numero": 10,
+      "prompt": "Crea un'unica immagine quadrata 1024×1024 divisa in una griglia 2×2 di quattro ritratti fotografici realistici, senza bordi né spazi tra i riquadri. Regole uguali per tutti e quattro i ritratti: persona adulta inventata, calciatore professionista, non somigliante a nessuna persona reale o famosa; inquadratura a mezzo busto, testa e spalle, viso centrato, sguardo in camera, espressione neutra o leggero sorriso; fondale bianco pieno e uniforme, nessuna ombra sullo sfondo; maglietta sportiva grigio chiaro identica per tutti, girocollo, senza loghi, numeri, scritte, stemmi o sponsor; luce morbida frontale da studio, stessa luce, stessa distanza e stessa altezza di camera nei quattro riquadri; stile fotografico naturale, pelle realistica, niente filtri, niente effetto illustrazione; nessun testo, cornice o filigrana. I quattro volti (alto sinistra, alto destra, basso sinistra, basso destra): 1. Uomo egiziano di 20 anni, carnagione bruna chiara, capelli neri ricci corti, rasato, viso ovale, occhi grandi scuri. 2. Uomo egiziano di 24 anni, carnagione bruna, capelli neri ricci folti medi, barba: barba corta, viso allungato, naso dritto importante. 3. Uomo egiziano di 28 anni, carnagione olivastra, capelli neri cortissimi, barba: barba di tre giorni, viso quadrato, mento pronunciato. 4. Uomo egiziano di 31 anni, carnagione bruna chiara, capelli neri corti pettinati indietro, barba: barba piena curata, viso tondo, guance piene. I quattro volti devono essere chiaramente diversi per tratti del viso, naso, occhi, sopracciglia e forma della testa.",
+      "volti": [
+        {
+          "id": "ai-1185",
+          "categoria": "giocatore",
+          "eta": 20,
+          "carnagione": "bruna chiara",
+          "capelli": "neri ricci corti",
+          "barba": "rasato",
+          "viso": "ovale",
+          "tratto": "occhi grandi scuri",
+          "paese": "egiziano"
+        },
+        {
+          "id": "ai-1186",
+          "categoria": "giocatore",
+          "eta": 24,
+          "carnagione": "bruna",
+          "capelli": "neri ricci folti medi",
+          "barba": "barba corta",
+          "viso": "allungato",
+          "tratto": "naso dritto importante",
+          "paese": "egiziano"
+        },
+        {
+          "id": "ai-1187",
+          "categoria": "giocatore",
+          "eta": 28,
+          "carnagione": "olivastra",
+          "capelli": "neri cortissimi",
+          "barba": "barba di tre giorni",
+          "viso": "quadrato",
+          "tratto": "mento pronunciato",
+          "paese": "egiziano"
+        },
+        {
+          "id": "ai-1188",
+          "categoria": "giocatore",
+          "eta": 31,
+          "carnagione": "bruna chiara",
+          "capelli": "neri corti pettinati indietro",
+          "barba": "barba piena curata",
+          "viso": "tondo",
+          "tratto": "guance piene",
+          "paese": "egiziano"
+        }
+      ]
+    },
+    {
+      "numero": 11,
+      "prompt": "Crea un'unica immagine quadrata 1024×1024 divisa in una griglia 2×2 di quattro ritratti fotografici realistici, senza bordi né spazi tra i riquadri. Regole uguali per tutti e quattro i ritratti: persona adulta inventata, calciatore professionista, non somigliante a nessuna persona reale o famosa; inquadratura a mezzo busto, testa e spalle, viso centrato, sguardo in camera, espressione neutra o leggero sorriso; fondale bianco pieno e uniforme, nessuna ombra sullo sfondo; maglietta sportiva grigio chiaro identica per tutti, girocollo, senza loghi, numeri, scritte, stemmi o sponsor; luce morbida frontale da studio, stessa luce, stessa distanza e stessa altezza di camera nei quattro riquadri; stile fotografico naturale, pelle realistica, niente filtri, niente effetto illustrazione; nessun testo, cornice o filigrana. I quattro volti (alto sinistra, alto destra, basso sinistra, basso destra): 1. Uomo egiziano nubiano di 22 anni, carnagione bruna scura, capelli neri ricci fitti corti, rasato, viso ovale, tratti nubiani, labbra piene. 2. Uomo egiziano di 26 anni, carnagione olivastra, capelli neri mossi corti, barba: baffi e barba corti, viso triangolare, sopracciglia unite quasi al centro. 3. Uomo egiziano di 29 anni, carnagione bruna, capelli neri sfumati alti, rasato, viso largo, naso largo e collo robusto. 4. Uomo egiziano di 33 anni, carnagione bruna chiara, capelli neri radi sulla fronte, corti, barba: barba corta, viso allungato, occhiaie leggere. I quattro volti devono essere chiaramente diversi per tratti del viso, naso, occhi, sopracciglia e forma della testa.",
+      "volti": [
+        {
+          "id": "ai-1189",
+          "categoria": "giocatore",
+          "eta": 22,
+          "carnagione": "bruna scura",
+          "capelli": "neri ricci fitti corti",
+          "barba": "rasato",
+          "viso": "ovale",
+          "tratto": "tratti nubiani, labbra piene",
+          "paese": "egiziano nubiano"
+        },
+        {
+          "id": "ai-1190",
+          "categoria": "giocatore",
+          "eta": 26,
+          "carnagione": "olivastra",
+          "capelli": "neri mossi corti",
+          "barba": "baffi e barba corti",
+          "viso": "triangolare",
+          "tratto": "sopracciglia unite quasi al centro",
+          "paese": "egiziano"
+        },
+        {
+          "id": "ai-1191",
+          "categoria": "giocatore",
+          "eta": 29,
+          "carnagione": "bruna",
+          "capelli": "neri sfumati alti",
+          "barba": "rasato",
+          "viso": "largo",
+          "tratto": "naso largo e collo robusto",
+          "paese": "egiziano"
+        },
+        {
+          "id": "ai-1192",
+          "categoria": "giocatore",
+          "eta": 33,
+          "carnagione": "bruna chiara",
+          "capelli": "neri radi sulla fronte, corti",
+          "barba": "barba corta",
+          "viso": "allungato",
+          "tratto": "occhiaie leggere",
+          "paese": "egiziano"
+        }
+      ]
+    },
+    {
+      "numero": 12,
+      "prompt": "Crea un'unica immagine quadrata 1024×1024 divisa in una griglia 2×2 di quattro ritratti fotografici realistici, senza bordi né spazi tra i riquadri. Regole uguali per tutti e quattro i ritratti: persona adulta inventata, calciatore professionista, non somigliante a nessuna persona reale o famosa; inquadratura a mezzo busto, testa e spalle, viso centrato, sguardo in camera, espressione neutra o leggero sorriso; fondale bianco pieno e uniforme, nessuna ombra sullo sfondo; maglietta sportiva grigio chiaro identica per tutti, girocollo, senza loghi, numeri, scritte, stemmi o sponsor; luce morbida frontale da studio, stessa luce, stessa distanza e stessa altezza di camera nei quattro riquadri; stile fotografico naturale, pelle realistica, niente filtri, niente effetto illustrazione; nessun testo, cornice o filigrana. I quattro volti (alto sinistra, alto destra, basso sinistra, basso destra): 1. Uomo egiziano di 19 anni, carnagione olivastra, capelli neri lisci corti con ciuffo, rasato, viso tondo, viso giovane. 2. Uomo egiziano di 25 anni, carnagione bruna, capelli neri rasati ai lati, barba: pizzetto leggero, viso quadrato, zigomi alti. 3. Uomo egiziano di 27 anni, carnagione olivastra chiara, capelli castano scuro ricci corti, barba: barba rada, viso ovale, occhi nocciola. 4. Uomo egiziano di 35 anni, carnagione bruna chiara, capelli neri rasati quasi a zero, barba: barba corta brizzolata, viso largo, rughe sulla fronte. I quattro volti devono essere chiaramente diversi per tratti del viso, naso, occhi, sopracciglia e forma della testa.",
+      "volti": [
+        {
+          "id": "ai-1193",
+          "categoria": "giocatore",
+          "eta": 19,
+          "carnagione": "olivastra",
+          "capelli": "neri lisci corti con ciuffo",
+          "barba": "rasato",
+          "viso": "tondo",
+          "tratto": "viso giovane",
+          "paese": "egiziano"
+        },
+        {
+          "id": "ai-1194",
+          "categoria": "giocatore",
+          "eta": 25,
+          "carnagione": "bruna",
+          "capelli": "neri rasati ai lati",
+          "barba": "pizzetto leggero",
+          "viso": "quadrato",
+          "tratto": "zigomi alti",
+          "paese": "egiziano"
+        },
+        {
+          "id": "ai-1195",
+          "categoria": "giocatore",
+          "eta": 27,
+          "carnagione": "olivastra chiara",
+          "capelli": "castano scuro ricci corti",
+          "barba": "barba rada",
+          "viso": "ovale",
+          "tratto": "occhi nocciola",
+          "paese": "egiziano"
+        },
+        {
+          "id": "ai-1196",
+          "categoria": "giocatore",
+          "eta": 35,
+          "carnagione": "bruna chiara",
+          "capelli": "neri rasati quasi a zero",
+          "barba": "barba corta brizzolata",
+          "viso": "largo",
+          "tratto": "rughe sulla fronte",
+          "paese": "egiziano"
+        }
+      ]
+    }
+  ]
+}

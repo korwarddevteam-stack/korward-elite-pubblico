@@ -58,3 +58,5 @@ Risposta esatta di Antonio: AUTORIZZO COMMIT
 ## 2027-01-01 18:38 +01:00 — LOTTO-ASIA
 Richiesta (scheda «Come creo i 48 volti nuovi per Giappone e Corea del Sud?»): 12 fogli 1024×1024 con gpt-image-1-mini medium, 48 volti inventati, circa 0,16 USD.
 Scelta di Antonio sulla scheda: «OpenAI dal tuo PC, circa 0,16 $». Vale per i 12 fogli, una volta sola: niente rigenerazioni oltre quella cifra.
+
+- 01/01/2027, lotti `lotto-asia` e `lotto-mondo` (96 volti, 24 fogli, gpt-image-1-mini medium). Antonio: «procedi con tutte le nazionalità "atipiche"» (18:17Z) e «fino a 2 euro puoi fare quello che vuoi» (18:18Z). Tetto: 2 euro in tutto, rifacimenti compresi.
