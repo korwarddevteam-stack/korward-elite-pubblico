@@ -22,13 +22,14 @@ async function prova(c, rosso) {
     await page.evaluate(g => window.__CPM_FORCE_SIT(g, true), +gi); await page.waitForFunction(() => window.__CPM_PHASE && window.__CPM_PHASE() === 'hl_choose', null, { timeout: 60000 }); await sleep(400);
     for (let k = 0; k < 8; k++) { try { await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now()) + 100 + k * 300)); break; } catch (e) {} }
     await page.clock.runFor(1000);
+    for (let k = 0; k < 40 && await page.evaluate(() => window.__CPM_PHASE()) !== 'hl_choose'; k++) { await page.clock.runFor(132); if (await page.evaluate(() => window.__CPM_PHASE()) === 'hl_choose') await page.clock.runFor(1000); }/* [giro 4074] sul banco carico l'introduzione era ancora in corso: la scelta veniva scartata e la scena restava «non giudicata» */
     const foto = () => page.evaluate(() => { const B = window.__CPM_BALL(), A = window.__CPM_AV1029().filter(q => q && q.proc && q.root);
       return { b: [B.x - 50, (B.y - 50) * 0.68], gk: (A.find(q => q.proc._isGk && q.root.position.x > 30) || {})._gName || '', n: window.__CPM_CONT121.length,
         corpi: A.map(q => [q.root.position.x, q.root.position.z, q.proc._mur1760 ? 1 : 0, q.proc._isGk ? 1 : 0, q.proc._squadra1861 || '']) }; });
     o.scelta = await foto();
     await page.evaluate(([k, a]) => { window.__CPM_FROZEN = false; window.__CPM_FORCE_OUTCOME = 'fail'; if (k) window.__CPM_FORCE_KIND = k; window.__CPM_RESOLVE(a); }, [kind, +az]);
     if (!kind) { await page.clock.runFor(300); o.d = await page.evaluate(() => (window.__CPM_D1861 || []).slice(-1)[0]); if (!o.d) throw new Error('decisione non vista'); }
-    else { o.v = []; for (let i = 0; i < 60 && (o.v.length < 26); i++) { await page.clock.runFor(100); const f = await foto(); if (f.n) o.v.push(f); } if (o.v.length < 26) throw new Error('contatto non visto'); o.g = await page.evaluate(() => (window.__CPM_G1861 || []).slice(-1)[0] || null); }
+    else { o.v = []; for (let i = 0; i < 130 && (o.v.length < 26); i++) { await page.clock.runFor(100); const f = await foto(); if (f.n) o.v.push(f); } if (o.v.length < 26) throw new Error('contatto non visto'); o.g = await page.evaluate(() => (window.__CPM_G1861 || []).slice(-1)[0] || null); }
   } catch (e) { o.err = String(e.message).slice(0, 140); }
   await b.close(); return o;
 }

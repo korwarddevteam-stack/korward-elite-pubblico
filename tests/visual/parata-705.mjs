@@ -36,7 +36,9 @@ for (const rosso of [false, true]) {
   const s0 = await campiona(); const t0 = await page.evaluate(() => performance.now());
   // 2 s di scena: il ciclo usa performance.now (dt tappato a 0,06): si campiona a passi e si somma la strada delle mani
   const strada = s0.map(() => 0); let prev = s0;
-  for (let k = 0; k < 8; k++) { await sleep(250); const s = await campiona(); s.forEach((o, i) => { for (const h of ['hand_l', 'hand_r']) if (o[h] && prev[i][h]) strada[i] += Math.hypot(o[h][0] - prev[i][h][0], o[h][1] - prev[i][h][1], o[h][2] - prev[i][h][2]); }); prev = s; }
+  /* [giro 4074] 2 s di SCENA contati come li conta il ciclo (ogni fotogramma vale al massimo 0,06 s): col tempo di parete, sul runner lento, se ne misuravano meno di due e le mani sembravano ferme */
+  await page.evaluate(() => { let u = performance.now(); window.__T705 = 0; const q = () => { const n = performance.now(); window.__T705 += Math.min(0.06, (n - u) / 1000); u = n; requestAnimationFrame(q); }; requestAnimationFrame(q); });
+  for (let k = 0; k < 120 && (k < 8 || await page.evaluate(() => window.__T705) < 2); k++) { await sleep(250); const s = await campiona(); s.forEach((o, i) => { for (const h of ['hand_l', 'hand_r']) if (o[h] && prev[i][h]) strada[i] += Math.hypot(o[h][0] - prev[i][h][0], o[h][1] - prev[i][h][1], o[h][2] - prev[i][h][2]); }); prev = s; }
   const r = await page.evaluate(() => {
     const P = window.__CPM_PARATA, T = THREE, e = P.eroe && P.eroe(); const v = new T.Vector3(), c = new T.Vector3();
     let piedi = null, mani = null, coppa = null;

@@ -24,6 +24,7 @@ async function scena(c, rosso) {
     await page.evaluate(([g, i]) => { if (i) window.__CPM_FORCE_INTRO = 1; window.__CPM_FORCE_SIT(g, true); }, [c.gi, !!c.intro]);
     if (c.intro) { await page.waitForFunction(() => /hl_(intro|move)/.test(window.__CPM_PHASE()), null, { timeout: 30000 }); await page.waitForFunction(() => window.__CPM_PHASE() === 'hl_choose', null, { timeout: 60000 }); await sleep(2500); } else await sleep(3500);
     for (let k = 0; k < 8; k++) { try { await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now()) + 100 + k * 300)); break; } catch (e) { if (k === 7) throw e; } }
+    for (let k = 0; k < 40 && await page.evaluate(() => window.__CPM_PHASE()) !== 'hl_choose'; k++) { await page.clock.runFor(132); if (await page.evaluate(() => window.__CPM_PHASE()) === 'hl_choose') await page.clock.runFor(1000); }/* [giro 4074] sul banco carico l'introduzione era ancora in corso: la scelta veniva scartata e la scena restava «non giudicata» */
     await page.evaluate(k => { window.__CPM_FROZEN = false; window.__CPM_GK229 = []; window.__CPM_REC229 = 1; if (k === 'goal') window.__CPM_FORCE_OUTCOME = 'success'; else { window.__CPM_FORCE_OUTCOME = 'fail'; window.__CPM_FORCE_KIND = k; } window.__CPM_RESOLVE(0); }, c.kind);
     const S = []; let dopo = 0;
     for (let n = 0; n < 6600 / (c.passo || 60) && dopo < 2160 / (c.passo || 60); n++) {

@@ -6,7 +6,7 @@ import { execFile } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-const film = (seme, flag) => new Promise(ok => { const out = fs.mkdtempSync(path.join(os.tmpdir(), 'g3599-')); execFile('node', ['film-1700.mjs'], { cwd: new URL('.', import.meta.url), env: { ...process.env, CPM_OUT: out, CPM_SEME: seme, CPM_HL: '7', CPM_RUOLO: 'Difensore', CPM_POLITICA: 'seeded', CPM_TOD: 'day', CPM_OGNI: '9999', CPM_MAXF: '1', CPM_ARRAY: '__CPM_W266L', CPM_FLAGS: '__CPM_NO_G2986=0,__CPM_CONTA2178=0,__CPM_W266' + flag }, timeout: 170000 }, () => {
+const film = (seme, flag) => new Promise(ok => { const out = fs.mkdtempSync(path.join(os.tmpdir(), 'g3599-')); execFile('node', ['film-1700.mjs'], { cwd: new URL('.', import.meta.url), env: { ...process.env, CPM_OUT: out, CPM_SEME: seme, CPM_HL: '7', CPM_RUOLO: 'Difensore', CPM_POLITICA: 'seeded', CPM_TOD: 'day', CPM_OGNI: '9999', CPM_MAXF: '1', CPM_ARRAY: '__CPM_W266L', CPM_FLAGS: '__CPM_NO_G2986=0,__CPM_CONTA2178=0,__CPM_W266' + flag }, timeout: 540000/* [giro 4074] su GitHub due partite intere non stanno in 170 s: il film veniva interrotto e non restava nessuna scena */ }, () => {
   let A = []; try { A = JSON.parse(fs.readFileSync(out + '/array.json')) || []; } catch (e) {} fs.rmSync(out, { recursive: true, force: true });
   ok(A.filter(a => a.dif && a.vic && a.dif.sw != null).map(a => ({ s: seme, min: a.cast && a.cast.min, chi: a.dif.nome, d: a.dif.d, vicino: a.vic.nome, dv: a.vic.d }))); }); });
 const braccio = async flag => { const R = []; for (const s of ['731', '736']) R.push(...await film(s, flag)); return R; };
