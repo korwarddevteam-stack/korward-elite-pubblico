@@ -4170,6 +4170,13 @@ const COREO244=[{id:"croce"},{id:"pali"},{id:"scacchi"},{id:"diagonali"},{id:"ra
 const _g2703=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2703);
 const COREO2703=[{id:"coppa"},{id:"cuore"},{id:"corona"},{id:"palazzi"},{id:"maglie"},{id:"anno"},{id:"svela",anim:1},{id:"sciarpata",anim:1}];
 if(_g2703())COREO244.push(...COREO2703);
+/* [giro 4125 · Antonio 01/01 «Crea anche altre nuove coreografie. Stupiscimi.» — rosso __CPM_NO_G4125] TRE COREOGRAFIE NUOVE, diverse da tutte le altre.
+   cartone = la curva diventa un cartone animato (il tiro, la rete che si gonfia, la sigla che esplode), cartoncini girati a fotogrammi.
+   stelle = di notte i telefoni accesi disegnano la sigla col cuore, poi l'onda di luce. Solo di notte.
+   dedica = la storia dell'eroe scritta a onda (traguardo di gol, ultima in casa, ritorno dopo l'infortunio): non si pesca mai a caso, la chiama la storia.
+   caro = sui telefoni lenti (qualita' ridotta) non si pescano: restano le coreografie di prima, nessun peso in piu'. */
+const _g4125=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G4125);
+if(_g4125())COREO244.push({id:"cartone",anim:1,caro:1},{id:"dedica",anim:1,storia:1});
 const ROSE2703={
   finale:   {figura:"coppa", ids:["coppa","svela","srotola","stemma","maglie","bandieroni","sciarpata"]},
   derby:    {figura:"corona",ids:["corona","palazzi","svela","srotola","scritta","sciarpata","gira","anno"]},
@@ -4178,11 +4185,19 @@ const ROSE2703={
   nazionale:{figura:"cuore", ids:["bandieroni","pali","sciarpata","cuore","svela","maglie","scorre"]},
   big:      {figura:"cuore", ids:["sigla","stemma","scritta","cuore","palazzi","maglie","anno","svela","sciarpata","gira","srotola","bandieroni"]},
   normale:  {figura:"cuore", ids:["pali","scacchi","diagonali","croce","sigla","sciarpata","raggi","scorre","anno"]}};
+if(_g4125()){for(const k of ["finale","derby","europea","big"])ROSE2703[k].ids.push("cartone");}/* «stelle» bocciata da Antonio 1/1 («non e' chiara»): codice fermo, fuori dal catalogo */
+/* [giro 4125] la storia dell'eroe che la curva racconta oggi: solo in casa, solo in carriera. {k:'gol',n} = ha appena passato un traguardo di 50 gol (nella gara prima) */
+function storia4125(p,context,casa){try{if(!_g4125()||!p||context!=="career"||casa===false)return null;
+  try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_STORIA4125)return window.__CPM_STORIA4125;}catch(_e){}
+  if(typeof addio2813==='function'&&addio2813(p,{context,casa:true}))return{k:"addio"};
+  if(typeof rientro2812==='function'&&rientro2812(p,{context,casa:true,neutro:false}))return{k:"rientro"};
+  const G=p.totalGoals|0,mh=Array.isArray(p.matchHistory)?p.matchHistory:[],ul=(mh[mh.length-1]||{}).goals|0;if(G>=50&&(G%50)<ul)return{k:"gol",n:Math.floor(G/50)*50};
+  return null;}catch(_e){return null;}}
 /* l'ultima giornata: gara di campionato e nessun'altra da giocare dopo questa settimana */
 function ultima2703(p,context){try{if(context!=="career"||!Array.isArray(p.calendar))return false;const w=p.week|0,L=p.calendar.filter(m=>m&&(!m.type||m.type==="league"));
   return L.length>5&&L.some(m=>(m.week|0)===w)&&!L.some(m=>(m.week|0)>w&&!m.played);}catch(_e){return false;}}
-function coreo244Scegli(chiave,chi,tipo){
-  const rosa=_g2703()&&tipo&&ROSE2703[tipo],ids=(rosa?rosa.ids:COREO244.map(c=>c.id)),h=(t)=>(Math.abs(hashStr(String(t)))>>>0);
+function coreo244Scegli(chiave,chi,tipo,opz){
+  const rosa=_g2703()&&tipo&&ROSE2703[tipo],o4=opz||{},ok4=x=>{const c=COREO244.find(q=>q.id===x);return !c||!(c.storia||(c.notte&&!o4.notte)||(c.caro&&o4.lieve));},ids=(rosa?rosa.ids:COREO244.map(c=>c.id)).filter(ok4),h=(t)=>(Math.abs(hashStr(String(t)))>>>0);
   try{if(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_FORZA244&&COREO244.some(c=>c.id===window.__CPM_FORZA244))return{id:window.__CPM_FORZA244,osp:window.__CPM_FORZA244==="croce"?"pali":"croce",mem:false,forzata:true};}catch(_e){}
   let M=null,mem=false;try{M=JSON.parse(localStorage.getItem("cpm-coreo244")||"null");mem=true;}catch(_e){M=null;}
   if(!M||typeof M!=="object"||Array.isArray(M))M={};
@@ -10201,6 +10216,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
       /* [giro 244 PO-509 — rosso __CPM_NO_G244] una coreografia del catalogo COREO244 al posto del disegno unico. TAGLIA: 3 = finali, derby e
          gare di livello massimo (tier 3) · 2 = coppe europee, Nazionale, tier 2 (la misura di ieri) · 1 = le altre gare di cartello. */
       const _no244=(typeof window!=='undefined'&&window.__CPM_NO_G244);
+      let _st4125=null;/* [giro 4125] i testi della dedica, scritti prima di chiamare _mk244 */
       const _mk244=(home,id,tg,c1,c2,sig,nome,anno03,figura)=>{_t45(home?"coreoCasa":"coreoOspiti",[sig,nome,anno03].join("|"));
         const TG=[[0.20,0.80,19],[0.14,0.86,25],[0.08,0.92,28]][id==='sciarpata'?2:tg-1],T0=TG[0],T1=TG[1],ZW=TG[2],fl=!home;
         const _tela=(W,H)=>{const cv=document.createElement('canvas');cv.width=W;cv.height=H;return cv;};
@@ -10255,13 +10271,49 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
         const _mesh=(g,tx)=>{const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({map:tx,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));
           m.visible=false;m.frustumCulled=false;m.renderOrder=6;m.userData.coreo206=home?'casa':'ospiti';m.userData.coreo244=id;_rootG.add(m);G.coreo.push(m);return m;};
         /* [giro 1732 PO-1959] i cartoncini sui posti veri: stesso disegno, stessa zona della curva (t e z di _sup), un quadrato per tifoso */
+        let _tessCella=null;/* [giro 4125] colonne, righe, fronte e fermi del foglio di fotogrammi */
         const _tess=(tx,modo)=>{if(!_g1732())return null;try{const F=(sr.current.crowdMats||{}).folla129,_k02=home?'curvaSud':'curvaNord',Q0=F&&F.posti&&F.posti[_k02],V0=Q0&&F.posti[_k02+'V'];let Q=Q0;if(!Q||!Q.length)return null;if(V0&&V0.length){Q=new Float32Array(Q0.length+V0.length);Q.set(Q0);Q.set(V0,Q0.length);}/* [giro 2402 PO-2629 — rosso __CPM_NO_G2402] un cartoncino su ogni posto della coreografia: coi soli posti occupati l'anello di sopra era bucato */
           const NS=160,sx=new Float32Array(NS+1),sy=new Float32Array(NS+1);for(let i=0;i<=NS;i++){sx[i]=_cxAt(i/NS,home);sy[i]=_cyAt(i/NS,home);}
           const memo=new Map(),tDi=(x,y)=>{const k=Math.round(x*10)+"|"+Math.round(y*10);let t=memo.get(k);if(t==null){let b=1e9;for(let i=0;i<=NS;i++){const d=(sx[i]-x)*(sx[i]-x)+(sy[i]-y)*(sy[i]-y);if(d<b){b=d;t=i/NS;}}memo.set(k,t);}return t;};
           /* il disegno si misura in ALTEZZA (quello che si vede dal campo), non lungo la pendenza; le scritte stanno tutte in un anello solo: la balconata le spezzerebbe */
-          const due=_cg185&&_cg185.tiers>1,A0=((modo==='netta'||modo==='svela')&&due)?0.03:T0,A1=((modo==='netta'||modo==='svela')&&due)?0.548:T1,yA=_cyAt(A0,home),yB=_cyAt(A1,home);
-          const m=tessere1732(Q,tx,modo,(x,y,z)=>{const t=tDi(x,y),v=(t<A0||t>A1)?-1:(y+0.4-yA)/(yB-yA+0.8),u=(z+ZW)/(2*ZW);return(v<0||v>1||u<0||u>1)?null:[fl?1-u:u,v];},[(home?1:-1)*largo2472()/(2*ZW)*(fl?-1:1),(largo2472()>0.7?1.15:0.92)/(yB-yA+0.8)]);
+          const due=_cg185&&_cg185.tiers>1,A0=((modo==='netta'||modo==='svela'||modo==='film')&&due)?0.03:T0,A1=((modo==='netta'||modo==='svela'||modo==='film')&&due)?0.548:T1,yA=_cyAt(A0,home),yB=_cyAt(A1,home);
+          const m=tessere1732(Q,tx,modo,(x,y,z)=>{const t=tDi(x,y),v=(t<A0||t>A1)?-1:(y+0.4-yA)/(yB-yA+0.8),u=(z+ZW)/(2*ZW);return(v<0||v>1||u<0||u>1)?null:[fl?1-u:u,v];},(modo==='film'&&_tessCella)?[_tessCella[0],(largo2472()>0.7?1.15:0.92)/(yB-yA+0.8)].concat(_tessCella.slice(2)):[(home?1:-1)*largo2472()/(2*ZW)*(fl?-1:1),(largo2472()>0.7?1.15:0.92)/(yB-yA+0.8)]);
           if(!m)return null;if(F.U&&F.U.uTe&&modo!=='sciarpe'){const a=m.instanceMatrix.array;let y0=1e9,y1=-1e9,zM=0,sx2=0;for(let i=0;i<m.count;i++){const y=a[i*16+13]-1.08;y0=Math.min(y0,y);y1=Math.max(y1,y);zM=Math.max(zM,Math.abs(a[i*16+14]));sx2+=a[i*16+12];}const e=F.U.uTe.value;if(sx2>0){e.x=y0-0.1;e.y=y1+0.1;}else{e.z=y0-0.1;e.w=y1+0.1;}F.U.uTs.value.z=Math.max(F.U.uTs.value.z,zM+0.1);(G.t2472=G.t2472||[]).push([F.U.uTs.value,sx2>0?'x':'y']);}/* [giro 2472] dove stanno i cartoncini: la folla la' dietro si abbassa */if(_CPM_TEST){const F0={},a=m.instanceMatrix.array;for(let i=0;i<m.count;i++){const k=Math.round(a[i*16+13]*5);(F0[k]=F0[k]||[]).push(a[i*16+14]);}let bk=0,nb=0;for(const k in F0){const z=F0[k].sort((p,q)=>p-q);for(let i=1;i<z.length;i++){const d=z[i]-z[i-1];if(d>2.2)nb++;bk=Math.max(bk,d);}}G.buco2402=[+bk.toFixed(2),nb,a.some(v=>v!==v)?1:0];}/* [giro 2402] testimone: il vuoto piu' largo in una fila, quanti vuoti oltre la scala, posizioni rotte */tx.needsUpdate=true;m.visible=false;m.renderOrder=5;m.userData.coreo206=home?'casa':'ospiti';m.userData.coreo244=id;_rootG.add(m);G.coreo.push(m);G.t1732=(G.t1732|0)+m.count;(G.lati1732=G.lati1732||{})[home?'x':'y']=1;return m;}catch(e){try{if(typeof window!=='undefined')window.__CPM_T1732ERR=String(e&&e.message||e);}catch(_e){}return null;}};
+        /* [giro 4125] IL CARTONE e LA DEDICA: fogli di fotogrammi girati dai cartoncini (modo 'film' di tessere1732) */
+        const _foglio4125=(NC,NR,disegna)=>{const cv=_tela(512*NC,256*NR),x=cv.getContext('2d');_soloCol=true;for(let k=0;k<NC*NR;k++){x.setTransform(2,0,0,2,512*(k%NC),256*Math.floor(k/NC));x.save();x.beginPath();x.rect(0,0,256,128);x.clip();disegna(x,k);x.restore();}_soloCol=false;x.setTransform(1,0,0,1,0,0);
+          const tx=new THREE.CanvasTexture(cv);if(THREE.sRGBEncoding!=null)tx.encoding=THREE.sRGBEncoding;tx.anisotropy=4;return tx;};
+        const vedi4125=casa=>{const p=new THREE.Vector3();let acc=0,ult=-1;return t=>{p.set(_cxAt(0.4,casa),_cyAt(0.4,casa),0);_rootG.localToWorld(p);p.project(camera);const dent=p.z<1&&Math.abs(p.x)<0.95&&Math.abs(p.y)<1;if(ult>=0&&dent)acc+=Math.min(0.1,Math.max(0,t-ult));ult=t;return acc;};};/* [giro 4125] il tempo scorre solo mentre la curva e' in quadro: il film non si consuma fuori campo */
+        const _film4125=(tx,NC,NR,SP,HO,dur,da)=>{const v=_tessCella;_tessCella=[(home?1:-1)*largo2472()/(2*ZW)*(fl?-1:1),0,NC,NR,SP,HO];let m=null;try{m=_tess(tx,'film');}finally{_tessCella=v;}if(!m)return false;const vis=vedi4125(home);G.an244.push((t)=>{tx.offset.x=Math.max(0,vis(t)-da)/dur;});return true;};/* parte quando la curva entra in quadro */
+        if(_g4125()&&id==="cartone")try{const bi=contrasto2947(c1,'#ffffff')>=1.6?'#ffffff':'#14161c',ne=bi==='#ffffff'?'#15171c':'#f4f4f4',lb=scritta2947(c1,c2);
+          const palla=(x,cx,cy,r,rot)=>{x.save();x.translate(cx,cy);x.scale(sx03,1);x.fillStyle=bi;x.beginPath();x.arc(0,0,r,0,6.2832);x.fill();x.fillStyle=ne;const pe=(a,d,q)=>{x.beginPath();for(let i=0;i<5;i++){const w=a+i*1.2566;x.lineTo(Math.cos(a)*d+Math.cos(w)*q,Math.sin(a)*d+Math.sin(w)*q);}x.closePath();x.fill();};pe(rot,0,r*0.36);for(let i=0;i<5;i++)pe(rot+i*1.2566+0.63,r*0.92,r*0.26);x.restore();};
+          const porta=(x,gon)=>{const L=170,R=250,T=20,B=121;x.fillStyle=bi;x.globalAlpha=0.6;for(let i=0;i<=7;i++){const yy=T+(B-T)*i/7,b=gon*Math.sin(Math.PI*i/7);x.fillRect(L+6,yy-1.2,R-L-6+b,2.4);}for(let i=0;i<=6;i++){const xx=L+6+(R-L-6)*i/6,b=gon*0.5;x.beginPath();x.moveTo(xx,T);x.quadraticCurveTo(xx+b,(T+B)/2,xx,B);x.lineTo(xx+2.4,B);x.quadraticCurveTo(xx+2.4+b,(T+B)/2,xx+2.4,T);x.fill();}
+            x.globalAlpha=1;x.fillRect(L-2,T-8,R-L+10,8);x.fillRect(L-2,T-8,9,B-T+8);};
+          const fondo=(x)=>{x.fillStyle=c1;x.fillRect(0,0,256,128);x.fillStyle=c2;x.fillRect(0,0,256,7);x.fillRect(0,121,256,7);};
+          const raggi=(x,cx,cy,n,ph,col)=>{x.fillStyle=col;for(let i=0;i<n;i++){const a=ph+i*6.2832/n;x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+Math.cos(a)*400,cy+Math.sin(a)*400);x.lineTo(cx+Math.cos(a+3.1416/n)*400,cy+Math.sin(a+3.1416/n)*400);x.closePath();x.fill();}};
+          const BP=[[34,90,0],[80,74,0.9],[124,60,1.8],[160,52,2.7],[222,62,3.6]];
+          const tx=_foglio4125(4,2,(x,k)=>{if(k<=4){fondo(x);porta(x,k===4?12:0);if(k>=1&&k<=3){x.fillStyle=bi;x.globalAlpha=0.75;const [px,py]=BP[k];for(let j=-1;j<=1;j++)x.fillRect(px-30*sx03-34-Math.abs(j)*8,py+j*11-2,30-Math.abs(j)*8,4);x.globalAlpha=1;}const b=BP[k];palla(x,b[0],b[1],k===4?18:22,b[2]);}
+            else if(k===5){fondo(x);x.strokeStyle=bi;for(const [r,w] of [[30,6],[52,4],[74,2.5]]){x.globalAlpha=0.9;x.lineWidth=w;x.beginPath();x.ellipse(214,70,r*sx03,r,0,0,6.2832);x.stroke();}x.globalAlpha=1;porta(x,18);palla(x,232,64,18,4.2);}
+            else{/* niente raggi: un sole a raggi alterni sembrerebbe una bandiera vera. Sigla dentro una cornice doppia, coi colori del club */x.fillStyle=c1;x.fillRect(0,0,256,128);x.fillStyle=c2;x.fillRect(0,0,256,12);x.fillRect(0,116,256,12);x.fillRect(0,0,12,128);x.fillRect(244,0,12,128);x.fillStyle=c1;x.fillRect(0,16,256,4);x.fillRect(0,108,256,4);
+              _txt(x,sig,128,66,196,k===6?70:88,scritta2947(c1,c2));if(k===7){x.fillStyle=c2;for(const q of [[24,22],[232,24],[30,104],[226,106],[70,14],[186,112]]){x.beginPath();for(let i=0;i<10;i++){const a=-1.5708+i*0.6283,r=i%2?4:10;x.lineTo(q[0]+Math.cos(a)*r*sx03,q[1]+Math.sin(a)*r);}x.closePath();x.fill();}}}});
+          if(_film4125(tx,4,2,0.55,5,0.42,0.6)){try{if(_CPM_TEST&&typeof window!=='undefined')(window.__CPM_G4125=window.__CPM_G4125||{}).cartone=1;}catch(_e){}return;}}catch(e){try{window.__CPM_T1732ERR='4125 '+String(e&&e.message||e);}catch(_e){}}
+        if(_g4125()&&id==="dedica")try{const S=_st4125||{n:100,l2:""},ca=scritta2947(c1,c2),cb=scritta2947(c2,c1);
+          const tx=_foglio4125(3,1,(x,k)=>{if(k===0){D.pali(x,0,c1,c2);return;}
+            if(k===1){x.fillStyle=c1;x.fillRect(0,0,256,128);x.fillStyle=c2;x.fillRect(0,0,256,10);x.fillRect(0,118,256,10);
+              if(S.n){_txt(x,String(S.n),128,68,140,104,ca);fig(x,"stemma",26,64,80,ca,c1);fig(x,"stemma",230,64,80,ca,c1);}else _txt(x,S.l1,128,66,240,70,ca);return;}
+            x.fillStyle=c2;x.fillRect(0,0,256,128);x.fillStyle=c1;x.fillRect(0,0,256,10);x.fillRect(0,118,256,10);const w=String(S.l2||"").split(/\s+/);
+            if(w.length>2&&String(S.l2).length>13){let best=1,bd=1e9;for(let i=1;i<w.length;i++){const d=Math.abs(w.slice(0,i).join(" ").length-w.slice(i).join(" ").length);if(d<bd){bd=d;best=i;}}_txt(x,w.slice(0,best).join(" "),128,42,196,50,cb);_txt(x,w.slice(best).join(" "),128,90,196,50,cb);}else _txt(x,S.l2,128,66,196,70,cb);/* margine di 30 per lato: la frase non tocca le estremita' della curva */});
+          if(_film4125(tx,3,1,1.1,5,1.2,0.2)){try{if(_CPM_TEST&&typeof window!=='undefined')(window.__CPM_G4125=window.__CPM_G4125||{}).dedica=[S.l1||String(S.n),S.l2];}catch(_e){}return;}}catch(e){try{window.__CPM_T1732ERR='4125 '+String(e&&e.message||e);}catch(_e){}}
+        if(_g4125()&&id==="stelle")try{const F=(sr.current.crowdMats||{}).folla129,Q=F&&F.posti&&F.posti[home?'curvaSud':'curvaNord'];if(!Q||!Q.length)throw new Error('posti');
+          const NS=160,sx=new Float32Array(NS+1),sy=new Float32Array(NS+1);for(let i=0;i<=NS;i++){sx[i]=_cxAt(i/NS,home);sy[i]=_cyAt(i/NS,home);}
+          const tDi=(X,Y)=>{let b=1e9,t=0;for(let i=0;i<=NS;i++){const d=(sx[i]-X)*(sx[i]-X)+(sy[i]-Y)*(sy[i]-Y);if(d<b){b=d;t=i/NS;}}return t;};
+          const A0=due03?0.03:T0,A1=due03?0.548:T1,yA=_cyAt(A0,home),yB=_cyAt(A1,home);
+          const cv=_tela(256,128),x=cv.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,256,128);_soloCol=true;_txt(x,sig,128,62,150,78,'#ffffff');_soloCol=false;fig(x,"cuore",28,64,60,'#ffffff','#000');fig(x,"cuore",228,64,60,'#ffffff','#000');
+          const im=x.getImageData(0,0,256,128).data,mk=(u,v)=>{const px=Math.min(255,Math.max(0,(u*256)|0)),py=Math.min(127,Math.max(0,((1-v)*128)|0));return im[(py*256+px)*4]>110;};
+          const o=stelle4125(Q,(X,Y,Z)=>{const t=tDi(X,Y),v=(t<A0||t>A1)?-1:(Y+0.4-yA)/(yB-yA+0.8),u=(Z+ZW)/(2*ZW);return(v<0||v>1||u<0||u>1)?null:[fl?1-u:u,v];},mk,c1);if(!o)throw new Error('pochi');
+          const m=o.m;_rootG.add(m);m.userData.coreo206=home?'casa':'ospiti';m.userData.coreo244=id;m.material.opacity=0;G.coreo.push(m);(G.lati1732=G.lati1732||{})[home?'x':'y']=1;/* bandiere e sciarpe giu': in alto ci sono i telefoni */
+          const vis=vedi4125(home);G.an244.push((t)=>{const v=vis(t);o.U.uA.value=Math.min(1,m.material.opacity/0.94)*Math.min(1,v/1.2);o.U.uT.value=v+2.2;try{o.U.uH.value=renderer.domElement.height;}catch(_e){}});
+          try{if(_CPM_TEST&&typeof window!=='undefined')(window.__CPM_G4125=window.__CPM_G4125||{}).stelle=[o.n,o.accese];}catch(_e){}return;}catch(e){try{window.__CPM_T1732ERR='4125 '+String(e&&e.message||e);}catch(_e){}}
+        if(id==="cartone"||id==="dedica"||id==="stelle")id=id==="dedica"?"scritta":id==="stelle"?"cuore":"raggi";/* rosso o guasto: le coreografie di prima */
         if(id==="svela"){/* [giro 2703] prima le strisce, poi i cartoncini si voltano dal centro e viene fuori il quadro */
           const cv=_tela(2048,256),x=cv.getContext('2d');x.scale(4,2);_soloCol=true;D.pali(x,0,c1,c2);(D[figura]||D.cuore)(x,256,c1,c2);_soloCol=false;x.setTransform(1,0,0,1,0,0);const tx=new THREE.CanvasTexture(cv);if(THREE.sRGBEncoding!=null)tx.encoding=THREE.sRGBEncoding;
           if(_tess(tx,'svela')){const vis=inCampo03(home);G.an244.push((t)=>{tx.offset.x=Math.min(0.9999,Math.max(0,(vis(t)-0.45)/1.5));});return;}id="cuore";}
@@ -10320,7 +10372,10 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
       if(_cfg.coreo>=2&&_tifoAway)_mkCoreo(false,_css(_tACol),_css(_ac2));
       try{if(_CPM_TEST&&typeof window!=='undefined')window.__CPM_COREO244={id:"oggi",anim:false,taglia:0,ospiti:null};}catch(_e){}
       }else if(_co252>=1&&(_tifoHome||(_co252>=2&&_tifoAway))){
-        const _oc03=(props.ultima2703&&(_k==='normale'||_k==='big'))?'ultima':_k,_fg03=(ROSE2703[_oc03]||{}).figura||'cuore',_an03=i=>(_k==='nazionale'||!i||(_g2945()&&/-nt$/.test(i)))?'':String(clubFoundedYear(i)||''),_sc=coreo244Scegli(String(props.partita244||("?|"+_adSeed44+"|"+_stadHId+"|"+_stadAId)),props.heroName,_oc03);
+        const _oc03=(props.ultima2703&&(_k==='normale'||_k==='big'))?'ultima':_k,_fg03=(ROSE2703[_oc03]||{}).figura||'cuore',_an03=i=>(_k==='nazionale'||!i||(_g2945()&&/-nt$/.test(i)))?'':String(clubFoundedYear(i)||''),_sc0=coreo244Scegli(String(props.partita244||("?|"+_adSeed44+"|"+_stadHId+"|"+_stadAId)),props.heroName,_oc03,{notte:tod==='night',lieve:typeof effetto1632==='function'&&!effetto1632('caro')});let _sc=_sc0;
+        try{const S=_g4125()&&props.storia4125,forz=_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_FORZA244,cg=String(props.heroName||"").trim().split(/\s+/).pop().toUpperCase(),nat=_stadHNat;
+          const testi=S=>S.k==="gol"?{n:S.n,l2:frase2945('solo',nat,cg)}:S.k==="addio"?{l1:frase2945('grazie',nat,cg),l2:frase2945('unoSolo',nat)}:{l1:frase2945('forza',nat,cg),l2:frase2945('uno',nat,cg)};
+          if(S&&_tifoHome&&(!forz||forz==='dedica')){_st4125=testi(S);_sc={..._sc0,id:"dedica"};}else if(forz==='dedica')_st4125=testi({k:"gol",n:100});}catch(_e){}
         const _tg=(_k==="normale")?1:(_k==="finale"||_k==="derby"||_ctier>=3)?3:((_k==="europea"||_k==="nazionale"||_ctier>=2)?2:1);
         const _corto=(n)=>{const t=String(n||"").replace(/^(FC|AC|AS|SC|CF|CD|US|SS|SV|RC)\s+/i,"").trim();return t.length<=13?t:(nomeCurva2946(n,13)||"");};
         if(_tifoHome)_mk244(true,_sc.id,_tg,_css(_tHCol),_css(_hc2),String(props.stadiumHomeAbbr||(homeClub&&homeClub.a)||"").slice(0,4),_corto(nomeTifo2945(_stadHN)),_an03(_stadHId),_fg03);
