@@ -17,7 +17,8 @@ Voce nuova: volti, carnagione e capelli dei giocatori secondo la nazione (Antoni
 - «rasati ai lati» nel catalogo faceva una testa rasata in 3D: per chi ha i capelli sopra si scrive «sfumati ai lati». «lunghi» fa il caschetto.
 - 1118 e 1142 erano tinti chiari con la radice nera: in 3D la chioma restava bucata, ora sono scuri anche nel ritratto.
 - volti-crea-3758 e' rosso (numeri sulle maglie, 0 su 0) ed e' rosso uguale senza i volti nuovi.
+- pelle-240 e' rosso solo sulla parata del pullman, con gli stessi visi e gli stessi numeri anche sulla base (mediana 7,3 contro 7,7, soglia 6).
 
 ## Manca
-La conferma di Antonio sulla tavola `giri/volti-nazione/tavola-96-volti.jpg`. Esce dopo la produzione.
+Antonio ha approvato i 96 volti il 1/1/2027 alle 20:25 («Sì, mettili tutti»). Esce dopo la produzione.
 Con il torneo sudamericano (ramo g7c5t8): dopo l'unione, in ALIAS_NAZ713 Ecuador, Perù e Bolivia puntano ad `andino`, Venezuela a `caraibico`; Paraguay resta sull'Argentina.
