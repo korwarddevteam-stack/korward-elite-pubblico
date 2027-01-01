@@ -40,3 +40,12 @@ Calendario e avversarie delle nazioni europee, Mondiale e qualificazioni al Mond
 - In inglese alcune battute del commento sul girone restano in italiano, come già per Europeo e Mondiale.
 - Nella carriera simulata dal banco una gara degli ottavi del Mondiale compare due volte nel registro: il banco ha premuto due volte prima dell'aggiornamento. Non verificato a mano.
 - **Difetto trovato, non di questo giro (voce nuova da numerare):** «La Telefonata del CT» («Non sei nella lista per il prossimo torneo») puo' uscire mentre la Home dice ancora «Segui le convocazioni», e anticipa l'esclusione che la lista deve svelare (regola di Antonio, giro 4026). Innesco in src/03, `cm_nazionale_escluso`: manca il controllo su `attesa4026(p)`. Non corretto qui.
+
+## Carriere già cominciate (1/1/2027, sera)
+
+Salvataggi creati con la versione di main (b6700f15) e ripresi con questa, portati oltre la fine della stagione o del torneo:
+- 10 salvataggi così come usciti da main (Brasile stagioni 5, 6, 7, 8; Argentina stagione 6; a metà campionato, a fine campionato, con la Coppa delle Nazioni appena aperta, a metà e già conclusa). Uno ripetuto con una sola presenza in Nazionale.
+- 4 ritoccati a mano: svincolato, Primavera, Mondiale aperto al girone, Mondiale aperto ai quarti.
+- Esito: nessun errore, classifica e calendario conservati, mai due tornei aperti insieme. Chi ha già aperto la Coppa delle Nazioni nella stagione 6 la finisce e non perde niente: la Coppa del Sudamerica arriva all'edizione dopo. Con meno di 3 presenze o da svincolato non si apre il torneo.
+- Piccolezza nota: quella Coppa delle Nazioni, cominciata contro europee, può avere una sudamericana in finale.
+- La Primavera si ferma alla settimana 39 in attesa del passaggio, uguale su main.
