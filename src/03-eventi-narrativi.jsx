@@ -320,15 +320,15 @@ const SPOGLIATOIO_MOMENTS=[
     {txt:'Resti anche tu. Mezzo giro extra.',ef:{form:7,fatigue:8},bond:5},
     {txt:'Sorridi e torni negli spogliatoi.',ef:{morale:3,fatigue:-4},bond:1},
   ]},
-  {id:"sm_bad_result",cond:p=>{const r=(p.matchHistory||[]).slice(-1)[0];return !!(r&&!r.won&&!r.drew);},/* [6.90.0 collaudo PO] SOLO dopo una vera sconfitta */txt:'Dopo la sconfitta, {nome} rompe il silenzio: «Non possiamo permetterci di perdere così ancora.»',alt:['{nome} chiude la porta dello spogliatoio: «L\'ultima non era sfortuna. Diciamocelo.»','Si parla ancora della sconfitta. {nome} guarda tutti, poi te: «Così non andiamo da nessuna parte.»','{nome} spegne la musica: «Chi ha voglia di ridere dopo l\'ultima partita, esca.» Poi ti chiede cosa ne pensi.','{nome} si siede accanto a te mentre ti cambi: «Abbiamo perso in troppi modi diversi. Qualcosa non va.»']/* [giro 2264] */,archetype:null,choices:[
+  {id:"sm_bad_result",cond:p=>{if(!_fresca3871(p))return false;const r=(p.matchHistory||[]).slice(-1)[0];return !!(r&&!r.won&&!r.drew);},/* [6.90.0 collaudo PO] SOLO dopo una vera sconfitta */txt:'Dopo la sconfitta, {nome} rompe il silenzio: «Non possiamo permetterci di perdere così ancora.»',alt:['{nome} chiude la porta dello spogliatoio: «L\'ultima non era sfortuna. Diciamocelo.»','Si parla ancora della sconfitta. {nome} guarda tutti, poi te: «Così non andiamo da nessuna parte.»','{nome} spegne la musica: «Chi ha voglia di ridere dopo l\'ultima partita, esca.» Poi ti chiede cosa ne pensi.','{nome} si siede accanto a te mentre ti cambi: «Abbiamo perso in troppi modi diversi. Qualcosa non va.»']/* [giro 2264] */,archetype:null,choices:[
     {txt:'«Hai ragione. Da lunedì si cambia.»',ef:{coachTrust:5,morale:4},bond:4},
     {txt:'«È colpa del sistema di gioco.»',ef:{coachTrust:-3,morale:-2},bond:-2},
   ]},
-  {id:"sm_celebration",cond:p=>{const r=(p.matchHistory||[]).slice(-1)[0];return !!(r&&(r.goals||0)>0);},/* [6.90.0] serve un TUO gol nell\'ultima gara */txt:'Dopo un gol importante, {nome} ti abbraccia forte: «Sei il più forte che abbia mai visto qui.»',alt:['{nome} ha appeso al tuo armadietto la foto del tuo ultimo gol: «Così te la ricordi quando piove.»','{nome} rifà il tuo ultimo gol con una bottiglietta, in mezzo allo spogliatoio. Ridono tutti: «Uguale, no?»','{nome} ti passa accanto e ti dà una pacca: «Quel pallone l\'ho visto entrare prima che calciassi.»','{nome} racconta il tuo ultimo gol a chi quel giorno guardava altrove: ogni volta il tiro parte da più lontano.']/* [giro 2264] */,archetype:null,choices:[
+  {id:"sm_celebration",cond:p=>{if(!_fresca3871(p))return false;const r=(p.matchHistory||[]).slice(-1)[0];return !!(r&&(r.goals||0)>0);},/* [6.90.0] serve un TUO gol nell\'ultima gara */txt:'Dopo un gol importante, {nome} ti abbraccia forte: «Sei il più forte che abbia mai visto qui.»',alt:['{nome} ha appeso al tuo armadietto la foto del tuo ultimo gol: «Così te la ricordi quando piove.»','{nome} rifà il tuo ultimo gol con una bottiglietta, in mezzo allo spogliatoio. Ridono tutti: «Uguale, no?»','{nome} ti passa accanto e ti dà una pacca: «Quel pallone l\'ho visto entrare prima che calciassi.»','{nome} racconta il tuo ultimo gol a chi quel giorno guardava altrove: ogni volta il tiro parte da più lontano.']/* [giro 2264] */,archetype:null,choices:[
     {txt:'«Facciamolo ancora insieme.»',ef:{morale:10,popularity:6},bond:8},
     {txt:'Sorridi senza dire nulla.',ef:{morale:5},bond:3},
   ]},
-  {id:"sm_crisis",cond:p=>{const r=(p.matchHistory||[]).slice(-1)[0];return !!(r&&!r.won&&!r.drew);},/* [6.90.0] mister furioso ⇒ si viene da una sconfitta */txt:'Il mister è furioso nello spogliatoio. {nome} ti sussurra: «Stai zitto. Non è il momento.»',alt:['Il mister ferma il video della sconfitta e chiede chi doveva coprire. {nome} ti tocca il braccio: «Lascialo finire.»','Il mister sbatte la lavagna sul tavolo. {nome}, senza girarsi, ti dice piano: «Adesso si ascolta.»']/* [giro 2264] */,archetype:"capitano",choices:[
+  {id:"sm_crisis",cond:p=>{if(!_fresca3871(p))return false;const r=(p.matchHistory||[]).slice(-1)[0];return !!(r&&!r.won&&!r.drew);},/* [6.90.0] mister furioso ⇒ si viene da una sconfitta */txt:'Il mister è furioso nello spogliatoio. {nome} ti sussurra: «Stai zitto. Non è il momento.»',alt:['Il mister ferma il video della sconfitta e chiede chi doveva coprire. {nome} ti tocca il braccio: «Lascialo finire.»','Il mister sbatte la lavagna sul tavolo. {nome}, senza girarsi, ti dice piano: «Adesso si ascolta.»']/* [giro 2264] */,archetype:"capitano",choices:[
     {txt:'Annuisci e ascolti.',ef:{coachTrust:6,morale:2},bond:5},
     {txt:'Prendi parola comunque.',ef:{coachTrust:-5,morale:5},bond:-3},
   ]},
@@ -715,12 +715,12 @@ const WEEKLY_IMPULSES=[
     {txt:"🏋️ Mi alleno da solo — non mi fermo mai",ef:{form:6,fatigue:8,coachTrust:3}},
     {txt:"🌴 Mi riposo davvero",ef:{fatigue:-18,morale:10}},
   ]},
-  {id:"wi_tensione_spo",cat:"tensione",cond:p=>{const l=(p.matchHistory||[]).slice(-1)[0];return !!l&&!l.won;},txt:"C'è tensione nello spogliatoio dopo una brutta settimana. Due compagni hanno litigato. Cosa fai?",choices:[
+  {id:"wi_tensione_spo",cat:"tensione",cond:p=>{if(!_fresca3871(p))return false;const l=(p.matchHistory||[]).slice(-1)[0];return !!l&&!l.won;},txt:"C'è tensione nello spogliatoio dopo una brutta settimana. Due compagni hanno litigato. Cosa fai?",choices:[
     {txt:"🤝 Medi tra i due",ef:{coachTrust:8,morale:5,popularity:5}},
     {txt:"😶 Non ti impicci",ef:{morale:-3}},
     {txt:"🗣️ Segnali la cosa al mister",ef:{coachTrust:6,morale:-4}},
   ]},
-  {id:"wi_fan_aggression",cat:"tensione",cond:p=>{const l=(p.matchHistory||[]).slice(-1)[0];return !!l&&(!l.won&&((l.rating||6.5)<6.4));},txt:"Un tifoso ti ferma per strada e ti insulta per la prestazione dell'ultimo match.",choices:[
+  {id:"wi_fan_aggression",cat:"tensione",cond:p=>{if(!_fresca3871(p))return false;const l=(p.matchHistory||[]).slice(-1)[0];return !!l&&(!l.won&&((l.rating||6.5)<6.4));},txt:"Un tifoso ti ferma per strada e ti insulta per la prestazione dell'ultimo match.",choices:[
     {txt:"😤 Rispondi a tono",ef:{morale:5,popularity:-8}},
     {txt:"🙏 «Scusi, farò meglio»",ef:{popularity:6,morale:-3}},
     {txt:"🚶 Vai avanti senza rispondere",ef:{morale:2}},
@@ -3208,6 +3208,27 @@ function torneo3818(p){try{if(typeof window!=="undefined"&&window.__CPM_NO_G3818
   const vinto=(p.trophies||[]).some(t=>t&&t.type==="int"&&(t.season||0)===P&&t.league===tipo);
   return{tipo,fase:ORD[fase],gol,partite:n,vinto};}catch(_e){return null;}}
 /* la riga dell'estate: chi ti ha salutato e chi ti aspetta */
+/* [giro 3871] IL PONTE: la stagione chiusa raccontata nel passo «La tua estate», al posto degli avvisi secchi del passaggio
+   (verdetti, obiettivi, record). Solo fatti scritti al passaggio (p.ponte3871), mai inventati; col rientro dal prestito i titoli
+   li racconta gia' estate3814 e il piazzamento non si ripete. Rosso __CPM_NO_G3871. */
+/* [giro 3871] «l'ultima gara» di un evento della settimana e' della stagione in corso: prima della prima partita dell'anno nuovo
+   il «gol importante», la «tensione dopo la sconfitta» o il «mister furioso» parlavano della gara di maggio. Rosso __CPM_NO_G3871. */
+function _fresca3871(p){return (p.matches||0)>0||(p.season||1)<2||(typeof window!=="undefined"&&!!window.__CPM_NO_G3871);}
+function ponte3871(p){try{if(typeof window!=="undefined"&&window.__CPM_NO_G3871)return null;const P=p&&p.ponte3871;if(!P||P.s!==(p.season||1)||P.sv)return null;
+  const o=[],lg=P.lg?" in "+P.lg:"";
+  if(!estate3814(p)){
+    if(P.pos===1)o.push("Campioni"+lg+(P.cup?", e anche la coppa nazionale":"")+": la festa è andata avanti fino all'ultimo coro.");
+    else if(P.su==="giu")o.push("La retrocessione brucia ancora. Si riparte"+(P.nl?" in "+P.nl:" da una categoria in meno")+", con la voglia di risalire subito.");
+    else if(P.su==="su")o.push("La promozione è ancora negli occhi: l'anno prossimo si gioca"+(P.nl?" in "+P.nl:" un gradino più su")+".");
+    else if(P.pos>0)o.push(P.pos+"° posto"+lg+(P.eu?", e l'Europa conquistata":"")+(P.cup?", con la coppa nazionale in bacheca":"")+".");
+  }
+  if(P.m>0)o.push(P.g+" gol e "+P.a+" assist in "+P.m+" partite"+(P.rg&&P.ra?": mai così tanti, né gli uni né gli altri.":P.rg?": mai segnato così tanto in una stagione.":P.ra?": mai così tanti assist in una stagione.":"."));
+  const ko=P.ko||[];
+  if(ko.length===0&&P.ok>0)o.push(P.ok>1?"Gli obiettivi del club, centrati tutti.":"L'obiettivo del club, centrato.");
+  else if(ko.length===1)o.push((P.ok>0?"Un solo obiettivo è sfuggito":"L'obiettivo è sfuggito")+": «"+ko[0]+"». Il club se lo ricorda.");
+  else if(ko.length>1)o.push(ko.length+" obiettivi del club sono rimasti a metà strada"+(P.ok>0?" ("+P.ok+(P.ok===1?" centrato)":" centrati)"):"")+": il club se lo ricorda.");
+  return o.length?o.join(" "):null;
+}catch(_e){return null;}}
 function estate3814(p){const R=rientro3814(p);if(!R)return null;return cap1426(artClub1426(R.da.n,""))+" ti ha salutato"+(R.tit.length?" dopo "+_elenco3814(R.tit):"")+". A luglio ti aspetta "+artClub1426(R.casa.n,"")+".";}
 function getPresidentOpeningQuote(player){
   const s=player.season||1;
