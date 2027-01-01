@@ -29543,7 +29543,7 @@ if(_g2703())COREO244.push(...COREO2703);
    dedica = la storia dell'eroe scritta a onda (traguardo di gol, ultima in casa, ritorno dopo l'infortunio): non si pesca mai a caso, la chiama la storia.
    caro = sui telefoni lenti (qualita' ridotta) non si pescano: restano le coreografie di prima, nessun peso in piu'. */
 const _g4125=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G4125);
-if(_g4125())COREO244.push({id:"cartone",anim:1,caro:1},{id:"stelle",anim:1,caro:1,notte:1},{id:"dedica",anim:1,storia:1});
+if(_g4125())COREO244.push({id:"cartone",anim:1,caro:1},{id:"dedica",anim:1,storia:1});
 const ROSE2703={
   finale:   {figura:"coppa", ids:["coppa","svela","srotola","stemma","maglie","bandieroni","sciarpata"]},
   derby:    {figura:"corona",ids:["corona","palazzi","svela","srotola","scritta","sciarpata","gira","anno"]},
@@ -29552,7 +29552,7 @@ const ROSE2703={
   nazionale:{figura:"cuore", ids:["bandieroni","pali","sciarpata","cuore","svela","maglie","scorre"]},
   big:      {figura:"cuore", ids:["sigla","stemma","scritta","cuore","palazzi","maglie","anno","svela","sciarpata","gira","srotola","bandieroni"]},
   normale:  {figura:"cuore", ids:["pali","scacchi","diagonali","croce","sigla","sciarpata","raggi","scorre","anno"]}};
-if(_g4125()){for(const k of ["finale","derby","europea","big"])ROSE2703[k].ids.push("cartone");for(const k of ["normale","big","derby","ultima","nazionale"])ROSE2703[k].ids.push("stelle");}
+if(_g4125()){for(const k of ["finale","derby","europea","big"])ROSE2703[k].ids.push("cartone");}/* «stelle» bocciata da Antonio 1/1 («non e' chiara»): codice fermo, fuori dal catalogo */
 /* [giro 4125] la storia dell'eroe che la curva racconta oggi: solo in casa, solo in carriera. {k:'gol',n} = ha appena passato un traguardo di 50 gol (nella gara prima) */
 function storia4125(p,context,casa){try{if(!_g4125()||!p||context!=="career"||casa===false)return null;
   try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_STORIA4125)return window.__CPM_STORIA4125;}catch(_e){}
@@ -35648,7 +35648,7 @@ const mat3 GIRO1743=mat3(0.825336,-0.245585,0.508436, 0.0,0.900447,0.434966, -0.
             if(k===1){x.fillStyle=c1;x.fillRect(0,0,256,128);x.fillStyle=c2;x.fillRect(0,0,256,10);x.fillRect(0,118,256,10);
               if(S.n){_txt(x,String(S.n),128,68,140,104,ca);fig(x,"stemma",26,64,80,ca,c1);fig(x,"stemma",230,64,80,ca,c1);}else _txt(x,S.l1,128,66,240,70,ca);return;}
             x.fillStyle=c2;x.fillRect(0,0,256,128);x.fillStyle=c1;x.fillRect(0,0,256,10);x.fillRect(0,118,256,10);const w=String(S.l2||"").split(/\s+/);
-            if(w.length>2&&String(S.l2).length>13){let best=1,bd=1e9;for(let i=1;i<w.length;i++){const d=Math.abs(w.slice(0,i).join(" ").length-w.slice(i).join(" ").length);if(d<bd){bd=d;best=i;}}_txt(x,w.slice(0,best).join(" "),128,42,236,50,cb);_txt(x,w.slice(best).join(" "),128,90,236,50,cb);}else _txt(x,S.l2,128,66,240,70,cb);});
+            if(w.length>2&&String(S.l2).length>13){let best=1,bd=1e9;for(let i=1;i<w.length;i++){const d=Math.abs(w.slice(0,i).join(" ").length-w.slice(i).join(" ").length);if(d<bd){bd=d;best=i;}}_txt(x,w.slice(0,best).join(" "),128,42,196,50,cb);_txt(x,w.slice(best).join(" "),128,90,196,50,cb);}else _txt(x,S.l2,128,66,196,70,cb);/* margine di 30 per lato: la frase non tocca le estremita' della curva */});
           if(_film4125(tx,3,1,1.1,5,1.2,0.2)){try{if(_CPM_TEST&&typeof window!=='undefined')(window.__CPM_G4125=window.__CPM_G4125||{}).dedica=[S.l1||String(S.n),S.l2];}catch(_e){}return;}}catch(e){try{window.__CPM_T1732ERR='4125 '+String(e&&e.message||e);}catch(_e){}}
         if(_g4125()&&id==="stelle")try{const F=(sr.current.crowdMats||{}).folla129,Q=F&&F.posti&&F.posti[home?'curvaSud':'curvaNord'];if(!Q||!Q.length)throw new Error('posti');
           const NS=160,sx=new Float32Array(NS+1),sy=new Float32Array(NS+1);for(let i=0;i<=NS;i++){sx[i]=_cxAt(i/NS,home);sy[i]=_cyAt(i/NS,home);}

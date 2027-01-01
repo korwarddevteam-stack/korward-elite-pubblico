@@ -4,7 +4,7 @@ Richiesta di Antonio 1/1/2027 00:52 UTC: «Crea anche altre nuove coreografie. S
 
 ## Cosa c'e'
 - **cartone**: i cartoncini della curva fanno un film di 8 fotogrammi (tiro, rete, gol, sigla). Occasioni: finale, derby, europea, big. Mai sui telefoni lenti.
-- **stelle**: luci dei telefoni sui posti veri della curva che disegnano la sigla, solo di notte. Mai sui telefoni lenti.
+- **stelle**: BOCCIATA da Antonio 1/1 11:05 («non è chiara la coreografia»): fuori dal catalogo, codice fermo.
 - **dedica**: solo per una storia (`storia4125`: 50/100... gol appena raggiunti, addio, ritorno), in casa e in carriera; frase nella lingua del club (`frase2945`).
 - Il film scorre solo mentre la curva e' in quadro (`vedi4125`): nell'ingresso la curva si vede ~5 s e a tratti.
 
@@ -17,4 +17,4 @@ src/11 (`tessere1732` modo `film`, `stelle4125`), src/12 (catalogo, `storia4125`
 - Video per Antonio: project-files giri/4070-coreografie/*.mp4 (sonda `film-coreo-4125.mjs`).
 
 ## Aperto
-- Entrano solo le coreografie a cui Antonio dice si'. Stelle la piu' debole (lettere poco leggibili da lontano).
+- Approvate da Antonio 1/1 11:05: cartone e dedica. Frase della dedica stretta (196 su 256) per non finire tagliata sulla curva.

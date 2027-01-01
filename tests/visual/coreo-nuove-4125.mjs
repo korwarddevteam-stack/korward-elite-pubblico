@@ -32,9 +32,9 @@ async function giro(coreo, logica) {
       return { s: K[K.length - 1].s, id: m.userData.coreo244, vis: m.visible, op: m.material.opacity, off: m.material.map ? m.material.map.offset.x : null, uA: m.material.uniforms && m.material.uniforms.uA ? m.material.uniforms.uA.value : null }; }).catch(() => null); if (r) V.push(r); await sleep(150); }
   const X = await p.evaluate(() => [window.__CPM_G4125 || null, window.__CPM_ING206ERR || null, window.__CPM_T1732ERR || null, window.__CPM_COREO244 || null]).catch(() => []); await ctx.close();
   return { V, err: err.concat([X[1], X[2]].filter(Boolean)), L, g: X[0], c: X[3] }; }
-for (const coreo of ['cartone', 'stelle', 'dedica']) { const r = await giro(coreo, coreo === 'cartone'); if (r.err.length) guai.push(`${coreo}: ${r.err.slice(0, 2).join(' · ')}`);
+for (const coreo of ['cartone', 'dedica']) { const r = await giro(coreo, coreo === 'cartone'); if (r.err.length) guai.push(`${coreo}: ${r.err.slice(0, 2).join(' · ')}`);
   if (r.L) { const R = r.L.R; console.log('giorno', R.giorno.join(' ')); console.log('notte', R.notte.join(' ')); console.log('lieve', R.lieve.join(' ')); console.log('storia', JSON.stringify(r.L.s));
-    if (R.giorno.includes('stelle')) guai.push('stelle di giorno'); if (!R.notte.includes('stelle')) guai.push('stelle mai di notte'); if (!R.notte.includes('cartone') && !R.giorno.includes('cartone')) guai.push('cartone mai scelto');
+    if ([...R.giorno, ...R.notte, ...R.lieve].includes('stelle')) guai.push('stelle pescata (bocciata da Antonio)'); if (!R.notte.includes('cartone') && !R.giorno.includes('cartone')) guai.push('cartone mai scelto');
     if (R.lieve.some(x => x === 'cartone' || x === 'stelle')) guai.push('coreografie care sui telefoni lenti'); if ([...R.giorno, ...R.notte, ...R.lieve].includes('dedica')) guai.push('dedica pescata a caso');
     if (JSON.stringify(r.L.s) !== '[{"k":"gol","n":100},null,null,null]') guai.push(`storia sbagliata ${JSON.stringify(r.L.s)}`); }
   const U = r.V.filter(x => x.vis && x.op > 0.9); console.log(coreo, 'campioni', r.V.length, 'accesa', U.length, JSON.stringify(r.g));
