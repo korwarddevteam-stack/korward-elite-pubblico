@@ -2730,6 +2730,7 @@ function nomiPartita2356(player,opp,isHome){try{if(!player||!opp||typeof generat
 const _g3896=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3896);
 function Tic3896({reg,f}){const [n,setN]=useState(0);useEffect(()=>{const g=()=>setN(k=>k+1);reg.current=g;return()=>{if(reg.current===g)reg.current=null;};},[reg]);
   try{const W=window.__CPM_W3896||(window.__CPM_W3896={tic:0,partita:0,saltati:0});W.tic++;}catch(_e){}return f(n);}
+let _ULT4063=null;/* [giro 4063] l'ultima esultanza-spettacolo vista: mai la stessa due volte di fila, nemmeno da una partita all'altra */
 function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN=0,onMatchEnd,isMatchHome=true,benchStart,benchReason="",entryMinute=60,titleStakes=null,mdEuroPhase=null,onQuit=null,onSimulateNat=null,resumeState=null,soloHL=false,onSimula209=null,prePartita246=false,modo903=null,onModo903=null,onTip929=null,onFine3506=null,torneo3770=null}){/* [giro 903 · PO-454] modo903: il modo ricordato («intera»/«salta»/«solo»), scelto col tasto unico della finestra della settimana: la pre-partita si salta e si applica quel modo · onModo903(m): la pre-partita dice alla carriera quale modo hai scelto *//* [giro 929 PO-714] onTip929(k): segna nel salvataggio un suggerimento del primo giorno gia' visto (solo carriera) *//* [giro 246 PO-508] prePartita246: il provino vero (src/17) passa dalla schermata pre-partita *//* [giro 209 PO-470] onSimula209: «Simula» dall'avviso «3D non caricabile» (CareerApp: stesso percorso del tasto Simula) *//* [giro 166 PO-364 C] soloHL: partita a SOLI HIGHLIGHT, scelta nel prompt per le gare senza posta *//* [7.150.0] resumeState: ripresa DENTRO la partita dopo background (clock/punteggio salvati → rientra in fase playing) *//* [7.14.0] onSimulateNat: Simula dal pre-partita per le gare di Nazionale (entrate dal CTA, senza altra uscita) *//* [6.77.0] onQuit: uscita pulita dal matchday (pre-partita, nessuno stato toccato) *//* [6.74.0 QA-28] mdEuroPhase: fase KO della voce calendario → il banner rigori usa lo STESSO seed della risoluzione */
   const _simConf15=useConfermaSimula();/* [conferma Simula · Antonio 31/12] anche il Simula dell'avviso «la partita in 3D non si carica» chiede conferma */
   const _rsCk138=resumeState?clamp(resumeState.clock|0,1,88):0;/* [7.150.0] minuto di ripresa dopo background (0 = partita normale) */
@@ -4034,7 +4035,8 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
       /* SPAZIO REALE: quanto campo c'e' davvero prima della linea di fondo e della bandierina. Serve a
          non scegliere una corsa che finirebbe dentro un palo o fuori dal campo (direttiva §11). */
       const _space={toCrowd:Math.max(0,92-_hx),toCorner:Math.max(0,92-_hx),toMates:(_dMate<1e9?_dMate:99),matesNear:_near};
-      const _pick=pickCelebration(_ctx,{clips:{lift:true},space:_space,recent:celebRecentRef.current,seed:((typeof window!=="undefined"&&window.__CPM_NO_G2374)?(_min*31+(_sc.home||0)*7+Math.round(_hy)):_seme2374(_min,_sc,_hx,_hy,_oo))});
+      let _pick=pickCelebration(_ctx,{clips:{lift:true},space:_space,recent:celebRecentRef.current,seed:((typeof window!=="undefined"&&window.__CPM_NO_G2374)?(_min*31+(_sc.home||0)*7+Math.round(_hy)):_seme2374(_min,_sc,_hx,_hy,_oo))});
+      if(!_CPM_TEST||(typeof window!=="undefined"&&window.__CPM_ESU4063)){const _r63=esultanzaRara4063(_ctx,{seed:_seme2374(_min,_sc,_hx,_hy,_oo),ultima:_ULT4063});if(_r63)_pick=_r63;}if(_pick.raro)_ULT4063=_pick.id;/* [giro 4063 PO-4290] ogni tanto, l'esultanza-spettacolo (sul banco solo a richiesta) */
       const _rec=celebRecentRef.current;_rec.push(_pick.id);if(_rec.length>3)_rec.shift();
       /* DURATA: scala con l'intensita' ma resta un'esultanza, non una cinematica. §12: «NON creare una
          cinematica di 10-15 secondi per ogni gol». 2,2s normale → 4,2s sul gol che decide la partita. */
@@ -4044,15 +4046,15 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
          Rosso __CPM_NO_G637: durate e piano di prima. */
       const _no637=(typeof window!=="undefined"&&window.__CPM_NO_G637);
       const _hh=Math.max(0,Math.min(3,_ctx.heat));
-      const _dur=(_no637?[2.2,2.8,3.5,4.2]:[2.2,2.8,5.0,7.0])[_hh];
-      const _coro637=!_no637&&_hh>=2;
+      const _dur=_pick.dur||(_no637?[2.2,2.8,3.5,4.2]:[2.2,2.8,5.0,7.0])[_hh];
+      const _coro637=!_no637&&_hh>=2&&!_pick.show;
       /* [giro 2373 · PO-2600, scelta di Antonio 25/12 08:51 «Sì, 1-3 compagni» (supera il giro 637: coro solo dall'intensita' 2)] nei gol
          normali 1-3 compagni vicini raggiungono l'eroe, con la durata di oggi: 3 se il gol porta avanti o pareggia, 2 negli altri, 1 sulla goleada
          (3 o piu' gol di scarto). Autorete e coro grande esclusi. Rosso __CPM_NO_G2373. */
       const _sc1=(_oo.by==="own")?0:((_sc.home||0)+1-(_sc.away||0));
-      const _n2373=(_coro637||_oo.by==="own"||(typeof window!=="undefined"&&window.__CPM_NO_G2373))?0:(_sc1>=3?1:((_hh>=1||_sc1===0||_sc1===1)?3:2));
+      const _n2373=(_coro637||_pick.show||_oo.by==="own"||(typeof window!=="undefined"&&window.__CPM_NO_G2373))?0:(_sc1>=3?1:((_hh>=1||_sc1===0||_sc1===1)?3:2));
       const _gst637=_pick.gesto||((_coro637&&_pick.run>0&&_pick.toward!=="mates"&&!_pick.slide)?["petto577","pugni577","orecchie577"][Math.abs(_min*7+(_sc.home||0)*3)%3]:null);/* la corsa finisce col gesto */
-      setCelebPlan({id:_pick.id,clip:_pick.clip||null,gesto:_gst637||null,coro:_coro637?1:0,/* [giro 577] la clip fatta da noi, se la voce ne ha una · [giro 637] anche in fondo alla corsa, e l'esultanza corale */run:_pick.run||0,toward:_pick.toward||null,jump:_pick.jump||0,slide:_pick.slide||0,quiet:_pick.quiet||0,
+      setCelebPlan({id:_pick.id,clip:_pick.clip||null,gesto:_gst637||null,coro:_coro637?1:0,/* [giro 577] la clip fatta da noi, se la voce ne ha una · [giro 637] anche in fondo alla corsa, e l'esultanza corale */run:_pick.run||0,toward:_pick.toward||null,jump:_pick.jump||0,slide:_pick.slide||0,quiet:_pick.quiet||0,show:_pick.show||null,
         dur:_dur,heat:_ctx.heat,n2373:_n2373,tier:_ctx.tier,by:_ctx.by,key:_oo.key||Date.now(),sk824:(_oo.sk!=null?_oo.sk:null),/* [giro 824] scena del gol */
         /* §9: l'esultanza NON parte mentre l'eroe sta ancora calciando — si lascia finire il
            follow-through del tiro prima di muovere qualsiasi cosa. */

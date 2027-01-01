@@ -20,7 +20,7 @@ const OUT = path.resolve(process.argv[2] || path.join(QUI, 'out', 'provini-577')
 const SRC = fs.readFileSync(path.join(REPO, 'src/12-three-match-view.jsx'), 'utf8');
 const i0 = SRC.indexOf('const CHIAVI570='), i1 = SRC.indexOf('/* STERZATA570-FINE */'), j0 = SRC.indexOf('/* ESULTANZE577-INIZIO */'), j1 = SRC.indexOf('/* ESULTANZE577-FINE */');
 if (i0 < 0 || i1 < 0 || j0 < 0 || j1 < 0) { console.log('marcatori STERZATA570/ESULTANZE577 assenti in src/12'); process.exit(2); }
-const FN = SRC.slice(i0, i1) + '\n' + SRC.slice(j0, j1) + '\nwindow._esulta577=_esulta577;window.CHIAVI577=CHIAVI577;window.EROE577=EROE577;window.COMPAGNI577=COMPAGNI577;';
+const FN = "\nfunction _sterzata570(base,root,lato,nome,K){return _sterzata570v(base,root,lato,nome,K);}\n" + SRC.slice(i0, i1) + '\n' + SRC.slice(j0, j1) + '\nwindow._esulta577=_esulta577;window.CHIAVI577=CHIAVI577;window.EROE577=EROE577;window.COMPAGNI577=COMPAGNI577;';
 const CORPO = path.join(REPO, 'assets/cgtrader-review-lod1-kit-adapter.glb'), MIXAMO = path.join(REPO, 'assets/cgtrader-clip-mixamo.glb'), PO = path.join(REPO, 'assets/cgtrader-clip-po.glb'), PO2 = path.join(REPO, 'assets/cgtrader-clip-po2.glb');
 export async function provini(out = OUT, foto = true) {
   fs.mkdirSync(out, { recursive: true });

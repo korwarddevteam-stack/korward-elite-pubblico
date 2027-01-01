@@ -171,6 +171,7 @@ const CREDITI254=[
     {n:"DiceBear «Micah» (Avatar Illustration System)",aut:"Micah Lanier",lic:"CC BY 4.0 (attribuzione obbligatoria)"}]:[
     {n:"DiceBear «Avataaars»",d:"Stile dell'avatar dell'eroe. Fonte: avataaars.com",aut:"Pablo Stanley",lic:"Free for personal and commercial use"},
     {n:"DiceBear «Micah» (Avatar Illustration System)",d:"Stile degli avatar di staff e personaggi. Fonte: figma.com/community/file/829741575478342595",aut:"Micah Lanier",lic:"CC BY 4.0 — creativecommons.org/licenses/by/4.0"}]),
+    {n:"Movimenti registrati delle esultanze",d:"CMU Graphics Lab Motion Capture Database. Fonte: mocap.cs.cmu.edu",aut:"Carnegie Mellon University",lic:"Uso libero, anche in prodotti commerciali"},/* [giro 4066] */
     {n:"Icone dell'app e grafiche dello store",aut:"Realizzate per Korward Elite"}]},
   {sez:"Caratteri",voci:[
     {n:"Great Vibes",aut:"Robert Leuschke («The Great Vibes Pro Project Authors»)",lic:"SIL Open Font License 1.1"},
