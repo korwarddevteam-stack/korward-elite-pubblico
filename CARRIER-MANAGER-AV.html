@@ -57840,13 +57840,10 @@ class MatchErrorBoundary extends React.Component{
   componentDidCatch(err,info){this.setState({err,info});logErr168("partita",err,info&&info.componentStack);}/* [PO-168] anche nel registro */
   render(){
     if(this.state.err){
-      const msg=this.state.err?.message||String(this.state.err);
-      const stack=(this.state.info?.componentStack||"").slice(0,600);
-      return<div style={{padding:20,background:"#1e0a0a",color:"#fca5a5",fontFamily:"monospace",fontSize:FS.small,borderRadius:RAD.md,margin:12,border:"1px solid #dc2626"}}>
-        <div style={{fontWeight:900,fontSize:FS.bodyLg,marginBottom:8}}>💥 ERRORE LiveMatch</div>
-        <div style={{background:"#0f0707",padding:10,borderRadius:RAD.sm,marginBottom:8,wordBreak:"break-all",color:"#f87171"}}>{msg}</div>
-        {stack&&<div style={{background:"#0f0707",padding:10,borderRadius:RAD.sm,fontSize:FS.caption,color:"#9ca3af",whiteSpace:"pre-wrap"}}>{stack}</div>}
-        <button onClick={()=>this.setState({err:null,info:null})} style={{marginTop:9,padding:"6px 16px",background:"#dc2626",color:"#fff",border:"none",borderRadius:RAD.sm,cursor:"pointer",fontWeight:700}}>↩ Riprova</button>
+      return<div data-cpm="errore-partita-4138" style={{padding:20,background:TINTE.sup,color:TINTE.testo,fontFamily:"'Barlow','Segoe UI',sans-serif",fontSize:FS.body,borderRadius:RAD.md,margin:12,border:"1px solid "+TINTE.bordo,textAlign:"center"}}>
+        <div style={{fontWeight:900,fontSize:FS.title,marginBottom:8,fontFamily:"'Barlow Condensed','Barlow',sans-serif",textTransform:"uppercase",letterSpacing:1}}>La partita si è fermata</div>
+        <div style={{color:TINTE.sec,lineHeight:1.5,marginBottom:8}}>La tua carriera è al sicuro. Riprova: se si ferma ancora, il dettaglio è nel registro errori (Opzioni, Segnala un problema).</div>
+        <button onClick={()=>this.setState({err:null,info:null})} style={{marginTop:9,padding:"11px 22px",background:TINTE.testo,color:TINTE.bg,border:"none",borderRadius:RAD.sm,cursor:"pointer",fontWeight:800,fontSize:FS.body,fontFamily:"inherit"}}>Riprova</button>
       </div>;
     }
     return this.props.children;
@@ -109566,7 +109563,6 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
   const[,setRiv471]=useState(0);useEffect(()=>{const f=()=>setRiv471(x=>x+1);try{window.addEventListener("cpm-strumenti471",f);}catch(_e){}return()=>{try{window.removeEventListener("cpm-strumenti471",f);}catch(_e){}};},[]);/* [giro 471] sblocco/blocco degli strumenti dal gesto in Opzioni: ridisegna la card 🐞 */
   useEffect(()=>{document.body.style.background=TH.bg;},[]);/* [PO-302 tappa 4] un tema solo (src/01): niente piu' Object.assign del tema a ogni render */
   const[notif,setNotif]=useState(null);
-  const[weekEvent,setWeekEvent]=useState(null);
   const[transferOffer,setTransferOffer]=useState(null);
   const _off635Ref=useRef(null);_off635Ref.current=transferOffer;/* [giro 635] la sonda legge l'offerta del render corrente, non quella dell'ultimo effetto */
   const[bent383,setBent383]=useState(null);/* [giro 1138 · PO-383] «Bentornato» dopo >=2 giorni */
@@ -118907,8 +118903,6 @@ const getThisWeekMatchday=()=>{
       )}
       {_g55c.nodo}{_casa3772.nodo}{_simConf.nodo}{/* [giro 2655] */}
       {simula929&&_sett2655.current!==player.season+"|"+player.week&&guardia929Ref.current&&<Suggerimento929 k="veloce" onChiudi={()=>{setSimula929(false);setPlayer(p=>({...p,suggerimenti929:{...(p.suggerimenti929||{}),veloce:true}}));if(typeof window!=='undefined'){try{(window.__CPM_SUGG929=window.__CPM_SUGG929||[]).push({k:"veloce",chiuso:1});}catch(_e){}}}}/>/* [giro 929 · PO-714] */}
-      {/* Week event toast */}
-      {weekEvent&&<div style={{position:"fixed",top:70,left:"50%",transform:"translateX(-50%)",background:TH.card,border:"1px solid "+TH.cardBorder,color:TH.text,padding:"12px 20px",borderRadius:RAD.md,fontSize:FS.small,fontWeight:600,zIndex:9998,boxShadow:TH.shadow,maxWidth:340,textAlign:"center"}}>{weekEvent.txt}</div>}
       {/* Sprint 74: Jersey number picker modal */}
       {jerseyPickModal&&(()=>{
         const avail=_getAvailNums(player.club,player.season||1,player.coachTrust||50,player.fanLegend||[],player.jerseyNum||10);
@@ -118917,35 +118911,34 @@ const getThisWeekMatchday=()=>{
         const priLabel=pri>=70?"Alta (qualsiasi numero)":pri>=40?"Media (nr. ≥10)":"Bassa (nr. ≥20)";
         const selected=pendingJerseyNum!==null?pendingJerseyNum:(player.jerseyNum||10);
         return(
-          <Modal open dismissable={false} width={420} quadro={quadro3088("maglia",player,{num:selected})} style={{border:"1px solid #1d4ed8"}}>{/* [7.993.0 PO «cerca gli altri» overlay fatti a mano] Modal standard */}
+          <Modal open dismissable={false} width={420} quadro={quadro3088("maglia",player,{num:selected})}>{/* [7.993.0 PO «cerca gli altri» overlay fatti a mano] Modal standard */}
               <div style={{textAlign:"center",marginBottom:10}}>
-                <div style={{fontSize:FS.display,marginBottom:4}}>👕</div>
-                <div style={{fontSize:FS.caption,color:"#93c5fd",textTransform:"uppercase",letterSpacing:2,marginBottom:2,fontWeight:_W1380}}>Numero di Maglia</div>
+                <div style={{fontSize:FS.caption,color:TINTE.oro,textTransform:"uppercase",letterSpacing:2,marginBottom:2,fontWeight:_W1380}}>Numero di Maglia</div>
                 <div style={{fontSize:FS.body,fontWeight:900,color:TH.text}}>Stagione {player.season||1}</div>
               </div>
               <div style={{background:TH.bg,borderRadius:RAD.sm,padding:"7px 11px",marginBottom:9,fontSize:FS.caption,color:TH.muted}}>
-                <div>Priorità: <strong style={{color:pri>=70?"#4ade80":pri>=40?"#fbbf24":"#f87171"}}>{priLabel}</strong></div>
+                <div>Priorità: <strong style={{color:pri>=70?TINTE.verde:pri>=40?TINTE.giallo:TINTE.rosso}}>{priLabel}</strong></div>
                 <div style={{marginTop:4}}>Stagioni al club: {sac} · Fiducia mister: {player.coachTrust||50}</div>
-                <div style={{marginTop:4,color:"#60a5fa"}}>Numeri disponibili: {avail.length}{(typeof window!=='undefined'&&window.__CPM_NO_G639)?"/89":""}</div>{/* [giro 639 PO-823] i compagni ora hanno 23 numeri veri: il totale non e' piu' 89 */}
+                <div style={{marginTop:4}}>Numeri disponibili: {avail.length}{(typeof window!=='undefined'&&window.__CPM_NO_G639)?"/89":""}</div>{/* [giro 639 PO-823] i compagni ora hanno 23 numeri veri: il totale non e' piu' 89 */}
               </div>
               {/* Sprint 81 — preview of selected number before confirming */}
               {pendingJerseyNum!==null&&(
-                <div style={{textAlign:"center",marginBottom:8,padding:"8px 12px",background:TH.bgBlue,border:"1px solid #bfdbfe",borderRadius:RAD.sm}}>
-                  <span style={{fontSize:FS.small,color:TH.txBlue,fontWeight:700}}>Selezione: <strong style={{fontSize:FS.subhead}}>#{pendingJerseyNum}</strong></span>
+                <div style={{textAlign:"center",marginBottom:8,padding:"8px 12px",background:TINTE.inc,border:"1px solid "+TINTE.bordo,borderRadius:RAD.sm}}>
+                  <span style={{fontSize:FS.small,color:TINTE.oro,fontWeight:700}}>Selezione: <strong style={{fontSize:FS.subhead}}>#{pendingJerseyNum}</strong></span>
                   <span style={{fontSize:FS.caption,color:TH.muted,marginLeft:8}}>— premi Conferma per salvare</span>
                 </div>
               )}
               <div style={{display:"flex",flexWrap:"wrap",gap:6,marginBottom:10}}>
                 {avail.map(n=>(
                   <button key={n} onClick={()=>setPendingJerseyNum(n)}
-                    style={{width:42,height:38,background:selected===n?"#1d4ed8":"rgba(59,130,246,0.12)",border:selected===n?"2px solid #3b82f6":"1px solid rgba(59,130,246,0.3)",borderRadius:RAD.sm,color:selected===n?"#fff":"#93c5fd",fontSize:FS.body,fontWeight:700,cursor:"pointer"}}>
+                    style={{width:42,height:38,background:selected===n?TINTE.testo:TINTE.tasto,border:selected===n?"2px solid "+TINTE.oro:"1px solid #3a4150",borderRadius:RAD.sm,color:selected===n?TINTE.bg:TINTE.testo,fontSize:FS.body,fontWeight:700,cursor:"pointer"}}>
                     {n}
                   </button>
                 ))}
               </div>
               {/* [giro 3966 · PO-4193] sotto i 900 px i tasti stavano in fondo alla griglia dei numeri, fuori dallo schermo: ora restano attaccati al fondo della finestra come gia' su PC. Rosso __CPM_NO_G3966, guardiano maglia-3966 */}
               <div className="cin-piede" data-cpm="maglia-piede-3966" style={{display:"flex",gap:8,...(!(typeof window!=="undefined"&&window.__CPM_NO_G3966)?{position:"sticky",bottom:0,zIndex:4,background:TINTE.sup,padding:"10px 0",marginBottom:-10}:{})}}>
-                <Btn v="primary" fw disabled={pendingJerseyNum===null||pendingJerseyNum===(player.jerseyNum||10)} onClick={()=>{if(pendingJerseyNum!==null){setPlayer(p=>({...p,jerseyNum:pendingJerseyNum,jerseyNumSeason:p.season||1}));setPendingJerseyNum(null);setJerseyPickModal(false);notify(`👕 Numero #${pendingJerseyNum} confermato per la stagione!`,"#1d4ed8");}}} style={{fontSize:FS.small}}>✅ Conferma #{pendingJerseyNum||"–"}</Btn>
+                <Btn v="primary" fw disabled={pendingJerseyNum===null||pendingJerseyNum===(player.jerseyNum||10)} onClick={()=>{if(pendingJerseyNum!==null){setPlayer(p=>({...p,jerseyNum:pendingJerseyNum,jerseyNumSeason:p.season||1}));setPendingJerseyNum(null);setJerseyPickModal(false);notify(`👕 Numero #${pendingJerseyNum} confermato per la stagione!`,TINTE.oro);}}} style={{fontSize:FS.small}}>✅ Conferma #{pendingJerseyNum||"–"}</Btn>
                 <Btn v="ghost" fw onClick={()=>{setPendingJerseyNum(null);setJerseyPickModal(false);}} style={{fontSize:FS.small}}>Annulla</Btn>
               </div>
             </Modal>
@@ -127865,15 +127858,14 @@ class RootErrorBoundary extends React.Component{
   render(){
     if(!this.state.err)return this.props.children;
     return(
-      <div style={{position:"fixed",inset:0,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:16,padding:24,background:"#0f172a",color:"#e2e8f0",fontFamily:"'Barlow','Segoe UI',sans-serif",textAlign:"center",zIndex:99999}}>
-        <div style={{fontSize:42}}>⚠️</div>
-        <div style={{fontSize:FS.title,fontWeight:900}}>Qualcosa è andato storto</div>
-        <div style={{fontSize:FS.body,maxWidth:360,opacity:0.85,lineHeight:1.5}}>La tua carriera è <b>al sicuro</b> sul dispositivo. Ricarica per riprendere da dove eri; puoi anche tornare al menu o scaricare un backup di sicurezza.</div>
+      <div style={{position:"fixed",inset:0,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:16,padding:24,background:TINTE.bg,color:TINTE.testo,fontFamily:"'Barlow','Segoe UI',sans-serif",textAlign:"center",zIndex:99999}}>
+        <div style={{fontSize:FS.title,fontWeight:900,fontFamily:"'Barlow Condensed','Barlow',sans-serif",textTransform:"uppercase",letterSpacing:1}}>Qualcosa è andato storto</div>
+        <div style={{fontSize:FS.body,maxWidth:360,color:TINTE.sec,lineHeight:1.5}}>La tua carriera è <b>al sicuro</b> sul dispositivo. Ricarica per riprendere da dove eri; puoi anche tornare al menu o scaricare un backup di sicurezza.</div>
         <div style={{display:"flex",gap:10,flexWrap:"wrap",justifyContent:"center",marginTop:6}}>
-          <button onClick={()=>location.reload()} style={{padding:"11px 22px",borderRadius:RAD.sm,border:"none",background:"#2563eb",color:"#fff",fontWeight:800,fontSize:FS.body,cursor:"pointer",fontFamily:"inherit"}}>↻ Ricarica</button>
-          <button onClick={()=>{try{localStorage.setItem("cpm-active","");localStorage.setItem("cpm-match-resume","");}catch(e){}location.reload();}} style={{padding:"11px 22px",borderRadius:RAD.sm,border:"1px solid #334155",background:"transparent",color:"#e2e8f0",fontWeight:700,fontSize:FS.body,cursor:"pointer",fontFamily:"inherit"}}>🏠 Torna al menu</button>{/* [7.149.0] azzera l'auto-ripresa (carriera + partita) → il boot torna alla home: valvola anti crash-loop */}
-          <button onClick={()=>this._backup()} style={{padding:"11px 22px",borderRadius:RAD.sm,border:"1px solid #334155",background:"transparent",color:"#e2e8f0",fontWeight:700,fontSize:FS.body,cursor:"pointer",fontFamily:"inherit"}}>📁 Scarica backup</button>
-          {!_no168()&&<button data-cpm="crash-log-168" onClick={()=>esportaErrLog168()} style={{padding:"11px 22px",borderRadius:RAD.sm,border:"1px solid #334155",background:"transparent",color:"#e2e8f0",fontWeight:700,fontSize:FS.body,cursor:"pointer",fontFamily:"inherit"}}>🧾 Esporta registro errori</button>}{/* [PO-168] da passare allo sviluppo */}
+          <button onClick={()=>location.reload()} style={{padding:"11px 22px",borderRadius:RAD.sm,border:"none",background:TINTE.testo,color:TINTE.bg,fontWeight:800,fontSize:FS.body,cursor:"pointer",fontFamily:"inherit"}}>Ricarica</button>
+          <button onClick={()=>{try{localStorage.setItem("cpm-active","");localStorage.setItem("cpm-match-resume","");}catch(e){}location.reload();}} style={{padding:"11px 22px",borderRadius:RAD.sm,border:"1px solid #3a4150",background:TINTE.tasto,color:TINTE.testo,fontWeight:700,fontSize:FS.body,cursor:"pointer",fontFamily:"inherit"}}>Torna al menu</button>{/* [7.149.0] azzera l'auto-ripresa (carriera + partita) → il boot torna alla home: valvola anti crash-loop */}
+          <button onClick={()=>this._backup()} style={{padding:"11px 22px",borderRadius:RAD.sm,border:"1px solid #3a4150",background:TINTE.tasto,color:TINTE.testo,fontWeight:700,fontSize:FS.body,cursor:"pointer",fontFamily:"inherit"}}>Scarica backup</button>
+          {!_no168()&&<button data-cpm="crash-log-168" onClick={()=>esportaErrLog168()} style={{padding:"11px 22px",borderRadius:RAD.sm,border:"1px solid #3a4150",background:TINTE.tasto,color:TINTE.testo,fontWeight:700,fontSize:FS.body,cursor:"pointer",fontFamily:"inherit"}}>Esporta registro errori</button>}{/* [PO-168] da passare allo sviluppo */}
         </div>
       </div>
     );

@@ -2409,13 +2409,10 @@ class MatchErrorBoundary extends React.Component{
   componentDidCatch(err,info){this.setState({err,info});logErr168("partita",err,info&&info.componentStack);}/* [PO-168] anche nel registro */
   render(){
     if(this.state.err){
-      const msg=this.state.err?.message||String(this.state.err);
-      const stack=(this.state.info?.componentStack||"").slice(0,600);
-      return<div style={{padding:20,background:"#1e0a0a",color:"#fca5a5",fontFamily:"monospace",fontSize:FS.small,borderRadius:RAD.md,margin:12,border:"1px solid #dc2626"}}>
-        <div style={{fontWeight:900,fontSize:FS.bodyLg,marginBottom:8}}>💥 ERRORE LiveMatch</div>
-        <div style={{background:"#0f0707",padding:10,borderRadius:RAD.sm,marginBottom:8,wordBreak:"break-all",color:"#f87171"}}>{msg}</div>
-        {stack&&<div style={{background:"#0f0707",padding:10,borderRadius:RAD.sm,fontSize:FS.caption,color:"#9ca3af",whiteSpace:"pre-wrap"}}>{stack}</div>}
-        <button onClick={()=>this.setState({err:null,info:null})} style={{marginTop:9,padding:"6px 16px",background:"#dc2626",color:"#fff",border:"none",borderRadius:RAD.sm,cursor:"pointer",fontWeight:700}}>↩ Riprova</button>
+      return<div data-cpm="errore-partita-4138" style={{padding:20,background:TINTE.sup,color:TINTE.testo,fontFamily:"'Barlow','Segoe UI',sans-serif",fontSize:FS.body,borderRadius:RAD.md,margin:12,border:"1px solid "+TINTE.bordo,textAlign:"center"}}>
+        <div style={{fontWeight:900,fontSize:FS.title,marginBottom:8,fontFamily:"'Barlow Condensed','Barlow',sans-serif",textTransform:"uppercase",letterSpacing:1}}>La partita si è fermata</div>
+        <div style={{color:TINTE.sec,lineHeight:1.5,marginBottom:8}}>La tua carriera è al sicuro. Riprova: se si ferma ancora, il dettaglio è nel registro errori (Opzioni, Segnala un problema).</div>
+        <button onClick={()=>this.setState({err:null,info:null})} style={{marginTop:9,padding:"11px 22px",background:TINTE.testo,color:TINTE.bg,border:"none",borderRadius:RAD.sm,cursor:"pointer",fontWeight:800,fontSize:FS.body,fontFamily:"inherit"}}>Riprova</button>
       </div>;
     }
     return this.props.children;
