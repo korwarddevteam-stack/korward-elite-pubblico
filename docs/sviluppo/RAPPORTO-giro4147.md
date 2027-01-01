@@ -1,5 +1,6 @@
 # Giro 4147 · PO-4374 · Cerimonia d'apertura secondo il Paese ospitante
 Stato: **PROVA, ferma fino a dopo la produzione** (Antonio 01/01/2027 20:51 UTC: «da stanotte solo collaudo, stabilizzazione, ottimizzazione e correzione bug»). Non unire al treno.
+Stile **approvato** da Antonio, 01/01/2027 21:23 UTC: «Fighissima la cerimonia». Alla ripresa: gli altri Paesi, partendo da quelli che nel gioco possono ospitare (Mondiale: Italia, Spagna, Francia, Germania, Inghilterra, Portogallo, Olanda, Belgio, Brasile, Argentina).
 
 Richiesta (Antonio, 01/01/2027 19:57 UTC): una cerimonia d'apertura diversa secondo il Paese ospitante per Mondiale, Europeo e Coppa delle Nazioni; esempio suo: Brasile, ballerine tipo Carnevale di Rio.
 
