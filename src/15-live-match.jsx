@@ -2046,13 +2046,13 @@ function rassegnaComp232(player,ctx,es){
       out.io=out.tabella?out.tabella.findIndex(r=>r&&r.isPlayer):-1;
       const idx=(em.groupMatchIdx|0)+1;const pts=(em.groupPts|0)+(e.vinta?3:mg===og?1:0);
       if(idx<go.length){out.prossima={riga:"Contro "+go[idx]+" · gara "+(idx+1)+" di "+go.length+" del girone",sett:null,avv:go[idx]};return out;}
-      if(typeof qualGirone1254==="function"?qualGirone1254(nat,go,gm2,(em.type||"Euro")+"|"+(em.season||p.season||1)):pts>=4){out.prossima={riga:"Ottavi · avversario annunciato al ritorno in carriera",sett:null,avv:null};return out;}
+      if(typeof qualGirone1254==="function"?qualGirone1254(nat,go,gm2,(em.type||"Euro")+"|"+(em.season||p.season||1)):pts>=4){out.prossima={riga:em.type===SUD4140?"Quarti · avversario annunciato al ritorno in carriera":"Ottavi · avversario annunciato al ritorno in carriera",sett:null,avv:null};return out;}
       out.motivo=(typeof _no1254==="function"&&!_no1254()&&out.io>=0)?"Eliminati alla fase a gironi: "+(out.io+1)+"ª con "+pts+" pt (passavano le prime due).":"Eliminati alla fase a gironi con "+pts+" pt (ne servivano 4).";return out;}
     out.tipo="tabellone";const ph=em.koPhase||"r16";const LB=(typeof EM_KO_LABEL!=="undefined"?EM_KO_LABEL:{});const OR=(typeof EM_KO_ORDER!=="undefined"?EM_KO_ORDER:["r16","quarti","semi","final"]);
     out.percorso=[...((em.groupMatches||[]).length?[{t:"Fase a gironi",avv:"",ris:(em.groupPts|0)+" pt",e:"V",rig:false,oggi:false,riep:true}]:[]),
       ...(em.koResults||[]).map(r=>_r(LB[r.phase]||r.phase,r.opp,r.homeScore,r.awayScore,r.won,r.penalties)),_r(LB[ph]||ph,e.avv,mg,og,e.vinta,e.rig,true)];
     if(!e.vinta){out.motivo="Eliminati "+(_ESC[ph]||"")+".";return out;}
-    if(ph==="final"){out.motivo=(em.type||"Torneo")+" vinto: la competizione è finita.";return out;}
+    if(ph==="final"){out.motivo=em.type===SUD4140?em.type+" vinta: la competizione è finita.":(em.type||"Torneo")+" vinto: la competizione è finita.";return out;}
     const ci=OR.indexOf(ph);const np=ci>=0?OR[ci+1]:null;out.prossima={riga:(LB[np]||np||"Turno successivo")+" · avversario annunciato al ritorno in carriera",sett:null,avv:null};return out;}
   if(ctx==="national"||ctx==="nazionale"){out.tipo="nazionale";out.comp="Nazionale · amichevole";
     const m=_cal(x=>x.type==="national");if(m){out.prossima=_dalCal(m);return out;}
@@ -13821,7 +13821,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
   const _gior27=_sosta27?((/giornata (\d+) di (\d+)/.exec(_sosta27.competition||"")||null)):null;
   const _compCol=_qualif27?"#38bdf8":context==="cup"?"#f59e0b"
     :(context==="euro_group"||context==="euro_ko")?(({UCL:"#60a5fa",UEL:"#fb923c",UECL:"#a78bfa"})[player.euro?.competition]||"#60a5fa")
-    :((context||"").indexOf("euroMondiale")>=0)?((player.euroMondiale?.type==="Mondiale")?"#fbbf24":"#818cf8")
+    :((context||"").indexOf("euroMondiale")>=0)?((player.euroMondiale?.type==="Mondiale")?"#fbbf24":player.euroMondiale?.type===SUD4140?"#4ade80":"#818cf8")
     :context==="nationsCup"?"#2dd4bf"
     :context==="national"?"#38bdf8"
     :context==="trial"?"#94a3b8"
@@ -13836,7 +13836,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
      tier-aware: seconda divisione (lato basso di LEAGUE_PAIRS) → «Coppa Nazionale <Lega>» (il campo DATI competition
      resta "Coppa Nazionale" per il matching — qui cambia solo l'etichetta mostrata) */
   const _cupDisp=(typeof LEAGUE_PAIRS!=="undefined"&&LEAGUE_PAIRS.some(pr=>pr[1]===(player.club?.lg)))?`Coppa Nazionale ${player.club.lg}`:"Coppa Nazionale";
-  const _compLabel=_qualif27?"Qualif. "+_qualif27:isNatCtx?((context||"").indexOf("euroMondiale")>=0?((context==="euroMondiale_qualif"?"Qualif. ":"")+((player.euroMondiale?.type==="Mondiale")?"Mondiale":"Europeo")):context==="nationsCup"?"Coppa delle Nazioni":"Nazionale")/* [6.47.0] nationsCup → etichetta specifica */
+  const _compLabel=_qualif27?"Qualif. "+_qualif27:isNatCtx?((context||"").indexOf("euroMondiale")>=0?((context==="euroMondiale_qualif"?"Qualif. ":"")+((player.euroMondiale?.type==="Mondiale")?"Mondiale":player.euroMondiale?.type===SUD4140?SUD4140:"Europeo")):context==="nationsCup"?"Coppa delle Nazioni":"Nazionale")/* [6.47.0] nationsCup → etichetta specifica */
     :context==="cup"?_cupDisp
     :(context==="euro_group"||context==="euro_ko")?({UCL:"Korward Champions Cup",UEL:"Korward Europa Cup",UECL:"Korward Conference Cup"}[player.euro?.competition]||"Coppa Continentale")
     :(player.club?.lg||(player.club?.isU18||context==="trial"?"Primavera":"Campionato"));
@@ -13977,7 +13977,7 @@ const _vic577=eligible.filter(e=>!!e.ef||!e.bpos||Math.hypot(e.bpos.x-_bp577.x,(
     const _f2412=(()=>{if(typeof window!=='undefined'&&window.__CPM_NO_G2412)return null;
       const _fz=(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_FASE2412)||null;const em=player.euroMondiale||{};
       const tipo=_fz?_fz.tipo:em.type,fase=_fz?_fz.fase:(context==="euroMondiale_group"?"girone":context==="euroMondiale_ko"?(em.koPhase||"r16"):null);
-      if(!fase||(tipo!=="Europeo"&&tipo!=="Mondiale"))return null;
+      if(!fase||!emGrande4140(tipo))return null;
       const fl=fase==="girone"?"Girone":(EM_KO_LABEL[fase]||null);if(!fl)return null;
       return{k:"torneo-"+fase,t:tipo+" · "+fl,f:fase==="girone"?"Fase finale":fl,col:"#fcd34d"};/* nel girone il nome della fase lo dice gia' la riga «Fase a gironi · Giornata n» */})();
     if(_f2412){try{if(typeof window!=='undefined')window.__CPM_OCC2408=_f2412.k;}catch(_e){}return _f2412;}

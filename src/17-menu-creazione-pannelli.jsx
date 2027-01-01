@@ -1231,6 +1231,12 @@ const NAT_DATA={
   "Egitto":{flag:"🇪🇬",col:"#C8102E",col2:"#fff",opp:"Ghana"},
   "Ghana":{flag:"🇬🇭",col:"#fff",col2:"#000",opp:"Canada"},
   "Canada":{flag:"🇨🇦",col:"#D80621",col2:"#fff",opp:"Uruguay"},
+  /* [giro 4140] le altre cinque sudamericane: avversarie della Coppa del Sudamerica e della Coppa delle Nazioni di Brasile e Argentina */
+  "Ecuador":{flag:"🇪🇨",col:"#FFDD00",col2:"#034EA2",opp:"Paraguay"},
+  "Paraguay":{flag:"🇵🇾",col:"#D52B1E",col2:"#fff",opp:"Perù"},
+  "Perù":{flag:"🇵🇪",col:"#fff",col2:"#D91023",opp:"Venezuela"},
+  "Venezuela":{flag:"🇻🇪",col:"#7B1E3A",col2:"#FCD116",opp:"Bolivia"},
+  "Bolivia":{flag:"🇧🇴",col:"#007A33",col2:"#F9E300",opp:"Ecuador"},
 };
 const NAT_CLUB_DATA={
   "Italia":{id:"it-nt",a:"ITA",p:82,c:"#003399",c2:"#fff",nat:"🇮🇹"},
@@ -1266,7 +1272,26 @@ const NAT_CLUB_DATA={
   "Egitto":{id:"egy-nt",a:"EGY",p:72,c:"#C8102E",c2:"#fff",nat:"🇪🇬"},
   "Ghana":{id:"gha-nt",a:"GHA",p:71,c:"#fff",c2:"#000",nat:"🇬🇭"},
   "Canada":{id:"can-nt",a:"CAN",p:71,c:"#D80621",c2:"#fff",nat:"🇨🇦"},
+  "Ecuador":{id:"ecu-nt",a:"ECU",p:77,c:"#FFDD00",c2:"#034EA2",nat:"🇪🇨"},
+  "Paraguay":{id:"par-nt",a:"PAR",p:75,c:"#D52B1E",c2:"#fff",nat:"🇵🇾"},
+  "Perù":{id:"per-nt",a:"PER",p:73,c:"#fff",c2:"#D91023",nat:"🇵🇪"},
+  "Venezuela":{id:"ven-nt",a:"VEN",p:72,c:"#7B1E3A",c2:"#FCD116",nat:"🇻🇪"},
+  "Bolivia":{id:"bol-nt",a:"BOL",p:70,c:"#007A33",c2:"#F9E300",nat:"🇧🇴"},
 };
+/* [giro 4140 · PO-4367, Antonio 01/01/2027 «Se fai scegliere quella nazione deve avere anche un campionato continentale alla stregua dell'europeo» e «la coppa
+   delle nazioni sud americana anche»] COPPA DEL SUDAMERICA. Brasile e Argentina sono le due nazioni non europee che si possono scegliere: nelle stagioni
+   dell'Europeo (%4===2) giocavano la Coppa delle Nazioni contro le europee e nelle dispari niente. Ora hanno il calendario delle europee: dispari Coppa delle
+   Nazioni fra sudamericane, %4===2 Coppa del Sudamerica, %4===0 Mondiale. Il torneo e' lo stesso oggetto euroMondiale con type = SUD4140: 12 nazioni (10
+   sudamericane + 2 invitate), niente qualificazioni, girone da quattro, poi QUARTI, semifinale, finale. Chi riconosce un torneo grande chiede a emGrande4140.
+   Rosso __CPM_NO_G4140 = com'era. Guardiano sudamerica-4140. */
+const SUD4140="Coppa del Sudamerica";
+const SA4140=["Brasile","Argentina","Uruguay","Colombia","Ecuador","Paraguay","Cile","Perù","Venezuela","Bolivia"];
+const POOL4140=[...SA4140,"Messico","Stati Uniti"];
+function _g4140(){return !(typeof window!=='undefined'&&window.__CPM_NO_G4140);}
+function sud4140(nation){return _g4140()&&SA4140.includes(nation);}
+function emGrande4140(t){return t==="Europeo"||t==="Mondiale"||t===SUD4140;}
+/* il primo turno dopo il girone: con dodici squadre si passa ai quarti */
+function primoKo4140(t){return t===SUD4140?"quarti":"r16";}
 /* [PO-440 · questionario 21/12 «Sì, falla»] IL MONDIALE (E L'EUROPEO) COME CAMMINO. Prima le qualificazioni vivevano solo nella
    stagione del torneo: 2-4 gare contro avversari sorteggiati, «qualificato» se si arrivava a meta' dei punti, nessuna classifica.
    Ora un girone vero di cinque nazionali della stessa zona (Europa, Sudamerica, Africa, Asia, Nord America; per l'Europeo solo
@@ -1593,7 +1618,7 @@ function convocazione848(p,k){/* k: {tipo:'national'|'nationsCup'|'euroMondiale'
   try{if(!p||!k)return null;const fatte=p.convocazioni848||{};const nation=p.nation||"Italia";const nd=NAT_DATA[nation]||{flag:"🏳️"};
     const caps=p.nationalCaps||0,opp=k.opp||"Avversario",chiavi=[];let comp="Amichevole",torneo=null,inizio=true;
     if(k.tipo==="euroMondiale"){const em=p.euroMondiale||{};const t=em.type||"Torneo";
-      if(em.phase==="group"){comp=t+" · fase finale";inizio=(em.groupMatchIdx||0)===0;if((inizio||_g2463())&&(t==="Europeo"||t==="Mondiale"))torneo=t+"|"+(em.season||p.season||1);}/* [giro 2463] se la prima del girone e' stata simulata la scena arriva alla prima gara giocata (una volta per edizione) */
+      if(em.phase==="group"){comp=t+" · fase finale";inizio=(em.groupMatchIdx||0)===0;if((inizio||_g2463())&&emGrande4140(t))torneo=t+"|"+(em.season||p.season||1);}/* [giro 2463] se la prima del girone e' stata simulata la scena arriva alla prima gara giocata (una volta per edizione) */
       else if(em.phase==="qualificazioni"){comp="Qualificazioni "+t;inizio=(em.qualMatchIdx||0)===0;}
       else{comp=t+" · eliminazione diretta";inizio=false;}}
     else if(k.tipo==="nationsCup"){const q=p.nationsCupQueue||{};comp="Coppa delle Nazioni";inizio=(q.matchIdx||0)===0;}
@@ -1606,10 +1631,10 @@ function convocazione848(p,k){/* k: {tipo:'national'|'nationsCup'|'euroMondiale'
     if(_br3988&&!chiavi.length){const d=dati3988(p,_br3988,opp);if(d)return{grande:true,chiavi:["t:"+_br3988.chiave],dati:d};}
     if(_br3988&&chiavi.length)chiavi.push("t:"+_br3988.chiave);/* la prima chiamata assoluta ha la sua scena, con dentro le avversarie del girone */
     if(!chiavi.length&&k.tipo==="euroMondiale"&&_g2462()){const em=p.euroMondiale||{},t=em.type||"";/* [giro 2462] vigilia di semifinale e finale */
-      if(em.phase!=="group"&&em.phase!=="qualificazioni"&&(em.koPhase==="semi"||em.koPhase==="final")&&(t==="Europeo"||t==="Mondiale")){
+      if(em.phase!=="group"&&em.phase!=="qualificazioni"&&(em.koPhase==="semi"||em.koPhase==="final")&&emGrande4140(t)){
         const vig=t+"|"+(em.season||p.season||1)+"|"+em.koPhase;if(!(fatte.tornei||[]).includes(vig)){const d=vigilia2462(p,k,vig);if(d)return{grande:true,chiavi:["t:"+vig],dati:d};}}}
     if(chiavi.length){const prima=chiavi[0]==="prima",tt=torneo?torneo.split("|")[0]:null;
-      const titolo=prima&&tt?"Prima convocazione · "+tt:prima?"Prima convocazione in Nazionale":"Convocato per "+(tt==="Europeo"?"l'":"il ")+tt;/* [giro 2692] «per il Europeo» */
+      const titolo=prima&&tt?"Prima convocazione · "+tt:prima?"Prima convocazione in Nazionale":"Convocato per "+(tt==="Europeo"?"l'":tt===SUD4140?"la ":"il ")+tt;/* [giro 2692] «per il Europeo» */
       return{grande:true,chiavi,dati:{titolo,punteggio:nd.flag+" "+nation,avversario:"Si comincia contro "+opp+" · "+comp,
         facce:[{eroe:true,id:p.avatarId||0}],voci:[{n:(caps+1)+"ª",et:"presenza",oro:true},{n:p.nationalGoals||0,et:"gol in Nazionale"}],k848:1,
         scena2461:scena2461(p,k,{torneo:tt,host:tt?((p.euroMondiale||{}).host||null):null,gruppo:tt?((p.euroMondiale||{}).groupOpponents||[]):[],comp,idx:tt?((p.euroMondiale||{}).groupMatchIdx|0):0,
@@ -1630,7 +1655,7 @@ function fuoriLista3247(p){try{if(!_g3247()||!_g848()||!p||(p.proStatus||"u18")!
     const soglia=(NAT_CALL_LEVEL_1485[p.nation||"Italia"]||72)-8,o=Math.round(p.ovr||60),caps=p.nationalCaps||0;if(!caps&&o<soglia-6)return null;
     const motivo=o<soglia?"Al CT serve un valore di almeno "+soglia+": tu sei a "+o+".":caps<3?(caps?"Hai solo "+caps+(caps===1?" presenza":" presenze")+" in Nazionale":"Non hai ancora presenze in Nazionale")+": il CT ha scelto chi ne ha di più.":"Il CT ha scelto altri: fagli cambiare idea sul campo.";
     const sc=scena2461(p,{opp:""},{torneo:c.tipo,host:null,gruppo:[],fuori:1,motivo});return sc?{chiavi:["t:"+k],torneo:c.tipo,motivo,dati:{titolo:"Fuori dalla lista",scena2461:sc}}:null;}catch(_e){return null;}}
-function segnaFuori3247(p,r){const k=r.chiavi[0].slice(2);if(((p.convocazioni848||{}).tornei||[]).includes(k))return p;const n=segnaConvocazione848(p,r.chiavi),e=r.per?r.per:r.torneo==="Coppa delle Nazioni"?"la Coppa delle Nazioni":r.torneo==="Mondiale"?"il Mondiale":"l'Europeo";
+function segnaFuori3247(p,r){const k=r.chiavi[0].slice(2);if(((p.convocazioni848||{}).tornei||[]).includes(k))return p;const n=segnaConvocazione848(p,r.chiavi),e=r.per?r.per:r.torneo==="Coppa delle Nazioni"?"la Coppa delle Nazioni":r.torneo==="Mondiale"?"il Mondiale":r.torneo===SUD4140?"la Coppa del Sudamerica":"l'Europeo";
   return{...n,log:["😔 Lista per "+e+": il CT non ti ha chiamato. "+r.motivo,...(p.log||[])].slice(0,60),diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"fuori3247",e:"😔",headline:"Fuori dalla lista per "+e,body:r.motivo+" Alla prossima ci voglio essere.",color:TH.warning}])};}
 function segnaConvocazione848(p,chiavi){const f=p.convocazioni848||{};let prima=!!f.prima;const tornei=(f.tornei||[]).slice();
   (chiavi||[]).forEach(c=>{if(c==="prima")prima=true;else if(c.indexOf("t:")===0&&!tornei.includes(c.slice(2)))tornei.push(c.slice(2));});
@@ -1682,11 +1707,11 @@ function vigilia2462(p,k,chiave){try{const em=p.euroMondiale||{},t=em.type||"Tor
   if(typeof window!=='undefined'&&window.__CPM_NO_G2463){const TF=[["La curva","Siamo tutti con voi, fino alla fine!"],["Tua madre","Sono fiera di te. Dormi tranquillo stanotte."],["Il tuo primo allenatore","Ricordati da dove sei partito. Divertiti."],["@ultras_"+String(nation).toLowerCase().replace(/[^a-z]/g,""),"Un paese intero in piazza domani sera!"],["Un bambino di 9 anni","Domani gioco anch'io con la tua maglia!"],["Tuo fratello","Già pronto il divano. Fai un gol per me."]];
     tifosi=[0,1,2].map(i=>TF[(h+i*5)%TF.length]).filter((x,i,a)=>a.indexOf(x)===i);}
   else{tifosi=[padre?["Tuo padre · "+padre,"Domani ti guardo io dal divano, come facevi tu con me. Goditela."]:["La tua famiglia","Tutti davanti alla TV domani sera. Siamo fieri di te, comunque vada."],
-      golT>0?["La curva",golT+" gol in questo "+t+". Domani ne vogliamo un altro!"]:["La curva","Il gol arriva quando conta. Siamo tutti con te!"],
+      golT>0?["La curva",t===SUD4140?golT+" gol in questa "+t+". Domani ne vogliamo un altro!":golT+" gol in questo "+t+". Domani ne vogliamo un altro!"]:["La curva","Il gol arriva quando conta. Siamo tutti con te!"],
       capitano?["Lo spogliatoio","Capitano, domani ti seguiamo. Guidaci tu."]:(p.season|0)>=3?["Il tuo primo allenatore","Ricordati da dove sei partito. Divertiti."]:["Un bambino di 9 anni","Domani gioco anch'io con la tua maglia!"]];}
   const titolo=(fase==="final"?"Vigilia della finale · ":"Vigilia della semifinale · ")+t;
   return{titolo,punteggio:nd.flag+" "+nation,avversario:"Domani contro "+opp,facce:[{eroe:true,id:p.avatarId||0}],voci:[],k848:1,
-    scena2461:{tipo:"vigilia",fase,torneo:t,host:em.host||null,opp,oppFlag:flagDi(opp),nation,flag:nd.flag,col:nd.col||"#1e3a8a",col2:nd.col2||"#ffffff",
+    scena2461:{tipo:"vigilia",fase,torneo:t,...(t===SUD4140?{del:"della "+t,al:"alla "+t}:{}),host:em.host||null,opp,oppFlag:flagDi(opp),nation,flag:nd.flag,col:nd.col||"#1e3a8a",col2:nd.col2||"#ffffff",
       ct:(ct&&ct.name)||"Il CT",frase:FR[h%FR.length],tifosi,cammino,golT,capitano,eroe:p.name||"Tu",n:0,gruppi:[],rep:"C",num:p.jerseyNum||10,caps:p.nationalCaps||0,girone:[]}};}catch(_e){return null;}}
 /* [giro 2464 · PO-2691, seguito di PO-2688] COME FINISCE IL TORNEO. Misurato su main: dopo l'ultima gara di un Europeo/Mondiale
    (vinto, finale persa o eliminazione) il gioco tornava alla Home con un avviso di una riga; la premiazione in campo c'e' solo per
@@ -1696,7 +1721,7 @@ function vigilia2462(p,k,chiave){try{const em=p.euroMondiale||{},t=em.type||"Tor
      · eliminazione: «Fuori ai quarti» (o ai gironi) · il cammino · i numeri · il CT.
    I numeri sono quelli veri (gare, gol e voti di questa edizione, natHistory + la gara appena finita). Rosso __CPM_NO_G2464. */
 function _g2464(){return _g2461()&&!(typeof window!=='undefined'&&window.__CPM_NO_G2464);}
-function chiusura2464(p,em,result,esito,fuoriFase){try{if(!_g2464()||!p||!em)return null;const t=em.type||"Torneo";if(t!=="Europeo"&&t!=="Mondiale")return null;
+function chiusura2464(p,em,result,esito,fuoriFase){try{if(!_g2464()||!p||!em)return null;const t=em.type||"Torneo";if(!emGrande4140(t))return null;
   const nation=p.nation||"Italia",nd=NAT_DATA[nation]||{flag:"🏳️",col:"#1e3a8a",col2:"#ffffff"};
   const flagDi=o=>(NAT_DATA[o]||{}).flag||((typeof NAT_CLUB_DATA!=="undefined"&&NAT_CLUB_DATA[o])||{}).nat||"🏳️";
   const r0=result||{},gm=(em.groupMatches||[]).slice(),ko=(em.koResults||[]).slice(),isGrp=fuoriFase==="group";
@@ -1711,16 +1736,16 @@ function chiusura2464(p,em,result,esito,fuoriFase){try{if(!_g2464()||!p||!em)ret
   const voto=voti.length?(voti.reduce((a,b)=>a+b,0)/voti.length):null;
   const ct=(typeof ctDiNazione==="function"&&ctDiNazione(nation,ss))||null;
   const fase=isGrp?"ai gironi":({r16:"agli ottavi",quarti:"ai quarti",semi:"in semifinale",final:"in finale"})[em.koPhase]||"";
-  const titoloGrande=esito==="campione"?(t==="Mondiale"?"Campioni del mondo":"Campioni d'Europa"):esito==="finale"?"Finale persa":"Fuori "+fase;
+  const titoloGrande=esito==="campione"?(t==="Mondiale"?"Campioni del mondo":t===SUD4140?"Campioni del Sudamerica":"Campioni d'Europa"):esito==="finale"?"Finale persa":"Fuori "+fase;
   const frase=esito==="campione"?"Ve lo ricorderete per tutta la vita. E io con voi. Grazie.":esito==="finale"?"Fa male, e deve far male. Ma a testa alta: siamo arrivati dove quasi nessuno arriva.":
-    isGrp?"Non era il nostro torneo. Si riparte domani, dal primo allenamento.":"Siamo usciti lottando. Da qui si costruisce il prossimo "+t+".";
+    isGrp?"Non era il nostro torneo. Si riparte domani, dal primo allenamento.":t===SUD4140?"Siamo usciti lottando. Da qui si costruisce la prossima "+t+".":"Siamo usciti lottando. Da qui si costruisce il prossimo "+t+".";
   const padre=p.famiglia&&p.famiglia.padre&&p.famiglia.padre.nome?String(p.famiglia.padre.nome):null;
   const msg=esito==="campione"?[[padre?"Tuo padre · "+padre:"La tua famiglia","Non riusciamo a smettere di piangere. Sei nella storia."],["La curva",gol>0?gol+" gol e una coppa. Eroe nazionale!":"Campioni! Questa notte non dorme nessuno!"]]:
     esito==="finale"?[[padre?"Tuo padre · "+padre:"La tua famiglia","Siamo fieri di te. Sempre."],["La curva","Grazie ragazzi. Ci avete fatto sognare."]]:
     [[padre?"Tuo padre · "+padre:"La tua famiglia","Torna a casa, ti aspettiamo. Siamo con te."],["La curva",gol>1?"I tuoi "+gol+" gol non bastavano. Alla prossima.":gol===1?"Il tuo gol non è bastato. Alla prossima.":"Testa alta, ci rifaremo."]];
-  const titolo=(esito==="campione"?"Fine del "+t+" · trionfo":esito==="finale"?"Fine del "+t+" · argento":"Fine del "+t)+(em.host?" in "+em.host:"");
+  const titolo=t===SUD4140?(esito==="campione"?"Fine della "+t+" · trionfo":esito==="finale"?"Fine della "+t+" · argento":"Fine della "+t):(esito==="campione"?"Fine del "+t+" · trionfo":esito==="finale"?"Fine del "+t+" · argento":"Fine del "+t)+(em.host?" in "+em.host:"");
   return{titolo,punteggio:nd.flag+" "+nation,avversario:titoloGrande,facce:[{eroe:true,id:p.avatarId||0}],voci:[],k848:1,dopo:"dashboard",
-    scena2461:{tipo:"chiusura",esito,torneo:t,host:em.host||null,titoloGrande,nation,flag:nd.flag,col:nd.col||"#1e3a8a",col2:nd.col2||"#ffffff",
+    scena2461:{tipo:"chiusura",esito,torneo:t,...(t===SUD4140?{del:"della "+t,al:"in "+t}:{}),host:em.host||null,titoloGrande,nation,flag:nd.flag,col:nd.col||"#1e3a8a",col2:nd.col2||"#ffffff",
       ct:(ct&&ct.name)||"Il CT",frase,tifosi:msg,cammino,gare,gol,voto:voto!=null?voto.toFixed(1):null,eroe:p.name||"Tu",
       opp:r0.opponent||"",oppFlag:flagDi(r0.opponent),n:0,gruppi:[],rep:"C",num:p.jerseyNum||10,caps:p.nationalCaps||0,girone:[]}};}catch(_e){return null;}}
 if(typeof window!=='undefined'){window.__CPM_CHIUSURA2464=chiusura2464;}
@@ -1903,24 +1928,25 @@ if(typeof window!=='undefined'){try{window.__CPM_RITROVO3243F={ritrovo:ritrovo32
    Rosso window.__CPM_NO_G3988 = com'era. */
 function _g3988(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G3988);}catch(_e){return true;}}
 function _breve3988(){return _g3988()&&_g848()&&_g2461()&&!(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&!window.__CPM_SCENE3988);}
-const COMP3988={Europeo:{sigla:"EURO",col:"#1b4fc0",tipo:"europeo"},Mondiale:{sigla:"MND",col:"#f5c542",tipo:"mondiale"},"Coppa delle Nazioni":{sigla:"CdN",col:"#12a08f",tipo:"nazioni"},"Qualificazioni Europeo":{sigla:"Q·EUR",col:"#6f78e0",tipo:"nazioni"},"Qualificazioni Mondiale":{sigla:"Q·MND",col:"#6f78e0",tipo:"nazioni"}};
+const COMP3988={Europeo:{sigla:"EURO",col:"#1b4fc0",tipo:"europeo"},Mondiale:{sigla:"MND",col:"#f5c542",tipo:"mondiale"},"Coppa delle Nazioni":{sigla:"CdN",col:"#12a08f",tipo:"nazioni"},"Coppa del Sudamerica":{sigla:"SUD",col:"#f5c542",tipo:"sudamerica"},"Qualificazioni Europeo":{sigla:"Q·EUR",col:"#6f78e0",tipo:"nazioni"},"Qualificazioni Mondiale":{sigla:"Q·MND",col:"#6f78e0",tipo:"nazioni"}};
 const EU3988=["Italia","Spagna","Francia","Germania","Inghilterra","Portogallo","Olanda","Belgio"];
 /* le gare che restano, con l'etichetta della giornata */
 function _gare3988(L){return(L||[]).filter(Boolean).slice(0,4).map((n,i)=>({n,gara:(i+1)+"ª gara"}));}
 /* chi potresti trovare piu' avanti: solo le Nazionali che possono ancora capitare nei turni a eliminazione */
 function dopo3989(p,tipo,gruppo){try{const c=p.cammino440,via=new Set([p.nation||"Italia",...(gruppo||[]),...((c&&c.tipo===tipo&&c.sT===(p.season||1)&&c.squadre)||[])]);
-  return incroci3989(p,(tipo==="Europeo"?EU3988:Object.keys(NAT_DATA)).filter(n=>!via.has(n))).filter(x=>x.persone.length);}catch(_e){return[];}}
+  return incroci3989(p,(tipo==="Europeo"?EU3988:tipo===SUD4140?POOL4140:Object.keys(NAT_DATA).filter(n=>n===p.nation||!_SOLOSA4140.includes(n))).filter(n=>!via.has(n))).filter(x=>x.persone.length);}catch(_e){return[];}}
 /* la competizione che comincia adesso con la sua lista breve, o null. Pura */
 function breve3988(p,k,senza){try{if(!_breve3988()||!p||(p.proStatus||"u18")!=="pro")return null;const s=p.season||1,fatte=(p.convocazioni848||{}).tornei||[];let comp=null,chiave=null,avv=[],solo=false,turno="";
   if(k.tipo==="nationsCup"){const q=p.nationsCupQueue||{};if((q.matchIdx||0)>0)return null;comp="Coppa delle Nazioni";chiave=comp+"|"+(q.season||s);avv=_gare3988((q.opponents||[]).slice(0,3));}
-  else if(k.tipo==="euroMondiale"){const em=p.euroMondiale||{},t=em.type;if(t!=="Europeo"&&t!=="Mondiale")return null;
+  else if(k.tipo==="euroMondiale"){const em=p.euroMondiale||{},t=em.type;if(!emGrande4140(t))return null;
     if(em.phase==="qualificazioni"){comp="Qualificazioni "+t;chiave=comp+"|"+(em.season||s);avv=_gare3988([...new Set((em.qualOpponents||[]).slice(em.qualMatchIdx||0))]);}
     else if(em.phase==="group"){if(!senza)return null;comp=t;chiave=t+"|"+(em.season||s)+"|senza";avv=_gare3988((em.groupOpponents||[]).slice(em.groupMatchIdx||0));}
     else{if(senza||(em.koPhase!=="r16"&&em.koPhase!=="quarti"))return null;comp=t;solo=true;turno=em.koPhase==="r16"?"Ottavi di finale":"Quarti di finale";chiave=t+"|"+(em.season||s)+"|"+em.koPhase;avv=[{n:k.opp||em.koOpponent,gara:turno}];if(!incroci3989(p,avv)[0].persone.length)return null;}}
   else if(k.tipo==="national"){const md=(p.calendar||[]).find(m=>m&&m.type==="national"&&!m.played&&m.week===(p.week||1)&&m.q440);if(!md)return null;const c=p.cammino440||{},t=(/(Mondiale|Europeo)/.exec(md.competition||"")||[])[1]||c.tipo;if(t!=="Europeo"&&t!=="Mondiale")return null;
     comp="Qualificazioni "+t;chiave=comp+"|"+(c.sT||s);const w=p.week||1;avv=_gare3988([...new Set((c.turni||[]).filter(x=>x&&!x.ris&&(x.s>s||(x.s===s&&x.w>=w))).map(x=>x.avv))]);if(!avv.length)avv=[{n:k.opp,gara:"1ª gara"}];}
   if(!chiave||fatte.includes(chiave))return null;return{comp,chiave,avv,solo,turno};}catch(_e){return null;}}
-const PER3988={Europeo:"l'Europeo",Mondiale:"il Mondiale","Coppa delle Nazioni":"la Coppa delle Nazioni","Qualificazioni Europeo":"le qualificazioni all'Europeo","Qualificazioni Mondiale":"le qualificazioni al Mondiale",Amichevoli:"la sosta delle Nazionali"};
+const _SOLOSA4140=["Ecuador","Paraguay","Perù","Venezuela","Bolivia"];/* non sono fra le 32 del Mondiale */
+const PER3988={Europeo:"l'Europeo",Mondiale:"il Mondiale","Coppa del Sudamerica":"la Coppa del Sudamerica","Coppa delle Nazioni":"la Coppa delle Nazioni","Qualificazioni Europeo":"le qualificazioni all'Europeo","Qualificazioni Mondiale":"le qualificazioni al Mondiale",Amichevoli:"la sosta delle Nazionali"};
 function _per3988(comp){return PER3988[comp]||comp;}
 /* i dati della scena breve: gli stessi della scena grande (rosa vera, CT, compagni), piu' le avversarie con chi ritrovi */
 function dati3988(p,b,opp,senza){const base=scena2461(p,{opp:opp||""},{torneo:null,comp:b.comp,...(senza?{fuori:1,motivo:senza}:{})});if(!base)return null;
@@ -1936,6 +1962,7 @@ function motivo3988(p,minimo){const soglia=(NAT_CALL_LEVEL_1485[p.nation||"Itali
 function fuoriBreve3988(p){try{if(!_breve3988()||!p||(p.proStatus||"u18")!=="pro"||(p.week||1)<=38||p.addioNaz441)return null;const s=p.season||1,nat=p.nation||"Italia";if(!NAT_CLUB_DATA[nat])return null;const t=natTorneo706(s,nat);if(!t)return null;
   const cdn=t==="Coppa delle Nazioni",em=p.euroMondiale,q=p.nationsCupQueue,wm=p.worldMemory||[],k=t+"|"+s+"|fuori";if(((p.convocazioni848||{}).tornei||[]).includes(k))return null;
   if(cdn){if((q&&(q.season||s)===s)||wm.some(m=>m&&m.type==="nations_cup"&&m.season===s))return null;if((p.nationalCaps||0)>=2&&!p.contractExpired&&!assente1482(p))return null;}
+  else if(t===SUD4140){if((em&&em.season===s)||(q&&(q.season||s)===s)||wm.some(m=>m&&(m.type==="euro_mondiale"||m.type==="nations_cup")&&m.season===s))return null;if((p.nationalCaps||0)>=3&&!p.contractExpired)return null;}/* [giro 4140] niente qualificazioni: il gruppo lo decide solo il CT */
   else{const c=p.cammino440;if((em&&em.season===s)||wm.some(m=>m&&m.type==="euro_mondiale"&&m.season===s))return null;if(!c||c.sT!==s||!c.fatto||!(c.esito&&c.esito.q)||c.tipo!==t)return null;}
   const motivo=motivo3988(p,cdn?2:3),dati=dati3988(p,{comp:t,avv:[]},"",motivo);return dati?{chiavi:["t:"+k],torneo:t,motivo,dati}:null;}catch(_e){return null;}}
 /* [giro 4026 · PO-4253, Antonio 31/12 «prima della scena della convocazione, già c'era gioca partita X e quello è uno spoiler»] FINCHÉ LA LISTA NON È USCITA NIENTE LA RIVELA.
@@ -1984,10 +2011,10 @@ function parata4088(p){try{if(!_g4088()||!p||(p.proStatus||"u18")!=="pro"||(p.we
     const camp=i===0&&st.some(t=>(t.played||0)>0),eu=!!(p.euro&&p.euro.champion);if(!camp&&!eu)return null;
     const q=p.nationsCupQueue,em=p.euroMondiale;let t=null;
     if(q&&q.active&&!q.done){if(!(q.matchIdx||0))t="la Coppa delle Nazioni";}
-    else if(em&&em.active&&!em.done){if(em.phase==="group"&&!(em.groupMatchIdx||0)&&!(em.matches||[]).length&&!_emInAttesa(em,p))t=(em.type==="Mondiale"?"il Mondiale":"l'Europeo");}/* torneo gia' cominciato: la parata resta a fine stagione */
-    else{const a=typeof attesa4026==='function'?attesa4026(p):null;if(a&&a.nome)t=/Mondiale/.test(a.nome)?"il Mondiale":/Europeo/.test(a.nome)?"l'Europeo":/Nazioni/.test(a.nome)?"la Coppa delle Nazioni":"il torneo della Nazionale";}
+    else if(em&&em.active&&!em.done){if(em.phase==="group"&&!(em.groupMatchIdx||0)&&!(em.matches||[]).length&&!_emInAttesa(em,p))t=(em.type==="Mondiale"?"il Mondiale":em.type===SUD4140?"la Coppa del Sudamerica":"l'Europeo");}/* torneo gia' cominciato: la parata resta a fine stagione */
+    else{const a=typeof attesa4026==='function'?attesa4026(p):null;if(a&&a.nome)t=/Mondiale/.test(a.nome)?"il Mondiale":/Europeo/.test(a.nome)?"l'Europeo":/Sudamerica/.test(a.nome)?"la Coppa del Sudamerica":/Nazioni/.test(a.nome)?"la Coppa delle Nazioni":"il torneo della Nazionale";}
     if(!t)return null;
-    const di={"l'Europeo":"dell'Europeo","il Mondiale":"del Mondiale","la Coppa delle Nazioni":"della Coppa delle Nazioni"}[t]||"del torneo della Nazionale";
+    const di={"l'Europeo":"dell'Europeo","il Mondiale":"del Mondiale","la Coppa delle Nazioni":"della Coppa delle Nazioni","la Coppa del Sudamerica":"della Coppa del Sudamerica"}[t]||"del torneo della Nazionale";
     return{season:sn,club:c,camp,euroWin:eu,torneo:t,di,isChampion:camp,euro:eu?p.euro:null};}catch(_e){return null;}}
 /* la parata vista: la riga di registro e il diario dicono che e' venuta prima della partenza */
 function fatta4088(p,d){if(!d)return p;const n=(d.club&&(d.club.n||d.club.name))||"club",sn=d.season||p.season||1,cosa=d.camp&&d.euroWin?"scudetto e coppa europea":d.euroWin?"la coppa europea":"lo scudetto";
@@ -2007,13 +2034,14 @@ function scaldaVolti3988(S){try{if(!S)return;const L=[...(S.compagni||[]),...[].
 function Emblema3988({nome,size=150}){const r=React.useRef(null);React.useEffect(()=>{const c=r.current;if(!c)return;try{const g=c.getContext("2d");g.clearRect(0,0,320,320);emblemaComp1360(g,160,160,146,COMP3988[nome]||COMP3988["Coppa delle Nazioni"]);}catch(_e){}},[nome]);
   return <_CANVAS3981 ref={r} data-cpm="emblema3988" width={320} height={320} style={{width:size,height:size,display:"block",filter:"drop-shadow(0 14px 30px rgba(0,0,0,.55))"}}/>;}
 /* la sigla del torneo: l'Europeo e' una corona di dodici stelle d'oro che si compone sul blu, il Mondiale un globo con le orbite d'oro */
-function Sigla3988({S}){const eu=S.torneo==="Europeo",oro="#f5c542",R=122,naz=(eu?EU3988:["Brasile","Argentina","Francia","Spagna","Giappone","Marocco","Stati Uniti","Senegal","Australia"]).filter(n=>n!==S.nation);
+function Sigla3988({S}){const eu=S.torneo==="Europeo",su=S.torneo===SUD4140,oro="#f5c542",R=122,naz=(eu?EU3988:su?SA4140:["Brasile","Argentina","Francia","Spagna","Giappone","Marocco","Stati Uniti","Senegal","Australia"]).filter(n=>n!==S.nation);
   const st="M0-10 2.5-3.2 9.5-3.1 3.9 1.2 5.9 8.1 0 4 -5.9 8.1 -3.9 1.2 -9.5-3.1 -2.5-3.2Z";
   return(<div data-cpm="sigla3988" data-torneo={S.torneo} style={{position:"relative",width:300,height:300,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,...((typeof window!=="undefined"&&window.innerHeight<700)?{transform:"scale(.78)",margin:"-44px 0 -30px"}:{})}}>
-    <span style={{position:"absolute",inset:-90,borderRadius:RAD.pill,background:"radial-gradient(circle,"+(eu?"rgba(46,108,240,.75)":"rgba(245,197,66,.42)")+" 0%,"+(eu?"rgba(18,48,140,.45)":"rgba(140,96,20,.25)")+" 42%,rgba(4,8,18,0) 70%)",animation:"cpm2461In .8s ease-out both"}}/>
+    <span style={{position:"absolute",inset:-90,borderRadius:RAD.pill,background:"radial-gradient(circle,"+(eu?"rgba(46,108,240,.75)":su?"rgba(30,170,90,.7)":"rgba(245,197,66,.42)")+" 0%,"+(eu?"rgba(18,48,140,.45)":su?"rgba(8,84,44,.45)":"rgba(140,96,20,.25)")+" 42%,rgba(4,8,18,0) 70%)",animation:"cpm2461In .8s ease-out both"}}/>
     {Array.from({length:10},(_, i)=><span key={"r"+i} style={{position:"absolute",left:"50%",top:"50%",width:4,height:230,marginLeft:-2,transformOrigin:"50% 0",transform:"rotate("+i*36+"deg)",background:"linear-gradient(180deg,"+(eu?"rgba(150,190,255,.0)":"rgba(255,226,140,0)")+" 30%,"+(eu?"rgba(150,190,255,.35)":"rgba(255,226,140,.32)")+" 60%,rgba(255,255,255,0))",animation:"cpm3988Raggio 2.6s ease-in-out "+(i%5)*0.16+"s infinite alternate"}}/>)}
     <svg width="300" height="300" viewBox="-150 -150 300 300" aria-hidden style={{position:"absolute",inset:0,overflow:"visible"}}>
-      {eu?<g style={{animation:"cpm3988Gira 26s linear infinite",transformOrigin:"0 0"}}>{Array.from({length:12},(_, i)=>{const a=i*Math.PI/6-Math.PI/2;return <g key={i} transform={"translate("+(Math.cos(a)*R).toFixed(1)+" "+(Math.sin(a)*R).toFixed(1)+")"}><path d={st} fill={oro} style={{animation:"cpm3988Stella .55s cubic-bezier(.2,.9,.3,1.3) "+(0.15+i*0.09).toFixed(2)+"s both"}}/></g>;})}</g>
+      {su?<g style={{animation:"cpm3988Gira 40s linear infinite",transformOrigin:"0 0"}}>{/* [giro 4140] il sole che gira: sedici raggi, uno lungo e uno corto */}{Array.from({length:16},(_, i)=><g key={i} transform={"rotate("+i*22.5+")"}><path d={i%2?"M-5 -94 L0 -116 L5 -94Z":"M-8 -94 L0 -134 L8 -94Z"} fill={oro} style={{animation:"cpm3988Stella .55s cubic-bezier(.2,.9,.3,1.3) "+(0.15+i*0.06).toFixed(2)+"s both"}}/></g>)}</g>
+        :eu?<g style={{animation:"cpm3988Gira 26s linear infinite",transformOrigin:"0 0"}}>{Array.from({length:12},(_, i)=>{const a=i*Math.PI/6-Math.PI/2;return <g key={i} transform={"translate("+(Math.cos(a)*R).toFixed(1)+" "+(Math.sin(a)*R).toFixed(1)+")"}><path d={st} fill={oro} style={{animation:"cpm3988Stella .55s cubic-bezier(.2,.9,.3,1.3) "+(0.15+i*0.09).toFixed(2)+"s both"}}/></g>;})}</g>
         :[[0,"26s"],[60,"32s"],[120,"38s"]].map(([g,d],i)=><g key={i} transform={"rotate("+g+")"}><ellipse rx={138} ry={52} fill="none" stroke={oro} strokeWidth="1.6" strokeDasharray="700" opacity=".8" style={{animation:"cpm3988Orbita 1.3s ease-out "+(0.2+i*0.25)+"s both"}}/><circle r="5" fill={oro}><animateMotion dur={(3+i*0.7)+"s"} repeatCount="indefinite" path="M-138 0A138 52 0 1 1 138 0A138 52 0 1 1 -138 0"/></circle></g>)}
     </svg>
     <div style={{position:"relative",animation:"cpm2461Flip .9s cubic-bezier(.2,0,0,1) .35s both"}}><Emblema3988 nome={S.torneo} size={156}/></div>
@@ -2207,7 +2235,7 @@ function Convocati2461({dati,onChiudi}){
           <g clipPath="url(#sag2461)"><rect x="-30" y="0" width="26" height="104" fill="url(#luce2461)" style={{animation:"cpm2461Luce 1.2s ease-in-out .8s both"}}/></g>
         </svg>
       </div>
-      <div style={{...occh,color:_C2461.oro,animation:"cpm2461In .4s ease-out .6s both"}}>{torneo?"La tua maglia per "+(S.torneo==="Mondiale"?"il Mondiale":"l'Europeo"):"La tua prima maglia della Nazionale"}</div>
+      <div style={{...occh,color:_C2461.oro,animation:"cpm2461In .4s ease-out .6s both"}}>{torneo?"La tua maglia per "+(S.torneo==="Mondiale"?"il Mondiale":S.torneo===SUD4140?"la Coppa del Sudamerica":"l'Europeo"):"La tua prima maglia della Nazionale"}</div>
       <div style={{fontSize:FS.bodyLg,color:_C2461.testo,animation:"cpm2461In .4s ease-out .9s both"}}>{S.flag} {S.nation} · numero {S.num} · presenza n. {S.caps+1}</div>
     </div>);}
   else if(k==="notte")corpo=(<div key="no" style={{flex:1,display:"flex",flexDirection:"column",justifyContent:_giu,alignItems:"center",textAlign:"center",gap:SP.md,position:"relative"}}>
@@ -2299,7 +2327,7 @@ function Convocati2461({dati,onChiudi}){
         <div style={{background:_C2461.rosso,color:"#ffffff",fontSize:FS.caption,fontWeight:FW.black,padding:"0 "+SP.sm+"px",display:"flex",alignItems:"center",letterSpacing:1}}>ULTIM'ORA</div>
         <div style={{flex:1,background:_quadri2797()?"rgba(8,12,24,0.88)":"rgba(255,255,255,0.08)",overflow:"hidden",position:"relative"}}>
           <span style={{position:"absolute",display:"block",whiteSpace:"nowrap",top:4,fontSize:FS.caption,fontWeight:FW.bold,color:_C2461.testo,animation:"cpm2461Ticker 9s linear infinite"}}>
-            {chi?(S.flag+" "+S.nation+" · "+S.titoloGrande.toLowerCase()+" "+(S.al||("al "+S.torneo))+(S.host?" in "+S.host:"")+(S.gol>0?" · "+S.gol+" gol per "+S.eroe:"")):vig?(S.flag+" "+S.nation+" – "+S.opp+" "+S.oppFlag+" · "+(S.fase==="final"?"finale":"semifinale")+" "+(S.del||("del "+S.torneo))+" domani"+(S.host?" in "+S.host:"")+" · "+S.ct+" ha deciso la formazione"):<>{S.flag} {S.nation} · {S.ct} ha scelto i {S.n} per {S.torneo==="Europeo"?"l'":"il "}{S.torneo}{S.host?" in "+S.host:""}{_g4026()&&["annuncio","apertura","reparto","lista"].includes(k)?"":<> · c'è anche {S.eroe}</>}</>}</span>
+            {chi?(S.flag+" "+S.nation+" · "+S.titoloGrande.toLowerCase()+" "+(S.al||("al "+S.torneo))+(S.host?" in "+S.host:"")+(S.gol>0?" · "+S.gol+" gol per "+S.eroe:"")):vig?(S.flag+" "+S.nation+" – "+S.opp+" "+S.oppFlag+" · "+(S.fase==="final"?"finale":"semifinale")+" "+(S.del||("del "+S.torneo))+" domani"+(S.host?" in "+S.host:"")+" · "+S.ct+" ha deciso la formazione"):<>{S.flag} {S.nation} · {S.ct} ha scelto i {S.n} per {S.torneo==="Europeo"?"l'":S.torneo===SUD4140?"la ":"il "}{S.torneo}{S.host?" in "+S.host:""}{_g4026()&&["annuncio","apertura","reparto","lista"].includes(k)?"":<> · c'è anche {S.eroe}</>}</>}</span>
         </div>
       </div>}
       {fermo(b)?<Leggi key={"l"+b}>{corpo}</Leggi>:corpo}
@@ -4789,7 +4817,7 @@ function migratePlayer(player){if(typeof window!=="undefined"&&window.__CPM_NO_G
     //   ⚠️ migratePlayer è TOP-LEVEL: natOppPool/NAT_POOL_* vivono in CareerApp → pool INLINE (specchio 1:1
     //   delle const di CareerApp — se cambiano lì, cambiare anche qui).
     if(newP.euroMondiale?.active&&!newP.euroMondiale.host){
-      const _hp41=(newP.euroMondiale.type==="Mondiale")?["Italia","Spagna","Francia","Germania","Inghilterra","Portogallo","Olanda","Belgio","Brasile","Argentina"]:["Italia","Spagna","Francia","Germania","Inghilterra","Portogallo","Olanda","Belgio"];
+      const _hp41=newP.euroMondiale.type===SUD4140?SA4140:(newP.euroMondiale.type==="Mondiale")?["Italia","Spagna","Francia","Germania","Inghilterra","Portogallo","Olanda","Belgio","Brasile","Argentina"]:["Italia","Spagna","Francia","Germania","Inghilterra","Portogallo","Olanda","Belgio"];
       newP={...newP,euroMondiale:{...newP.euroMondiale,host:_hp41[hashStr((newP.nation||"Italia")+(newP.euroMondiale.type||"Europeo")+(newP.euroMondiale.season||newP.season||1)+"|host")%Math.max(1,_hp41.length)]||"Italia"}};
       changed=true;
     }
@@ -5232,7 +5260,7 @@ function posto1426(n,prep){const P={"":["il ","l'"],"a":["al ","all'"],"di":["de
 function alPosto1426(n){return posto1426(n,"a");}
 /* [giro 1426] Le nazionali vogliono l'articolo: «contro la Francia», «dal Portogallo», «contro gli Stati Uniti»
    (prima «contro Francia», «Sconfitti in FINALE da Francia»). I club restano come sono («contro FC Sardo»). */
-const _NAZ1426={"Italia":"f","Spagna":"f","Francia":"f","Germania":"f","Inghilterra":"fv","Portogallo":"m","Brasile":"m","Argentina":"fv","Olanda":"fv","Belgio":"m","Uruguay":"mv","Croazia":"f","Messico":"m","Colombia":"f","Svizzera":"f","Danimarca":"f","Marocco":"m","Senegal":"m","Giappone":"m","Stati Uniti":"p","Serbia":"f","Polonia":"f","Svezia":"f","Turchia":"f","Corea del Sud":"f","Nigeria":"f","Cile":"m","Australia":"fv","Camerun":"m","Egitto":"mv","Ghana":"m","Canada":"m"};
+const _NAZ1426={"Italia":"f","Spagna":"f","Francia":"f","Germania":"f","Inghilterra":"fv","Portogallo":"m","Brasile":"m","Argentina":"fv","Olanda":"fv","Belgio":"m","Uruguay":"mv","Croazia":"f","Messico":"m","Colombia":"f","Svizzera":"f","Danimarca":"f","Marocco":"m","Senegal":"m","Giappone":"m","Stati Uniti":"p","Serbia":"f","Polonia":"f","Svezia":"f","Turchia":"f","Corea del Sud":"f","Nigeria":"f","Cile":"m","Ecuador":"mv","Paraguay":"m","Perù":"m","Venezuela":"m","Bolivia":"f","Australia":"fv","Camerun":"m","Egitto":"mv","Ghana":"m","Canada":"m"};
 const _ART1426={"":{f:"la ",m:"il ",fv:"l'",mv:"l'",p:"gli "},"contro":{f:"contro la ",m:"contro il ",fv:"contro l'",mv:"contro l'",p:"contro gli "},"da":{f:"dalla ",m:"dal ",fv:"dall'",mv:"dall'",p:"dagli "},"di":{f:"della ",m:"del ",fv:"dell'",mv:"dell'",p:"degli "},"a":{f:"alla ",m:"al ",fv:"all'",mv:"all'",p:"agli "},"con":{f:"con la ",m:"con il ",fv:"con l'",mv:"con l'",p:"con gli "}};
 /* [giro 1783 · PO-2010] «La prima maglia della Italia»: MISURATO in tre carriere vere (diario, esordio in Nazionale). Nella tabella
    l'Italia era «f» invece di «fv», cioe' «della/la/alla Italia». Ora un nome che comincia per vocale prende sempre l'apostrofo
@@ -5655,14 +5683,14 @@ function fatto3956(p){try{
       LEGA=["campioni","fine","primi","vittorie","imbattuti","derby"],PERS=["primo-gol","traguardo","tripletta","arrivo","ritorno","doppietta","decisivo","assist","gol"];
     let T=null;
     if(inf){const n=p.injuryWeeks;T={k:"infortunio",v:["Stop forzato: ancora "+n+(n===1?" settimana":" settimane")+" ai box. Recupera bene, il campo ti aspetta.","Il fisico chiede una pausa: "+n+(n===1?" settimana":" settimane")+" e torni. Io intanto tengo caldo il microfono."],c:["Ancora "+n+(n===1?" settimana":" settimane")+" di stop. Dalla cabina si sente la mancanza: torna presto.","Infortunio in corso, "+n+(n===1?" settimana":" settimane")+" di recupero. Un campione si vede anche da come rientra."]};}
-    else if((tt==="Europeo"||tt==="Mondiale")&&E.phase!=="done"){
-      const al=tt==="Mondiale"?"al Mondiale":"all'Europeo",del=tt==="Mondiale"?"del Mondiale":"dell'Europeo",G=(E.groupOpponents||[]).filter(Boolean),N=G.length||3,ix=E.groupMatchIdx|0,op=G[ix],oc=op?" "+artNaz1426(op,"contro"):"",oC=op?" "+artNaz1426(op,"con"):"";
+    else if(emGrande4140(tt)&&E.phase!=="done"){
+      const al=tt==="Mondiale"?"al Mondiale":tt===SUD4140?"alla Coppa del Sudamerica":"all'Europeo",del=tt==="Mondiale"?"del Mondiale":tt===SUD4140?"della Coppa del Sudamerica":"dell'Europeo",G=(E.groupOpponents||[]).filter(Boolean),N=G.length||3,ix=E.groupMatchIdx|0,op=G[ix],oc=op?" "+artNaz1426(op,"contro"):"",oC=op?" "+artNaz1426(op,"con"):"";
       if(E.phase==="qualificazioni"){let q=null;try{q=qual1662(p,E);}catch(_e){}const tx=q&&q.g&&q.tot?" Gara "+q.g+" di "+q.tot+".":"";
         T={k:"torneo",v:["Qualificazioni "+del+" in corso: ogni punto avvicina la Nazionale al torneo."+tx,"Il campionato aspetta: questa settimana si lotta per un posto "+al+"."+tx],c:["Settimana di qualificazioni "+del+". Il torneo si costruisce adesso, punto dopo punto."+tx,"Maglia azzurra e posta in gioco alta: si decide chi va "+al+"."+tx]};}
       else if(E.phase==="group"||!E.phase){
         const prima=ix===0,ultima=ix>=N-1&&N>1;let st=0;/* 0 in gioco · 1 gia' qualificata · -1 gia' eliminata: la stessa classifica del girone, con la peggiore e la migliore ultima gara */
         if(ultima&&op&&typeof qualGirone1254==="function"){try{const gm=E.groupMatches||[],tag=(E.type||"Euro")+"|"+(E.season||p.season||1),P=(a,b)=>qualGirone1254(nz,G,[...gm,{opp:op,homeScore:a,awayScore:b,won:a>b,drew:a===b}],tag);const peg=P(0,3),mig=P(3,0);st=peg?1:!mig?-1:0;if(st===1){const I=(a,b)=>natGroupTable(nz,G,[...gm,{opp:op,homeScore:a,awayScore:b,won:a>b,drew:a===b}],tag).findIndex(r=>r&&r.isPlayer);st=I(0,3)===0?2:I(3,0)>0?3:1;}}catch(_e){}}
-        T={k:"torneo",v:[prima?"Si parte! La Nazionale debutta "+al+oc+". Il campionato per ora lo lasciamo da parte.":ultima?(st===1?"Già agli ottavi "+del+": l'ultima del girone"+oc+" vale il primo posto.":st===2?"Primo posto del girone già vostro: l'ultima"+oc+" serve a rifiatare e a non farsi male.":st===3?"Agli ottavi "+del+" da seconda: l'ultima del girone"+oc+" non cambia la posizione.":st===-1?(tt==="Mondiale"?"Il Mondiale":"L'Europeo")+" per voi è chiuso: l'ultima del girone"+oc+" è solo per l'onore.":"Ultima del girone "+del+oc+": dentro o fuori. Tutti con te!"):"Girone "+del+": "+ix+(ix===1?" gara":" gare")+" su "+N+(op?", adesso"+oc:"")+". Il campionato può aspettare.",
+        T={k:"torneo",v:[prima?"Si parte! La Nazionale debutta "+al+oc+". Il campionato per ora lo lasciamo da parte.":ultima?(st===1?(tt===SUD4140?"Già ai quarti ":"Già agli ottavi ")+del+": l'ultima del girone"+oc+" vale il primo posto.":st===2?"Primo posto del girone già vostro: l'ultima"+oc+" serve a rifiatare e a non farsi male.":st===3?(tt===SUD4140?"Ai quarti ":"Agli ottavi ")+del+" da seconda: l'ultima del girone"+oc+" non cambia la posizione.":st===-1?(tt==="Mondiale"?"Il Mondiale":tt===SUD4140?"La Coppa del Sudamerica":"L'Europeo")+" per voi è "+(tt===SUD4140?"chiusa":"chiuso")+": l'ultima del girone"+oc+" è solo per l'onore.":"Ultima del girone "+del+oc+": dentro o fuori. Tutti con te!"):"Girone "+del+": "+ix+(ix===1?" gara":" gare")+" su "+N+(op?", adesso"+oc:"")+". Il campionato può aspettare.",
           prima?"Esordio "+al+(op?oC:"")+": emozione da prima volta, anche per me.":ultima?(st===1?"Qualificazione in tasca"+(op?": "+oc.trim()+" si gioca il primo posto":": ora il primo posto")+".":st===2?"Girone vinto in anticipo: nell'ultima"+oc+" si può far rifiatare qualcuno.":st===3?"Qualificazione in tasca, secondo posto sicuro: l'ultima"+oc+" è solo una rifinitura.":st===-1?"Girone andato: l'ultima"+oc+" vale l'orgoglio.":"Giornata decisiva "+al+(op?oC:"")+": si gioca tutto in novanta minuti."):"Settimana di Nazionale: "+ix+(ix===1?" partita giocata":" partite giocate")+" su "+N+(op?", ora"+oc:"")+"."],
           c:[prima?"Prima giornata "+del+(op?": la Nazionale"+oc:"")+". Il microfono è pronto, la voce un po' meno.":ultima?(st===1?"Qualificati: l'ultima del girone"+oc+" decide il primo posto.":st===2?"Primi del girone con una gara d'anticipo: l'ultima"+oc+" è solo da amministrare.":st===3?"Secondi nel girone, ormai certi: l'ultima"+oc+" non muove la classifica.":st===-1?"Torneo compromesso: l'ultima del girone"+oc+" è da giocare con dignità.":"Ultima giornata del girone "+del+oc+". Qui non c'è domani: si dice tutto stasera."):"Girone "+del+": "+ix+(ix===1?" gara disputata":" gare disputate")+" su "+N+(op?", poi"+oc:"")+". Si fa sul serio.",
           prima?"Il torneo comincia"+(op?oC:"")+": i taccuini sono aperti, le cartine pronte.":ultima?(st===1?"Ottavi in tasca: resta l'ultima"+oc+" per il primo posto.":st===2?"Girone già archiviato: resta l'ultima"+oc+", a primo posto già vostro.":st===3?"Ottavi assicurati, secondo posto fisso: resta l'ultima"+oc+".":st===-1?"Restano novanta minuti"+oc+": onore e basta.":"Resta una gara nel girone"+(op?","+oc:"")+". Il conto lo faremo al fischio finale."):"Siamo a "+ix+" su "+N+" nel girone"+(op?": avanti"+oC:"")+"."]};}
