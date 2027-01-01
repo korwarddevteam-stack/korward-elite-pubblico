@@ -34,7 +34,7 @@ ok('A3 col motore che ha deciso, il tiro corto si puo\' deviare e il punto si ce
 /* ---------------- B. partite ---------------- */
 const CASI = [{ nome: 'Paolo Riva', largo: 9, ferma: 88 }, { nome: 'Luca Neri', largo: 9, ferma: 88 }, { nome: 'Collaudo Salienti', largo: 6, ferma: 88 }];
 async function partita(c, rosso, k) {
-  const init = { __CPM_PRESENT: 1, __CPM_CINE: 1, __CPM_DEV804_LARGO: c.largo, __CPM_VIS804: [], __CPM_REC: 1 };
+  const init = { __CPM_PRESENT: 1, __CPM_CINE: 1, __CPM_DEV804_LARGO: c.largo, __CPM_VIS804: [], __CPM_DEV628: [], __CPM_REC: 1 };
   if (rosso) init.__CPM_NO_G804 = true;
   const A = await apriCarriera166({ init, nome: c.nome, vel: '2', glb: true, reseed: 1000 + 77 * k });
   let o = { nome: c.nome, vis: [], dev: [], minMax: 0, note: [] };
@@ -45,12 +45,17 @@ async function partita(c, rosso, k) {
     o.minMax = r.minMax || 0;
     o.dev = await A.page.evaluate(() => (window.__CPM_DEV796 || []).filter(x => x.dev).map(x => x.min));
     o.vis = await A.page.evaluate(() => (window.__CPM_VIS804 || []).map(x => ({ min: x.min, vista: x.vista, fd: x.fd, dmin: x.dmin, chi: x.chi, dArm: x.dArm == null ? null : x.dArm })));
+    o.lontani = await A.page.evaluate(() => (window.__CPM_DEV628 || []).filter(x => x.no === 'lontano').length);
   } catch (e) { o.note.push(String(e.message).slice(0, 140)); }
   o.errs = A.errs.slice(0, 3); await A.b.close(); A.srv.close(); return o;
 }
 async function braccio(rosso) {
   const P = [];
   for (let i = 0; i < CASI.length; i += 2) P.push(...await Promise.all(CASI.slice(i, i + 2).map((c, j) => partita(c, rosso, i + j))));
+  /* [giro 4072] dal giro 3943 chi parte troppo lontano non finge il tocco: «lontano» e' una rinuncia giusta del 3D, e dove parte il difensore cambia da una corsa all'altra (dArm 2,1-3,7 u sulla stessa partita; su GitHub
+     una volta su cinque appena oltre). SOLO nel verde e SOLO se la deviazione mancante e' una rinuncia «lontano» la partita si rigioca UNA volta, e vale la seconda. Ogni altro motivo resta rosso subito. */
+  if (!rosso) for (let i = 0; i < P.length; i++) { const p = P[i], manca = p.dev.filter(m => { const v = p.vis.find(x => x.min === m); return !v || v.vista !== 1; }).length;
+    if (manca && p.lontani >= manca) { console.log(`  ${p.nome}: ${manca} non mostrata, difensore troppo lontano: si rigioca una volta`); P[i] = await partita(CASI[i], rosso, i); } }
   const dev = P.flatMap(p => p.dev.map(m => ({ nome: p.nome, min: m, v: p.vis.find(x => x.min === m) || null })));
   const giud = P.every((p, i) => p.minMax >= CASI[i].ferma && p.errs.length === 0 && !p.note.length) && dev.length >= 4;
   const viste = dev.filter(d => d.v && d.v.vista === 1 && d.v.fd != null && d.v.fd <= 0.6).length;
