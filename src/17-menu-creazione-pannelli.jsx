@@ -1969,6 +1969,29 @@ function vela4026(p){if(!p||!_g4026()||(p.proStatus||"u18")!=="pro")return p;try
     if(sua("euroMondiale")||(em&&em.active&&!em.done&&_emInAttesa(em,p)&&(em.phase==="group"||(em.phase==="qualificazioni"&&em.qualDone&&em.qualQualified))&&!V.includes(em.type+"|"+(em.season||s)))||(em&&em.active&&!em.done&&_emInAttesa(em,p)&&em.phase==="qualificazioni"&&!em.qualDone&&!(em.qualMatchIdx||0)&&!V.includes("Qualificazioni "+em.type+"|"+(em.season||s))))n.euroMondiale=null;
     M.v=Object.keys(n).length?{...p,...n}:p;_mem4026.set(M.v,{a,v:M.v});return M.v;}catch(_e){return p;}}
 /* la lista si e' aperta: la riga di registro rimasta in attesa si scrive adesso, e in campo non si ripete l'avviso */
+/* [giro 4088 · PO-4315, Antonio 01/01 «la parata con i tifosi del club, dopo una stagione di trofei, deve avvenire prima della competizione con la nazionale
+   e non dopo, altrimenti non ha senso»] Prima la parata viveva solo nella fine stagione, che si chiude DOPO l'estate: negli anni con Europeo, Mondiale o Coppa
+   delle Nazioni l'ordine era campionato → lista del CT → torneo → parata. Ora alla W.39, se il club ha vinto (stesse regole della fine stagione: primo in
+   classifica o coppa europea; da svincolato niente) e il torneo della Nazionale deve ancora cominciare (la lista e' in attesa, o nessuna gara giocata), il
+   tasto grande porta prima alla parata; vista, p.parata4088 = stagione e la fine stagione non la ripete. Torneo gia' cominciato (salvataggi di prima): la
+   parata resta a fine stagione, come prima. Negli anni senza torneo niente cambia. Rosso __CPM_NO_G4088. */
+function _g4088(){return !(typeof window!=='undefined'&&window.__CPM_NO_G4088);}
+function vista4088(p,s){return _g4088()&&!!p&&p.parata4088!=null&&p.parata4088===(s==null?(p.season||1):s);}
+function parata4088(p){try{if(!_g4088()||!p||(p.proStatus||"u18")!=="pro"||(p.week||1)<=38)return null;const sn=p.season||1;
+    if((p.seasonClosedAt||0)===sn||vista4088(p,sn)||(typeof svincAnno1353==='function'&&svincAnno1353(p,sn)))return null;
+    const st=ordinaClassifica259(p.standings||[],(a,b)=>b.pts-a.pts||b.gd-a.gd||b.gf-a.gf),c=p.club||{},i=st.findIndex(t=>t.id===(c.id||c.n)||(t.n||t.name)===(c.n||c.name));
+    const camp=i===0&&st.some(t=>(t.played||0)>0),eu=!!(p.euro&&p.euro.champion);if(!camp&&!eu)return null;
+    const q=p.nationsCupQueue,em=p.euroMondiale;let t=null;
+    if(q&&q.active&&!q.done){if(!(q.matchIdx||0))t="la Coppa delle Nazioni";}
+    else if(em&&em.active&&!em.done){if(em.phase==="group"&&!(em.groupMatchIdx||0)&&!(em.matches||[]).length&&!_emInAttesa(em,p))t=(em.type==="Mondiale"?"il Mondiale":"l'Europeo");}/* torneo gia' cominciato: la parata resta a fine stagione */
+    else{const a=typeof attesa4026==='function'?attesa4026(p):null;if(a&&a.nome)t=/Mondiale/.test(a.nome)?"il Mondiale":/Europeo/.test(a.nome)?"l'Europeo":/Nazioni/.test(a.nome)?"la Coppa delle Nazioni":"il torneo della Nazionale";}
+    if(!t)return null;
+    const di={"l'Europeo":"dell'Europeo","il Mondiale":"del Mondiale","la Coppa delle Nazioni":"della Coppa delle Nazioni"}[t]||"del torneo della Nazionale";
+    return{season:sn,club:c,camp,euroWin:eu,torneo:t,di,isChampion:camp,euro:eu?p.euro:null};}catch(_e){return null;}}
+/* la parata vista: la riga di registro e il diario dicono che e' venuta prima della partenza */
+function fatta4088(p,d){if(!d)return p;const n=(d.club&&(d.club.n||d.club.name))||"club",sn=d.season||p.season||1,cosa=d.camp&&d.euroWin?"scudetto e coppa europea":d.euroWin?"la coppa europea":"lo scudetto";
+  return{...p,parata4088:sn,log:[`🚌 Parata con i tifosi del ${n} per ${cosa}: adesso ${d.torneo}.`,...(p.log||[])].slice(0,60),
+    diary:capDiary([...(p.diary||[]),{season:sn,week:39,type:"parata4088",e:"🚌",headline:"La città in festa",body:`Parata del ${n} per ${cosa}, prima di partire per ${d.torneo}.`,color:TH.goldText}])};}
 function rivela4026(p){const L=p.lista4026,n={...p,vista4026:(p.season||1)+"|"+(p.week||1)};delete n.lista4026;return L&&L.log?{...n,log:[L.log,...(p.log||[])].slice(0,60)}:n;}
 /* nella Home, al posto della prossima partita: la stessa carta per tutti */
 function Lista4026({player,per,nome}){const nd=NAT_DATA[player.nation||"Italia"]||{flag:"🏳️"};
