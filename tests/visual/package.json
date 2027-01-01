@@ -3275,6 +3275,7 @@
     "home-2254": "node home-2254.mjs && node home-2254.mjs --rosso",
     "guida-2255": "node guida-2255.mjs && node guida-2255.mjs --rosso",
     "testo-2256": "CPM_SCHERMATE=carriera,fine-partita CPM_OUT=out/testo-2256 node testo-grande-400.mjs && (CPM_ROSSO400=2256 CPM_SCHERMATE=carriera,fine-partita CPM_OUT=out/testo-2256r node testo-grande-400.mjs; test $? -ne 0)",
+    "tifosi-4143": "node tifosi-4143.mjs",
     "viso-2536": "node viso-2536.mjs",
     "bandiere-2538": "node bandiere-2538.mjs",
     "pullman-gente-2535": "node pullman-gente-2535.mjs",
