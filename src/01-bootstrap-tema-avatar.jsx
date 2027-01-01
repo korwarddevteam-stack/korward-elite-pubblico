@@ -577,14 +577,14 @@ function candidatiEroe23(avatarId){
   const av=(typeof AVATARS!=='undefined'&&AVATARS.find(a=>a.id===(avatarId|0)))||null;const lab=String(av&&av.label||"").toLowerCase();
   const k=/scura/.test(lab)?"s":/ambrata/.test(lab)?"a":/olivastra/.test(lab)?"o":"c";
   const h=/biondi/.test(lab)?"biondi":/ramati|rossi/.test(lab)?"rossi":/neri/.test(lab)?"neri":"castani";
-  const giov=I.g.filter(r=>r.e<=23);
+  const giov=I.g.filter(r=>r.e<=23&&r.n<=1000);
   let c=giov.filter(r=>r.k===k&&r.h===h);if(c.length<4)c=c.concat(giov.filter(r=>r.k===k&&r.h!==h));
   return c.slice(0,24).map(r=>r.n);
 }
 /* [giro 2308 · PO-2535] CHI E' L'EROE SI DICHIARA IN UN PUNTO SOLO. Lo faceva soltanto CareerApp: nei provini, che vengono prima della carriera, il corpo dell'eroe prendeva un volto
    sorteggiato dal nome e non quello scelto alla creazione (misurato dal menu: scelto 1, in campo 63, lo stesso di un avversario), ne' altezza e peso scelti; e chi cominciava una carriera
    nuova dopo averne aperta un'altra aveva ancora i dati di quella. Lo chiamano CareerApp, TrialFlow (club granata) e OffersScreen. */
-function pubblicaEroe23(player){if(typeof window!=='undefined'){try{window.__CPM_EROE23={nome:player&&player.name,volto:(player&&player.voltoEroe!=null)?player.voltoEroe:null,avatarId:player?(player.avatarId|0):0,ruolo:(player&&player.position)||'Attaccante',col:player&&player.club&&player.club.c,col2:player&&player.club&&player.club.c2,club:player&&player.club&&(player.club.name||player.club.n),cm:player&&player.altezzaCm,kg:player&&player.pesoKg,sponsor:(player&&player.clubSponsor)||null,stagione:(player&&player.season)||1};}catch(_e){}}}
+function pubblicaEroe23(player){if(typeof window!=='undefined'){try{window.__CPM_EROE23={nome:player&&player.name,volto:(player&&player.voltoEroe!=null)?player.voltoEroe:null,avatarId:player?(player.avatarId|0):0,noti:player&&Array.isArray(player.volti4276)?player.volti4276:null,ruolo:(player&&player.position)||'Attaccante',col:player&&player.club&&player.club.c,col2:player&&player.club&&player.club.c2,club:player&&player.club&&(player.club.name||player.club.n),cm:player&&player.altezzaCm,kg:player&&player.pesoKg,sponsor:(player&&player.clubSponsor)||null,stagione:(player&&player.season)||1};}catch(_e){}}}
 function _eroe23(){try{return (typeof window!=='undefined'&&window.__CPM_EROE23)||null;}catch(_e){return null;}}
 function voltoEroeId23(){const E=_eroe23();if(!E)return null;if(E.volto)return E.volto;const c=candidatiEroe23(E.avatarId);return c.length?c[0]:null;}
 /* da (tipo, chiave) al numero del volto; null = nessun volto (resta il riquadro neutro) */
@@ -602,6 +602,45 @@ const VOCE3781={chi:"corrado-bertelli",n:9002,f:"voci/corrado-bertelli.webp",da:
 const _g3781=()=>typeof window!=='undefined'&&!window.__CPM_NO_G3781;
 const ACCESO3759=true;/* Antonio 29/12 19:29 «Quello nuovo!» */
 const _g3759=()=>typeof window!=='undefined'&&!window.__CPM_NO_G3759&&(ACCESO3759||!!window.__CPM_G3759);
+/* [giro 4049 · PO-4276, Antonio 31/12 «Volti secondo la nazione, te lo stavo per chiedere!» e 1/1 «procedi»] IL VOLTO SEGUE LA NAZIONE.
+   Prima il volto era un sorteggio sul nome fra tutti i 930: un giapponese poteva avere i capelli rossi, uno svedese la pelle scura sette volte su dieci.
+   Ora ogni volto ha un GRUPPO D'ASPETTO dato a vista (fogli di provini, 1/1/2027; una lettera per numero in VISTA4276):
+   N chiaro biondo o rosso · E chiaro castano o moro · M mediterraneo · L olivastro scuro · X di origini miste · B nero · A dell'Asia orientale (1101-1148).
+   La nazione si ricava dal NOME (i gruppi di nomi di src/09): funziona in ogni schermata e in 3D senza cambiare chi chiama. Ogni nazione ha PIU' aspetti, con un peso:
+   nessun Paese ha una faccia sola. Dove nome e origine lo dicono (Moussa, Rachid) il nome comanda. Chi ha lo stesso nome ha lo stesso volto, da compagno e da avversario.
+   Chi ha gia' una carriera tiene le facce che conosce: player.volti4276 e' l'elenco dei nomi noti il giorno dell'aggiornamento (src/17 migratePlayer); le carriere nuove
+   nascono con l'elenco vuoto. L'eroe e lo staff non passano di qui. Rosso __CPM_NO_G4049. Guardiano `npm run volti-nazione-4049`. */
+const VISTA4276="EBMXNL--EMXMXXM-XBNMEXMMBMXEE-XNMNNXEENNXMN-MNXNMBNLMMMMLM-BMMMXMMMMMXME-MMMBMMXELMBNX-LMXMMLMEMXMLB-EMEXLXMMXXNELX-EMLNEXNMMXMMX-MEXMNMEXXMBXE-XBXXXNNEEMNMXN-MNNMLMNMXBLMX-NXXMMBXBMMNMB-BMEMLXMMLBMMN-XMEXMMMLMENNME-MBEXMNLNMXXBE-LMBMMLNELXXMN-MBMBLXLMMBLMBL-BXLBBEXEMMNEB-EMXMMLXMEXMLN-MMMMMLXNBELLN-BEMXBEBMMNLMMB-MELMMLMENBMXX-NNXEXXLMBXMXM-XLELMMNXMLEBEM-BXXNNEMXXXMME-XMMXEMMMMMNEN-ELMMNNXXMMEME-NBLBMMLMMLXBMX-XBBLMBMNXXNXM-MMMBMNEXMEMEM-XEMBXXELBLXMLB-LXMMMMMBBBXLE-XLMNMEMNBEBXM-ELLBBNBENNMBN-NMXEBBXNXMMNME-BXNMXXMBMBMMX-BXLNLLMMEMNBL-MMNXXBBELMLXXN-MNXLELMLXMNXM-XXXBLLMEXMNMM-NLXXXMXNMENMX-XMLXNLMMXMXMXM-NMENMEEXMLMEM-ELEXBMLNEMXXX-MXMMNMLMLXXNME-XXXBNNNBBBMLM-MEMNBBEXBXXMM-LMBMBMNXENXBM-MXLNXELXNLMLEN-MEXBNBMXNNEML-EXMXMNBBNLBXM-MBMMBLBMXBBBEM-XLMLBEMXXXXMM-LXNMMXNLENMNX-ELBXNBBXXMXEM-NMBNBNBNEXBNMM-MMNBBMXNNMEXB-MMBXMMXMLXXEM-XXMMXBNNMBBXMM-MEMMMNMBNMXNL-MMXNMMMBMMBMB-NBXMNMBBXXBXN-BXXXMXMXBNLNXXEL-MNMMXNMBNBEEMMNEM-EXBMMEXLBMMMEXXBXX-MMXBMNXNLMEEMMXEM-EMBMMBXXEBMLNMMBM-ELBMMLXMM";
+const PESI4276={"🇮🇹":"M74E14L6N2B3X1","🏴󠁧󠁢󠁥󠁮󠁧󠁿":"N30E32M5L1B22X10","🇪🇸":"M76E12L8N1B2X1","🇩🇪":"N34E38M12L5B8X3","🇫🇷":"N14E28M14L4B28X12","🇵🇹":"M62E8L12B11X7","🇧🇷":"M24E4L16X34B22","🇦🇷":"M58E16L22X3N1",
+  "🇳🇱":"N42E24M4L5B16X9","🇧🇪":"N28E30M10L6B17X9","🇹🇷":"M50L42E7N1",slavo:"N30E50M19B1",nordico:"N62E22M2L3B6X5",arabo:"L62M26X12",africa:"B96X4",giappone:"A100",corea:"A100",andino:"X45L25M14B16",caraibico:"X40B32L14M14",messicano:"L45X30M24B1"};
+const _AFRICA4276=new Set(["moussa","djibril"]),_MAGHREB4276=new Set(["kamel","nabil","amine","samir","sofiane","rayan","wahbi","reda","hakim","azzedine","bilal","rachid"]);
+const _g4049=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G4049);
+let _NOMI4276=null,_GR4276=null,_NOTI4276=null;const _mem4276=new Map();
+/* nome (slug) -> {naz,ic,nc}: gruppo di nomi, posto del cognome nel gruppo, quanti cognomi ha; null se il nome non viene dai nostri elenchi */
+function nazNome4276(sl){if(_mem4276.has(sl))return _mem4276.get(sl);
+  if(!_NOMI4276){if(typeof NAME_BY_NAT==='undefined'||typeof NOMI_NAZ713==='undefined')return null;
+    _NOMI4276=Object.entries({...NAME_BY_NAT,...NOMI_NAZ713}).map(([k,v])=>{const L=new Map();v.last.forEach((n,i)=>{const q=_slugVolto(n);if(!L.has(q))L.set(q,i);});return{k,f:new Set(v.first.map(_slugVolto)),l:L};});}
+  const w=sl.split("-");let T=[];for(let c=1;c<w.length&&!T.length;c++){const a=w.slice(0,c).join("-"),z=w.slice(c).join("-");T=_NOMI4276.filter(G=>G.f.has(a)&&G.l.has(z)).map(G=>({naz:G.k,ic:G.l.get(z),nc:G.l.size,nome:a}));}
+  const r=T.length?T[_hash23("naz/"+sl)%T.length]:null;if(_mem4276.size>4000)_mem4276.clear();_mem4276.set(sl,r);return r;}
+function _gruppi4276(I){if(_GR4276&&_GR4276.I===I)return _GR4276.G;const G={};for(const r of I.g){const v=r.n>1000?"A":VISTA4276[r.n-1];(G[v]=G[v]||[]).push(r.n);}_GR4276={I,G};return G;}
+/* il volto di un giocatore dalla sua nazione; undefined = si sceglie come prima */
+function voltoNaz4276(I,sl,riservato,salto){const E=_eroe23();
+  if(E){if(!E.noti)return undefined;if(!_NOTI4276||_NOTI4276.da!==E.noti)_NOTI4276={da:E.noti,S:new Set(E.noti)};if(_NOTI4276.S.has(sl))return undefined;}
+  const q=nazNome4276(sl);if(!q)return undefined;
+  const G=_gruppi4276(I);let pe=PESI4276[q.naz];if(!pe)return undefined;
+  if((q.naz==="🇫🇷"||q.naz==="🇧🇪")&&_AFRICA4276.has(q.nome))pe="B100";else if((q.naz==="🇫🇷"||q.naz==="🇧🇪")&&_MAGHREB4276.has(q.nome))pe="L70M20X10";
+  const P=[...pe.matchAll(/([A-Z])(\d+)/g)].map(m=>[m[1],+m[2]]).filter(([g])=>G[g]&&G[g].length);if(!P.length)return undefined;
+  let t=_hash23("aspetto/"+sl)%P.reduce((a,b)=>a+b[1],0),g=P[0][0];for(const[k,w]of P){if(t<w){g=k;break;}t-=w;}
+  /* nei gruppi di nomi corti (30 cognomi) due cognomi diversi non si pestano: il cognome sceglie il posto, il nome la fascia */
+  const L=G[g],N=L.length,h=_hash23("volto/"+sl),m=Math.min(q.nc,g==="A"?N>>1:N),f=Math.floor(N/m);let i=f>=2?(q.ic%m)+m*(h%f):h%N,z=salto|0;
+  for(let k=0;k<N;k++){const n=L[(i+k)%N];if(n===riservato)continue;if(z-->0)continue;return n;}
+  return undefined;}
+/* i nomi che una carriera gia' cominciata conosce: la rosa di oggi e ogni nome di giocatore scritto nel salvataggio (compagni, rivale, ex, marcatori, Nazionale) */
+function notiCarriera4276(p){const S=new Set(),met=n=>{if(typeof n!=="string"||n.length>40||n.indexOf(" ")<0||S.size>=600)return;const sl=_slugVolto(n);if(nazNome4276(sl))S.add(sl);};
+  try{(generateTeamRoster(p.club,p.season||1,true)||[]).forEach(x=>x&&met(x.name));}catch(_e){}
+  try{(p.history||[]).slice(-6).forEach(h=>{const c=h&&h.clubId&&CLUBS.find(x=>x.id===h.clubId);if(c&&c.id!==(p.club&&p.club.id))generateTeamRoster(c,h.season||1,true).forEach(x=>x&&met(x.name));});}catch(_e){}
+  const giu=(o,d)=>{if(!o||d>7||S.size>=600)return;if(typeof o==="string")return met(o);if(typeof o==="object")for(const k in o)giu(o[k],d+1);};
+  ["teammates","rival"].forEach(k=>giu(p[k],0));giu(p,0);return[...S];}
 function voltoId23(tipo,chiave,salto){
   const I=VOLTI23.idx;if(!I)return null;
   const sl=_slugVolto(chiave);const t=tipo||"giocatore";
@@ -616,6 +655,7 @@ function voltoId23(tipo,chiave,salto){
      le donne sono otto volti dello staff tolti alle giornaliste, cosi' la tua procuratrice non fa anche le domande in sala stampa */
   if(t==="procuratore"&&typeof AGENTI4098!=="undefined"&&!(typeof window!=='undefined'&&window.__CPM_NO_G4098)){for(const a of AGENTI4098)if(_slugVolto(a.n)===sl)return a.vo;}
   const riservato=voltoEroeId23();
+  if((t==="giocatore"||t==="avversario")&&_g4049()){const n=voltoNaz4276(I,sl,riservato,salto);if(n!==undefined)return n;}
   let pool;
   /* [giro 1095 · PO-1325, Antonio 20/12 «Le scene con i bambini devono essere credibili!»] i BAMBINI pescano solo fra i volti di 18-19
      anni senza barba ne' baffi (scelti a vista sul foglio di provini del giro, con la misura «labbro e mento scuri contro la guancia»),
@@ -632,7 +672,7 @@ function voltoId23(tipo,chiave,salto){
     else if(t==="mister")pool=I.s.filter(r=>r.e>=52&&_STAFF_M23.has(r.n)).sort((x,y)=>(y.e-x.e)||(x.n-y.n));
     else{const alt=I.s.filter(r=>r.e<52&&_STAFF_M23.has(r.n));const F={procuratore:[0,0.3],giornalista:[0.3,0.6],arbitro:[0.6,0.8],dirigente:[0.8,1]}[t]||[0,1];pool=alt.slice(Math.floor(F[0]*alt.length),Math.floor(F[1]*alt.length));}}
   else if(_FETTE23[t]){const [a,b]=_FETTE23[t];pool=I.s.slice(Math.floor(a*I.s.length),Math.floor(b*I.s.length));}
-  else{const meta=t==="avversario"?1:0;pool=I.g.filter((r,i)=>(i%2)===meta);}
+  else{const meta=t==="avversario"?1:0;pool=I.g.filter((r,i)=>(i%2)===meta&&r.n<=1000);/* [giro 4049] i volti nuovi stanno in coda e non spostano il sorteggio di prima */}
   if(!pool.length)return null;
   let i=_hash23(t+"/"+sl)%pool.length,salti=salto|0;
   /* [giro 1099 · PO-1329, Antonio 16/12 «scene 3D dettagliate e di qualita'»] I RITRATTI COL RIFLESSO DI STUDIO SUL CONTORNO. Il volto 587
