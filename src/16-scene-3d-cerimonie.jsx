@@ -13153,9 +13153,13 @@ function _g858(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G858)
    Rosso window.__CPM_NO_GVARIA = sempre gavettone corto e sempre lo stesso spogliatoio. Guardiano npm run scene-spogliatoio. */
 function _gVar(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_GVARIA);}catch(_e){return true;}}
 const SCENE_FESTA=['gavettone','cerchio','selfie'],SCENE_PRE=['mister','cerchio','capitano'];
+/* [giro 4133 · PO-4360, Antonio 1/1 «Ripetitiva la scena del secchio in testa»] IL SECCHIO E' UNA RARITA': usciva una festa su tre. Ora torna solo dopo almeno RARO4133 feste diverse, mai fra le prime.
+   Le altre ruotano come prima. Rosso __CPM_NO_G4133 = una su tre. */
+const RARO4133=10,_g4133=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G4133);
 function scenaVaria(kind,elenco,seme){try{if(!_gVar()||!elenco||!elenco.length)return elenco?elenco[0]:null;
   if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST){const f=window['__CPM_SCENA_'+kind];if(f&&elenco.indexOf(f)>=0)return f;if(!window.__CPM_RUOTA_SCENE)return elenco[0];}
   let st=[];try{st=JSON.parse(localStorage.getItem('cpm-scena-'+kind)||'[]');}catch(_e){}if(!Array.isArray(st))st=[];
+  if(kind==='festa'&&_g4133()&&(st.length<RARO4133||st.slice(-RARO4133).indexOf('gavettone')>=0)){const e=elenco.filter(x=>x!=='gavettone');if(e.length)elenco=e;}
   const mai=elenco.filter(x=>st.indexOf(x)<0);/* prima quelle mai viste (il seme sceglie), poi la vista meno di recente: un giro completo prima di ripetere */
   const k=mai.length?mai[Math.abs(seme|0)%mai.length]:elenco.slice().sort((a,b)=>st.lastIndexOf(a)-st.lastIndexOf(b))[0];
   try{localStorage.setItem('cpm-scena-'+kind,JSON.stringify(st.concat([k]).slice(-12)));}catch(_e){}return k;}catch(_e){return elenco[0];}}

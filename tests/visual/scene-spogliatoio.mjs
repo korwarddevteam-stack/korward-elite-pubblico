@@ -3,7 +3,7 @@
    (Antonio 09/12 19:59) + «ci devono essere piu' combinazioni di scene, non sempre la stessa» (Antonio 10/12 18:13)]
    GUARDIANO NON-gate scene-spogliatoio, GLB acceso, telefono 412x915. Scene montate da sole (__CPM_APRI854), scelta forzata con
    window.__CPM_SCENA_<festa|pre|frase>.
-     1) ROTAZIONE  scenaVaria (funzione vera, __CPM_RUOTA_SCENE acceso, localStorage pulito): 9 feste e 9 spogliatoi di fila ->
+     1) ROTAZIONE  scenaVaria (funzione vera, __CPM_RUOTA_SCENE acceso, localStorage pulito): 24 feste (dal giro 4133 il secchio esce ogni 11: con 9 non si vedrebbe) e 9 spogliatoi di fila ->
                    nessuna scena uguale alla precedente e tutte e tre viste; le frasi del mister si alternano (a,b,a,b...)
      2) FRASI      la seconda frase del mister esiste ed e' diversa dalla prima per ogni stile x tipo (6 x 4)
      3) GAVETTONE  la festa del secchio dura fra 8,9 e 9,8 s di scena, momenti 0..4 in ordine, il secchio si posa (testimone 887)
@@ -66,7 +66,7 @@ async function braccio(NO) {
   const { ctx, page, errs } = await pagina(NO); const out = { NO };
   try {
     out.rot = await page.evaluate(() => { const X = window.__CPM_882; if (!X || !X.varia) return null; for (const k of ['festa', 'pre', 'frase']) localStorage.removeItem('cpm-scena-' + k);
-      window.__CPM_RUOTA_SCENE = 1; const f = [], p = [], fr = []; for (let i = 0; i < 9; i++) { f.push(X.varia('festa', ['gavettone', 'cerchio', 'selfie'], 7)); p.push(X.varia('pre', ['mister', 'cerchio', 'capitano'], 12345)); fr.push(X.varia('frase', ['a', 'b'], 99)); }
+      window.__CPM_RUOTA_SCENE = 1; const f = [], p = [], fr = []; for (let i = 0; i < 24; i++) f.push(X.varia('festa', ['gavettone', 'cerchio', 'selfie'], 7)); for (let i = 0; i < 9; i++) { p.push(X.varia('pre', ['mister', 'cerchio', 'capitano'], 12345)); fr.push(X.varia('frase', ['a', 'b'], 99)); }
       window.__CPM_RUOTA_SCENE = 0; return { f, p, fr, TF: X.TF }; });
     out.frasi = await page.evaluate(() => { try { let n = 0, ok = 0; for (const st of Object.keys(FRASI854)) for (const tp of ['derby', 'finale', 'nazionale', 'debutto']) { n++; const a = fraseMister854(st, tp, false), b = fraseMister854(st, tp, true); if (a && b && a !== b) ok++; } return { n, ok }; } catch (e) { return { err: String(e.message) }; } });
     out.gav = await scena(page, 'festa', 'gavettone', propsF(true), [[5.6, 'festa-gavettone-bagnato']]);

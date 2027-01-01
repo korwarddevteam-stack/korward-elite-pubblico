@@ -3,311 +3,19 @@
  "attivo": true,
  "rossi": [
   {
-   "guardiano": "maxischermo-458",
-   "classe": "rosso_nuovo"
+   "guardiano": "rete-muta-3869",
+   "classe": "non_giudicato"
   },
   {
-   "guardiano": "scene-2603",
-   "classe": "rosso_nuovo"
+   "guardiano": "scene-919",
+   "classe": "non_giudicato"
   },
   {
-   "guardiano": "visi-1746",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "coreografie-244",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "tabellone-521",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "respiro-534",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "viso-sempre-3227",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "coppa-mani-191",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "viso-prestito-3527",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "giro-731",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "porta-1679",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "saltato-1288",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "mani-cosce-1884",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "viso-spogliatoio-2619",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "mercato-2120",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "presentazione-sala-3685",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "viso-serata-2835",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "scheda-2038",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "mani-1747",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "porta-1991",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "nomi-219",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "vesti-2152",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "coreografie-252",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "gambe-sedute-3123",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "lettori-813",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "prato-1671",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "posto-scelto-3578",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "mani-capitano-3183",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "ritmo-2051",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "speaker-2561",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "scene-sito-1202b",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "scarico-1493",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "scena-davanti-3576",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "piede-598",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "naturale-2629",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "tiro-subito-3697",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "presentazione-225",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "mani-macchie-2855",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "scivolata-finita-1595",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "memoria-vera-1840",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "presentazione-2559",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "panchina-3795",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "presentatori-3226",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "scene-tifo-1737",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "viso-braccia-1879",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "guida-3585",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "memoria-2560",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "scene-sito-1202",
-   "classe": "rosso_nuovo"
+   "guardiano": "targhetta-1449",
+   "classe": "non_giudicato"
   },
   {
    "guardiano": "viso-3098",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "tabellone-2296",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "gioca-188",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "schede-234",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "citta-2508",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "regia-2596",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "vinto-libero-3724",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "cielo-2044",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "premio-3521",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "cross-tocca-2128",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "guanti-1792",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "chioma-piena-2738",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "mano-scatti-3147",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "subito-3236",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "gomito-luce-3311",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "varianti-3719",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "gomito-disteso-3427",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "gigante-212",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "cronaca-testo-533",
-   "classe": "non_giudicato"
-  },
-  {
-   "guardiano": "festa-braccia-3114",
-   "classe": "non_giudicato"
-  },
-  {
-   "guardiano": "gol-subito-spalle-3554",
-   "classe": "non_giudicato"
-  },
-  {
-   "guardiano": "mani-staff-2873",
-   "classe": "non_giudicato"
-  },
-  {
-   "guardiano": "orlo-1793",
-   "classe": "non_giudicato"
-  },
-  {
-   "guardiano": "portiere-fluido-2268",
-   "classe": "non_giudicato"
-  },
-  {
-   "guardiano": "raddoppio-quadro-3876",
-   "classe": "non_giudicato"
-  },
-  {
-   "guardiano": "saluto-1881",
-   "classe": "non_giudicato"
-  },
-  {
-   "guardiano": "sterzata-pallone-3633",
-   "classe": "non_giudicato"
-  },
-  {
-   "guardiano": "una-alla-volta-3598",
-   "classe": "non_giudicato"
-  },
-  {
-   "guardiano": "piede-preferito",
    "classe": "non_giudicato"
   },
   {
@@ -315,175 +23,67 @@
    "classe": "non_giudicato"
   },
   {
-   "guardiano": "mani-cerchio-3177",
+   "guardiano": "nazionale-giocata-768",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "portiere-1278",
+   "guardiano": "coreografie-244",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "ferma-salto",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "mani-alzata-3176",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "cottura-2170",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "caricamento-1201",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "polso-1878",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "pc-tablet-292",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "polso-fisio-3363",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "toast-256",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "lufs-402",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "avviso3d-209",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "capelli-copia-3231",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "tribale-3522",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "pixel-1461",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "campo-nero-3972",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "ritmo-2327",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "spogliatoio-1026",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "torri-504",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "europa-765",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "gavettone-895",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "spogliatoio-1177",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "trama-colori-3635",
-   "classe": "non_giudicato"
-  },
-  {
-   "guardiano": "salienti-229",
-   "classe": "non_giudicato"
-  },
-  {
-   "guardiano": "nomi-salvati-190",
-   "classe": "non_giudicato"
-  },
-  {
-   "guardiano": "storia-362",
-   "classe": "non_giudicato"
-  },
-  {
-   "guardiano": "coppe-1750",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "ritiro-viso-3073",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "esultanze-577",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "prova-2579",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "esultanza-lenta-1560",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "ritiro-489",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "copie-1952",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "ritiro-2417",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "ritiro-1905",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "tiro-vero-2129",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "pelle-scura-433",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "estratti-809",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "ritaglio-1626",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "pelle-2175",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "dettagli-3935",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "fine-1931",
+   "guardiano": "pop-1647",
    "classe": "rosso_nuovo"
   },
   {
    "guardiano": "revisione-1810",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "porta-1679",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "salienti-2987",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "tunnel-411",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "nomi-219",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "mani-capitano-3183",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "scelte-1646",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "visi-2047",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "visi-1746",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "toast-intervista-247",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "temi-2696",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "tabellone-521",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "presa-tenuta-1681",
    "classe": "rosso_nuovo"
   },
   {
@@ -495,23 +95,79 @@
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "temi-2696",
+   "guardiano": "scene-tifo-1737",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "memoria-3091",
+   "guardiano": "viso-braccia-1879",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "viso-finale-2636",
+   "guardiano": "coreografie-252",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "curva-varianti-2584",
+   "guardiano": "sponsor-1090",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "fila-chiusa-3663",
+   "guardiano": "grembo-2869",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "velo-2353",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "festa-1185",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "mani-alzata-3176",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "ombre-2112",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "ritiro-viso-3073",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "tocco-670",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "tunnel-245",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "gavettone-895",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "lettori-813",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "tocco-720",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "riquadro-euro-105",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "rigori-296",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "scene-2603",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "curva-gambe-2770",
    "classe": "rosso_nuovo"
   },
   {
@@ -527,31 +183,75 @@
    "classe": "non_giudicato"
   },
   {
-   "guardiano": "respinta-1686",
+   "guardiano": "respinta-1275",
    "classe": "non_giudicato"
   },
   {
-   "guardiano": "scelte-1646",
+   "guardiano": "scelte-1253",
    "classe": "non_giudicato"
   },
   {
-   "guardiano": "tabellone-1373",
+   "guardiano": "sw-modelli-1417",
    "classe": "non_giudicato"
   },
   {
-   "guardiano": "visi-491",
+   "guardiano": "vinto-quadro-3421",
    "classe": "non_giudicato"
   },
   {
-   "guardiano": "meta-conto-265",
+   "guardiano": "nomi-251",
    "classe": "non_giudicato"
   },
   {
-   "guardiano": "riquadro-euro-105",
-   "classe": "non_giudicato"
+   "guardiano": "piede-598",
+   "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "curva-pose-2672",
+   "guardiano": "festa-ferma-3267",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "gomito-disteso-3427",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "raddoppio-quadro-3876",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "salto-scena-758",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "pelle-scura-433",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "pronta-3669",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "sotto-1368",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "mercato-2120",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "viso-finale-2636",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "presentatori-3226",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "scene-sito-1202b",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "memoria-2560",
    "classe": "rosso_nuovo"
   },
   {
@@ -559,27 +259,7 @@
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "scene-3513",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "testata-209",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "maschera-1551",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "regia-3493",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "chiusura-665",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "premiazione-1561",
+   "guardiano": "scena-sola-4032",
    "classe": "rosso_nuovo"
   },
   {
@@ -587,11 +267,15 @@
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "marcatore-nominato-3599",
+   "guardiano": "schede-234",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "scatto-1860",
+   "guardiano": "regia-2596",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "premiazione-434",
    "classe": "rosso_nuovo"
   },
   {
@@ -599,11 +283,27 @@
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "fiato-2121",
+   "guardiano": "cross-tocca-2128",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "palleggio-mani-2220",
+   "guardiano": "mano-scatti-3147",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "subito-3236",
+   "classe": "non_giudicato"
+  },
+  {
+   "guardiano": "vesti-1521",
+   "classe": "non_giudicato"
+  },
+  {
+   "guardiano": "spot-266",
+   "classe": "non_giudicato"
+  },
+  {
+   "guardiano": "fiato-2121",
    "classe": "rosso_nuovo"
   },
   {
@@ -611,31 +311,7 @@
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "cross-lungo-2116",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "reazione-portiere-2326",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "festa-soli-3941",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "maniche-fasce-3306",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "ospedale-1772",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "posa-svelta-3451",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "velo-2668",
+   "guardiano": "velo-nero-2372",
    "classe": "rosso_nuovo"
   },
   {
@@ -643,7 +319,7 @@
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "velo-2353",
+   "guardiano": "una-alla-volta-3598",
    "classe": "rosso_nuovo"
   },
   {
@@ -651,11 +327,7 @@
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "gola-3070",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "cerchio-2350",
+   "guardiano": "gomito-luce-3311",
    "classe": "rosso_nuovo"
   },
   {
@@ -663,91 +335,75 @@
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "croce-3333",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "festa-882",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "orizzontale-1452",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "raccolti-chiari-2936",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "cerimonie-192",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "avviso-923",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "festa-387",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "orbite-604",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "ufficio-2416",
-   "classe": "rosso_nuovo"
-  },
-  {
    "guardiano": "casa-2356",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "corsia-volo-2864",
+   "guardiano": "cottura-2170",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "portiere-265",
+   "guardiano": "cronaca-testo-533",
+   "classe": "non_giudicato"
+  },
+  {
+   "guardiano": "festa-composta",
+   "classe": "non_giudicato"
+  },
+  {
+   "guardiano": "gol-zero-563",
+   "classe": "non_giudicato"
+  },
+  {
+   "guardiano": "mani-saluto-3180",
+   "classe": "non_giudicato"
+  },
+  {
+   "guardiano": "orizzontale-1452",
+   "classe": "non_giudicato"
+  },
+  {
+   "guardiano": "portiere-festa-2181",
+   "classe": "non_giudicato"
+  },
+  {
+   "guardiano": "raccolti-2765",
+   "classe": "non_giudicato"
+  },
+  {
+   "guardiano": "salto-passo-3449",
+   "classe": "non_giudicato"
+  },
+  {
+   "guardiano": "stemma-scene-3354",
+   "classe": "non_giudicato"
+  },
+  {
+   "guardiano": "ufficio-862",
+   "classe": "non_giudicato"
+  },
+  {
+   "guardiano": "aperture-748",
+   "classe": "non_giudicato"
+  },
+  {
+   "guardiano": "convocazione-235",
+   "classe": "non_giudicato"
+  },
+  {
+   "guardiano": "ombre-2197",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "quarto-2878",
+   "guardiano": "errori-168",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "avviso-1200d",
+   "guardiano": "mani-1747",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "corsa-ritiro-1824",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "punteggio-3193",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "carriera-2413",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "pop-1301",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "salienti-2987",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "tunnel-485",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "pop-1647",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "salotto-3246",
+   "guardiano": "saltato-1288",
    "classe": "rosso_nuovo"
   },
   {
@@ -755,79 +411,387 @@
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "carico-3033",
+   "guardiano": "pc-tablet-292",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "caricamento-1201",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "polso-1878",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "stacco-area-1285",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "pullman-gente-2535",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "npd-699",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "pixel-1461",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "pullman-3675",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "trame-3981",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "gesti-pronti-3056",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "spogliatoio-2415",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "europa-765",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "gavettone-930",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "tocco-doppio-2985",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "gavettone-931",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "ritmo-2051",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "coppe-1750",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "camice-2717",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "laterale-2613",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "tiro-subito-3697",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "copie-1952",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "esultanza-lenta-1560",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "ritiro-1905",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "cerimonie",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "pelle-2175",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "ritaglio-1626",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "nascosti-1950",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "dettagli-3935",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "memoria-vera-1840",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "presentazione-2559",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "fine-1931",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "panchina-3795",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "tela-3279",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "scene-sito-1202",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "pronta-3665",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "riserva-1416",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "calendario-offerte-195",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "curva-pose-2672",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "tabellone-2296",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "maxischermo-458",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "respiro-534",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "scena-davanti-3576",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "citta-2508",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "maschera-1551",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "testata-209",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "suola-1415",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "cross-vicino-1808",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "palleggio-mani-2220",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "chiusura-665",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "pallone-1743",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "premiazione-1561",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "vesti-2152",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "chioma-piena-2738",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "maniche-fasce-3306",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "padrone-visibile-3487",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "prato-1671",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "scarico-1493",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "posto-scelto-3578",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "velo-2668",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "cross-lungo-2116",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "posa-svelta-3451",
    "classe": "non_giudicato"
   },
   {
-   "guardiano": "corpo-tiro-2314",
+   "guardiano": "rasati-uniformi-2766",
    "classe": "non_giudicato"
   },
   {
-   "guardiano": "fascia-bambini-3351",
+   "guardiano": "scalette-2826",
    "classe": "non_giudicato"
   },
   {
-   "guardiano": "girata-compagno-3914",
+   "guardiano": "stoffa-3828",
    "classe": "non_giudicato"
   },
   {
-   "guardiano": "maglia-scene-2451",
+   "guardiano": "vai-1530",
    "classe": "non_giudicato"
   },
   {
-   "guardiano": "offerte-448",
+   "guardiano": "profilo-369",
    "classe": "non_giudicato"
+  },
+  {
+   "guardiano": "convocazione-190",
+   "classe": "non_giudicato"
+  },
+  {
+   "guardiano": "gola-3070",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "salto-punto-3887",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "cena-dietro",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "croce-3333",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "raccolta-1496",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "salto-attese-3456",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "cerchio-2350",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "cross-area-1281",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "mani-staff-2873",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "cerimonie-192",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "festa-882",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "orbite-604",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "mani-macchie-2855",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "corpi-073",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "avviso-923",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "mani-cerchio-3177",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "quarto-2878",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "ferma-salto",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "offerte-1298",
+   "classe": "rosso_nuovo"
   },
   {
    "guardiano": "poltrone-3128",
-   "classe": "non_giudicato"
-  },
-  {
-   "guardiano": "punizione-larga-2494",
-   "classe": "non_giudicato"
-  },
-  {
-   "guardiano": "salerno-3797",
-   "classe": "non_giudicato"
-  },
-  {
-   "guardiano": "stadi-veri-3528",
-   "classe": "non_giudicato"
-  },
-  {
-   "guardiano": "tunnel-411",
-   "classe": "non_giudicato"
-  },
-  {
-   "guardiano": "passaggio-coppa-137",
-   "classe": "non_giudicato"
-  },
-  {
-   "guardiano": "presentazione-200",
-   "classe": "non_giudicato"
-  },
-  {
-   "guardiano": "avvio-707",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "avvio-703",
+   "guardiano": "corsa-ritiro-1824",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "impulsi-memoria-154",
+   "guardiano": "ombra-1056",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "fila-206",
+   "guardiano": "porta-1991",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "avvio-3053",
+   "guardiano": "salotto-3246",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "ginocchio-2769",
+   "guardiano": "tunnel-485",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "avviso-1200d",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "carriera-2413",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "giro-731",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "pop-1301",
    "classe": "rosso_nuovo"
   },
   {
@@ -835,11 +799,31 @@
    "classe": "rosso_nuovo"
   },
   {
+   "guardiano": "corpo-tiro-2314",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "polso-fisio-3363",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "avvio-707",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "sala-3836",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "avvio-3053",
+   "classe": "rosso_nuovo"
+  },
+  {
    "guardiano": "corpi-apertura-3553",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "corpi-657",
+   "guardiano": "avvio-703",
    "classe": "rosso_nuovo"
   },
   {
@@ -847,7 +831,15 @@
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "avvio-1366",
+   "guardiano": "avviso3d-209",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "ginocchio-2769",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "sala-1187",
    "classe": "rosso_nuovo"
   },
   {
@@ -859,27 +851,11 @@
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "sala-1187",
+   "guardiano": "avvio-1366",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "pullman-gente-2535",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "sponsor-1090",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "scelte-197",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "avvio-1237",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "pullman-3675",
+   "guardiano": "capelli-copia-3231",
    "classe": "rosso_nuovo"
   },
   {
@@ -887,47 +863,11 @@
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "gavettone-930",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "piedi-portiere-2029",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "capelli-1029",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "gavettone-931",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "capelli-1035",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "gelo-1958",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "spogliatoio-2415",
-   "classe": "rosso_nuovo"
-  },
-  {
    "guardiano": "momento-185",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "tocco-720",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "rilascio-312",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "gente-2580",
+   "guardiano": "scelte-197",
    "classe": "rosso_nuovo"
   },
   {
@@ -935,55 +875,59 @@
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "trame-3981",
+   "guardiano": "gelo-1958",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "tocco-670",
+   "guardiano": "ritmo-2327",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "gk-miss-229",
+   "guardiano": "speaker-2561",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "coppa-in-mano-1711",
+   "guardiano": "gente-2580",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "leggi-4025",
+   "guardiano": "capelli-1029",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "autografi-tutti-3222",
+   "guardiano": "coriandoli-1943",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "autografi-883",
+   "guardiano": "spogliatoio-1026",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "nero-3219",
+   "guardiano": "torri-504",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "piano-1899",
+   "guardiano": "avvio-1237",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "leggeri-2232",
+   "guardiano": "capelli-1035",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "piano-381",
+   "guardiano": "coriandoli-2474",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "prova-vera-1949",
+   "guardiano": "campo-2695",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "ritiro-foto-3338",
+   "guardiano": "gambe-sedute-3123",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "legno-rete-1761",
    "classe": "rosso_nuovo"
   },
   {
@@ -995,35 +939,43 @@
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "autografi-2040",
+   "guardiano": "toast-256",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "camice-2717",
+   "guardiano": "leggi-4025",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "esultanze-2374",
+   "guardiano": "mister-215",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "cerimonie",
+   "guardiano": "nero-3219",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "tunnel-304",
+   "guardiano": "piano-381",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "nazionale-giocata-768",
+   "guardiano": "esiti-241",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "coperto-2743",
+   "guardiano": "prova-2579",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "esultanza-avversari-1414",
+   "guardiano": "autografi-tutti-3222",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "esultanze-577",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "ritiro-489",
    "classe": "rosso_nuovo"
   },
   {
@@ -1031,15 +983,47 @@
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "deviato-dritto-2956",
+   "guardiano": "tunnel-304",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "ricaduta-1858",
+   "guardiano": "autografi-2040",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "barriera-area-1769",
+   "guardiano": "lato-1692",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "nazionale-1333",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "spalla-1599",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "tiro-vero-2129",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "coperto-2743",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "naturale-2629",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "sotto-curva-2583",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "scivolata-1497",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "abbraccio-2376",
    "classe": "rosso_nuovo"
   },
   {
@@ -1047,7 +1031,7 @@
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "deviazione-628",
+   "guardiano": "viso-serata-2835",
    "classe": "rosso_nuovo"
   },
   {
@@ -1055,7 +1039,11 @@
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "parata-1193",
+   "guardiano": "ricaduta-1858",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "viso-spogliatoio-2619",
    "classe": "rosso_nuovo"
   },
   {
@@ -1063,11 +1051,11 @@
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "deviazione-796",
+   "guardiano": "scivolata-finita-1595",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "vita-2677",
+   "guardiano": "vista-compagno-2083",
    "classe": "rosso_nuovo"
   },
   {
@@ -1075,59 +1063,15 @@
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "scoperta-cerimonia-3980",
-   "classe": "rosso_nuovo"
-  },
-  {
    "guardiano": "collo-luce-1994",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "parata-705",
+   "guardiano": "difesa-1035",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "ricevente-cross-3121",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "vivaio-stacco-2875",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "abbraccio-mano-3358",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "collo-puntini-2960",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "prestacco-422",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "ridisegni-2200",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "scritte-club-3309",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "testa-consegna-1282",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "abbraccio-portata-3469",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "ridisegni-2199",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "difesa-582",
+   "guardiano": "viso-prestito-3527",
    "classe": "rosso_nuovo"
   },
   {
@@ -1135,19 +1079,19 @@
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "scritte-muri-3334",
+   "guardiano": "prestacco-422",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "testa-disappunto-3877",
+   "guardiano": "ricevente-cross-3121",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "inchiodati-2616",
+   "guardiano": "vita-2677",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "arbitro-2682",
+   "guardiano": "scoperta-cerimonia-3980",
    "classe": "rosso_nuovo"
   },
   {
@@ -1155,11 +1099,23 @@
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "ridondanze-2641",
+   "guardiano": "ridisegni-2199",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "volo-fuori-1624",
+   "guardiano": "arbitro-2682",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "finte-ferme-3375",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "ridisegni-2200",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "vivaio-stacco-2875",
    "classe": "rosso_nuovo"
   },
   {
@@ -1171,23 +1127,19 @@
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "finte-ferme-3375",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "mister-77",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "parata-bus-2625",
-   "classe": "rosso_nuovo"
-  },
-  {
    "guardiano": "firma-1019",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "volta-2628",
+   "guardiano": "testa-consegna-1282",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "firma-1029",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "scritte-club-3309",
    "classe": "rosso_nuovo"
   },
   {
@@ -1195,31 +1147,19 @@
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "incornata-al-volo-2969",
+   "guardiano": "ridondanze-2641",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "firma-1178",
+   "guardiano": "scritte-muri-3334",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "mister-pronto-3331",
+   "guardiano": "primi-passi-3000",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "primo-passo-3179",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "volti-1053",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "parata-figurine-2155",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "secondo-push-730",
+   "guardiano": "firma-1754",
    "classe": "rosso_nuovo"
   },
   {
@@ -1227,11 +1167,19 @@
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "seduti-2902",
+   "guardiano": "primo-passo-3179",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "testa-scatti-3148",
+   "guardiano": "volo-fuori-1624",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "mister-pronto-3331",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "secchio-pugno-2157",
    "classe": "rosso_nuovo"
   },
   {
@@ -1239,59 +1187,47 @@
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "compagno-cross-3582",
-   "classe": "rosso_nuovo"
-  },
-  {
    "guardiano": "firma-cessione-3679",
    "classe": "non_giudicato"
   },
   {
-   "guardiano": "infermeria-1183",
+   "guardiano": "infermeria-1029",
    "classe": "non_giudicato"
   },
   {
-   "guardiano": "misura-3717",
+   "guardiano": "mister-tuta",
    "classe": "non_giudicato"
   },
   {
-   "guardiano": "parata-prato-3915",
+   "guardiano": "parata-gente-2534",
    "classe": "non_giudicato"
   },
   {
-   "guardiano": "procuratore-772",
+   "guardiano": "privacy-542",
    "classe": "non_giudicato"
   },
   {
-   "guardiano": "riga-fronte-2899",
+   "guardiano": "riepilogo-1243",
    "classe": "non_giudicato"
   },
   {
-   "guardiano": "segnala-1573",
+   "guardiano": "secondo-dietro-3721",
    "classe": "non_giudicato"
   },
   {
-   "guardiano": "testa-tratti-3446",
+   "guardiano": "testa-lontana-2966",
    "classe": "non_giudicato"
   },
   {
-   "guardiano": "volti-appunti-3083",
+   "guardiano": "volta-2628",
    "classe": "non_giudicato"
   },
   {
-   "guardiano": "volti-autografi-2715",
+   "guardiano": "compagno-cross-3582",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "arrivo-2447",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "righe-2109",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "testata-475",
+   "guardiano": "secondo-push-730",
    "classe": "rosso_nuovo"
   },
   {
@@ -1299,19 +1235,11 @@
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "infermiera-1049",
+   "guardiano": "dopo-partita-3076",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "infortuni-914",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "programmi-2194",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "volti-crea-3758",
+   "guardiano": "seduti-2902",
    "classe": "rosso_nuovo"
   },
   {
@@ -1319,7 +1247,15 @@
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "righe-perse-3321",
+   "guardiano": "infortuni-914",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "affari-2796",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "righe-2109",
    "classe": "rosso_nuovo"
   },
   {
@@ -1331,19 +1267,27 @@
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "rigore-lento-1441",
+   "guardiano": "parata-vicina-2712",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "pronta-3437",
+   "guardiano": "biondi-2937",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "pronta-3442",
+   "guardiano": "programmi-2194",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "teste-chiare-532",
+   "guardiano": "testata-475",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "righe-perse-3321",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "volti-autografi-2715",
    "classe": "rosso_nuovo"
   },
   {
@@ -1351,15 +1295,19 @@
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "teste-fila-1222",
+   "guardiano": "bordo-1901",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "alberi-terra-3340",
+   "guardiano": "ingresso-2471",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "serata-vicino-2449",
+   "guardiano": "pronta-3437",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "volti-crea-3758",
    "classe": "rosso_nuovo"
   },
   {
@@ -1371,7 +1319,15 @@
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "pronta-3464",
+   "guardiano": "momenti-2457",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "alberi-terra-3340",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "allungo-605",
    "classe": "rosso_nuovo"
   },
   {
@@ -1379,11 +1335,11 @@
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "pronta-3489",
+   "guardiano": "folla-2d-3081",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "volto-1612",
+   "guardiano": "teste-fila-1222",
    "classe": "rosso_nuovo"
   },
   {
@@ -1391,19 +1347,7 @@
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "folla-2d-3081",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "pronta-3498",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "pronta-3499",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "volumi-3517",
+   "guardiano": "ingresso-fluido-2283",
    "classe": "rosso_nuovo"
   },
   {
@@ -1411,23 +1355,31 @@
    "classe": "rosso_nuovo"
   },
   {
+   "guardiano": "pronta-3492",
+   "classe": "rosso_nuovo"
+  },
+  {
    "guardiano": "fondali-1898",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "braccia-704",
+   "guardiano": "pronta-3498",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "coni-3259",
+   "guardiano": "volto-1612",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "duello-davanti-2495",
+   "guardiano": "conferma-simula",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "murale-pronto-3257",
+   "guardiano": "pronta-3499",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "consegna-1022",
    "classe": "rosso_nuovo"
   },
   {
@@ -1435,19 +1387,35 @@
    "classe": "rosso_nuovo"
   },
   {
+   "guardiano": "rilasci-546",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "braccia-festa-3268",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "coni-3259",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "duello-frenata-3683",
+   "classe": "rosso_nuovo"
+  },
+  {
    "guardiano": "attesa-3025",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "murato-corpo-1855",
+   "guardiano": "consegna-1861",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "tifosi-1029",
+   "guardiano": "murale-pronto-3257",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "tifosi-1904",
+   "guardiano": "consegna-lenta-1567",
    "classe": "rosso_nuovo"
   },
   {
@@ -1455,19 +1423,7 @@
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "murato-guarda-3646",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "passi-cerchio-3181",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "conti-ossa-3550",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "sguardo-pallone-2325",
+   "guardiano": "pronta-3525",
    "classe": "rosso_nuovo"
   },
   {
@@ -1475,7 +1431,19 @@
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "pronta-3537",
+   "guardiano": "passi-cerchio-3181",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "tifosi-1029",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "eroe-fermo-2328",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "tifosi-1904",
    "classe": "rosso_nuovo"
   },
   {
@@ -1491,6 +1459,38 @@
    "classe": "rosso_nuovo"
   },
   {
+   "guardiano": "braccio-908",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "pronta-3544",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "braccio-serata-4005",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "pronta-3545",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "frena-2336",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "muro-735",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "attese-543",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "budget-1631",
+   "classe": "rosso_nuovo"
+  },
+  {
    "guardiano": "passo-continuo-2958",
    "classe": "rosso_nuovo"
   },
@@ -1499,51 +1499,11 @@
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "freccia-1276",
-   "classe": "rosso_nuovo"
-  },
-  {
    "guardiano": "riparte-2784",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "sigla-3584",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "tiri-2189",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "budget-1631",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "esito-alto-1864",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "passo-ginocchio-3163",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "tiri-726",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "attese-543",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "passo-ritiro-2343",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "pronta-3562",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "riposo-2287",
+   "guardiano": "sguardo-pallone-2325",
    "classe": "rosso_nuovo"
   },
   {
@@ -1551,19 +1511,31 @@
    "classe": "rosso_nuovo"
   },
   {
+   "guardiano": "passo-ritiro-2343",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "ripetizioni-2821",
+   "classe": "rosso_nuovo"
+  },
+  {
+   "guardiano": "tiri-2189",
+   "classe": "rosso_nuovo"
+  },
+  {
    "guardiano": "passo-ritiro-2834",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "ripresa-1045",
+   "guardiano": "riposo-2287",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "slavato-3979",
+   "guardiano": "passo-ginocchio-3163",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "intorno-portiere-2725",
+   "guardiano": "anticipo-tuffo-2785",
    "classe": "rosso_nuovo"
   },
   {
@@ -1571,19 +1543,7 @@
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "difesa-252",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "antiz-2201",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "riproduci-784",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "tiro-diretto-2542",
+   "guardiano": "tiri-726",
    "classe": "rosso_nuovo"
   },
   {
@@ -1591,11 +1551,11 @@
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "sopra-i-corpi-2204",
+   "guardiano": "slavato-3979",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "pausa-1242",
+   "guardiano": "riproduci-784",
    "classe": "rosso_nuovo"
   },
   {
@@ -1603,7 +1563,7 @@
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "autista-3317",
+   "guardiano": "autografi-1184",
    "classe": "rosso_nuovo"
   },
   {
@@ -1611,298 +1571,216 @@
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "apertura-1976",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "autografi-1023",
-   "classe": "rosso_nuovo"
-  },
-  {
    "guardiano": "pausa-417",
    "classe": "rosso_nuovo"
   },
   {
-   "guardiano": "autografi-1184",
-   "classe": "rosso_nuovo"
-  },
-  {
-   "guardiano": "riserva-1416",
-   "classe": "rosso_nuovo"
-  },
-  {
    "guardiano": "apertura-3d-3341",
-   "classe": "rosso_nuovo"
+   "classe": "non_giudicato"
   },
   {
-   "guardiano": "nascosti-1950",
-   "classe": "rosso_nuovo"
+   "guardiano": "autografi-1719",
+   "classe": "non_giudicato"
   },
   {
-   "guardiano": "pronta-3665",
-   "classe": "rosso_nuovo"
+   "guardiano": "calma-3657",
+   "classe": "non_giudicato"
   },
   {
-   "guardiano": "sotto-1368",
-   "classe": "rosso_nuovo"
+   "guardiano": "conv-3862",
+   "classe": "non_giudicato"
+  },
+  {
+   "guardiano": "estratti-809",
+   "classe": "non_giudicato"
+  },
+  {
+   "guardiano": "fuori-712",
+   "classe": "non_giudicato"
+  },
+  {
+   "guardiano": "lacci-1842",
+   "classe": "non_giudicato"
+  },
+  {
+   "guardiano": "nadia-3956",
+   "classe": "non_giudicato"
+  },
+  {
+   "guardiano": "pelle-1043",
+   "classe": "non_giudicato"
+  },
+  {
+   "guardiano": "pronta-3629",
+   "classe": "non_giudicato"
+  },
+  {
+   "guardiano": "riquadro-zeri",
+   "classe": "non_giudicato"
+  },
+  {
+   "guardiano": "soprannomi-460",
+   "classe": "non_giudicato"
+  },
+  {
+   "guardiano": "tiro-largo-1805",
+   "classe": "non_giudicato"
+  },
+  {
+   "guardiano": "difesa-252",
+   "classe": "non_giudicato"
+  },
+  {
+   "guardiano": "gioca-188",
+   "classe": "non_giudicato"
+  },
+  {
+   "guardiano": "home-riquadri",
+   "classe": "non_giudicato"
   }
  ],
  "sbloccati": [
-  "retropassaggio-1720",
-  "laterale-2613",
-  "spogliatoio-879",
-  "sala-subito-3863",
-  "salienti-253",
-  "rete-3707",
-  "tela-3279",
-  "stadio-3588",
-  "rete-lenta-3741",
-  "hocus-588",
-  "gesto-1224",
-  "padrone-visibile-3487",
-  "legno-rete-1761",
-  "ombre-2197",
-  "grafica-v2",
-  "velo-578",
-  "tunnel-245",
-  "pubblico-3457",
-  "finalizzatore-415",
-  "rete-2112",
-  "spazio-296",
-  "coerenza-2943",
-  "intervista-231",
-  "memoria-2483",
-  "citta-vita-2602",
-  "curva-gambe-2770",
-  "scatto-cross-2133",
-  "visi-2047",
-  "nomi-251",
-  "premiazione-434",
-  "cross-vicino-1808",
-  "recupero-1494",
-  "stoffa-3828",
-  "portiere-nostro-2036",
-  "salto-scena-758",
-  "cena-dietro",
-  "momento-194",
-  "tunnel-585",
-  "corpo-eroe-1823",
-  "corpi-3491",
-  "fallo-652",
-  "gesti-884",
-  "spogliatoio-854",
-  "ritiro-pose-3337",
-  "tocco-doppio-2985",
-  "spazio-1204",
-  "gala-dietro-3739",
-  "lato-1692",
-  "cross-origine",
-  "salto-323",
-  "viso-2536",
-  "cuore-2278",
-  "prep-3740",
-  "suola-1415",
-  "fasce-364",
-  "reazioni-2398",
-  "orme-2900",
-  "chi-conta-3228",
-  "rasati-2309",
-  "scalata-2564",
-  "storie-1037",
-  "stadi-071",
-  "memoria-275",
-  "origine-lenta-1565",
-  "aperture-748",
-  "partita-v2",
-  "avvio-233",
-  "fermi-guardano-2366",
-  "chip-269",
-  "classifica-259",
-  "apertura-261",
-  "fallo-631",
-  "gesti-3320",
-  "ritmo-3281",
-  "campo2d-2198",
-  "eventi-dopo-3173",
-  "campanile-vicino-3377",
-  "sparsi-2905",
-  "testa-146",
-  "laterale-1450",
-  "persone-1902",
-  "spalla-1599",
-  "abbraccio-1279",
-  "colletto-1817",
-  "abbraccio-2376",
-  "dietro-3736",
-  "apertura-punto-1283",
-  "impegni-863",
-  "testa-380",
-  "parata-710",
-  "parata-838",
-  "volee-cade-2539",
-  "apri-2907",
-  "arbitro-2112",
-  "parata-cross-2658",
-  "scuola-1770",
-  "firma-1754",
-  "compagno-cede-3402",
-  "parata-mani-2965",
-  "aereo-1181",
-  "compagno-testa-3648",
-  "biondi-2937",
-  "momenti-2457",
-  "aggiornamento-3636",
-  "momenti-3519",
-  "conduzione-1498",
-  "ingresso-294",
-  "pass-forward",
-  "volti-parata-2716",
-  "allungo-605",
-  "volti-pronti-3396",
-  "pronta-3492",
-  "sessioni-745",
-  "testo-1232",
-  "monumenti-2829",
-  "testo-2256",
-  "ingresso-fluido-2283",
-  "pronta-3501",
-  "passeggio-3819",
-  "testo-grande-400",
-  "atterra-1857",
-  "braccia-1875",
-  "consegna-1022",
-  "rigori-dischetto",
-  "braccia-festa-3268",
-  "consegna-lenta-1567",
-  "elastico-584",
-  "braccia-sempre-3199",
-  "passo-1071",
-  "passo-2013",
-  "angolo-portiere-1407",
-  "frena-2336",
-  "interventi-650",
-  "simula-1520",
-  "sombrero-586",
-  "controlli-lunghi-557"
+  "viso-sempre-3227",
+  "coppa-mani-191",
+  "mani-cosce-1884",
+  "presentazione-sala-3685",
+  "scheda-2038",
+  "presentazione-225",
+  "guida-3585",
+  "vinto-libero-3724",
+  "cielo-2044",
+  "premio-3521",
+  "guanti-1792",
+  "varianti-3719",
+  "gigante-212",
+  "festa-braccia-3114",
+  "gol-subito-spalle-3554",
+  "orlo-1793",
+  "portiere-fluido-2268",
+  "saluto-1881",
+  "sterzata-pallone-3633",
+  "piede-preferito",
+  "portiere-1278",
+  "lufs-402",
+  "tribale-3522",
+  "campo-nero-3972",
+  "spogliatoio-1177",
+  "trama-colori-3635",
+  "salienti-229",
+  "nomi-salvati-190",
+  "storia-362",
+  "ritiro-2417",
+  "memoria-3091",
+  "curva-varianti-2584",
+  "fila-chiusa-3663",
+  "respinta-1686",
+  "tabellone-1373",
+  "visi-491",
+  "meta-conto-265",
+  "scene-3513",
+  "regia-3493",
+  "marcatore-nominato-3599",
+  "scatto-1860",
+  "reazione-portiere-2326",
+  "festa-soli-3941",
+  "ospedale-1772",
+  "raccolti-chiari-2936",
+  "festa-387",
+  "ufficio-2416",
+  "corsia-volo-2864",
+  "portiere-265",
+  "punteggio-3193",
+  "carico-3033",
+  "fascia-bambini-3351",
+  "girata-compagno-3914",
+  "maglia-scene-2451",
+  "offerte-448",
+  "punizione-larga-2494",
+  "salerno-3797",
+  "stadi-veri-3528",
+  "passaggio-coppa-137",
+  "presentazione-200",
+  "impulsi-memoria-154",
+  "fila-206",
+  "corpi-657",
+  "piedi-portiere-2029",
+  "rilascio-312",
+  "gk-miss-229",
+  "coppa-in-mano-1711",
+  "autografi-883",
+  "piano-1899",
+  "leggeri-2232",
+  "prova-vera-1949",
+  "ritiro-foto-3338",
+  "esultanze-2374",
+  "esultanza-avversari-1414",
+  "deviato-dritto-2956",
+  "barriera-area-1769",
+  "deviazione-628",
+  "parata-1193",
+  "deviazione-796",
+  "parata-705",
+  "abbraccio-mano-3358",
+  "collo-puntini-2960",
+  "abbraccio-portata-3469",
+  "difesa-582",
+  "testa-disappunto-3877",
+  "inchiodati-2616",
+  "mister-77",
+  "parata-bus-2625",
+  "incornata-al-volo-2969",
+  "firma-1178",
+  "volti-1053",
+  "parata-figurine-2155",
+  "testa-scatti-3148",
+  "infermeria-1183",
+  "misura-3717",
+  "parata-prato-3915",
+  "procuratore-772",
+  "riga-fronte-2899",
+  "segnala-1573",
+  "testa-tratti-3446",
+  "volti-appunti-3083",
+  "arrivo-2447",
+  "infermiera-1049",
+  "rigore-lento-1441",
+  "pronta-3442",
+  "teste-chiare-532",
+  "serata-vicino-2449",
+  "pronta-3464",
+  "pronta-3489",
+  "volumi-3517",
+  "braccia-704",
+  "duello-davanti-2495",
+  "murato-corpo-1855",
+  "murato-guarda-3646",
+  "conti-ossa-3550",
+  "pronta-3537",
+  "freccia-1276",
+  "sigla-3584",
+  "esito-alto-1864",
+  "pronta-3562",
+  "ripresa-1045",
+  "intorno-portiere-2725",
+  "antiz-2201",
+  "tiro-diretto-2542",
+  "sopra-i-corpi-2204",
+  "pausa-1242",
+  "autista-3317",
+  "apertura-1976",
+  "autografi-1023"
  ],
- "quando": "2027-01-01T03:28:59.786Z",
- "commit": "de1476b8ec9a8ea02af595c5da1cb53b282d3f1e",
+ "quando": "2027-01-01T14:07:58.361Z",
+ "commit": "a8bcb35918e8edee9207bc8028d58f646a568d4a",
  "ramo": "main",
- "corsa": "52891660115",
- "corsa_url": "https://github.com/korwarddevteam-stack/korward-elite-pubblico/actions/runs/52891660115",
+ "corsa": "53073375775",
+ "corsa_url": "https://github.com/korwarddevteam-stack/korward-elite-pubblico/actions/runs/53073375775",
  "treno": {
-  "guardiani": 2559,
-  "verdi": 2132,
-  "parti": "187/187"
+  "guardiani": 2580,
+  "verdi": 2151,
+  "parti": "188/188"
  },
  "storia": [
-  {
-   "quando": "2026-12-14T05:35:08.198Z",
-   "commit": "e8d2c4deb1ed3f1fb6b71b8f870941d87c582727",
-   "corsa": "49189757136",
-   "rossi": [
-    "teste-chiare-532",
-    "stacco-807",
-    "salti-691",
-    "ingresso-276",
-    "partita-rigiocata-194",
-    "punizione-926",
-    "rassegna-202",
-    "highlight-95",
-    "europa-530",
-    "rosa-228",
-    "piede-cross-p1b2",
-    "nazionale-155",
-    "etichette-95",
-    "rassegna-224",
-    "classifica-259",
-    "testo-grande-400",
-    "festa-882",
-    "lufs-402",
-    "ritiro-489",
-    "attese-543",
-    "macchina-755",
-    "passaggio-795",
-    "tocco-720",
-    "camera-cut-mask",
-    "guance-627",
-    "nomi-368",
-    "spot-266",
-    "rigori-296",
-    "ripresa-716",
-    "tiri-726",
-    "salienti-243",
-    "allungo-605",
-    "addosso-668",
-    "impegni-863",
-    "punizione-932",
-    "squalifica-222",
-    "barriera-vera-439",
-    "difetti-373",
-    "fuori-712",
-    "mister-583",
-    "portiere-688",
-    "sequenza-483",
-    "tunnel-585",
-    "momento-165b",
-    "home-335",
-    "stat-279",
-    "rilascio-312",
-    "corpi-657",
-    "deviazione-628",
-    "tuffo-719",
-    "momento-165",
-    "club-337",
-    "neutro-287",
-    "salto-323",
-    "salto-scena-758",
-    "svincolato-264",
-    "salienti-246",
-    "nazionale-giocata-768",
-    "stacchi-811",
-    "portiere-252",
-    "camera-nero-792",
-    "esultanza-656",
-    "figurine-729",
-    "scossa-548",
-    "tuffo-740",
-    "esultanza-braccia",
-    "deviazione-796",
-    "contatto-103",
-    "arrivo-750",
-    "festa-537",
-    "panchina-293",
-    "gigante-212",
-    "bordo-752",
-    "figurine-208",
-    "attaccatura-414",
-    "macchie-556",
-    "tocco-670",
-    "rinnovo-238",
-    "home-066",
-    "piccoli-85",
-    "euro-attesa-181",
-    "storia-362",
-    "muro-735",
-    "portiere-702",
-    "piedi-203",
-    "estratti-808",
-    "gol-cronaca-608",
-    "big-match-684",
-    "gavettone-887",
-    "estratti-809",
-    "pulsanti-263",
-    "bordocampo-876",
-    "sguardo-891",
-    "forza-kind-828",
-    "senza-scipy-776",
-    "salienti-229",
-    "passaggi-228",
-    "presentazione-200",
-    "giornata-233",
-    "riproduci-187"
-   ]
-  },
   {
    "quando": "2026-12-15T08:57:35.681Z",
    "commit": "4e19b0af8c3969affe02dec8d19023508efca0bd",
@@ -8030,6 +7908,424 @@
     "tiro-diretto-2542",
     "apertura-1536",
     "controlli-lunghi-557"
+   ]
+  },
+  {
+   "quando": "2027-01-01T03:28:59.786Z",
+   "commit": "de1476b8ec9a8ea02af595c5da1cb53b282d3f1e",
+   "corsa": "52891660115",
+   "rossi": [
+    "maxischermo-458",
+    "scene-2603",
+    "visi-1746",
+    "coreografie-244",
+    "tabellone-521",
+    "respiro-534",
+    "viso-sempre-3227",
+    "coppa-mani-191",
+    "viso-prestito-3527",
+    "giro-731",
+    "porta-1679",
+    "saltato-1288",
+    "mani-cosce-1884",
+    "viso-spogliatoio-2619",
+    "mercato-2120",
+    "presentazione-sala-3685",
+    "viso-serata-2835",
+    "scheda-2038",
+    "mani-1747",
+    "porta-1991",
+    "nomi-219",
+    "vesti-2152",
+    "coreografie-252",
+    "gambe-sedute-3123",
+    "lettori-813",
+    "prato-1671",
+    "posto-scelto-3578",
+    "mani-capitano-3183",
+    "ritmo-2051",
+    "speaker-2561",
+    "scene-sito-1202b",
+    "scarico-1493",
+    "scena-davanti-3576",
+    "piede-598",
+    "naturale-2629",
+    "tiro-subito-3697",
+    "presentazione-225",
+    "mani-macchie-2855",
+    "scivolata-finita-1595",
+    "memoria-vera-1840",
+    "presentazione-2559",
+    "panchina-3795",
+    "presentatori-3226",
+    "scene-tifo-1737",
+    "viso-braccia-1879",
+    "guida-3585",
+    "memoria-2560",
+    "scene-sito-1202",
+    "viso-3098",
+    "tabellone-2296",
+    "gioca-188",
+    "schede-234",
+    "citta-2508",
+    "regia-2596",
+    "vinto-libero-3724",
+    "cielo-2044",
+    "premio-3521",
+    "cross-tocca-2128",
+    "guanti-1792",
+    "chioma-piena-2738",
+    "mano-scatti-3147",
+    "subito-3236",
+    "gomito-luce-3311",
+    "varianti-3719",
+    "gomito-disteso-3427",
+    "gigante-212",
+    "cronaca-testo-533",
+    "festa-braccia-3114",
+    "gol-subito-spalle-3554",
+    "mani-staff-2873",
+    "orlo-1793",
+    "portiere-fluido-2268",
+    "raddoppio-quadro-3876",
+    "saluto-1881",
+    "sterzata-pallone-3633",
+    "una-alla-volta-3598",
+    "piede-preferito",
+    "festa-oro-251",
+    "mani-cerchio-3177",
+    "portiere-1278",
+    "ferma-salto",
+    "mani-alzata-3176",
+    "cottura-2170",
+    "caricamento-1201",
+    "polso-1878",
+    "pc-tablet-292",
+    "polso-fisio-3363",
+    "toast-256",
+    "lufs-402",
+    "avviso3d-209",
+    "capelli-copia-3231",
+    "tribale-3522",
+    "pixel-1461",
+    "campo-nero-3972",
+    "ritmo-2327",
+    "spogliatoio-1026",
+    "torri-504",
+    "europa-765",
+    "gavettone-895",
+    "spogliatoio-1177",
+    "trama-colori-3635",
+    "salienti-229",
+    "nomi-salvati-190",
+    "storia-362",
+    "coppe-1750",
+    "ritiro-viso-3073",
+    "esultanze-577",
+    "prova-2579",
+    "esultanza-lenta-1560",
+    "ritiro-489",
+    "copie-1952",
+    "ritiro-2417",
+    "ritiro-1905",
+    "tiro-vero-2129",
+    "pelle-scura-433",
+    "estratti-809",
+    "ritaglio-1626",
+    "pelle-2175",
+    "dettagli-3935",
+    "fine-1931",
+    "revisione-1810",
+    "pannelli-1578",
+    "presentazione-3773",
+    "temi-2696",
+    "memoria-3091",
+    "viso-finale-2636",
+    "curva-varianti-2584",
+    "fila-chiusa-3663",
+    "maschere-uniche-3574",
+    "pallone-scende-3376",
+    "prepartita-509",
+    "respinta-1686",
+    "scelte-1646",
+    "tabellone-1373",
+    "visi-491",
+    "meta-conto-265",
+    "riquadro-euro-105",
+    "curva-pose-2672",
+    "memoria-1076",
+    "scene-3513",
+    "testata-209",
+    "maschera-1551",
+    "regia-3493",
+    "chiusura-665",
+    "premiazione-1561",
+    "recupero-pallone-3800",
+    "marcatore-nominato-3599",
+    "scatto-1860",
+    "chiusura-1367",
+    "fiato-2121",
+    "palleggio-mani-2220",
+    "mano-coscia-3314",
+    "cross-lungo-2116",
+    "reazione-portiere-2326",
+    "festa-soli-3941",
+    "maniche-fasce-3306",
+    "ospedale-1772",
+    "posa-svelta-3451",
+    "velo-2668",
+    "gomito-piega-3308",
+    "velo-2353",
+    "cerimonia-pronta-3258",
+    "gola-3070",
+    "cerchio-2350",
+    "rari-2594",
+    "croce-3333",
+    "festa-882",
+    "orizzontale-1452",
+    "raccolti-chiari-2936",
+    "cerimonie-192",
+    "avviso-923",
+    "festa-387",
+    "orbite-604",
+    "ufficio-2416",
+    "casa-2356",
+    "corsia-volo-2864",
+    "portiere-265",
+    "quarto-2878",
+    "avviso-1200d",
+    "corsa-ritiro-1824",
+    "punteggio-3193",
+    "carriera-2413",
+    "pop-1301",
+    "salienti-2987",
+    "tunnel-485",
+    "pop-1647",
+    "salotto-3246",
+    "tunnel-529",
+    "carico-3033",
+    "corpo-tiro-2314",
+    "fascia-bambini-3351",
+    "girata-compagno-3914",
+    "maglia-scene-2451",
+    "offerte-448",
+    "poltrone-3128",
+    "punizione-larga-2494",
+    "salerno-3797",
+    "stadi-veri-3528",
+    "tunnel-411",
+    "passaggio-coppa-137",
+    "presentazione-200",
+    "avvio-707",
+    "avvio-703",
+    "impulsi-memoria-154",
+    "fila-206",
+    "avvio-3053",
+    "ginocchio-2769",
+    "testi-190",
+    "corpi-apertura-3553",
+    "corpi-657",
+    "sala-1751",
+    "avvio-1366",
+    "capelli-parata-1029",
+    "pulsante-477",
+    "sala-1187",
+    "pullman-gente-2535",
+    "sponsor-1090",
+    "scelte-197",
+    "avvio-1237",
+    "pullman-3675",
+    "tre-lati-2685",
+    "gavettone-930",
+    "piedi-portiere-2029",
+    "capelli-1029",
+    "gavettone-931",
+    "capelli-1035",
+    "gelo-1958",
+    "spogliatoio-2415",
+    "momento-185",
+    "tocco-720",
+    "rilascio-312",
+    "gente-2580",
+    "nozze-3273",
+    "trame-3981",
+    "tocco-670",
+    "gk-miss-229",
+    "coppa-in-mano-1711",
+    "leggi-4025",
+    "autografi-tutti-3222",
+    "autografi-883",
+    "nero-3219",
+    "piano-1899",
+    "leggeri-2232",
+    "piano-381",
+    "prova-vera-1949",
+    "ritiro-foto-3338",
+    "sparito-1938",
+    "tocchi-3473",
+    "autografi-2040",
+    "camice-2717",
+    "esultanze-2374",
+    "cerimonie",
+    "tunnel-304",
+    "nazionale-giocata-768",
+    "coperto-2743",
+    "esultanza-avversari-1414",
+    "spalla-1614",
+    "deviato-dritto-2956",
+    "ricaduta-1858",
+    "barriera-area-1769",
+    "apertura-pc",
+    "deviazione-628",
+    "abbraccio-2676",
+    "parata-1193",
+    "abbraccio-fianco-2377",
+    "deviazione-796",
+    "vita-2677",
+    "deviazione-804",
+    "scoperta-cerimonia-3980",
+    "collo-luce-1994",
+    "parata-705",
+    "ricevente-cross-3121",
+    "vivaio-stacco-2875",
+    "abbraccio-mano-3358",
+    "collo-puntini-2960",
+    "prestacco-422",
+    "ridisegni-2200",
+    "scritte-club-3309",
+    "testa-consegna-1282",
+    "abbraccio-portata-3469",
+    "ridisegni-2199",
+    "difesa-582",
+    "inchino-1684",
+    "scritte-muri-3334",
+    "testa-disappunto-3877",
+    "inchiodati-2616",
+    "arbitro-2682",
+    "inciampo-846",
+    "ridondanze-2641",
+    "volo-fuori-1624",
+    "arbitro-braccio-2324",
+    "disappunto-1590",
+    "finte-ferme-3375",
+    "mister-77",
+    "parata-bus-2625",
+    "firma-1019",
+    "volta-2628",
+    "discesa-mani-3488",
+    "incornata-al-volo-2969",
+    "firma-1178",
+    "mister-pronto-3331",
+    "primo-passo-3179",
+    "volti-1053",
+    "parata-figurine-2155",
+    "secondo-push-730",
+    "firma-2037",
+    "seduti-2902",
+    "testa-scatti-3148",
+    "addosso-668",
+    "compagno-cross-3582",
+    "firma-cessione-3679",
+    "infermeria-1183",
+    "misura-3717",
+    "parata-prato-3915",
+    "procuratore-772",
+    "riga-fronte-2899",
+    "segnala-1573",
+    "testa-tratti-3446",
+    "volti-appunti-3083",
+    "volti-autografi-2715",
+    "arrivo-2447",
+    "righe-2109",
+    "testata-475",
+    "arrivo-2560",
+    "infermiera-1049",
+    "infortuni-914",
+    "programmi-2194",
+    "volti-crea-3758",
+    "fisio-fianco-3362",
+    "righe-perse-3321",
+    "doppio-1935",
+    "ingresso-1439",
+    "rigore-lento-1441",
+    "pronta-3437",
+    "pronta-3442",
+    "teste-chiare-532",
+    "assets-731",
+    "teste-fila-1222",
+    "alberi-terra-3340",
+    "serata-vicino-2449",
+    "bordo-752",
+    "fluidita-2224",
+    "pronta-3464",
+    "ingresso-3624",
+    "pronta-3489",
+    "volto-1612",
+    "attaccatura-414",
+    "folla-2d-3081",
+    "pronta-3498",
+    "pronta-3499",
+    "volumi-3517",
+    "braccia-1610",
+    "fondali-1898",
+    "braccia-704",
+    "coni-3259",
+    "duello-davanti-2495",
+    "murale-pronto-3257",
+    "insieme-3077",
+    "attesa-3025",
+    "murato-corpo-1855",
+    "tifosi-1029",
+    "tifosi-1904",
+    "duello-testa-3670",
+    "murato-guarda-3646",
+    "passi-cerchio-3181",
+    "conti-ossa-3550",
+    "sguardo-pallone-2325",
+    "forza-mister-1822",
+    "pronta-3537",
+    "attesa-piena-3225",
+    "braccia-vita-2570",
+    "eroe-gambe-1029",
+    "passo-continuo-2958",
+    "pronta-3548",
+    "freccia-1276",
+    "riparte-2784",
+    "sigla-3584",
+    "tiri-2189",
+    "budget-1631",
+    "esito-alto-1864",
+    "passo-ginocchio-3163",
+    "tiri-726",
+    "attese-543",
+    "passo-ritiro-2343",
+    "pronta-3562",
+    "riposo-2287",
+    "contrasto-camera-1280",
+    "passo-ritiro-2834",
+    "ripresa-1045",
+    "slavato-3979",
+    "intorno-portiere-2725",
+    "passo2-2080",
+    "difesa-252",
+    "antiz-2201",
+    "riproduci-784",
+    "tiro-diretto-2542",
+    "estate-2950",
+    "sopra-i-corpi-2204",
+    "pausa-1242",
+    "apertura-1536",
+    "autista-3317",
+    "pronta-3626",
+    "apertura-1976",
+    "autografi-1023",
+    "pausa-417",
+    "autografi-1184",
+    "riserva-1416",
+    "apertura-3d-3341",
+    "nascosti-1950",
+    "pronta-3665",
+    "sotto-1368"
    ]
   }
  ]
