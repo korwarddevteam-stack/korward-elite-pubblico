@@ -358,6 +358,12 @@ function scaldaContinua3473(slots){try{if(_fatto3473||window.__CPM_NO_G3473)retu
   const t=setTimeout(()=>idle(()=>{_fatto3473=true;const a=performance.now();try{AudioMgr.prepara3473();}catch(_e){}W.audio=performance.now()-a;
     storage.load(v.slot).then(d=>{if(d&&d.player&&typeof migratePlayer==='function'&&!(typeof troppoNuovo399==='function'&&troppoNuovo399(d)))idle(()=>{const b=performance.now();let p=d.player;try{p=(migratePlayer(d.player)||{}).player||p;}catch(_e){}W.migra=performance.now()-b;idle(()=>scaldaModello3627(p));});}).catch(()=>{});}),500);
   return()=>{vivo=false;clearTimeout(t);document.removeEventListener('pointerdown',via,true);};}catch(_e){}}
+/* [voce nuova 1/1/2027] IL VOLTO NELLA SCHEDA DEL SALVATAGGIO E' QUELLO DELLA CARRIERA. La scheda del menu passava alla figurina solo il nome, e all'avvio (nessuna carriera aperta) il volto
+   usciva sorteggiato dal nome: un altro uomo. Ora e' quello scelto alla creazione (`volto`, src/08 listSlots) e per le carriere di prima della scelta il primo dell'aspetto, la stessa regola di
+   voltoEroeId23. Guardiano volto-salvataggio, rosso __CPM_NO_GVOLTOSALV. */
+function VoltoSalvataggio({s,larg}){const [,ridis]=React.useReducer(x=>x+1,0);
+  React.useEffect(()=>{if(VOLTI23.idx)return;VOLTI23.ascolta.add(ridis);return()=>{VOLTI23.ascolta.delete(ridis);};},[]);
+  const no=typeof window!=="undefined"&&window.__CPM_NO_GVOLTOSALV,v=no?undefined:s.volto!=null?s.volto:candidatiEroe23(s.avatarId)[0];return <Figurina tipo="giocatore" chiave={s.name} voltoId={v} larg={larg}/>;}
 function HomeScreen({onNew,onLoad,onDelete,onImport,slots,provini4069=null}){
   useEffect(()=>scaldaContinua3473(slots),[slots]);
   useEffect(()=>{_via3667=false;return lascia3667;},[]);/* [giro 3667] */
@@ -469,7 +475,7 @@ function HomeScreen({onNew,onLoad,onDelete,onImport,slots,provini4069=null}){
                 e le tre righe di testo troncano con i puntini invece di sbriciolarsi. */}
             <div style={{display:"flex",alignItems:"center",gap:8,flexWrap:"wrap"}}>
               <div style={{display:"flex",alignItems:"center",gap:8,flex:"1 1 210px",minWidth:0}}>
-                <Figurina tipo="giocatore" chiave={s.name} larg={33}/>
+                <VoltoSalvataggio s={s} larg={33}/>
                 <div style={{flex:1,minWidth:0}}>
                   <div style={{fontWeight:800,fontSize:FS.body,color:TH.text,marginBottom:1,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{s.name}</div>
                   {s.figlioDi&&!_no857()&&<div data-cpm="figlio857-slot" style={{fontSize:FS.caption,color:TH.txAmber,fontWeight:FW.bold,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>👨‍👦 Figlio di {s.figlioDi}</div>}
