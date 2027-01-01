@@ -483,12 +483,13 @@ html.cpm-riduci234 *,html.cpm-riduci234 *::before,html.cpm-riduci234 *::after{an
 /* [giro 3410 · PO-3637] LINGUA. In italiano qui non succede niente: nessun file in piu', nessuna funzione toccata. In inglese si carica
    assets/lingua/en.js (dizionario + motore, tools/lingua): il gioco ragiona e salva sempre in italiano, si traduce solo cio' che va a schermo.
    Chi decide: ?lang=en|it, poi la scelta in Opzioni (localStorage cpm-lingua), poi, solo con APERTA a true, il telefono: inglese se non e'
-   in italiano E non ci sono gia' carriere salvate. Sotto prova automatica resta l'italiano se non lo si chiede. */
-(function(){var W=window,APERTA=false,l=null;try{
+   in italiano E non ci sono gia' carriere salvate. Sotto prova automatica resta l'italiano se non lo si chiede.
+   [giro 3411 · PO-3638, Antonio 1/1 «Accendi inglese»] ACCESA. La scelta fatta dal telefono si salva subito: al secondo avvio la carriera c'e' gia', e senza la riga salvata si tornava in italiano. */
+(function(){var W=window,APERTA=true,l=null;try{
   var q=/[?&]lang=(it|en)\b/.exec(location.search);if(q){l=q[1];try{localStorage.setItem("cpm-lingua",l);}catch(_e){}}
   if(!l)try{l=localStorage.getItem("cpm-lingua");}catch(_e){}
   if(l!=="it"&&l!=="en"){l="it";if(APERTA&&!navigator.webdriver&&!/[?&]cpmtest=1/.test(location.search)&&!/^it/i.test(navigator.language||"it")){
-    var c=false;try{for(var i=0;i<localStorage.length;i++)if(/^cpm-v3/.test(localStorage.key(i)))c=true;}catch(_e){}if(!c)l="en";}}
+    var c=false;try{for(var i=0;i<localStorage.length;i++)if(/^cpm-v3/.test(localStorage.key(i)))c=true;}catch(_e){}if(!c){l="en";try{localStorage.setItem("cpm-lingua","en");}catch(_e){}}}}
 }catch(_e){l="it";}
 W.__CPM_LANG=l;W.__CPM_LINGUA_APERTA=APERTA||l==="en";
 if(l==="en"){try{var m=document.getElementById("sp3msg");if(m)m.textContent="Loading…";}catch(_e){}document.write('<script src="./assets/lingua/en.js"><\/script>');}
