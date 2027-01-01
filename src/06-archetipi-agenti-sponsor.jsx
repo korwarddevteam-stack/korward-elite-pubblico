@@ -351,6 +351,7 @@ function voceAgente4098(ag,k){const a=ag||{};const V=VOCI4098[a.voce]||null;if(!
 /* gli accordi al femminile dei testi che parlano del TUO procuratore (li applica lo strato di src/19 a cio' che va a schermo,
    solo quando chi ti segue e' una donna). «un procuratore», «nessun procuratore» e il plurale restano generici. */
 function femProc4098(s){
+  if(typeof window!=='undefined'&&window.__CPM_LANG==='en')return s;/* [giro 3411] in inglese «your agent» non ha genere, e il dizionario conosce solo la forma di partenza */
   if(typeof s!=='string'||(s.indexOf('rocurat')<0&&s.indexOf('ROCURAT')<0&&s.indexOf('ispondigli')<0&&s.indexOf('icenziandolo')<0&&s.indexOf('starei tranquillo')<0))return s;
   const ART={il:"la",al:"alla",del:"della",dal:"dalla",nel:"nella",sul:"sulla"};
   const cap=(a,x)=>a[0]===a[0].toUpperCase()?x[0].toUpperCase()+x.slice(1):x;
