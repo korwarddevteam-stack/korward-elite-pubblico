@@ -23949,6 +23949,72 @@ function rientro2812(p,o){try{o=o||{};if(!_g2812()||typeof THREE==='undefined'||
 function Ritorno2812({player,club,ora,mister,compagni,panchina,onFine}){useScena3513(null,'sfida');const n=(player&&player.originalInjuryWeeks)|0,q=React.useRef(null);if(!q.current)q.current={player:player||{},club,ora,mister,compagni:(compagni||[]).filter(c=>c&&(c.name||c)!==(player||{}).name)};
   return <Rete2569 onFine={onFine}><Velo2569 titolo="Sei tornato" sopra={n>=6?n+" settimane dopo":null} durata={12000} fondo="#0a0f1c" onFine={onFine} riga={panchina?"«Oggi parti dalla panchina, ma sei tornato.» Lo speaker legge il tuo nome e si alzano tutti.":"Il mister ti chiama: «Tocca a te». Lo speaker dice il tuo nome e si alzano tutti."}><RitornoStage2812 {...q.current}/></Velo2569></Rete2569>;}
 if(typeof window!=='undefined'&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST){try{window.__CPM_P2812={rientro:rientro2812,Ritorno:Ritorno2812};}catch(_e){}}
+/* ══ [giro 4147 · PO-4374, Antonio 1/1/2027 «per ogni mondiale europeo, Coppa delle Nazioni, una cerimonia d'apertura in base al paese ospitante (…) Brasile, tutte ballerine brasiliane tipo Carnevale di Rio»]
+   LA CERIMONIA D'APERTURA DEL PAESE OSPITANTE ══
+   Prova del solo Brasile, ancora senza aggancio alla carriera. Lo stadio e' quello di notte delle scene della vita, coi colori del Paese; sul prato il tappeto a onde, la bandiera distesa (nessuno la
+   calpesta) e la scuola di samba. Il ballo e' una ripresa intera di samba (vedi CREDITI), la stessa per tutte ma ognuna in un punto diverso della ripresa e una su due allo specchio; costume e piume sono
+   disegnati da tools/cerimonia-4147 e il dondolio delle piume e' gia' dentro la ripresa: in gioco non si calcola niente. Rosso window.__CPM_NO_G4147. */
+function _g4147(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G4147);}catch(_e){return true;}}
+const URL_SAMBA4147='./assets/cerimonia/samba-4147.glb';
+/* le zone del costume: abito, galloni, oro, gemme, perle, piume interne */
+const ABITI4147=[['#0a9c46','#ffd21a','#ffc94d','#2f7bff','#ffffff','#2a62e8'],['#ffc60f','#1656d8','#ffc94d','#12b35a','#ffffff','#0fa552'],['#1747c4','#f4f7ff','#ffc94d','#ffd21a','#ffffff','#ffd21a'],['#ee2f83','#ff9a1f','#ffc94d','#ffffff','#ffe066','#ffe04a'],['#06aaa6','#ffc21f','#ffc94d','#ff4f8f','#ffffff','#ff5a7d']];
+const PELLI4147=['#ffffff','#c49a80','#efd0b4','#a47860'];
+/* la formazione a punta di freccia: [x, z, abito, pelle] */
+const POSTI4147=[[0,5.2,0,0],[-1.75,2.5,1,1],[1.75,2.5,1,2],[0,-0.1,3,3],[-3.5,-0.1,4,0],[3.5,-0.1,4,1],[-1.75,-2.7,0,2],[1.75,-2.7,0,3],[-5.25,-2.7,2,1],[5.25,-2.7,2,0],[0,-5.3,1,1],[-3.5,-5.3,3,0],[3.5,-5.3,3,2],[-7,-5.3,4,3],[7,-5.3,4,1]];
+const RITMO4147=35/60;/* mezzo passo della ripresa, misurato: le partenze sfasate restano a tempo fra loro */
+/* gli stacchi: fine, punto della ripresa da cui parte ogni fila, camera da/a, sguardo da/a (il telefono e' stretto e alto) */
+const STACCHI4147=[
+  {fine:3.6,da:5.0,a:[7.5,7.6,22],b:[1.5,3.4,16.5],g:[0,1.6,-2],h:[0,1.5,0],t:[0,-1]},
+  {fine:6.9,da:6.3,a:[0.6,1.55,10.0],b:[-0.4,1.50,9.3],g:[0,1.36,5.2],h:[0,1.40,5.2],t:[0,5.2],segue:1},
+  {fine:10.2,da:6.9,a:[-5.7,0.45,8.0],b:[-4.2,0.55,8.3],g:[-1.2,1.75,1.4],h:[-0.6,1.75,1.4],t:[-1.2,2]},
+  {fine:99,da:4.9,a:[1.5,11.5,21],b:[0,1.15,17],g:[0,0.8,-4.5],h:[0,5.4,0],t:[0,0]}];
+const DURATA4147=14600;
+function bandieraBrasile4147(tela){return tela(1000,700,(g,w,h)=>{g.fillStyle='#009739';g.fillRect(0,0,w,h);g.fillStyle='#fedd00';g.beginPath();g.moveTo(85,350);g.lineTo(500,85);g.lineTo(915,350);g.lineTo(500,615);g.fill();
+  g.save();g.beginPath();g.arc(500,350,175,0,7);g.fillStyle='#012169';g.fill();g.clip();g.strokeStyle='#ffffff';g.lineWidth=27;g.beginPath();g.arc(400,700,411,Math.PI*1.2,Math.PI*1.9);g.stroke();g.fillStyle='#ffffff';
+  for(const [x,y,r] of [[470,262,5],[405,395,7],[430,430,5],[452,395,5],[440,470,6],[500,410,7],[500,440,5],[486,424,5],[515,424,5],[500,480,5],[560,400,6],[590,420,7],[600,450,5],[575,455,6],[556,436,5],[545,478,6],[610,390,5],[500,505,4],[380,365,5],[395,420,4],[530,455,4],[575,485,4]]){g.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,q=i%2?r*0.42:r;g.lineTo(x+q*Math.cos(a),y+q*Math.sin(a));}g.fill();}g.restore();});}
+/* il tappeto: le onde bianche e nere dei marciapiedi sul mare */
+function onde4147(tela){return tela(1024,1024,(g,w,h)=>{g.fillStyle='#cfcabd';g.fillRect(0,0,w,h);const n=8,p=w/n;g.fillStyle='#1a1c22';const o=y=>Math.sin(y/h*Math.PI*8)*p*0.42;for(let i=-1;i<=n;i++){g.beginPath();for(let y=0;y<=h;y+=8)g.lineTo(i*p+o(y),y);for(let y=h;y>=0;y-=8)g.lineTo(i*p+p*0.5-o(y)*0.15+o(y)*0.9,y);g.fill();}
+  const q=(k,c)=>{g.strokeStyle=c;g.lineWidth=k;g.strokeRect(k/2,k/2,w-k,h-k);};q(34,'#ffd21a');q(18,'#0a9c46');});}
+/* una ballerina: le geometrie e i materiali sono uguali per chi ha lo stesso abito, lo scheletro e' suo */
+function ballerina4147(S,W,pkg,K,abito,pelle,specchio){const T=S.T,av=T.SkeletonUtils.clone(pkg.scene),M=(k,f)=>K[k]||(K[k]=f());
+  av.traverse(o=>{if(!o.isMesh)return;const n=o.material.name;o.frustumCulled=false;o.castShadow=true;o.receiveShadow=false;
+    if(n==='pelle'||n==='capelli')o.material=M(n+(n==='pelle'?pelle:''),()=>{const m=new T.MeshStandardMaterial({map:o.material.map,roughness:n==='pelle'?0.58:0.75,skinning:true});if(n==='pelle')m.color.set(PELLI4147[pelle]);else{m.alphaTest=0.4;m.side=T.DoubleSide;}return m;});
+    else{o.geometry=M(n+'G'+abito,()=>{const g=o.geometry.clone();g.userData={};/* la copia di three tiene lo STESSO userData: senza, i colori si svilupperebbero solo per il primo abito */const a=g.attributes.color,c=ABITI4147[abito].map(x=>new T.Color(x)),v=new Float32Array(a.count*3);for(let i=0;i<a.count;i++){const q=c[Math.round(a.getX(i))]||c[0],l=a.getY(i)/170*1.06;v[i*3]=q.r*l;v[i*3+1]=q.g*l;v[i*3+2]=q.b*l;}g.setAttribute('color',new T.BufferAttribute(v,3));return g;});
+      o.material=M(n,()=>new T.MeshStandardMaterial({map:o.material.map,vertexColors:true,side:T.DoubleSide,roughness:n==='stoffa'?0.42:0.85,alphaTest:n==='penne'?0.38:0,skinning:true}));}});
+  const G=new T.Group();G.add(av);if(specchio)av.scale.x=-1;W.add(G);const mx=new T.AnimationMixer(av),az=mx.clipAction(pkg.animations[0]);az.play();return {G,av,mx,az,dur:pkg.animations[0].duration,bacino:av.getObjectByName('pelvis')};}
+function montaApertura4147(S,o){const {T,scene,stato,tela}=S,osp=o.ospite||{},paese={...osp,id:osp.id||'brasile',n:osp.n||'Brasile',c:'#0a9c46',c2:'#ffd21a'},st=stadio2812(S,paese,'night'),L=[],poche=!!o.leggera,chi=poche?POSTI4147.slice(0,8):POSTI4147,V=new T.Vector3(),m4=new T.Matrix4(),qt=new T.Quaternion(),eu=new T.Euler(),sc=new T.Vector3();
+  const M={camA:STACCHI4147[0].a,camB:STACCHI4147[0].a,guarda:STACCHI4147[0].g};/* tutto gira di mezzo giro: dietro alle ballerine c'e' la tribuna senza panchine e senza tunnel */const W=new T.Group();W.rotation.y=Math.PI;scene.add(W);
+  const rnd=n=>{const v=Math.sin(n*127.1+311.7)*43758.5453;return v-Math.floor(v);};
+  /* tappeto e bandiera */
+  const tap=new T.Mesh(new T.PlaneGeometry(19,17),new T.MeshStandardMaterial({map:onde4147(tela),roughness:0.9,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-16}));tap.rotation.x=-Math.PI/2;tap.position.set(0,0.05,0);tap.receiveShadow=true;tap.material.map.anisotropy=8;W.add(tap);
+  const bt=bandieraBrasile4147(tela);bt.anisotropy=8;const bg=new T.PlaneGeometry(25,17.5,40,24),bm=new T.Mesh(bg,new T.MeshStandardMaterial({map:bt,roughness:0.8,color:0xc4c4c4,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-16}));bm.rotation.x=-Math.PI/2;bm.position.set(0,0.22,-19.5);W.add(bm);const bz=bg.attributes.position,b0=bz.array.slice();
+  /* luci calde sulle ballerine, fasci colorati dalle torri */
+  const lu=new T.DirectionalLight(0xfff0d8,0.34);lu.position.set(6,12,20);W.add(lu);const ri=new T.DirectionalLight(0x9ec4ff,0.20);ri.position.set(-10,9,-16);W.add(ri);
+  const fg=new T.CylinderGeometry(0.25,3.4,46,20,1,true);fg.translate(0,-23,0);const ft=tela(8,128,(g,w,h)=>{const s=g.createLinearGradient(0,0,0,h);s.addColorStop(0,'rgba(255,255,255,0.85)');s.addColorStop(0.5,'rgba(255,255,255,0.28)');s.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=s;g.fillRect(0,0,w,h);});
+  const fasci=(poche?[0,1]:[0,1,2,3,4,5]).map(i=>{const m=new T.Mesh(fg,new T.MeshBasicMaterial({map:ft,color:['#1fd36a','#ffd21a','#3b7bff'][i%3],transparent:true,opacity:0.16,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide,fog:false}));m.position.set((i-2.5)*13,30,-40);m.renderOrder=7;W.add(m);return m;});
+  /* ombre morbide sotto i piedi */
+  const ot=tela(64,64,(g,w,h)=>{const s=g.createRadialGradient(32,32,2,32,32,32);s.addColorStop(0,'rgba(0,0,0,0.62)');s.addColorStop(0.55,'rgba(0,0,0,0.28)');s.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=s;g.fillRect(0,0,w,h);});const og=new T.PlaneGeometry(1.5,1.5);og.rotateX(-Math.PI/2);
+  const omb=new T.InstancedMesh(og,new T.MeshBasicMaterial({map:ot,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-6,polygonOffsetUnits:-32}),chi.length);omb.frustumCulled=false;omb.renderOrder=1;W.add(omb);
+  /* coriandoli: cadono a ciclo, girando */
+  const NC=poche?140:420,cg=new T.PlaneGeometry(0.055,0.085),co=new T.InstancedMesh(cg,new T.MeshBasicMaterial({side:T.DoubleSide,color:0xffffff}),NC),cc=new T.Color();for(let i=0;i<NC;i++)co.setColorAt(i,cc.set(['#1fc463','#ffd21a','#3b7bff','#ffffff','#ff4f8f'][i%5]).convertSRGBToLinear());co.frustumCulled=false;W.add(co);
+  /* fuochi: pochi scoppi, ognuno una manciata di punti */
+  const NF=poche?0:7,PF=90,fp=new Float32Array(NF*PF*3),fc=new Float32Array(NF*PF*3),fo=new T.BufferGeometry();fo.setAttribute('position',new T.BufferAttribute(fp,3));fo.setAttribute('color',new T.BufferAttribute(fc,3));const pu=tela(32,32,(g)=>{const s=g.createRadialGradient(16,16,0,16,16,16);s.addColorStop(0,'rgba(255,255,255,1)');s.addColorStop(0.35,'rgba(255,255,255,0.6)');s.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=s;g.fillRect(0,0,32,32);});
+  const fu=new T.Points(fo,new T.PointsMaterial({map:pu,size:2.1,vertexColors:true,transparent:true,blending:T.AdditiveBlending,depthWrite:false,fog:false}));fu.frustumCulled=false;fu.renderOrder=6;W.add(fu);
+  const SCO=[[7.0,33,36,-56],[7.9,44,42,-52],[8.8,37,39,-56],[11.9,-8,33,-58],[12.3,8,36,-60],[12.8,-1,38,-62],[13.3,11,33,-58]].slice(0,NF),CF=['#ffd21a','#36e07a','#5b94ff','#ff6fa5','#ffffff'].map(c=>new T.Color(c).convertSRGBToLinear());
+  (typeof loadGLB==='function'?loadGLB(URL_SAMBA4147):Promise.reject(new Error('senza caricatore'))).then(pkg=>{if(!S.vivo()||!pkg)return;const K={};chi.forEach((c,i)=>{const b=ballerina4147(S,W,pkg,K,c[2],c[3],i%2===1);b.G.position.set(c[0],0.052,c[1]);b.h=[1,0.97,1.03,1.01,0.98,1.02,0.96][i%7];b.G.scale.setScalar(b.h);L.push(b);S.gente.push({av:b.av});});
+    stato.ballerine=()=>L;stato.corpi=L.length;stato.pronta=true;stato.tPronta=performance.now();}).catch(er=>{stato.errore=String(er&&er.message||er).slice(0,160);});
+  M.passo=(dt,t)=>{stato.t=t;let n=0;while(n<STACCHI4147.length-1&&t>=STACCHI4147[n].fine)n++;const q=STACCHI4147[n],t0=n?STACCHI4147[n-1].fine:0,tf=Math.min(q.fine,DURATA4147/1000),u=Math.min(1,Math.max(0,(t-t0)/(tf-t0))),e=u*u*(3-2*u)*0.6+u*0.4,mi=(a,b)=>[0,1,2].map(i=>(a[i]+(b[i]-a[i])*e)*(i===1?1:-1));stato.stacco=n;
+    M.camA=M.camB=mi(q.a,q.b);M.guarda=M.guardaB=mi(q.g,q.h);ombraSu2812(scene,-q.t[0],-q.t[1]);st.alza(t-0.2);
+    L.forEach((b,i)=>{const p=i===0&&n===1?0:i===0&&n===3?0.72:((i*5)%7)*RITMO4147*0.55;b.mx.setTime((q.da+p+(t-t0))%b.dur);b.bacino.getWorldPosition(V);W.worldToLocal(V);if(i===0&&q.segue){const k=0.75*V.x;M.guarda[0]-=k;M.camA[0]-=k;}m4.makeTranslation(V.x,0.062,V.z);omb.setMatrixAt(i,m4);});if(L.length)omb.instanceMatrix.needsUpdate=true;omb.visible=!!L.length;
+    for(let i=0;i<bz.count;i++){const x=b0[i*3],y=b0[i*3+1];bz.array[i*3+2]=0.05*Math.sin(x*0.9+t*2.1)+0.04*Math.sin(y*1.1-t*1.7+x*0.3);}bz.needsUpdate=true;
+    fasci.forEach((f,i)=>{f.rotation.set(-0.62-0.16*Math.sin(t*0.9+i),0,0.34*Math.sin(t*0.7+i*1.9));});
+    for(let i=0;i<NC;i++){const v=0.55+rnd(i)*0.5,y=9-((rnd(i+500)*9+t*v)%9),x=(rnd(i+900)-0.5)*20+0.35*Math.sin(t*1.6+i),z=(rnd(i+1300)-0.5)*20+0.35*Math.cos(t*1.3+i*2);qt.setFromEuler(eu.set(t*(2+rnd(i+7)*3)+i,t*1.7+i*2,i));m4.compose(V.set(x,y,z),qt,sc.setScalar(1));co.setMatrixAt(i,m4);}co.instanceMatrix.needsUpdate=true;
+    SCO.forEach((s,k)=>{const a=t-s[0],vivo=a>0&&a<2.2,c=CF[k%5],l=vivo?Math.pow(1-a/2.2,1.3)*Math.min(1,a*12):0;for(let j=0;j<PF;j++){const r=k*PF+j,th=Math.acos(1-2*(j+0.5)/PF),ph=j*2.39996,R=(1-Math.exp(-a*2.6))*(6.2+rnd(j+k*31)*1.6);fp[r*3]=s[1]+(vivo?R*Math.sin(th)*Math.cos(ph):0);fp[r*3+1]=s[2]+(vivo?R*Math.cos(th)-1.5*a*a:0);fp[r*3+2]=s[3]+(vivo?R*Math.sin(th)*Math.sin(ph):0);const tr=l*(0.65+0.35*rnd(j+Math.floor(t*14)));fc[r*3]=c.r*tr;fc[r*3+1]=c.g*tr;fc[r*3+2]=c.b*tr;}});fo.attributes.position.needsUpdate=fo.attributes.color.needsUpdate=true;
+    st.passo(dt,t);};
+  return M;}
+function Apertura4147({ospite,torneo,leggera,onFine}){const q=React.useRef(null);if(!q.current)q.current={ospite,leggera};
+  return <Rete2569 onFine={onFine}><Velo2569 titolo={"Si parte dal "+((ospite&&ospite.n)||"Brasile")} sopra={"Cerimonia d'apertura"+(torneo?" · "+torneo:"")} durata={DURATA4147} fondo="#070b16" onFine={onFine}><Palco2570 nome="stadio2812-night" monta={S=>montaApertura4147(S,q.current)} durata={DURATA4147} sfondo="#070b16"/></Velo2569></Rete2569>;}
+if(typeof window!=='undefined'&&typeof _CPM_TEST!=='undefined'&&_CPM_TEST){try{window.__CPM_P4147={Apertura:Apertura4147,si:_g4147};}catch(_e){}}
 /* ── 2813, l'addio: l'ultima di campionato in casa della stagione d'addio. Entri dal tunnel con tuo figlio per mano (dai 2 anni; altrimenti un bambino del
    vivaio), la curva ha uno striscione per te, e saluti la tua gente. Rosso window.__CPM_NO_G2813. */
 function _g2813(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G2813);}catch(_e){return true;}}

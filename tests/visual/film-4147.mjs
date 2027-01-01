@@ -1,0 +1,16 @@
+#!/usr/bin/env node
+/* [giro 4147] SONDA (non guardiano): la cerimonia d'apertura a tempo fermo.
+   node film-4147.mjs <uscita.mp4|uscita.png> <da> <a> [fps]   .png = foglio di fotogrammi (CPM_COL colonne) · CPM_CAM='{"p":[..],"g":[..]}' camera libera · CPM_LEGGERA=1 */
+import fs from 'node:fs'; import { execFileSync } from 'node:child_process'; import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
+const [, , USC, DA, A, FPS] = process.argv, da = +DA, a = +A, fps = +(FPS || 30), film = USC.endsWith('.mp4'), dir = USC + '.tmp'; fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
+const srv = await startServer(), b = await launchBrowser(), page = await (await b.newContext({ viewport: { width: 432, height: 768 }, deviceScaleFactor: 1.667 })).newPage(); await installCdnRoutes(page); page.on('pageerror', e => console.log('PAGEERROR', e.message));
+await page.addInitScript(c => Object.assign(window, { __CPM_GLB: true, __CPM_TIENI1095: 1, __CPM_TETTO1050: 90000, __CPM_T2950: 0 }, c ? { __CPM_CAM1234: c } : {}), process.env.CPM_CAM ? JSON.parse(process.env.CPM_CAM) : null);
+await page.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 }); await page.waitForFunction(() => window.__CPM_P4147 && document.getElementById('root').children.length > 0, null, { timeout: 90000 });
+await page.evaluate(l => { document.getElementById('root').style.display = 'none'; const el = document.createElement('div'); document.body.appendChild(el); ReactDOM.createRoot(el).render(React.createElement(window.__CPM_P4147.Apertura, { ospite: { n: 'Brasile', nat: '🇧🇷', p: 91 }, torneo: 'Mondiale', leggera: l, onFine: () => {} })); }, !!process.env.CPM_LEGGERA);
+await page.waitForFunction(() => { const s = window.__CPM_VITA2570; return s && (s.pronta || s.errore); }, null, { timeout: 100000 }); await sleep(2500);
+console.log(await page.evaluate(() => { const s = window.__CPM_VITA2570, D = window.__CPM_PALCO_DBG; return JSON.stringify({ errore: s.errore, corpi: s.corpi, calls: s.calls, tri: D && D.renderer.info.render.triangles }); }));
+const N = Math.max(1, Math.round((a - da) * fps)); for (let i = 0; i < N; i++) { await page.evaluate(t => new Promise(r => { window.__CPM_T2950 = t; const s = window.__CPM_VITA2570, n = s.fotogrammi, k = () => s.fotogrammi > n + 1 ? r() : requestAnimationFrame(k); k(); }), da + i / fps); await page.screenshot({ path: `${dir}/${String(i).padStart(4, '0')}.jpg`, type: 'jpeg', quality: 92 }); }
+console.log('errore', await page.evaluate(() => window.__CPM_VITA2570.errore || null)); await b.close(); srv.close();
+if (film) execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(fps), '-i', `${dir}/%04d.jpg`, '-vf', 'scale=720:1280', '-c:v', 'libx264', '-crf', '19', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', USC]);
+else { const c = Math.min(N, +(process.env.CPM_COL || 5)); execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', '1', '-i', `${dir}/%04d.jpg`, '-vf', `scale=${process.env.CPM_LARGO || 400}:-1,tile=${c}x${Math.ceil(N / c)}`, '-frames:v', '1', USC]); }
+fs.rmSync(dir, { recursive: true, force: true }); console.log(USC);
