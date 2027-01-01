@@ -127,7 +127,8 @@
     f.__lingua=true;React.createElement=f;
   }
   /* canvas */
-  try{var C=W.CanvasRenderingContext2D.prototype;['fillText','strokeText','measureText'].forEach(function(k){var o=C[k];C[k]=function(s){if(typeof s==='string'&&s.length>1){var r=tr(s);if(r!==s){var a=Array.prototype.slice.call(arguments);a[0]=r;return o.apply(this,a);}}return o.apply(this,arguments);};});}catch(_e){}
+  /* [giro 3412] dal giro 3981 le tele create dal codice sono OffscreenCanvas: hanno un contesto loro, e palco, tabelloni e striscioni 3D restavano in italiano */
+  ['CanvasRenderingContext2D','OffscreenCanvasRenderingContext2D'].forEach(function(K){try{if(!W[K])return;var C=W[K].prototype;['fillText','strokeText','measureText'].forEach(function(k){var o=C[k];C[k]=function(s){if(typeof s==='string'&&s.length>1){var r=tr(s);if(r!==s){var a=Array.prototype.slice.call(arguments);a[0]=r;return o.apply(this,a);}}return o.apply(this,arguments);};});}catch(_e){}});
   /* testo scritto a mano, e testo riletto: chi scrive passa dal dizionario, chi legge riceve l'italiano */
   var indietro=function(t){var a=t.trim();if(!a)return t;var r=REV.get(a);if(r!==undefined)return t.replace(a,function(){return r;});var n=nucleo(a);r=REV.get(n[1]);return r!==undefined?t.replace(n[1],function(){return r;}):t;};
   try{
