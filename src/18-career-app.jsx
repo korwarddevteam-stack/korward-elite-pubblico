@@ -7499,6 +7499,7 @@ const getThisWeekMatchday=()=>{
         upd={...upd,...extras,stats:newStats,ovr:calcOvr(newStats),log:[_resolvedEvTxt,...(p.log||[])].slice(0,60)};
         if(ev.studio392&&!_noStudio392())upd={...upd,studio392:{s:p.season||1,w:p.week||1}};/* [PO-392] lo studio video vale per la partita di questa settimana */
         {const _pp873=registra873(p,ev);if(_pp873){const _n873=_pp873[_pp873.length-1];upd={...upd,promPres873:_pp873,log:[`🏛️ Impegno del presidente: «${PROM873[_n873.t].label}» entro la settimana ${_n873.scad}.`,...upd.log].slice(0,60)};}}/* [giro 873 · PO-1006] la promessa diventa un impegno con scadenza */
+        if(ev.ds4109){const _m4109=ricordaDS(p,ev.ds4109);if(_m4109)upd={...upd,dsMem:_m4109};}/* [giro 4109 · PO-4336] cio' che il direttore sportivo ti ha detto, per ricordarlo al tavolo */
         const _iw183=doInterview?(_g183()?intervistaSett183(p):pickInterviewByCtx(p)):null;/* [giro 183] mai la stessa domanda nella stagione: memoria nel salvataggio */if(_iw183&&_g183())upd={...upd,ivMem183:memIv183(p,_iw183.q).ivMem183};if(_iw183){const iw=_iw183;const pJ=_t3524?_t3524.pJ:(p.journalists||[]).length>0&&Math.random()<0.55?pick(p.journalists):null;if(_t3524&&_t3524.paper)iw.paper=_t3524.paper;const pi=pJ?{...iw.paper,name:pJ.name,color:pJ.color,e:pJ.icon,f:giornalistaDonna(pJ)}:iw.paper;setTimeout(()=>setInterviewModal({q:iw.q,paper:pi,opponent:null,matchCtx:"weekly",journalistId:pJ?.id}),50);}
         else setTimeout(()=>setWeekLiveModal({event:{...ev,txt:_resolvedEvTxt},changes:{morale:ef.morale||0,form:ef.form||0,fatigue:ef.fatigue||0},coachMsg:_liveCoachMsg,quieta2459:!ev.pres873&&!ev.studio392}),50);
       }else{
@@ -11298,6 +11299,7 @@ const getThisWeekMatchday=()=>{
                   </div>
                 </div>
               </section>);})()}
+            {!transferOffer.isRenewal&&(()=>{const v=paroleDS(player,"offerta",transferOffer);return v?<Voce4109 cpm="ds4109-offerta" ruolo={"Il tuo direttore sportivo"} nome={v.ds.completo} frasi={v.frasi}/>:null;})()}{/* [giro 4109 · PO-4336] che cosa ne pensa il tuo club, detto dall'uomo che tratta */}
             {(()=>{/* [PO-302 tappa 2b · V2Offerta] IL CONFRONTO oggi → nuovo club: stipendio, durata, ruolo (dal minutaggio stimato), prestigio del club.
                 In verde cio' che migliora. Solo i dati che il gioco ha: una riga senza il valore di oggi non si scrive. */
               const o=transferOffer,ct=player.contract||{},cl=player.club||{};
@@ -11482,6 +11484,7 @@ const getThisWeekMatchday=()=>{
                 <div style={{fontSize:FS.bodyLg,fontWeight:900,color:TH.text}}>{_c1933?"📋 ":""}Negoziazione Contratto</div>
                 <div style={{fontSize:FS.caption,color:TH.muted,marginTop:2}}>{player.club?.n||"–"} · S.{player.season||1}</div>
               </div>
+              {step!=="refused"&&(()=>{const v=paroleDS(player,"rinnovo");return v?<Voce4109 cpm="ds4109-rinnovo" ruolo={"Al tavolo: il direttore sportivo"} nome={v.ds.completo} frasi={v.frasi}/>:null;})()}{/* [giro 4109 · PO-4336] il presidente chiama, al tavolo siede il ds: e si ricorda cio' che ti ha detto */}
               {/* Offer summary */}
               {!(step==="refused"&&!(typeof window!=='undefined'&&window.__CPM_NO_G3205))&&(<div style={{background:TH.bgGreen,borderRadius:RAD.sm,padding:"7px 12px",marginBottom:12,border:"1px solid "+TH.bdGreen}}>
                 <div style={{fontSize:FS.caption,color:TH.muted,marginBottom:4}}>Proposta del club</div>
@@ -13447,6 +13450,7 @@ const getThisWeekMatchday=()=>{
             <div style={{height:6,background:`${TH.txRed}22`,borderRadius:RAD.pill,overflow:"hidden"}}>
               <div style={{height:"100%",width:`${recPct}%`,background:recPct>=80?"#16a34a":recPct>=40?"#f97316":"#ef4444",borderRadius:RAD.pill,transition:"width .4s"}}/>
             </div>
+            {(()=>{const v=paroleMedico(player,injuryRelapseRisk(player));return v?<div style={{marginTop:10}}><Voce4109 cpm="medico4109" ruolo={"Il medico sociale"} nome={v.med.completo} frasi={v.frasi} tinta={TH.danger}/></div>:null;})()}{/* [giro 4109 · PO-4336] il medico dice come stai e quanto rischi, coi numeri che il gioco usa davvero */}
             {(player.fitnessCoachRel||50)>=65&&<div style={{fontSize:FS.caption,color:TH.txGreen,marginTop:5}}>💪 Preparatore ({Math.round(player.fitnessCoachRel||50)}) — riabilitazione seguita: rischio ricaduta ridotto, possibile recupero anticipato.</div>}
             {(player.injuryWeeks||0)>=2&&(
               <div style={{marginTop:10,paddingTop:10,borderTop:`1px solid ${TH.bdRed}`}}>

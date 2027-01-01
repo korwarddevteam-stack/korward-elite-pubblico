@@ -84,7 +84,7 @@ const WEEKLY_EVENTS=[
   {w:4,txt:"🧠 Studio video avversario. Visione tattica rivoluzionaria.",ef:{mentalità:1,posizionamento:1,morale:3},studio392:true},/* [PO-392] */
   {w:4,txt:"🎶 Playlist motivazionale pre-allenamento. Sprint record.",ef:{velocità:1,morale:8,form:5}},
   {w:4,txt:"💥 Colpo di testa al limite in partitella. Il mister sorride.",ef:{fisico:1,morale:7,coachTrust:4}},
-  {w:4,txt:"📊 Report tecnico positivo del direttore sportivo.",ef:{coachTrust:6,morale:8,value:0.1}},
+  {w:4,txt:(typeof window!=="undefined"&&window.__CPM_NO_G4109)?"📊 Report tecnico positivo del direttore sportivo.":"📊 Il direttore sportivo resta a bordo campo tutto l'allenamento e parla a lungo col mister. Uscendo ti stringe la mano.",ef:{coachTrust:6,morale:8,value:0.1}},/* [giro 4109] il ds non scrive report tecnici: guarda, chiede al mister, si fa vedere */
   {w:3,txt:"🌱 Crescita silenziosa ma costante. Il lavoro paga.",ef:{morale:6,form:5,mentalità:1}},
   {w:3,txt:"🏖️ Weekend libero concesso dal mister. Torni carico.",ef:{fatigue:-25,morale:10,form:5}},
   // ── SOCIAL & MEDIA — POSITIVE ────────────────────────────────────────────
@@ -151,7 +151,7 @@ const WEEKLY_EVENTS=[
   // ── MERCATO & TRASFERIMENTI ──────────────────────────────────────────────
   {w:6,cond:p=>!!p.hasAgent&&_mktOk(p)/* [7.161.0 M1] */,txt:"💼 Il tuo agente annuncia pubblicamente che valuterà offerte a fine stagione.",ef:{popularity:8,morale:5,value:0.15}},
   {w:5,txt:"🔄 Notizia bomba: un grande club segue da settimane i tuoi allenamenti.",ef:{morale:9,popularity:10,value:0.2},cond:p=>!addioEv1514(p)},
-  {w:5,txt:"📋 Il direttore sportivo ti convoca: vuole rinnovarti prima della finestra invernale.",ef:{morale:7,coachTrust:6},cond:p=>p.proStatus==="pro"&&p.coachTrust>=50&&!addioEv1514(p)},
+  {w:5,txt:"📋 Il direttore sportivo ti ferma dopo l'allenamento: il contratto scade a giugno e vuole rinnovarlo. «Ne riparliamo fra qualche settimana, ma sappi che per me resti.»",ds4109:"rinnovo",ef:{morale:7,coachTrust:6},cond:p=>p.proStatus==="pro"&&p.coachTrust>=50&&!addioEv1514(p)&&((typeof window!=="undefined"&&window.__CPM_NO_G4109)||(!p.contractExpired&&!p.loan&&((p.contract&&p.contract.duration)||2)<=1&&(p.week||1)<=24&&(p.renewalSeason||0)!==(p.season||1)))},/* [giro 4109] annunciava un rinnovo che il gioco non proponeva mai (anche con quattro anni di contratto): ora esce solo all'ultimo anno, prima del richiamo, e il ds al tavolo se lo ricorda */
   {w:4,txt:"✈️ Osservatori stranieri in tribuna. Il club li vede e inizia a preoccuparsi.",ef:{value:0.25,popularity:9,morale:8},cond:p=>p.ovr>=68&&p.proStatus==="pro"&&!addioEv1514(p)},
   {w:4,txt:"💰 Rumors: una proposta da 15M€ respinta dalla dirigenza. Il tuo valore esplode.",ef:{value:0.3,popularity:12,morale:7},cond:p=>p.ovr>=72&&(p.value||0)>=5&&p.proStatus==="pro"&&!addioEv1514(p)},
   {w:4,cond:p=>!!p.hasAgent&&_mktOk(p)/* [7.161.0 M1] */,txt:"🤝 L'agente negozia con discrezione. Possibile addio a fine anno.",ef:{morale:6,popularity:7,value:0.2}},
@@ -161,7 +161,7 @@ const WEEKLY_EVENTS=[
   {w:6,txt:"📢 Il club annuncia un nuovo sponsor di maglia. Grande campagna pubblicitaria con te in primo piano.",ef:{popularity:10,value:0.1,morale:6}},
   {w:5,txt:"🏗️ Il club inaugura un nuovo centro sportivo ultramoderno. Allenamenti al top.",ef:{form:6,fatigue:-8,morale:8}},
   {w:5,txt:"🤝 Il club firma un accordo con un brand globale. Bonus per tutti i giocatori.",ef:{morale:11,popularity:5}},
-  {w:4,txt:"👔 Cambia il direttore sportivo. Nuova gestione, nuove priorità: senti pressione.",ef:{coachTrust:-4,morale:-6,form:-3}},
+  {w:4,txt:"👔 Cambia il direttore sportivo. Nuova gestione, nuove priorità: senti pressione.",ef:{coachTrust:-4,morale:-6,form:-3},cond:()=>typeof window!=="undefined"&&!!window.__CPM_NO_G4109},/* [giro 4109] il ds «cambiava» e la settimana dopo era la stessa persona, in sede e al tavolo: tolto finche' un cambio vero non esiste (annotato per dopo la produzione) */
   {w:4,txt:"💸 Il club acquista un big internazionale: i tifosi esplodono di gioia, tu ti senti in competizione.",ef:{morale:-5,form:3,coachTrust:-2}},
   {w:3,txt:"🏆 Il presidente promette un mercato di gennaio ambizioso. Clima eccitante.",pres873:"mercato"/* [giro 873] diventa un impegno con scadenza */,ef:{morale:10,form:5},cond:p=>promette1008(p)/* [giro 1008] rapporti tesi = nessuna promessa */&&(p.week||1)>=15&&(p.week||1)<=22&&(p.proStatus||"u18")==="pro"},
   // ── NAZIONALE & PALCOSCENICO INTERNAZIONALE ───────────────────────────────
@@ -264,7 +264,7 @@ const WEEKLY_RANDOM_EVENTS=[
   // Sprint 33 C8 — gossip, press, sponsor
   {txt:"🗣️ Si vocifera di tensioni tra tecnico e dirigenza. L'ambiente è carico.",ef:{morale:-5,fatigue:5}},
   {cond:_mktOk,txt:"📲 Il tuo nome rimbalza online in chiave mercato. Interesse concreto.",ef:{popularity:12,morale:7,value:0.08}},
-  {cond:(p)=>_no1395()||((p)=>!p.transferListed)(p),/* [giro 1395] */txt:"🤫 Il ds ti confida: il club ti considera intoccabile. Euforia totale.",ef:{morale:12,coachTrust:7,value:0.06}},
+  {cond:(p)=>(_no1395()||((p)=>!p.transferListed)(p))&&((typeof window!=="undefined"&&window.__CPM_NO_G4109)||((p.proStatus||"u18")==="pro"&&!p.loan&&!p.contractExpired&&(p.coachTrust||60)>=60)),/* [giro 1395] [giro 4109] solo a chi ha un club da cui non essere venduto: niente Primavera, prestito o svincolo */txt:"🤫 Il direttore sportivo ti prende da parte: «Qualunque cosa leggerai sui giornali, per noi sei intoccabile.»",ds4109:"intoccabile",ef:{morale:12,coachTrust:7,value:0.06}},
   {txt:"🎭 Clima pesante dopo voci su un big che vuole andarsene. Unità a rischio.",ef:{morale:-6,coachTrust:-2}},
   {txt:"🎤 Conferenza stampa: il mister ti elogia davanti ai giornalisti. Visibilità.",ef:{popularity:10,morale:8,coachTrust:3}},
   {txt:"📡 Diretta TV ti dedica uno speciale. I tuoi numeri vengono analizzati in diretta.",ef:{popularity:11,value:0.07,morale:6}},

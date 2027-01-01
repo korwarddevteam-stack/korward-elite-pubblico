@@ -2457,7 +2457,7 @@ const WEEKLY_EVENTS=[
   {w:4,txt:"🧠 Studio video avversario. Visione tattica rivoluzionaria.",ef:{mentalità:1,posizionamento:1,morale:3},studio392:true},/* [PO-392] */
   {w:4,txt:"🎶 Playlist motivazionale pre-allenamento. Sprint record.",ef:{velocità:1,morale:8,form:5}},
   {w:4,txt:"💥 Colpo di testa al limite in partitella. Il mister sorride.",ef:{fisico:1,morale:7,coachTrust:4}},
-  {w:4,txt:"📊 Report tecnico positivo del direttore sportivo.",ef:{coachTrust:6,morale:8,value:0.1}},
+  {w:4,txt:(typeof window!=="undefined"&&window.__CPM_NO_G4109)?"📊 Report tecnico positivo del direttore sportivo.":"📊 Il direttore sportivo resta a bordo campo tutto l'allenamento e parla a lungo col mister. Uscendo ti stringe la mano.",ef:{coachTrust:6,morale:8,value:0.1}},/* [giro 4109] il ds non scrive report tecnici: guarda, chiede al mister, si fa vedere */
   {w:3,txt:"🌱 Crescita silenziosa ma costante. Il lavoro paga.",ef:{morale:6,form:5,mentalità:1}},
   {w:3,txt:"🏖️ Weekend libero concesso dal mister. Torni carico.",ef:{fatigue:-25,morale:10,form:5}},
   // ── SOCIAL & MEDIA — POSITIVE ────────────────────────────────────────────
@@ -2524,7 +2524,7 @@ const WEEKLY_EVENTS=[
   // ── MERCATO & TRASFERIMENTI ──────────────────────────────────────────────
   {w:6,cond:p=>!!p.hasAgent&&_mktOk(p)/* [7.161.0 M1] */,txt:"💼 Il tuo agente annuncia pubblicamente che valuterà offerte a fine stagione.",ef:{popularity:8,morale:5,value:0.15}},
   {w:5,txt:"🔄 Notizia bomba: un grande club segue da settimane i tuoi allenamenti.",ef:{morale:9,popularity:10,value:0.2},cond:p=>!addioEv1514(p)},
-  {w:5,txt:"📋 Il direttore sportivo ti convoca: vuole rinnovarti prima della finestra invernale.",ef:{morale:7,coachTrust:6},cond:p=>p.proStatus==="pro"&&p.coachTrust>=50&&!addioEv1514(p)},
+  {w:5,txt:"📋 Il direttore sportivo ti ferma dopo l'allenamento: il contratto scade a giugno e vuole rinnovarlo. «Ne riparliamo fra qualche settimana, ma sappi che per me resti.»",ds4109:"rinnovo",ef:{morale:7,coachTrust:6},cond:p=>p.proStatus==="pro"&&p.coachTrust>=50&&!addioEv1514(p)&&((typeof window!=="undefined"&&window.__CPM_NO_G4109)||(!p.contractExpired&&!p.loan&&((p.contract&&p.contract.duration)||2)<=1&&(p.week||1)<=24&&(p.renewalSeason||0)!==(p.season||1)))},/* [giro 4109] annunciava un rinnovo che il gioco non proponeva mai (anche con quattro anni di contratto): ora esce solo all'ultimo anno, prima del richiamo, e il ds al tavolo se lo ricorda */
   {w:4,txt:"✈️ Osservatori stranieri in tribuna. Il club li vede e inizia a preoccuparsi.",ef:{value:0.25,popularity:9,morale:8},cond:p=>p.ovr>=68&&p.proStatus==="pro"&&!addioEv1514(p)},
   {w:4,txt:"💰 Rumors: una proposta da 15M€ respinta dalla dirigenza. Il tuo valore esplode.",ef:{value:0.3,popularity:12,morale:7},cond:p=>p.ovr>=72&&(p.value||0)>=5&&p.proStatus==="pro"&&!addioEv1514(p)},
   {w:4,cond:p=>!!p.hasAgent&&_mktOk(p)/* [7.161.0 M1] */,txt:"🤝 L'agente negozia con discrezione. Possibile addio a fine anno.",ef:{morale:6,popularity:7,value:0.2}},
@@ -2534,7 +2534,7 @@ const WEEKLY_EVENTS=[
   {w:6,txt:"📢 Il club annuncia un nuovo sponsor di maglia. Grande campagna pubblicitaria con te in primo piano.",ef:{popularity:10,value:0.1,morale:6}},
   {w:5,txt:"🏗️ Il club inaugura un nuovo centro sportivo ultramoderno. Allenamenti al top.",ef:{form:6,fatigue:-8,morale:8}},
   {w:5,txt:"🤝 Il club firma un accordo con un brand globale. Bonus per tutti i giocatori.",ef:{morale:11,popularity:5}},
-  {w:4,txt:"👔 Cambia il direttore sportivo. Nuova gestione, nuove priorità: senti pressione.",ef:{coachTrust:-4,morale:-6,form:-3}},
+  {w:4,txt:"👔 Cambia il direttore sportivo. Nuova gestione, nuove priorità: senti pressione.",ef:{coachTrust:-4,morale:-6,form:-3},cond:()=>typeof window!=="undefined"&&!!window.__CPM_NO_G4109},/* [giro 4109] il ds «cambiava» e la settimana dopo era la stessa persona, in sede e al tavolo: tolto finche' un cambio vero non esiste (annotato per dopo la produzione) */
   {w:4,txt:"💸 Il club acquista un big internazionale: i tifosi esplodono di gioia, tu ti senti in competizione.",ef:{morale:-5,form:3,coachTrust:-2}},
   {w:3,txt:"🏆 Il presidente promette un mercato di gennaio ambizioso. Clima eccitante.",pres873:"mercato"/* [giro 873] diventa un impegno con scadenza */,ef:{morale:10,form:5},cond:p=>promette1008(p)/* [giro 1008] rapporti tesi = nessuna promessa */&&(p.week||1)>=15&&(p.week||1)<=22&&(p.proStatus||"u18")==="pro"},
   // ── NAZIONALE & PALCOSCENICO INTERNAZIONALE ───────────────────────────────
@@ -2637,7 +2637,7 @@ const WEEKLY_RANDOM_EVENTS=[
   // Sprint 33 C8 — gossip, press, sponsor
   {txt:"🗣️ Si vocifera di tensioni tra tecnico e dirigenza. L'ambiente è carico.",ef:{morale:-5,fatigue:5}},
   {cond:_mktOk,txt:"📲 Il tuo nome rimbalza online in chiave mercato. Interesse concreto.",ef:{popularity:12,morale:7,value:0.08}},
-  {cond:(p)=>_no1395()||((p)=>!p.transferListed)(p),/* [giro 1395] */txt:"🤫 Il ds ti confida: il club ti considera intoccabile. Euforia totale.",ef:{morale:12,coachTrust:7,value:0.06}},
+  {cond:(p)=>(_no1395()||((p)=>!p.transferListed)(p))&&((typeof window!=="undefined"&&window.__CPM_NO_G4109)||((p.proStatus||"u18")==="pro"&&!p.loan&&!p.contractExpired&&(p.coachTrust||60)>=60)),/* [giro 1395] [giro 4109] solo a chi ha un club da cui non essere venduto: niente Primavera, prestito o svincolo */txt:"🤫 Il direttore sportivo ti prende da parte: «Qualunque cosa leggerai sui giornali, per noi sei intoccabile.»",ds4109:"intoccabile",ef:{morale:12,coachTrust:7,value:0.06}},
   {txt:"🎭 Clima pesante dopo voci su un big che vuole andarsene. Unità a rischio.",ef:{morale:-6,coachTrust:-2}},
   {txt:"🎤 Conferenza stampa: il mister ti elogia davanti ai giornalisti. Visibilità.",ef:{popularity:10,morale:8,coachTrust:3}},
   {txt:"📡 Diretta TV ti dedica uno speciale. I tuoi numeri vengono analizzati in diretta.",ef:{popularity:11,value:0.07,morale:6}},
@@ -15844,6 +15844,58 @@ function _auditCopyrightSafety(){
 }
 if(typeof window!=="undefined"){window._auditCopyright=_auditCopyrightSafety;try{if(localStorage.getItem("cpm-debug")==="1")_auditCopyrightSafety();}catch(e){}}
 function hashStr(s){let h=5381;for(let i=0;i<s.length;i++){h=((h<<5)+h)^s.charCodeAt(i);h=h>>>0;}return h;}
+/* [giro 4109 · Antonio 1/1 «il direttore sportivo e il medico sociale sono contorno, una frase buttata li' senza senso. Diamogli un
+   senso: che cosa fa, che ruolo ha, a che serve? Rendiamolo umano e veritiero». Rosso __CPM_NO_G4109]
+   LE DUE PERSONE DEL CLUB. Una sola fonte nel codice per chi sono, pura e derivata dal club (nessun campo nel salvataggio per la
+   persona): il cognome e' quello che il gioco mostrava gia' in sede dal 7.30 (stesso seme di staffNames), quindi le carriere in corso
+   ritrovano la stessa persona; si aggiungono nome e carattere. Il direttore generale non c'e' di proposito: nel gioco il lavoro del
+   dirigente di vertice (ambizioni, budget, promesse di mercato) lo fa gia' il presidente, un terzo dirigente lo ripeterebbe.
+   Ruoli, per non sovrapporsi: il PRESIDENTE chiama e promette, il MISTER decide chi gioca, il PROCURATORE fa i tuoi interessi, il
+   DIRETTORE SPORTIVO e' l'uomo del club al tavolo (rinnovi, offerte, prestiti) e ricorda cio' che ti ha detto; il MEDICO dice come
+   stai, quanto manca e quanto rischi se rientri prima, coi numeri del gioco. */
+const TRATTI_DS=["paterno","diretto","manager"];
+function _dsmNo(){return typeof window!=="undefined"&&!!window.__CPM_NO_G4109;}
+function dsDelClub(club){try{if(!club||!club.id)return null;const names=NAME_BY_NAT[club.nat]||NAME_BY_NAT["🇮🇹"];const seed=hashStr(club.id+"_staff");
+  const cognome=names.last[seed%names.last.length],nome=names.first[(seed>>>9)%names.first.length];
+  return{nome,cognome,completo:nome+" "+cognome,tratto:TRATTI_DS[(seed>>>13)%3]};}catch(_e){return null;}}
+function medicoDelClub(club){try{if(!club||!club.id)return null;const names=NAME_BY_NAT[club.nat]||NAME_BY_NAT["🇮🇹"];const seed=hashStr(club.id+"_staff");
+  let cognome=names.last[(seed>>>4)%names.last.length];const ds=names.last[seed%names.last.length];if(cognome===ds)cognome=names.last[((seed>>>4)+1)%names.last.length];
+  return{nome:names.first[(seed>>>17)%names.first.length],cognome,completo:"dottor "+cognome};}catch(_e){return null;}}
+/* cio' che il direttore sportivo ti ha detto: p.dsMem [{k,s,w,cid}], campo pigro (nessun bump del salvataggio), vale nel club in cui e'
+   stato detto. k: "rinnovo" (ti ha anticipato che vuole rinnovarti) · "intoccabile" (ti ha detto che non sei in vendita). */
+function ricordaDS(p,k){try{if(_dsmNo()||!p||!p.club||!p.club.id)return null;const L=Array.isArray(p.dsMem)?p.dsMem:[];const sn=p.season||1;
+  if(L.some(x=>x&&x.k===k&&x.s===sn&&x.cid===p.club.id))return null;return[...L.filter(x=>x&&x.s>=sn-3),{k,s:sn,w:p.week||1,cid:p.club.id}].slice(-12);}catch(_e){return null;}}
+function dsHaDetto(p,k,stagioni){const L=Array.isArray(p&&p.dsMem)?p.dsMem:[],sn=(p&&p.season)||1,cid=p&&p.club&&p.club.id;return L.find(x=>x&&x.k===k&&x.cid===cid&&sn-x.s<(stagioni||1))||null;}
+/* LE PAROLE DEL DIRETTORE SPORTIVO. Pure: nascono solo da fatti veri del salvataggio. occasione: "rinnovo" (al tavolo della trattativa) o
+   "offerta" (un altro club ti vuole: che cosa ne pensa il tuo club). Ritorna {ds, frasi[]} o null. Le frasi sono testo fisso (niente nomi
+   dentro: la traduzione inglese le riconosce intere). */
+function paroleDS(p,occ,o){try{if(_dsmNo()||!p||(p.proStatus||"u18")!=="pro"||!p.club||p.contractExpired)return null;const ds=dsDelClub(p.club);if(!ds)return null;const t=ds.tratto,F=[];
+  const gol=p.goals||0,pres=p.matches||0,sn=p.season||1;
+  if(occ==="rinnovo"){
+    if(dsHaDetto(p,"rinnovo"))F.push("«Te l'avevo anticipato qualche settimana fa: volevo rinnovarti. Adesso lo mettiamo nero su bianco.»");
+    else if((p.rinnRif165b||0)===sn)F.push("«L'altra volta non ci siamo trovati. Io sono ancora qui: ripartiamo dalle cifre.»");
+    else F.push(t==="paterno"?"«Qui sei a casa. Dimmi che cosa ti serve per restare e vediamo di arrivarci.»":t==="diretto"?"«Ti faccio una proposta seria. Se vuoi di più, dimmelo in faccia: non mi offendo.»":"«Il club ha un progetto e lei ne fa parte. Le condizioni sono queste: ne parliamo.»");
+    if(pres>=10&&gol>=8)F.push("«I tuoi numeri li conosco: quest'anno hai fatto la differenza.»");
+    else if(pres<6&&(p.week||1)>=20)F.push("«Quest'anno hai giocato poco, lo so. Il rinnovo è una scommessa anche per noi.»");
+    return{ds,frasi:F};}
+  if(occ==="offerta"){if(p.loan)return null;const tipo=String((o&&o.type)||"");
+    if(/prestito/i.test(tipo))F.push("«Un prestito ti fa giocare. Vai, fatti vedere e torna più forte: qui il posto te lo teniamo.»");
+    else if(p.transferListed)F.push("«Sei in lista, non ti trattengo. Però scegli un posto dove giochi, non solo dove ti pagano di più.»");
+    else if(dsHaDetto(p,"intoccabile",2))F.push("«Ti avevo detto che qui eri intoccabile, e lo penso ancora. La scelta però è tua: se vai, dimmelo guardandomi in faccia.»");
+    else if(((p.contract&&p.contract.duration)||2)<=1)F.push("«Hai un anno di contratto. Se non rinnovi, per il club è meglio chiudere adesso che perderti a zero.»");
+    else F.push(t==="paterno"?"«Non ti spingo da nessuna parte. Pensaci con la tua famiglia, poi vieni a dirmelo.»":t==="diretto"?"«Per me resti. Se vuoi andare, il prezzo lo fanno loro con me, non i giornali.»":"«È un'offerta che valutiamo. Per noi lei resta centrale: la decisione finale è sua.»");
+    return{ds,frasi:F};}
+  return null;}catch(_e){return null;}}
+/* LE PAROLE DEL MEDICO sull'infortunio: diagnosi, tempi e rischio del rientro anticipato letti dallo stato vero (settimane, gravita',
+   percentuale di ricaduta calcolata dal gioco, preparatore). rischio: 0..1 dal chiamante (injuryRelapseRisk). */
+function paroleMedico(p,rischio){try{if(_dsmNo()||!p||!p.injured||!p.club)return null;const med=medicoDelClub(p.club);if(!med)return null;const F=[],sev=p.injurySeverity||"lieve",wk=p.injuryWeeks||0;
+  const orig=Math.max(1,p.originalInjuryWeeks||wk||1),rec=(orig-wk)/orig;
+  F.push(sev==="grave"?"«Non è una corsa: questo infortunio si guarisce una volta sola, e bene.»":sev==="medio"?"«Se rispetti i tempi, torni come prima.»":"«Poca cosa, ma non bruciamo le tappe.»");
+  if(rec>=0.8&&wk>0)F.push("«Ci siamo quasi: gli ultimi giorni sono quelli in cui ci si fa male di nuovo.»");
+  if(wk>=2&&typeof rischio==="number"){const r=Math.round(rischio*100);/* la stessa percentuale del tasto «Forza il rientro» */
+    F.push(r>55?"«Se rientri adesso, una ricaduta è più probabile di no.»":r>=40?"«Se rientri adesso, è quasi una volta su due che ti rifai male.»":r>=20?"«Rientrare prima si può, ma il rischio è concreto.»":"«A questo punto il rischio di rientrare prima è contenuto. Decidi tu, io ti ho detto come stai.»");}
+  return{med,frasi:F};}catch(_e){return null;}}
+if(typeof window!=="undefined"){window.__CPM_DSM={dsDelClub,medicoDelClub,paroleDS,paroleMedico,ricordaDS};}
 /* [giro 112b PO-314 — PO 07/11 «Ma giocano tutti con il 4-3-3??» · «Ma anche nell'anteprima della partita è sempre 433». Rosso __CPM_NO_G112]
    MISURATO: generateTeamRoster dava a OGNI club gli stessi ruoli dei titolari (4-3-3), quindi rosa, anteprima e modulo dedotto erano
    sempre 4-3-3; il campo 2D (matchPlayers, DRIFT_PRESETS, posti del motore) aveva sagome fisse 4-3-3; il modulo «dichiarato»
@@ -94730,7 +94782,7 @@ function InfermeriaScena1018({inf,player,onFine,dietro=false}){const chiudiR=Rea
     <div data-cpm={dietro?"infermeria-dietro3438":"infermeria1018"} data-tipo={inf.tipo} style={{position:"fixed",inset:0,zIndex:10001,background:sf2756("#dfe8ec"),...(_g1578()?{display:"flex",flexDirection:"column"}:{})}}>
       <div style={_g1578()?{position:"relative",flex:"1 1 auto",minHeight:"40%",overflow:"hidden"}:{position:"absolute",left:0,right:0,top:0,height:"66%",overflow:"hidden"}}><InfermeriaStage1018 tipo={inf.tipo} club={club} avatarId={(player&&player.avatarId)||0} nome={(player&&player.name)||""} heroNum={(player&&player.jerseyNum)||0}/></div>
       <div data-cpm="infermeria1018-voce" style={{...(_g1578()?{position:"relative",flex:"0 0 auto",maxHeight:"60%",overflowY:"auto"}:{position:"absolute",left:0,right:0,bottom:0,height:"34%"}),boxSizing:"border-box",padding:"16px 18px max(16px, env(safe-area-inset-bottom))",background:TH.bg,borderTop:"3px solid "+((club&&club.c)||TH.border),display:"flex",flexDirection:"column",justifyContent:"center",gap:8}}>
-        <div style={{fontSize:FS.caption,fontWeight:FW.bold,letterSpacing:2,textTransform:"uppercase",color:TH.muted}}>{inf.tipo==="visita"?"Il medico sociale":"Il fisioterapista"}</div>
+        <div style={{fontSize:FS.caption,fontWeight:FW.bold,letterSpacing:2,textTransform:"uppercase",color:TH.muted}}>{inf.tipo==="visita"?"Il medico sociale":"Il fisioterapista"}{inf.tipo==="visita"&&!(typeof window!=='undefined'&&window.__CPM_NO_G4109)&&typeof medicoDelClub==="function"&&medicoDelClub(club)?<span data-cpm="medico4109-nome"> · {medicoDelClub(club).completo}</span>:null}</div>{/* [giro 4109 · PO-4336] lo stesso medico che ritrovi negli infortuni */}
         <div style={{fontSize:FS.bodyLg,fontWeight:FW.bold,color:TH.text,lineHeight:1.4}}>{voce1018(inf,club)}</div>
       </div>
       <div style={{position:"absolute",left:0,right:0,top:0,padding:"max(14px, env(safe-area-inset-top)) 16px 12px",background:"linear-gradient(180deg,rgba(0,0,0,0.55),rgba(0,0,0,0))",color:"#fff",pointerEvents:"none"}}>
@@ -106530,7 +106582,9 @@ function Club2795({vista,albero,player,vai,dati}){albero=disegni2798(albero);
     {v==="presidente"&&[pj&&titolo(pj.t,pj.d,"progetto2795"),pezzo("presidente1008"),pezzo("promesse873")]}
     <GruppoCtx235.Provider value={true}>{L.map((x,i)=><React.Fragment key={x.k+i}>{L.length>1||v==="presidente"?x.el:nudo2795(x.el)}</React.Fragment>)}</GruppoCtx235.Provider>
     {v==="stadio"&&cv&&titolo("La curva: "+cv.st.l.charAt(0).toLowerCase()+cv.st.l.slice(1),cv.contest?"Sette gare senza gol: la curva non canta più per te. Un gol e tornerà a farlo.":"È quello che sei per chi canta dietro la porta. Cresce con gli anni nel club, i gol e i trofei.","curva2795")}
-    {v==="mister"&&sf&&titolo("In sede","Direttore sportivo "+sf.ds+", medico sociale dottor "+sf.med+".","sede2795")}
+    {v==="mister"&&sf&&titolo("In sede",(()=>{const d=!(typeof window!=='undefined'&&window.__CPM_NO_G4109)&&dsDelClub(player.club),m=d&&medicoDelClub(player.club);/* [giro 4109 · PO-4336] chi sono e che cosa fanno, non solo due cognomi */
+      if(!d||!m)return "Direttore sportivo "+sf.ds+", medico sociale dottor "+sf.med+".";
+      return "Direttore sportivo: "+d.completo+". "+({paterno:"Ex giocatore, protegge i suoi",diretto:"Poche parole e patti chiari",manager:"Giovane, tutto progetto e numeri"})[d.tratto]+": è lui che tratta con te rinnovi, offerte e prestiti. Medico sociale: "+m.completo+", ti segue negli infortuni e ti dice quanto rischi a rientrare prima.";})(),"sede2795")}
   </div>);}
 /* il calendario: raccolti i risultati, poi la settimana di adesso, poi le prossime. `morta` = _isStaleMd di src/18 (turni di coppa non piu' da giocare) */
 function Calendario2795({player,morta}){player=vela4026(player);
@@ -106953,6 +107007,14 @@ function Titolo3019({onVai,onCrediti,provini=null}){
       <PwaInstallBanner/><BottoneLeggende382/>
       {crediti238On()&&<button data-cpm="crediti254-pulsante" onClick={onCrediti} className="cpm-press cpm-focus" style={{alignSelf:"center",minHeight:44,margin:"-8px 0",padding:"0 20px",border:"none",background:"transparent",color:TINTE.testo,fontFamily:"inherit",fontSize:FS.small,fontWeight:FW.semibold,cursor:"pointer"}}>Crediti</button>}
     </div></div>);}
+/* [giro 4109 · PO-4336] LA VOCE DI UNA PERSONA DEL CLUB (direttore sportivo, medico): ruolo, nome e cio' che dice, nato dai fatti veri
+   (paroleDS/paroleMedico in src/09). Il nome sta in un nodo suo: la traduzione inglese riconosce le frasi intere. */
+function Voce4109({ruolo,nome,frasi,tinta,cpm}){if(!frasi||!frasi.length)return null;return(
+  <div data-cpm={cpm||"voce4109"} style={{background:TH.surface2,borderRadius:RAD.sm,padding:"9px 12px",marginBottom:10,borderLeft:"3px solid "+(tinta||TH.primary)}}>
+    <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,fontWeight:FW.bold}}>{ruolo}</div>
+    <div style={{fontSize:FS.body,fontWeight:FW.bold,color:TH.text,marginBottom:4}}>{nome}</div>
+    {frasi.map((f,i)=><div key={i} style={{fontSize:FS.body,color:TH.text,lineHeight:1.55,fontStyle:"italic",marginTop:i?4:0}}>{f}</div>)}
+  </div>);}
 /* [7.686.0] LA REGOLA IN UN POSTO SOLO, e pura: «in questa gara si alza la Coppa delle Nazioni?».
    Stava scritta due volte in due modi diversi — qui la cerimonia («fine girone con 7+ punti») e piu'
    sopra l'assegnazione vera («solo vincendo la finale») — e nessuna delle due sapeva dell'altra.
@@ -114429,6 +114491,7 @@ const getThisWeekMatchday=()=>{
         upd={...upd,...extras,stats:newStats,ovr:calcOvr(newStats),log:[_resolvedEvTxt,...(p.log||[])].slice(0,60)};
         if(ev.studio392&&!_noStudio392())upd={...upd,studio392:{s:p.season||1,w:p.week||1}};/* [PO-392] lo studio video vale per la partita di questa settimana */
         {const _pp873=registra873(p,ev);if(_pp873){const _n873=_pp873[_pp873.length-1];upd={...upd,promPres873:_pp873,log:[`🏛️ Impegno del presidente: «${PROM873[_n873.t].label}» entro la settimana ${_n873.scad}.`,...upd.log].slice(0,60)};}}/* [giro 873 · PO-1006] la promessa diventa un impegno con scadenza */
+        if(ev.ds4109){const _m4109=ricordaDS(p,ev.ds4109);if(_m4109)upd={...upd,dsMem:_m4109};}/* [giro 4109 · PO-4336] cio' che il direttore sportivo ti ha detto, per ricordarlo al tavolo */
         const _iw183=doInterview?(_g183()?intervistaSett183(p):pickInterviewByCtx(p)):null;/* [giro 183] mai la stessa domanda nella stagione: memoria nel salvataggio */if(_iw183&&_g183())upd={...upd,ivMem183:memIv183(p,_iw183.q).ivMem183};if(_iw183){const iw=_iw183;const pJ=_t3524?_t3524.pJ:(p.journalists||[]).length>0&&Math.random()<0.55?pick(p.journalists):null;if(_t3524&&_t3524.paper)iw.paper=_t3524.paper;const pi=pJ?{...iw.paper,name:pJ.name,color:pJ.color,e:pJ.icon,f:giornalistaDonna(pJ)}:iw.paper;setTimeout(()=>setInterviewModal({q:iw.q,paper:pi,opponent:null,matchCtx:"weekly",journalistId:pJ?.id}),50);}
         else setTimeout(()=>setWeekLiveModal({event:{...ev,txt:_resolvedEvTxt},changes:{morale:ef.morale||0,form:ef.form||0,fatigue:ef.fatigue||0},coachMsg:_liveCoachMsg,quieta2459:!ev.pres873&&!ev.studio392}),50);
       }else{
@@ -118228,6 +118291,7 @@ const getThisWeekMatchday=()=>{
                   </div>
                 </div>
               </section>);})()}
+            {!transferOffer.isRenewal&&(()=>{const v=paroleDS(player,"offerta",transferOffer);return v?<Voce4109 cpm="ds4109-offerta" ruolo={"Il tuo direttore sportivo"} nome={v.ds.completo} frasi={v.frasi}/>:null;})()}{/* [giro 4109 · PO-4336] che cosa ne pensa il tuo club, detto dall'uomo che tratta */}
             {(()=>{/* [PO-302 tappa 2b · V2Offerta] IL CONFRONTO oggi → nuovo club: stipendio, durata, ruolo (dal minutaggio stimato), prestigio del club.
                 In verde cio' che migliora. Solo i dati che il gioco ha: una riga senza il valore di oggi non si scrive. */
               const o=transferOffer,ct=player.contract||{},cl=player.club||{};
@@ -118412,6 +118476,7 @@ const getThisWeekMatchday=()=>{
                 <div style={{fontSize:FS.bodyLg,fontWeight:900,color:TH.text}}>{_c1933?"📋 ":""}Negoziazione Contratto</div>
                 <div style={{fontSize:FS.caption,color:TH.muted,marginTop:2}}>{player.club?.n||"–"} · S.{player.season||1}</div>
               </div>
+              {step!=="refused"&&(()=>{const v=paroleDS(player,"rinnovo");return v?<Voce4109 cpm="ds4109-rinnovo" ruolo={"Al tavolo: il direttore sportivo"} nome={v.ds.completo} frasi={v.frasi}/>:null;})()}{/* [giro 4109 · PO-4336] il presidente chiama, al tavolo siede il ds: e si ricorda cio' che ti ha detto */}
               {/* Offer summary */}
               {!(step==="refused"&&!(typeof window!=='undefined'&&window.__CPM_NO_G3205))&&(<div style={{background:TH.bgGreen,borderRadius:RAD.sm,padding:"7px 12px",marginBottom:12,border:"1px solid "+TH.bdGreen}}>
                 <div style={{fontSize:FS.caption,color:TH.muted,marginBottom:4}}>Proposta del club</div>
@@ -120377,6 +120442,7 @@ const getThisWeekMatchday=()=>{
             <div style={{height:6,background:`${TH.txRed}22`,borderRadius:RAD.pill,overflow:"hidden"}}>
               <div style={{height:"100%",width:`${recPct}%`,background:recPct>=80?"#16a34a":recPct>=40?"#f97316":"#ef4444",borderRadius:RAD.pill,transition:"width .4s"}}/>
             </div>
+            {(()=>{const v=paroleMedico(player,injuryRelapseRisk(player));return v?<div style={{marginTop:10}}><Voce4109 cpm="medico4109" ruolo={"Il medico sociale"} nome={v.med.completo} frasi={v.frasi} tinta={TH.danger}/></div>:null;})()}{/* [giro 4109 · PO-4336] il medico dice come stai e quanto rischi, coi numeri che il gioco usa davvero */}
             {(player.fitnessCoachRel||50)>=65&&<div style={{fontSize:FS.caption,color:TH.txGreen,marginTop:5}}>💪 Preparatore ({Math.round(player.fitnessCoachRel||50)}) — riabilitazione seguita: rischio ricaduta ridotto, possibile recupero anticipato.</div>}
             {(player.injuryWeeks||0)>=2&&(
               <div style={{marginTop:10,paddingTop:10,borderTop:`1px solid ${TH.bdRed}`}}>
