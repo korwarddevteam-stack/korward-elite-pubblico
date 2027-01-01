@@ -11,7 +11,7 @@ const errori = [];
 async function caso(scala, conSalvataggio, re) {
   const ctx = await b.newContext({ viewport: { width: 412, height: 915 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
   const page = await ctx.newPage(); await installCdnRoutes(page); page.on('pageerror', e => errori.push(String(e.message).slice(0, 140)));
-  await page.addInitScript(([s, sc, r]) => { window.__CPM_GLB = false; if (r) window.__CPM_NO_G1535 = 1;
+  await page.addInitScript(([s, sc, r]) => { window.__CPM_GLB = false; if (r) window.__CPM_NO_G1535 = window.__CPM_NO_G4153 = 1;/* [giro 4153] la testata che si stringe vive nella schermata di prima: il rosso la rimette */
     if (sc !== 100) document.addEventListener('DOMContentLoaded', () => { const st = document.createElement('style'); st.textContent = `html{-webkit-text-size-adjust:${sc}%!important;text-size-adjust:${sc}%!important}`; document.head.appendChild(st); });
     try { if (s && !sessionStorage.getItem('g')) { localStorage.setItem('cpm-v3', JSON.stringify(s)); sessionStorage.setItem('g', '1'); } } catch (e) {} }, [conSalvataggio ? SAVE : null, scala, ROSSO]);
   await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 });
