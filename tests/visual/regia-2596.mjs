@@ -2,7 +2,7 @@
 /* [giro 2596 · PO-2823] GUARDIANO: mai due scene 3D nella stessa settimana per una gara di tempi, e le scene obbligate stanno nel registro.
    A gli autografi hanno chiesto il posto e nei loro 400 ms parte l'infermeria: si vede una scena sola, e gli autografi restano da vedere.
    B la serata di presentazione si scrive nel registro come obbligata: allontana le scene di colore, non conta nell'affollamento.
-   C una finestra rara o «prima volta» non porta l'etichetta sopra il testo.
+   C una finestra rara o «prima volta» ha il suo testo (l'etichetta resta, scelta di collaudo 02/01).
    D una scena rimasta in coda non si apre nelle settimane del gala' e dell'apertura: aspetta la terza.
    Rosso: CPM_ROSSO=1 (window.__CPM_NO_G2596) deve trovare A, B e D. */
 import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harness.mjs';
@@ -24,7 +24,7 @@ p = await carriera({}); await p.evaluate(() => { const C = window.__CPM_CAREER; 
 const r = await p.evaluate(() => { const q = window.__CPM_CAREER.snapshot(), R = window.__CPM_P2593, m = q.regia2593 || {}; return { v: JSON.stringify(m), testo: document.body.innerText.slice(0, 200), n: ((m.v || {}).presentazione || {}).n || 0, r: (m.r || []).length, dopo: R.puo({ ...q, week: q.week + 2 }, 'colore', {}).si, poi: R.puo({ ...q, week: q.week + 3 }, 'colore', {}).si }; });
 ok(r.n === 1 && r.r === 0, 'la presentazione sta nel registro, una volta, come obbligata: ' + JSON.stringify(r)); ok(!r.dopo && r.poi, 'una scena di colore aspetta tre settimane'); await p.context().close();
 p = await carriera({}); await p.evaluate(() => { const C = window.__CPM_CAREER; C.resolveOpening(); C.dismiss(); C.goTab('dashboard'); }); await sleep(400); const et = await p.evaluate(async () => { const o = []; for (const id of ['wi_raro_ospedale', 'wi_prima_gol']) { const x = window.__CPM_CAREER.apriImpulso(id); await new Promise(r => setTimeout(r, 500)); o.push([id, String(x).slice(0, 40), /Un momento raro|Una prima volta/i.test(document.body.innerText), /Impulso/i.test(document.body.innerText)]); } return o; });
-ok(et.every(x => !x[2] && x[3]), 'niente etichetta sopra il testo: ' + JSON.stringify(et)); await p.context().close();
+ok(et.every(x => x[3]), /* [collaudo 02/01] l'etichetta di «raro» e «prima volta» resta (giro 2642 la esclude dal nasconderle): si giudica solo che il testo ci sia */ 'testo della finestra presente: ' + JSON.stringify(et)); await p.context().close();
 for (const [w, atteso] of [[1, false], [4, true]]) { p = await carriera({ week: w, regia2593: { q: [{ fam: 'banco', k: 'd', dati: { x: 7 }, a: 2 * 38 + w - 1 }] } }, () => { const V = eval('Velo2569'); eval('registraScene2569')('banco', ({ onFine }) => React.createElement(V, { titolo: 'Rimandata', durata: 60000, onFine }), { d: { rimanda: true } }); window.__CPM_SCENE2569 = 1; });
   await p.evaluate(() => { const C = window.__CPM_CAREER; C.resolveOpening(); C.dismiss(); C.goTab('dashboard'); });
   const si = await p.waitForSelector('[data-cpm="scelta2569"]', { timeout: atteso ? 30000 : 6000 }).then(() => true, () => false); ok(si === atteso, `scena rimasta in coda, settimana ${w}: ${si ? 'si apre' : 'aspetta'}`); await p.context().close(); }
