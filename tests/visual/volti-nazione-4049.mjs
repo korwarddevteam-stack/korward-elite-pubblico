@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* [giro 4049 · PO-4276, Antonio 31/12/2026 «Volti secondo la nazione»] IL VOLTO SEGUE LA NAZIONE, MA NESSUN PAESE HA UNA FACCIA SOLA.
-   A ogni volto ha il suo gruppo d'aspetto e il suo file. B 400 nomi per gruppo di nomi: aspetti attesi in maggioranza, mai uno solo (salvo Africa e Asia orientale), almeno 40 volti diversi.
+   A ogni volto ha il suo gruppo d'aspetto e il suo file. B 400 nomi per gruppo di nomi: aspetti attesi in maggioranza, mai uno solo (salvo Africa e Asia orientale), almeno 40 volti diversi; i gruppi nuovi (I Messico e Ande, R Marocco ed Egitto) si vedono.
    C stesso nome, stesso volto da compagno e da avversario. D carriera gia' cominciata (salvataggio vero di prova): rosa, compagni e rivale tengono la faccia di prima, eroe compreso; chi non
    conosce segue la nazione; migrazione idempotente. E doppioni negli undici dei club non piu' di prima. Rosso __CPM_NO_G4049: il sorteggio di prima, B deve fallire.
    Uso: node volti-nazione-4049.mjs (~5 s) */
@@ -9,8 +9,8 @@ const R = new URL('../../', import.meta.url).pathname, guai = [], no = m => guai
 const srv = await startServer(), b = await launchBrowser();
 const giro = async rosso => { const x = await b.newContext(), p = await x.newPage(); await installCdnRoutes(x); if (rosso) await p.addInitScript(() => { window.__CPM_NO_G4049 = 1; });
   await p.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`); await p.waitForFunction(() => document.getElementById('root').children.length > 0, null, { timeout: 90000 }); await p.evaluate(() => _caricaVolti23()); await p.waitForFunction(() => VOLTI23.idx);
-  const r = await p.evaluate(fx => { const v = (n, t) => voltoId23(t || 'avversario', n), gr = n => n > 1000 ? 'A' : VISTA4276[n - 1], o = { nomi: {}, cambia: 0, doppi: 0 };
-    o.senza = VOLTI23.idx.g.filter(q => !/[NEMLXBA]/.test(gr(q.n) || '')).map(q => q.n); o.file = VOLTI23.idx.g.map(q => q.f); o.asia = VOLTI23.idx.g.filter(q => q.n > 1000).length;
+  const r = await p.evaluate(fx => { const v = (n, t) => voltoId23(t || 'avversario', n), gr = n => n > 1172 ? 'R' : n > 1148 ? 'I' : n > 1000 ? 'A' : VISTA4276[n - 1], o = { nomi: {}, cambia: 0, doppi: 0 };
+    o.senza = VOLTI23.idx.g.filter(q => !/[NEMLXBAIR]/.test(gr(q.n) || '')).map(q => q.n); o.file = VOLTI23.idx.g.map(q => q.f); o.asia = VOLTI23.idx.g.filter(q => q.n > 1000).length;
     for (const [k, P] of Object.entries({ ...NAME_BY_NAT, ...NOMI_NAZ713 })) { const c = {}, S = new Set(); for (let i = 0; i < 400; i++) { const nm = P.first[(i * 7 + (i / P.first.length | 0)) % P.first.length] + ' ' + P.last[(i * 11 + (i / P.last.length | 0)) % P.last.length], n = v(nm); if (n !== v(nm, 'giocatore')) o.cambia++; S.add(n); c[gr(n)] = (c[gr(n)] || 0) + 1; } o.nomi[k] = { c, diversi: S.size }; }
     for (const c of CLUBS) if (new Set(generateTeamRoster(c, 3, true).slice(0, 11).map(q => v(q.name))).size < 11) o.doppi++;
     /* D: la stessa persona prima e dopo l'aggiornamento */
@@ -21,7 +21,7 @@ const giro = async rosso => { const x = await b.newContext(), p = await x.newPag
     window.__CPM_NO_G4049 = 1; o.prima = tutti(fx); return o; }, fx); await x.close(); return r; };
 const [V, K] = await Promise.all([giro(false), giro(true)]); await b.close(); srv.close();
 const q = (r, k, g) => { const c = r.nomi[k].c; return [...g].reduce((a, x) => a + (c[x] || 0), 0) / 400; };
-const ATTESI = [['🇮🇹', 'MEL', .85], ['🇪🇸', 'MEL', .85], ['nordico', 'NE', .75], ['slavo', 'NE', .7], ['🇩🇪', 'NEM', .75], ['🏴󠁧󠁢󠁥󠁮󠁧󠁿', 'NE', .5], ['🏴󠁧󠁢󠁥󠁮󠁧󠁿', 'BX', .2], ['🇫🇷', 'BXL', .4], ['🇧🇷', 'XB', .45], ['🇧🇷', 'ML', .3], ['🇦🇷', 'MEL', .9], ['🇹🇷', 'ML', .85], ['arabo', 'LMX', .95], ['africa', 'BX', .95], ['andino', 'XL', .6], ['caraibico', 'XB', .6], ['messicano', 'LX', .65]];
+const ATTESI = [['🇮🇹', 'MEL', .85], ['🇪🇸', 'MEL', .85], ['nordico', 'NE', .75], ['slavo', 'NE', .7], ['🇩🇪', 'NEM', .75], ['🏴󠁧󠁢󠁥󠁮󠁧󠁿', 'NE', .5], ['🏴󠁧󠁢󠁥󠁮󠁧󠁿', 'BX', .2], ['🇫🇷', 'BXL', .4], ['🇧🇷', 'XB', .45], ['🇧🇷', 'ML', .3], ['🇦🇷', 'MEL', .9], ['🇹🇷', 'ML', .85], ['arabo', 'RLMX', .95], ['arabo', 'R', .4], ['africa', 'BX', .95], ['andino', 'IXL', .7], ['andino', 'I', .38], ['caraibico', 'XB', .6], ['messicano', 'ILX', .7], ['messicano', 'I', .28]];
 const falle = r => ATTESI.filter(([k, g, m]) => q(r, k, g) < m).map(([k, g, m]) => `${k} ${g} ${(q(r, k, g) * 100).toFixed(0)}% (minimo ${m * 100}%)`);
 if (V.senza.length) no('A: volti senza gruppo ' + V.senza.slice(0, 8)); for (const f of V.file) if (!fs.existsSync(R + 'assets/portraits/ai/' + f)) no('A: manca il ritratto ' + f);
 falle(V).forEach(m => no('B: ' + m)); for (const k in V.nomi) { const { c, diversi } = V.nomi[k]; if (!/^(africa|giappone|corea)$/.test(k) && Object.keys(c).length < 3) no(`B: ${k} ha un aspetto solo`); if (diversi < 40) no(`B: ${k} usa solo ${diversi} volti`); }

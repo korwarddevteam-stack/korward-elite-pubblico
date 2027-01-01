@@ -1055,14 +1055,15 @@ const _g3759=()=>typeof window!=='undefined'&&!window.__CPM_NO_G3759&&(ACCESO375
 /* [giro 4049 · PO-4276, Antonio 31/12 «Volti secondo la nazione, te lo stavo per chiedere!» e 1/1 «procedi»] IL VOLTO SEGUE LA NAZIONE.
    Prima il volto era un sorteggio sul nome fra tutti i 930: un giapponese poteva avere i capelli rossi, uno svedese la pelle scura sette volte su dieci.
    Ora ogni volto ha un GRUPPO D'ASPETTO dato a vista (fogli di provini, 1/1/2027; una lettera per numero in VISTA4276):
-   N chiaro biondo o rosso · E chiaro castano o moro · M mediterraneo · L olivastro scuro · X di origini miste · B nero · A dell'Asia orientale (1101-1148).
+   N chiaro biondo o rosso · E chiaro castano o moro · M mediterraneo · L olivastro scuro · X di origini miste · B nero · A dell'Asia orientale (1101-1148) ·
+   I di Messico e Ande (1149-1172) · R di Marocco ed Egitto (1173-1196).
    La nazione si ricava dal NOME (i gruppi di nomi di src/09): funziona in ogni schermata e in 3D senza cambiare chi chiama. Ogni nazione ha PIU' aspetti, con un peso:
    nessun Paese ha una faccia sola. Dove nome e origine lo dicono (Moussa, Rachid) il nome comanda. Chi ha lo stesso nome ha lo stesso volto, da compagno e da avversario.
    Chi ha gia' una carriera tiene le facce che conosce: player.volti4276 e' l'elenco dei nomi noti il giorno dell'aggiornamento (src/17 migratePlayer); le carriere nuove
    nascono con l'elenco vuoto. L'eroe e lo staff non passano di qui. Rosso __CPM_NO_G4049. Guardiano `npm run volti-nazione-4049`. */
 const VISTA4276="EBMXNL--EMXMXXM-XBNMEXMMBMXEE-XNMNNXEENNXMN-MNXNMBNLMMMMLM-BMMMXMMMMMXME-MMMBMMXELMBNX-LMXMMLMEMXMLB-EMEXLXMMXXNELX-EMLNEXNMMXMMX-MEXMNMEXXMBXE-XBXXXNNEEMNMXN-MNNMLMNMXBLMX-NXXMMBXBMMNMB-BMEMLXMMLBMMN-XMEXMMMLMENNME-MBEXMNLNMXXBE-LMBMMLNELXXMN-MBMBLXLMMBLMBL-BXLBBEXEMMNEB-EMXMMLXMEXMLN-MMMMMLXNBELLN-BEMXBEBMMNLMMB-MELMMLMENBMXX-NNXEXXLMBXMXM-XLELMMNXMLEBEM-BXXNNEMXXXMME-XMMXEMMMMMNEN-ELMMNNXXMMEME-NBLBMMLMMLXBMX-XBBLMBMNXXNXM-MMMBMNEXMEMEM-XEMBXXELBLXMLB-LXMMMMMBBBXLE-XLMNMEMNBEBXM-ELLBBNBENNMBN-NMXEBBXNXMMNME-BXNMXXMBMBMMX-BXLNLLMMEMNBL-MMNXXBBELMLXXN-MNXLELMLXMNXM-XXXBLLMEXMNMM-NLXXXMXNMENMX-XMLXNLMMXMXMXM-NMENMEEXMLMEM-ELEXBMLNEMXXX-MXMMNMLMLXXNME-XXXBNNNBBBMLM-MEMNBBEXBXXMM-LMBMBMNXENXBM-MXLNXELXNLMLEN-MEXBNBMXNNEML-EXMXMNBBNLBXM-MBMMBLBMXBBBEM-XLMLBEMXXXXMM-LXNMMXNLENMNX-ELBXNBBXXMXEM-NMBNBNBNEXBNMM-MMNBBMXNNMEXB-MMBXMMXMLXXEM-XXMMXBNNMBBXMM-MEMMMNMBNMXNL-MMXNMMMBMMBMB-NBXMNMBBXXBXN-BXXXMXMXBNLNXXEL-MNMMXNMBNBEEMMNEM-EXBMMEXLBMMMEXXBXX-MMXBMNXNLMEEMMXEM-EMBMMBXXEBMLNMMBM-ELBMMLXMM";
 const PESI4276={"🇮🇹":"M74E14L6N2B3X1","🏴󠁧󠁢󠁥󠁮󠁧󠁿":"N30E32M5L1B22X10","🇪🇸":"M76E12L8N1B2X1","🇩🇪":"N34E38M12L5B8X3","🇫🇷":"N14E28M14L4B28X12","🇵🇹":"M62E8L12B11X7","🇧🇷":"M24E4L16X34B22","🇦🇷":"M58E16L22X3N1",
-  "🇳🇱":"N42E24M4L5B16X9","🇧🇪":"N28E30M10L6B17X9","🇹🇷":"M50L42E7N1",slavo:"N30E50M19B1",nordico:"N62E22M2L3B6X5",arabo:"L62M26X12",africa:"B96X4",giappone:"A100",corea:"A100",andino:"X45L25M14B16",caraibico:"X40B32L14M14",messicano:"L45X30M24B1"};
+  "🇳🇱":"N42E24M4L5B16X9","🇧🇪":"N28E30M10L6B17X9","🇹🇷":"M50L42E7N1",slavo:"N30E50M19B1",nordico:"N62E22M2L3B6X5",arabo:"R52L28M14X6",africa:"B96X4",giappone:"A100",corea:"A100",andino:"I48X22L14M10B6",caraibico:"X40B32L14M14",messicano:"I38L27X16M18B1"};
 const _AFRICA4276=new Set(["moussa","djibril"]),_MAGHREB4276=new Set(["kamel","nabil","amine","samir","sofiane","rayan","wahbi","reda","hakim","azzedine","bilal","rachid"]);
 const _g4049=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G4049);
 let _NOMI4276=null,_GR4276=null,_NOTI4276=null;const _mem4276=new Map();
@@ -1072,17 +1073,17 @@ function nazNome4276(sl){if(_mem4276.has(sl))return _mem4276.get(sl);
     _NOMI4276=Object.entries({...NAME_BY_NAT,...NOMI_NAZ713}).map(([k,v])=>{const L=new Map();v.last.forEach((n,i)=>{const q=_slugVolto(n);if(!L.has(q))L.set(q,i);});return{k,f:new Set(v.first.map(_slugVolto)),l:L};});}
   const w=sl.split("-");let T=[];for(let c=1;c<w.length&&!T.length;c++){const a=w.slice(0,c).join("-"),z=w.slice(c).join("-");T=_NOMI4276.filter(G=>G.f.has(a)&&G.l.has(z)).map(G=>({naz:G.k,ic:G.l.get(z),nc:G.l.size,nome:a}));}
   const r=T.length?T[_hash23("naz/"+sl)%T.length]:null;if(_mem4276.size>4000)_mem4276.clear();_mem4276.set(sl,r);return r;}
-function _gruppi4276(I){if(_GR4276&&_GR4276.I===I)return _GR4276.G;const G={};for(const r of I.g){const v=r.n>1000?"A":VISTA4276[r.n-1];(G[v]=G[v]||[]).push(r.n);}_GR4276={I,G};return G;}
+function _gruppi4276(I){if(_GR4276&&_GR4276.I===I)return _GR4276.G;const G={};for(const r of I.g){const v=r.n>1172?"R":r.n>1148?"I":r.n>1000?"A":VISTA4276[r.n-1];(G[v]=G[v]||[]).push(r.n);}_GR4276={I,G};return G;}
 /* il volto di un giocatore dalla sua nazione; undefined = si sceglie come prima */
 function voltoNaz4276(I,sl,riservato,salto){const E=_eroe23();
   if(E){if(!E.noti)return undefined;if(!_NOTI4276||_NOTI4276.da!==E.noti)_NOTI4276={da:E.noti,S:new Set(E.noti)};if(_NOTI4276.S.has(sl))return undefined;}
   const q=nazNome4276(sl);if(!q)return undefined;
   const G=_gruppi4276(I);let pe=PESI4276[q.naz];if(!pe)return undefined;
-  if((q.naz==="🇫🇷"||q.naz==="🇧🇪")&&_AFRICA4276.has(q.nome))pe="B100";else if((q.naz==="🇫🇷"||q.naz==="🇧🇪")&&_MAGHREB4276.has(q.nome))pe="L70M20X10";
+  if((q.naz==="🇫🇷"||q.naz==="🇧🇪")&&_AFRICA4276.has(q.nome))pe="B100";else if((q.naz==="🇫🇷"||q.naz==="🇧🇪")&&_MAGHREB4276.has(q.nome))pe="R50L30M14X6";
   const P=[...pe.matchAll(/([A-Z])(\d+)/g)].map(m=>[m[1],+m[2]]).filter(([g])=>G[g]&&G[g].length);if(!P.length)return undefined;
   let t=_hash23("aspetto/"+sl)%P.reduce((a,b)=>a+b[1],0),g=P[0][0];for(const[k,w]of P){if(t<w){g=k;break;}t-=w;}
   /* nei gruppi di nomi corti (30 cognomi) due cognomi diversi non si pestano: il cognome sceglie il posto, il nome la fascia */
-  const L=G[g],N=L.length,h=_hash23("volto/"+sl),m=Math.min(q.nc,g==="A"?N>>1:N),f=Math.floor(N/m);let i=f>=2?(q.ic%m)+m*(h%f):h%N,z=salto|0;
+  const L=G[g],N=L.length,h=_hash23("volto/"+sl),m=Math.min(q.nc,g==="A"?N>>1:N),f=Math.floor(N/m);let i=f>=2||g==="I"||g==="R"?(q.ic%m)+m*(h%f):h%N,z=salto|0;
   for(let k=0;k<N;k++){const n=L[(i+k)%N];if(n===riservato)continue;if(z-->0)continue;return n;}
   return undefined;}
 /* i nomi che una carriera gia' cominciata conosce: la rosa di oggi e ogni nome di giocatore scritto nel salvataggio (compagni, rivale, ex, marcatori, Nazionale) */
