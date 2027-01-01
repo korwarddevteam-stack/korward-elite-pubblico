@@ -9,6 +9,15 @@ Voce nuova: volti, carnagione e capelli dei giocatori secondo la nazione (Antoni
 - Guardiano `volti-nazione-4049`, rosso `__CPM_NO_G4049`.
 - Limite: due compagni con lo stesso cognome possono avere lo stesso viso (il caso c'era gia'). I commissari tecnici non sono toccati.
 
+## I 96 volti nuovi
+- 1101-1148 Giappone e Corea (gruppo A), 1149-1172 Messico e Ande (gruppo I), 1173-1196 Marocco ed Egitto (gruppo R). Generati dal PC di Antonio con `tools/ritratti/asia-4276.py`, costo totale calcolato 1,32 $. Persone inventate.
+- Peso: 1,5 MB di ritratti e circa 8 MB di teste cotte, scaricati uno alla volta quando servono; all'avvio cresce solo l'indice (circa 8 KB).
+- Teste cotte nel repo privato degli asset, stesso nome di ramo: i due rami vanno uniti insieme.
+- Lettura del viso: `tools/teste-467.py` prendeva spesso le sopracciglia per occhi. Dai volti 1101 in su occhi e bocca vengono da `volti-488.json`; quelli di prima sono identici.
+- «rasati ai lati» nel catalogo faceva una testa rasata in 3D: per chi ha i capelli sopra si scrive «sfumati ai lati». «lunghi» fa il caschetto.
+- 1118 e 1142 erano tinti chiari con la radice nera: in 3D la chioma restava bucata, ora sono scuri anche nel ritratto.
+- volti-crea-3758 e' rosso (numeri sulle maglie, 0 su 0) ed e' rosso uguale senza i volti nuovi.
+
 ## Manca
-I 48 volti di Giappone e Corea del Sud (`tools/ritratti/asia-4276.py`, lotto `lotto-asia.json`, numeri 1101-1148): finche' non ci sono, quelle due Nazionali scelgono come prima e il guardiano e' rosso apposta. Vanno approvati da Antonio prima di entrare.
+La conferma di Antonio sulla tavola `giri/volti-nazione/tavola-96-volti.jpg`. Esce dopo la produzione.
 Con il torneo sudamericano (ramo g7c5t8): dopo l'unione, in ALIAS_NAZ713 Ecuador, Perù e Bolivia puntano ad `andino`, Venezuela a `caraibico`; Paraguay resta sull'Argentina.
