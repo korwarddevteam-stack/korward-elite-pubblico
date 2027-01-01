@@ -104542,6 +104542,55 @@ function CardGolTappe435({player}){const v=(player.golTappe435||[]);if(!v.length
       <div style={{minWidth:0}}><div style={{fontSize:FS.small,fontWeight:FW.bold,color:TH.text}}>{t.gol} gol · S.{t.season}</div>
         <div style={{fontSize:FS.caption,color:TH.muted,lineHeight:1.4,marginTop:2}}>{t.msg||t.club}</div></div></div>))}
   </Card>);}
+/* [giro 4067 · PO-4294] LA TARGA DEI TIFOSI a 50 e 100 partite in prima squadra con lo stesso club (Antonio 31/12: «i tifosi che regalano una targa al
+   giocatore dopo 50 partite con la squadra, 100 partite»). A quei due traguardi prende il posto della maglia celebrativa del club, che resta a 200 e 300:
+   una cerimonia sola, non due uguali. Stessa chiave di prima (trib50_/trib100_): chi ha gia' avuto la maglia non riceve la targa arretrata, e fuori dalla
+   finestra di quindici partite (un salto di otto settimane con le coppe ne gioca una dozzina) non arriva niente. Contano le partite in prima squadra: quelle in Primavera no, o il cinquantesimo cadrebbe all'esordio.
+   La porta il capo curva del club (giro 873b), l'incisione e' nella lingua del club (giro 2945) e la chiusura guarda la storia vera: promessa mancata,
+   gol che non arrivano, prestito, targa di un altro club. Salvato p.targhe4067=[{n,cid,club,c,c2,season,week,capo,u,iscr}] (facoltativo). Rosso __CPM_NO_G4067. */
+const _g4067=()=>!(typeof window!=="undefined"&&window.__CPM_NO_G4067);
+function prima4067(p,cid){const gio=((p&&p.history)||[]).filter(h=>h&&h.clubId===cid&&(h.youthHalf323||/^Primavera/.test(h.league||""))).reduce((s,h)=>s+(h.matches||0),0);return{m:colClub1964(p,cid).m-gio,gio};}
+function targa4067(p,lega){
+  const cl=p.club||{},cid=cl.id,seen=p.arcSeen||{};if(!_g4067()||!cid||p.contractExpired)return null;
+  const gia=p.targhe4067||[],{m,gio}=prima4067(p,cid),n=[100,50].find(t=>m>=t&&m<t+15);
+  if(!n||seen["trib"+n+"_"+cid]||(n===50&&seen["trib100_"+cid])||gia.some(t=>t.cid===cid&&t.n===n))return null;
+  const capo=capoCurva872(cid),u=cognome872(p.name).toUpperCase(),iscr=frase2945(n===50?"uno":"grazie",cl.nat,u),pt=p.patto872,
+    tradito=!!(pt&&pt.stato==="tradito"&&pt.cid===cid&&(pt.s||0)===(p.season||1)),altra=gia.filter(t=>t.n===n&&t.cid!==cid).slice(-1)[0];
+  let body;
+  if(n===50){
+    const secco=(p.position||"Attaccante")==="Attaccante"&&(lega||[]).length>=7&&(lega||[]).slice(-7).every(x=>!x.goals);
+    const cosa=["Dentro c'è una targa di legno con le lettere un po' storte, incise la sera dopo il lavoro","Dentro c'è una targa di legno ricavata da una vecchia panca della curva","Dentro c'è una targa di legno pagata con la colletta al bar dello stadio, una moneta a testa"][(hashStr(String(p.name||"")+"|targa4067")+gia.filter(t=>t.n===50).length)%3];
+    body=(p.injured||p.injury?"Esci dall'infermeria":"Finito l'allenamento")+`, al cancello trovi ${capo} con una dozzina di tifosi e un pacco avvolto in una sciarpa. ${cosa}: «${iscr}». `
+      +(tradito?"La promessa che non hai mantenuto se la ricordano, ma cinquanta partite sono cinquanta partite.":secco?"Non segni da sette partite, e sono venuti lo stesso.":p.loan?"Sei qui in prestito, ma per loro non cambia niente."
+        :altra?`A casa la metti accanto a quella di ${altra.club}.`:gio>=10?"Cinquanta partite in prima squadra, e qualcuno di loro ti guardava già in Primavera.":"Cinquanta partite con questa maglia, e loro le hanno viste tutte.");
+  }else body=`Al cancello del centro sportivo ti aspettano in cento, uno per ogni partita. ${capoM872(capo)} ha in mano una targa di ottone: «${iscr}». `
+      +(gia.some(t=>t.cid===cid&&t.n===50)?"Sul retro ci sono le firme di chi era al cancello il giorno della prima. ":"Sul retro ci sono le firme di tutta la curva, strette strette per farcele stare. ")
+      +(tradito?"Nessuno fa finta di aver dimenticato la promessa mancata, ma oggi sono venuti tutti.":altra?`Anche la curva di ${altra.club} te ne aveva data una: due città ti hanno aspettato a un cancello.`:"Poi uno attacca il coro, e per un quarto d'ora non va a casa nessuno.");
+  return{key:"trib"+n+"_"+cid,e:"🏅",title:n===50?"Una targa dai tifosi":"Cento partite, e la curva lo sa",body,fx:{morale:4,popularity:3},
+    breve:`${n} partite con ${cl.n||"il club"}: i tifosi ti hanno regalato una targa.`,targa:{n,cid,club:cl.n||cl.name||"",c:cl.c||"",c2:cl.c2||"",season:p.season||1,week:p.week||1,capo,u,iscr}};}
+/* p -> campi da scrivere quando la targa viene ritirata (una volta sola per club e traguardo) */
+const prendiTarga4067=(p,t)=>!t||(p.targhe4067||[]).some(x=>x.cid===t.cid&&x.n===t.n)?{}:{targhe4067:[...(p.targhe4067||[]),t]};
+/* la targa disegnata: legno a 50, ottone a 100, con la sciarpa del club sotto */
+function Targa4067({t,size=112}){const o=t.n>=100,id="tg4067"+t.n+String(t.cid).replace(/\W/g,""),ink=o?"#3b2606":"#f3dfb8",r=String(t.iscr||""),u=String(t.u||""),k=u?r.indexOf(u):-1,
+    righe=(k<0?[r]:[r.slice(0,k),u,r.slice(k+u.length)]).map(x=>x.trim()).filter(Boolean),fs=x=>Math.min(x===u?19:13,Math.floor(218/Math.max(1,x.length)));
+  return(<svg viewBox="0 0 160 112" width={size} height={size*0.7} role="img" aria-label={"Targa dei tifosi per le "+t.n+" partite"}>
+    <defs><linearGradient id={id} x1="0" y1="0" x2="1" y2="1">{(o?["#fbe7a1","#d9a441","#a87420","#f0cf7c"]:["#8a5a33","#6b4222","#7d4f2b","#5a361a"]).map((c,i)=><stop key={i} offset={i/3} stopColor={c}/>)}</linearGradient></defs>
+    <path d="M4 82q76 24 152 0v16q-76 24-152 0z" fill={t.c||TINTE.bordo}/><path d="M4 88q76 24 152 0v5q-76 24-152 0z" fill={t.c2||TINTE.testo}/>
+    <rect x="10" y="4" width="140" height="92" rx="7" fill={"url(#"+id+")"} stroke="#0006" strokeWidth="1.500"/>
+    {!o&&<path d="M12 24q60-8 136 2M12 50q70 9 136-3M12 78q50-7 136 4" fill="none" stroke="#0003" strokeWidth="1.500"/>}
+    <rect x="16" y="10" width="128" height="80" rx="4" fill="none" stroke={ink} strokeOpacity=".55"/>
+    {[[21,15],[139,15],[21,85],[139,85]].map((q,i)=><circle key={i} cx={q[0]} cy={q[1]} r="2.200" fill={ink} opacity=".8"/>)}
+    <text x="80" y="47" textAnchor="middle" fontFamily="'Barlow Condensed',Arial,sans-serif" fontWeight="800" fontSize="40" fill={ink}>{t.n}</text>
+    {righe.slice(0,2).map((x,i,a)=><text key={i} x="80" y={a.length>1?64+i*17:72} textAnchor="middle" fontFamily="'Barlow Condensed',Arial,sans-serif" fontWeight="700" fontSize={fs(x)} letterSpacing=".5" fill={ink}>{x}</text>)}</svg>);}
+function CardTarghe4067({player}){const v=(player.targhe4067||[]);if(!v.length||!_g4067())return null;
+  return(<Card data-cpm="targhe-4067" style={{padding:"12px 14px"}}>
+    <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:SP.sm,fontWeight:_W1380}}>Le targhe dei tifosi</div>
+    {v.slice().reverse().map((t,i)=>(<div key={t.cid+t.n} data-targa={t.n+"_"+t.cid} style={{display:"flex",gap:SP.md,alignItems:"center",padding:"8px 0",borderTop:i?"1px solid "+TH.cardBorder:"none"}}>
+      <div style={{flex:"0 0 112px"}}><Targa4067 t={t}/></div>
+      <div style={{minWidth:0}}><div style={{fontSize:FS.body,fontWeight:FW.bold,color:TH.text}}>{t.n} partite</div>
+        <div style={{fontSize:FS.small,color:TH.text,marginTop:2}}>{t.club}</div>
+        <div style={{fontSize:FS.caption,color:TH.muted,marginTop:2}}>Stagione {t.season}</div></div></div>))}
+  </Card>);}
 /* [giro 1137 · PO-447] «DIECI ANNI DI TE» (decisione di Antonio 21/12, «Si, falla»). Alla chiusura della 10ª e della 15ª stagione un riassunto con
    i numeri del decennio (da p.history: gol/assist/presenze/club), le stagioni migliori, i trofei, i compagni piu' importanti (legame piu' alto) e un
    messaggio del club e dei tifosi. Salvato p.dieciAnni447=[{season,...,visto}] (facoltativo). Le «stagioni migliori» sono per gol di stagione:
@@ -107177,6 +107226,7 @@ function cose3093(a,b,t,oro,pal){const om=(y,rx=70)=><ellipse cx="100" cy={y} rx
     tabellone:<>{om(192,60)}<path d="M52 128v62M148 128v62" stroke="#39424f" strokeWidth="9"/><rect x="10" y="26" width="180" height="104" rx="10" fill={buio} stroke="#5b6675" strokeWidth="4"/><path d="M20 36h160v20H20z" fill={a}/>{scudo(46,88,.95)}<path d="M138 70h32v18q0 14-16 22-16-8-16-22z" fill="#5b6675"/><text x="100" y="104" textAnchor="middle" fontFamily="'Barlow Condensed',Arial,sans-serif" fontWeight="800" fontSize="44" fill={oro}>VS</text></>};}
 /* di che cosa si parla, dalle parole della finestra o del momento: [parole, cosa, luogo]. La prima che c'e' vince: le cose precise prima delle generiche. */
 const TEMI3093=[
+  [/targa dai tifosi|la curva lo sa|plaque from the fans|the fans know it/,"sciarpa","stadio"],/* [giro 4067] la targa dei tifosi: prima di «allenamento» e «infermeria» */
   [/rivale|vuole il tuo posto/,"maglia","spogliatoio"],/* [giro 3095] «Il rivale in casa» parla del posto, non della fascia */
   [/vita privata|è nato|è nata|matrimoni|nozze|sposa|primo figlio|fidanzat/,"casa","citta"],
   [/infortun|infermeria|ospedale|pediatr|dottore|medico|fisioterap|massaggiator|crioterap|riabilita|stiramento|lesione|contrattura/,"medico","campo"],
@@ -107435,14 +107485,14 @@ const VISTE2810={
   cuore:{t:"La squadra del cuore",b:"Squadra del cuore",da:"storia",p:["profilo-club-sogni"]},
   ricordi:{t:"Diario e ricordi",da:"storia",p:["profilo-diario","profilo-memoria","profilo-match-cuore","CardCartoline383","s24-la-citta-ti-ricorda","primavera-saluta-1135","primavera-2551"],resto:1},
   persone:{t:"Persone",da:"storia",p:["profilo-rivale","profilo-allenatori","profilo-stampa","Famiglia857"]},
-  tifosi:{t:"Tifosi",da:"storia"},
+  tifosi:{t:"Tifosi",da:"storia",p:["CardTarghe4067"]},
   ritiro:{t:"Fine carriera",da:"storia",p:["ritiro2433"]}};
 const FUORI2810=["carriera-v2","profilo-statistiche","contratto2810","profilo-contratto","mercato2810","prestito2810","squalifica2810","profilo-attributi"];
 const vista2810d=v=>VISTE2810[v]||VISTE2810.storia;
 /* i componenti che si disegnano da soli: il campo del salvataggio che li riempie (vuoto = non c'e' niente da mostrare) */
-const PIENO2810={CardGolTappe435:p=>(p.golTappe435||[]).length>0,CardCartoline383:p=>(p.cartoline383||[]).length>0,CardDieciAnni447:p=>(p.dieciAnni447||[]).length>0,CardSfide390:p=>sfide390Attive(p).length>0,Famiglia857:p=>stirpe857(p).length>0};
+const PIENO2810={CardTarghe4067:p=>_g4067()&&(p.targhe4067||[]).length>0,CardGolTappe435:p=>(p.golTappe435||[]).length>0,CardCartoline383:p=>(p.cartoline383||[]).length>0,CardDieciAnni447:p=>(p.dieciAnni447||[]).length>0,CardSfide390:p=>sfide390Attive(p).length>0,Famiglia857:p=>stirpe857(p).length>0};
 function pezzi2810(albero,player){
-  const tipi=new Map([[CardGolTappe435,"CardGolTappe435"],[CardCartoline383,"CardCartoline383"],[CardDieciAnni447,"CardDieciAnni447"],[CardSfide390,"CardSfide390"],[Famiglia857,"Famiglia857"]]),out=[];
+  const tipi=new Map([[CardTarghe4067,"CardTarghe4067"],[CardGolTappe435,"CardGolTappe435"],[CardCartoline383,"CardCartoline383"],[CardDieciAnni447,"CardDieciAnni447"],[CardSfide390,"CardSfide390"],[Famiglia857,"Famiglia857"]]),out=[];
   const giro=x=>{if(Array.isArray(x)){x.forEach(giro);return;}if(!React.isValidElement(x))return;
     if(x===albero||x.type===React.Fragment||x.type===GruppoProfilo235){giro(x.props.children);return;}
     const n=tipi.get(x.type);if(n&&!PIENO2810[n](player))return;
@@ -107508,7 +107558,7 @@ function Profilo2810({vista,albero,player,setPlayer,vai,onStaff}){
         porta("ritiro","Fine carriera","Scegli tu quando smettere",{largo:pari?1:0})]}/></div>);}
   const L=di(v);
   return(<div data-cpm="vista2810" data-vista={v} style={{display:"flex",flexDirection:"column",gap:_sb(9)}}>
-    {v==="tifosi"?<SocialProfilo853 player={player} setPlayer={setPlayer}/>
+    {v==="tifosi"?<><GruppoCtx235.Provider value={true}>{L.map((x,i)=><React.Fragment key={x.k+i}>{x.el}</React.Fragment>)}</GruppoCtx235.Provider><SocialProfilo853 player={player} setPlayer={setPlayer}/></>
       :L.length?<GruppoCtx235.Provider value={true}>{L.map((x,i)=><React.Fragment key={x.k+i}>{x.el}</React.Fragment>)}</GruppoCtx235.Provider>
       :<p style={{margin:0,padding:"14px 16px",borderRadius:RAD.lg,background:TINTE.sup,border:"1px solid "+TINTE.bordo,fontSize:FS.body,color:TINTE.sec,lineHeight:1.45}}>Qui non c'è ancora niente: si riempie giocando.</p>}
   </div>);}
@@ -114002,7 +114052,8 @@ const getThisWeekMatchday=()=>{
       const _cid=p.club?.id;
       if(_cid){
         const _clubApps=colClub1964(p,_cid).m;/* [giro 1964] solo le presenze col club */
-        const _thr=[300,200,100,50].find(t=>_clubApps>=t&&_clubApps<t+6&&!seen["trib"+t+"_"+_cid]);/* [7.164.0 M6] finestra +3→+6: il tributo non si perde più se la settimana era occupata da un altro capitolo */
+        const _tg4067=targa4067(p,lh);if(_tg4067)return _tg4067;/* [giro 4067] a 50 e 100 partite la targa dei tifosi, al posto della maglia del club */
+        const _thr=(_g4067()?[300,200]:[300,200,100,50]).find(t=>_clubApps>=t&&_clubApps<t+6&&!seen["trib"+t+"_"+_cid]);/* [7.164.0 M6] finestra +3→+6: il tributo non si perde più se la settimana era occupata da un altro capitolo */
         /* [giro 1785 · PO-2012] «200 volte questa maglia: il capitano ti consegna una maglia celebrativa» — MISURATO (carriera vera, S5 W34)
            con l'eroe capitano dalla prima settimana. Se la fascia e' tua, la maglia te la consegna il presidente. Rosso window.__CPM_NO_G1785. */
         if(_thr)return{key:"trib"+_thr+"_"+_cid,e:"🎖️",title:`${_thr} volte questa maglia`,body:`${_clubApps} presenze con ${p.club?.n||"il club"}: prima del fischio d'inizio ${(p.isCaptain&&!(typeof window!=="undefined"&&window.__CPM_NO_G1785))?"il presidente scende in campo e ti consegna una maglia celebrativa":"il capitano ti consegna una maglia celebrativa"}, lo stadio in piedi. ${_thr>=200?"Sei parte della storia di questo club.":"La strada per diventare bandiera passa da notti così."}`,fx:{morale:4,popularity:3}};
@@ -120703,13 +120754,13 @@ const getThisWeekMatchday=()=>{
         <Card momento="La tua storia" momentoInk={_n30("#fff",undefined)} /* [G10 · 7.964] fisarmonica: il momento si apre al tocco (Dashboard 2718 px, 51 % in riquadri narrativi) */ style={{marginBottom:8,padding:"7px 12px",background:_n30("linear-gradient(150deg,#1a1026,#241438)",TH.card),border:_n30("1px solid #4c2a7a","1px solid "+TH.cardBorder)}}>
           <div style={{fontSize:FS.caption,color:_n30("#c4b5fd",semTesto945("#c4b5fd")),textTransform:"uppercase",letterSpacing:2,marginBottom:6,fontWeight:_W1380}}>La tua storia</div>
           <div style={{display:"flex",gap:8,alignItems:"flex-start",marginBottom:8}}>
-            <span style={{fontSize:FS.title,lineHeight:1}}>{_ch.e}</span>
+            {_ch.targa?<Targa4067 t={_ch.targa} size={96}/>:<span style={{fontSize:FS.title,lineHeight:1}}>{_ch.e}</span>}
             <div style={{flex:1,minWidth:0}}>
               <div style={{fontSize:FS.body,fontWeight:900,color:_n30("#fff",TH.text),marginBottom:3}}>{_ch.title}</div>
               <div style={{fontSize:FS.caption,color:_n30("rgba(255,255,255,0.78)",TH.muted),lineHeight:1.5}}>{_ch.body}</div>
             </div>
           </div>
-          <Btn v="outline" fw onClick={()=>{const fx=_ch.fx||{};setPlayer(p=>({...p,arcSeen:{...(p.arcSeen||{}),[_ch.key]:true},morale:clamp((p.morale||70)+(fx.morale||0),0,100),popularity:clamp((p.popularity||20)+(fx.popularity||0),0,100),coachTrust:clamp((p.coachTrust||60)+(fx.coachTrust||0),0,100),diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:_ch.e,headline:_ch.title,body:corto2457(_ch.body,110),color:TH.accentText}]),log:[`${_ch.e} ${_ch.title}`,...(p.log||[])].slice(0,60)}));}}>Continua la storia →</Btn>
+          <Btn v="outline" fw onClick={()=>{const fx=_ch.fx||{};setPlayer(p=>({...p,...prendiTarga4067(p,_ch.targa),arcSeen:{...(p.arcSeen||{}),[_ch.key]:true},morale:clamp((p.morale||70)+(fx.morale||0),0,100),popularity:clamp((p.popularity||20)+(fx.popularity||0),0,100),coachTrust:clamp((p.coachTrust||60)+(fx.coachTrust||0),0,100),diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:_ch.e,headline:_ch.title,body:_ch.breve||corto2457(_ch.body,110),color:TH.accentText}]),log:[`${_ch.e} ${_ch.title}`,...(p.log||[])].slice(0,60)}));}}>Continua la storia →</Btn>
         </Card>);})()}
       {/* [7.27.0 ONDA 2 — §S4] IL PATTO COL MISTER: offerta → progresso → verdetto, tutto derivato dai fatti */}
       {tab==="dashboard"&&(()=>{
@@ -123073,6 +123124,7 @@ const getThisWeekMatchday=()=>{
       {/* PROFILE  (req #12 – avatar/colori) */}
       {tab==="profile"&&(()=>{
         const _carte2551=()=>(<>
+          {typeof CardTarghe4067==="function"&&<CardTarghe4067 player={player}/>}{/* [giro 4067] le targhe dei tifosi */}
           {typeof CardGolTappe435==="function"&&<CardGolTappe435 player={player}/>}
           <CardCartoline383 player={player}/>{/* [giro 1138 · PO-383] */}
           {typeof CardDieciAnni447==="function"&&<CardDieciAnni447 player={player} onApri={u=>setRivediDA447(u)}/>}{/* [giro 1137 · PO-447] */}{/* [giro 1137 · PO-435] */}

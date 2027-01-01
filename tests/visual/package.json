@@ -1610,6 +1610,7 @@
     "trofeo-oro": "node trofeo-oro.mjs",
     "premio-sorpresa-388": "node premio-sorpresa-388.mjs",
     "pari-4114": "node pari-4114.mjs",
+    "targa-4067": "node targa-4067.mjs && CPM_ROSSO=1 node targa-4067.mjs",
     "filtrante-415": "node filtrante-415.mjs",
     "opzioni-389": "node opzioni-389.mjs",
     "voto-79": "node voto-79.mjs",
