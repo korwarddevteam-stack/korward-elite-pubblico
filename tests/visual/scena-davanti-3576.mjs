@@ -22,7 +22,7 @@ try {
   await page.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 }); await page.waitForFunction(() => document.getElementById('root').children.length > 0, null, { timeout: 90000 }); await sleep(1500);
   await page.locator('button,[role=button]').filter({ hasText: /Continua/ }).first().click({ timeout: 20000 }); await page.waitForFunction(() => window.__CPM_CAREER && window.__CPM_CAREER.viva3438, null, { timeout: 60000 });
   /* C: prova diretta della macchina delle scene in attesa, con una chiave sua. [giro 3657] subito: ora le scene vere cominciano dopo 1,2 s di Home, e la prova restava in fila dietro di loro */
-  const C = await page.evaluate(async () => { const el = () => [...document.querySelectorAll('canvas')].find(c => c.dataset.prova3576); preparaScena3441('prova3576', React.createElement('canvas', { 'data-prova3576': 1 }), 'x'); let c = null; for (let i = 0; i < 700 && !(c = el()); i++) await new Promise(r => setTimeout(r, 100));
+  const C = await page.evaluate(async () => { const el = () => [...document.querySelectorAll('canvas')].find(c => c.dataset.prova3576); preparaScena3441('prova3576', React.createElement('CANVAS', { 'data-prova3576': 1 }), 'x'); let c = null; for (let i = 0; i < 700 && !(c = el()); i++) await new Promise(r => setTimeout(r, 100));
     if (!c) return { montata: false }; const prima = _attesa3441(c); buttaScena3441('prova3576'); const mentre = _attesa3441(c); await new Promise(r => setTimeout(r, 300)); return { montata: true, prima, mentre, via: !c.isConnected }; });
   ok('C', C.montata && C.prima && C.mentre && C.via, `scena scartata: in attesa prima ${C.prima}, mentre si smonta ${C.mentre}, poi tolta ${C.via}`);
   await sleep(2000);
