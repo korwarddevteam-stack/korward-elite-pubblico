@@ -22,3 +22,9 @@ Voce nuova: volti, carnagione e capelli dei giocatori secondo la nazione (Antoni
 ## Manca
 Antonio ha approvato i 96 volti il 1/1/2027 alle 20:25 («Sì, mettili tutti»). Esce dopo la produzione.
 Con il torneo sudamericano (ramo g7c5t8): dopo l'unione, in ALIAS_NAZ713 Ecuador, Perù e Bolivia puntano ad `andino`, Venezuela a `caraibico`; Paraguay resta sull'Argentina.
+
+
+## Voce nuova: due compagni in campo non hanno mai la stessa faccia
+Misurato su 5 stagioni, undici titolari: club con un doppione 124 su 1260 (prima del giro 128); Nazionali 21 su 160 (prima 4), quasi sempre due compagni con lo stesso cognome (20 coppie su 26).
+Causa: il volto si sceglie dal solo nome, chi lo chiede non sa in che squadra si gioca; i gruppi nuovi hanno 24 o 48 volti e il cognome ne sceglie il posto. Spostare il posto col nome di battesimo toglie questi casi ma ne crea di piu' fra cognomi diversi (stima: con 48 volti scelti a caso oltre un doppione per squadra).
+Perche' non e' stata fatta qui: serve passare la squadra a figurine, teste 3D, tabellini e carriere salvate insieme, altrimenti lo stesso giocatore cambia faccia da una schermata all'altra. In alternativa: altri volti nuovi per quei gruppi, o cognomi mai ripetuti nelle rose delle Nazionali (cambierebbe nomi nelle carriere gia' cominciate).
