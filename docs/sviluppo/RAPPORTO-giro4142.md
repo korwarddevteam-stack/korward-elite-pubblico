@@ -1,25 +1,24 @@
 # Giro 4142 · PO-4369 — l'azione continua dopo la respinta del portiere
 
-STATO: **sospeso, non da rilasciare**. Si riprende dopo la produzione (Antonio, 1/1/2027: «da stanotte solo collaudo, stabilizzazione, ottimizzazione e correzione bug»).
+Base: 7.999.859. Interruttore `__CPM_NO_G4142` = gioco di prima. Guardiano `npm run respinta-4142` (verde e rosso), confronto fra partite `npm run ribattute-uguali-4142`.
 
-Richiesta: «valutiamo post produzione anche che l'azione può continuare dopo la respinta del portiere e quindi aprire un nuovo scenario, un gol in ribattuta, un intervento del difensore ecc, non deve mai dare la sensazione di un'azione mozzata».
-Scelta di Antonio (scheda, 1/1/2027): «Niente, punteggio invariato». Le ribattute mostrano in modo diverso un gol già deciso dalla partita; nessuna probabilità cambia.
+Richieste di Antonio (1/1/2027): «l'azione può continuare dopo la respinta del portiere … non deve mai dare la sensazione di un'azione mozzata» · «Niente, punteggio invariato» (scheda) · «Belle le respinte / ribattute» · «Le respinte / ribattute riusciamo a farle entrare?» · «Le respinte e ribattute non devono essere tutte uguali ovviamente» · «Fanne di più se possibile».
 
-Parere di Antonio sui due video (1/1/2027, 22:22 di Roma): «Belle le respinte / ribattute».
-
-## Cosa c'è (interruttore `__CPM_NO_G4142` = gioco di prima)
-- **Il difensore spazza** (src/12, `_rib4142`): su tiro dell'eroe respinto, il raccoglitore già scelto corre sul pallone e lo calcia via, lontano dalla porta. Il finale parte subito, con pallone e punto del calcio nel quadro.
-- **Gol sulla ribattuta** (src/12 `_rg4142`, src/15 `_rib4142`): un gol già deciso su tiro a terra, da 72 a 90 di avanzamento e senza assist, in circa un caso su otto si vede come parata in tuffo, rimbalzo e secondo tiro dell'eroe. Scelta seminata su nome, stagione, settimana e minuto. Il portiere resta a terra; chi rientra gira attorno a chi è fermo (`_sep4142`).
+## Cosa c'è
+- **Dopo la parata** (src/12 `_seguito4142`): otto seguiti. Il difensore spazza lungo, spazza alto, la mette in fallo laterale o esce palla al piede; il compagno ci arriva e calcia fuori; l'eroe ribatte alto, largo o sul palo (e dal palo un difensore rinvia). Cambiano anche forza e direzione del rimbalzo.
+- **Gol sulla ribattuta** (src/12 `_golArma4142`, src/15 `_rib4142`): un gol **già deciso**, su tiro a terra da 72 a 90 di avanzamento e senza assist, in alcuni casi si vede come parata, rimbalzo e secondo tiro. Cinque tiri (traversa, angolo, primo palo, scavetto, teso), tre rimbalzi, cinque angoli, tre testi.
+- **Mai due di fila uguali**: il seguito non si ripete fra gli ultimi quattro possibili e non tocca due volte di fila alla stessa persona; la combinazione del gol è diversa dalla precedente.
+- La quota della formula passa da circa 1 gol su 8 a circa 1 su 5 fra quelli che possono esserlo. È la quota cercata, non contata su molte partite vere.
+- Tutto è seminato sulla scena: nessun sorteggio nuovo, nessun campo nel salvataggio.
 
 ## Misure sul banco
-- Spazzata: scattata sulle 2 scene con pallone respinto fra 9 parate forzate (gi2, gi3); nelle altre 7 il pallone resta al portiere o lì vicino, comportamento di prima.
-- Gol in ribattuta: scattato su gi2, gi3, gi8 (gancio solo banco `__CPM_RIB4142`); pallone a 0,75-0,89 u dal piede nell'istante del tiro.
-- Dopo il gol un difensore passava dentro un compagno (0,04 u); ora la distanza minima misurata è 0,49-0,53 u.
-- `test:logic` verde.
+- Partite intere con la funzione accesa e spenta: 3 su 3 identiche (3-2, 3-0, 0-4) per punteggio, gol e azioni dell'eroe; 2 ribattute e 2 spazzate; nessun errore di pagina.
+- Calcio al piede: 0,38-0,85 u nell'istante del contatto.
+- Otto parate forzate di fila: eroe alto, lungo, fallo, compagno largo, porta, eroe palo, lungo, alto.
 
-## Da fare alla ripresa
-- Guardiano `respinta-4142` (verde e rosso) e sua riga nella MAPPA: **non scritto**.
-- **Non girati**: gate, sentinelle e guardiani vicini (respinta-1686, raccolta-1496, pallone-libero-2660, finale-1801, parata-quadro-3731, parata-porta-2206, rialzata-2726).
-- La quota di ribattute (un gol su otto) è quella cercata dalla formula, non contata su partite vere.
-- Altri seguiti proposti: il portiere che blocca in due tempi, il compagno che calcia sulla ribattuta ed è murato.
-- Misurare i fotogrammi al secondo su un telefono lento.
+## Limiti
+- Il seguito parte solo quando il pallone respinto torna in campo; se il portiere lo tiene non cambia niente.
+- Nel fallo laterale chi calcia può finire sul bordo del quadro nell'istante del contatto.
+- Per dopo la produzione: ribattuta di testa, difensore che mura il secondo tiro, gol dopo il palo, angolo.
+
+- Velocità (processore rallentato 6 volte, tre giri alternati): le funzioni nuove costano 0,2-0,3 ms a fotogramma su circa 130; il totale acceso e spento si sovrappone (gi2 107-133 contro 107-135, gi3 125-154 contro 122-131 ms).
