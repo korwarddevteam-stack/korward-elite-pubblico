@@ -13,6 +13,9 @@ const giro = async rosso => { const x = await b.newContext(), p = await x.newPag
     o.senza = VOLTI23.idx.g.filter(q => !/[NEMLXBAIR]/.test(gr(q.n) || '')).map(q => q.n); o.file = VOLTI23.idx.g.map(q => q.f); o.asia = VOLTI23.idx.g.filter(q => q.n > 1000).length;
     for (const [k, P] of Object.entries({ ...NAME_BY_NAT, ...NOMI_NAZ713 })) { const c = {}, S = new Set(); for (let i = 0; i < 400; i++) { const nm = P.first[(i * 7 + (i / P.first.length | 0)) % P.first.length] + ' ' + P.last[(i * 11 + (i / P.last.length | 0)) % P.last.length], n = v(nm); if (n !== v(nm, 'giocatore')) o.cambia++; S.add(n); c[gr(n)] = (c[gr(n)] || 0) + 1; } o.nomi[k] = { c, diversi: S.size }; }
     for (const c of CLUBS) if (new Set(generateTeamRoster(c, 3, true).slice(0, 11).map(q => v(q.name))).size < 11) o.doppi++;
+    /* F [giro 4146 · PO-4373]: undici delle Nazionali con due facce uguali, stagioni 1-20; col rosso __CPM_NO_G4146 devono tornare */
+    const nat = () => { let d = 0; for (let s = 1; s <= 20; s++) for (const c of Object.values(NAT_CLUB_DATA)) if (new Set(generateTeamRoster(c, s, true).slice(0, 11).map(q => v(q.name))).size < 11) d++; return d; };
+    o.naz = nat(); window.__CPM_NO_G4146 = 1; o.nazRosso = nat(); window.__CPM_NO_G4146 = 0;
     /* D: la stessa persona prima e dopo l'aggiornamento */
     const M = migratePlayer(fx).player, N = migratePlayer(M).player, chi = [...generateTeamRoster(fx.club, fx.season, true).map(q => q.name), ...(fx.teammates || []).map(q => q.name), fx.rival && fx.rival.name].filter(Boolean);
     const tutti = p => { pubblicaEroe23(p); return chi.map(n => v(n, 'giocatore')).concat(chi.map(n => v(n, 'avversario')), v('eroe-1', 'giocatore'), v(fx.name, 'giocatore')); };
@@ -29,6 +32,8 @@ if (!V.asia) no('B: mancano i volti di Giappone e Corea del Sud'); else for (con
 if (V.cambia) no(`C: ${V.cambia} nomi cambiano faccia fra compagno e avversario`);
 const diversi = V.dopo.filter((n, i) => n !== V.prima[i]).length; if (diversi) no(`D: ${diversi} volti noti su ${V.dopo.length} sono cambiati`); if (V.noti < 20 || V.noti > 600) no(`D: nomi noti ${V.noti}`); if (!V.idem) no('D: migrazione non idempotente'); if (!V.ignoti || V.ignotiB / V.ignoti < .9) no('D: chi non si conosce non segue la nazione');
 if (V.doppi > K.doppi * 1.25 + 3) no(`E: doppioni negli undici ${V.doppi}, prima ${K.doppi}`);
+if (V.naz > 3) no(`F: ${V.naz} undici di Nazionale su 640 con due facce uguali: rifare la tabella, node tools/volti-doppi-4146.mjs --scrivi`); if (V.nazRosso < 30) no(`F rosso: il difetto non si vede (${V.nazRosso})`);
+console.log(`F Nazionali con doppioni: ${V.naz} su 640, rosso ${V.nazRosso}, prima dei volti per nazione ${K.naz}`);
 console.log(`verde: ${Object.entries(V.nomi).map(([k, r]) => k + ' ' + JSON.stringify(r.c).replace(/["{}]/g, '') + ' (' + r.diversi + ')').join(' · ')}`);
 console.log(`D noti ${V.noti}, controllati ${V.dopo.length}, cambiati ${diversi} · ignoti ${V.ignotiB}/${V.ignoti} · E doppioni ${V.doppi} (prima ${K.doppi}) · volti asiatici ${V.asia}`);
 console.log(`rosso: ${falle(K).length} attese mancate su ${ATTESI.length}`); if (falle(K).length < 8) no('rosso: il difetto non si vede');

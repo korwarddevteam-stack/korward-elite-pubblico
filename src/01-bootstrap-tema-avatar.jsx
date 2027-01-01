@@ -624,6 +624,12 @@ function nazNome4276(sl){if(_mem4276.has(sl))return _mem4276.get(sl);
   const w=sl.split("-");let T=[];for(let c=1;c<w.length&&!T.length;c++){const a=w.slice(0,c).join("-"),z=w.slice(c).join("-");T=_NOMI4276.filter(G=>G.f.has(a)&&G.l.has(z)).map(G=>({naz:G.k,ic:G.l.get(z),nc:G.l.size,nome:a}));}
   const r=T.length?T[_hash23("naz/"+sl)%T.length]:null;if(_mem4276.size>4000)_mem4276.clear();_mem4276.set(sl,r);return r;}
 function _gruppi4276(I){if(_GR4276&&_GR4276.I===I)return _GR4276.G;const G={};for(const r of I.g){const v=r.n>1172?"R":r.n>1148?"I":r.n>1000?"A":VISTA4276[r.n-1];(G[v]=G[v]||[]).push(r.n);}_GR4276={I,G};return G;}
+/* [giro 4146 · PO-4373] DUE TITOLARI NON HANNO LA STESSA FACCIA. Il volto nasce dal solo nome e due compagni di Nazionale col cognome uguale si somigliavano troppo
+   (21 undici su 160, prima dei volti per nazione 4). I pochi nomi che si pestano, trovati girando le rose delle stagioni 1-20, prendono un volto piu' avanti nello stesso
+   gruppo d'aspetto: «nome:passi» in base 16. Vale in ogni schermata e in 3D, non cambia nomi ne' carriere gia' cominciate (i nomi noti escono prima).
+   La tabella si rifa' con `node tools/volti-doppi-4146.mjs --scrivi` quando cambiano volti, nomi o Nazionali. Rosso __CPM_NO_G4146. Guardiano volti-nazione-4049 (F). */
+const SALTI4146="abdou-mensah:2 adel-zerouali:6 agustin-aguirre:1 ahmed-ouali:1 ahmed-rizk:1 alan-herrera:1 alex-sala:1 amr-nour:2 antonio-porcu:1 armando-cruz:1 benjamin-garnier:1 bilal-bouzid:1 breno-dos-santos:1 bulent-avci:1 chan-woo-choi:2 chan-woo-jang:2 chan-woo-jung:1 chan-woo-noh:1 christophe-chevalier:1 dario-januario:1 dario-kaminski:1 denis-pinto:1 diego-torres:1 dong-hyun-lee:1 dong-hyun-moon:1 emmanuel-mbarga:1 ethan-simmons:1 fermin-millan:1 franck-guillaume:1 furkan-tekdemir:1 george-lane:1 gerard-noel:1 ha-jun-bae:1 hans-hubner:1 hans-lang:1 haruto-goto:2 haruto-kimura:2 haruto-okada:2 hiroki-ikeda:1 hiroki-murakami:1 hossam-zerouali:1 hyun-woo-lee:2 igor-moreira:1 ivan-maric:1 ivan-molina:1 john-lloyd:2 joseph-nkoulou:1 jun-woo-nam:3 kevin-seifert:1 khaled-rizk:2 krzysztof-kovac:1 mats-knoll:2 maurice-leclercq:1 maximiliano-arce:1 min-jun-choi:3 mostafa-bennani:1 nikola-stankovic:1 paul-stomp:2 philipp-lehmann:1 roberto-andrade:2 shota-goto:1 sota-yamada:1 stefan-peric:1 takeru-shimizu:1";
+let _SALTI4146=null;const salto4146=sl=>{if(typeof window!=='undefined'&&window.__CPM_NO_G4146)return 0;if(!_SALTI4146)_SALTI4146=new Map(SALTI4146.split(" ").filter(Boolean).map(r=>{const[n,z]=r.split(":");return[n,parseInt(z,16)];}));return _SALTI4146.get(sl)||0;};
 /* il volto di un giocatore dalla sua nazione; undefined = si sceglie come prima */
 function voltoNaz4276(I,sl,riservato,salto){const E=_eroe23();
   if(E){if(!E.noti)return undefined;if(!_NOTI4276||_NOTI4276.da!==E.noti)_NOTI4276={da:E.noti,S:new Set(E.noti)};if(_NOTI4276.S.has(sl))return undefined;}
@@ -633,7 +639,7 @@ function voltoNaz4276(I,sl,riservato,salto){const E=_eroe23();
   const P=[...pe.matchAll(/([A-Z])(\d+)/g)].map(m=>[m[1],+m[2]]).filter(([g])=>G[g]&&G[g].length);if(!P.length)return undefined;
   let t=_hash23("aspetto/"+sl)%P.reduce((a,b)=>a+b[1],0),g=P[0][0];for(const[k,w]of P){if(t<w){g=k;break;}t-=w;}
   /* nei gruppi di nomi corti (30 cognomi) due cognomi diversi non si pestano: il cognome sceglie il posto, il nome la fascia */
-  const L=G[g],N=L.length,h=_hash23("volto/"+sl),m=Math.min(q.nc,g==="A"?N>>1:N),f=Math.floor(N/m);let i=f>=2||g==="I"||g==="R"?(q.ic%m)+m*(h%f):h%N,z=salto|0;
+  const L=G[g],N=L.length,h=_hash23("volto/"+sl),m=Math.min(q.nc,g==="A"?N>>1:N),f=Math.floor(N/m);let i=f>=2||g==="I"||g==="R"?(q.ic%m)+m*(h%f):h%N,z=(salto|0)+salto4146(sl);
   for(let k=0;k<N;k++){const n=L[(i+k)%N];if(n===riservato)continue;if(z-->0)continue;return n;}
   return undefined;}
 /* i nomi che una carriera gia' cominciata conosce: la rosa di oggi e ogni nome di giocatore scritto nel salvataggio (compagni, rivale, ex, marcatori, Nazionale) */
