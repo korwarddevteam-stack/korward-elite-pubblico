@@ -895,7 +895,7 @@ function Leva3757({ico,t,s,on,f,prima,cpm}){return(<button type="button" role="s
   {ico&&<Ico2797 k={ico} d={22} col={TINTE.sec}/>}<Testi3757 t={t} s={s}/>
   <span aria-hidden="true" style={{position:"relative",flexShrink:0,width:46,height:26,borderRadius:RAD.pill,background:on?TH.success:"#4b5364",transition:"background .2s"}}><span style={{position:"absolute",top:3,left:on?23:3,width:20,height:20,borderRadius:"50%",background:"#fff",transition:"left .2s"}}/></span></button>);}
 /* due o tre scelte affiancate, quella attiva e' chiara */
-function Scelte3757({nome,cpm,v,voci,f}){return(<span role="radiogroup" aria-label={nome} data-cpm={cpm} style={{display:"flex",gap:6}}>{voci.map(([k,t,d])=><button key={k} type="button" role="radio" aria-checked={v===k} data-senza-lingua={cpm==="lingua3410"?"1":undefined} onClick={()=>f(k)} className="cpm-press cpm-focus"
+function Scelte3757({nome,cpm,v,voci,f}){return(<span role="radiogroup" aria-label={nome} data-cpm={cpm} style={{display:"flex",gap:6}}>{voci.map(([k,t,d])=><button key={k} type="button" role="radio" aria-checked={v===k} onClick={()=>f(k)} className="cpm-press cpm-focus"
   style={{flex:"1 1 0",minWidth:0,minHeight:44,padding:"0 4px",borderRadius:RAD.md,cursor:"pointer",fontFamily:"inherit",fontSize:d||FS.small,fontWeight:FW.bold,background:v===k?TINTE.testo:TINTE.tasto,color:v===k?TINTE.bg:TINTE.testo,border:"1px solid "+(v===k?TINTE.testo:TINTE.bordo)}}>{t}</button>)}</span>);}
 function Audio3757({cfg,rinfresca}){/* un cursore per voce; a zero la voce e' spenta, muoverlo la riaccende: niente interruttore accanto */
   const muovi=(k,p)=>{try{if(p>0){AudioMgr.setVol(k,posVol921(p));if(!cfg.on[k])AudioMgr.setOn(k,true);if(cfg.mute)AudioMgr.toggleMute();}else if(cfg.on[k])AudioMgr.setOn(k,false);}catch(_e){}rinfresca();};
@@ -915,7 +915,7 @@ function ritmo3757(){const P={fretta:false,anim:false,scossa:false};try{P.fretta
 function Opzioni3757({pag,vai,gruppi,onMenu,strumenti,onPrivacy,piede}){
   const[cfg,setCfg]=useState(()=>{try{return AudioMgr.getCfg();}catch(_e){return null;}}),rinfresca=()=>{try{setCfg(AudioMgr.getCfg());}catch(_e){}};
   const[lv,setLv]=useState(()=>livelloTesto235());const testo=v=>{try{localStorage.setItem("cpm-testo-grande",String(v));}catch(_e){}applicaTesto234(v);setLv(v);try{window.dispatchEvent(new CustomEvent("cpm-testo234"));}catch(_e){}};
-  const C=k=>gruppi&&gruppi.carriera.find(x=>x.k===k),salva=C("salva"),L=window.__CPM_LANG||"it";
+  const C=k=>gruppi&&gruppi.carriera.find(x=>x.k===k),salva=C("salva");
   const info=_g1250m()||!window.__CPM_NO_G118P;
   if(pag==="audio")return cfg?<Audio3757 cfg={cfg} rinfresca={rinfresca}/>:null;
   if(pag==="ritmo")return <Ritmo3757/>;
@@ -930,7 +930,6 @@ function Opzioni3757({pag,vai,gruppi,onMenu,strumenti,onPrivacy,piede}){
       {cfg&&<Leva3757 prima cpm="suono3757" ico={cfg.mute?"silenzio":"immagine"} t="Suono" s={cfg.mute?"Tutto spento":"Acceso"} on={!cfg.mute} f={()=>{try{if(!AudioMgr.toggleMute())AudioMgr.preview("sfx");}catch(_e){}rinfresca();}}/>}
       <div data-cpm="lettura234" style={{..._riga3757(!cfg),flexWrap:"wrap",rowGap:SP.sm,paddingBottom:12}}><Ico2797 k="lettere" d={22} col={TINTE.sec}/><Testi3757 t="Grandezza del testo"/>
         <span style={{flex:"1 0 100%"}}><Scelte3757 nome="Grandezza del testo" cpm="gradini235" v={lv} f={testo} voci={[[0,"Normale",12],[15,"Grande",14],[30,"Massimo",16]]}/></span></div>
-      {window.__CPM_LINGUA_APERTA&&<div style={{..._riga3757(),flexWrap:"wrap",rowGap:SP.sm,paddingBottom:12}}><Ico2797 k="europa" d={22} col={TINTE.sec}/><Testi3757 t="Lingua"/><span style={{flex:"1 0 100%"}}><Scelte3757 nome="Lingua" cpm="lingua3410" v={L} f={vaiLingua3410} voci={[["it","Italiano"],["en","English"]]}/></span></div>}
       {salva&&<div style={_riga3757()}><Ico2797 k="salva" d={22} col={TINTE.sec}/><Testi3757 t="Salva la carriera" s={salva.s}/>
         <button type="button" data-cpm="salva3757" aria-label="Salva la carriera" onClick={salva.f} className="cpm-press cpm-focus" style={{flexShrink:0,minHeight:44,padding:"0 16px",borderRadius:RAD.md,border:0,background:TINTE.testo,color:TINTE.bg,fontFamily:"inherit",fontSize:FS.small,fontWeight:FW.bold,cursor:"pointer"}}>Salva</button></div>}
     </Lista3757>
@@ -954,7 +953,7 @@ function SettingsScreen({onClose,onExitToMenu,strumenti,gruppi}){
   );
   return(
     <div {...(_g234()?{role:"dialog","aria-modal":"true","aria-labelledby":"opzioni234"}:{})} ref={rif97} style={{position:'fixed',inset:0,zIndex:9998,background:TH.bg,display:'flex',flexDirection:'column'}}>
-      {_F2794()&&_g234()?<Testa2940 id="opzioni234" titolo={pag3757?pag3757.t:"Opzioni"} ico={_o?null:"opzioni"} onBack={pag3757?()=>setPag3757(null):null} onClose={onClose}/>:<div style={{flexShrink:0,display:'flex',alignItems:'center',justifyContent:'space-between',padding:'14px 16px',borderBottom:`1px solid ${TH.divider||TH.cardBorder}`,background:TH.card}}>
+      {_F2794()&&_g234()?<Testa2940 id="opzioni234" titolo={pag3757?pag3757.t:"Opzioni"} ico={_o?null:"opzioni"} vis={_s&&!pag3757&&window.__CPM_LINGUA_APERTA?<LinguaMenu corta={livelloTesto235()>0||window.innerWidth<380} style={{position:"relative",top:"auto",right:"auto"}}/>:null}/* [giro 3757, seguito] la lingua sta nella testata, come nel menu iniziale: da riga a se' spingeva la prima pagina oltre lo schermo */ onBack={pag3757?()=>setPag3757(null):null} onClose={onClose}/>:<div style={{flexShrink:0,display:'flex',alignItems:'center',justifyContent:'space-between',padding:'14px 16px',borderBottom:`1px solid ${TH.divider||TH.cardBorder}`,background:TH.card}}>
         {_g234()?<h1 id="opzioni234" style={{margin:0,fontSize:FS.bodyLg,fontWeight:FW.black,color:TH.text}}>⚙️ Opzioni</h1>:<div style={{fontSize:FS.bodyLg,fontWeight:FW.black,color:TH.text}}>⚙️ Opzioni</div>}
         <button onClick={onClose} className="cpm-press" aria-label="Chiudi" style={{width:(_tocco292()||_g114())?44:34,height:(_tocco292()||_g114())?44:34,borderRadius:'50%',border:`1px solid ${TH.cardBorder}`,background:'transparent',color:TH.text,cursor:'pointer',fontFamily:'inherit',fontSize:FS.bodyLg}}>✕</button>
       </div>}

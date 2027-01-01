@@ -22,3 +22,9 @@
 - `titolo-1535`: la testata che si stringe vive solo nella schermata di prima, il rosso la rimette.
 - `data-3861`: la data sta solo nella schermata di prima, il controllo la apre.
 - `indietro-4069`: riconosce il menu da «Nuova carriera» invece che da «Elimina».
+
+## Seguito, 2/1 (da consegnare al treno)
+
+- **Opzioni oltre lo schermo**: causa la riga «Lingua» aperta con la 7.999.858 (95 px: prima pagina 785 su 741 a 412x915, ultima voce a 833 su 758 a 384x758). La lingua ora sta nella testata delle Opzioni, come nel menu iniziale; col testo grande o sotto i 380 px le etichette sono IT / EN. Misurato: 741 su 741 e ultima voce a 727 su 758. `opzioni-3757` verde, con due controlli in più (la lingua c'è, il titolo non va a capo).
+- **Tre carriere piene**: prima la vecchia carriera era già al sicuro fino alla scelta del club (`onChoose`, src/19, è il solo punto che riscrive il posto), ma mancava la conferma. Aggiunta «Sostituire <nome>?» con Annulla e Sostituisci. `locandina-4153` prova: conferma col nome, Annulla, conferma e creazione aperta con la vecchia ancora salvata, gioco chiuso a metà creazione con le tre carriere intatte.
+- Verdi anche: lingua-3410, lingua-avvio-3411, mappa-unica, coerenza-2943, test:logic, save-compat, tema-unico, volto-salvataggio, design-system, indietro-4069. `righe-perse-3321` non giudicabile su un clone parziale.
