@@ -10,9 +10,10 @@ Sostituisce il giro 4134: i balli sono stati bocciati e non ne resta codice (tol
 
 **Causa delle braccia storte.** I gomiti delle riprese, portati sui nostri corpi, uscivano dal piano della cerniera, e le mani erano messe a occhio. Ora `braccio35` posa ogni mano dell'abbraccio e della stretta nei limiti umani, `RIS35` rimette i gomiti sulla cerniera, `GIACCA35` tiene le braccia del presidente fuori dalla giacca.
 
-**Guardiano** `npm run feste-nuove-4135`, riga src/16 della MAPPA. Misura la PELLE, non le ossa (`pelle-4135.mjs`). Nessun avambraccio dentro il proprio busto per piu' di un quinto dei fotogrammi; dentro quello di un altro mai oltre 8 cm ne' per piu' di un terzo dei fotogrammi; mani del marcatore appoggiate ai compagni per almeno meta' dell'abbraccio; gomiti sulla cerniera; scena fino alla foto; ripiego; rotazione. Rossi `__CPM_NO_BRACCIO35`, `__CPM_NO_GIACCA35`, `__CPM_NO_G4135`.
+**Guardiano** `npm run feste-nuove-4135`, riga src/16 della MAPPA. Misura la PELLE, non le ossa (`pelle-4135.mjs`). Nessun avambraccio dentro un busto, proprio o altrui, per piu' di un quinto dei fotogrammi; l'abbraccio si misura anche quando segna un compagno; mani del marcatore appoggiate ai compagni per almeno meta' dell'abbraccio; gomiti sulla cerniera; scena fino alla foto; ripiego; rotazione. Rossi `__CPM_NO_BRACCIO35`, `__CPM_NO_GIACCA35`, `__CPM_NO_G4135`.
 
-- La soglia sul busto di un altro era piu' stretta nella prima stesura del guardiano (un quinto dei fotogrammi, senza limite in cm). L'avambraccio sinistro del marcatore la superava: 4 fotogrammi su 16, fino a 6,9 cm, appoggiato alla schiena alta del compagno. La posa NON e' stata cambiata dopo il si' di Antonio: e' stata cambiata la soglia, trattandolo come appoggio.
+- Avambraccio sinistro del marcatore nella schiena del compagno: nella posa vista da Antonio 10 fotogrammi su 48 (8 se segna un compagno), fino a 7,3 cm. Gomito un poco piu' alto, mano spostata di 1-3 cm: 0 su 48 in entrambi i casi. Nel confronto coi fotogrammi del video approvato la posa non cambia a occhio. La soglia allargata nel commit 07153e82b e' tornata quella stretta.
+- La mano sinistra risulta dentro la spalla del compagno fino a 7,6 cm in tutti i fotogrammi: guardata da vicino, davanti e dietro, e' posata sulla spalla con le dita visibili. La sonda non giudica le mani.
 - `__CPM_NO_RIS35` da solo non accende il guardiano: nessun rosso prova quella parte.
 
 **Misure.** 40 vittorie di misura: mischia 13, presidente 0. 40 gran vittorie: 9 e 9.

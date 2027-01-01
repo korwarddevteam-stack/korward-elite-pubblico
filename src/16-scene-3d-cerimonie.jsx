@@ -14671,7 +14671,7 @@ if(n35){suona(S.mister,'idle',{t:R(520)*2,vel:0.8,sfuma:0});S.mister.batte3127={
       for(const [i,g] of [[1,1],[2,-1]]){const c=L.find(u=>u.i35===i);if(!c)continue;const l=g>0?'l':'r',r=g>0?'r':'l',
           Sp=W35(c,'upperarm_'+l),Sn=W35(c,'upperarm_'+r),x=Sp.clone().sub(Sn).setY(0).normalize(),f=new T.Vector3().crossVectors(x,Y35).multiplyScalar(g).normalize(),P=(o,a,b,d)=>o.clone().addScaledVector(x,a).addScaledVector(Y35,b).addScaledVector(f,d),D=(a,b,d)=>P(new T.Vector3(),a,b,d).normalize();
         /* il braccio del marcatore: sopra la spalla vicina, dietro il collo, la mano che ricade sulla spalla lontana */
-        braccio35(e,l,P(Sp,-0.05,0.12,-0.03),D(0,0.5,-0.8),D(-0.15,-1,0.1),0.35);
+        if(g>0)braccio35(e,l,P(Sp,-0.07,0.13,-0.06),D(0,0.8,-0.7),D(-0.15,-1,0.1),0.35);/* il gomito un poco piu' alto: l'avambraccio resta fuori dalla schiena */else braccio35(e,l,P(Sp,-0.05,0.12,-0.03),D(0,0.5,-0.8),D(-0.15,-1,0.1),0.35);
         /* il braccio del compagno: scende lungo il fianco e gira dietro la schiena del marcatore, alla vita */
         const B=W35(e,g>0?'spine_02':'spine_01'),xe=W35(e,'upperarm_l').sub(W35(e,'upperarm_r')).setY(0).normalize(),fe=new T.Vector3().crossVectors(xe,Y35).normalize();
         braccio35(c,r,B.addScaledVector(fe,g>0?-0.17:-0.23).addScaledVector(xe,g*0.02).addScaledVector(Y35,g>0?0.02:-0.03),D(0.25,-0.55,-0.8),fe.clone(),0.15);}RIS35(dt);PUGNI35();};
