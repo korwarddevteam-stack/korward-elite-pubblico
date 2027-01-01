@@ -7756,12 +7756,15 @@ const getThisWeekMatchday=()=>{
           leagueMvpYears:_aw.leagueMvp?.playerWins?[...(prevAwards.leagueMvpYears||[]),p.season]:(prevAwards.leagueMvpYears||[]),
           leagueTopScorerYears:_aw.leagueTopScorer?.playerWins?[...(prevAwards.leagueTopScorerYears||[]),p.season]:(prevAwards.leagueTopScorerYears||[]),
           teamOfYearYears:_aw.leagueTeamOfYear?[...(prevAwards.teamOfYearYears||[]),p.season]:(prevAwards.teamOfYearYears||[]),
+          /* [giro 4114] titoli divisi: stagione → con chi (campo facoltativo, assente nei salvataggi vecchi = titolo da solo) */
+          ...(()=>{const o={};const q=(k,x)=>{const n=((x&&x.playerWins&&x.pari)||[]).map(c=>c&&c.name).filter(Boolean);const v={...((prevAwards[k])||{})};if(n.length)v[p.season||1]=n;if(n.length||prevAwards[k])o[k]=v;};
+            q("pariCapo4114",_aw.leagueTopScorer);q("pariScarpa4114",_aw.scarpaOro);return o;})(),
         };
         // Sprint 51/134: diary entries for season-end awards
         const _se51=[];
         if(_aw.palloneOro.playerWins)_se51.push({season:p.season||1,week:38,type:"pallone_oro",e:"🏆",headline:"Trofeo d'Oro!",body:`Miglior calciatore d'Europa S.${p.season||1} — ${p.goals||0}⚽ ${p.assists||0}🎯`,color:TH.goldText});
-        if(_aw.scarpaOro.playerWins)_se51.push({season:p.season||1,week:38,type:"scarpa_oro",e:"👟",headline:"Re dei Bomber!",body:`Capocannoniere d'Europa S.${p.season||1} con ${p.goals||0} gol`,color:"#ef4444"});
-        if(_aw.leagueTopScorer?.playerWins)_se51.push({season:p.season||1,week:38,type:"league_top_scorer",e:"⚽",headline:`Capocannoniere — ${p.club?.lg||"Lega"}!`,body:(!(typeof window!=="undefined"&&window.__CPM_NO_G1787)&&typeof leagueGoalsOf==="function")?`${leagueGoalsOf(p)} gol in campionato nella S.${p.season||1} · miglior marcatore del campionato`:`${p.goals||0} gol in S.${p.season||1} · miglior marcatore del campionato`/* [giro 1787 · PO-2014] MISURATO (Lega B, S3): «Capocannoniere: 21 gol» con 19 in campionato e 2 in Coppa; il titolo e' del campionato, il numero ora pure. Rosso window.__CPM_NO_G1787 */,color:TH.txGreen});
+        if(_aw.scarpaOro.playerWins)_se51.push({season:p.season||1,week:38,type:"scarpa_oro",e:"👟",headline:"Re dei Bomber!",body:`Capocannoniere d'Europa S.${p.season||1} con ${p.goals||0} gol`+((_aw.scarpaOro.pari||[]).length?", a pari merito con "+nomi4114(_aw.scarpaOro.pari,1):""),color:"#ef4444"});
+        if(_aw.leagueTopScorer?.playerWins)_se51.push({season:p.season||1,week:38,type:"league_top_scorer",e:"⚽",headline:`Capocannoniere — ${p.club?.lg||"Lega"}!`,body:(!(typeof window!=="undefined"&&window.__CPM_NO_G1787)&&typeof leagueGoalsOf==="function")?(`${leagueGoalsOf(p)} gol in campionato nella S.${p.season||1} · miglior marcatore del campionato`+((_aw.leagueTopScorer.pari||[]).length?", a pari merito con "+nomi4114(_aw.leagueTopScorer.pari,1):"")):`${p.goals||0} gol in S.${p.season||1} · miglior marcatore del campionato`/* [giro 1787 · PO-2014] MISURATO (Lega B, S3): «Capocannoniere: 21 gol» con 19 in campionato e 2 in Coppa; il titolo e' del campionato, il numero ora pure. Rosso window.__CPM_NO_G1787 */,color:TH.txGreen});
         if(_aw.leagueMvp?.playerWins)_se51.push({season:p.season||1,week:38,type:"league_mvp",e:"🏅",headline:`MVP della Stagione — ${p.club?.lg||"Lega"}!`,body:`Miglior calciatore del campionato S.${p.season||1}`,color:"#6366f1"});
         if(_aw.leagueTeamOfYear)_se51.push({season:p.season||1,week:38,type:"team_of_year",e:"📋",headline:"Squadra dell'Anno!",body:`Selezionato nell'XI ideale della ${p.club?.lg||"Lega"} S.${p.season||1}`,color:"#0ea5e9"});
         if(_aw.seasonRecord.beaten)_se51.push({season:p.season||1,week:38,type:"record",e:"📈",headline:"Record stagionale battuto!",body:`${p.goals||0} gol in S.${p.season||1} — nuovo primato di lega!`,color:TH.accentText});
@@ -13362,12 +13365,12 @@ const getThisWeekMatchday=()=>{
           </div>
           {_rows.map((r,i)=>(
             <div key={i} style={{display:"flex",alignItems:"center",gap:8,padding:"4px 0",fontSize:FS.small,fontWeight:r.isPlayer?800:600,color:r.isPlayer?TH.brandText:TH.text}}>
-              <span style={{minWidth:22,fontSize:FS.caption,color:TH.faint}}>#{_tb.indexOf(r)+1}</span>
+              <span style={{minWidth:22,fontSize:FS.caption,color:TH.faint}}>#{posto4114(_tb,_tb.indexOf(r))+1}</span>
               <span style={{flex:1,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{r.isPlayer?"★ ":""}{r.name}</span>
               <span style={{fontSize:FS.caption,color:TH.faint}}>{r.club}</span>
               <span className="cpm-num" style={{fontWeight:900}}>{r.goals}</span>
             </div>))}
-          <div style={{fontSize:FS.caption,color:TH.muted,marginTop:4}}>{_hi===0?`Sei il capocannoniere — ${Math.max(0,_hg-((_tb[1]&&_tb[1].goals)||0))} gol di margine sull'inseguitore.`:_delta===0?"Stesso bottino: il prossimo gol vale il sorpasso.":`${_delta} gol da recuperare — ogni occasione conta.`}</div>
+          <div style={{fontSize:FS.caption,color:TH.muted,marginTop:4}}>{(_hi===0&&_delta===0&&!_no4114())?`Sei in testa a pari merito con ${nomi4114(con4114(_tb))}: il prossimo gol ti lascia primo da solo.`:_hi===0?`Sei il capocannoniere — ${Math.max(0,_hg-((_tb[1]&&_tb[1].goals)||0))} gol di margine sull'inseguitore.`:_delta===0?"Stesso bottino: il prossimo gol vale il sorpasso.":`${_delta} gol da recuperare — ogni occasione conta.`}</div>
         </Card>);})()}
       {/* [7.11.0] RECORD WATCH — countdown al record stagionale di lega (LEAGUE_RECORDS + override 6.74) */}
       {tab==="dashboard"&&(player.proStatus||"u18")==="pro"&&(()=>{
@@ -14244,10 +14247,10 @@ const getThisWeekMatchday=()=>{
                 <div data-cpm="marcatori340" data-lega={selLg} style={{display:"flex",flexDirection:"column",gap:0}}>
                   {scorers.map((s,i)=>{
                     const isMe=s.isPlayer;
-                    const medal=_fil?null:i===0?"🥇":i===1?"🥈":i===2?"🥉":null;
+                    const _r4114=posto4114(scorers,i);const medal=_fil?null:_r4114===0?"🥇":_r4114===1?"🥈":_r4114===2?"🥉":null;
                     return(
                       <div key={i} style={{display:"flex",alignItems:"center",gap:8,padding:"5px 4px",borderRadius:RAD.xs,background:isMe?TH.bgBlue:"transparent",border:isMe?"1px solid #bfdbfe":"1px solid transparent",marginBottom:2}}>
-                        <div style={{width:18,textAlign:"center",fontSize:FS.caption,flexShrink:0,color:i<3?[TH.goldText,"#9ca3af","#b45309"][i]:TH.faint,fontWeight:700}}>{medal||i+1}</div>
+                        <div style={{width:18,textAlign:"center",fontSize:FS.caption,flexShrink:0,color:_r4114<3?[TH.goldText,"#9ca3af","#b45309"][_r4114]:TH.faint,fontWeight:700}}>{medal||_r4114+1}</div>
                         <div style={{flex:1,minWidth:0}}>
                           <span style={{fontSize:FS.caption,fontWeight:isMe?800:400,color:isMe?TH.brandText:TH.text}}>{s.name}</span>
                           <span style={{fontSize:FS.caption,color:TH.faint,marginLeft:5}}>{s.club}</span>
@@ -14258,7 +14261,11 @@ const getThisWeekMatchday=()=>{
                   })}
                 </div>
                 {playerPos>=0&&<div style={{fontSize:FS.caption,color:TH.muted,marginTop:8,textAlign:"center"}}>
-                  {_fil?(playerPos===0?"Sei il capocannoniere della lega!":"Sei "+(playerPos+1)+"º, a "+Math.max(0,scorers[0].goals-(player.goals||0))+" gol dal primo"):playerPos===0?"🥇 Sei il capocannoniere della lega!":playerPos<=2?`🥈 Sei #${playerPos+1} in classifica marcatori`:`Sei #${playerPos+1} — ${scorers[0].goals-(player.goals||0)} gol dal leader`}
+                  {(()=>{/* [giro 4114] a pari gol il posto e' lo stesso e il primato e' diviso; il distacco si conta sui gol della classifica (campionato), non su tutti */
+                    const _pp=posto4114(scorers,playerPos),_gap=Math.max(0,(scorers[0].goals||0)-((scorers[playerPos]&&scorers[playerPos].goals)||0)),_con=con4114(scorers);
+                    if(!_no4114()&&playerPos===0&&_con.length)return (_fil?"":"🥇 ")+"Sei il capocannoniere della lega, a pari merito con "+nomi4114(_con)+"!";
+                    if(!_no4114())return _fil?(_pp===0?"Sei il capocannoniere della lega!":"Sei "+(_pp+1)+"º, a "+_gap+" gol dal primo"):_pp===0?"🥇 Sei il capocannoniere della lega!":_pp<=2?`🥈 Sei #${_pp+1} in classifica marcatori`:`Sei #${_pp+1} — ${_gap} gol dal leader`;
+                    return _fil?(playerPos===0?"Sei il capocannoniere della lega!":"Sei "+(playerPos+1)+"º, a "+Math.max(0,scorers[0].goals-(player.goals||0))+" gol dal primo"):playerPos===0?"🥇 Sei il capocannoniere della lega!":playerPos<=2?`🥈 Sei #${playerPos+1} in classifica marcatori`:`Sei #${playerPos+1} — ${scorers[0].goals-(player.goals||0)} gol dal leader`;})()}
                 </div>}
               </Card></Fisarmonica>
             );
@@ -14306,7 +14313,7 @@ const getThisWeekMatchday=()=>{
           const st=lg===myLg?ordinaClassifica259(player.standings||[],null):calcWorldStandings(lg,cur,player.week||1,ov);
           if(!st||!st.length||!(st[0].played>0))return null;
           const sc=marcatoriLega340(player,lg,{fullClub:true});
-          return{s:cur,podio:st.slice(0,3).map(t=>t.n||t.name||""),cap:sc&&sc[0]?[sc[0].name,sc[0].club,sc[0].goals|0,sc[0].isPlayer?1:0]:null,inProgress:true};
+          return{s:cur,podio:st.slice(0,3).map(t=>t.n||t.name||""),cap:sc&&sc[0]?(typeof cap4114==="function"?cap4114(sc):[sc[0].name,sc[0].club,sc[0].goals|0,sc[0].isPlayer?1:0]):null,inProgress:true};
         }catch(_e){return null;}})();
         const alb=(player.albo340||[]).filter(x=>x&&x.lg===lg);
         const leg=(player.leagueArchive||[]).filter(e=>e&&e.league===lg);
@@ -14341,7 +14348,7 @@ const getThisWeekMatchday=()=>{
                       {e.inProgress&&<span style={{fontSize:FS.caption,fontWeight:FW.bold,letterSpacing:0.5,padding:"1px 6px",borderRadius:RAD.pill,background:TH.surface2,border:"1px solid "+TH.divider,color:TH.muted}}>IN CORSO</span>}
                     </div>
                     {e.podio.length>1&&<div style={{fontSize:FS.caption,color:TH.muted,marginTop:1}}>{e.podio.slice(1).map((c,k)=>(k+2)+"° "+c+(_mio(c)?" ⭐":"")).join(" · ")}</div>}
-                    {e.cap&&<div style={{fontSize:FS.caption,color:TH.muted,marginTop:1}}>⚽ {e.inProgress?"Capocannoniere ora":"Capocannoniere"}: {e.cap[0]}{e.cap[3]?" ⭐":""} ({e.cap[1]}) · <span className="cpm-num">{e.cap[2]}</span> gol</div>}
+                    {e.cap&&<div data-cpm="albo-cap4114" style={{fontSize:FS.caption,color:TH.muted,marginTop:1}}>⚽ {capPari4114(e.cap)?(e.inProgress?"Capocannonieri ora, a pari merito":"Capocannonieri a pari merito"):(e.inProgress?"Capocannoniere ora":"Capocannoniere")}: {capPari4114(e.cap)?capNomi4114(e.cap):<>{e.cap[0]}{e.cap[3]?" ⭐":""} ({e.cap[1]})</>} · <span className="cpm-num">{e.cap[2]}</span> gol</div>}{/* [giro 4114] titolo diviso: tutti i nomi */}
                     {(e.relegated||[]).length>0&&<div style={{fontSize:FS.caption,color:TH.txRed,marginTop:1}}>⬇ {e.relegated.slice(0,3).join(", ")}</div>}
                   </div>
                 </div>))}
@@ -15429,10 +15436,10 @@ const getThisWeekMatchday=()=>{
                 <div style={{marginBottom:8}}>
                   <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:2}}>
                     <span style={{fontSize:FS.caption,fontWeight:700,color:TH.txGreen}}>⚽ Capocannoniere</span>
-                    <span style={{fontSize:FS.caption,color:TH.muted}}>{_vero49?`${_myLg49} gol in campionato · ${_pos49+1}º`:`${_g} gol · stima ~${_topEst}`}</span>
+                    <span style={{fontSize:FS.caption,color:TH.muted}}>{_vero49?`${_myLg49} gol in campionato · ${posto4114(_sc49,_pos49)+1}º`:`${_g} gol · stima ~${_topEst}`}</span>
                   </div>
                   {_bar(_capoPct,"#16a34a")}
-                  <div style={{fontSize:FS.caption,color:TH.muted}}>{_vero49?(_pos49===0?`✅ Sei primo nella classifica marcatori (${_lead49.name} ne ha ${_lead49.goals})`:`${_lead49.name} guida con ${_lead49.goals} gol: te ne manca${Math.max(0,_lead49.goals-_myLg49)===1?'':'no'} ${Math.max(0,_lead49.goals-_myLg49)}`):(_capoPct>=100?`Sei sopra il ritmo tipico del capocannoniere (~${_topEst}, stima)`:`Il capocannoniere di solito arriva a ~${_topEst} gol (stima)`)}</div>
+                  <div style={{fontSize:FS.caption,color:TH.muted}}>{_vero49?(_pos49===0?((!_no4114()&&(_lead49.goals||0)===(_sc49[0].goals||0))?`✅ Sei primo nella classifica marcatori a pari merito con ${nomi4114(con4114(_sc49))} (${_lead49.goals} gol)`:`✅ Sei primo nella classifica marcatori (${_lead49.name} ne ha ${_lead49.goals})`):`${_lead49.name} guida con ${_lead49.goals} gol: te ne manca${Math.max(0,_lead49.goals-_myLg49)===1?'':'no'} ${Math.max(0,_lead49.goals-_myLg49)}`):(_capoPct>=100?`Sei sopra il ritmo tipico del capocannoniere (~${_topEst}, stima)`:`Il capocannoniere di solito arriva a ~${_topEst} gol (stima)`)}</div>
                 </div>
                 <div style={{marginBottom:_isGB?8:0}}>
                   <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:2}}>
@@ -17485,11 +17492,11 @@ const getThisWeekMatchday=()=>{
             {_isPro&&player.cup&&!_cupEx&&(()=>{const cs=generateCupScorers(player,"cup");if(!cs.length)return null;const myi=cs.findIndex(s=>s.isPlayer);return(
               <Fisarmonica id="s24-capocannonieri-coppa-s" titolo={<>Capocannonieri Coppa — S.{player.season||1}</>}><Card style={{borderRadius:"0 0 "+RAD.xs+"px "+RAD.xs+"px",borderTop:"none",padding:"9px 12px"}}>
                 {cs.map((s,i)=>(<div key={i} style={{display:"flex",alignItems:"center",gap:8,padding:"4px 6px",borderTop:i>0?"1px solid "+TH.cardBorder:"none",background:s.isPlayer?((typeof window!=='undefined'&&window.__CPM_NO_G218)?"#fffbeb":TH.bgAmber):"transparent",borderRadius:s.isPlayer?6:0}}>
-                  <span style={{width:16,fontSize:FS.caption,fontWeight:700,color:i<3?TH.goldText:TH.faint,textAlign:"center"}}>{i+1}</span>
+                  <span style={{width:16,fontSize:FS.caption,fontWeight:700,color:posto4114(cs,i)<3?TH.goldText:TH.faint,textAlign:"center"}}>{posto4114(cs,i)+1}</span>
                   <span style={{flex:1,fontSize:FS.caption,color:s.isPlayer?TH.brandText:TH.text,fontWeight:s.isPlayer?700:400,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{s.name}{s.isPlayer?" ⭐":""} <span style={{fontSize:FS.caption,color:TH.faint}}>{s.club}</span></span>
                   <span style={{fontSize:FS.small,fontWeight:800,color:s.isPlayer?TH.goldText:TH.muted}}>{s.goals}</span>
                 </div>))}
-                {myi>=0&&<div style={{marginTop:8,fontSize:FS.caption,color:TH.muted,textAlign:"center"}}>{myi===0?"👑 Capocannoniere della Coppa!":`Sei #${myi+1} in classifica marcatori di Coppa`}</div>}
+                {myi>=0&&<div style={{marginTop:8,fontSize:FS.caption,color:TH.muted,textAlign:"center"}}>{myi===0?(con4114(cs).length?"👑 Capocannoniere della Coppa a pari merito con "+nomi4114(con4114(cs))+"!":"👑 Capocannoniere della Coppa!"):`Sei #${posto4114(cs,myi)+1} in classifica marcatori di Coppa`}</div>}
               </Card></Fisarmonica>
             );})()}
             {/* COPPA EUROPEA — Sprint 137: full standings, calendar, winners */}
@@ -17667,11 +17674,11 @@ const getThisWeekMatchday=()=>{
             {_isPro&&eu?.active&&(()=>{const cs=generateCupScorers(player,"euro");if(!cs.length)return null;const myi=cs.findIndex(s=>s.isPlayer);return(
               <Fisarmonica id="s24-capocannonieri-europa-s" titolo={<>Capocannonieri Europa — S.{player.season||1}</>}><Card style={{borderRadius:"0 0 "+RAD.xs+"px "+RAD.xs+"px",borderTop:"none",padding:"9px 12px"}}>
                 {cs.map((s,i)=>(<div key={i} style={{display:"flex",alignItems:"center",gap:8,padding:"4px 6px",borderTop:i>0?"1px solid "+TH.cardBorder:"none",background:s.isPlayer?TH.bgBlue:"transparent",borderRadius:s.isPlayer?6:0}}>
-                  <span style={{width:16,fontSize:FS.caption,fontWeight:700,color:i<3?((typeof window!=='undefined'&&window.__CPM_NO_G218)?"#2563eb":TH.txBlue):TH.faint,textAlign:"center"}}>{i+1}</span>
+                  <span style={{width:16,fontSize:FS.caption,fontWeight:700,color:posto4114(cs,i)<3?((typeof window!=='undefined'&&window.__CPM_NO_G218)?"#2563eb":TH.txBlue):TH.faint,textAlign:"center"}}>{posto4114(cs,i)+1}</span>
                   <span style={{flex:1,fontSize:FS.caption,color:s.isPlayer?TH.brandText:TH.text,fontWeight:s.isPlayer?700:400,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{s.name}{s.isPlayer?" ⭐":""} <span style={{fontSize:FS.caption,color:TH.faint}}>{s.club}</span></span>
                   <span style={{fontSize:FS.small,fontWeight:800,color:s.isPlayer?((typeof window!=='undefined'&&window.__CPM_NO_G218)?"#2563eb":TH.txBlue):TH.muted}}>{s.goals}</span>
                 </div>))}
-                {myi>=0&&<div style={{marginTop:8,fontSize:FS.caption,color:TH.muted,textAlign:"center"}}>{myi===0?"👑 Re dei Bomber d'Europa!":`Sei #${myi+1} in classifica marcatori europea`}</div>}
+                {myi>=0&&<div style={{marginTop:8,fontSize:FS.caption,color:TH.muted,textAlign:"center"}}>{myi===0?(con4114(cs).length?"👑 Primo dei marcatori d'Europa a pari merito con "+nomi4114(con4114(cs))+"!":"👑 Re dei Bomber d'Europa!"):`Sei #${posto4114(cs,myi)+1} in classifica marcatori europea`}</div>}
               </Card></Fisarmonica>
             );})()}
             {/* [giro 340 PO-570 «idem per le coppe»] STORICO DELLE COPPE con la sua tendina: per ogni coppa le edizioni chiuse (vincitore,
@@ -17712,7 +17719,7 @@ const getThisWeekMatchday=()=>{
                     <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1,marginBottom:4,fontWeight:_W1380}}>Marcatori dell'edizione in corso</div>
                     {inCorso.length>0?inCorso.slice(0,5).map((x,i)=>(
                       <div key={i} style={{display:"flex",alignItems:"center",gap:8,padding:"3px 4px",borderTop:i>0?"1px solid "+TH.cardBorder:"none"}}>
-                        <span className="cpm-num" style={{width:16,fontSize:FS.caption,fontWeight:FW.bold,color:TH.muted,textAlign:"center"}}>{i+1}</span>
+                        <span className="cpm-num" style={{width:16,fontSize:FS.caption,fontWeight:FW.bold,color:TH.muted,textAlign:"center"}}>{posto4114(inCorso,i)+1}</span>
                         <span style={{flex:1,minWidth:0,fontSize:FS.caption,color:x.isPlayer?TH.brandText:TH.text,fontWeight:x.isPlayer?FW.bold:FW.regular,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{x.name}{x.isPlayer?" ⭐":""} <span style={{color:TH.muted}}>{x.club}</span></span>
                         <span className="cpm-num" style={{fontSize:FS.caption,fontWeight:FW.bold,color:TH.text}}>{x.goals}</span>
                       </div>)):
@@ -17725,7 +17732,7 @@ const getThisWeekMatchday=()=>{
                         <div style={{flex:1,minWidth:0}}>
                           <div style={{fontSize:FS.caption,fontWeight:FW.bold,color:TH.goldText}}>🏆 {e.w||"–"}{_mio(e.w)?" ⭐":""}</div>
                           {e.f&&<div style={{fontSize:FS.caption,color:TH.muted,marginTop:1}}>Finale: {e.f[0]} <span className="cpm-num">{e.f[2]}–{e.f[3]}</span> {e.f[1]}{/* [giro 1871 · PO-2098] una finale pari si e' decisa ai rigori (tabellone: winner sul pari): «1–1» da solo con la coppa al club sembrava un errore. Rosso __CPM_NO_G1871 */}{e.f[2]===e.f[3]&&e.w&&!(typeof window!=="undefined"&&window.__CPM_NO_G1871)?` · ${e.w} ai rigori`:""}</div>}
-                          {e.cap&&<div style={{fontSize:FS.caption,color:TH.muted,marginTop:1}}>⚽ Capocannoniere: {e.cap[0]}{e.cap[3]?" ⭐":""} ({e.cap[1]}) · <span className="cpm-num">{e.cap[2]}</span> gol</div>}
+                          {e.cap&&<div data-cpm="albo-cap4114" style={{fontSize:FS.caption,color:TH.muted,marginTop:1}}>⚽ {capPari4114(e.cap)?"Capocannonieri a pari merito":"Capocannoniere"}: {capPari4114(e.cap)?capNomi4114(e.cap):<>{e.cap[0]}{e.cap[3]?" ⭐":""} ({e.cap[1]})</>} · <span className="cpm-num">{e.cap[2]}</span> gol</div>}{/* [giro 4114] */}
                         </div>
                       </div>))}
                     {edizioni.some(e=>e.solo)&&<div className="cpm-leggi289" style={{fontSize:FS.caption,color:TH.muted,marginTop:8,lineHeight:1.5}}>Finale e capocannoniere sono registrati dalle edizioni chiuse con questa versione; delle precedenti resta solo il vincitore{k==="cup"?" quando era la tua squadra":""}.</div>}

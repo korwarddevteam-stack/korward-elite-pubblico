@@ -2731,10 +2731,10 @@ function CareerEndScreen({retData,onNewGame,onNewGamePlus}){
           <div style={{display:"flex",flexDirection:"column",gap:6}}>
             {/* Premi Europei */}
             {pAwards.palloneOros.map(s=><div key={"po"+s} style={{display:"flex",alignItems:"center",gap:8,padding:"6px 8px",background:TH.bgAmber,borderRadius:RAD.sm,border:"1px solid #fde68a"}}><span style={{fontSize:FS.title}}>🏆</span><div><div style={{fontSize:FS.small,fontWeight:800,color:TH.txAmber}}>Trofeo d'Oro</div><div style={{fontSize:FS.caption,color:TH.txAmber}}>Stagione {s} — miglior calciatore d'Europa</div></div></div>)}
-            {pAwards.scarpaOros.map(s=><div key={"so"+s} style={{display:"flex",alignItems:"center",gap:8,padding:"6px 8px",background:TH.lossBg,borderRadius:RAD.sm,border:"1px solid #fca5a5"}}><span style={{fontSize:FS.title}}>👟</span><div><div style={{fontSize:FS.small,fontWeight:800,color:TH.lossFg}}>Re dei Bomber</div><div style={{fontSize:FS.caption,color:TH.lossFg}}>Stagione {s} — capocannoniere d'Europa</div></div></div>)}
+            {pAwards.scarpaOros.map(s=><div key={"so"+s} style={{display:"flex",alignItems:"center",gap:8,padding:"6px 8px",background:TH.lossBg,borderRadius:RAD.sm,border:"1px solid #fca5a5"}}><span style={{fontSize:FS.title}}>👟</span><div><div style={{fontSize:FS.small,fontWeight:800,color:TH.lossFg}}>Re dei Bomber</div><div style={{fontSize:FS.caption,color:TH.lossFg}}>{(!_no4114()&&(pAwards.pariScarpa4114||{})[s])?"Stagione "+s+" — capocannoniere d'Europa a pari merito con "+nomi4114(pAwards.pariScarpa4114[s]):"Stagione "+s+" — capocannoniere d'Europa"}</div></div></div>)}
             {/* Premi di Lega (Sprint 134) */}
             {(pAwards.leagueMvpYears||[]).map(s=><div key={"lm"+s} style={{display:"flex",alignItems:"center",gap:8,padding:"6px 8px",background:"#eef2ff",borderRadius:RAD.sm,border:"1px solid #c7d2fe"}}><span style={{fontSize:FS.title}}>🏅</span><div><div style={{fontSize:FS.small,fontWeight:800,color:"#4338ca"}}>MVP della Stagione</div><div style={{fontSize:FS.caption,color:"#3730a3"}}>Stagione {s} — miglior calciatore del campionato</div></div></div>)}
-            {(pAwards.leagueTopScorerYears||[]).map(s=><div key={"lt"+s} style={{display:"flex",alignItems:"center",gap:8,padding:"6px 8px",background:TH.bgGreen,borderRadius:RAD.sm,border:"1px solid "+TH.bdGreen}}><span style={{fontSize:FS.title}}>⚽</span><div><div style={{fontSize:FS.small,fontWeight:800,color:TH.txGreen}}>Capocannoniere del Campionato</div><div style={{fontSize:FS.caption,color:TH.txGreen}}>Stagione {s} — bomber dell'anno</div></div></div>)}
+            {(pAwards.leagueTopScorerYears||[]).map(s=><div key={"lt"+s} style={{display:"flex",alignItems:"center",gap:8,padding:"6px 8px",background:TH.bgGreen,borderRadius:RAD.sm,border:"1px solid "+TH.bdGreen}}><span style={{fontSize:FS.title}}>⚽</span><div><div style={{fontSize:FS.small,fontWeight:800,color:TH.txGreen}}>Capocannoniere del Campionato</div><div style={{fontSize:FS.caption,color:TH.txGreen}}>{(!_no4114()&&(pAwards.pariCapo4114||{})[s])?"Stagione "+s+" — bomber dell'anno a pari merito con "+nomi4114(pAwards.pariCapo4114[s]):"Stagione "+s+" — bomber dell'anno"}</div></div></div>)}
             {/* [giro 200 · PO-448 p.11] «Giovane dell'Anno» ripetuto sei volte: una riga sola col numero delle volte e le stagioni. Rosso __CPM_NO_G200 = una riga per anno */}
             {(_g200x()&&pAwards.youngYears.length>1)?(<div data-cpm="giovane200" style={{display:"flex",alignItems:"center",gap:8,padding:"6px 8px",background:TH.bgPurple,borderRadius:RAD.sm,border:"1px solid "+TH.bdPurple}}><span style={{fontSize:FS.title}}>💎</span><div><div style={{fontSize:FS.small,fontWeight:800,color:TH.txPurple}}>{"Giovane dell'Anno ×"+pAwards.youngYears.length}</div><div style={{fontSize:FS.caption,color:TH.txPurple}}>{"Stagioni "+[...pAwards.youngYears].sort((a,b)=>a-b).join(", ")+" — miglior Under 23 del campionato"}</div></div></div>):
 pAwards.youngYears.map(s=><div key={"yy"+s} style={{display:"flex",alignItems:"center",gap:8,padding:"6px 8px",background:TH.bgPurple,borderRadius:RAD.sm,border:"1px solid "+TH.bdPurple}}><span style={{fontSize:FS.title}}>💎</span><div><div style={{fontSize:FS.small,fontWeight:800,color:TH.txPurple}}>Giovane dell'Anno</div><div style={{fontSize:FS.caption,color:TH.txPurple}}>Stagione {s} — miglior Under 23 del campionato</div></div></div>)}
@@ -3375,6 +3375,27 @@ const cognomiUnici1961=(player,rows,lns)=>{try{if((typeof window!=="undefined"&&
   for(const i of ord){const r=rows[i];if(!used.has(r.ln)){used.add(r.ln);continue;}
     for(let k=0;k<LNAMES_RIS1961.length;k++){const c=LNAMES_RIS1961[(r.s2+k)%LNAMES_RIS1961.length];if(!used.has(c)){used.add(c);r.name=r.fn+" "+c;r.ln=c;break;}}}
   return rows;}catch(_e){return rows;}};
+/* [giro 4114 · PO-4341, richiesta PO 1/1 «premiare entrambi»] A PARI GOL NON SI SORTEGGIA, SI PREMIANO TUTTI I PRIMI. Le classifiche
+   marcatori si ordinavano per gol con l'eroe aggiunto in fondo: a pari gol un ordinamento stabile lo lasciava DIETRO, e il premio andava
+   al primo della lista (misurato: 15 stagioni su 15 con l'eroe a pari gol col primo, premio sempre all'altro). Ora a pari gol l'eroe sta
+   davanti (solo ordine: nessun gol cambia), il posto e' quello dei gol (due a 25 sono entrambi 1°) e chi e' a pari col primo divide il
+   titolo. Vale per campionato (ogni divisione e Primavera), Coppa, Europa, Re dei Bomber e Miglior assistman. Voti e punteggi con i
+   decimali (MVP, Trofeo d'Oro) restano com'erano: non sono parita'. Rosso __CPM_NO_G4114 = ordine e premi di prima. */
+function _no4114(){try{return typeof window!=='undefined'&&!!window.__CPM_NO_G4114;}catch(_e){return false;}}
+function ordina4114(l,k){k=k||"goals";return l.sort((a,b)=>((b[k]||0)-(a[k]||0))||(_no4114()?0:((b.isPlayer?1:0)-(a.isPlayer?1:0))));}
+/* il posto (0 = primo) di l[i]: quanti hanno piu' gol di lui */
+function posto4114(l,i,k){k=k||"goals";const c=(l||[])[i];if(!c||_no4114())return i;return (l||[]).filter(x=>x&&(x[k]||0)>(c[k]||0)).length;}
+/* i primi a pari merito (almeno uno se la lista non e' vuota; col primo a zero nessuna parita') */
+function primi4114(l,k){k=k||"goals";const r=(l||[]).filter(Boolean);if(!r.length)return[];const t=r[0][k]||0;if(_no4114()||t<=0)return[r[0]];return r.filter(x=>(x[k]||0)===t);}
+/* con chi l'eroe divide il primo posto ([] se e' primo da solo o non e' primo) */
+function con4114(l,k){const p=primi4114(l,k);return p.some(x=>x.isPlayer)?p.filter(x=>!x.isPlayer):[];}
+/* «A», «A e B», «A, B e C» */
+function nomi4114(l,salva){const n=(l||[]).map(x=>typeof x==="string"?x:(x&&x.name)).filter(Boolean);/* a schermo in inglese «and»; nel salvataggio sempre italiano */
+  const e=(!salva&&typeof window!=="undefined"&&window.__CPM_LANG==="en")?" and ":" e ";return n.length<2?(n[0]||""):n.slice(0,-1).join(", ")+e+n[n.length-1];}
+/* [giro 4114] riga dell'albo: «A ⭐ (club) e B (club)»; c[4] sono gli altri primi a pari gol (salvataggi vecchi: non c'e', una persona sola) */
+function capPari4114(c){return !_no4114()&&!!c&&Array.isArray(c[4])&&c[4].length>0;}
+function capNomi4114(c){if(!c)return"";const L=[[c[0],c[1],c[3]],...(capPari4114(c)?c[4]:[])];return nomi4114(L.map(x=>(x[0]||"–")+(x[2]?" ⭐":"")+(x[1]?" ("+x[1]+")":"")));}
+if(typeof window!=='undefined'){window.primi4114=primi4114;window.posto4114=posto4114;window.con4114=con4114;}
 const generateLeagueScorers=(player,opts)=>{
   const week=Math.min((opts&&opts.week)||player.week||1,38);/* [7.9.2 collaudo PO] opts.week → i PREMI leggono la classifica a W38 */
   const season=player.season||1;
@@ -3397,7 +3418,7 @@ const generateLeagueScorers=(player,opts)=>{
   });
   cognomiUnici1961(player,scorers);scorers.forEach(r=>{delete r.id;delete r.fn;delete r.ln;delete r.s2;});
   scorers.push({name:player.name,club:(opts&&opts.fullClub)?(player.club?.n||player.club?.a||"–"):(player.club?.a||player.club?.n||"–"),goals:leagueGoalsOf(player),isPlayer:true});/* [7.8.28 QA] SOLO gol di lega (i rivali sono stimati su week-1 gare di LEGA; i gol di coppa/europa hanno le loro classifiche 7.8.18) */
-  const _sorted=scorers.sort((a,b)=>b.goals-a.goals);
+  const _sorted=ordina4114(scorers);/* [giro 4114] a pari gol l'eroe davanti */
   return (opts&&opts.all)?_sorted:_sorted.slice(0,12);/* [7.9.2] all → lista intera per i premi (l'eroe può essere oltre il 12°) */
 };
 /* [giro 340 PO-569/570] MARCATORI DI QUALSIASI LEGA. La lega dell'eroe resta su generateLeagueScorers (con i suoi gol veri);
@@ -3427,6 +3448,8 @@ const marcatoriLega340=(player,lg,opts)=>{
    nei salvataggi vecchi, nessuna migration). Per OGNI lega: podio, numero di squadre e capocannoniere, dalle STESSE sorgenti
    che il gioco mostra (classifica dell'eroe ordinata; calcWorldStandings a G38 con gli spostamenti della stagione per le altre).
    Riga compatta: {s,lg,podio:[1°,2°,3°],n,cap:[nome,club,gol,eroe?]}. */
+/* [giro 4114] riga del capocannoniere per l'albo: [nome,club,gol,eroe?] e, se il titolo e' diviso, al quinto posto gli altri [[nome,club,eroe?],…] */
+function cap4114(sc){const c=sc&&sc[0];if(!c)return null;const r=[c.name,c.club,c.goals|0,c.isPlayer?1:0];const a=primi4114(sc).filter(x=>x!==c);if(a.length)r.push(a.map(x=>[x.name,x.club,x.isPlayer?1:0]));return r;}
 const fotoLeghe340=(p,sortedHero)=>{try{
   const ov=p.leagueOverrides||{},s=p.season||1,my=p.club&&p.club.lg,pro=(p.proStatus||"u18")==="pro";
   const leghe=[...new Set(CLUBS.filter(c=>c&&!c.isU18).map(c=>(ov[c.id])||c.lg).filter(Boolean))];
@@ -3436,7 +3459,7 @@ const fotoLeghe340=(p,sortedHero)=>{try{
     if(!st||st.length<2)return null;
     const sc=(pro||lg!==my)?marcatoriLega340(p,lg,{week:38,fullClub:true,all:true}):[];
     const c=sc&&sc[0];
-    return{s,lg,podio:st.slice(0,3).map(t=>t.n||t.name||""),n:st.length,cap:c?[c.name,c.club,c.goals|0,c.isPlayer?1:0]:null};
+    return{s,lg,podio:st.slice(0,3).map(t=>t.n||t.name||""),n:st.length,cap:c?cap4114(sc):null};
   }).filter(Boolean);
 }catch(_e){return[];}};
 /* vincitore europeo derivato: STESSA formula dell'«Ultimi vincitori» del Tab Coppe (7.35.1), cosi' le due viste non divergono */
@@ -3457,13 +3480,13 @@ const fotoCoppe340=(p)=>{try{
   const cup=p.cup;
   if(cup){const f=((cup.cupBracketMatches||{}).final||[])[0];const cs=(typeof generateCupScorers==="function")?generateCupScorers(p,"cup"):[];const c=cs&&cs[0];
     const w=cup.champion?(p.club&&p.club.n):(cup.winnerId?nm(cup.winnerId):(f&&f.winner?nm(f.winner):null));
-    out.cup={lg:(cup.club&&p.club&&cup.club!==p.club.id)?null:(p.club&&p.club.lg)||null,w,f:f?[nm(f.home),nm(f.away),f.homeScore,f.awayScore]:null,cap:c&&(c.goals|0)>0?[c.name,c.club,c.goals|0,c.isPlayer?1:0]:null};}
+    out.cup={lg:(cup.club&&p.club&&cup.club!==p.club.id)?null:(p.club&&p.club.lg)||null,w,f:f?[nm(f.home),nm(f.away),f.homeScore,f.awayScore]:null,cap:c&&(c.goals|0)>0?cap4114(cs):null};}
   const eu=p.euro,mine=eu&&eu.active&&eu.competition;out.eu={};
   ["UCL","UEL","UECL"].forEach(ec=>{
     const won=mine===ec&&eu.champion;const r={w:won?(p.club&&p.club.n):vincitoreEuro340(ec,s),f:null,cap:null};
     if(mine===ec){const fin=(eu.koResults||[]).find(k=>k&&k.phase==="final");/* stessa forma del Tab Coppe: {phase,opp,homeScore,awayScore,won} */
       if(fin&&fin.opp)r.f=[p.club&&p.club.n,fin.opp,fin.homeScore,fin.awayScore];
-      const cs=(typeof generateCupScorers==="function")?generateCupScorers(p,"euro"):[];const c=cs&&cs[0];if(c&&(c.goals|0)>0)r.cap=[c.name,c.club,c.goals|0,c.isPlayer?1:0];}
+      const cs=(typeof generateCupScorers==="function")?generateCupScorers(p,"euro"):[];const c=cs&&cs[0];if(c&&(c.goals|0)>0)r.cap=cap4114(cs);}
     out.eu[ec]=r;});
   return out;
 }catch(_e){return null;}};
@@ -3497,7 +3520,7 @@ const generateCupScorers=(player,kind)=>{
   });
   cognomiUnici1961(player,scorers);scorers.forEach(r=>{delete r.id;delete r.fn;delete r.ln;delete r.s2;});/* [giro 1961] anche marcatori di coppa ed Europa */
   scorers.push({name:player.name,club:player.club?.a||player.club?.n||"–",goals:myG,isPlayer:true});
-  return scorers.sort((a,b)=>b.goals-a.goals).slice(0,10);
+  return ordina4114(scorers).slice(0,10);/* [giro 4114] a pari gol l'eroe davanti */
 };
 /* [6.8.2] COPPA EUROPEA — classifica girone: UNICA fonte per DISPLAY (Tab Coppe) e DECISIONE di
    qualificazione. Prima il display mostrava "Top 2 passano" (posizione) ma la qualificazione era
@@ -3643,7 +3666,7 @@ const generateLeagueNews=(player)=>{
   const last=sd[sd.length-1];
   if(last&&last.id!==myId&&(last.played||0)>3)items.push({e:"📉",txt:_f2489("ult",[`Momento nero per ${nm(last)}: ultimo posto a ${quanti1426(last.pts||0,"punto","punti")} dopo ${quanti1426(last.played||0,"giornata","giornate")}.`,`${cap1426(artClub1426(nm(last),""))} è in fondo alla classifica: ${quanti1426(last.pts||0,"punto","punti")} in ${quanti1426(last.played||0,"giornata","giornate")}.`,`Ultimo posto per ${nm(last)}, fermo a ${quanti1426(last.pts||0,"punto","punti")}.`])});
   try{const sc=(typeof generateLeagueScorers==="function")?generateLeagueScorers(player):null;const top=sc&&sc[0];
-    if(top&&top.name&&(top.goals||0)>0)items.push({e:"🎯",txt:(top.isPlayer||top.name===player.name)?`Classifica marcatori: in vetta ci sei TU con ${top.goals} reti!`:`${top.name} guida la classifica marcatori con ${top.goals} reti.`});
+    if(top&&top.name&&(top.goals||0)>0)items.push({e:"🎯",txt:(top.isPlayer||top.name===player.name)?(con4114(sc).length?`Classifica marcatori: in vetta ci sei TU con ${top.goals} reti, insieme a ${nomi4114(con4114(sc))}!`:`Classifica marcatori: in vetta ci sei TU con ${top.goals} reti!`):`${top.name} guida la classifica marcatori con ${top.goals} reti.`});
   }catch(_e){}
   const mineIx=sd.findIndex(t=>t.id===myId||(t.n||t.name)===player.club?.n);
   if(mineIx>=0){const m=sd[mineIx];items.push({e:"📊",txt:`${nm(m)} ${mineIx===0?"in vetta alla classifica":`${alPosto1426(mineIx+1)} posto`} con ${quanti1426(m.pts||0,"punto","punti")} (${m.wins||0}V ${m.draws||0}N ${m.losses||0}P).`});}

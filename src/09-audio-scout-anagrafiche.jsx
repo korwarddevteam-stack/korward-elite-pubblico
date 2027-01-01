@@ -2984,7 +2984,9 @@ function generateSeasonAwards(player, finalStandings){
   //   6 rivali con altra formula → il premio è coerente PER COSTRUZIONE con ciò che l'utente ha visto tutto l'anno.
   const allLeagueScorers=(typeof generateLeagueScorers==="function"?generateLeagueScorers(player,{week:38,fullClub:true,all:true}):[])
     .filter(Boolean);
-  if(!allLeagueScorers.some(s=>s.isPlayer))allLeagueScorers.push({name:player.name,goals:myGoals,club:player.club?.n,isPlayer:true}),allLeagueScorers.sort((a,b)=>b.goals-a.goals);
+  if(!allLeagueScorers.some(s=>s.isPlayer))allLeagueScorers.push({name:player.name,goals:myGoals,club:player.club?.n,isPlayer:true}),(typeof ordina4114==="function"?ordina4114(allLeagueScorers):allLeagueScorers.sort((a,b)=>b.goals-a.goals));
+  /* [giro 4114 · PO-4341] a pari gol col primo l'eroe e' capocannoniere insieme a lui (ordina4114 lo mette davanti): pari4114 = gli altri primi */
+  const pariLega4114=(typeof con4114==="function")?con4114(allLeagueScorers):[];
   const playerLeagueScorerPos=allLeagueScorers.findIndex(s=>s.isPlayer);
   const playerWinsLeagueTopScorer=playerLeagueScorerPos===0;
 
@@ -3056,8 +3058,9 @@ function generateSeasonAwards(player, finalStandings){
   });
   const myEuGoals=(typeof euroSeasonGoalsOf==="function")?euroSeasonGoalsOf(player):myGoals;/* [7.538.0] in Europa contano i gol di lega di TUTTE le maglie della stagione */
   const allEuScorers=[...euScorerCands,...(_topFl?allLeagueScorers.filter(s=>!s.isPlayer).slice(0,3).map(s=>({...s,league:lg})):[]),/* [7.9.2] i 3 top di lega per la Scarpa d'Oro ora vengono dalla STESSA classifica marcatori (coerenza premi⟺tabella) · [7.336.0] solo se la lega è massima divisione */
-    ...(_topFl?[{name:player.name,goals:myEuGoals,club:player.club?.n,league:lg,isPlayer:true}]:[])]
-    .sort((a,b)=>b.goals-a.goals);
+    ...(_topFl?[{name:player.name,goals:myEuGoals,club:player.club?.n,league:lg,isPlayer:true}]:[])];
+  if(typeof ordina4114==="function")ordina4114(allEuScorers);else allEuScorers.sort((a,b)=>b.goals-a.goals);/* [giro 4114] a pari gol l'eroe davanti */
+  const pariEu4114=(typeof con4114==="function")?con4114(allEuScorers):[];
   const euScorerPos=allEuScorers.findIndex(s=>s.isPlayer);
   const playerWinsScarpaOro=euScorerPos===0&&myEuGoals>=28; // 28+ gol E primo in Europa
 
@@ -3137,9 +3140,11 @@ function generateSeasonAwards(player, finalStandings){
     const _nm=(seed)=>{const n=_clubFwd(_cl,seed);return(n&&n!==player.name)?n:null;};
     if(_k==="assist"){
       const ass=10+_h(391)%6,nm=_nm(`sp388a_${season}`);
-      const eroe=myAssists>ass;
+      const _pa4114=!(typeof _no4114==="function"&&_no4114())&&myAssists===ass;/* [giro 4114] a pari assist il premio e' diviso */
+      const eroe=myAssists>ass||(_pa4114&&!!nm);
       if(eroe||nm)special388={kind:"assist",e:"🎯",title:"Miglior assistman",sub:`Chi ha fatto segnare di più in ${lg}`,playerWins:eroe,
-        winner:eroe?{name:player.name,club:player.club?.n,assists:myAssists,isPlayer:true}:{name:nm,club:_cl&&_cl.n,assists:ass},rivalAssists:ass};
+        winner:eroe?{name:player.name,club:player.club?.n,assists:myAssists,isPlayer:true}:{name:nm,club:_cl&&_cl.n,assists:ass},rivalAssists:ass,
+        pari:eroe&&_pa4114?[{name:nm,club:_cl&&_cl.n,assists:ass}]:[]};
     }else if(_k==="rivelazione"&&!isYoung){
       const nm=(()=>{const n=_clubYoung(_cl,`sp388r_${season}`);return(n&&n!==player.name)?n:null;})();
       if(nm)special388={kind:"rivelazione",e:"🌟",title:"Rivelazione della stagione",sub:`Il giovane che nessuno si aspettava, in ${lg}`,playerWins:false,winner:{name:nm,club:_cl&&_cl.n}};
@@ -3156,10 +3161,10 @@ function generateSeasonAwards(player, finalStandings){
     special:special388,
     // Europei
     palloneOro:{winner:allEuPal[0],playerWins:playerWinsPalloneOro,top3:allEuPal.slice(0,3)},
-    scarpaOro:{winner:allEuScorers[0],playerWins:playerWinsScarpaOro,top3:allEuScorers.slice(0,3),playerPos:euScorerPos,playerGoals:myEuGoals},/* [7.289.0] il numero mostrato dev'essere QUELLO su cui si fa la classifica (gol di lega): la riga stampava `player.goals` di TUTTE le competizioni, quindi si leggeva «5ª con 48 gol» sotto un podio che partiva da 39 */
+    scarpaOro:{winner:allEuScorers[0],playerWins:playerWinsScarpaOro,pari:playerWinsScarpaOro?pariEu4114:[],top3:allEuScorers.slice(0,3),playerPos:(typeof posto4114==="function"&&euScorerPos>=0)?posto4114(allEuScorers,euScorerPos):euScorerPos,playerGoals:myEuGoals},/* [7.289.0] il numero mostrato dev'essere QUELLO su cui si fa la classifica (gol di lega): la riga stampava `player.goals` di TUTTE le competizioni, quindi si leggeva «5ª con 48 gol» sotto un podio che partiva da 39 */
     // Di lega (Sprint 134)
     leagueMvp:{winner:allLeagueMvp[0],playerWins:playerWinsLeagueMvp,top3:allLeagueMvp.slice(0,3)},
-    leagueTopScorer:{winner:allLeagueScorers[0],playerWins:playerWinsLeagueTopScorer,top3:allLeagueScorers.slice(0,3),playerPos:playerLeagueScorerPos},
+    leagueTopScorer:{winner:allLeagueScorers[0],playerWins:playerWinsLeagueTopScorer,pari:playerWinsLeagueTopScorer?pariLega4114:[],top3:allLeagueScorers.slice(0,3),playerPos:(typeof posto4114==="function"&&playerLeagueScorerPos>=0)?posto4114(allLeagueScorers,playerLeagueScorerPos):playerLeagueScorerPos},/* [giro 4114] il posto dei gol */
     leagueYoung:{winner:leagueYoungWinner,playerWins:playerWinsLeagueYoung,isYoungEligible:isYoung},
     leagueTeamOfYear:playerInTeamOfYear,
     youngPlayer:{winner:leagueYoungWinner,playerWins:playerWinsLeagueYoung,isYoungEligible:isYoung}, // compat
