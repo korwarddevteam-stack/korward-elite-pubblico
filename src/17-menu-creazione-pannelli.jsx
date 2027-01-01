@@ -358,6 +358,12 @@ function scaldaContinua3473(slots){try{if(_fatto3473||window.__CPM_NO_G3473)retu
   const t=setTimeout(()=>idle(()=>{_fatto3473=true;const a=performance.now();try{AudioMgr.prepara3473();}catch(_e){}W.audio=performance.now()-a;
     storage.load(v.slot).then(d=>{if(d&&d.player&&typeof migratePlayer==='function'&&!(typeof troppoNuovo399==='function'&&troppoNuovo399(d)))idle(()=>{const b=performance.now();let p=d.player;try{p=(migratePlayer(d.player)||{}).player||p;}catch(_e){}W.migra=performance.now()-b;idle(()=>scaldaModello3627(p));});}).catch(()=>{});}),500);
   return()=>{vivo=false;clearTimeout(t);document.removeEventListener('pointerdown',via,true);};}catch(_e){}}
+/* [voce nuova 1/1/2027] IL VOLTO NELLA SCHEDA DEL SALVATAGGIO E' QUELLO DELLA CARRIERA. La scheda del menu passava alla figurina solo il nome, e all'avvio (nessuna carriera aperta) il volto
+   usciva sorteggiato dal nome: un altro uomo. Ora e' quello scelto alla creazione (`volto`, src/08 listSlots) e per le carriere di prima della scelta il primo dell'aspetto, la stessa regola di
+   voltoEroeId23. Guardiano volto-salvataggio, rosso __CPM_NO_GVOLTOSALV. */
+function VoltoSalvataggio({s,larg}){const [,ridis]=React.useReducer(x=>x+1,0);
+  React.useEffect(()=>{if(VOLTI23.idx)return;VOLTI23.ascolta.add(ridis);return()=>{VOLTI23.ascolta.delete(ridis);};},[]);
+  const no=typeof window!=="undefined"&&window.__CPM_NO_GVOLTOSALV,v=no?undefined:s.volto!=null?s.volto:candidatiEroe23(s.avatarId)[0];return <Figurina tipo="giocatore" chiave={s.name} voltoId={v} larg={larg}/>;}
 function HomeScreen({onNew,onLoad,onDelete,onImport,slots,provini4069=null}){
   useEffect(()=>scaldaContinua3473(slots),[slots]);
   useEffect(()=>{_via3667=false;return lascia3667;},[]);/* [giro 3667] */
@@ -472,7 +478,7 @@ function HomeScreen({onNew,onLoad,onDelete,onImport,slots,provini4069=null}){
                 e le tre righe di testo troncano con i puntini invece di sbriciolarsi. */}
             <div style={{display:"flex",alignItems:"center",gap:8,flexWrap:"wrap"}}>
               <div style={{display:"flex",alignItems:"center",gap:8,flex:"1 1 210px",minWidth:0}}>
-                <Figurina tipo="giocatore" chiave={s.name} voltoId={voltoMenu(s)} larg={33}/>
+                <VoltoSalvataggio s={s} larg={33}/>
                 <div style={{flex:1,minWidth:0}}>
                   <div style={{fontWeight:800,fontSize:FS.body,color:TH.text,marginBottom:1,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{s.name}</div>
                   {s.figlioDi&&!_no857()&&<div data-cpm="figlio857-slot" style={{fontSize:FS.caption,color:TH.txAmber,fontWeight:FW.bold,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>👨‍👦 Figlio di {s.figlioDi}</div>}
@@ -3415,6 +3421,11 @@ function colClub1964(p,cid){const hs=((p&&p.history)||[]).filter(h=>h&&h.clubId=
 function storico1964(p){const c=parteClub1964(p);return c.d?{gClub1964:c.g,mClub1964:c.m}:{};}
 function fuoriCT1485(p){if(typeof window!=='undefined'&&window.__CPM_NO_G1485)return true;
   return (p&&p.ovr||70)<(NAT_CALL_LEVEL_1485[p&&p.nation]||72)-8;}
+/* [giro 4149 · PO-4376] «Non sei nella lista per il prossimo torneo» arrivava anche prima della lista, mentre la Home dice ancora «Segui le convocazioni»: uno
+   spoiler (Antonio 31/12, giro 4026). Ora il CT telefona solo dopo una lista di questa stagione, o di questo ciclo di qualificazione, gia' vista e senza di te.
+   Rosso __CPM_NO_G4149. */
+function dopoLista4149(p){if(!p||!_g4026()||(typeof window!=='undefined'&&window.__CPM_NO_G4149))return true;if(attesa4026(p))return false;const s=p.season||1,sT=(p.cammino440||{}).sT;
+  return _viste4026(p).some(k=>{const m=/^(.*)\|(\d+)\|(fuori|senza)$/.exec(k);return !!m&&(+m[2]===s||(/^Qualificazioni/.test(m[1])&&+m[2]===sT));});}
 /* [giro 1961 · PO-2188] COGNOMI UNICI NELLA CLASSIFICA MARCATORI. Quindici cognomi per diciassette club: due «Schmidt» o «Costa»
    nella stessa lega erano certi (misurato: Victor, Robert e Lucas Schmidt ai primi tre posti della Lega A). Ora, nell'ordine degli id
    dei club, chi trova il cognome gia' preso passa al primo libero della lista di riserva (stesso seme): nessun cognome ripetuto e
@@ -6708,7 +6719,7 @@ function Titolo3019({onVai,onCrediti,provini=null,carriera=null}){
   const L=mis?mis[0]:400,H=mis?mis[1]:760,su=mis?mis[2]:380,pc=L>=640,basso=H<660;
   const lf=pc?Math.max(L*0.5,H*0.62):L,af=lf*2,topF=pc?-af*0.09:Math.min(0,Math.max(-af*0.2,su-14-VOLTO*af));
   const om="0 2px 14px rgba(5,8,16,0.9)",dk=a=>"rgba(13,15,20,"+a+")";
-  const kw=basso?58:pc?84:66;
+  const kw=basso?(carriera?44:58):pc?84:66;
   const marchio=<div style={{textAlign:"center"}}>
     <div {...(_g401()?{role:"heading","aria-level":1,"aria-label":"Korward Elite","data-cpm":"home401-titolo"}:{})} style={{filter:"drop-shadow(0 3px 12px rgba(5,8,16,0.75))",lineHeight:1,whiteSpace:"nowrap"}}>
       <div style={{fontFamily:"'Barlow','Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif",fontWeight:900,fontSize:kw,letterSpacing:-0.5,lineHeight:1,color:TINTE.testo}}>K<BallO em={0.74} va="-0.04em"/>rward</div>
@@ -6750,7 +6761,7 @@ const voltoMenu=s=>s.volto||candidatiEroe23(s.avatarId)[0]||undefined;
 const doveMenu=s=>s.retired?"Carriera conclusa, stagione "+s.season:"Stagione "+s.season+", settimana "+s.week;
 function EliminaMenu({i,onNo,onSi}){return(<Modal open quadro={{cinema:0}} onClose={onNo} width={340} title="Eliminare il salvataggio?"><div style={{fontSize:FS.body,color:TH.text,lineHeight:1.45,marginBottom:SP.lg}}>I progressi della carriera nello slot {i+1} saranno persi per sempre.</div>
   <div style={{display:"flex",gap:SP.sm}}><Btn onClick={onNo} v="secondary" fw>Annulla</Btn><Btn onClick={onSi} v="danger" fw>Elimina</Btn></div></Modal>);}
-function LinguaMenu({style}){const L=window.__CPM_LANG||"it";return(<div role="radiogroup" aria-label="Lingua" data-cpm="lingua-menu" style={{position:"absolute",top:"calc(12px + env(safe-area-inset-top, 0px))",right:12,zIndex:3,display:"flex",padding:3,borderRadius:RAD.pill,background:"rgba(13,15,20,0.62)",border:"1px solid rgba(255,255,255,0.18)",...style}}>
+function LinguaMenu({style}){const L=window.__CPM_LANG||"it";return(<div role="radiogroup" aria-label="Lingua" data-cpm="lingua-menu" style={{position:"absolute",top:"calc(12px + env(safe-area-inset-top, 0px))",right:window.innerWidth>=640?64:12,zIndex:3,display:"flex",padding:3,borderRadius:RAD.pill,background:"rgba(13,15,20,0.62)",border:"1px solid rgba(255,255,255,0.18)",...style}}>
   {[["it","Italiano"],["en","English"]].map(([v,t])=><button key={v} type="button" role="radio" aria-checked={L===v} data-senza-lingua="1" onClick={()=>vaiLingua3410(v)} className="cpm-press cpm-focus" style={{minHeight:38,padding:"0 13px",border:0,borderRadius:RAD.pill,background:L===v?TINTE.testo:"transparent",color:L===v?TINTE.bg:TINTE.testo,fontFamily:"inherit",fontSize:FS.small,fontWeight:FW.bold,cursor:"pointer"}}>{t}</button>)}</div>);}
 function MarchioMenu({kw}){return(<div role="heading" aria-level={1} aria-label="Korward Elite" style={{textAlign:"center",lineHeight:1,whiteSpace:"nowrap",filter:"drop-shadow(0 3px 12px rgba(5,8,16,0.75))"}}>
   <div style={{fontFamily:"'Barlow','Segoe UI',system-ui,Roboto,Arial,sans-serif",fontWeight:900,fontSize:kw,letterSpacing:-0.5,lineHeight:1,color:TINTE.testo}}>K<BallO em={0.74} va="-0.04em"/>rward</div>
@@ -6760,8 +6771,8 @@ const CestinoMenu=({onClick,nome})=><button type="button" aria-label={"Elimina "
 /* una carriera in una riga, come le righe di Opzioni: volto, nome, dove si era */
 function RigaCarriera({s,onVai,onElimina,prima}){const rotta=s.corrupted||s.error;return(<div style={{display:"flex",alignItems:"center",gap:SP.sm,padding:"7px 10px 7px 14px",borderTop:prima?0:"1px solid "+TINTE.bordo}}>
   <button type="button" disabled={!!rotta} onClick={onVai} className="cpm-press cpm-focus" style={{flex:"1 1 0",minWidth:0,minHeight:52,display:"flex",alignItems:"center",gap:SP.md,padding:0,border:0,background:"transparent",color:TINTE.testo,fontFamily:"inherit",textAlign:"left",cursor:"pointer"}}>
-    {rotta?<Ico2797 k="segno" d={26} col={TINTE.rosso}/>:<Figurina tipo="giocatore" chiave={s.name} voltoId={voltoMenu(s)} larg={36}/>}
-    <span style={{flex:1,minWidth:0}}><b style={{display:"block",fontSize:FS.body,lineHeight:1.25,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{rotta?"Salvataggio non leggibile":s.name}</b>{!rotta&&<span className="cpm-num" style={{display:"block",fontSize:FS.caption,color:TINTE.sec,lineHeight:1.35}}>{_renameClub6(s.club)}{" · "}{doveMenu(s)}</span>}</span></button>
+    {rotta?<Ico2797 k="segno" d={26} col={TINTE.rosso}/>:<VoltoSalvataggio s={s} larg={36}/>}
+    <span style={{flex:1,minWidth:0}}><b style={{display:"block",fontSize:FS.body,lineHeight:1.25,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{rotta?"Salvataggio non leggibile":s.name}</b>{!rotta&&<span className="cpm-num" style={{display:"block",fontSize:FS.caption,color:TINTE.sec,lineHeight:1.35,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{_renameClub6(s.club)}{" · "}{s.retired?doveMenu(s):"Stag. "+s.season+", sett. "+s.week}</span>}</span></button>
   <CestinoMenu nome={s.name||"il salvataggio"} onClick={onElimina}/></div>);}
 function MenuCarriere({slots,provini,onLoad,onNew,onElimina,onCrediti,copia,onCopia}){
   const m=_menuProva(),piene=slots.map((s,i)=>({s,i})).filter(x=>x.s&&!x.s.corrupted&&!x.s.error).sort((a,b)=>(b.s.savedAt||0)-(a.s.savedAt||0)),p=piene[0]||{s:null,i:-1},libero=slots.findIndex(s=>!s),liberi=slots.filter(s=>!s).length;
