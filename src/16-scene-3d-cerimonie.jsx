@@ -13152,7 +13152,7 @@ function _g858(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G858)
    e' la prima dell'elenco (i guardiani di prima non cambiano) salvo window.__CPM_SCENA_<festa|pre|frase>.
    Rosso window.__CPM_NO_GVARIA = sempre gavettone corto e sempre lo stesso spogliatoio. Guardiano npm run scene-spogliatoio. */
 function _gVar(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_GVARIA);}catch(_e){return true;}}
-const SCENE_FESTA=['gavettone','cerchio','selfie','balletto','twist','assolo'],SCENE_PRE=['mister','cerchio','capitano'];
+const SCENE_FESTA=['gavettone','cerchio','selfie','balletto','assolo'],SCENE_PRE=['mister','cerchio','capitano'];
 /* [giro 4133 · PO-4360, Antonio 1/1 «Ripetitiva la scena del secchio in testa»] IL SECCHIO E' UNA RARITA': usciva una festa su tre. Ora torna solo dopo almeno RARO4133 feste diverse, mai fra le prime.
    Le altre ruotano come prima. Rosso __CPM_NO_G4133 = una su tre. */
 const RARO4133=10,_g4133=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G4133);
@@ -13167,11 +13167,12 @@ function scenaVaria(kind,elenco,seme){try{if(!_gVar()||!elenco||!elenco.length)r
 /* tempi (s d'orologio dalla scena pronta). Festa: 0 si balla · 1 il momento · 2 il mister ride · 3 la foto · 4 il nero; «acqua» = l'istante
    del momento (acqua sulla testa, salto, scatto del selfie): la polaroid si scatta 0,45 s dopo */
 const TEMPI_FESTA={gavettone:{gav:2.4,acqua:3.2,mister:6.3,foto:7.7,nero:8.5,fine:9.2},cerchio:{gav:2.2,acqua:3.6,mister:6.6,foto:8.0,nero:8.8,fine:9.5},selfie:{gav:2.2,acqua:4.7,mister:6.6,foto:8.0,nero:8.8,fine:9.5}};
-/* [giro 4134 · PO-4361, Antonio 1/1 «Genera nuovi festeggiamenti negli spogliatoi»] TRE FESTE NUOVE, coi movimenti di persone vere (archivio CMU, assets/mocap-cmu/spogliatoio.glb, solo nel repo degli asset):
-   «balletto» = la squadra balla insieme la stessa mossa, il marcatore davanti · «twist» = il mister si butta a ballare in mezzo ai suoi · «assolo» = il marcatore balla e il cerchio batte le mani.
-   Il file si scarica solo se tocca a una di queste; se manca si torna al «cerchio». Rosso __CPM_NO_G4134 = le tre non escono. */
-const BALLI4134={balletto:{gav:2.4,acqua:4.4,mister:6.8,foto:8.2,nero:9.0,fine:9.7},twist:{gav:2.2,acqua:4.0,mister:6.6,foto:8.0,nero:8.8,fine:9.5},assolo:{gav:2.2,acqua:4.0,mister:6.6,foto:8.0,nero:8.8,fine:9.5}};Object.assign(TEMPI_FESTA,BALLI4134);
-const _g4134=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G4134),CLIP4134={balletto:'ballo',twist:'twist',assolo:'assolo'},C4134={x:0,z:-0.55,r:1.28},FILA4134=[[0,0.1],[-0.74,-0.68],[0.74,-0.68],[0,-1.42],[-1.42,-1.42],[1.42,-1.42]];
+/* [giro 4134 · PO-4361, Antonio 1/1 «Genera nuovi festeggiamenti negli spogliatoi», poi «Migliora i balletti, sembrano schizofrenici. Devono essere più curati»] DUE FESTE NUOVE, coi movimenti di persone vere
+   (archivio CMU, assets/mocap-cmu/spogliatoio.glb, solo nel repo degli asset): «balletto» = la squadra balla insieme la stessa mossa, il marcatore davanti · «assolo» = il marcatore balla e il cerchio batte il tempo.
+   MISURATO perche' sembravano a scatti: la ripresa fa otto battiti in 2,3 s, la musica in 4: si ballava a 1,75 volte il tempo, a pezzi corti ripetuti. Ora la clip e' fatta a 120 battiti al minuto (un giro = 8 battiti),
+   e TEMPO4134 la tiene sul battito della canzone che suona. Il file si scarica solo se tocca a una di queste; se manca si torna al «cerchio». Rosso __CPM_NO_G4134 = non escono. */
+const BALLI4134={balletto:{gav:2.0,acqua:5.3,mister:8.0,foto:9.4,nero:10.2,fine:10.9},assolo:{gav:2.0,acqua:4.6,mister:8.0,foto:9.4,nero:10.2,fine:10.9}};Object.assign(TEMPI_FESTA,BALLI4134);
+const _g4134=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G4134),CLIP4134={balletto:'ballo',assolo:'assolo'},C4134={x:0,z:-0.55,r:1.28},FILA4134=[[0,0.1],[-0.74,-0.68],[0.74,-0.68],[0,-1.42],[-1.42,-1.42],[1.42,-1.42]];
 /* la ripresa portata sulle ossa di questo corpo: una clip come le altre. Ogni osso prende l'orientamento della persona ripresa partendo dalla posa di riposo del corpo; dita e ossa minori restano quelle di 'idle' */
 function _clip4134(av,src,idle){const Q0=src&&typeof _riposo4066==='function'?_riposo4066({root:av}):null;if(!Q0)return null;const T=THREE,M={};let n=0,tm=null,P=null;
   for(const t of src.tracks){const m=/([A-Za-z0-9_]+)\.(quaternion|position)$/.exec(t.name);if(!m)continue;tm=t.times;n=tm.length;if(m[2]==='position')P=t.values;else M[m[1]]=t.values;}if(!P||!n)return null;
@@ -13206,7 +13207,7 @@ const CAPPRE={derby:["Questa è la partita che la gente aspetta da mesi. Diamogl
   nazionale:["Dietro questa maglia c'è un paese intero. Giochiamo anche per loro.","Qui nessuno gioca per se'. Undici, una maglia, una voce sola."],
   debutto:["Benvenuto tra noi. Oggi ti copriamo le spalle: gioca sereno.","Il primo pallone passalo semplice. Al resto pensiamo tutti insieme."]};
 const URLO_PRE={derby:"Uno, due, tre... la città è nostra!",finale:"Uno, due, tre... andiamo a prenderla!",nazionale:"Uno, due, tre... tutti insieme!",debutto:"Uno, due, tre... insieme!"};
-const VOCE_FESTA={gavettone:c=>"Gavettone "+c,cerchio:c=>"Tutti in cerchio intorno "+c,selfie:c=>"Selfie di gruppo dedicato "+c,balletto:c=>"Balletto di squadra dedicato "+c,twist:c=>"Il mister in pista, ballo dedicato "+c,assolo:c=>"Ballo in mezzo al cerchio dedicato "+c};
+const VOCE_FESTA={gavettone:c=>"Gavettone "+c,cerchio:c=>"Tutti in cerchio intorno "+c,selfie:c=>"Selfie di gruppo dedicato "+c,balletto:c=>"Balletto di squadra dedicato "+c,assolo:c=>"Ballo in mezzo al cerchio dedicato "+c};
 const FRASI854B={
   "Offensivo":{derby:"Il derby non si gioca col freno a mano. Primo pallone, subito in avanti.",finale:"Una finale si vince col coraggio. Tirate in porta appena potete.",nazionale:"Facciamoli correre all'indietro: oggi l'iniziativa è nostra.",debutto:"Non avere paura di sbagliare: chi prova la giocata, per me ha già fatto bene."},
   "Difensivo":{derby:"Il derby lo perde chi si distrae. Concentrati fino all'ultimo secondo.",finale:"Prima non prenderle. Una palla buona arrivera', e quella la sfruttiamo.",nazionale:"Ognuno copre il compagno accanto. Oggi la nostra forza è il blocco.",debutto:"Resta al tuo posto e parla con chi hai vicino. Così non sbagli mai."},
@@ -14223,7 +14224,7 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
         for(const u of uomini)u.casa={x:u.av.position.x,z:u.av.position.z};
         {let dm=9;for(let a=0;a<uomini.length;a++)for(let b2=a+1;b2<uomini.length;b2++){const p=uomini[a].casa,q=uomini[b2].casa;dm=Math.min(dm,Math.hypot(p.x-q.x,p.z-q.z));}G.var={scena:scF,membri:uomini.length,dMin:+dm.toFixed(2),salto:0,deriva:0,ride:0,tel:null,pov:0,povF:0};}
         if(sel){const tel=new T.Mesh(new T.BoxGeometry(0.085,0.17,0.012),new T.MeshStandardMaterial({color:0x15171c,roughness:0.35,metalness:0.4}));const sc=new T.Mesh(new T.PlaneGeometry(0.075,0.155),new T.MeshBasicMaterial({color:0x7fb2e6}));sc.position.z=0.0062;tel.add(sc);scene.add(tel);S.tel=tel;}};
-      /* [giro 4134] le tre feste ballate */
+      /* [giro 4134] le feste ballate */
       const balla34=(u,t)=>{if(!u)return;const c=_clip4134(u.av,mo34,clipDi('idle'));if(c){suona(u,c.name,{clip:c,t:t||0,sfuma:0});u.b34=true;}else suona(u,DANZE882[0],{sfuma:0});};
       const fes34=function*(){const cg=(compagni||[]).filter(c=>c&&c.name&&c.name!==heroName&&!(!F.marcEroe&&c.name===F.marcNome)),M4={marc:true},chi=[M4];if(!F.marcEroe)chi.push({eroe:true});for(const c of cg){if(chi.length>=(scF==='balletto'?6:7))break;chi.push(c);}
         S.ballano=[];const n=chi.length,C=C4134;for(const[i,c]of chi.entries()){yield;let x,z,ry;
@@ -14232,8 +14233,8 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
           else{const k=scF==='assolo'?i-1:i,m=scF==='assolo'?n-1:n,th=(65+230*(m>1?k/(m-1):0.5))*Math.PI/180;x=C.x+C.r*Math.sin(th);z=C.z+C.r*Math.cos(th);ry=Math.atan2(C.x-x,C.z-z);}
           const er=c.eroe||(c===M4&&F.marcEroe),u=(yield* fai(er?{eroe:true,slot:P_EROE,nome:heroName||null,num:heroNum||10,x,z,ry}:c===M4?{slot:88,nome:F.marcNome||null,num:F.marcNum,x,z,ry}:{slot:i,nome:c.name,num:c.num,x,z,ry}));if(!u)continue;
           if(er)S.eroe=u;if(c===M4)S.marc=u;
-          if(scF==='balletto'||(scF==='assolo'&&i===0))balla34(u,i?0.02+R(530+i)*0.07:0);/* insieme, ma nessuno e' una copia esatta */
-          else if(typeof _applauso1712==='function'&&!(typeof window!=='undefined'&&window.__CPM_NO_G3127)){suona(u,'idle',{t:R(530+i)*3,vel:0.8,sfuma:0});u.batte3127={s:-4,ph:R(540+i)*0.7,v:0.82,c:false};}/* il cerchio batte il tempo insieme, sempre */else suona(u,FOTO2980[0],{t:R(530+i)*2,sfuma:0});S.ballano.push(u);}
+          if(scF==='balletto'||(scF==='assolo'&&i===0))balla34(u,0);/* tutti sullo stesso battito */
+          else if(typeof _applauso1712==='function'&&!(typeof window!=='undefined'&&window.__CPM_NO_G3127)){suona(u,'idle',{t:R(530+i)*3,vel:0.8,sfuma:0});u.batte3127={s:-4,ph:0,v:0.91,c:false};}/* il cerchio batte il tempo insieme, sul battito (TEMPO4134) */else suona(u,FOTO2980[0],{t:R(530+i)*2,sfuma:0});S.ballano.push(u);}
         for(const u of uomini)u.casa={x:u.av.position.x,z:u.av.position.z};
         let dm=9;for(let a=0;a<uomini.length;a++)for(let b2=a+1;b2<uomini.length;b2++){const p=uomini[a].casa,q=uomini[b2].casa;dm=Math.min(dm,Math.hypot(p.x-q.x,p.z-q.z));}G.var={scena:scF,membri:uomini.length,dMin:+dm.toFixed(2),salto:0,deriva:0,ride:0,tel:null,pov:0,povF:0,ballano:uomini.filter(u=>u.b34).length};};
       /* [giro 3525 · PO-3752] preparata dietro un'altra schermata si veste un corpo alla volta, cosi' i tocchi passano; aperta senza preparazione tutti insieme, come prima */
@@ -14247,7 +14248,7 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
       else S.mister=(yield* fai({mister:true,slot:77,nome:nomeMister,x:-1.6,z:0.6,ry:Math.atan2(0+1.6,-2.32-0.6)}));if(S.mister)suona(S.mister,'idle',{t:R(500)*6,vel:0.7,sfuma:0,gambe:F?null:{clip:'idle',t:0}});/* [giro 1026] il mister che parla sta fermo sulle gambe (la festa resta com'era) */
       yield;if(!D&&!F&&scP==='capitano'&&V.cap){S.cap=(yield* fai({slot:66,nome:V.cap.name,num:V.cap.num,x:CAPP.x,z:CAPP.z,ry:Math.atan2(0.4-CAPP.x,-2.32-CAPP.z)}));if(S.cap)suona(S.cap,'idle',{t:R(511)*6,vel:0.6,sfuma:0,gambe:{clip:'idle',t:0}});}/* [giro 1026] *//* [Voce nuova] il capitano in piedi davanti alla panca, in divisa */
       if(F&&S.mister){/* [giro 882] il mister davanti al gruppo, di lato: applaude, poi ride */const m=S.mister.av;m.position.set(MIS882.x,0,MIS882.z);m.rotation.y=(Math.atan2(C882.x-MIS882.x,C882.z-MIS882.z)+Math.atan2(CAMM882.x-MIS882.x,CAMM882.z-MIS882.z))/2;/* guarda fra il gruppo e la camera: il viso resta in quadro */S.mister.casa={x:MIS882.x,z:MIS882.z};suona(S.mister,'rohr-standing-clapping',{t:R(520)*2,vel:0.9,sfuma:0});
-        if(scF==='twist'){m.position.set(C4134.x,0,C4134.z);m.rotation.y=0;S.mister.casa={x:C4134.x,z:C4134.z};balla34(S.mister,0);if(G.var)G.var.ballano=1;}}
+if(b34&&!(typeof window!=='undefined'&&window.__CPM_NO_G3127)){suona(S.mister,'idle',{t:R(520)*2,vel:0.8,sfuma:0});S.mister.batte3127={s:-4,ph:0,v:0.91,c:false};}/* [giro 4134] il mister batte il tempo */}
       for(const u of uomini)u.mx.update(0);
       G.corpi=uomini.length;G.pronta=true;try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST)window.__CPM_G854_DBG={uomini,S,scene,cam,renderer};}catch(_e){}
       };if(_attesa3441(renderer.domElement)&&!(typeof window!=='undefined'&&window.__CPM_NO_G3525))return _pezzi1521(monta(),()=>alive,'spogliatoio');if((F||D)&&_g3863()&&_g1521())return corpi3549(renderer.domElement,monta(),()=>alive,'spogliatoio',veste63);/* [giro 3863] aperta subito: un tratto alla volta sotto l'attesa (il pre-partita resta com'era) */for(const _x of monta());
@@ -14509,7 +14510,7 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
        0,4 s e giu' in 0,5 s. Testimone G.sguardo992: w, err0/err (gradi fra sguardo e testa di chi ascolta, prima/dopo, a peso pieno),
        errMax, guardati, n. Rosso window.__CPM_NO_G992 = la testa della clip, com'era. */
     const PM992={f:null,w:0,off:false,tg:null,i:-1,s0:null};const SEQ992=[0.5,1.0,0.2,0.75,0.0,0.4,0.9,0.6];
-    const SGUARDOM992=(s)=>{const u=S.mister;if(!u||PM992.off||D||scF==='twist')return;const on=_g992();let tgt=null,vuole=false;
+    const SGUARDOM992=(s)=>{const u=S.mister;if(!u||PM992.off||D)return;const on=_g992();let tgt=null,vuole=false;
       if(F){const m=S.marc;vuole=!!(m&&m!==u&&m.B.head)&&s>=TT.mister-0.1&&s<TT.foto+0.6;if(vuole)tgt=m.B.head.getWorldPosition(_v);}
       else if(scP==='mister'||_g3601()/* [giro 3601] anche prima del cerchio e del capitano il mister parla guardando la squadra, non il pavimento */){vuole=(s>=TT.mister-0.1&&s<(scP==='capitano'?TT.cap:TT.applauso))||(g59&&s>=TT.parla-0.6&&scP!=='cerchio');/* [giro 3959] e poi te che sproni i compagni */
         if(vuole){const sed=uomini.filter(x=>x!==u&&x!==S.cap&&x.B.head).sort((x,y)=>x.av.position.x-y.av.position.x);
@@ -14530,7 +14531,7 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
        resto con la testa. Nessun passo, nessun gesto in piu' (Antonio 15/12: mister fermo, gesti misurati). Testimone G.gira1003: k,
        corpo (gradi fra il petto e il marcatore), cam (gradi fra petto e camera, il viso in quadro). Rosso window.__CPM_NO_G1003 = com'era. */
     const GM1003={ry0:null,ry1:null,k:0,on:false};
-    const GIRA1003=(s)=>{const u=S.mister,m=S.marc;if(!F||!u||!m||m===u||scF==='twist')return;const on=!(typeof window!=='undefined'&&window.__CPM_NO_G1003);
+    const GIRA1003=(s)=>{const u=S.mister,m=S.marc;if(!F||!u||!m||m===u)return;const on=!(typeof window!=='undefined'&&window.__CPM_NO_G1003);
       if(s<TT.mister-0.1)return;const a=u.av;
       if(GM1003.ry0==null){GM1003.ry0=a.rotation.y;let d=Math.atan2(m.av.position.x-a.position.x,m.av.position.z-a.position.z)-GM1003.ry0;d=Math.atan2(Math.sin(d),Math.cos(d));GM1003.ry1=GM1003.ry0+d;GM1003.on=on;}
       if(GM1003.on){const x=Math.min(1,Math.max(0,(s-(TT.mister-0.1))/0.8));GM1003.k=x*x*(3-2*x);a.rotation.y=GM1003.ry0+(GM1003.ry1-GM1003.ry0)*GM1003.k;}
@@ -14545,7 +14546,7 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
       for(let i=0;i<uomini.length;i++){const u=uomini[i];if(u===S.mister||u.no3110)continue;let che=null,giu=0.35;
         if(s>=TT.foto-0.5){che='foto';_g3110.copy(FOTO3110);if(!u.f3109){u.f3109=true;if(!(typeof window!=='undefined'&&window.__CPM_NO_G3109)&&u.cur&&/swaying/.test(u.cur.getClip().name))suona(u,GAV887.posa,{t:R(570+i)*2,vel:0.9,sfuma:0.45});}}/* [giro 3109] chi ondeggiava le braccia se le passava davanti al viso proprio nella foto: applaude */
         else if(scF==='selfie'&&S.tel){if(u!==S.marc&&s>=TT.gav-0.2&&s<TT.mister-0.2){che='telefono';S.tel.getWorldPosition(_g3110);}}
-        else if(b34&&!u.b34&&scF!=='balletto'){const d=scF==='twist'?S.mister:S.marc;if(d&&d.B.head){che='ballo';d.B.head.getWorldPosition(_g3110);}}/* [giro 4134] il cerchio guarda chi balla */
+        else if(b34&&!u.b34&&scF!=='balletto'){const d=S.marc;if(d&&d.B.head){che='ballo';d.B.head.getWorldPosition(_g3110);}}/* [giro 4134] il cerchio guarda chi balla */
         else if(!b34&&scF!=='cerchio'&&u===S.marc&&_g887()){const Q=G.gav887;giu=0.15;if(s>=GAV887.su0-1.05&&!(Q&&Q.reazT!=null)){che='avanti';const a=u.av;_g3110.set(a.position.x+Math.sin(a.rotation.y)*3,1.45,a.position.z+Math.cos(a.rotation.y)*3);}}
         if(!che&&!u.g3110)continue;
         if(!u.g3110){u.av.updateMatrixWorld(true);const f=_sguardo891(u.av);if(!f){u.no3110=true;continue;}u.g3110={f,w:0,t:_g3110.clone()};}
@@ -14605,8 +14606,11 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
       u.lacci36=true;if(w>0.99&&G.vivi3601)G.vivi3601.calza=n;}};
     /* [Voce nuova · scene che cambiano] per fotogramma */
     const la=(a,b,k)=>{let d=b-a;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;return a+d*k;};
-    const festaVar=(s,dt)=>{const W=G.var;if(!W)return;
-      if(S.mister&&s>=TT.mister-0.1&&!S.ride882){S.ride882=true;if(scF!=='twist')suona(S.mister,'rohr-clapping-and-agree',{vel:1.0,sfuma:0.3});/* [giro 4134] chi balla ride ballando */}
+    /* [giro 4134] IL BALLO SUL BATTITO: la clip e' a 120 battiti al minuto (2 al secondo). Si balla alla velocita' della canzone e lo scarto col suo battito si chiude piano (al massimo 6 %), mai con un salto. Senza musica 120 */
+    const TEMPO4134=()=>{const L=S.marc&&S.marc.b34?S.marc.cur:null;if(!L)return;let m=null;try{m=AudioMgr.battuta882();}catch(_e){}let v=1;const B=L.time*2;if(m){let e=m.b-B;e-=Math.round(e);v=m.bpm/120*(1+Math.max(-0.06,Math.min(0.06,e*0.5)));G.batt34={e:+e.toFixed(3),bpm:m.bpm};}
+      for(const u of uomini){if(u.b34&&u.cur){u.cur.timeScale=v;if(u.cur!==L)u.cur.time=L.time%u.cur.getClip().duration;}if(u.batte3127)u.batte3127.q34=B/2.2;}};
+    const festaVar=(s,dt)=>{const W=G.var;if(!W)return;if(b34)TEMPO4134();
+      if(S.mister&&s>=TT.mister-0.1&&!S.ride882){S.ride882=true;if(!b34)suona(S.mister,'rohr-clapping-and-agree',{vel:1.0,sfuma:0.3});/* [giro 4134] coi balli continua a battere il tempo */}
       const on=s>=TT.gav+0.3&&s<TT.mister-0.25;
       for(const u of uomini){if(!u.casa)continue;const p=u.av.position;const d=Math.hypot(p.x-u.casa.x,p.z-u.casa.z);if(d>W.deriva)W.deriva=+d.toFixed(3);p.x=u.casa.x;p.z=u.casa.z;
         if(u.salta){const t=s-(TT.gav+0.3);const a=on?0.09*Math.min(1,t/0.4,(TT.mister-0.25-s)/0.4):0;u.salto=a*Math.abs(Math.sin(Math.PI*1.7*t+(u.fase||0)*Math.PI));if(u.salto>W.salto)W.salto=+u.salto.toFixed(3);}}
@@ -14688,7 +14692,7 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
     /* [giro 3127 · PO-3354] chi applaude batte davvero le mani. MISURATO: la clip 'sit-clap' e' un pugno in aria con l'altra mano sulla pancia (mani mai
        a meno di 29 cm), 'rohr-standing-clapping' tiene le mani a 13-15 cm senza batterle. Il corpo resta nella sua posa e le braccia le guida _applauso1712 */
     const BATTE3127=(u,s)=>{if(window.__CPM_NO_G3127||typeof _applauso1712!=='function')return false;const n=u.o.slot||0;u.batte3127={s,ph:R(700+n)*6.28,v:g59?(u===S.mister?0.6:0.72+0.14*R(740+n)):0.92+0.2*R(740+n),c:g59};return true;};/* [giro 3959, Antonio «gli applausi del mister sono troppo veloci»] erano 2,2 battiti al secondo per tutti: ora il mister 1,3, i compagni 1,6-1,9 */
-    const MANI3127=(s)=>{for(const u of uomini){const b=u.batte3127;if(!b)continue;const x=Math.max(0,Math.min(1,(s-b.s-0.5*b.ph/6.28)/0.45))*(b.via!=null?Math.max(0,Math.min(1,1-(s-b.via)/(b.c&&u===S.mister?0.7:0.35))):1),w=x*x*(3-2*x);if(w>0){let q=s*b.v;if(b.c){const y=13.823*q+b.ph;q+=0.35*Math.sin(y)/13.823;}/* le mani indugiano aperte e chiudono decise: rallentato e basta sarebbe una moviola */b.n=_applauso1712(u.av,w,q,b.ph);}}};
+    const MANI3127=(s)=>{for(const u of uomini){const b=u.batte3127;if(!b)continue;const x=Math.max(0,Math.min(1,(s-b.s-0.5*b.ph/6.28)/0.45))*(b.via!=null?Math.max(0,Math.min(1,1-(s-b.via)/(b.c&&u===S.mister?0.7:0.35))):1),w=x*x*(3-2*x);if(w>0){let q=b.q34!=null?b.q34:s*b.v;if(b.c){const y=13.823*q+b.ph;q+=0.35*Math.sin(y)/13.823;}/* le mani indugiano aperte e chiudono decise: rallentato e basta sarebbe una moviola */b.n=_applauso1712(u.av,w,q,b.ph);}}};
     const fascia434Dopo=(s)=>{const F4=S.fa,W=G.fa434;if(!F4)return;const eroe=s>=TT.taglio,u=eroe?S.eroe:S.cap;F4.mesh.visible=false;if(!u)return;
       const su=u.av.getObjectByName('upperarm_l'),go=u.av.getObjectByName('lowerarm_l');if(!su||!go)return;
       u.av.updateMatrixWorld(true);su.getWorldPosition(_fa.a);go.getWorldPosition(_fa.b);_fa.c.subVectors(_fa.b,_fa.a);const L=_fa.c.length();if(L<1e-4)return;
@@ -14752,10 +14756,9 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
       /* inquadrature: stanza (carrello lento) · mister dal basso fra i compagni · l'eroe che si alza */
       const b=G.beat;const ex=S.eroe?S.eroe.av.position:null;
       if(F){/* [giro 882] la stanza che balla · il marcatore sotto il secchio · il mister che ride · la foto di gruppo */
-        if(b===0){const k=Math.min(1,Math.max(0,s)/TT.gav);_tp.set(2.3-0.6*k,1.7,2.7-0.4*k);_tg.set(-0.1,1.05,-1.2);}
+        if(b<=1&&b34){const k=sm882(s/TT.mister);if(scF==='balletto'){_tp.set(0.45-0.45*k,1.75,3.35-0.25*k);_tg.set(0,1.1,-0.6);}else{const a=-0.3+0.6*k;_tp.set(C4134.x+3.0*Math.sin(a),1.65,C4134.z+3.0*Math.cos(a));_tg.set(C4134.x,1.33,C4134.z);/* il viso sta anche nel taglio della polaroid */}}/* [giro 4134] una ripresa sola per tutto il ballo, di fronte, piedi compresi */
+        else if(b===0){const k=Math.min(1,Math.max(0,s)/TT.gav);_tp.set(2.3-0.6*k,1.7,2.7-0.4*k);_tg.set(-0.1,1.05,-1.2);}
         else if(b===1&&scF==='cerchio'){const g48=!(typeof window!=='undefined'&&window.__CPM_NO_G2448),a=g48?-0.42+0.9*sm882((s-TT.gav)/(TT.mister-TT.gav)):-0.85+1.7*sm882((s-TT.gav)/(TT.mister-TT.gav));/* [giro 2448] si parte dal varco: prima per un secondo un compagno di spalle copriva il marcatore */_tp.set(CERF.x+2.75*Math.sin(a),2.0,CERF.z+2.75*Math.cos(a));_tg.set(CERF.x,1.2,CERF.z);}/* [Voce nuova] la camera gira intorno al cerchio, dal varco */
-        else if(b===1&&b34){const k=sm882((s-TT.gav)/(TT.mister-TT.gav));if(scF==='balletto'){_tp.set(0.5-0.5*k,1.8,3.3-0.15*k);_tg.set(0,1.12,-0.6);}else{const a=-0.3+0.6*k;_tp.set(C4134.x+3.0*Math.sin(a),1.65,C4134.z+3.0*Math.cos(a));_tg.set(C4134.x,1.33,C4134.z);/* il viso sta anche nel taglio della polaroid */}}/* [giro 4134] di fronte a chi balla, piedi compresi */
-        else if(b===2&&scF==='twist'){let mh=1.7;if(S.mister&&S.mister.B.head){S.mister.av.updateMatrixWorld(true);mh=S.mister.B.head.getWorldPosition(_v).y;}_tp.set(0.35,1.6,C4134.z+2.3);_tg.set(0,mh+0.1,C4134.z);}
         else if(b===1&&scF==='selfie'){const pov=!!S.tel&&s>=TT.acqua-0.6&&s<TT.acqua+0.8;if(pov!==!!G._pov){G._pov=pov;G._sv=true;}if(S.tel)S.tel.visible=!pov;if(pov&&G.var)G.var.povF++;/* giro 1140: fotogrammi della finestra del telefono, per giudicare la quota e non il numero */
           if(pov&&!window.__CPM_NO_POV1140&&S.marc&&S.marc.B.head){S.marc.av.updateMatrixWorld(true);S.marc.B.head.getWorldPosition(_v);const hx=_v.x,hy=_v.y,hz=_v.z;const ry=S.marc.av.rotation.y;_tp.set(hx+Math.sin(ry)*1.05+0.12,hy+0.32,hz+Math.cos(ry)*1.05);_tg.set(hx*0.5,hy-0.18,hz-0.5);if(G.var)G.var.pov++;}/* lo sguardo del telefono: il viso del marcatore e il gruppo dietro */
           else{_tp.set(1.0,1.7,1.9);_tg.set(0,1.35,-0.8);}}
@@ -14785,9 +14788,9 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
       if(F&&scF==='gavettone'&&b===1&&_gVar()&&s>GAV887.giu1){const k=sm882((s-GAV887.giu1)/1.6);_tp.x+=0.5*k;_tp.y+=0.12*k;_tp.z+=1.0*k;}/* [Voce nuova] il gavettone piu' lungo: la camera si allarga sul marcatore bagnato che ride */
       /* [giro 2448 · PO-2675] LA FESTA SI VEDE DA VICINO. In verticale l'ottica era di 78 gradi: a 412x915 meta' schermo era soffitto e tappeto, il marcatore alto un terzo e il mister
          tagliato fra soffitto e pavimento vuoti. Ora l'ottica si stringe scena per scena e lo sguardo scende sui corpi. Il telefono del selfie resta largo. Rosso __CPM_NO_G2448. */
-      const v48=F&&!(typeof window!=='undefined'&&window.__CPM_NO_G2448)&&W()/H()<0.62?(b===0?[66,0.12]:b===2?[56,0.42]:b>=3?[58,0.22]:scF==='selfie'?(G._pov?null:[62,0.25,-0.42]/* di lato: il braccio che tiene il telefono sta nel quadro */):scF==='cerchio'?[64,0.1]:b34?[scF==='balletto'?72:62,0]:[60,0.3]):null;if(v48){_tg.y-=v48[1];_tg.x+=v48[2]||0;}
+      const v48=F&&!(typeof window!=='undefined'&&window.__CPM_NO_G2448)&&W()/H()<0.62?(b34&&b<=1?[scF==='balletto'?72:62,0]:b===0?[66,0.12]:b===2?[56,0.42]:b>=3?[58,0.22]:scF==='selfie'?(G._pov?null:[62,0.25,-0.42]/* di lato: il braccio che tiene il telefono sta nel quadro */):scF==='cerchio'?[64,0.1]:[60,0.3]):null;if(v48){_tg.y-=v48[1];_tg.x+=v48[2]||0;}
       if(g59&&s>=TT.cammina){const f=Math.min(fovV(),58);if(Math.abs(cam.fov-f)>0.01){cam.fov=f;cam.updateProjectionMatrix();}}/* [giro 3959] nel tunnel l'ottica si stringe sul gruppo */
-      const snap=(fot<3)||(G._bPrec!==b&&b!==4)||!!G._sv;G._sv=false;G._bPrec=b;
+      const snap=(fot<3)||(G._bPrec!==b&&b!==4&&!(b34&&b===1))||!!G._sv;G._sv=false;G._bPrec=b;
       if(F){const f=v48?v48[0]:fovV();if(snap||Math.abs(cam.fov-f)>0.01){cam.fov=snap?f:cam.fov+(f-cam.fov)*Math.min(1,dt*2.2);cam.updateProjectionMatrix();}}/* [giro 2448] allo stacco di colpo, dentro la ripresa piano */
       if(snap){cp.copy(_tp);cg.copy(_tg);}else{cp.lerp(_tp,Math.min(1,dt*1.4));cg.lerp(_tg,Math.min(1,dt*2.2));}
       cam.position.copy(cp);cam.lookAt(cg);
@@ -14804,7 +14807,7 @@ function Spogliatoio854({club=null,avatarId=0,heroNum=10,heroName="",compagni=[]
   },[]);
   const nero=beat>=4;
   if(F){/* [giro 882] la festa: titolo, una riga per momento, la foto in polaroid, «Salta» sempre visibile */
-    const riga=beat===0?(F.titolo?<>🎶 {F.etichetta}! Musica a tutto volume: si balla!</>:<>🎶 Musica a tutto volume: si balla!</>):beat===1&&V.fe==='cerchio'&&F.salvezza?<>🫂 Salvezza! Abbracci e lacrime: tutti in cerchio intorno a <b>te</b></>:beat===1&&V.fe==='cerchio'?<>🙌 Tutti in cerchio intorno {F.marcEroe?<>a <b>te</b></>:F.marcNome?<>a <b>{F.marcNome}</b></>:"al marcatore"}: si salta e si canta!</>:beat===1&&V.fe==='selfie'?<>🤳 Selfie di gruppo con {F.marcEroe?<b>te</b>:F.marcNome?<b>{F.marcNome}</b>:"il marcatore"}: tutti dentro!</>:beat===1&&V.fe==='balletto'?<>🕺 Balletto di squadra dietro {F.marcEroe?<>a <b>te</b></>:F.marcNome?<>a <b>{F.marcNome}</b></>:"al marcatore"}: tutti insieme!</>:beat===1&&V.fe==='twist'?<>🕺 In pista c'è <b>{F.misterNome}</b>! La squadra batte il tempo</>:beat===1&&V.fe==='assolo'?<>🕺 {F.marcEroe?<>Balli <b>tu</b></>:<>Balla {F.marcNome?<b>{F.marcNome}</b>:"il marcatore"}</>} in mezzo al cerchio: la squadra batte il tempo!</>:beat===1?<>💦 Gavettone {F.marcEroe?<>a <b>te</b></>:F.marcNome?<>a <b>{F.marcNome}</b></>:"al marcatore"}{F.minuto?<> · gol decisivo al {F.minuto}'</>:null}</>:beat===2?<>😂 {F.misterNome} ride: «{F.risata}»</>:null;
+    const riga=beat===0?(F.titolo?<>🎶 {F.etichetta}! Musica a tutto volume: si balla!</>:<>🎶 Musica a tutto volume: si balla!</>):beat===1&&V.fe==='cerchio'&&F.salvezza?<>🫂 Salvezza! Abbracci e lacrime: tutti in cerchio intorno a <b>te</b></>:beat===1&&V.fe==='cerchio'?<>🙌 Tutti in cerchio intorno {F.marcEroe?<>a <b>te</b></>:F.marcNome?<>a <b>{F.marcNome}</b></>:"al marcatore"}: si salta e si canta!</>:beat===1&&V.fe==='selfie'?<>🤳 Selfie di gruppo con {F.marcEroe?<b>te</b>:F.marcNome?<b>{F.marcNome}</b>:"il marcatore"}: tutti dentro!</>:beat===1&&V.fe==='balletto'?<>🕺 Balletto di squadra dietro {F.marcEroe?<>a <b>te</b></>:F.marcNome?<>a <b>{F.marcNome}</b></>:"al marcatore"}: tutti insieme!</>:beat===1&&V.fe==='assolo'?<>🕺 {F.marcEroe?<>Balli <b>tu</b></>:<>Balla {F.marcNome?<b>{F.marcNome}</b>:"il marcatore"}</>} in mezzo al cerchio: la squadra batte il tempo!</>:beat===1?<>💦 Gavettone {F.marcEroe?<>a <b>te</b></>:F.marcNome?<>a <b>{F.marcNome}</b></>:"al marcatore"}{F.minuto?<> · gol decisivo al {F.minuto}'</>:null}</>:beat===2?<>😂 {F.misterNome} ride: «{F.risata}»</>:null;
     return <div data-cpm="spogliatoio854" data-festa882="1" style={{position:"fixed",inset:0,zIndex:1000,background:sf2756("#0b0d12"),overflow:"hidden"}}>
     <style>{"@keyframes flash882{0%{opacity:.92}100%{opacity:0}}"}</style>
     <div ref={ref} style={{position:"absolute",inset:0}}/>

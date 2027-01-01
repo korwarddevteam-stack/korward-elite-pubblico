@@ -767,9 +767,11 @@ const AudioMgr=(function(){
   function festa882(on){try{const W=(typeof window!=='undefined')?window:{};W.__CPM_FES882A=_fes882;if(W.__CPM_NO_G882)return;
     if(on){_fes882.chieste++;_fes882.on=true;if(!_fes882.src)_fes882.f=_g3522On()&&_fes882.n%2===0?FES22:FES882;if(SILENT()||!ready||!ctx||!cfg.on.music)return;
       const go=(buf)=>{if(!_fes882.on||_fes882.src||!buf)return;const g=ctx.createGain();g.gain.value=0.0001;g.connect(dest('music'));g.gain.setTargetAtTime(_fes882.f===FES22?0.57:0.5,now(),0.25);
-        const s=ctx.createBufferSource();s.buffer=buf;s.loop=true;s.connect(g);s.start();_fes882.src=s;_fes882.g=g;_fes882.n++;};
+        const s=ctx.createBufferSource();s.buffer=buf;s.loop=true;s.connect(g);s.start();_fes882.src=s;_fes882.g=g;_fes882.n++;_fes882.t0=now();};
       const F=_fes882.f;if(F===FES882&&_fes882.buf)go(_fes882.buf);else _tryFetchDecode([A149+F+'.ogg',A149+F+'.mp3'],0,b=>{if(F===FES882)_fes882.buf=b;if(F===_fes882.f)go(b);});}
     else{_fes882.on=false;const s=_fes882.src,g=_fes882.g;_fes882.src=null;_fes882.g=null;if(g)try{g.gain.setTargetAtTime(0.0001,now(),0.3);}catch(_e){}if(s)try{s.stop(now()+1.4);}catch(_e){}}_scegli96();}catch(_e){}}
+  // [giro 4134] dove siamo nella canzone della festa, in battiti (misurati sui due brani: 124 e 120 al minuto, primo colpo di cassa a 0,04 e 0,06 s); null se non suona
+  function battuta882(){const s=_fes882.src;if(!s||!ctx||_fes882.t0==null)return null;const m=_fes882.f===FES22?[124,0.036]:[120,0.06],d=s.buffer.duration,t=(now()-_fes882.t0-(ctx.outputLatency||0)+d)%d;return {bpm:m[0],b:(t-m[1])*m[0]/60};}
   // [giro 1010 — PO-476] L'INNO A CENTROCAMPO ha la sua musica: «Aeitian National Anthem» (Spring, CC0, opengameart.org), tagliato ai primi 9 s
   //   con dissolvenza (tools: ffmpeg, riga in LICENZE.json «altri» e in docs/governo/CREDITI-fonti.md). Parte quando la scena 3D alza
   //   __CPM_INNO206ON (squadre schierate), si spegne in dissolvenza quando scende o la partita lascia l'ingresso. Come festa882: indipendente
@@ -1147,7 +1149,7 @@ const AudioMgr=(function(){
     if(!_g172On()){if(el&&el.closest&&el.closest('button,[role="button"],a[href],.cpm-clickable,label'))play('ui.click');return;}
     const m=el&&el.closest&&el.closest('[data-suono]');if(!m)return;const tn=Date.now();if(tn-_ui172<450)return;_ui172=tn;
     play(m.getAttribute('data-suono')==='apri'?'ui.popup':'ui.confirm');}catch(_e){}}
-  return {unlock,risveglia,prepara3473,arrivo85,play,tocco,scene,ceremony,corteo2757,brano2562,festa882,inno,tema,ambiente,momento,dove,intro,tifo,tifoFase,ritmo,campo,cronaca,enterMatch,exitMatch,hushMatch,event,crowd:crowdLevel,notifyCue,vibrate,setSuspended,
+  return {unlock,risveglia,prepara3473,arrivo85,play,tocco,scene,ceremony,corteo2757,brano2562,festa882,battuta882,inno,tema,ambiente,momento,dove,intro,tifo,tifoFase,ritmo,campo,cronaca,enterMatch,exitMatch,hushMatch,event,crowd:crowdLevel,notifyCue,vibrate,setSuspended,
     ui:{click:()=>play('ui.click'),nav:()=>play('ui.nav'),back:()=>play('ui.back')},
     setOn,setVol,setMaster,toggleMute,getCfg,preview,debug,catalog:()=>Object.keys(SFX),cats:CATS};
 })();

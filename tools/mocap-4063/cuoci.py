@@ -11,8 +11,8 @@ def quat(R):
 def slerp(a,b,t):
     d=(a*b).sum(-1,keepdims=True);b=np.where(d<0,-b,b);q=a*(1-t)+b*t;return q/np.linalg.norm(q,axis=-1,keepdims=True)
 class Clip: pass
-def leggi(p):
-    m=B(p);c=Clip();c.m=m;c.dt=m.dt;R0=m.R[0];c.names=list(MAP);I=[m.i[MAP[k]] for k in c.names]
+def leggi(p,step=4):
+    m=B(p,step);c=Clip();c.m=m;c.dt=m.dt;R0=m.R[0];c.names=list(MAP);I=[m.i[MAP[k]] for k in c.names]
     c.q=quat(np.einsum('njab,jcb->njac',m.R[:,I],R0[I]));c.leg=np.linalg.norm(m.off[m.i['LeftLeg']]);c.fl=min(m.p('LeftToeBase')[5:,1].min(),m.p('RightToeBase')[5:,1].min());c.p=m.p('Hips').copy();c.p[:,1]-=c.fl;c.p/=c.leg
     c.h={k:(m.p(v)-m.p('Hips'))/c.leg for k,v in MAP.items()};return c
 def mulq(a,b):

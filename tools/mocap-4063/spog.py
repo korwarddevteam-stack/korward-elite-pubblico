@@ -1,24 +1,30 @@
-# feste nello spogliatoio: tre balli di persone vere (CMU 143_34, 141_12, 93_03), di fronte, sul posto, chiusi in giro
+# balli dello spogliatoio, seconda stesura (Antonio 1/1 «sembrano schizofrenici»): ripresa piena a 120 fotogrammi al secondo, lisciata, portata a velocita' COSTANTE sul tempo della musica (120 battiti), un giro intero chiuso con una sfumatura lunga
 from cuoci import *
-def sm(x,s):
-    r=int(4*s);k=np.exp(-.5*(np.arange(-r,r+1)/s)**2);k/=k.sum();return np.convolve(np.pad(x,r,mode='edge'),k,'valid')
-PEN=.25
-def giro(f,lo,hi,Tmin,Tmax,fade=6,vis=True):
-    c=leggi(f'bvh/{f}.bvh');q=c.q;P=c.p;best=(9,)
-    for a in range(lo,hi-Tmin):
-        for T in range(Tmin,min(Tmax,hi-a)+1):
-            if a+T+2>=len(q) or a<3:continue
-            e=sum((1-abs((q[a+k]*q[a+T+k]).sum(-1))).mean() for k in(-2,0,2))+.02*abs(P[a+T,1]-P[a,1])+PEN*np.hypot(*(P[a+T,[0,2]]-P[a,[0,2]]))
-            if e<best[0]:best=(e,a,T)
-    e,a,T=best;b=q[a:a+T,0];h=np.unwrap(np.arctan2(2*(b[:,0]*b[:,2]+b[:,3]*b[:,1]),1-2*(b[:,0]**2+b[:,1]**2)));h0=h.mean()
-    def pz(i,j):
-        Q=q[i:j].copy();p=P[i:j].copy();R=[gira(Q[k],p[k:k+1],-h0) for k in range(j-i)];return np.array([r[0] for r in R]),np.array([r[1][0] for r in R])
-    Q,p=pz(a,a+T);m=min(fade,a-1);Qa,pa=pz(a-m,a);d=p[-1]+(p[-1]-p[-2])-p[0]
-    p=p-np.linspace(0,1,T)[:,None]*(d*[1,0,1]);off=(pa[-1]+(pa[-1]-pa[-2])-p[0])*[1,0,1]
-    for k in range(m):
-        w=(k+1)/(m+1);w=w*w*(3-2*w);Q[T-m+k]=slerp(Q[T-m+k],Qa[k],w);p[T-m+k,1]=p[T-m+k,1]*(1-w)+pa[k,1]*w
-    p[:,[0,2]]-=p[:,[0,2]].mean(0);Q=np.concatenate([Q,Q[:1]]);p=np.concatenate([p,p[:1]])
-    for i in range(1,len(Q)):Q[i]=np.where((Q[i]*Q[i-1]).sum(-1,keepdims=True)<0,-Q[i],Q[i])
-    S=np.arange(len(Q))*c.dt;print(f,'da',a,'giro',T,'s',round(T*c.dt,2),'errore',round(float(e),4),'deriva',d.round(2),'strada',np.ptp(p,axis=0).round(2),'verso',np.degrees(h-h0).round()[::12]);return (S,Q,p),c.names
-C={};C['ballo'],N=giro('143_34',10,178,100,165);C['twist'],N=giro('141_12',24,130,60,104);C['assolo'],N=giro('93_03',14,104,38,46)
-glb('/tmp/cmu/spogliatoio.glb',C,N)
+BPM=120
+def gl(x,s):
+    r=int(4*s);k=np.exp(-.5*(np.arange(-r,r+1)/s)**2);k/=k.sum();y=np.pad(x,[(r,r)]+[(0,0)]*(x.ndim-1),mode='edge');return np.stack([np.tensordot(k,y[i:i+2*r+1],1) for i in range(len(x))])
+def ballo(f,a,b,battiti,fade,ls,fps=60):
+    """a,b = fotogrammi (a 120/s) di due istanti uguali del giro; fra loro «battiti» battiti; ls = lisciatura in secondi del ballo finito"""
+    c=leggi(f'bvh/{f}.bvh',1);q=c.q.copy()
+    for i in range(1,len(q)):q[i]=np.where((q[i]*q[i-1]).sum(-1,keepdims=True)<0,-q[i],q[i])
+    T=b-a;D=battiti*60/BPM;v=T*c.dt/D;s=ls*v/c.dt;lo,hi=max(3,a-fade-60),min(len(q),b+fade+60)
+    q=gl(q[lo:hi],s);q/=np.linalg.norm(q,axis=-1,keepdims=True);P=gl(c.p[lo:hi],s);a-=lo;b-=lo
+    w0=q[a:b,0];h=np.unwrap(np.arctan2(2*(w0[:,0]*w0[:,2]+w0[:,3]*w0[:,1]),1-2*(w0[:,0]**2+w0[:,1]**2))).mean()
+    Q=[];p=[]
+    for i in range(len(q)):
+        x,y=gira(q[i],P[i:i+1],-h);Q.append(x);p.append(y[0])
+    Q=np.array(Q);p=np.array(p);d=(p[b]-p[a])*[1,0,1];n=np.arange(len(p));p=p-((n-a)/T)[:,None]*d
+    # chiusura: gli ultimi «fade» prima di b vanno verso quelli prima di a
+    R=Q[a:b+1].copy();r=p[a:b+1].copy()
+    for k in range(fade+1):
+        i=T-fade+k;w=k/fade;w=w*w*w*(w*(6*w-15)+10);R[i]=slerp(R[i],Q[a-fade+k],w);r[i]=r[i]*(1-w)+p[a-fade+k]*w
+    r[:,[0,2]]-=r[:-1][:,[0,2]].mean(0)
+    for i in range(1,len(R)):R[i]=np.where((R[i]*R[i-1]).sum(-1,keepdims=True)<0,-R[i],R[i])
+    N=round(D*fps);S=np.arange(N+1)/fps;x=np.linspace(0,T,N+1);i=np.minimum(x.astype(int),T-1);g=x-i
+    Qf=slerp(R[i],R[i+1],g[:,None,None]);pf=r[i]*(1-g[:,None])+r[i+1]*g[:,None];Qf[-1]=Qf[0]*np.sign((Qf[-1]*Qf[0]).sum(-1,keepdims=True));pf[-1]=pf[0]
+    acc=2*np.degrees(np.arccos(np.clip(abs((Qf[1:]*Qf[:-1]).sum(-1)),0,1)))*fps
+    print(f,'velocita',round(v,2),'durata',D,'deriva',d.round(2),'strada',np.ptp(pf,axis=0).round(2),'gradi/s max per osso',dict(zip(c.names,acc.max(0).round().astype(int))))
+    return (S,Qf,pf),c.names
+if __name__=='__main__':
+    C={};C['ballo'],N=ballo('143_34',300,574,8,36,.035);C['assolo'],N=ballo('93_03',14*4+2,14*4+2+164,4,30,.045)
+    glb('/tmp/cmu/spogliatoio.glb',C,N)
