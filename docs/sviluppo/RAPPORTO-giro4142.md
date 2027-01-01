@@ -5,6 +5,8 @@ STATO: **sospeso, non da rilasciare**. Si riprende dopo la produzione (Antonio, 
 Richiesta: «valutiamo post produzione anche che l'azione può continuare dopo la respinta del portiere e quindi aprire un nuovo scenario, un gol in ribattuta, un intervento del difensore ecc, non deve mai dare la sensazione di un'azione mozzata».
 Scelta di Antonio (scheda, 1/1/2027): «Niente, punteggio invariato». Le ribattute mostrano in modo diverso un gol già deciso dalla partita; nessuna probabilità cambia.
 
+Parere di Antonio sui due video (1/1/2027, 22:22 di Roma): «Belle le respinte / ribattute».
+
 ## Cosa c'è (interruttore `__CPM_NO_G4142` = gioco di prima)
 - **Il difensore spazza** (src/12, `_rib4142`): su tiro dell'eroe respinto, il raccoglitore già scelto corre sul pallone e lo calcia via, lontano dalla porta. Il finale parte subito, con pallone e punto del calcio nel quadro.
 - **Gol sulla ribattuta** (src/12 `_rg4142`, src/15 `_rib4142`): un gol già deciso su tiro a terra, da 72 a 90 di avanzamento e senza assist, in circa un caso su otto si vede come parata in tuffo, rimbalzo e secondo tiro dell'eroe. Scelta seminata su nome, stagione, settimana e minuto. Il portiere resta a terra; chi rientra gira attorno a chi è fermo (`_sep4142`).
