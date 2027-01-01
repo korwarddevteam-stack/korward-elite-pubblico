@@ -21,12 +21,14 @@ async function prova(nome, locale, dati, atteso, due) {
     await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html`, { waitUntil: 'load', timeout: 120000 });
     await page.waitForFunction(() => document.querySelectorAll('#root button').length > 1, null, { timeout: 60000 });
     return page.evaluate(() => {
-      return { lang: window.__CPM_LANG, motore: !!window.__LINGUA, scelta: window.__CPM_LINGUA_APERTA }; });
+      return { lang: window.__CPM_LANG, motore: !!window.__LINGUA, scelta: window.__CPM_LINGUA_APERTA,
+        /* [giro 3412] le scritte 3D (palco, tabelloni) stanno su tele OffscreenCanvas: in inglese anche quelle */
+        tela: (() => { const x = document.createElement('canvas').getContext('2d'); return x.measureText('COPPA NAZIONALE').width === x.measureText('NATIONAL CUP').width; })() }; });
   };
   const giri = [await apri()];
   if (due) { await page.evaluate(s => { for (const [k, v] of Object.entries(s)) if (/^cpm-v3/.test(k)) localStorage.setItem(k, v); }, save); giri.push(await apri()); }
-  const ok = giri.every(g => g.lang === atteso && g.motore === (atteso === 'en') && g.scelta) && (atteso === 'en' || !chieste.length) && !err.length;
-  console.log(`${ok ? 'ok ' : 'NO '} ${nome}: atteso ${atteso}, avuto ${giri.map(g => g.lang + (g.motore ? '+dizionario' : '')).join(' poi ')}${err.length ? ' · errori ' + err.join(' | ') : ''}`);
+  const ok = giri.every(g => g.lang === atteso && g.motore === (atteso === 'en') && g.tela === (atteso === 'en') && g.scelta) && (atteso === 'en' || !chieste.length) && !err.length;
+  console.log(`${ok ? 'ok ' : 'NO '} ${nome}: atteso ${atteso}, avuto ${giri.map(g => g.lang + (g.motore ? '+dizionario' : '') + (g.tela ? '+tele 3D' : '')).join(' poi ')}${err.length ? ' · errori ' + err.join(' | ') : ''}`);
   if (!ok) guai.push(nome);
   await ctx.close();
 }

@@ -4,18 +4,24 @@
    riceve l'italiano di partenza. Generato in assets/lingua/en.js da tools/lingua-build.mjs: non modificare quello. */
 (function(){
   var W=window,D=W.__CPM_EN||{},ES=Object.create(null),NO=Object.create(null),CAPS=Object.create(null),MI=Object.create(null),IDX=Object.create(null),GEN=[];
-  var LET=/\p{L}/u,SLOT=/\{(\w+)\}/g,CORE=/^([^\p{L}\p{N}{]*)([\s\S]*?)([^\p{L}\p{N}}]*)$/u;
-  var nucleo=function(s){var m=s.length<4000?CORE.exec(s):null;return m?[m[1],m[2],m[3]]:['',s,''];};
+  var LET=/\p{L}/u,SLOT=/\{(\w+)\}/g;
+  /* [giro 4150 · PO-4377] il dizionario si prepara a ogni avvio in inglese (22 mila voci): si guarda segno per segno invece che con le espressioni
+     regolari, e le parole solo italiane arrivano gia' pronte dalla build. Stesse tabelle, stesse traduzioni (guardiano lingua-pronta-4150). */
+  var SEGNI=Object.create(null);/* 2 lettera, 1 cifra, 0 altro */
+  var segno=function(s,i){var c=s.charCodeAt(i);if(c<128)return (c>96&&c<123)||(c>64&&c<91)?2:c>47&&c<58?1:0;
+    if(c>=0xD800&&c<=0xDFFF)c=c<0xDC00?s.codePointAt(i):i?s.codePointAt(i-1):c;
+    var v=SEGNI[c];if(v===undefined){var x=String.fromCodePoint(c);v=SEGNI[c]=LET.test(x)?2:/\p{N}/u.test(x)?1:0;}return v;};
+  var nucleo=function(s){var N=s.length,i=0,j=N;if(N>=4000)return ['',s,''];while(i<N&&s[i]!=='{'&&!segno(s,i))i++;while(j>i&&s[j-1]!=='}'&&!segno(s,j-1))j--;return [s.slice(0,i),s.slice(i,j),s.slice(j)];};
   var esc=function(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');};
   var parole=function(s){return s.toLowerCase().match(/[\p{L}\p{N}]+/gu)||[];};
   /* le frasi con valori entrano due volte: intere e senza i segni ai bordi (il gioco a volte toglie la faccina o aggiunge un punto) */
-  var voci=[];(function(){for(var k in D){voci.push([k,D[k]]);if(/\{\w+\}/.test(k)){var a=nucleo(k),b=nucleo(D[k]);if(a[1]&&b[1]&&(a[0]||a[2]))voci.push([a[1],b[1]]);}}})();
+  var voci=[];(function(){for(var k in D){voci.push([k,D[k]]);if(k.indexOf('{')>=0&&/\{\w+\}/.test(k)){var a=nucleo(k),b=nucleo(D[k]);if(a[1]&&b[1]&&(a[0]||a[2]))voci.push([a[1],b[1]]);}}})();
   (function(){for(var z=0;z<voci.length;z++){var k=voci[z][0],v=voci[z][1];
-    if(/\{\w+\}/.test(k)){
+    if(k.indexOf('{')>=0&&/\{\w+\}/.test(k)){
       var lit=k.replace(SLOT,'\u0000'),pz=lit.split('\u0000'),best='',n=0;
-      pz.forEach(function(p,i){n+=(p.match(/\p{L}/gu)||[]).length;var ws=p.match(/[\p{L}\p{N}]+/gu)||[];ws.forEach(function(w,j){
-        if(j===0&&i>0&&/^[\p{L}\p{N}]/u.test(p))return;if(j===ws.length-1&&i<pz.length-1&&/[\p{L}\p{N}]$/u.test(p))return;
-        if(w.length>best.length)best=w;});});
+      pz.forEach(function(p,i){/* la parola piu' lunga non attaccata a un valore */
+        for(var a=0,N=p.length,q;a<N;){if(!segno(p,a)){a++;continue;}q=a;while(a<N){var g=segno(p,a);if(!g)break;if(g===2)n++;a+=p.charCodeAt(a)>>10===54?2:1;}
+          if((q===0&&i>0)||(a>=N&&i<pz.length-1))continue;if(a-q>best.length)best=p.slice(q,a);}});
       var nomi=[];k.replace(SLOT,function(_,a){nomi.push(a);return '';});
       var o={k:k,v:v,n:n,nomi:nomi,pz:pz,re:null};
       if(n<2)continue;if(best){best=best.toLowerCase();(IDX[best]=IDX[best]||[]).push(o);}else GEN.push(o);
@@ -23,7 +29,8 @@
   }})();
   /* parole che nel dizionario stanno solo dalla parte italiana: quante ne restano in una frase tradotta dice quanto la traduzione e' riuscita */
   var ITA=Object.create(null);
-  (function(){var en=Object.create(null),k,q=/[a-zà-ùA-ZÀ-Ù]+/g;for(k in D)(D[k].toLowerCase().match(q)||[]).forEach(function(w){en[w]=1;});
+  if(W.__CPM_ITA)W.__CPM_ITA.split(' ').forEach(function(w){ITA[w]=1;});/* le prepara tools/lingua-build.mjs */
+  else (function(){var en=Object.create(null),k,q=/[a-zà-ùA-ZÀ-Ù]+/g;for(k in D)(D[k].toLowerCase().match(q)||[]).forEach(function(w){en[w]=1;});
     for(k in D)(k.match(q)||[]).forEach(function(w){if(w.length>1&&w===w.toLowerCase()&&!en[w])ITA[w]=1;});})();
   var resti=function(s){var n=0;(s.match(/[a-zà-ùA-ZÀ-Ù]+/g)||[]).forEach(function(w,i){if(ITA[w]||(i===0&&ITA[w.toLowerCase()]))n++;});return n;};
   var rx=function(o){return o.re||(o.re=new RegExp('^'+o.pz.map(function(x,i){return (i?(/\p{L}$/u.test(o.pz[i-1])||/^\p{L}/u.test(x)?'(\\S*?)':'([\\s\\S]*?)'):'')+esc(x);}).join('')+'$'));};
@@ -127,7 +134,8 @@
     f.__lingua=true;React.createElement=f;
   }
   /* canvas */
-  try{var C=W.CanvasRenderingContext2D.prototype;['fillText','strokeText','measureText'].forEach(function(k){var o=C[k];C[k]=function(s){if(typeof s==='string'&&s.length>1){var r=tr(s);if(r!==s){var a=Array.prototype.slice.call(arguments);a[0]=r;return o.apply(this,a);}}return o.apply(this,arguments);};});}catch(_e){}
+  /* [giro 3412] dal giro 3981 le tele create dal codice sono OffscreenCanvas: hanno un contesto loro, e palco, tabelloni e striscioni 3D restavano in italiano */
+  ['CanvasRenderingContext2D','OffscreenCanvasRenderingContext2D'].forEach(function(K){try{if(!W[K])return;var C=W[K].prototype;['fillText','strokeText','measureText'].forEach(function(k){var o=C[k];C[k]=function(s){if(typeof s==='string'&&s.length>1){var r=tr(s);if(r!==s){var a=Array.prototype.slice.call(arguments);a[0]=r;return o.apply(this,a);}}return o.apply(this,arguments);};});}catch(_e){}});
   /* testo scritto a mano, e testo riletto: chi scrive passa dal dizionario, chi legge riceve l'italiano */
   var indietro=function(t){var a=t.trim();if(!a)return t;var r=REV.get(a);if(r!==undefined)return t.replace(a,function(){return r;});var n=nucleo(a);r=REV.get(n[1]);return r!==undefined?t.replace(n[1],function(){return r;}):t;};
   try{
