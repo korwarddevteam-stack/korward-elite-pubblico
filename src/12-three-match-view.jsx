@@ -20864,7 +20864,7 @@ const _mx47=clamp(Math.max(Math.min(_rm.position.x+_lead54,AWAY_GOAL_X-13),ball.
               snap d'ingresso (gi14: ancora stantia → asse sbagliato → corpo piazzato 10u oltre lo spot vero). */
            const _kick0=(actType==="penalty"||actType==="freekick");
            {const _lb0=sr.current.ball;
-            if(!sr.current._spB0||!_kick0)sr.current._spB0={x:(_lb0&&_lb0.position.x)||hero.position.x,z:(_lb0&&_lb0.position.z)||hero.position.z};}
+            if(!sr.current._spB0||!_kick0)sr.current._spB0=_lb0&&(_lb0.position.x||_lb0.position.z)&&!(typeof window!=='undefined'&&window.__CPM_NO_G4132)?{x:_lb0.position.x,z:_lb0.position.z}:{x:(_lb0&&_lb0.position.x)||hero.position.x,z:(_lb0&&_lb0.position.z)||hero.position.z};}/* [giro 4132, rosso __CPM_NO_G4132] col pallone a z 0 esatto lo zero valeva «manca» e la rincorsa si ancorava all'eroe stesso: usciva dal campo di centinaia di metri. Il pallone fermo sul centrocampo (0,0) resta «non ancora al suo posto»: e' il primo fotogramma dopo il gioco fluido. Guardiano punizione-centro-4132 */
            if(_pen3210&&!_kick0)sr.current._spB0={x:_DX3210,z:0};
            const _bx=sr.current._spB0.x,_bz=sr.current._spB0.z;
            let _ax=AWAY_GOAL_X-_bx,_az=-_bz;const _aL=Math.hypot(_ax,_az)||1;_ax/=_aL;_az/=_aL;/* direzione pallone→porta */
