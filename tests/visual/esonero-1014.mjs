@@ -16,8 +16,9 @@ const take = (src, re, nome) => { const m = src.match(re); if (!m) { console.err
 const codice = [
   take(s08, /const COACH_NAMES=\[[^\n]*\n/, 'COACH_NAMES'),
   take(s08, /const COACH_STYLES=\[[\s\S]*?\n\];\n/, 'COACH_STYLES'),
+  take(s08, /function cognomiMister4030\(club,h\)[\s\S]*?\n(?=function misterUsati215)/, 'cognomiMister4030'),
   take(s08, /function misterUsati215\(p\)[^\n]*\n/, 'misterUsati215'),
-  take(s08, /function misterLibero215\(nome,p,h\)[^\n]*\n[^\n]*\n[^\n]*\n/, 'misterLibero215'),
+  take(s08, /function misterLibero215\(nome,p,h(?:,club)?\)[^\n]*\n[^\n]*\n[^\n]*\n/, 'misterLibero215'),
   take(s08, /const _g1014=[\s\S]*?(?=function coachDiClub23)/, 'blocco 1014'),
 ].join('\n');
 const ctx = { window: process.env.CPM_NO_G1014 ? { __CPM_NO_G1014: true } : {}, Math, String, Array, Object, Set, NAME_BY_NAT: { '🇮🇹': { last: ['Rossi', 'Bruni', 'Neri', 'Galli'] } } };
