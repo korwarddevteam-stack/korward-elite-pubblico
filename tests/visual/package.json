@@ -1857,6 +1857,7 @@
     "macchina-755": "node macchina-755.mjs",
     "stempiati-554": "node stempiati-554.mjs && CPM_NO554=1 node stempiati-554.mjs",
     "mister-578": "node mister-578.mjs",
+    "mister-filo": "node mister-filo.mjs && node mister-filo.mjs --rosso",
     "teste-568": "node teste-568.mjs && CPM_NO568=1 node teste-568.mjs",
     "teste-597": "node teste-597.mjs && CPM_NO597=1 node teste-597.mjs",
     "basetta-620": "node basetta-620.mjs && CPM_NO620=1 node basetta-620.mjs",
