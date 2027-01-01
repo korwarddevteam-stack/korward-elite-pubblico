@@ -8,3 +8,10 @@
 - cross-vicino-1808: nuovo caso 4071 (verde fino a 0,9, rosso oltre 0,93), e il momento giudicato è il primo arrivo del pallone. Verde 3 volte su 3.
 - cross-lungo-2116: ora l'eroe corre da chi ha segnato, quindi anche col rosso la camera torna, ma più tardi. Si giudica l'attesa dopo la rete: verde 1,3 s, rosso 2,1 s.
 - deviato-dritto-2956: la deviazione provocata cerca fra sei punti di tiro, perché su GitHub i difensori partono da posti diversi. Il verde vale in tutti i punti provati.
+
+# Giro 4072 · PO-4299 — Lo stesso sui cross dal fondo, e il compagno resta grande
+
+GitHub ha mostrato due limiti del 4071: in scena 17 il compagno scendeva a 0,138 dello schermo (limite 0,14) e il rosso ballava. Cercando un caso fermo è uscito il difetto grosso: **sui cross dal fondo (92,12 e 92,88) chi riceve era del tutto fuori quadro** (1,58-2,06 del mezzo schermo).
+Ora lo sguardo parte prima (quando chi riceve è a metà strada dal bordo), l'ottica si apre solo se pallone e compagno non ci stanno insieme, e dopo il colpo si richiude più in fretta. Otto punti di cross: bordo 0,77-0,92, altezza 0,146-0,175 (misurati con la chiusura a 4/s; la consegna usa 2,5/s, più prudente sul bordo: scena 17 0,81 e 0,168; dal fondo 0,88-0,90 e 0,135-0,141).
+
+**deviazione-804**: su GitHub una deviazione su cinque non si vedeva, ogni volta in una partita diversa. Il difensore parte da 2,1 a 3,7 u, al limite della corsa vera fissata dal 3943; appena oltre il 3D rinuncia, ed è giusto. La prova rigioca una volta la sola partita con una rinuncia «lontano»; ogni altro motivo resta rosso.
