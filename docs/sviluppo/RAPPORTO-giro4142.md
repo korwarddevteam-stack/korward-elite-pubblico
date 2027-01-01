@@ -1,6 +1,6 @@
 # Giro 4142 · PO-4369 — l'azione continua dopo la respinta del portiere
 
-Base: 7.999.859. Interruttore `__CPM_NO_G4142` = gioco di prima. Guardiano `npm run respinta-4142` (verde e rosso), confronto fra partite `npm run ribattute-uguali-4142`.
+Base: 7.999.861. Interruttore `__CPM_NO_G4142` = gioco di prima. Guardiano `npm run respinta-4142` (verde e rosso), confronto fra partite `npm run ribattute-uguali-4142`.
 
 Richieste di Antonio (1/1/2027): «l'azione può continuare dopo la respinta del portiere … non deve mai dare la sensazione di un'azione mozzata» · «Niente, punteggio invariato» (scheda) · «Belle le respinte / ribattute» · «Le respinte / ribattute riusciamo a farle entrare?» · «Le respinte e ribattute non devono essere tutte uguali ovviamente» · «Fanne di più se possibile» · «Ok ribattute, post produzione inventane altre» (23:30 di Roma: le dieci del video sono approvate).
 
@@ -12,7 +12,7 @@ Richieste di Antonio (1/1/2027): «l'azione può continuare dopo la respinta del
 - Tutto è seminato sulla scena: nessun sorteggio nuovo, nessun campo nel salvataggio.
 
 ## Misure sul banco
-- Partite intere con la funzione accesa e spenta: 3 su 3 identiche (3-2, 3-0, 0-4) per punteggio, gol e azioni dell'eroe; 2 ribattute e 2 spazzate; nessun errore di pagina.
+- Partite intere con la funzione accesa e spenta: 5 su 5 identiche (3-2, 3-0, 0-4, 2-1, 1-0) per punteggio, gol e azioni dell'eroe; 2 ribattute e 3 seguiti dopo la parata; nessun errore di pagina.
 - Calcio al piede: 0,38-0,85 u nell'istante del contatto.
 - Otto parate forzate di fila: eroe alto, lungo, fallo, compagno largo, porta, eroe palo, lungo, alto.
 
@@ -35,6 +35,7 @@ Effetto da sapere: quando il portiere respinge restando in piedi (gi10), prima a
 ## Rossi che non vengono da qui (provati sulla 859)
 - `parata-vicina-2712`: rosso uguale sulla 859.
 - `intorno-portiere-2725`, scena del pallone che rotola: a macchina carica balla anche sulla 859; a macchina libera 0 fotogrammi.
+- `respinta-1275` (soglia 84): 83,9 e 90,2 sulla 859, 87,9 e 82,3 qui: balla da sola.
 - `gol-subito-2121`: a volte il pallone non entra; la scena non passa da questo giro (gol subito, non parata).
 
 ## Voce nuova per il backlog
