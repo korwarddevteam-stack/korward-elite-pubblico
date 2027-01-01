@@ -39,7 +39,7 @@ const v = await page.evaluate(({ rosso, n }) => {
     if (!w.name || !w.club) { out.senzaNome++; continue; }
     if (sp.playerWins) {
       out.eroeVinti++;
-      if (sp.kind !== 'assist' || !(w.assists > sp.rivalAssists)) { out.regalati++; if (out.esempi.length < 3) out.esempi.push(`regalo S.${season} ${sp.kind}`); }
+      if (sp.kind !== 'assist' || !(w.assists > sp.rivalAssists || (w.assists === sp.rivalAssists && Array.isArray(sp.pari) && sp.pari.length))) { out.regalati++; if (out.esempi.length < 3) out.esempi.push(`regalo S.${season} ${sp.kind}`); }
     } else {
       if (w.name === p.name) out.eroeSuAltri++;
       const cl = st.find(c => c.n === w.club);

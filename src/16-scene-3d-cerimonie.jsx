@@ -10493,10 +10493,10 @@ function GalaStage3D({beat,heroWins,avatarId=0,seed=7,act=0,senzaCorpi=false}){
    restano a un tocco. Rosso __CPM_NO_G2992 = la sequenza di prima. Guardiano stagione-2992. */
 const _g2992=()=>_g2990()&&!(typeof window!=='undefined'&&window.__CPM_NO_G2992);
 /* i premi della serata, uno per riga: titolo, vincitore, il tuo posto (0 = vinto, -1 = fuori dal podio) */
-function premi2992(a){const o=[];if(!a)return o;const p=(t,r)=>{r=(r||[]).filter(Boolean);if(r[0])o.push({t,chi:r[0].name,tu:r.findIndex(x=>x.isPlayer)});},t3=x=>x&&Array.isArray(x.top3)&&x.top3.length===3?x.top3:[];
-  p("Trofeo d'Oro",t3(a.palloneOro));p("Re dei Bomber",t3(a.scarpaOro));p("MVP della stagione",t3(a.leagueMvp));p("Capocannoniere",t3(a.leagueTopScorer));
+function premi2992(a){const o=[];if(!a)return o;const p=(t,r,pa)=>{r=(r||[]).filter(Boolean);const _pa=(pa||[]).filter(x=>x&&x.name);/* [giro 4114] titolo diviso: si dice */if(r[0])o.push({t:(_pa.length&&r[0].isPlayer)?t+" (a pari merito)":t,chi:r[0].name,tu:r.findIndex(x=>x.isPlayer)});},t3=x=>x&&Array.isArray(x.top3)&&x.top3.length===3?x.top3:[];
+  p("Trofeo d'Oro",t3(a.palloneOro));p("Re dei Bomber",t3(a.scarpaOro),a.scarpaOro&&a.scarpaOro.pari);p("MVP della stagione",t3(a.leagueMvp));p("Capocannoniere",t3(a.leagueTopScorer),a.leagueTopScorer&&a.leagueTopScorer.pari);
   if(a.leagueYoung&&a.leagueYoung.isYoungEligible)p("Giovane dell'Anno",[a.leagueYoung.winner]);
-  if(a.special&&a.special.winner&&a.special.winner.name)p(a.special.title,[a.special.winner]);
+  if(a.special&&a.special.winner&&a.special.winner.name)p(a.special.title,[a.special.winner],a.special.pari);
   return o;}
 const pulito2992=(t)=>_pulita2940(String(t||"")).replace(/\s+/g," ").trim();
 const podio2992=(a)=>premi2992(a).some(x=>x.tu>=0);
@@ -10679,7 +10679,8 @@ function SeasonAwardsScreen({awards,player,season,club,onContinue,richiesta}){/*
        __CPM_NO_TOCCO201: la busta torna automatica (1,6 s per posizione). */
     if(!(typeof window!=='undefined'&&window.__CPM_NO_TOCCO201))return;
     const ts=[1,2,3].map(k=>setTimeout(()=>setB199(x=>x.g===g51?{g:g51,rv:Math.max(x.rv,k)}:x),k*1600));return()=>ts.forEach(clearTimeout);},[g51]);
-  const _galaRow=(idx,medal,big)=>{const c=_galaTop3[idx];if(!c)return null;const _me=!!c.isPlayer;return(
+  const _galaRow=(idx,medal,big)=>{const c=_galaTop3[idx];if(!c)return null;const _me=!!c.isPlayer;
+    if(_actG&&(_actG.key==="capo"||_actG.key==="scarpa")&&typeof posto4114==="function")medal=["🥇","🥈","🥉"][posto4114(_galaTop3,idx)]||medal;/* [giro 4114] a pari gol la stessa medaglia */return(
     <div key={idx} style={{display:"flex",alignItems:"center",gap:10,padding:big?"12px 14px":"9px 12px",borderRadius:RAD.md,marginBottom:6,background:_me?"linear-gradient(135deg,#3b2a07,#5b420c)":"rgba(255,255,255,0.06)",border:`1px solid ${_me?"#d4a017":"rgba(255,255,255,0.12)"}`,animation:"logoIn 0.5s ease-out"}}>
       <span style={{fontSize:big?26:18}}>{medal}</span>
       {/* [7.946] il viso della libreria SVG accanto al nome: niente CH38, e si riconosce chi e' */}
@@ -10758,13 +10759,13 @@ function SeasonAwardsScreen({awards,player,season,club,onContinue,richiesta}){/*
                   {_fig(me&&me.name,true,34)}
                   {n0!=null&&<div style={{fontSize:28,fontWeight:FW.black,color:TH.text,fontVariantNumeric:"tabular-nums",lineHeight:1}}>{n0}</div>}
                   <div style={{minWidth:0}}>
-                    <div style={{fontSize:FS.body,fontWeight:FW.black,color:(_no108("02")?TH.primary:TINTE.oro)}}>Il premio è tuo</div>
+                    <div style={{fontSize:FS.body,fontWeight:FW.black,color:(_no108("02")?TH.primary:TINTE.oro)}}>{(!_no4114()&&(mom.a.key==="capo"||mom.a.key==="scarpa")&&rows[1]&&rows[1].goals===me.goals)?"Il premio è tuo, a pari merito":"Il premio è tuo"}</div>{/* [giro 4114] */}
                     <div style={{fontSize:FS.caption,color:TH.muted,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{(player&&player.name)||""}{me&&me.club?" · "+me.club:""}{n0!=null?" · "+n0+" gol":""}</div>
                   </div>
                 </div>
                 {rows.length>1&&<div style={{display:"flex",gap:10,flexWrap:"wrap",borderTop:"1px solid "+TH.divider,paddingTop:6}}>
                   {rows.slice(1,3).map((c,j)=>(<div key={j} style={{display:"flex",alignItems:"center",gap:5,fontSize:FS.caption,color:TH.muted,minWidth:0}}>
-                    {_fig(c.name,false,18)}<span style={{whiteSpace:"nowrap"}}>{(j+2)+"° "+c.name}{c.goals!=null?" · "+c.goals:""}{c.goals!=null&&rows.some((x,k)=>k!==j+1&&x&&x.goals===c.goals)?" (pari merito)":""}</span></div>))}
+                    {_fig(c.name,false,18)}<span style={{whiteSpace:"nowrap"}}>{((!_no4114()&&c.goals!=null&&(mom.a.key==="capo"||mom.a.key==="scarpa"))?posto4114(rows,j+1)+1:j+2)+"° "+c.name}{c.goals!=null?" · "+c.goals:""}{c.goals!=null&&rows.some((x,k)=>k!==j+1&&x&&x.goals===c.goals)?" (pari merito)":""}</span></div>))}
                 </div>}
               </div>
               <Btn v="primary" fw onClick={()=>{if(g51>=N&&!_altri51.length)_chiudi();else setG51(x=>x+1);}}>{g51<N?"Prossimo premio →":_altri51.length?"Gli altri premi →":"Vai al bilancio della stagione →"}</Btn>
@@ -10833,7 +10834,7 @@ function SeasonAwardsScreen({awards,player,season,club,onContinue,richiesta}){/*
               {!_actG.single&&galaN>=1&&_galaRow(2,"🥉",false)}
               {!_actG.single&&galaN>=2&&_galaRow(1,"🥈",false)}
               {galaN>=3&&_galaRow(0,"🥇",true)}
-              {galaN>=3&&_galaTop3[0]&&_galaTop3[0].isPlayer&&(<div style={{textAlign:"center",fontSize:FS.body,color:"#fde68a",fontWeight:900,margin:"8px 0 2px",animation:"logoIn 0.6s ease-out"}}>{_actG.key==="oro"?"🎉 Il Trofeo d'Oro è TUO — la notte che sognavi da bambino.":`🎉 ${_actG.title}: il premio è TUO!`}</div>)}
+              {galaN>=3&&_galaTop3[0]&&_galaTop3[0].isPlayer&&(<div style={{textAlign:"center",fontSize:FS.body,color:"#fde68a",fontWeight:900,margin:"8px 0 2px",animation:"logoIn 0.6s ease-out"}}>{_actG.key==="oro"?"🎉 Il Trofeo d'Oro è TUO — la notte che sognavi da bambino.":((_actG.key==="capo"||_actG.key==="scarpa")&&!_no4114()&&_galaTop3[1]&&_galaTop3[1].goals===_galaTop3[0].goals?`🎉 ${_actG.title}: il premio è TUO, a pari merito con ${nomi4114(primi4114(_galaTop3).filter(x=>!x.isPlayer))}!`:`🎉 ${_actG.title}: il premio è TUO!`)}</div>)}
               <div style={{marginTop:12}}>
                 {galaN<3&&<Btn v="primary" fw onClick={()=>setGalaN(n=>n+1)}>{galaN===1?"Il secondo posto…":"…e il vincitore è"}</Btn>}
                 {galaN>=3&&<Btn v="primary" fw onClick={_galaNext}>{_galaLast?"Vai alla cerimonia dei premi →":"Il prossimo premio →"}</Btn>}
@@ -10888,7 +10889,7 @@ function SeasonAwardsScreen({awards,player,season,club,onContinue,richiesta}){/*
             {mie.map(a=>{const me=a.rows&&a.rows[0];return(<div key={a.key} style={{display:"flex",alignItems:"center",gap:10}}>
               {(()=>{try{return <Figurina tipo="giocatore" chiave={(player&&player.name)||"eroe"} larg={30}/>;}catch(_e){return null;}})()}
               <div style={{minWidth:0,flex:1}}><div style={{fontSize:FS.body,fontWeight:FW.black,color:TH.text}}>{a.e} {a.title}</div>
-                <div style={{fontSize:FS.caption,color:TH.muted}}>{(a.key==="oro"||a.key==="scarpa")?"Europa":lg}{me&&me.goals!=null?` · ${me.goals} gol`:""}</div></div>
+                <div style={{fontSize:FS.caption,color:TH.muted}}>{(a.key==="oro"||a.key==="scarpa")?"Europa":lg}{me&&me.goals!=null?` · ${me.goals} gol`:""}{(()=>{/* [giro 4114] premio diviso: si dice con chi */const _pa=((a.key==="capo"?leagueTopScorer:a.key==="scarpa"?scarpaOro:null)||{}).pari||[];return _pa.length&&!_no4114()?" · a pari merito con "+nomi4114(_pa):"";})()}</div></div>
               <span style={{fontSize:FS.caption,fontWeight:FW.black,color:TH.txAmber,background:TH.bgAmber,borderRadius:RAD.pill,padding:"2px 8px"}}>1°</span></div>);})}
             {xi&&<div style={{display:"flex",alignItems:"center",gap:10}}><span style={{fontSize:22,width:30,textAlign:"center"}}>📋</span><div style={{fontSize:FS.body,fontWeight:FW.bold,color:TH.text}}>Squadra dell'anno · {lg}</div></div>}
             {gv&&<div style={{display:"flex",alignItems:"center",gap:10}}><span style={{fontSize:22,width:30,textAlign:"center"}}>💎</span><div style={{fontSize:FS.body,fontWeight:FW.bold,color:TH.text}}>Giovane dell'anno · {lg}</div></div>}
@@ -10903,7 +10904,7 @@ function SeasonAwardsScreen({awards,player,season,club,onContinue,richiesta}){/*
         <div style={{marginBottom:10}}>
           <div style={{fontSize:FS.caption,fontWeight:800,color:TH.text,marginBottom:4}}>⚽ Capocannoniere</div>
           <Podio23 righe={leagueTopScorer?.top3} label="gol" extra={c=>c.club} pari/>
-          {leagueTopScorer?.playerWins&&<div style={{marginTop:4,padding:"6px 10px",background:TH.winBg,borderRadius:RAD.sm,fontSize:FS.caption,fontWeight:800,color:TH.txGreen}}>🥇 Sei il capocannoniere della {lg}!</div>}
+          {leagueTopScorer?.playerWins&&<div style={{marginTop:4,padding:"6px 10px",background:TH.winBg,borderRadius:RAD.sm,fontSize:FS.caption,fontWeight:800,color:TH.txGreen}}>{(leagueTopScorer.pari||[]).length?<>🥇 Sei il capocannoniere della {lg}, a pari merito con {nomi4114(leagueTopScorer.pari)}!</>:<>🥇 Sei il capocannoniere della {lg}!</>}</div>}{/* [giro 4114] titolo diviso */}
           {!leagueTopScorer?.playerWins&&(leagueTopScorer?.playerPos||0)>2&&<div style={{fontSize:FS.caption,color:TH.muted,marginTop:3,textAlign:"right"}}>La tua posizione: {(leagueTopScorer?.playerPos||0)+1}ª · {(typeof leagueGoalsOf==="function"?leagueGoalsOf(player):(player.goals||0))} gol in campionato</div>}{/* [7.9.2] gol di LEGA (player.goals somma tutte le competizioni) */}
         </div>
 
@@ -10921,7 +10922,7 @@ function SeasonAwardsScreen({awards,player,season,club,onContinue,richiesta}){/*
             <span style={{fontSize:22}}>{special.e}</span>
             <div style={{minWidth:0}}>
               <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.2,fontWeight:_W1380}}>Premio a sorpresa · {special.title}</div>
-              <div style={{fontSize:FS.small,fontWeight:700,color:special.playerWins?TH.txAmber:TH.text}}>{special.playerWins?"Il premio è tuo!":special.winner.name}</div>
+              <div style={{fontSize:FS.small,fontWeight:700,color:special.playerWins?TH.txAmber:TH.text}}>{special.playerWins?((special.pari||[]).length?"Il premio è tuo, a pari merito con "+nomi4114(special.pari):"Il premio è tuo!"):special.winner.name}</div>
               <div style={{fontSize:FS.caption,color:TH.muted}}>{special.winner.club||""}{special.winner.assists!=null?` · ${special.winner.assists} assist`:""}</div>
             </div>
           </div>
@@ -10960,7 +10961,7 @@ function SeasonAwardsScreen({awards,player,season,club,onContinue,richiesta}){/*
         {!scarpaOro.playerWins&&scarpaOro.playerPos>2&&(
           <div style={{marginTop:6,fontSize:FS.caption,color:TH.muted,textAlign:"right"}}>La tua posizione europea: {scarpaOro.playerPos+1}ª · {scarpaOro.playerGoals??(player.goals||0)} gol di campionato</div>
         )}
-        {scarpaOro.playerWins&&<div style={{marginTop:8,padding:"8px 12px",background:TH.winBg,borderRadius:RAD.sm,fontSize:FS.small,fontWeight:800,color:TH.txGreen,textAlign:"center"}}>🥇 Capocannoniere d'Europa! La Re dei Bomber è tua!</div>}
+        {scarpaOro.playerWins&&<div style={{marginTop:8,padding:"8px 12px",background:TH.winBg,borderRadius:RAD.sm,fontSize:FS.small,fontWeight:800,color:TH.txGreen,textAlign:"center"}}>{(scarpaOro.pari||[]).length?"🥇 Capocannoniere d'Europa a pari merito con "+nomi4114(scarpaOro.pari)+": il Re dei Bomber è anche tuo!":"🥇 Capocannoniere d'Europa! La Re dei Bomber è tua!"}</div>}
       </Card>
 
       <Card style={{marginBottom:10,padding:"14px 16px",background:palloneOro.playerWins?"rgba(245,158,11,0.13)":TH.card,border:palloneOro.playerWins?("1.5px solid "+"rgba(245,158,11,0.5)"):"1px solid "+TH.cardBorder}}>
@@ -11264,7 +11265,7 @@ function SeasonEndScreen({data,player,onNewSeason,onRetire,notifBusy,farewell,av
        classifiche europee — gol di campionato — non il totale di tutte le competizioni, che rendeva la riga
        incoerente col podio subito sopra. */
     awards.palloneOro?.playerWins&&{e:"🏆",label:"Trofeo d'Oro",sub:`${awards.playerLeagueGoals??playerStats.goals}⚽ ${awards.playerLeagueAssists??playerStats.assists}🎯 · miglior giocatore d'Europa`},
-    awards.scarpaOro?.playerWins&&{e:"👟",label:"Re dei Bomber",sub:`Capocannoniere d'Europa con ${awards.playerLeagueGoals??playerStats.goals} gol`},
+    awards.scarpaOro?.playerWins&&{e:"👟",label:"Re dei Bomber",sub:`Capocannoniere d'Europa con ${awards.playerLeagueGoals??playerStats.goals} gol`+((awards.scarpaOro.pari||[]).length?" · a pari merito con "+nomi4114(awards.scarpaOro.pari):"")},
     awards.youngPlayer?.playerWins&&{e:"🌟",label:"Astro Nascente",sub:`Miglior giovane U23 · ${playerStats.goals}⚽ ${playerStats.assists}🎯`},
     awards.seasonRecord?.beaten&&{e:"📈",label:"Record stagionale!",sub:`${playerStats.goals} gol — nuovo primato di lega`},
     isChampion&&{e:"🥇",label:"Campione di lega",sub:`${club?.lg||"lega"} — trofeo conquistato`},
