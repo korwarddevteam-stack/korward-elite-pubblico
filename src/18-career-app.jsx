@@ -6002,7 +6002,8 @@ const getThisWeekMatchday=()=>{
       const _cid=p.club?.id;
       if(_cid){
         const _clubApps=colClub1964(p,_cid).m;/* [giro 1964] solo le presenze col club */
-        const _thr=[300,200,100,50].find(t=>_clubApps>=t&&_clubApps<t+6&&!seen["trib"+t+"_"+_cid]);/* [7.164.0 M6] finestra +3→+6: il tributo non si perde più se la settimana era occupata da un altro capitolo */
+        const _tg4067=targa4067(p,lh);if(_tg4067)return _tg4067;/* [giro 4067] a 50 e 100 partite la targa dei tifosi, al posto della maglia del club */
+        const _thr=(_g4067()?[300,200]:[300,200,100,50]).find(t=>_clubApps>=t&&_clubApps<t+6&&!seen["trib"+t+"_"+_cid]);/* [7.164.0 M6] finestra +3→+6: il tributo non si perde più se la settimana era occupata da un altro capitolo */
         /* [giro 1785 · PO-2012] «200 volte questa maglia: il capitano ti consegna una maglia celebrativa» — MISURATO (carriera vera, S5 W34)
            con l'eroe capitano dalla prima settimana. Se la fascia e' tua, la maglia te la consegna il presidente. Rosso window.__CPM_NO_G1785. */
         if(_thr)return{key:"trib"+_thr+"_"+_cid,e:"🎖️",title:`${_thr} volte questa maglia`,body:`${_clubApps} presenze con ${p.club?.n||"il club"}: prima del fischio d'inizio ${(p.isCaptain&&!(typeof window!=="undefined"&&window.__CPM_NO_G1785))?"il presidente scende in campo e ti consegna una maglia celebrativa":"il capitano ti consegna una maglia celebrativa"}, lo stadio in piedi. ${_thr>=200?"Sei parte della storia di questo club.":"La strada per diventare bandiera passa da notti così."}`,fx:{morale:4,popularity:3}};
@@ -12703,13 +12704,13 @@ const getThisWeekMatchday=()=>{
         <Card momento="La tua storia" momentoInk={_n30("#fff",undefined)} /* [G10 · 7.964] fisarmonica: il momento si apre al tocco (Dashboard 2718 px, 51 % in riquadri narrativi) */ style={{marginBottom:8,padding:"7px 12px",background:_n30("linear-gradient(150deg,#1a1026,#241438)",TH.card),border:_n30("1px solid #4c2a7a","1px solid "+TH.cardBorder)}}>
           <div style={{fontSize:FS.caption,color:_n30("#c4b5fd",semTesto945("#c4b5fd")),textTransform:"uppercase",letterSpacing:2,marginBottom:6,fontWeight:_W1380}}>La tua storia</div>
           <div style={{display:"flex",gap:8,alignItems:"flex-start",marginBottom:8}}>
-            <span style={{fontSize:FS.title,lineHeight:1}}>{_ch.e}</span>
+            {_ch.targa?<Targa4067 t={_ch.targa} size={96}/>:<span style={{fontSize:FS.title,lineHeight:1}}>{_ch.e}</span>}
             <div style={{flex:1,minWidth:0}}>
               <div style={{fontSize:FS.body,fontWeight:900,color:_n30("#fff",TH.text),marginBottom:3}}>{_ch.title}</div>
               <div style={{fontSize:FS.caption,color:_n30("rgba(255,255,255,0.78)",TH.muted),lineHeight:1.5}}>{_ch.body}</div>
             </div>
           </div>
-          <Btn v="outline" fw onClick={()=>{const fx=_ch.fx||{};setPlayer(p=>({...p,arcSeen:{...(p.arcSeen||{}),[_ch.key]:true},morale:clamp((p.morale||70)+(fx.morale||0),0,100),popularity:clamp((p.popularity||20)+(fx.popularity||0),0,100),coachTrust:clamp((p.coachTrust||60)+(fx.coachTrust||0),0,100),diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:_ch.e,headline:_ch.title,body:corto2457(_ch.body,110),color:TH.accentText}]),log:[`${_ch.e} ${_ch.title}`,...(p.log||[])].slice(0,60)}));}}>Continua la storia →</Btn>
+          <Btn v="outline" fw onClick={()=>{const fx=_ch.fx||{};setPlayer(p=>({...p,...prendiTarga4067(p,_ch.targa),arcSeen:{...(p.arcSeen||{}),[_ch.key]:true},morale:clamp((p.morale||70)+(fx.morale||0),0,100),popularity:clamp((p.popularity||20)+(fx.popularity||0),0,100),coachTrust:clamp((p.coachTrust||60)+(fx.coachTrust||0),0,100),diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:_ch.e,headline:_ch.title,body:_ch.breve||corto2457(_ch.body,110),color:TH.accentText}]),log:[`${_ch.e} ${_ch.title}`,...(p.log||[])].slice(0,60)}));}}>Continua la storia →</Btn>
         </Card>);})()}
       {/* [7.27.0 ONDA 2 — §S4] IL PATTO COL MISTER: offerta → progresso → verdetto, tutto derivato dai fatti */}
       {tab==="dashboard"&&(()=>{
@@ -15073,6 +15074,7 @@ const getThisWeekMatchday=()=>{
       {/* PROFILE  (req #12 – avatar/colori) */}
       {tab==="profile"&&(()=>{
         const _carte2551=()=>(<>
+          {typeof CardTarghe4067==="function"&&<CardTarghe4067 player={player}/>}{/* [giro 4067] le targhe dei tifosi */}
           {typeof CardGolTappe435==="function"&&<CardGolTappe435 player={player}/>}
           <CardCartoline383 player={player}/>{/* [giro 1138 · PO-383] */}
           {typeof CardDieciAnni447==="function"&&<CardDieciAnni447 player={player} onApri={u=>setRivediDA447(u)}/>}{/* [giro 1137 · PO-447] */}{/* [giro 1137 · PO-435] */}
@@ -16430,16 +16432,16 @@ const getThisWeekMatchday=()=>{
                 {/* [7.992.0 Patrimonio F4] beni e stile di vita: acquisto una tantum, la piazza e il mister reagiscono */}
                 <div data-cpm="beni24" style={{padding:"8px 0 2px",borderTop:"1px solid "+TH.cardBorder}}>{/* [7.999.49 parte A] effetti letti su scala 100 */}
                   <div style={{fontSize:FS.caption,color:TH.muted,marginBottom:4}}>Beni e stile di vita <span style={{color:TH.faint}}>· morale e fiducia del mister su 100</span></div>
-                  {beniRighe759(player).map(function(R){var d=R.d,own=R.own,b=player.bankBalance||0,kk=_eur49(d.c),okB=(typeof window!=='undefined'&&window.__CPM_NO_G528)||b>=d.c;/* [giro 528 · PO-721] COMPRA spento finche' il conto non basta · [giro 759] righe dal catalogo a livelli */
+                  {beniRighe759(player).map(function(R){var d=R.d,own=R.own,b=player.bankBalance||0,kk=_eur49(d.c),bl4262=(!own&&autoBloccata4262(player,d)),okB=!bl4262&&((typeof window!=='undefined'&&window.__CPM_NO_G528)||b>=d.c);/* [giro 528 · PO-721] COMPRA spento finche' il conto non basta · [giro 759] righe dal catalogo a livelli */
                     return(<div className={(!(typeof window!=="undefined"&&window.__CPM_NO_G1258))?"riga1258":undefined} key={d.k} data-cpm={"bene24-"+d.k} data-own={own?1:0} data-liv759={R.n>1?R.liv:undefined} style={{display:"flex",alignItems:"center",gap:8,padding:"5px 0"}}>
                       <span style={{fontSize:FS.bodyLg}}>{d.e}</span>
                       <div style={{flex:1,minWidth:0}}>
                         <div style={{fontSize:FS.caption,fontWeight:700,color:TH.text}}>{d.l} <span style={{fontWeight:600,color:d.st==="vistoso"?TH.txAmber:TH.txGreen}}>· {d.st}</span>{R.n>1&&!(_fil&&!own&&R.liv===1)/* «livello 1/3» su una cosa non comprata sembrava gia' tuo */&&<span data-cpm="bene759-livello" style={{fontWeight:600,color:TH.muted}}>{" · livello "+R.liv+"/"+R.n}</span>}</div>
-                        <div style={{fontSize:FS.caption,color:TH.muted}}>{d.fx}{own?"":" · "+kk}{!own&&!okB&&<span data-cpm="manca528" style={{display:"block",color:TH.warning}}>{"Servono "+_eur49(d.c-b)+" in più sul conto"}</span>}</div>
+                        <div style={{fontSize:FS.caption,color:TH.muted}}>{d.fx}{own?"":" · "+kk}{bl4262&&<span data-cpm="blocco4262" style={{display:"block",color:TH.warning}}>{motivoBene4262(player,d)}</span>}{!own&&!okB&&!bl4262&&<span data-cpm="manca528" style={{display:"block",color:TH.warning}}>{"Servono "+_eur49(d.c-b)+" in più sul conto"}</span>}</div>
                       </div>
                       {own?<span style={{fontSize:FS.caption,fontWeight:800,color:TH.success,minWidth:78,textAlign:"center"}}>✓ TUO</span>:
-                      <button className="cpm-t40" data-cpm={"bene24-compra-"+d.k} disabled={!okB} aria-disabled={!okB} onClick={function(){if(b<d.c){notify("💸 Fondi insufficienti: "+d.l+" costa "+kk,TH.danger);return;}
-                        setPlayer(function(p){if((p.bankBalance||0)<d.c||(p.beni24||[]).indexOf(d.k)>=0||(d.req&&(p.beni24||[]).indexOf(d.req)<0))return p;return{...p,bankBalance:Math.round((p.bankBalance||0)-d.c),beni24:[...(p.beni24||[]),d.k],popularity:clamp((p.popularity||20)+d.pop,0,100),coachTrust:clamp((p.coachTrust||60)+d.trust,0,100),log:[d.e+" "+d.l+": "+d.tif+" "+d.mis,...(p.log||[])].slice(0,60)};});
+                      <button className="cpm-t40" data-cpm={"bene24-compra-"+d.k} disabled={!okB} aria-disabled={!okB} onClick={function(){if(bl4262){notify("🔒 "+d.l+": "+motivoBene4262(player,d).toLowerCase(),TH.warning);return;}if(b<d.c){notify("💸 Fondi insufficienti: "+d.l+" costa "+kk,TH.danger);return;}
+                        setPlayer(function(p){if(autoBloccata4262(p,d)||(p.bankBalance||0)<d.c||(p.beni24||[]).indexOf(d.k)>=0||(d.req&&(p.beni24||[]).indexOf(d.req)<0))return p;return{...p,bankBalance:Math.round((p.bankBalance||0)-d.c),beni24:[...(p.beni24||[]),d.k],popularity:clamp((p.popularity||20)+d.pop,0,100),coachTrust:clamp((p.coachTrust||60)+d.trust,0,100),log:[d.e+" "+d.l+": "+d.tif+" "+d.mis,...(p.log||[])].slice(0,60)};});
                         notify(d.e+" "+d.tif,d.st==="vistoso"?TH.warning:TH.success);setTimeout(function(){notify("🧑‍💼 "+d.mis,TH.muted);},1400);if(!d.req||(player.beni24||[]).indexOf(d.req)>=0)apriScena2569('beni',d.k);/* [giro 2570] la scena di quello che hai comprato */}}
                         style={{padding:"6px 12px",borderRadius:RAD.sm,border:"1px solid "+(okB?(_no108("22")?TH.primary:TINTE.oro):TH.cardBorder),background:"transparent",color:okB?TH.brandText:TH.muted,fontSize:FS.caption,fontWeight:800,cursor:okB?"pointer":"default",fontFamily:"inherit",minWidth:78,textAlign:"center",opacity:okB?1:_fil?0.8:0.45}}>COMPRA</button>}
                     </div>);})}

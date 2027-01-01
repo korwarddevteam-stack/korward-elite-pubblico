@@ -98,6 +98,7 @@ async function apriParata(clubHex) {
   await installCdnRoutes(page);
   page.on('pageerror', e => guasti.push('pageerror: ' + String(e).slice(0, 140)));
   await page.addInitScript((hex) => {
+    window.__CPM_NO_G3957 = true; /* [giro 3957] qui si misura la luce delle quattro riprese per 75 s: il finale (che le chiude dopo un giro) ha il suo guardiano, parata-finale-3957 */
     window.__CPM_GLB = false;
     const st = Array.from({ length: 18 }, (_, i) => ({ id: i === 0 ? 'sal' : 'c' + i, n: i === 0 ? 'FC Salernum' : 'Club ' + i, pts: i === 0 ? 88 : 40 - i, played: 34, gf: 60, ga: 20, w: 20, d: 4, l: 10 }));
     localStorage.setItem('cpm-v3', JSON.stringify({ phase: 'career', player: {
