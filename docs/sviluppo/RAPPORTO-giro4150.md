@@ -15,7 +15,7 @@ ricavava da capo le parole solo italiane, prima di qualunque schermata. Processo
 
 ## Correzione
 - `tools/lingua/motore.js`: bordi delle frasi e parola chiave dei modelli guardati segno per segno.
-- `tools/lingua-build.mjs`: le parole solo italiane (7.540) arrivano già pronte in `assets/lingua/en.js` (1.849 → 1.908 KB circa). Senza la riga il motore le ricava come prima.
+- `tools/lingua-build.mjs`: le parole solo italiane (7.540) arrivano già pronte in `assets/lingua/en.js` (1.850 → 1.916 KB). Senza la riga il motore le ricava come prima.
 - In italiano non cambia niente: il file non si carica.
 
 Tabelle identiche e stesse traduzioni su 8.502 frasi (motore di prima contro motore nuovo).
