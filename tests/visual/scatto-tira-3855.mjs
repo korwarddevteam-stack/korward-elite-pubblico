@@ -18,6 +18,7 @@ async function prova(c, rosso) {
     await page.evaluate(g => window.__CPM_FORCE_SIT(g, true), +gi); await page.waitForFunction(() => window.__CPM_PHASE && window.__CPM_PHASE() === 'hl_choose', null, { timeout: 60000 }); await sleep(400);
     for (let k = 0; k < 8; k++) { try { await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now()) + 100 + k * 300)); break; } catch (e) {} }
     await page.clock.runFor(1000);
+    for (let k = 0; k < 40 && await page.evaluate(() => window.__CPM_PHASE()) !== 'hl_choose'; k++) { await page.clock.runFor(132); if (await page.evaluate(() => window.__CPM_PHASE()) === 'hl_choose') await page.clock.runFor(1000); }/* [giro 4074] sul banco carico l'introduzione era ancora in corso: la scelta veniva scartata e la scena restava «non giudicata» */
     await page.evaluate(([a, e]) => { window.__CPM_FROZEN = false; window.__CPM_FORCE_OUTCOME = e === 'parato' ? 'fail' : 'success'; if (e === 'parato') window.__CPM_FORCE_KIND = 'saved'; window.__CPM_RESOLVE(a); }, [+az, es]);
     let via = null, dopo = 0; o.xm = -50;
     for (let i = 0; i < 220 && dopo < 60; i++) { await page.clock.runFor(34); const f = await page.evaluate(() => { const B = window.__CPM_BALL(), h = window.__CPM_AV1029().find(q => q && q.proc && q.proc._isHero).proc.position; return { p: window.__CPM_PHASE(), x: h.x, z: h.z, bx: B.x - 50, bz: (B.y - 50) * 0.68 }; });

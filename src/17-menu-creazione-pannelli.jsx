@@ -171,6 +171,7 @@ const CREDITI254=[
     {n:"DiceBear «Micah» (Avatar Illustration System)",aut:"Micah Lanier",lic:"CC BY 4.0 (attribuzione obbligatoria)"}]:[
     {n:"DiceBear «Avataaars»",d:"Stile dell'avatar dell'eroe. Fonte: avataaars.com",aut:"Pablo Stanley",lic:"Free for personal and commercial use"},
     {n:"DiceBear «Micah» (Avatar Illustration System)",d:"Stile degli avatar di staff e personaggi. Fonte: figma.com/community/file/829741575478342595",aut:"Micah Lanier",lic:"CC BY 4.0 — creativecommons.org/licenses/by/4.0"}]),
+    {n:"Movimenti registrati delle esultanze",d:"CMU Graphics Lab Motion Capture Database. Fonte: mocap.cs.cmu.edu",aut:"Carnegie Mellon University",lic:"Uso libero, anche in prodotti commerciali"},/* [giro 4066] */
     {n:"Icone dell'app e grafiche dello store",aut:"Realizzate per Korward Elite"}]},
   {sez:"Caratteri",voci:[
     {n:"Great Vibes",aut:"Robert Leuschke («The Great Vibes Pro Project Authors»)",lic:"SIL Open Font License 1.1"},
@@ -357,7 +358,7 @@ function scaldaContinua3473(slots){try{if(_fatto3473||window.__CPM_NO_G3473)retu
   const t=setTimeout(()=>idle(()=>{_fatto3473=true;const a=performance.now();try{AudioMgr.prepara3473();}catch(_e){}W.audio=performance.now()-a;
     storage.load(v.slot).then(d=>{if(d&&d.player&&typeof migratePlayer==='function'&&!(typeof troppoNuovo399==='function'&&troppoNuovo399(d)))idle(()=>{const b=performance.now();let p=d.player;try{p=(migratePlayer(d.player)||{}).player||p;}catch(_e){}W.migra=performance.now()-b;idle(()=>scaldaModello3627(p));});}).catch(()=>{});}),500);
   return()=>{vivo=false;clearTimeout(t);document.removeEventListener('pointerdown',via,true);};}catch(_e){}}
-function HomeScreen({onNew,onLoad,onDelete,onImport,slots}){
+function HomeScreen({onNew,onLoad,onDelete,onImport,slots,provini4069=null}){
   useEffect(()=>scaldaContinua3473(slots),[slots]);
   useEffect(()=>{_via3667=false;return lascia3667;},[]);/* [giro 3667] */
   const _dk=window.innerWidth>=640;
@@ -401,7 +402,7 @@ function HomeScreen({onNew,onLoad,onDelete,onImport,slots}){
   const hasAny=slots.some(Boolean);
   React.useEffect(()=>{if(!hasAny)preparaVolti3003();},[hasAny]);/* [giro 3003] chi comincia ora vedra' subito i volti: arrivano mentre legge il titolo */
   const _basso3003=!hasAny&&_g3000(3003)&&(window.innerHeight||900)<700;/* [giro 3003] a 360x640 i tre passi finivano sotto la barra: la testata lascia loro il posto */
-  if(!hasAny&&_g3000(3019))return(<><Titolo3019 onVai={()=>onNew(0)} onCrediti={()=>setCrediti238(true)}/>{crediti238&&<Crediti238 onClose={()=>setCrediti238(false)}/>}</>);/* [giro 3019 · PO-3246] il titolo di chi non ha ancora una carriera */
+  if(!hasAny&&_g3000(3019))return(<><Titolo3019 provini={provini4069} onVai={()=>onNew(0)} onCrediti={()=>setCrediti238(true)}/>{crediti238&&<Crediti238 onClose={()=>setCrediti238(false)}/>}</>);/* [giro 3019 · PO-3246] il titolo di chi non ha ancora una carriera */
   const allFull=slots.every(Boolean);// card di sovrascrittura solo quando non c'è alcuno slot vuoto
   return(
     <div ref={rad1535} data-stretto1535={_s1535?"1":undefined} className={piena114()/* [giro 114 G184-04] menu iniziale a schermata piena */+" cpm-home284"/* [giro 284 PO-542] colonna della Home da PC: regole in src/19, solo da 900 px */} style={{width:"100%"}}>
@@ -441,6 +442,7 @@ function HomeScreen({onNew,onLoad,onDelete,onImport,slots}){
         </div>
       </div>
       <PwaInstallBanner/>
+      {provini4069&&<div style={{marginBottom:SP.sm}}><Btn data-cpm="provini4069" onClick={provini4069.fn} v="primary" fw style={{padding:"14px 18px",fontSize:FS.bodyLg}}>{provini4069.offerte?"Torna alle offerte dei club":"Riprendi i provini"}</Btn></div>}{/* [giro 4069] chi esce dai provini col tasto Indietro li ritrova qui: prima si riprendevano solo riaprendo l'app */}
       {/* Save slots */}
       <div className="cpm-slots" style={{marginBottom:_sb(10)}}>
         {/* [7.999.49 parte A] a carriera zero un solo bottone (usa il primo salvataggio libero); le righe vuote solo se almeno uno è occupato */}
@@ -842,6 +844,31 @@ function CreateScreen({onCreate,legacyBonus,onClearLegacy,onBack}){
        predestinato!» compare se e solo se arrivano le tre offerte dei club piu' forti.
    Rosso __CPM_NO_G915 = come prima (titolo dal voto del singolo provino, nessuna promessa, mister a caso, nessuna crescita). */
 function _g915(){return !(typeof window!=="undefined"&&window.__CPM_NO_G915);}
+/* [giro 4048 · PO-4275, Antonio 31/12 «il risultato dei provini è un po' troppo severo… Non deve essere facilissimo andare nel top club di Serie A in primavera, però nemmeno
+   difficilissimo»] LE OFFERTE CRESCONO COL TORNEO. Prima: oltre 50 punti (gol ×2 + voto medio ×5: 6 gol con media 7,8) tre club forti, sotto SEMPRE le due piu' deboli
+   delle 36. Nei tornei giocati davvero (sonda misura-4048) si sta fra 33 e 47 punti: usciva sempre Lariano o Bruzio. Ora arrivano sempre tre club, scelti attorno a un
+   posto della graduatoria delle 36 Primavere che sale coi punti (gol ×2 + assist + voto medio ×5): uno piu' in alto, uno alla portata, uno piu' sicuro. Un grande club
+   (i primi cinque) e' raro a 40 punti, uno su cinque a 44, uno su due a 48, certo da 50. Stessi provini = stesse offerte. Titoli e frasi leggono le offerte vere.
+   Rosso __CPM_NO_G4048 = la regola di prima. */
+function _g4048(){return !(typeof window!=="undefined"&&window.__CPM_NO_G4048);}
+const CURVA4048=[[30,34],[35,24],[38,17.5],[42,12],[46,8],[50,4.5],[56,2]],GRANDI4048=5;
+function punti4048(res){const r=(res||[]).slice(0,3),k=Math.max(1,r.length),t=f=>r.reduce((a,m)=>a+(+m[f]||0),0);/* dopo il primo e il secondo provino: gol e assist al passo tenuto finora */
+  return Math.round(((t("goals")*2+t("assists"))*3/k+Math.round(t("rating")/k*10)/10*5)*10)/10;}
+function classe4048(){return [...ALL_U18_CLUBS].sort((a,b)=>b.p-a.p);}/* a pari forza resta l'ordine dei club */
+function offerte4048(player,res){const p=punti4048(res),l=classe4048(),grandi=l.slice(0,GRANDI4048),C=CURVA4048,n=C.length-1;
+  const rn=seededRng((Math.abs(hashStr("offerte4048|"+(player&&player.name||"")+"|"+(player&&player.nation||"")+"|"+(res||[]).slice(0,3).map(m=>(m.goals||0)+"-"+(m.assists||0)+"-"+(m.rating||0)).join(",")))>>>0)||1);
+  let posto=C[n][1];if(p<=C[0][0])posto=C[0][1];else for(let i=1;i<=n;i++)if(p<=C[i][0]){const[a,x]=C[i-1],[b,y]=C[i];posto=x+(y-x)*(p-a)/(b-a);break;}
+  const out=[];for(const[da,a]of[[0.28,1.12],[0.7,1.3],[1.1,1.7]]){let k=Math.round(posto*(da+(a-da)*rn()));k=clamp(p>=34?Math.min(k,31-out.length):k,0,l.length-1);/* da 34 punti in su mai le ultime quattro */out.push(l.splice(k,1)[0]);}
+  if(p>=50&&!out.some(c=>grandi.includes(c))){out.pop();out.push(grandi[Math.floor(rn()*GRANDI4048)]);}
+  const vid=(!_no850()&&player&&player.famiglia&&player.famiglia.padre&&player.famiglia.padre.vivaioId)||null,v=vid?ALL_U18_CLUBS.find(c=>c.id===vid):null;
+  const o=out.sort((a,b)=>b.p-a.p);return v?[v,...o.filter(c=>c.id!==v.id).slice(0,2)]:o;}/* [giro 850] il vecchio club del padre resta in testa, al posto del meno forte */
+/* cosa sono le tre offerte, detto dalle offerte: 3 c'e' un grande club · 2 c'e' la Primavera 1 · 0 solo Primavera 2 */
+function livello4048(offerte){const g=classe4048().slice(0,GRANDI4048).map(c=>c.id);return offerte.some(c=>g.includes(c.id))?3:offerte.some(c=>c.lg==="Primavera 1")?2:0;}
+function dette4048(offerte){const l=livello4048(offerte);return l===3?"tre club, c'è anche una grande.":l===2?"tre club, anche di Primavera 1.":"tre club di Primavera 2. Per i più forti serviva un torneo migliore.";}
+function misura4048(res,player){const r=(res||[]).slice(0,3),p=punti4048(r),fatti=r.length>=3;let fascia=p>=50?3:p>=42?2:p>=36?1:0,off=null;
+  if(fatti){off=offerte4048(player,r);const l=livello4048(off);fascia=l===3?3:l===2?Math.max(1,Math.min(2,fascia)):Math.min(1,fascia);}
+  return{...misuraProvini915(r),proj:p,fascia,off};}
+if(typeof window!=="undefined"){window.__CPM_OFF4048=offerte4048;window.__CPM_MIS4048=misura4048;}/* solo collaudo */
 function misuraProvini915(res){const r=(res||[]).slice(0,3),k=Math.max(1,r.length);const g=r.reduce((a,m)=>a+(m.goals||0),0);
   const avg=Math.round(r.reduce((a,m)=>a+(+m.rating||0),0)/k*10)/10;const proj=Math.round(((g*3/k)*2+avg*5)*10)/10;
   const fascia=proj>50?3:proj>42?2:proj>34?1:0;return{k:r.length,g,avg,proj,fascia};}
@@ -873,7 +900,7 @@ function OffersScreen({player,trialStats,onChoose}){
      risultati dei tre provini: stessi provini = stesse offerte. La regola resta quella di prima (punteggio = gol×2 + voto medio×5; oltre 50
      tre offerte dalle squadre piu' forti, altrimenti due dalle meno forti), ma ora e' SCRITTA sulla schermata. Rosso __CPM_NO_G201 = come prima. */
   const _no201=(typeof window!=="undefined"&&window.__CPM_NO_G201);
-  const[offers]=useState(()=>{const _rn=_no201?Math.random:seededRng((Math.abs(hashStr("offerte201|"+(player&&player.name||"")+"|"+(player&&player.nation||"")+"|"+trialStats.map(m=>(m.goals||0)+"-"+(m.assists||0)+"-"+(m.rating||0)).join(",")))>>>0)||1);
+  const[offers]=useState(()=>{if(_g4048()&&!_no201)return offerte4048(player,trialStats);const _rn=_no201?Math.random:seededRng((Math.abs(hashStr("offerte201|"+(player&&player.name||"")+"|"+(player&&player.nation||"")+"|"+trialStats.map(m=>(m.goals||0)+"-"+(m.assists||0)+"-"+(m.rating||0)).join(",")))>>>0)||1);
     const _nz={};ALL_U18_CLUBS.forEach(c=>{_nz[c.id]=c.p+(_rn()-.5)*30;});
     const _l=[...ALL_U18_CLUBS].sort((a,b)=>{const sa=_nz[a.id],sb=_nz[b.id];return perf>50?sb-sa:sa-sb;}).slice(0,perf>50?3:2);
     /* [giro 850 · PO-954] il vecchio club del padre cerca il figlio per primo: in testa, le altre restano quelle dei provini */
@@ -886,7 +913,8 @@ function OffersScreen({player,trialStats,onChoose}){
   const _lg201=[...new Set(offers.map(o=>o.lg).filter(Boolean))].join(" e ");
   /* [giro PO-1178] UNA FRASE BREVE, senza formule: «Con 1 gol e media 6,4 ti cercano due club di Primavera 2. Per i club più forti serviva un provino migliore.» Stessa forma nei due casi. */
   const _gol201=total+" gol",_media201=avg.toFixed(1).replace(".",","),_inLg201=_lg201?(new Set(offers.map(o=>o.lg).filter(Boolean)).size===1?" di "+_lg201:" ("+_lg201+")"):"";
-  const _mot201=perf>50
+  const _on4048=_g4048()&&!_no201,_liv4048=_on4048?livello4048(offers):0,_forti4048=_on4048?_liv4048===3:perf>50;
+  const _mot201=_on4048?`Con ${_gol201} e media ${_media201} ti cercano ${dette4048(offers)}`:perf>50
     ?`Con ${_gol201} e media ${_media201} ti cercano tre club fra i più forti${_lg201?" ("+_lg201+")":""}.`
     :`Con ${_gol201} e media ${_media201} ti cercano due club${_inLg201}. Per i club più forti serviva un provino migliore.`;
   /* [7.999.49 parte A] «Consigliata» alla squadra di prestigio PIÙ ALTO (a pari merito nessuna), non alla prima di una lista ordinata con rumore */
@@ -905,7 +933,7 @@ function OffersScreen({player,trialStats,onChoose}){
     window.addEventListener("keydown",onKey);
     return()=>window.removeEventListener("keydown",onKey);
   },[offers,selIdx,onChoose]);// eslint-disable-line
-  if(_g3000(3002))return <Offerte3002 {...{player,offers,prom:prom915,top:_top49,sel:selIdx,setSel:setSelIdx,gol:total,media:_media201,forti:perf>50,vivaio:_vid850,onChoose}}/>;/* [giro 3002] */
+  if(_g3000(3002))return <Offerte3002 {...{player,offers,prom:prom915,top:_top49,sel:selIdx,setSel:setSelIdx,gol:total,media:_media201,forti:_forti4048,vivaio:_vid850,onChoose}}/>;/* [giro 3002] */
   return(
     <div className={piena114()/* [giro 114 G184-03] offerte a schermata piena */+" cpm-pc289"/* [giro 289] da PC: colonna compatta e centrata (src/19) */} style={{width:"100%"}}>
       {_g401()&&<Passi401 n={3} lati={_F2794()?44:0}/>}
@@ -1030,13 +1058,13 @@ function TrialFlow({player:initPlayer,onComplete,resume}){
   if(phase==="match")return<div style={{width:"100%",height:"100%",display:"flex",flexDirection:"column"}}><div style={{textAlign:"center",padding:"6px 0",flexShrink:0}}><div style={{display:"inline-block",padding:"4px 16px",borderRadius:RAD.xl,background:TH.bgBlue,border:"1px solid "+(_no115("24")?"#bfdbfe":TH.bdBlue),fontSize:FS.caption,color:TH.brandText,fontWeight:700}} data-cpm="provino-cartellino">🎯 PROVINO {trialNum+1}/3</div></div><div className={(typeof window!=="undefined"&&window.__CPM_NO_G253)?undefined:"cpm-match-wrap"}/* [giro 253] LiveMatch apre la finestra nelle fasi DOM (pre-partita, formazioni) come in carriera */ style={{flex:1,minHeight:0,overflow:"hidden",display:"flex",flexDirection:"column"}}><MatchErrorBoundary><LiveMatch player={player} opponent={opp} context="trial" provinoN={trialNum} primoProvino={trialNum===0} torneo3770={_tor3770} titleStakes={_tor3770&&trialNum===2?{name:TORNEO3770,kind:"cup",vince3770:_tor3770.vince}:null}/* [giro 3770] la coppa in campo solo se il girone e' vinto */ prePartita246={true}/* [giro 246] il provino passa dalla schermata pre-partita */ onMatchEnd={onMatchEnd}/></MatchErrorBoundary></div></div>;
   if(phase==="post"){const last=results[results.length-1],done=trialNum>=2;
     const _r=+(last.rating||6),_g=last.goals||0,_a=last.assists||0;
-    const _m915=misuraProvini915(results),_on915=_g915();/* [giro 915 · PO-467 d] il titolo segue la misura delle offerte, non il voto del singolo provino */
+    const _on4048=_g4048(),_m915=_on4048?misura4048(results,player):misuraProvini915(results),_on915=_g915();/* [giro 915 · PO-467 d] il titolo segue la misura delle offerte, non il voto del singolo provino */
     const _fa=_on915?_m915.fascia:(_r>=7.5?3:_r>=6.5?2:_r>=5.5?1:0);
     const _emoji=["😕","🙂","👏","🌟"][_fa];
     const _title=(_on915&&!(typeof window!=="undefined"&&window.__CPM_NO_G2752)?["I club per ora restano alla finestra","I club ti stanno valutando","Gli scout ti hanno notato","I club più forti ti vogliono"]:["Provino in salita","Prova sufficiente","Bella prova, gli scout ti hanno notato","Prestazione da predestinato!"])[_fa];/* [giro 2752 · PO-2979] la fascia misura l'interesse dei club sui tre provini insieme: il titolo lo dice con parole di club, non con un giudizio sulla prova («Prova sufficiente» dopo un 8 sembrava un brutto voto). Rosso __CPM_NO_G2752 */
     const _mis915=!_on915?null:_m915.k>=3
-      ?`Con ${_m915.g} gol e media ${_m915.avg.toFixed(1).replace(".",",")} ${_m915.proj>50?"ti cercheranno tre club fra i più forti.":"ti cercheranno due club di fascia più bassa: per i più forti serviva un provino migliore."}`
-      :`${_g2653()&&_m915.k<=1?"":`Finora ${_m915.g} gol e media ${_m915.avg.toFixed(1).replace(".",",")}. `}${_m915.proj>50?"Così ti cercheranno i club più forti.":"Per i club più forti serve ancora qualcosa in più."}`;
+      ?`Con ${_m915.g} gol e media ${_m915.avg.toFixed(1).replace(".",",")} ${_on4048?"ti cercheranno "+dette4048(_m915.off):_m915.proj>50?"ti cercheranno tre club fra i più forti.":"ti cercheranno due club di fascia più bassa: per i più forti serviva un provino migliore."}`
+      :`${_g2653()&&_m915.k<=1?"":`Finora ${_m915.g} gol e media ${_m915.avg.toFixed(1).replace(".",",")}. `}${_on4048&&_m915.fascia===2?"Continua così e può arrivare un grande club.":(_on4048?_m915.fascia===3:_m915.proj>50)?"Così ti cercheranno i club più forti.":"Per i club più forti serve ancora qualcosa in più."}`;
     const _react=(_on915&&_m915.k>=3)?["Non la tua giornata migliore. I club però decidono sul totale dei tre provini.","Una prova onesta. I club ora pesano il totale dei tre provini.","Diversi osservatori annuiscono in tribuna. Sei sul taccuino dei club.","Gli osservatori prendono appunti freneticamente: un talento così non passa inosservato."][_fa]/* [giro 915] dopo il terzo non ci sono «prossimi provini» */:_on915?["Non la tua giornata migliore. Testa alta: hai ancora occasioni per ribaltare il giudizio.","Una prova onesta. C'è margine per convincere del tutto i club nei prossimi provini.","Diversi osservatori annuiscono in tribuna. Sei sul taccuino dei club.","Gli osservatori prendono appunti freneticamente: un talento così non passa inosservato."][_fa]:_r>=7.5?"Gli osservatori prendono appunti freneticamente: un talento così non passa inosservato.":_r>=6.5?"Diversi osservatori annuiscono in tribuna. Sei sul taccuino dei club.":_r>=5.5?"Una prova onesta. C'è margine per convincere del tutto i club nei prossimi provini.":"Non la tua giornata migliore. Testa alta: hai ancora occasioni per ribaltare il giudizio.";
     const _pieno02=!_no115("02"),_rie20=done&&!_no115("20")&&results.length>=3;
     if(_rie20&&_tor3770&&fin3770)return <Finale3770 key="finale3770" t={_tor3770} onAvanti={()=>setFin3770(false)}/>;
@@ -1367,7 +1395,7 @@ function riempi440(c){let x=c;(c&&c.turni||[]).forEach(t=>{if(!t.ris)x=registra4
 function camminoDi440(p,em){const c=p&&p.cammino440;if(_no440()||!c||!em)return null;return(c.sT===(em.season||p.season)&&c.tipo===em.type)?c:null;}
 function turnoSosta440(p,season,w){const c=p&&p.cammino440;if(_no440()||!c||c.fatto)return null;return(c.turni||[]).find(t=>t.s===season&&t.w===w&&!t.ris)||null;}
 function CardCammino440({player,onChiudi,sempre}){
-  const c=player&&player.cammino440;if(_no440()||!c)return null;
+  player=vela4026(player);const c=player&&player.cammino440;if(_no440()||!c)return null;
   const s=player.season||1,w=player.week||1;
   if(c.fatto&&(c.visto||s!==c.sT)&&!sempre)return null;
   /* [giro 1666] la card dell'esito delle qualificazioni («siamo all'Europeo! La fase finale si gioca in estate») esce in Home solo
@@ -1586,7 +1614,7 @@ function convocazione848(p,k){/* k: {tipo:'national'|'nationsCup'|'euroMondiale'
         facce:[{eroe:true,id:p.avatarId||0}],voci:[{n:(caps+1)+"ª",et:"presenza",oro:true},{n:p.nationalGoals||0,et:"gol in Nazionale"}],k848:1,
         scena2461:scena2461(p,k,{torneo:tt,host:tt?((p.euroMondiale||{}).host||null):null,gruppo:tt?((p.euroMondiale||{}).groupOpponents||[]):[],comp,idx:tt?((p.euroMondiale||{}).groupMatchIdx|0):0,
           ...(_g3988()?{avv3989:tt?_gare3988((p.euroMondiale||{}).groupOpponents).slice((p.euroMondiale||{}).groupMatchIdx|0):_br3988?_br3988.avv:[{n:opp,gara:""}],dopo3989:tt||null}:{})})}};}/* [giro 2461] la scena */
-    if(!inizio)return null;
+    if(!inizio||(p.vista4026===(p.season||1)+"|"+(p.week||1)&&_g4026()))return null;/* [giro 4026] la lista l'hai appena vista */
     return{avviso:"📞 Convocato dal CT: "+nation+" contro "+opp+" · "+comp};
   }catch(_e){return null;}}
 /* [giro 3247 · PO-3474, Antonio 28/12 «Fai anche la versione da non convocato, dispiaciuto ma carico a convincere il CT per le prossime
@@ -1602,7 +1630,7 @@ function fuoriLista3247(p){try{if(!_g3247()||!_g848()||!p||(p.proStatus||"u18")!
     const soglia=(NAT_CALL_LEVEL_1485[p.nation||"Italia"]||72)-8,o=Math.round(p.ovr||60),caps=p.nationalCaps||0;if(!caps&&o<soglia-6)return null;
     const motivo=o<soglia?"Al CT serve un valore di almeno "+soglia+": tu sei a "+o+".":caps<3?(caps?"Hai solo "+caps+(caps===1?" presenza":" presenze")+" in Nazionale":"Non hai ancora presenze in Nazionale")+": il CT ha scelto chi ne ha di più.":"Il CT ha scelto altri: fagli cambiare idea sul campo.";
     const sc=scena2461(p,{opp:""},{torneo:c.tipo,host:null,gruppo:[],fuori:1,motivo});return sc?{chiavi:["t:"+k],torneo:c.tipo,motivo,dati:{titolo:"Fuori dalla lista",scena2461:sc}}:null;}catch(_e){return null;}}
-function segnaFuori3247(p,r){const k=r.chiavi[0].slice(2);if(((p.convocazioni848||{}).tornei||[]).includes(k))return p;const n=segnaConvocazione848(p,r.chiavi),e=r.torneo==="Coppa delle Nazioni"?"la Coppa delle Nazioni":r.torneo==="Mondiale"?"il Mondiale":"l'Europeo";
+function segnaFuori3247(p,r){const k=r.chiavi[0].slice(2);if(((p.convocazioni848||{}).tornei||[]).includes(k))return p;const n=segnaConvocazione848(p,r.chiavi),e=r.per?r.per:r.torneo==="Coppa delle Nazioni"?"la Coppa delle Nazioni":r.torneo==="Mondiale"?"il Mondiale":"l'Europeo";
   return{...n,log:["😔 Lista per "+e+": il CT non ti ha chiamato. "+r.motivo,...(p.log||[])].slice(0,60),diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"fuori3247",e:"😔",headline:"Fuori dalla lista per "+e,body:r.motivo+" Alla prossima ci voglio essere.",color:TH.warning}])};}
 function segnaConvocazione848(p,chiavi){const f=p.convocazioni848||{};let prima=!!f.prima;const tornei=(f.tornei||[]).slice();
   (chiavi||[]).forEach(c=>{if(c==="prima")prima=true;else if(c.indexOf("t:")===0&&!tornei.includes(c.slice(2)))tornei.push(c.slice(2));});
@@ -1760,6 +1788,21 @@ function _nomeCorto2461(n){const s=String(n||"").trim().split(/\s+/);if(s.length
      · card: la pagina del diario porta volti e stemmi (r3243 sulla voce);
      · l'ex compagno comprato dal club: Arrivo3244 a schermo intero (una volta per stagione al massimo) e card nel mercato.
    Rosso window.__CPM_NO_G3243V: tornano la scritta e l'avviso di prima. */
+/* [giro 4025 · PO-4252, Antonio 31/12 13:02 «Mi devi dare il tempo di leggere ritrovi x ex compagni»] i quadri da leggere (lista, reparto, facce conosciute, chi ritrovi) restano fermi
+   finche' il giocatore tocca «Avanti»: niente tempo che scade, e un tocco qualunque non li chiude. Nei primi 0,7 s il tasto non risponde: e' il tocco dato alla scena prima.
+   Vale anche per Ritrovo3243 e Arrivo3244. Rosso __CPM_NO_G4025. */
+function _gLeggi(){return !(typeof window!=='undefined'&&window.__CPM_NO_G4025);}
+const _ARMA_LEGGI=700;
+function useArmato(chiave){const r=useRef(0);React.useLayoutEffect(()=>{r.current=performance.now();},[chiave]);return()=>!_gLeggi()||performance.now()-r.current>=_ARMA_LEGGI;}
+/* il quadro fermo scorre se i nomi non ci stanno (telefono piccolo, testo grande), e dice che c'e' altro sotto */
+function Leggi({children}){const rif=useRef(null),[altro,setAltro]=useState(false);
+  const nato=useRef(performance.now());/* finche' i nomi entrano (animazione) l'invito non lampeggia */
+  const vedi=()=>{const e=rif.current;if(e&&performance.now()-nato.current>850)setAltro(e.scrollHeight-e.clientHeight-e.scrollTop>6);};
+  useEffect(()=>{const tm=setTimeout(vedi,950),e=rif.current,ro=e&&typeof ResizeObserver!=="undefined"?new ResizeObserver(vedi):null;if(ro){ro.observe(e);if(e.firstElementChild)ro.observe(e.firstElementChild);}return()=>{clearTimeout(tm);if(ro)ro.disconnect();};},[]);// eslint-disable-line
+  return(<div style={{flex:1,minHeight:0,position:"relative",display:"flex",flexDirection:"column",margin:"0 -"+SP.lg+"px"}}>
+    <div ref={rif} data-cpm="leggi" className="cpm-leggi" onScroll={vedi} onAnimationEnd={vedi} style={{flex:1,minHeight:0,overflowY:"auto",overflowX:"hidden",padding:"0 "+SP.lg+"px",display:"flex",flexDirection:"column"}}>{children}</div>
+    {altro&&<div data-cpm="leggi-altro" aria-hidden style={{position:"absolute",left:0,right:0,bottom:0,height:52,display:"flex",alignItems:"flex-end",justifyContent:"center",pointerEvents:"none",background:"linear-gradient(rgba(4,8,18,0),rgba(4,8,18,.95))",color:_C2461.oro,fontSize:FS.small,fontWeight:FW.bold}}>Scorri, ce ne sono altri</div>}
+  </div>);}
 function _g3243v(){return !(typeof window!=='undefined'&&window.__CPM_NO_G3243V);}
 function _club3243(id,n){try{return CLUBS.find(c=>c&&!c.isU18&&((id&&c.id===id)||(!id&&n&&c.n===n)))||null;}catch(_e){return null;}}
 function _cog3243(n){const s=String(n||"").trim().split(/\s+/);return s.length>1?s.slice(1).join(" "):s[0]||"";}
@@ -1771,7 +1814,8 @@ function storia3243(x){const c=x.club||"";
 function ritrovo3243(p){try{const C=convocati3243(p);const visti=new Set((p&&p.ritrovi3243)||[]);
   const nc=Math.min(C.club.length,C.ex.length?2:3);/* sempre almeno un ex, se c'e' */
   const L=C.club.slice(0,nc).map(x=>({...x,tipo:"compagno"})).concat(C.ex.slice(0,3-nc).map(x=>({...x,tipo:"ex"}))).map(x=>({n:x.nome,tipo:x.tipo,club:x.club,id:x.id||null,anni:x.anni||1,nuovo:!visti.has(x.nome)}));
-  return{persone:L,nuovi:L.filter(x=>x.nuovo),tutti:C.club.length+C.ex.length};}catch(_e){return{persone:[],nuovi:[],tutti:0};}}
+  const vis=new Set(L.map(x=>x.n)),altri=_gLeggi()?C.club.concat(C.ex).map(x=>x.nome).filter(n=>!vis.has(n)):[];/* oltre i tre volti: gli altri si leggono per nome */
+  return{persone:L,altri,nuovi:L.filter(x=>x.nuovo),tutti:C.club.length+C.ex.length};}catch(_e){return{persone:[],nuovi:[],tutti:0};}}
 function segnaRitrovo3243(p,nomi){const v=(p.ritrovi3243||[]).slice();(nomi||[]).forEach(n=>{if(n&&!v.includes(n))v.push(n);});return{...p,ritrovi3243:v.slice(-60)};}
 /* la frase di chi ritrovi: scelta dal seme, mai a caso */
 function battuta3243(p,x){const h=Math.abs(hashStr((p&&p.name||"x")+"|bt3243|"+x.n+"|"+((p&&p.season)||1)));const c=x.club||"";
@@ -1802,25 +1846,26 @@ function Righe3243({persone,chiaro}){return(<div data-cpm="righe3243" style={{ma
       <span style={{display:"block",fontSize:FS.body,lineHeight:1.35,color:chiaro?TINTE.sec:TINTE.testo,overflowWrap:"anywhere"}}>{storia3243(x)}</span></span>
     <span style={{flexShrink:0,...fsTV(FS.caption,FW.bold),letterSpacing:"0.06em",textTransform:"uppercase",color:x.tipo==="ex"?TINTE.oro:TINTE.sec}}>{x.tipo==="ex"?"Ex":"Club"}</span>
   </div>);})}</div>);}
+function Altri3243({altri}){return altri&&altri.length?(<div data-cpm="altri3243" style={{fontSize:FS.body,lineHeight:1.4,padding:"8px 0",borderTop:"1px solid rgba(255,255,255,0.14)",color:TINTE.testo,overflowWrap:"anywhere"}}><b style={{color:TINTE.oro}}>E poi</b> <span data-nomi>{altri.join(", ")}</span></div>):null;}
 /* la frase detta da chi ritrovi, col suo volto piccolo */
 function Battuta3243({x,testo}){return(<div data-cpm="battuta3243" style={{display:"flex",gap:10,alignItems:"flex-start",marginTop:SP.sm,padding:"10px 12px",borderRadius:RAD.lg,background:"rgba(16,20,29,0.72)",border:"1px solid rgba(255,255,255,0.14)"}}>
   <span style={{width:40,height:40,flexShrink:0,borderRadius:RAD.pill,overflow:"hidden",background:"#2a3346",display:"flex",alignItems:"flex-end",justifyContent:"center"}}><Volto2797 tipo="giocatore" chiave={x.n} tinta="#2a3346" h={40}/></span>
   <span style={{minWidth:0}}><b style={{display:"block",fontSize:FS.small,color:TINTE.oro,lineHeight:1.3}}>{_cog3243(x.n)}</b><span style={{display:"block",fontSize:FS.bodyLg,lineHeight:1.35,color:TINTE.testo}}>«{testo}»</span></span></div>);}
 /* LA PRIMA VOLTA CHE TI RITROVI CON LORO IN NAZIONALE: schermata intera, un tocco per andare al raduno */
 function Ritrovo3243({player,persone,onChiudi}){const nation=(player&&player.nation)||"Italia",nd=(typeof NAT_DATA!=="undefined"&&NAT_DATA[nation])||{col:"#1e3a8a",col2:"#ffffff"};
-  const fatto=useRef(false);const chiudi=()=>{if(fatto.current)return;fatto.current=true;try{onChiudi&&onChiudi();}catch(_e){}};
+  const armato=useArmato(0);const fatto=useRef(false);const chiudi=()=>{if(fatto.current||!armato())return;fatto.current=true;try{onChiudi&&onChiudi();}catch(_e){}};
   const uno=persone.length===1,x0=persone.find(x=>x.tipo==="ex")||persone[0];
   const titolo=uno?(persone[0].tipo==="ex"?"Ritrovi "+_cog3243(persone[0].n):"Con te c'è "+_cog3243(persone[0].n)):"Facce conosciute";
   useEffect(()=>{try{window.__CPM_RITROVO3243={n:persone.length,nomi:persone.map(x=>x.n)};}catch(_e){}},[]);// eslint-disable-line
   return(<Scena3000 cpm="ritrovo3243" z={9998} luogo="campo" club={{c:nd.col||"#1e3a8a",c2:nd.col2||"#ffffff"}} indietro={chiudi}
     sopra={<Facce3243 persone={persone}/>} occhiello={"Raduno della Nazionale · "+nation} titolo={titolo}
     piede={<Tasto3000 cpm="ritrovo3243-avanti" onClick={chiudi}>Al raduno</Tasto3000>}>
-    <Righe3243 persone={persone}/>
+    <Righe3243 persone={persone}/><Altri3243 altri={ritrovo3243(player).altri}/>
     {x0&&<Battuta3243 x={x0} testo={battuta3243(player,x0)}/>}
   </Scena3000>);}
 /* L'EX COMPAGNO CHE IL CLUB HA COMPRATO: schermata intera al centro sportivo */
 function Arrivo3244({player,a,onChiudi}){const club=(player&&player.club)||{};const c={c:club.c||club.col||"#8e1f33",c2:club.c2||club.col2||"#f4f1ea"};
-  const fatto=useRef(false);const chiudi=()=>{if(fatto.current)return;fatto.current=true;try{onChiudi&&onChiudi();}catch(_e){}};
+  const armato=useArmato(0);const fatto=useRef(false);const chiudi=()=>{if(fatto.current||!armato())return;fatto.current=true;try{onChiudi&&onChiudi();}catch(_e){}};
   const da=_club3243(a.daId,a.da),ins=_club3243(null,a.insieme);const x={n:a.nome,tipo:"ex",club:a.insieme,id:ins&&ins.id,anni:a.anni||1};
   const riga=(cl,t,s)=><div style={{display:"flex",alignItems:"center",gap:SP.md,padding:"8px 0",borderTop:"1px solid rgba(255,255,255,0.14)"}}><span style={{flexShrink:0,width:34,display:"flex",justifyContent:"center"}}>{cl?<TeamBadge team={cl} size={32}/>:null}</span><span style={{minWidth:0}}><b style={{display:"block",fontSize:FS.bodyLg,lineHeight:1.25}}>{t}</b><span style={{display:"block",fontSize:FS.body,lineHeight:1.35}}>{s}</span></span></div>;
   const torna=!a.gia&&!!club.n&&a.insieme===club.n;/* «Torna» solo se ha gia' giocato in QUESTO club */
@@ -1875,7 +1920,7 @@ function breve3988(p,k,senza){try{if(!_breve3988()||!p||(p.proStatus||"u18")!=="
   else if(k.tipo==="national"){const md=(p.calendar||[]).find(m=>m&&m.type==="national"&&!m.played&&m.week===(p.week||1)&&m.q440);if(!md)return null;const c=p.cammino440||{},t=(/(Mondiale|Europeo)/.exec(md.competition||"")||[])[1]||c.tipo;if(t!=="Europeo"&&t!=="Mondiale")return null;
     comp="Qualificazioni "+t;chiave=comp+"|"+(c.sT||s);const w=p.week||1;avv=_gare3988([...new Set((c.turni||[]).filter(x=>x&&!x.ris&&(x.s>s||(x.s===s&&x.w>=w))).map(x=>x.avv))]);if(!avv.length)avv=[{n:k.opp,gara:"1ª gara"}];}
   if(!chiave||fatte.includes(chiave))return null;return{comp,chiave,avv,solo,turno};}catch(_e){return null;}}
-const PER3988={Europeo:"l'Europeo",Mondiale:"il Mondiale","Coppa delle Nazioni":"la Coppa delle Nazioni","Qualificazioni Europeo":"le qualificazioni all'Europeo","Qualificazioni Mondiale":"le qualificazioni al Mondiale"};
+const PER3988={Europeo:"l'Europeo",Mondiale:"il Mondiale","Coppa delle Nazioni":"la Coppa delle Nazioni","Qualificazioni Europeo":"le qualificazioni all'Europeo","Qualificazioni Mondiale":"le qualificazioni al Mondiale",Amichevoli:"la sosta delle Nazionali"};
 function _per3988(comp){return PER3988[comp]||comp;}
 /* i dati della scena breve: gli stessi della scena grande (rosa vera, CT, compagni), piu' le avversarie con chi ritrovi */
 function dati3988(p,b,opp,senza){const base=scena2461(p,{opp:opp||""},{torneo:null,comp:b.comp,...(senza?{fuori:1,motivo:senza}:{})});if(!base)return null;
@@ -1893,6 +1938,68 @@ function fuoriBreve3988(p){try{if(!_breve3988()||!p||(p.proStatus||"u18")!=="pro
   if(cdn){if((q&&(q.season||s)===s)||wm.some(m=>m&&m.type==="nations_cup"&&m.season===s))return null;if((p.nationalCaps||0)>=2&&!p.contractExpired&&!assente1482(p))return null;}
   else{const c=p.cammino440;if((em&&em.season===s)||wm.some(m=>m&&m.type==="euro_mondiale"&&m.season===s))return null;if(!c||c.sT!==s||!c.fatto||!(c.esito&&c.esito.q)||c.tipo!==t)return null;}
   const motivo=motivo3988(p,cdn?2:3),dati=dati3988(p,{comp:t,avv:[]},"",motivo);return dati?{chiavi:["t:"+k],torneo:t,motivo,dati}:null;}catch(_e){return null;}}
+/* [giro 4026 · PO-4253, Antonio 31/12 «prima della scena della convocazione, già c'era gioca partita X e quello è uno spoiler»] FINCHÉ LA LISTA NON È USCITA NIENTE LA RIVELA.
+   attesa4026: la lista che sta per uscire ({nome,per,pronta,fuori?,r}) per chi e' chiamato e per chi non lo e', con le stesse parole. vela4026: il giocatore come lo si puo' mostrare
+   prima della lista (senza la gara e senza il torneo): la leggono la Home, il calendario, le schede, il commento e i racconti della settimana. Tutto puro. Rosso __CPM_NO_G4026. */
+function _g4026(){try{return _breve3988()&&!(typeof window!=='undefined'&&window.__CPM_NO_G4026)&&!(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&!window.__CPM_SCENE4026);}catch(_e){return false;}}
+const _viste4026=p=>((p&&p.convocazioni848)||{}).tornei||[];
+/* la gara della Nazionale in calendario che la lista non ha ancora annunciato: la prima di un ciclo di qualificazione, o la prima chiamata di sempre */
+function coperta4026(p,m){if(!m||m.type!=="national"||m.played)return false;if(!(p.nationalCaps||0)&&!(p.convocazioni848||{}).prima)return true;if(!m.q440)return false;
+  const t=(/(Mondiale|Europeo)/.exec(m.competition||"")||[])[1]||(p.cammino440||{}).tipo;return !!t&&!_viste4026(p).includes("Qualificazioni "+t+"|"+(m.s440||(p.cammino440||{}).sT||p.season||1));}
+/* la sosta di questa settimana aspetta la sua lista? {comp,chiave} o null. chiamato: la gara va in calendario; altrimenti al massimo una lista senza di te per ciclo (o per stagione) */
+function sosta4026(p,w,chiamato){if(!_g4026())return null;const s=p.season||1,V=_viste4026(p),em=p.euroMondiale,c=p.cammino440,t=typeof turnoSosta440==='function'?turnoSosta440(p,s,w):null;
+  if(t&&c){const comp="Qualificazioni "+c.tipo,k=comp+"|"+c.sT;if(V.includes(k)||(!chiamato&&(V.includes(k+"|fuori")||(em&&em.active&&!em.done&&em.phase==="qualificazioni"))))return null;return{comp,chiave:k+(chiamato?"":"|fuori")};}
+  if((p.nationalCaps||0)>0||(p.convocazioni848||{}).prima)return null;const k="Amichevoli|"+s+"|fuori";return !chiamato&&V.includes(k)?null:{comp:"Amichevoli",chiave:k};}
+const _mem4026=new WeakMap();
+function _calc4026(p){try{if(!_g4026()||!p||(p.proStatus||"u18")!=="pro")return null;const w=p.week||1,s=p.season||1,est=w>38,viva=est||!!p.weekLived,q=p.nationsCupQueue,em=p.euroMondiale;
+  const chiama=(tipo,opp,nome)=>{const r=convocazione848(p,{tipo,opp:opp||"Avversario"});return r&&r.grande&&r.dati&&r.dati.scena2461?{tipo,opp,nome,per:_per3988(nome),r,pronta:viva}:null;};
+  if(q&&q.active&&!q.done){if((q.matchIdx||0)>0||_viste4026(p).includes("Coppa delle Nazioni|"+(q.season||s)))return null;return _ncqInAttesa(q,p)?null:chiama("nationsCup",(q.opponents||[])[0],"Coppa delle Nazioni");}
+  if(em&&em.active&&!em.done&&!_emInAttesa(em,p)){const k=(em.phase==="qualificazioni"?"Qualificazioni ":"")+em.type+"|"+(em.season||s),V=_viste4026(p);
+    if((em.phase!=="qualificazioni"&&em.phase!=="group")||V.includes(k)||V.includes(k+"|senza"))return null;
+    return em.phase==="group"?chiama("euroMondiale",(em.groupOpponents||[])[em.groupMatchIdx||0],em.type):chiama("euroMondiale",(em.qualOpponents||[])[em.qualMatchIdx||0],"Qualificazioni "+em.type);}
+  if(est){const r=fuoriLista3247(p)||fuoriBreve3988(p);return r?{fuori:1,nome:r.torneo,per:_per3988(r.torneo),r,pronta:true}:null;}
+  if(p.injured)return null;
+  const m=(p.calendar||[]).find(x=>x&&x.week===w&&coperta4026(p,x));if(m){const t=m.q440&&(/(Mondiale|Europeo)/.exec(m.competition||"")||[])[1];return chiama("national",m.opponentName,t?"Qualificazioni "+t:"Amichevoli");}
+  const L=p.lista4026;if(L&&L.motivo&&L.s===s&&L.w===w&&!_viste4026(p).includes(L.chiave)){const dati=dati3988(p,{comp:L.comp,avv:[]},"",L.motivo);return dati?{fuori:1,nome:L.comp,per:_per3988(L.comp),pronta:viva,r:{chiavi:["t:"+L.chiave],torneo:L.comp,per:_per3988(L.comp),motivo:L.motivo,dati}}:null;}
+  return null;}catch(_e){return null;}}
+function attesa4026(p){if(!p||!_g4026())return null;if(!_mem4026.has(p))_mem4026.set(p,{});const M=_mem4026.get(p);if(M.a===undefined)M.a=_calc4026(p);return M.a;}
+function vela4026(p){if(!p||!_g4026()||(p.proStatus||"u18")!=="pro")return p;try{const a=attesa4026(p),M=_mem4026.get(p);if(M.v)return M.v;const w=p.week||1,s=p.season||1,em=p.euroMondiale,V=_viste4026(p),sua=t=>!!a&&!a.fuori&&a.tipo===t;
+    const cal=(p.calendar||[]).filter(m=>!(coperta4026(p,m)&&((m.week||0)>w||((m.week||0)===w&&sua("national"))))),n={};if(cal.length!==(p.calendar||[]).length)n.calendar=cal;
+    if(sua("nationsCup"))n.nationsCupQueue=null;
+    /* la fase finale qualificata ma ancora lontana: che la nazione ci va si sa, che ci vai tu no */
+    if(sua("euroMondiale")||(em&&em.active&&!em.done&&_emInAttesa(em,p)&&(em.phase==="group"||(em.phase==="qualificazioni"&&em.qualDone&&em.qualQualified))&&!V.includes(em.type+"|"+(em.season||s)))||(em&&em.active&&!em.done&&_emInAttesa(em,p)&&em.phase==="qualificazioni"&&!em.qualDone&&!(em.qualMatchIdx||0)&&!V.includes("Qualificazioni "+em.type+"|"+(em.season||s))))n.euroMondiale=null;
+    M.v=Object.keys(n).length?{...p,...n}:p;_mem4026.set(M.v,{a,v:M.v});return M.v;}catch(_e){return p;}}
+/* la lista si e' aperta: la riga di registro rimasta in attesa si scrive adesso, e in campo non si ripete l'avviso */
+/* [giro 4088 · PO-4315, Antonio 01/01 «la parata con i tifosi del club, dopo una stagione di trofei, deve avvenire prima della competizione con la nazionale
+   e non dopo, altrimenti non ha senso»] Prima la parata viveva solo nella fine stagione, che si chiude DOPO l'estate: negli anni con Europeo, Mondiale o Coppa
+   delle Nazioni l'ordine era campionato → lista del CT → torneo → parata. Ora alla W.39, se il club ha vinto (stesse regole della fine stagione: primo in
+   classifica o coppa europea; da svincolato niente) e il torneo della Nazionale deve ancora cominciare (la lista e' in attesa, o nessuna gara giocata), il
+   tasto grande porta prima alla parata; vista, p.parata4088 = stagione e la fine stagione non la ripete. Torneo gia' cominciato (salvataggi di prima): la
+   parata resta a fine stagione, come prima. Negli anni senza torneo niente cambia. Rosso __CPM_NO_G4088. */
+function _g4088(){return !(typeof window!=='undefined'&&window.__CPM_NO_G4088);}
+function vista4088(p,s){return _g4088()&&!!p&&p.parata4088!=null&&p.parata4088===(s==null?(p.season||1):s);}
+function parata4088(p){try{if(!_g4088()||!p||(p.proStatus||"u18")!=="pro"||(p.week||1)<=38)return null;const sn=p.season||1;
+    if((p.seasonClosedAt||0)===sn||vista4088(p,sn)||(typeof svincAnno1353==='function'&&svincAnno1353(p,sn)))return null;
+    const st=ordinaClassifica259(p.standings||[],(a,b)=>b.pts-a.pts||b.gd-a.gd||b.gf-a.gf),c=p.club||{},i=st.findIndex(t=>t.id===(c.id||c.n)||(t.n||t.name)===(c.n||c.name));
+    const camp=i===0&&st.some(t=>(t.played||0)>0),eu=!!(p.euro&&p.euro.champion);if(!camp&&!eu)return null;
+    const q=p.nationsCupQueue,em=p.euroMondiale;let t=null;
+    if(q&&q.active&&!q.done){if(!(q.matchIdx||0))t="la Coppa delle Nazioni";}
+    else if(em&&em.active&&!em.done){if(em.phase==="group"&&!(em.groupMatchIdx||0)&&!(em.matches||[]).length&&!_emInAttesa(em,p))t=(em.type==="Mondiale"?"il Mondiale":"l'Europeo");}/* torneo gia' cominciato: la parata resta a fine stagione */
+    else{const a=typeof attesa4026==='function'?attesa4026(p):null;if(a&&a.nome)t=/Mondiale/.test(a.nome)?"il Mondiale":/Europeo/.test(a.nome)?"l'Europeo":/Nazioni/.test(a.nome)?"la Coppa delle Nazioni":"il torneo della Nazionale";}
+    if(!t)return null;
+    const di={"l'Europeo":"dell'Europeo","il Mondiale":"del Mondiale","la Coppa delle Nazioni":"della Coppa delle Nazioni"}[t]||"del torneo della Nazionale";
+    return{season:sn,club:c,camp,euroWin:eu,torneo:t,di,isChampion:camp,euro:eu?p.euro:null};}catch(_e){return null;}}
+/* la parata vista: la riga di registro e il diario dicono che e' venuta prima della partenza */
+function fatta4088(p,d){if(!d)return p;const n=(d.club&&(d.club.n||d.club.name))||"club",sn=d.season||p.season||1,cosa=d.camp&&d.euroWin?"scudetto e coppa europea":d.euroWin?"la coppa europea":"lo scudetto";
+  return{...p,parata4088:sn,log:[`🚌 Parata con i tifosi del ${n} per ${cosa}: adesso ${d.torneo}.`,...(p.log||[])].slice(0,60),
+    diary:capDiary([...(p.diary||[]),{season:sn,week:39,type:"parata4088",e:"🚌",headline:"La città in festa",body:`Parata del ${n} per ${cosa}, prima di partire per ${d.torneo}.`,color:TH.goldText}])};}
+function rivela4026(p){const L=p.lista4026,n={...p,vista4026:(p.season||1)+"|"+(p.week||1)};delete n.lista4026;return L&&L.log?{...n,log:[L.log,...(p.log||[])].slice(0,60)}:n;}
+/* nella Home, al posto della prossima partita: la stessa carta per tutti */
+function Lista4026({player,per,nome}){const nd=NAT_DATA[player.nation||"Italia"]||{flag:"🏳️"};
+  return(<section data-cpm="lista4026" style={{marginBottom:_sb(SP.md),padding:"18px 18px 16px",borderRadius:RAD.xl,background:TINTE.sup,border:"1px solid "+TINTE.bordo,display:"flex",flexDirection:"column",gap:SP.sm}}>
+    <span style={{display:"flex",alignItems:"center",gap:SP.md}}><span aria-hidden="true" style={{fontSize:44,lineHeight:1}}>{nd.flag}</span><span style={{flex:"1 1 0",minWidth:0}}><span style={{display:"block",fontSize:FS.small,color:TINTE.sec,lineHeight:1.3}}>{nome}</span><span style={{display:"block",...fsTV(FS.display,FW.black),lineHeight:1.05,color:TINTE.testo,overflowWrap:"anywhere"}}>Sta per uscire la lista del CT</span></span></span>
+    <span style={{fontSize:FS.body,color:TINTE.testo,lineHeight:1.4}}>{"Il CT annuncia chi va e chi resta a casa per "+per+". Ci sarà il tuo nome?"}</span>
+  </section>);}
 /* i volti di chi si vedra' si preparano prima: mai un volto che manca */
 function scaldaVolti3988(S){try{if(!S)return;const L=[...(S.compagni||[]),...[].concat(...(S.incroci||[]).concat(S.dopo||[]).map(x=>x.persone))].slice(0,14);if(!L.length)return;
   const vai=()=>{VOLTI23.ascolta.delete(vai);L.forEach(x=>{const u=voltoUrl("giocatore",x.n);if(u){prendiVolto3003(u);ritaglia2797(u,"#2a3346",undefined,1).catch(()=>{});}});};
@@ -1920,7 +2027,7 @@ function Persona3989({x,i=0,stretta}){const cl=_club3243(x.id,x.club),f=stretta?
   {cl&&<span style={{flexShrink:0,display:"flex"}}><TeamBadge team={cl} size={stretta?22:28}/></span>}
 </div>);}
 /* le avversarie nell'ordine delle gare, sotto ognuna chi ritrovi */
-function Avversarie3989({S,tutte}){const L=(S.incroci||[]).filter(x=>tutte||x.persone.length),g=L.filter(x=>x.persone.length).length,n=L.reduce((a,x)=>a+x.persone.length,0),per=g===1?3:n>4?1:2,st=typeof window!=="undefined"&&window.innerHeight<700&&g>1,_a=st?5:SP.sm;let j=0;/* schermi bassi: righe piu' strette */
+function Avversarie3989({S,tutte}){const L=(S.incroci||[]).filter(x=>tutte||x.persone.length),g=L.filter(x=>x.persone.length).length,n=L.reduce((a,x)=>a+x.persone.length,0),per=_gLeggi()?99:g===1?3:n>4?1:2/* [giro 4025] il quadro aspetta e scorre: tutti col volto, il nome intero e la storia */,st=typeof window!=="undefined"&&window.innerHeight<700&&g>1,_a=st?5:SP.sm;let j=0;/* schermi bassi: righe piu' strette */
   return(<div data-cpm="avversarie3989" style={{display:"flex",flexDirection:"column",gap:_a,maxWidth:380,width:"100%",margin:"0 auto"}}>
     {L.map((x,i)=>(<div key={x.n} style={{padding:_a+"px "+SP.md+"px",borderRadius:RAD.md,background:"rgba(6,11,24,0.82)",border:"1px solid "+(x.persone.length?"rgba(252,211,77,0.55)":_C2461.riga),animation:"cpm2461In .4s ease-out "+(0.12+i*0.22).toFixed(2)+"s both"}}>
       <div style={{display:"flex",alignItems:"center",gap:SP.sm}}><span style={{fontSize:FS.h,lineHeight:1}}>{x.f}</span><b style={{flex:1,minWidth:0,textAlign:"left",fontSize:FS.bodyLg,color:_C2461.testo,overflowWrap:"anywhere"}}>{x.n}</b>{x.gara&&!S.solo&&<span style={{fontSize:FS.caption,fontWeight:FW.black,color:_C2461.oro,textTransform:"uppercase",whiteSpace:"nowrap"}}>{x.gara}</span>}</div>
@@ -1941,12 +2048,12 @@ function scena2461(p,k,info){try{if(!_g2461()||!p)return null;
   const meta=Math.floor(G[rep].length/2);G[rep].splice(meta,0,{n:p.name||"Tu",c:(p.club&&p.club.n)||"",eroe:true});}
   const ct=(typeof ctDiNazione==="function"&&ctDiNazione(nation,p.season||1))||null;
   const nomiOpp=(info.gruppo||[]).map(o=>typeof o==="string"?o:(o&&(o.n||o.name))||"").filter(Boolean).slice(0,3);
-  return{...(info.avv3989?{incroci:incroci3989(p,info.avv3989),dopo:info.dopo3989?dopo3989(p,info.dopo3989,(info.gruppo||[])):[]}:{}),compagni:compagniConvocati(p),...(info.fuori?{fuori:1,motivo:info.motivo||""}:{}),tipo:info.torneo?"torneo":"prima",torneo:info.torneo||null,host:info.host||null,comp:info.comp||"",opp:k.opp||"Avversario",
+  return{...(info.avv3989?{incroci:incroci3989(p,info.avv3989),dopo:info.dopo3989?dopo3989(p,info.dopo3989,(info.gruppo||[])):[]}:{}),compagni:compagniConvocati(p),altri3243:ritrovo3243(p).altri||[],...(info.fuori?{fuori:1,motivo:info.motivo||""}:{}),tipo:info.torneo?"torneo":"prima",torneo:info.torneo||null,host:info.host||null,comp:info.comp||"",opp:k.opp||"Avversario",
     nation,flag:nd.flag,col:nd.col||"#1e3a8a",col2:nd.col2||"#ffffff",ct:(ct&&ct.name)||"Il CT",
     gruppi:[["P","Portieri"],["D","Difensori"],["C","Centrocampisti"],["A","Attaccanti"]].map(([r,t])=>({r,t,l:G[r]})),
     rep,n:ros.length||23,num:p.jerseyNum||10,idx:info.idx|0,eroe:p.name||"Tu",caps:p.nationalCaps||0,
     girone:nomiOpp.map(o=>({n:o,f:(NAT_DATA[o]||{}).flag||((typeof NAT_CLUB_DATA!=="undefined"&&NAT_CLUB_DATA[o])||{}).nat||"🏳️"}))};}catch(_e){return null;}}
-const _CSS2461="@keyframes cpm2461In{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}"+
+const _CSS2461=".cpm-leggi>div{flex:1 0 auto!important;min-height:auto!important}.cpm-leggi [data-cpm=facce3243]{contain:size;min-height:104px!important}.cpm-leggi [data-cpm=persona3989] *{white-space:normal!important}"+"@keyframes cpm2461In{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}"+
   "@keyframes cpm2461Flash{0%{opacity:0;transform:scale(.4)}12%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.6)}}"+
   "@keyframes cpm2461Ticker{from{transform:translateX(8px)}to{transform:translateX(-100%)}}"+
   "@keyframes cpm2461Zoom{0%{opacity:0;transform:scale(1.18);letter-spacing:5px}100%{opacity:1;transform:none;letter-spacing:2px}}"+
@@ -1956,7 +2063,7 @@ const _CSS2461="@keyframes cpm2461In{from{opacity:0;transform:translateY(14px)}t
   "@keyframes cpm2461Squillo{0%,100%{transform:rotate(0)}20%{transform:rotate(-14deg)}40%{transform:rotate(12deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(6deg)}}"+
   "@keyframes cpm2461Onda{0%{transform:scale(.6);opacity:.7}100%{transform:scale(2.2);opacity:0}}"+
   "@keyframes cpm3988Gira{to{transform:rotate(360deg)}}@keyframes cpm3988Stella{from{opacity:0;transform:scale(5) rotate(-140deg)}to{opacity:1;transform:scale(1.35) rotate(0)}}@keyframes cpm3988Orbita{from{stroke-dashoffset:700;opacity:0}to{stroke-dashoffset:0;opacity:.8}}@keyframes cpm3988Raggio{from{opacity:.15}to{opacity:1}}";
-const _PASSO2461=95,_SOSTA2461=1500;
+const _PASSO2461=_gLeggi()?150:95,_SOSTA2461=1500;
 function Convocati2461({dati,onChiudi}){
   const S=dati&&dati.scena2461;const torneo=!!S&&S.tipo==="torneo",bre=!!S&&S.tipo==="breve",vig=!!S&&S.tipo==="vigilia",chi=!!S&&S.tipo==="chiusura";
   /* le righe della lista nell'ordine di lettura; nella prima chiamata solo il tuo reparto */
@@ -1971,9 +2078,12 @@ function Convocati2461({dati,onChiudi}){
   const beats=bre?(S.solo?[["incroci",5200]]:[["apertura",2700],["reparto",S.fuori?4600:Math.max(2600,righe.length*110+1500)],...(rit3243.length?[["ritrovo",3400]]:[]),...(S.avversarie?[["incroci",Math.min(7600,3800+n3989*700)]]:[])]):chi?[...(S.premiata?[]:[["fine",3200]]),["cammino",1100+(S.cammino||[]).length*450+1500],["numeri",3600],["tifosi",4400]]:vig?[["notte",3000],["cammino",1100+(S.cammino||[]).length*450+1900],["ct",4300],...(S.notte2804?[]:[["tifosi",4600]])/* [giro 2804] i messaggi si leggono nella camera */]:torneo?[...(S.dopoSalotto?(_g3988()?[["sigla",3400]]:[]):[["annuncio",_g3988()?3400:2700]]),["lista",S.dopoSalotto?((S.compagni||[]).length?5200:3600):durLista],...rit3243,["maglia",2900],["girone",5200],...inc3989]/* [giro 3246] dopo il salotto la lista e' gia' stata letta: si rivede intera */:[["telefono",2700],["lista",durLista],...rit3243,["maglia",3400],...inc3989];
   const[b,setB]=React.useState(0);const[t,setT]=React.useState(0);
   const fatto=React.useRef(false);const chiudi=()=>{if(fatto.current)return;fatto.current=true;try{onChiudi&&onChiudi();}catch(_e){}};
+  const fermo=i=>_gLeggi()&&["lista","reparto","ritrovo","incroci"].includes(beats[i][0]);
+  const corri=React.useRef(0),armato=useArmato(b),armatoS=useArmato(0);
   const avanti=()=>{if(b>=beats.length-1)chiudi();else{setB(b+1);setT(0);}};
-  React.useEffect(()=>{let t0=performance.now(),id=setInterval(()=>{const dt=performance.now()-t0;setT(dt);
-      if(dt>=beats[b][1]){clearInterval(id);if(b>=beats.length-1)chiudi();else{setB(v=>v+1);setT(0);}}},50);
+  const tocca=()=>{if(!fermo(b))return avanti();if(armato()&&beats[b][0]==="lista"&&!S.dopoSalotto)corri.current=1e6;};/* sul quadro fermo il tocco non passa oltre: sulla lista che scorre la mostra tutta */
+  React.useEffect(()=>{corri.current=0;let t0=performance.now(),id=setInterval(()=>{const dt=performance.now()-t0+corri.current;setT(dt);
+      if(dt>=beats[b][1]){clearInterval(id);if(fermo(b))return;if(b>=beats.length-1)chiudi();else{setB(v=>v+1);setT(0);}}},50);
     try{if(typeof window!=='undefined')window.__CPM_SCENA2461={tipo:S&&S.tipo,beat:beats[b][0],nBeat:beats.length,righe:righe.length,iEroe:iE};}catch(_e){}
     return()=>clearInterval(id);},[b]);// eslint-disable-line
   /* [giro 3514] la lista si legge sui tamburi, coi fotografi in sala; la sigla parte quando il lettore arriva al tuo nome */
@@ -1995,7 +2105,7 @@ function Convocati2461({dati,onChiudi}){
   if(k==="sigla"||(k==="annuncio"&&_g3988()))corpo=(<div key="si" style={{flex:1,display:"flex",flexDirection:"column",justifyContent:"center",alignItems:"center",textAlign:"center",gap:SP.md,position:"relative",minHeight:0}}>
       {flash(9,1)}
       <Sigla3988 S={S}/>
-      <div style={{height:44,flexShrink:0}}/>
+      <div style={{height:_corto4045()?18:44,flexShrink:0}}/>{/* [giro 4045] su un iPhone piccolo in Safari l'ultima riga finiva sotto i pallini */}
       <div style={{fontSize:FS.displayLg,fontWeight:FW.black,color:_C2461.testo,lineHeight:1.05,animation:"cpm2461Zoom .9s cubic-bezier(.2,0,0,1) .5s both",textTransform:"uppercase"}}>{S.torneo}</div>
       {S.host&&<div style={{fontSize:FS.subhead,fontWeight:FW.bold,color:_C2461.oro,animation:"cpm2461In .5s ease-out .9s both"}}>Fase finale · {S.host}</div>}
       <div style={{fontSize:FS.bodyLg,color:_C2461.testo,maxWidth:320,lineHeight:1.35,animation:"cpm2461In .5s ease-out 1.2s both"}}>{k==="sigla"?<>{S.flag} {S.nation}: adesso si fa sul serio.</>:<>{S.ct} sta per annunciare i {S.n} convocati.</>}</div>
@@ -2045,7 +2155,7 @@ function Convocati2461({dati,onChiudi}){
       <div style={{fontSize:FS.bodyLg,color:_C2461.testo,opacity:t>1300?1:0,transition:"opacity .4s",maxWidth:320,lineHeight:1.35}}>«Ti voglio con noi. Sei nella lista della Nazionale.»</div>
     </div>);
   else if(k==="lista"){const perGruppo=S.gruppi.filter(g=>torneo||g.r===S.rep);let pos=0;
-    /* [giro 3246] dopo il salotto i nomi stanno su un fondo scuro: sui puntini della folla si leggevano male */const _scuro3246=S.dopoSalotto?{background:"rgba(4,8,18,0.84)",boxShadow:"0 0 18px 14px rgba(4,8,18,0.84)",borderRadius:RAD.sm}:null;
+    /* [giro 3246] dopo il salotto i nomi stanno su un fondo scuro: sui puntini della folla si leggevano male */const _scuro3246=S.dopoSalotto||_gLeggi()?{background:"rgba(4,8,18,0.84)",boxShadow:"0 0 18px 14px rgba(4,8,18,0.84)",borderRadius:RAD.sm}:null;
     corpo=(<div key="li" style={{flex:1,display:"flex",flexDirection:"column",minHeight:0,position:"relative",..._scuro3246}}>
       {sosta&&flash(7,3)}{sosta&&<span style={{position:"absolute",inset:-40,background:"#ffffff",pointerEvents:"none",opacity:0,animation:"cpm2461Lampo .7s ease-out"}}/>}
       <div style={{...occh,color:_C2461.fioco,textAlign:"center",marginBottom:SP.sm}}>{torneo?"La lista dei "+S.n+" convocati":"I convocati · "+perGruppo[0].t}</div>
@@ -2078,9 +2188,11 @@ function Convocati2461({dati,onChiudi}){
     </div>);}
   else if(k==="ritrovo")corpo=(<div key="ri" data-cpm="ritrovo2461" style={{flex:1,display:"flex",flexDirection:"column",minHeight:0,animation:"cpm2461In .45s ease-out"}}>
       <Facce3243 persone={S.compagni}/>
-      <div style={{...occh,color:_C2461.oro,marginTop:SP.md}}>Facce conosciute</div>
-      <div style={{fontSize:FS.title,fontWeight:FW.black,color:_C2461.testo,lineHeight:1.15}}>{S.fuori?"A rappresentare il tuo spogliatoio":S.compagni.length===1?"Con te c'è anche "+_cog3243(S.compagni[0].n):"Non parti da solo"}</div>
-      <Righe3243 persone={S.compagni}/>
+      {(()=>{const tit=<>
+        <div style={{...occh,color:_C2461.oro,marginTop:SP.md}}>Facce conosciute</div>
+        <div style={{fontSize:FS.title,fontWeight:FW.black,color:_C2461.testo,lineHeight:1.15}}>{S.fuori?"A rappresentare il tuo spogliatoio":S.compagni.length===1?"Con te c'è anche "+_cog3243(S.compagni[0].n):"Non parti da solo"}</div>
+        <Righe3243 persone={S.compagni}/></>;
+        return _gLeggi()?<div style={{margin:SP.sm+"px -"+SP.sm+"px 0",padding:"0 "+SP.sm+"px "+SP.xs+"px",borderRadius:RAD.lg,background:"rgba(6,11,24,0.86)",overflow:"hidden",flexShrink:0}}>{tit}<Altri3243 altri={S.altri3243}/></div>:tit;})()}
     </div>);
   else if(k==="maglia"){const cog=String(S.eroe).trim().split(/\s+/).slice(-1)[0].toUpperCase().slice(0,12);
     corpo=(<div key="ma" style={{flex:1,display:"flex",flexDirection:"column",justifyContent:_giu,alignItems:"center",textAlign:"center",gap:SP.md}}>
@@ -2175,26 +2287,28 @@ function Convocati2461({dati,onChiudi}){
     </div>);
   const ultimo=b>=beats.length-1;
   return(
-    <div data-cpm="festa2461" onClick={avanti} style={{position:"fixed",inset:0,zIndex:9997,background:fondo,color:_C2461.testo,display:"flex",flexDirection:"column",
+    <div data-cpm="festa2461" data-fermo={fermo(b)?k:undefined} onClick={tocca} style={{position:"fixed",inset:0,zIndex:9997,background:fondo,color:_C2461.testo,display:"flex",flexDirection:"column",
       padding:"calc(env(safe-area-inset-top,0px) + "+SP.md+"px) "+SP.lg+"px calc(env(safe-area-inset-bottom,0px) + "+SP.lg+"px)",boxSizing:"border-box",overflow:"hidden",cursor:"pointer",userSelect:"none"}}>
       <style>{_CSS2461}</style>
       <div style={{display:"flex",alignItems:"center",gap:SP.sm,minHeight:44}}>
-        <div style={{...occh,letterSpacing:1,color:_C2461.oro,flex:1,minWidth:0,lineHeight:1.3}}>{dati.titolo}</div>
-        <button data-cpm="salta2461" onClick={e=>{e.stopPropagation();chiudi();}} style={{minHeight:44,minWidth:64,padding:"0 "+SP.md+"px",borderRadius:RAD.pill,
+        <div style={{...occh,letterSpacing:1,color:_C2461.oro,flex:1,minWidth:0,lineHeight:1.3}}>{_g4026()&&["annuncio","apertura","reparto","lista"].includes(k)?"La lista del CT"/* [giro 4026] il titolo non dice com'e' andata prima dei nomi */:dati.titolo}</div>
+        <button data-cpm="salta2461" onClick={e=>{e.stopPropagation();if((!S.dopoSalotto||armatoS())/* il «Salta» del salotto sta nello stesso punto */&&(!fermo(b)||armato()))chiudi();}} style={{minHeight:44,minWidth:64,padding:"0 "+SP.md+"px",borderRadius:RAD.pill,
           border:"1px solid rgba(255,255,255,0.28)",background:"rgba(0,0,0,0.35)",color:_C2461.testo,fontSize:FS.small,fontWeight:FW.bold,cursor:"pointer"}}>Salta</button>
       </div>
       {(torneo||vig||chi)&&<div style={{display:"flex",alignItems:"stretch",borderRadius:RAD.xs,overflow:"hidden",marginBottom:SP.sm,height:24}}>
         <div style={{background:_C2461.rosso,color:"#ffffff",fontSize:FS.caption,fontWeight:FW.black,padding:"0 "+SP.sm+"px",display:"flex",alignItems:"center",letterSpacing:1}}>ULTIM'ORA</div>
         <div style={{flex:1,background:_quadri2797()?"rgba(8,12,24,0.88)":"rgba(255,255,255,0.08)",overflow:"hidden",position:"relative"}}>
           <span style={{position:"absolute",display:"block",whiteSpace:"nowrap",top:4,fontSize:FS.caption,fontWeight:FW.bold,color:_C2461.testo,animation:"cpm2461Ticker 9s linear infinite"}}>
-            {chi?(S.flag+" "+S.nation+" · "+S.titoloGrande.toLowerCase()+" "+(S.al||("al "+S.torneo))+(S.host?" in "+S.host:"")+(S.gol>0?" · "+S.gol+" gol per "+S.eroe:"")):vig?(S.flag+" "+S.nation+" – "+S.opp+" "+S.oppFlag+" · "+(S.fase==="final"?"finale":"semifinale")+" "+(S.del||("del "+S.torneo))+" domani"+(S.host?" in "+S.host:"")+" · "+S.ct+" ha deciso la formazione"):<>{S.flag} {S.nation} · {S.ct} ha scelto i {S.n} per {S.torneo==="Europeo"?"l'":"il "}{S.torneo}{S.host?" in "+S.host:""} · c'è anche {S.eroe}</>}</span>
+            {chi?(S.flag+" "+S.nation+" · "+S.titoloGrande.toLowerCase()+" "+(S.al||("al "+S.torneo))+(S.host?" in "+S.host:"")+(S.gol>0?" · "+S.gol+" gol per "+S.eroe:"")):vig?(S.flag+" "+S.nation+" – "+S.opp+" "+S.oppFlag+" · "+(S.fase==="final"?"finale":"semifinale")+" "+(S.del||("del "+S.torneo))+" domani"+(S.host?" in "+S.host:"")+" · "+S.ct+" ha deciso la formazione"):<>{S.flag} {S.nation} · {S.ct} ha scelto i {S.n} per {S.torneo==="Europeo"?"l'":"il "}{S.torneo}{S.host?" in "+S.host:""}{_g4026()&&["annuncio","apertura","reparto","lista"].includes(k)?"":<> · c'è anche {S.eroe}</>}</>}</span>
         </div>
       </div>}
-      {corpo}
+      {fermo(b)?<Leggi key={"l"+b}>{corpo}</Leggi>:corpo}
       <div style={{display:"flex",justifyContent:"center",gap:SP.xs,marginTop:SP.sm}}>
         {beats.map((x,i)=><span key={"p"+i} style={{width:i===b?22:8,height:6,borderRadius:RAD.pill,background:i<=b?_C2461.oro:"rgba(255,255,255,0.25)",transition:"width .25s"}}/>)}
       </div>
-      {ultimo&&<button data-cpm="vai2461" onClick={e=>{e.stopPropagation();chiudi();}} style={{marginTop:SP.md,minHeight:48,borderRadius:RAD.md,border:"none",
+      {fermo(b)&&!ultimo&&<button data-cpm="avanti-leggi" disabled={k==="lista"&&visti<righe.length} onClick={e=>{e.stopPropagation();if(armato())avanti();}} style={{marginTop:SP.md,minHeight:48,flexShrink:0,borderRadius:RAD.md,border:"none",visibility:k==="lista"&&visti<righe.length?"hidden":"visible",
+        background:_C2461.oro,color:_C2461.oroScuro,fontSize:FS.bodyLg,fontWeight:FW.black,cursor:"pointer",animation:"cpm2461In .4s ease-out"}}>Avanti</button>}
+      {ultimo&&<button data-cpm="vai2461" onClick={e=>{e.stopPropagation();if(!fermo(b)||armato())chiudi();}} style={{marginTop:SP.md,minHeight:48,borderRadius:RAD.md,border:"none",
         background:_C2461.oro,color:_C2461.oroScuro,fontSize:FS.bodyLg,fontWeight:FW.black,cursor:"pointer",animation:"cpm2461In .4s ease-out"}}>{chi?"Torna al club":bre&&S.fuori?"Avanti":vig?(S.notte2804?"In camera, è quasi mezzanotte":S.fase==="final"?"Verso la finale":"Verso la semifinale"):torneo?(S.idx>0?"Verso la partita":"Verso la prima partita"):"Verso la partita"}</button>}
     </div>);
 }
@@ -2618,10 +2732,10 @@ function CareerEndScreen({retData,onNewGame,onNewGamePlus}){
           <div style={{display:"flex",flexDirection:"column",gap:6}}>
             {/* Premi Europei */}
             {pAwards.palloneOros.map(s=><div key={"po"+s} style={{display:"flex",alignItems:"center",gap:8,padding:"6px 8px",background:TH.bgAmber,borderRadius:RAD.sm,border:"1px solid #fde68a"}}><span style={{fontSize:FS.title}}>🏆</span><div><div style={{fontSize:FS.small,fontWeight:800,color:TH.txAmber}}>Trofeo d'Oro</div><div style={{fontSize:FS.caption,color:TH.txAmber}}>Stagione {s} — miglior calciatore d'Europa</div></div></div>)}
-            {pAwards.scarpaOros.map(s=><div key={"so"+s} style={{display:"flex",alignItems:"center",gap:8,padding:"6px 8px",background:TH.lossBg,borderRadius:RAD.sm,border:"1px solid #fca5a5"}}><span style={{fontSize:FS.title}}>👟</span><div><div style={{fontSize:FS.small,fontWeight:800,color:TH.lossFg}}>Re dei Bomber</div><div style={{fontSize:FS.caption,color:TH.lossFg}}>Stagione {s} — capocannoniere d'Europa</div></div></div>)}
+            {pAwards.scarpaOros.map(s=><div key={"so"+s} style={{display:"flex",alignItems:"center",gap:8,padding:"6px 8px",background:TH.lossBg,borderRadius:RAD.sm,border:"1px solid #fca5a5"}}><span style={{fontSize:FS.title}}>👟</span><div><div style={{fontSize:FS.small,fontWeight:800,color:TH.lossFg}}>Re dei Bomber</div><div style={{fontSize:FS.caption,color:TH.lossFg}}>{(!_no4114()&&(pAwards.pariScarpa4114||{})[s])?"Stagione "+s+" — capocannoniere d'Europa a pari merito con "+nomi4114(pAwards.pariScarpa4114[s]):"Stagione "+s+" — capocannoniere d'Europa"}</div></div></div>)}
             {/* Premi di Lega (Sprint 134) */}
             {(pAwards.leagueMvpYears||[]).map(s=><div key={"lm"+s} style={{display:"flex",alignItems:"center",gap:8,padding:"6px 8px",background:"#eef2ff",borderRadius:RAD.sm,border:"1px solid #c7d2fe"}}><span style={{fontSize:FS.title}}>🏅</span><div><div style={{fontSize:FS.small,fontWeight:800,color:"#4338ca"}}>MVP della Stagione</div><div style={{fontSize:FS.caption,color:"#3730a3"}}>Stagione {s} — miglior calciatore del campionato</div></div></div>)}
-            {(pAwards.leagueTopScorerYears||[]).map(s=><div key={"lt"+s} style={{display:"flex",alignItems:"center",gap:8,padding:"6px 8px",background:TH.bgGreen,borderRadius:RAD.sm,border:"1px solid "+TH.bdGreen}}><span style={{fontSize:FS.title}}>⚽</span><div><div style={{fontSize:FS.small,fontWeight:800,color:TH.txGreen}}>Capocannoniere del Campionato</div><div style={{fontSize:FS.caption,color:TH.txGreen}}>Stagione {s} — bomber dell'anno</div></div></div>)}
+            {(pAwards.leagueTopScorerYears||[]).map(s=><div key={"lt"+s} style={{display:"flex",alignItems:"center",gap:8,padding:"6px 8px",background:TH.bgGreen,borderRadius:RAD.sm,border:"1px solid "+TH.bdGreen}}><span style={{fontSize:FS.title}}>⚽</span><div><div style={{fontSize:FS.small,fontWeight:800,color:TH.txGreen}}>Capocannoniere del Campionato</div><div style={{fontSize:FS.caption,color:TH.txGreen}}>{(!_no4114()&&(pAwards.pariCapo4114||{})[s])?"Stagione "+s+" — bomber dell'anno a pari merito con "+nomi4114(pAwards.pariCapo4114[s]):"Stagione "+s+" — bomber dell'anno"}</div></div></div>)}
             {/* [giro 200 · PO-448 p.11] «Giovane dell'Anno» ripetuto sei volte: una riga sola col numero delle volte e le stagioni. Rosso __CPM_NO_G200 = una riga per anno */}
             {(_g200x()&&pAwards.youngYears.length>1)?(<div data-cpm="giovane200" style={{display:"flex",alignItems:"center",gap:8,padding:"6px 8px",background:TH.bgPurple,borderRadius:RAD.sm,border:"1px solid "+TH.bdPurple}}><span style={{fontSize:FS.title}}>💎</span><div><div style={{fontSize:FS.small,fontWeight:800,color:TH.txPurple}}>{"Giovane dell'Anno ×"+pAwards.youngYears.length}</div><div style={{fontSize:FS.caption,color:TH.txPurple}}>{"Stagioni "+[...pAwards.youngYears].sort((a,b)=>a-b).join(", ")+" — miglior Under 23 del campionato"}</div></div></div>):
 pAwards.youngYears.map(s=><div key={"yy"+s} style={{display:"flex",alignItems:"center",gap:8,padding:"6px 8px",background:TH.bgPurple,borderRadius:RAD.sm,border:"1px solid "+TH.bdPurple}}><span style={{fontSize:FS.title}}>💎</span><div><div style={{fontSize:FS.small,fontWeight:800,color:TH.txPurple}}>Giovane dell'Anno</div><div style={{fontSize:FS.caption,color:TH.txPurple}}>Stagione {s} — miglior Under 23 del campionato</div></div></div>)}
@@ -2860,7 +2974,7 @@ const LOCALE={
     matchPromptTitle:"Hai una partita!",matchPromptCup:"Gara di Coppa!",matchPromptWhat:"cosa vuoi fare?",
     understood:"✅ Capito",cannotPlayInjured:"Non puoi giocare (infortunato)",
     skipAndRecover:"⏭️ Salta e recupera settimana",cancelStay:_no190("A")?"rimani in dashboard":"resta nella Home",
-    weekHeader:"Settimana",thisWeek:"Questa settimana",
+    weekHeader:"Settimana",thisWeek:"Questa settimana",arriva4032:"Sta per cominciare una scena",
     weekLivedNote:"Settimana vissuta. Ora gioca la partita o passa alla prossima settimana col pulsante in Home.",/* [7.999.49 parte A] niente «Clicca» ne' «Avanza» (pulsante che in Home non c'e') */
     rehabCompletedNote:"Sessione completata. Passa alla prossima settimana col pulsante in Home per continuare il recupero.",
   },
@@ -2894,7 +3008,7 @@ const LOCALE={
     matchPromptTitle:"You have a match!",matchPromptCup:"Cup Match!",matchPromptWhat:"what do you want to do?",
     understood:"✅ Got it",cannotPlayInjured:"Can't play (injured)",
     skipAndRecover:"⏭️ Skip and recover week",cancelStay:_no190("A")?"stay on dashboard":"stay on Home",
-    weekHeader:"Week",thisWeek:"This week",
+    weekHeader:"Week",thisWeek:"This week",arriva4032:"A scene is about to start",
     weekLivedNote:"Week completed. Click 'Advance' to go to the next or play the match first.",
     rehabCompletedNote:"Session completed. Click 'Advance Week' to continue your recovery.",
   },
@@ -3098,6 +3212,55 @@ function CardGolTappe435({player}){const v=(player.golTappe435||[]);if(!v.length
       <div style={{minWidth:0}}><div style={{fontSize:FS.small,fontWeight:FW.bold,color:TH.text}}>{t.gol} gol · S.{t.season}</div>
         <div style={{fontSize:FS.caption,color:TH.muted,lineHeight:1.4,marginTop:2}}>{t.msg||t.club}</div></div></div>))}
   </Card>);}
+/* [giro 4067 · PO-4294] LA TARGA DEI TIFOSI a 50 e 100 partite in prima squadra con lo stesso club (Antonio 31/12: «i tifosi che regalano una targa al
+   giocatore dopo 50 partite con la squadra, 100 partite»). A quei due traguardi prende il posto della maglia celebrativa del club, che resta a 200 e 300:
+   una cerimonia sola, non due uguali. Stessa chiave di prima (trib50_/trib100_): chi ha gia' avuto la maglia non riceve la targa arretrata, e fuori dalla
+   finestra di quindici partite (un salto di otto settimane con le coppe ne gioca una dozzina) non arriva niente. Contano le partite in prima squadra: quelle in Primavera no, o il cinquantesimo cadrebbe all'esordio.
+   La porta il capo curva del club (giro 873b), l'incisione e' nella lingua del club (giro 2945) e la chiusura guarda la storia vera: promessa mancata,
+   gol che non arrivano, prestito, targa di un altro club. Salvato p.targhe4067=[{n,cid,club,c,c2,season,week,capo,u,iscr}] (facoltativo). Rosso __CPM_NO_G4067. */
+const _g4067=()=>!(typeof window!=="undefined"&&window.__CPM_NO_G4067);
+function prima4067(p,cid){const gio=((p&&p.history)||[]).filter(h=>h&&h.clubId===cid&&(h.youthHalf323||/^Primavera/.test(h.league||""))).reduce((s,h)=>s+(h.matches||0),0);return{m:colClub1964(p,cid).m-gio,gio};}
+function targa4067(p,lega){
+  const cl=p.club||{},cid=cl.id,seen=p.arcSeen||{};if(!_g4067()||!cid||p.contractExpired)return null;
+  const gia=p.targhe4067||[],{m,gio}=prima4067(p,cid),n=[100,50].find(t=>m>=t&&m<t+15);
+  if(!n||seen["trib"+n+"_"+cid]||(n===50&&seen["trib100_"+cid])||gia.some(t=>t.cid===cid&&t.n===n))return null;
+  const capo=capoCurva872(cid),u=cognome872(p.name).toUpperCase(),iscr=frase2945(n===50?"uno":"grazie",cl.nat,u),pt=p.patto872,
+    tradito=!!(pt&&pt.stato==="tradito"&&pt.cid===cid&&(pt.s||0)===(p.season||1)),altra=gia.filter(t=>t.n===n&&t.cid!==cid).slice(-1)[0];
+  let body;
+  if(n===50){
+    const secco=(p.position||"Attaccante")==="Attaccante"&&(lega||[]).length>=7&&(lega||[]).slice(-7).every(x=>!x.goals);
+    const cosa=["Dentro c'è una targa di legno con le lettere un po' storte, incise la sera dopo il lavoro","Dentro c'è una targa di legno ricavata da una vecchia panca della curva","Dentro c'è una targa di legno pagata con la colletta al bar dello stadio, una moneta a testa"][(hashStr(String(p.name||"")+"|targa4067")+gia.filter(t=>t.n===50).length)%3];
+    body=(p.injured||p.injury?"Esci dall'infermeria":"Finito l'allenamento")+`, al cancello trovi ${capo} con una dozzina di tifosi e un pacco avvolto in una sciarpa. ${cosa}: «${iscr}». `
+      +(tradito?"La promessa che non hai mantenuto se la ricordano, ma cinquanta partite sono cinquanta partite.":secco?"Non segni da sette partite, e sono venuti lo stesso.":p.loan?"Sei qui in prestito, ma per loro non cambia niente."
+        :altra?`A casa la metti accanto a quella di ${altra.club}.`:gio>=10?"Cinquanta partite in prima squadra, e qualcuno di loro ti guardava già in Primavera.":"Cinquanta partite con questa maglia, e loro le hanno viste tutte.");
+  }else body=`Al cancello del centro sportivo ti aspettano in cento, uno per ogni partita. ${capoM872(capo)} ha in mano una targa di ottone: «${iscr}». `
+      +(gia.some(t=>t.cid===cid&&t.n===50)?"Sul retro ci sono le firme di chi era al cancello il giorno della prima. ":"Sul retro ci sono le firme di tutta la curva, strette strette per farcele stare. ")
+      +(tradito?"Nessuno fa finta di aver dimenticato la promessa mancata, ma oggi sono venuti tutti.":altra?`Anche la curva di ${altra.club} te ne aveva data una: due città ti hanno aspettato a un cancello.`:"Poi uno attacca il coro, e per un quarto d'ora non va a casa nessuno.");
+  return{key:"trib"+n+"_"+cid,e:"🏅",title:n===50?"Una targa dai tifosi":"Cento partite, e la curva lo sa",body,fx:{morale:4,popularity:3},
+    breve:`${n} partite con ${cl.n||"il club"}: i tifosi ti hanno regalato una targa.`,targa:{n,cid,club:cl.n||cl.name||"",c:cl.c||"",c2:cl.c2||"",season:p.season||1,week:p.week||1,capo,u,iscr}};}
+/* p -> campi da scrivere quando la targa viene ritirata (una volta sola per club e traguardo) */
+const prendiTarga4067=(p,t)=>!t||(p.targhe4067||[]).some(x=>x.cid===t.cid&&x.n===t.n)?{}:{targhe4067:[...(p.targhe4067||[]),t]};
+/* la targa disegnata: legno a 50, ottone a 100, con la sciarpa del club sotto */
+function Targa4067({t,size=112}){const o=t.n>=100,id="tg4067"+t.n+String(t.cid).replace(/\W/g,""),ink=o?"#3b2606":"#f3dfb8",r=String(t.iscr||""),u=String(t.u||""),k=u?r.indexOf(u):-1,
+    righe=(k<0?[r]:[r.slice(0,k),u,r.slice(k+u.length)]).map(x=>x.trim()).filter(Boolean),fs=x=>Math.min(x===u?19:13,Math.floor(218/Math.max(1,x.length)));
+  return(<svg viewBox="0 0 160 112" width={size} height={size*0.7} role="img" aria-label={"Targa dei tifosi per le "+t.n+" partite"}>
+    <defs><linearGradient id={id} x1="0" y1="0" x2="1" y2="1">{(o?["#fbe7a1","#d9a441","#a87420","#f0cf7c"]:["#8a5a33","#6b4222","#7d4f2b","#5a361a"]).map((c,i)=><stop key={i} offset={i/3} stopColor={c}/>)}</linearGradient></defs>
+    <path d="M4 82q76 24 152 0v16q-76 24-152 0z" fill={t.c||TINTE.bordo}/><path d="M4 88q76 24 152 0v5q-76 24-152 0z" fill={t.c2||TINTE.testo}/>
+    <rect x="10" y="4" width="140" height="92" rx="7" fill={"url(#"+id+")"} stroke="#0006" strokeWidth="1.500"/>
+    {!o&&<path d="M12 24q60-8 136 2M12 50q70 9 136-3M12 78q50-7 136 4" fill="none" stroke="#0003" strokeWidth="1.500"/>}
+    <rect x="16" y="10" width="128" height="80" rx="4" fill="none" stroke={ink} strokeOpacity=".55"/>
+    {[[21,15],[139,15],[21,85],[139,85]].map((q,i)=><circle key={i} cx={q[0]} cy={q[1]} r="2.200" fill={ink} opacity=".8"/>)}
+    <text x="80" y="47" textAnchor="middle" fontFamily="'Barlow Condensed',Arial,sans-serif" fontWeight="800" fontSize="40" fill={ink}>{t.n}</text>
+    {righe.slice(0,2).map((x,i,a)=><text key={i} x="80" y={a.length>1?64+i*17:72} textAnchor="middle" fontFamily="'Barlow Condensed',Arial,sans-serif" fontWeight="700" fontSize={fs(x)} letterSpacing=".5" fill={ink}>{x}</text>)}</svg>);}
+function CardTarghe4067({player}){const v=(player.targhe4067||[]);if(!v.length||!_g4067())return null;
+  return(<Card data-cpm="targhe-4067" style={{padding:"12px 14px"}}>
+    <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,marginBottom:SP.sm,fontWeight:_W1380}}>Le targhe dei tifosi</div>
+    {v.slice().reverse().map((t,i)=>(<div key={t.cid+t.n} data-targa={t.n+"_"+t.cid} style={{display:"flex",gap:SP.md,alignItems:"center",padding:"8px 0",borderTop:i?"1px solid "+TH.cardBorder:"none"}}>
+      <div style={{flex:"0 0 112px"}}><Targa4067 t={t}/></div>
+      <div style={{minWidth:0}}><div style={{fontSize:FS.body,fontWeight:FW.bold,color:TH.text}}>{t.n} partite</div>
+        <div style={{fontSize:FS.small,color:TH.text,marginTop:2}}>{t.club}</div>
+        <div style={{fontSize:FS.caption,color:TH.muted,marginTop:2}}>Stagione {t.season}</div></div></div>))}
+  </Card>);}
 /* [giro 1137 · PO-447] «DIECI ANNI DI TE» (decisione di Antonio 21/12, «Si, falla»). Alla chiusura della 10ª e della 15ª stagione un riassunto con
    i numeri del decennio (da p.history: gol/assist/presenze/club), le stagioni migliori, i trofei, i compagni piu' importanti (legame piu' alto) e un
    messaggio del club e dei tifosi. Salvato p.dieciAnni447=[{season,...,visto}] (facoltativo). Le «stagioni migliori» sono per gol di stagione:
@@ -3262,6 +3425,27 @@ const cognomiUnici1961=(player,rows,lns)=>{try{if((typeof window!=="undefined"&&
   for(const i of ord){const r=rows[i];if(!used.has(r.ln)){used.add(r.ln);continue;}
     for(let k=0;k<LNAMES_RIS1961.length;k++){const c=LNAMES_RIS1961[(r.s2+k)%LNAMES_RIS1961.length];if(!used.has(c)){used.add(c);r.name=r.fn+" "+c;r.ln=c;break;}}}
   return rows;}catch(_e){return rows;}};
+/* [giro 4114 · PO-4341, richiesta PO 1/1 «premiare entrambi»] A PARI GOL NON SI SORTEGGIA, SI PREMIANO TUTTI I PRIMI. Le classifiche
+   marcatori si ordinavano per gol con l'eroe aggiunto in fondo: a pari gol un ordinamento stabile lo lasciava DIETRO, e il premio andava
+   al primo della lista (misurato: 15 stagioni su 15 con l'eroe a pari gol col primo, premio sempre all'altro). Ora a pari gol l'eroe sta
+   davanti (solo ordine: nessun gol cambia), il posto e' quello dei gol (due a 25 sono entrambi 1°) e chi e' a pari col primo divide il
+   titolo. Vale per campionato (ogni divisione e Primavera), Coppa, Europa, Re dei Bomber e Miglior assistman. Voti e punteggi con i
+   decimali (MVP, Trofeo d'Oro) restano com'erano: non sono parita'. Rosso __CPM_NO_G4114 = ordine e premi di prima. */
+function _no4114(){try{return typeof window!=='undefined'&&!!window.__CPM_NO_G4114;}catch(_e){return false;}}
+function ordina4114(l,k){k=k||"goals";return l.sort((a,b)=>((b[k]||0)-(a[k]||0))||(_no4114()?0:((b.isPlayer?1:0)-(a.isPlayer?1:0))));}
+/* il posto (0 = primo) di l[i]: quanti hanno piu' gol di lui */
+function posto4114(l,i,k){k=k||"goals";const c=(l||[])[i];if(!c||_no4114())return i;return (l||[]).filter(x=>x&&(x[k]||0)>(c[k]||0)).length;}
+/* i primi a pari merito (almeno uno se la lista non e' vuota; col primo a zero nessuna parita') */
+function primi4114(l,k){k=k||"goals";const r=(l||[]).filter(Boolean);if(!r.length)return[];const t=r[0][k]||0;if(_no4114()||t<=0)return[r[0]];return r.filter(x=>(x[k]||0)===t);}
+/* con chi l'eroe divide il primo posto ([] se e' primo da solo o non e' primo) */
+function con4114(l,k){const p=primi4114(l,k);return p.some(x=>x.isPlayer)?p.filter(x=>!x.isPlayer):[];}
+/* «A», «A e B», «A, B e C» */
+function nomi4114(l,salva){const n=(l||[]).map(x=>typeof x==="string"?x:(x&&x.name)).filter(Boolean);/* a schermo in inglese «and»; nel salvataggio sempre italiano */
+  const e=(!salva&&typeof window!=="undefined"&&window.__CPM_LANG==="en")?" and ":" e ";return n.length<2?(n[0]||""):n.slice(0,-1).join(", ")+e+n[n.length-1];}
+/* [giro 4114] riga dell'albo: «A ⭐ (club) e B (club)»; c[4] sono gli altri primi a pari gol (salvataggi vecchi: non c'e', una persona sola) */
+function capPari4114(c){return !_no4114()&&!!c&&Array.isArray(c[4])&&c[4].length>0;}
+function capNomi4114(c){if(!c)return"";const L=[[c[0],c[1],c[3]],...(capPari4114(c)?c[4]:[])];return nomi4114(L.map(x=>(x[0]||"–")+(x[2]?" ⭐":"")+(x[1]?" ("+x[1]+")":"")));}
+if(typeof window!=='undefined'){window.primi4114=primi4114;window.posto4114=posto4114;window.con4114=con4114;}
 const generateLeagueScorers=(player,opts)=>{
   const week=Math.min((opts&&opts.week)||player.week||1,38);/* [7.9.2 collaudo PO] opts.week → i PREMI leggono la classifica a W38 */
   const season=player.season||1;
@@ -3284,7 +3468,7 @@ const generateLeagueScorers=(player,opts)=>{
   });
   cognomiUnici1961(player,scorers);scorers.forEach(r=>{delete r.id;delete r.fn;delete r.ln;delete r.s2;});
   scorers.push({name:player.name,club:(opts&&opts.fullClub)?(player.club?.n||player.club?.a||"–"):(player.club?.a||player.club?.n||"–"),goals:leagueGoalsOf(player),isPlayer:true});/* [7.8.28 QA] SOLO gol di lega (i rivali sono stimati su week-1 gare di LEGA; i gol di coppa/europa hanno le loro classifiche 7.8.18) */
-  const _sorted=scorers.sort((a,b)=>b.goals-a.goals);
+  const _sorted=ordina4114(scorers);/* [giro 4114] a pari gol l'eroe davanti */
   return (opts&&opts.all)?_sorted:_sorted.slice(0,12);/* [7.9.2] all → lista intera per i premi (l'eroe può essere oltre il 12°) */
 };
 /* [giro 340 PO-569/570] MARCATORI DI QUALSIASI LEGA. La lega dell'eroe resta su generateLeagueScorers (con i suoi gol veri);
@@ -3314,6 +3498,8 @@ const marcatoriLega340=(player,lg,opts)=>{
    nei salvataggi vecchi, nessuna migration). Per OGNI lega: podio, numero di squadre e capocannoniere, dalle STESSE sorgenti
    che il gioco mostra (classifica dell'eroe ordinata; calcWorldStandings a G38 con gli spostamenti della stagione per le altre).
    Riga compatta: {s,lg,podio:[1°,2°,3°],n,cap:[nome,club,gol,eroe?]}. */
+/* [giro 4114] riga del capocannoniere per l'albo: [nome,club,gol,eroe?] e, se il titolo e' diviso, al quinto posto gli altri [[nome,club,eroe?],…] */
+function cap4114(sc){const c=sc&&sc[0];if(!c)return null;const r=[c.name,c.club,c.goals|0,c.isPlayer?1:0];const a=primi4114(sc).filter(x=>x!==c);if(a.length)r.push(a.map(x=>[x.name,x.club,x.isPlayer?1:0]));return r;}
 const fotoLeghe340=(p,sortedHero)=>{try{
   const ov=p.leagueOverrides||{},s=p.season||1,my=p.club&&p.club.lg,pro=(p.proStatus||"u18")==="pro";
   const leghe=[...new Set(CLUBS.filter(c=>c&&!c.isU18).map(c=>(ov[c.id])||c.lg).filter(Boolean))];
@@ -3323,7 +3509,7 @@ const fotoLeghe340=(p,sortedHero)=>{try{
     if(!st||st.length<2)return null;
     const sc=(pro||lg!==my)?marcatoriLega340(p,lg,{week:38,fullClub:true,all:true}):[];
     const c=sc&&sc[0];
-    return{s,lg,podio:st.slice(0,3).map(t=>t.n||t.name||""),n:st.length,cap:c?[c.name,c.club,c.goals|0,c.isPlayer?1:0]:null};
+    return{s,lg,podio:st.slice(0,3).map(t=>t.n||t.name||""),n:st.length,cap:c?cap4114(sc):null};
   }).filter(Boolean);
 }catch(_e){return[];}};
 /* vincitore europeo derivato: STESSA formula dell'«Ultimi vincitori» del Tab Coppe (7.35.1), cosi' le due viste non divergono */
@@ -3344,13 +3530,13 @@ const fotoCoppe340=(p)=>{try{
   const cup=p.cup;
   if(cup){const f=((cup.cupBracketMatches||{}).final||[])[0];const cs=(typeof generateCupScorers==="function")?generateCupScorers(p,"cup"):[];const c=cs&&cs[0];
     const w=cup.champion?(p.club&&p.club.n):(cup.winnerId?nm(cup.winnerId):(f&&f.winner?nm(f.winner):null));
-    out.cup={lg:(cup.club&&p.club&&cup.club!==p.club.id)?null:(p.club&&p.club.lg)||null,w,f:f?[nm(f.home),nm(f.away),f.homeScore,f.awayScore]:null,cap:c&&(c.goals|0)>0?[c.name,c.club,c.goals|0,c.isPlayer?1:0]:null};}
+    out.cup={lg:(cup.club&&p.club&&cup.club!==p.club.id)?null:(p.club&&p.club.lg)||null,w,f:f?[nm(f.home),nm(f.away),f.homeScore,f.awayScore]:null,cap:c&&(c.goals|0)>0?cap4114(cs):null};}
   const eu=p.euro,mine=eu&&eu.active&&eu.competition;out.eu={};
   ["UCL","UEL","UECL"].forEach(ec=>{
     const won=mine===ec&&eu.champion;const r={w:won?(p.club&&p.club.n):vincitoreEuro340(ec,s),f:null,cap:null};
     if(mine===ec){const fin=(eu.koResults||[]).find(k=>k&&k.phase==="final");/* stessa forma del Tab Coppe: {phase,opp,homeScore,awayScore,won} */
       if(fin&&fin.opp)r.f=[p.club&&p.club.n,fin.opp,fin.homeScore,fin.awayScore];
-      const cs=(typeof generateCupScorers==="function")?generateCupScorers(p,"euro"):[];const c=cs&&cs[0];if(c&&(c.goals|0)>0)r.cap=[c.name,c.club,c.goals|0,c.isPlayer?1:0];}
+      const cs=(typeof generateCupScorers==="function")?generateCupScorers(p,"euro"):[];const c=cs&&cs[0];if(c&&(c.goals|0)>0)r.cap=cap4114(cs);}
     out.eu[ec]=r;});
   return out;
 }catch(_e){return null;}};
@@ -3384,7 +3570,7 @@ const generateCupScorers=(player,kind)=>{
   });
   cognomiUnici1961(player,scorers);scorers.forEach(r=>{delete r.id;delete r.fn;delete r.ln;delete r.s2;});/* [giro 1961] anche marcatori di coppa ed Europa */
   scorers.push({name:player.name,club:player.club?.a||player.club?.n||"–",goals:myG,isPlayer:true});
-  return scorers.sort((a,b)=>b.goals-a.goals).slice(0,10);
+  return ordina4114(scorers).slice(0,10);/* [giro 4114] a pari gol l'eroe davanti */
 };
 /* [6.8.2] COPPA EUROPEA — classifica girone: UNICA fonte per DISPLAY (Tab Coppe) e DECISIONE di
    qualificazione. Prima il display mostrava "Top 2 passano" (posizione) ma la qualificazione era
@@ -3530,7 +3716,7 @@ const generateLeagueNews=(player)=>{
   const last=sd[sd.length-1];
   if(last&&last.id!==myId&&(last.played||0)>3)items.push({e:"📉",txt:_f2489("ult",[`Momento nero per ${nm(last)}: ultimo posto a ${quanti1426(last.pts||0,"punto","punti")} dopo ${quanti1426(last.played||0,"giornata","giornate")}.`,`${cap1426(artClub1426(nm(last),""))} è in fondo alla classifica: ${quanti1426(last.pts||0,"punto","punti")} in ${quanti1426(last.played||0,"giornata","giornate")}.`,`Ultimo posto per ${nm(last)}, fermo a ${quanti1426(last.pts||0,"punto","punti")}.`])});
   try{const sc=(typeof generateLeagueScorers==="function")?generateLeagueScorers(player):null;const top=sc&&sc[0];
-    if(top&&top.name&&(top.goals||0)>0)items.push({e:"🎯",txt:(top.isPlayer||top.name===player.name)?`Classifica marcatori: in vetta ci sei TU con ${top.goals} reti!`:`${top.name} guida la classifica marcatori con ${top.goals} reti.`});
+    if(top&&top.name&&(top.goals||0)>0)items.push({e:"🎯",txt:(top.isPlayer||top.name===player.name)?(con4114(sc).length?`Classifica marcatori: in vetta ci sei TU con ${top.goals} reti, insieme a ${nomi4114(con4114(sc))}!`:`Classifica marcatori: in vetta ci sei TU con ${top.goals} reti!`):`${top.name} guida la classifica marcatori con ${top.goals} reti.`});
   }catch(_e){}
   const mineIx=sd.findIndex(t=>t.id===myId||(t.n||t.name)===player.club?.n);
   if(mineIx>=0){const m=sd[mineIx];items.push({e:"📊",txt:`${nm(m)} ${mineIx===0?"in vetta alla classifica":`${alPosto1426(mineIx+1)} posto`} con ${quanti1426(m.pts||0,"punto","punti")} (${m.wins||0}V ${m.draws||0}N ${m.losses||0}P).`});}
@@ -5293,7 +5479,7 @@ const ICO2797={
   tutti:"M8.500 6h11.500M8.500 12h11.500M8.500 18h11.500M4 6h.5M4 12h.5M4 18h.5",cessione:"M10 4H5v16h5M14 8l4.500 4-4.500 4M18.500 12H9",investi:"M4 18l5-6 4 3 7-9M15 6h5v5",cerca:"M10.500 4.500a6 6 0 1 0 0 12 6 6 0 0 0 0-12M15 15l5 5",
   immagine:"M4 10v4h3l8 4.500v-13L7 10zM18 9.500c1.300 1.500 1.300 3.500 0 5",silenzio:"M4 10v4h3l7 4v-12L7 10zM17.500 9.800l4 4.400M21.500 9.800l-4 4.400",guida:"M12 3.500a8.500 8.500 0 1 0 0 17 8.500 8.500 0 0 0 0-17M12 11v5.500M12 7.500v.3",voci:"M4 5h16v11h-8.500L7 20v-4H4z",accademia:"M3 9.500L12 5l9 4.500-9 4.500zM7 12v4.500c2.500 2 7.500 2 10 0V12M21 9.500V15",auto:"M3.500 16.500v-3.500l2-1 2-4.500h7.500l3 4.500 2.500 1v3.500zM7.500 14.800a1.800 1.800 0 1 0 0 3.600 1.800 1.800 0 0 0 0-3.600M16.500 14.800a1.800 1.800 0 1 0 0 3.600 1.800 1.800 0 0 0 0-3.600M6 12h11.500",barca:"M3.500 16h17l-2.500 4H6zM11.500 13V3.500L5 13zM14 13h5l-5-7z",mano:"M12 19.500c-5-3.500-8-6.300-8-10A4.200 4.200 0 0 1 12 7.500a4.200 4.200 0 0 1 8 2c0 3.700-3 6.500-8 10z",
   tavola:"M7 3.500V9a2 2 0 0 0 4 0V3.500M9 11v9.500M16.500 20.500v-7.500h-2.500c0-5 .5-8 2.500-9.500z",mare:"M12 4.500a8 8 0 0 1 8 7.500H4a8 8 0 0 1 8-7.500M12 12v8.500M6 20.500h12M12 3.500v1",arte:"M4 5h16v14H4zM4 16l4.500-4.500 3.500 3.500 3-3 5 4.500M15.500 8.500h.5",hotel:"M6 20.500V4h12v16.500M4 20.500h16M9.500 8h1M13.500 8h1M9.500 12h1M13.500 12h1M10.500 20.500V16h3v4.500",chiuso:"M6 11h12v9.500H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3",compra:"M5 8.500h14l-1 11.500H6zM9 8.500V7a3 3 0 0 1 6 0v1.500"};
-Object.assign(ICO2797,{cuore:"M12 20C7 16.300 3.500 13 3.500 9.200A4.600 4.600 0 0 1 12 6.700a4.600 4.600 0 0 1 8.500 2.500C20.500 13 17 16.300 12 20z",idea:"M9 17.500h6M10 20.500h4M12 3.500a6 6 0 0 0-3.500 10.900c.4.300.5.700.5 1.100h6c0-.4.100-.8.500-1.100A6 6 0 0 0 12 3.500",salva:"M5 4h11.500L20 7.500V20H4V5a1 1 0 0 1 1-1M8 4v5h7V4M7.500 20v-6.500h9V20",copiaFile:"M12 4v11M7.500 10.500L12 15l4.500-4.500M4.500 17v3h15v-3",riepilogo:"M9 8.500h10.500v12H9zM15 8.500v-5H4.500v12H9",esci:"M14 4h5v16h-5M10 8l-4.500 4L10 16M5.500 12H15",partita:"M4 5.500h16v13H4zM12 5.500v13M12 9.700a2.300 2.300 0 1 0 0 4.600 2.300 2.300 0 0 0 0-4.600",filmato:"M4 5.500h16v13H4zM10 9.200v5.600l4.800-2.800z",privacy:"M12 3.500l7 2.500v5.500c0 4.300-2.800 7.300-7 9-4.200-1.700-7-4.700-7-9V6zM9 12l2.200 2.200L15.300 10"});ICO2797.sole="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300L7 7M17 17l1.700 1.700M5.300 18.700L7 17M17 7l1.700-1.700";ICO2797.pioggia="M7 14.500a4 4 0 0 1 .5-8 5 5 0 0 1 9.500 1.500 3.300 3.300 0 0 1 0 6.500zM8.500 17.500l-1 3M12.500 17.500l-1 3M16.500 17.500l-1 3";ICO2797.nuvola="M7 17.500a4 4 0 0 1 .5-8 5 5 0 0 1 9.500 1.500 3.300 3.300 0 0 1 0 6.500z";Object.assign(ICO2797,{vento:"M3 9h11a3 3 0 1 0-3-3M3 13h15a3 3 0 1 1-3 3M3 17h7",sorriso:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M9 9.500v.5M15 9.500v.5M8 14c1 1.700 2.400 2.500 4 2.500s3-.8 4-2.500",broncio:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M9 9.500v.5M15 9.500v.5M8.500 16c.9-1 2.100-1.500 3.500-1.500s2.600.5 3.500 1.500",segno:"M12 8.500a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7"});ICO2797.neve="M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9";ICO2797.tiro="M4 19l9-9M4 13l4-4M10 19l4-4M17.500 3.500a3 3 0 1 0 0 6 3 3 0 0 0 0-6";ICO2797.finta="M5 20c0-5 7-4 7-8S5 9 5 4M15 7l4-3v6zM19 7h-6";ICO2797.triangolo="M5 18l7-12 7 12M9 18h10M16 15l3 3-3 3";ICO2797.infortunio="M4 12a4 4 0 0 1 4-4h8a4 4 0 0 1 0 8H8a4 4 0 0 1-4-4M12 10v4M10 12h4";
+Object.assign(ICO2797,{quaderno:"M6.500 3.500h11a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1h-11zM10 3.500v17M4.500 7.500h3.500M4.500 12h3.500M4.500 16.500h3.500M13 8h3M13 11.500h3",cuore:"M12 20C7 16.300 3.500 13 3.500 9.200A4.600 4.600 0 0 1 12 6.700a4.600 4.600 0 0 1 8.500 2.500C20.500 13 17 16.300 12 20z",idea:"M9 17.500h6M10 20.500h4M12 3.500a6 6 0 0 0-3.500 10.900c.4.300.5.700.5 1.100h6c0-.4.100-.8.500-1.100A6 6 0 0 0 12 3.500",salva:"M5 4h11.500L20 7.500V20H4V5a1 1 0 0 1 1-1M8 4v5h7V4M7.500 20v-6.500h9V20",copiaFile:"M12 4v11M7.500 10.500L12 15l4.500-4.500M4.500 17v3h15v-3",riepilogo:"M9 8.500h10.500v12H9zM15 8.500v-5H4.500v12H9",esci:"M14 4h5v16h-5M10 8l-4.500 4L10 16M5.500 12H15",partita:"M4 5.500h16v13H4zM12 5.500v13M12 9.700a2.300 2.300 0 1 0 0 4.600 2.300 2.300 0 0 0 0-4.600",filmato:"M4 5.500h16v13H4zM10 9.200v5.600l4.800-2.800z",privacy:"M12 3.500l7 2.500v5.500c0 4.300-2.800 7.300-7 9-4.200-1.700-7-4.700-7-9V6zM9 12l2.200 2.200L15.300 10"});ICO2797.sole="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300L7 7M17 17l1.700 1.700M5.300 18.700L7 17M17 7l1.700-1.700";ICO2797.pioggia="M7 14.500a4 4 0 0 1 .5-8 5 5 0 0 1 9.500 1.500 3.300 3.300 0 0 1 0 6.500zM8.500 17.500l-1 3M12.500 17.500l-1 3M16.500 17.500l-1 3";ICO2797.nuvola="M7 17.500a4 4 0 0 1 .5-8 5 5 0 0 1 9.500 1.500 3.300 3.300 0 0 1 0 6.500z";Object.assign(ICO2797,{vento:"M3 9h11a3 3 0 1 0-3-3M3 13h15a3 3 0 1 1-3 3M3 17h7",sorriso:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M9 9.500v.5M15 9.500v.5M8 14c1 1.700 2.400 2.500 4 2.500s3-.8 4-2.500",broncio:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M9 9.500v.5M15 9.500v.5M8.500 16c.9-1 2.100-1.500 3.500-1.500s2.600.5 3.500 1.500",segno:"M12 8.500a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7"});ICO2797.neve="M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9";ICO2797.tiro="M4 19l9-9M4 13l4-4M10 19l4-4M17.500 3.500a3 3 0 1 0 0 6 3 3 0 0 0 0-6";ICO2797.finta="M5 20c0-5 7-4 7-8S5 9 5 4M15 7l4-3v6zM19 7h-6";ICO2797.triangolo="M5 18l7-12 7 12M9 18h10M16 15l3 3-3 3";ICO2797.infortunio="M4 12a4 4 0 0 1 4-4h8a4 4 0 0 1 0 8H8a4 4 0 0 1-4-4M12 10v4M10 12h4";
 /* [giro 3026 · PO-3253] «SEMBRA UNA TORTA» (Antonio 26/12 18:15, attesa «Si entra in campo»): il segno «club» era un cilindro visto di
    lato con un'asticella in cima, cioe' una torta con la candelina, e lo usano tutte le emoji di stadi ed edifici (🏟 🏛 🏢 🛡 …).
    Le emoji di edifici che non sono stadi (🏛 🏢 🏦 🏗, in _ALTRI2940 di src/11) passano al segno «hotel» (un palazzo), come chiesto dal
@@ -5394,7 +5580,7 @@ function segniSoli2797(){try{for(const x of document.querySelectorAll('.cpm-velo
 function Spoglia2797(){React.useLayoutEffect(()=>{spoglia2797(document,".cpm-velo150");spoglia2797(document,'[data-cpm="conferma2794"]');if(document.querySelector('[data-cpm="barra2794"]'))spoglia2797(document,".cpm-root",_EMOF2797);segniSoli2797();});return null;}
 /* il filo: una casella per settimana, la tua in bianco, il risultato in ordine casa-trasferta, l'oro sulle partite che contano */
 function Filo2794({player,chiave,onCalendario,destra}){
-  const w=Math.min(38,player.week||1),rif=useRef(null);const[ap,setAp]=useState(null);
+  player=vela4026(player);const w=Math.min(38,player.week||1),rif=useRef(null);const[ap,setAp]=useState(null);
   const per={};(player.calendar||[]).forEach(m=>{if(m&&m.week>=1&&m.week<=38)(per[m.week]=per[m.week]||[]).push(m);});
   /* la settimana di adesso al centro: si misura a schermo e si rimette a posto se la striscia cambia misura (dopo un'intervista a tutto schermo
      mostrava le settimane 32-38) */
@@ -5522,10 +5708,25 @@ const GRANDI3956=["campioni","fine","arrivo","ritorno","primo-gol","traguardo","
 function nadia3956(p){const r=fatto3956(p);if(!r||GRANDI3956.includes(r.k)||(p.week||1)<=2)return r;try{const w=p.week-1,via=(p.matchHistory||[]).filter(m=>m&&m.week>=w&&(m.season==null||m.season===(p.season||1))),som=k=>via.reduce((n,m)=>n+(+m[k]||0),0);
   return nadia3956({...p,week:w,injured:false,isSuspended:false,matchHistory:(p.matchHistory||[]).filter(m=>via.indexOf(m)<0),totalGoals:(p.totalGoals||0)-som("goals"),goals:(p.goals||0)-som("goals"),totalMatches:(p.totalMatches||0)-via.filter(m=>+m.rating>0).length,calendar:(p.calendar||[]).map(m=>m&&m.week>=w&&m.played?{...m,played:false,result:null}:m)})?null:r;}catch(_e){return r;}}
 const _g3956=()=>_g3759()&&!(typeof window!=='undefined'&&window.__CPM_NO_G3956);
-function Nadia3956({player}){const r=React.useMemo(()=>_g3956()?nadia3956(player):null,[player]);if(!r)return null;const cor=r.chi==="c",nome=cor?"Corrado Bertelli":"Nadia Fracassi";
+function Nadia3956({player}){const r=React.useMemo(()=>_g3956()?nadia3956(vela4026(player)):null,[player]);if(!r)return null;const cor=r.chi==="c",nome=cor?"Corrado Bertelli":"Nadia Fracassi";
   return(<section data-cpm="nadia3956" data-fatto={r.k} data-chi={r.chi} aria-label={"Il commento di "+nome} style={{display:"flex",alignItems:"flex-end",gap:12,marginBottom:_sb(SP.md),padding:"0 14px 0 10px",minHeight:72,borderRadius:RAD.lg,border:"1px solid "+TINTE.bordo,background:TINTE.sup,overflow:"hidden"}}>
     <span style={{flexShrink:0,width:68,height:68,display:"block"}}><Volto2797 tipo={cor?"giornalista":"giornalista_f"} chiave={nome} h={cor?84:68}/* il suo ritratto ha piu' aria sopra la testa */ style={cor?{margin:"-16px 0 0 -8px"}:undefined}/></span>
     <span style={{flex:"1 1 0",minWidth:0,alignSelf:"center",padding:"9px 0"}}><span style={{display:"block",fontSize:FS.small,color:TINTE.sec,lineHeight:1.3}}>{nome}</span><span data-cpm="nadia3956-testo" style={{display:"block",fontSize:FS.body,lineHeight:1.35,color:TINTE.testo}}>{r.t}</span></span></section>);}
+/* [giro 4060 · PO-4287] IL TUO ANNO IN LEGA B: i cinque traguardi (src/03, anno4059) in «Tu», e una riga sola in Adesso. Rosso __CPM_NO_G4059 */
+function Tacche4059({n,d=10}){return <span role="img" aria-label={n+" traguardi su 5"} style={{display:"inline-flex",gap:4,flexShrink:0}}>{[0,1,2,3,4].map(i=><i key={i} style={{width:d,height:d,borderRadius:"50%",boxSizing:"border-box",border:"1.5px solid "+(i<n?TINTE.oro:TINTE.sec),background:i<n?TINTE.oro:"transparent"}}/>)}</span>;}
+function Traguardo4059({t,mia,prima}){return(<div data-cpm="tr4059" data-k={t.k} data-fatto={t.fatto?1:0} style={{display:"flex",gap:12,alignItems:"flex-start",padding:"9px 0",borderTop:prima?0:"1px solid "+TINTE.bordo}}>
+  <span aria-hidden="true" style={{flexShrink:0,width:22,height:22,marginTop:1,borderRadius:"50%",boxSizing:"border-box",border:"1.5px solid "+(t.fatto?TINTE.oro:TINTE.sec),background:t.fatto?TINTE.oro:"transparent",display:"flex",alignItems:"center",justifyContent:"center"}}>{t.fatto&&<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke={TINTE.bg} strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>}</span>
+  <span style={{flex:"1 1 0",minWidth:0}}><span style={{display:"flex",gap:10,justifyContent:"space-between"}}><b style={{fontSize:FS.body,fontWeight:FW.semibold,lineHeight:1.3,color:t.fatto?TINTE.oro:TINTE.testo}}>{t.l}</b>{t.su&&<span className="cpm-num" style={{flexShrink:0,...fsTV(FS.body,FW.bold),color:t.fatto?TINTE.oro:TINTE.testo}}>{t.n+" / "+t.su}</span>}</span>
+    {t.ora&&<span style={{display:"block",fontSize:FS.small,lineHeight:1.35,color:TINTE.sec}}>{t.ora}</span>}{mia&&<span data-cpm="mia4059" style={{display:"block",fontSize:FS.small,lineHeight:1.35,color:TINTE.oro}}>La tua promessa</span>}</span></div>);}
+const _mia4059=["promo","occhi","gol"];
+function Anno4059({player}){const d=React.useMemo(()=>anno4059(player),[player]);if(!d)return null;const pr=d.sc("quaderno");
+  return(<section data-cpm="anno4059" data-n={d.fatti} style={{..._carta2795,marginBottom:_sb(SP.md)}}><div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:10,marginBottom:4}}><h3 style={{margin:0,...fsTV(FS.subhead,FW.bold),lineHeight:1.15,color:TINTE.testo}}>{"Il tuo anno in "+d.lg}</h3><Tacche4059 n={d.fatti}/></div>
+    {pr>=0&&<p data-cpm="promessa4059" style={{margin:"0 0 4px",fontSize:FS.body,lineHeight:1.4,color:TINTE.sec}}>{"Sul quaderno hai scritto: «"+PROMESSE_4059[pr]+"»."}</p>}
+    {d.traguardi.map((t,i)=><Traguardo4059 key={t.k} t={t} prima={!i} mia={pr>=0&&_mia4059[pr]===t.k}/>)}</section>);}
+/* in Adesso: il traguardo piu' vicino fra quelli che mancano */
+function Riga4059({player,onApri}){const d=React.useMemo(()=>anno4059(player),[player]);if(!d||d.W>38)return null;const q=t=>t.su?t.n/t.su:t.q||0,t=d.traguardi.filter(x=>!x.fatto).sort((a,b)=>q(b)-q(a))[0];
+  return(<button type="button" data-cpm="riga4059" onClick={onApri} className="cpm-press cpm-focus" style={{..._tess2794,flexDirection:"row",alignItems:"center",justifyContent:"space-between",gap:SP.sm,width:"100%",minHeight:56,padding:"8px 14px",marginBottom:_sb(SP.sm)}}><span style={{flex:"1 1 0",minWidth:0}}><b style={{display:"block",fontSize:FS.body,fontWeight:FW.semibold,lineHeight:1.25}}>{"Il tuo anno in "+d.lg}</b>
+    {t&&<span style={{display:"block",fontSize:FS.small,lineHeight:1.35,color:TINTE.sec}}>{t.l+(t.su&&t.n?" ("+t.n+" su "+t.su+")":"")}</span>}</span><Tacche4059 n={d.fatti} d={9}/><span aria-hidden="true" style={{color:TINTE.sec}}>›</span></button>);}
 /* [giro 2797 · dopo la sesta prova al buio: «quasi solo rettangoli grigi, poche immagini»] CHI TI PARLA SI VEDE. Il ritratto della figurina, scontornato
    una volta sola (il fondo bianco se ne va partendo dai bordi) e con la maglia nel colore giusto: niente file nuovi. Se la foto non c'e' o non si puo'
    leggere non resta un buco: si torna all'icona. */
@@ -5571,7 +5772,7 @@ function Volto2797({tipo,chiave,tinta,motivo,h=96,ripiego=null,style,voltoId=nul
   useEffect(()=>{if(VOLTI23.idx)return;const f=()=>rif(x=>x+1);VOLTI23.ascolta.add(f);_caricaVolti23();return()=>{VOLTI23.ascolta.delete(f);};},[]);
   const url=chiave?voltoUrl(tipo,chiave,voltoId):null;useEffect(()=>{let vivo=true;setU(null);if(url&&sagoma)prendiVolto3003(url);if(url)ritaglia2797(url,tinta,motivo,h>200?4:1/* [giro 3000] grande a tutto schermo: contorno piu' morbido */).then(x=>{if(vivo){pronta.current=x||null;setU(x||false);}});return()=>{vivo=false;};},[url,tinta,motivo]);
   if(sagoma&&!u&&(u===null||!url)){if(!pronta.current)return <Sagoma3003 h={h}/>;/* si cambia volto: resta quello di prima, velato, finche' il nuovo non c'e' */return <img data-cpm="volto2797" data-ok={0} alt="" aria-hidden="true" src={pronta.current} width={h} height={h} style={{display:"block",width:h,height:h,flexShrink:0,opacity:.45,transition:"opacity .25s",...style}}/>;}
-  if(!url||u===false)return ripiego;return <img data-cpm="volto2797" data-ok={u?1:0} alt="" aria-hidden="true" src={u||undefined} width={h} height={h} style={{display:"block",width:h,height:h,flexShrink:0,opacity:u?1:0,transition:"opacity .25s",filter:"drop-shadow(0 4px 10px rgba(0,0,0,.45))",...style}}/>;}
+  if(!url||u===false)return ripiego;return <img data-cpm="volto2797" data-ok={u?1:0} data-foto={url} alt="" aria-hidden="true" src={u||undefined} width={h} height={h} style={{display:"block",width:h,height:h,flexShrink:0,opacity:u?1:0,transition:"opacity .25s",filter:"drop-shadow(0 4px 10px rgba(0,0,0,.45))",...style}}/>;}
 /* [giro 3457 · PO-3684] IL PUBBLICO DISEGNATO PESA MENO. La tribuna e lo stadio di sera erano 648 e 756 cerchi: ogni disegno e' un documento
    a parte e il browser ne calcolava lo stile un cerchio per volta, dentro il tocco che apre la schermata. Le teste non si toccano mai fra
    loro, quindi quelle con lo stesso colore e la stessa trasparenza stanno in una forma sola: stesso disegno. `L` = [x, y, raggio, colore,
@@ -5695,6 +5896,7 @@ function cose3093(a,b,t,oro,pal){const om=(y,rx=70)=><ellipse cx="100" cy={y} rx
     tabellone:<>{om(192,60)}<path d="M52 128v62M148 128v62" stroke="#39424f" strokeWidth="9"/><rect x="10" y="26" width="180" height="104" rx="10" fill={buio} stroke="#5b6675" strokeWidth="4"/><path d="M20 36h160v20H20z" fill={a}/>{scudo(46,88,.95)}<path d="M138 70h32v18q0 14-16 22-16-8-16-22z" fill="#5b6675"/><text x="100" y="104" textAnchor="middle" fontFamily="'Barlow Condensed',Arial,sans-serif" fontWeight="800" fontSize="44" fill={oro}>VS</text></>};}
 /* di che cosa si parla, dalle parole della finestra o del momento: [parole, cosa, luogo]. La prima che c'e' vince: le cose precise prima delle generiche. */
 const TEMI3093=[
+  [/targa dai tifosi|la curva lo sa|plaque from the fans|the fans know it/,"sciarpa","stadio"],/* [giro 4067] la targa dei tifosi: prima di «allenamento» e «infermeria» */
   [/rivale|vuole il tuo posto/,"maglia","spogliatoio"],/* [giro 3095] «Il rivale in casa» parla del posto, non della fascia */
   [/vita privata|è nato|è nata|matrimoni|nozze|sposa|primo figlio|fidanzat/,"casa","citta"],
   [/infortun|infermeria|ospedale|pediatr|dottore|medico|fisioterap|massaggiator|crioterap|riabilita|stiramento|lesione|contrattura/,"medico","campo"],
@@ -5893,7 +6095,7 @@ function Cima3005(){return(<div data-cpm="cima3005" style={{order:-3,flexShrink:
   <span style={{display:"flex",alignItems:"center",gap:6,...fsTV(FS.bodyLg,FW.bold),lineHeight:1.15}}><Ico2797 k={v.ico} d={20} col={v.col||TINTE.testo}/>{v.t}</span><span style={{fontSize:FS.small,lineHeight:1.3}}>{v.s}</span></button>)}</div>);}
 function Barra2794({bassa,cs,onGo,freccia,onFreccia,onFerma,corsa,ferma}){
   const b={minHeight:bassa?44:52,borderRadius:RAD.md,fontFamily:"inherit",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:1,padding:"3px 10px",minWidth:0};
-  const sub=/^\W*vivi la settimana/i.test(String(cs.label||""))?(cs.riposo?"niente partita":"poi la partita"):cs.sub;
+  const sub=/^\W*vivi la settimana/i.test(String(cs.label||""))?(cs.lista4026?"poi la lista del CT":cs.riposo?"niente partita":"poi la partita"):cs.sub;
   return(<div data-cpm="barra2794" style={{display:"flex",gap:8,padding:"6px 10px",background:TINTE.bg,borderTop:"1px solid "+TH.cardBorder}}>
     {corsa?<button type="button" data-cpm="ferma2794" onClick={onFerma} className="cpm-press" style={{...b,flex:"1 1 0",border:"1px solid "+TINTE.testo,background:"transparent",color:TINTE.testo,...fsTV(FS.bodyLg,FW.bold),cursor:"pointer"}}>{ferma?"Mi fermo a fine settimana…":"Ferma il salto"}</button>:<>
     <button type="button" data-cpm="gioca2794" onClick={cs.disabled?undefined:onGo} disabled={!!cs.disabled} className={cs.disabled?"":"cpm-press"} style={{...b,flex:"1 1 0",border:0,background:cs.disabled?TH.track:TINTE.testo,color:cs.disabled?TH.faint:TINTE.bg,cursor:cs.disabled?"not-allowed":"pointer"}}>
@@ -5953,14 +6155,14 @@ const VISTE2810={
   cuore:{t:"La squadra del cuore",b:"Squadra del cuore",da:"storia",p:["profilo-club-sogni"]},
   ricordi:{t:"Diario e ricordi",da:"storia",p:["profilo-diario","profilo-memoria","profilo-match-cuore","CardCartoline383","s24-la-citta-ti-ricorda","primavera-saluta-1135","primavera-2551"],resto:1},
   persone:{t:"Persone",da:"storia",p:["profilo-rivale","profilo-allenatori","profilo-stampa","Famiglia857"]},
-  tifosi:{t:"Tifosi",da:"storia"},
+  tifosi:{t:"Tifosi",da:"storia",p:["CardTarghe4067"]},
   ritiro:{t:"Fine carriera",da:"storia",p:["ritiro2433"]}};
 const FUORI2810=["carriera-v2","profilo-statistiche","contratto2810","profilo-contratto","mercato2810","prestito2810","squalifica2810","profilo-attributi"];
 const vista2810d=v=>VISTE2810[v]||VISTE2810.storia;
 /* i componenti che si disegnano da soli: il campo del salvataggio che li riempie (vuoto = non c'e' niente da mostrare) */
-const PIENO2810={CardGolTappe435:p=>(p.golTappe435||[]).length>0,CardCartoline383:p=>(p.cartoline383||[]).length>0,CardDieciAnni447:p=>(p.dieciAnni447||[]).length>0,CardSfide390:p=>sfide390Attive(p).length>0,Famiglia857:p=>stirpe857(p).length>0};
+const PIENO2810={CardTarghe4067:p=>_g4067()&&(p.targhe4067||[]).length>0,CardGolTappe435:p=>(p.golTappe435||[]).length>0,CardCartoline383:p=>(p.cartoline383||[]).length>0,CardDieciAnni447:p=>(p.dieciAnni447||[]).length>0,CardSfide390:p=>sfide390Attive(p).length>0,Famiglia857:p=>stirpe857(p).length>0};
 function pezzi2810(albero,player){
-  const tipi=new Map([[CardGolTappe435,"CardGolTappe435"],[CardCartoline383,"CardCartoline383"],[CardDieciAnni447,"CardDieciAnni447"],[CardSfide390,"CardSfide390"],[Famiglia857,"Famiglia857"]]),out=[];
+  const tipi=new Map([[CardTarghe4067,"CardTarghe4067"],[CardGolTappe435,"CardGolTappe435"],[CardCartoline383,"CardCartoline383"],[CardDieciAnni447,"CardDieciAnni447"],[CardSfide390,"CardSfide390"],[Famiglia857,"Famiglia857"]]),out=[];
   const giro=x=>{if(Array.isArray(x)){x.forEach(giro);return;}if(!React.isValidElement(x))return;
     if(x===albero||x.type===React.Fragment||x.type===GruppoProfilo235){giro(x.props.children);return;}
     const n=tipi.get(x.type);if(n&&!PIENO2810[n](player))return;
@@ -5993,7 +6195,7 @@ function Attributi2810({player,vai,onStaff,ruolo}){
       <span className="cpm-num" style={{fontSize:FS.small,color:TINTE.sec,lineHeight:1.4}}>{piano?(trainerFx281(player,staffLv24(player,"perkTrainer"))||"Piano su "+piano)+"\u00A0›":staffLv24(player,"perkTrainer")>0?"Scegli cosa migliorare col personal trainer\u00A0›":player.proStatus!=="pro"?"Col primo contratto da professionista un personal trainer ti fa scegliere cosa migliorare.":"Con un personal trainer scegli tu cosa migliorare\u00A0›"}</span></button>
     {ruolo&&<button type="button" data-porta="ruolo" onClick={()=>vai("ruolo")} className="cpm-press cpm-focus" style={{..._tess2794,width:"100%",minHeight:56}}>
       <span style={{...fsTV(FS.body,FW.bold)}}>{posto} <span aria-hidden="true" style={{color:TINTE.sec}}>›</span></span>
-      <span style={{fontSize:FS.small,color:TINTE.sec}}>{(player.proStatus||"u18")!=="pro"?"Verso la prima squadra":player.squadRole==="leader"||player.isCaptain?"Il tuo posto in squadra":"Cosa ti manca per salire"}</span></button>}
+      <span style={{fontSize:FS.small,color:TINTE.sec}}>{(player.proStatus||"u18")!=="pro"?(_g4051()&&player.sogno4051&&player.sogno4051.s?"Il tuo sogno: "+player.sogno4051.s:"Verso la prima squadra"):player.squadRole==="leader"||player.isCaptain?"Il tuo posto in squadra":"Cosa ti manca per salire"}</span></button>}
   </div>);}
 function Bacheca2810({player,onApri}){
   const T=player.trophies||[],a=player.playerAwards||{},n=T.length,premi=["palloneOros","scarpaOros","youngYears","leagueMvpYears","leagueTopScorerYears","teamOfYearYears"].reduce((s,k)=>s+((a[k]||[]).length),0)+(player.goldenBoys||[]).length+(player.mvpMonthAwards||[]).length;
@@ -6026,7 +6228,7 @@ function Profilo2810({vista,albero,player,setPlayer,vai,onStaff}){
         porta("ritiro","Fine carriera","Scegli tu quando smettere",{largo:pari?1:0})]}/></div>);}
   const L=di(v);
   return(<div data-cpm="vista2810" data-vista={v} style={{display:"flex",flexDirection:"column",gap:_sb(9)}}>
-    {v==="tifosi"?<SocialProfilo853 player={player} setPlayer={setPlayer}/>
+    {v==="tifosi"?<><GruppoCtx235.Provider value={true}>{L.map((x,i)=><React.Fragment key={x.k+i}>{x.el}</React.Fragment>)}</GruppoCtx235.Provider><SocialProfilo853 player={player} setPlayer={setPlayer}/></>
       :L.length?<GruppoCtx235.Provider value={true}>{L.map((x,i)=><React.Fragment key={x.k+i}>{x.el}</React.Fragment>)}</GruppoCtx235.Provider>
       :<p style={{margin:0,padding:"14px 16px",borderRadius:RAD.lg,background:TINTE.sup,border:"1px solid "+TINTE.bordo,fontSize:FS.body,color:TINTE.sec,lineHeight:1.45}}>Qui non c'è ancora niente: si riempie giocando.</p>}
   </div>);}
@@ -6108,10 +6310,12 @@ function Club2795({vista,albero,player,vai,dati}){albero=disegni2798(albero);
     {v==="presidente"&&[pj&&titolo(pj.t,pj.d,"progetto2795"),pezzo("presidente1008"),pezzo("promesse873")]}
     <GruppoCtx235.Provider value={true}>{L.map((x,i)=><React.Fragment key={x.k+i}>{L.length>1||v==="presidente"?x.el:nudo2795(x.el)}</React.Fragment>)}</GruppoCtx235.Provider>
     {v==="stadio"&&cv&&titolo("La curva: "+cv.st.l.charAt(0).toLowerCase()+cv.st.l.slice(1),cv.contest?"Sette gare senza gol: la curva non canta più per te. Un gol e tornerà a farlo.":"È quello che sei per chi canta dietro la porta. Cresce con gli anni nel club, i gol e i trofei.","curva2795")}
-    {v==="mister"&&sf&&titolo("In sede","Direttore sportivo "+sf.ds+", medico sociale dottor "+sf.med+".","sede2795")}
+    {v==="mister"&&sf&&titolo("In sede",(()=>{const d=!(typeof window!=='undefined'&&window.__CPM_NO_G4109)&&dsDelClub(player.club),m=d&&medicoDelClub(player.club);/* [giro 4109 · PO-4336] chi sono e che cosa fanno, non solo due cognomi */
+      if(!d||!m)return "Direttore sportivo "+sf.ds+", medico sociale dottor "+sf.med+".";
+      return "Direttore sportivo: "+d.completo+". "+({paterno:"Ex giocatore, protegge i suoi",diretto:"Poche parole e patti chiari",manager:"Giovane, tutto progetto e numeri"})[d.tratto]+": è lui che tratta con te rinnovi, offerte e prestiti. Medico sociale: "+m.completo+", ti segue negli infortuni e ti dice quanto rischi a rientrare prima.";})(),"sede2795")}
   </div>);}
 /* il calendario: raccolti i risultati, poi la settimana di adesso, poi le prossime. `morta` = _isStaleMd di src/18 (turni di coppa non piu' da giocare) */
-function Calendario2795({player,morta}){
+function Calendario2795({player,morta}){player=vela4026(player);
   const w=player.week||1,[ap,setAp]=useState(false),[tutte,setTutte]=useState(false),O={league:0,cup:1,euro_group:2,euro:2,national:3};
   const C=(player.calendar||[]).filter(m=>m&&(m.played||!morta(m))).slice().sort((a,b)=>a.week-b.week||(O[a.type||"league"]??4)-(O[b.type||"league"]??4));
   const ris=m=>m.played&&m.result&&m.result.homeScore!=null?m.result:null,mio=m=>(player.matchHistory||[]).find(h=>h&&h.week===m.week&&h.opponent===m.opponentName&&(h.season==null||h.season===(player.season||1)));
@@ -6172,8 +6376,8 @@ function Affari2796({vista:v,albero,player,vai,apri,dati:d}){albero=disegni2798(
   const finestre=trova2796(albero,x=>x.type===Modal),serve=(t,s)=><Decidi2796 cpm="senza" t={t} s={s}><Btn v="outline" fw onClick={()=>apri("agente","proc")}>Cerca un procuratore</Btn></Decidi2796>;
   const pagina=()=>{
     if(v==="contr"){
-      if(!pro)return <Decidi2796 cpm="primavera" t="Sei nel settore giovanile" s="Dopo due stagioni in Primavera arrivano le proposte per il primo contratto da professionista: più cresci, migliori saranno.">
-          <span data-cpm="strada2798" style={{display:"flex",gap:6}}>{["Primo anno","Secondo anno","Contratto"].map((n,i)=>{const o=Math.min(2,(player.u18Seasons||0)+1)-1;return <span key={n} style={{flex:"1 1 0",minWidth:0,textAlign:"center"}}><span style={{display:"block",height:8,borderRadius:RAD.pill,background:i===o?TINTE.oro:i<o?TINTE.verde:TINTE.tasto}}/><b style={{display:"block",marginTop:6,fontSize:FS.small,lineHeight:1.2,color:i===o?TINTE.oro:TINTE.sec}}>{n}</b></span>;})}</span>
+      if(!pro)return <Decidi2796 cpm="primavera" t="Sei nel settore giovanile" s={_g4050()?"A fine stagione firmi il primo contratto da professionista. Se convinci sali in prima squadra, altrimenti ti aspetta un posto da titolare in Lega B.":"Dopo due stagioni in Primavera arrivano le proposte per il primo contratto da professionista: più cresci, migliori saranno."}>{/* [giro 4050] */}
+          <span data-cpm="strada2798" style={{display:"flex",gap:6}}>{(_g4050()?["Primavera","Primo contratto","Professionista"]:["Primo anno","Secondo anno","Contratto"]).map((n,i)=>{const o=_g4050()?0:Math.min(2,(player.u18Seasons||0)+1)-1;return <span key={n} style={{flex:"1 1 0",minWidth:0,textAlign:"center"}}><span style={{display:"block",height:8,borderRadius:RAD.pill,background:i===o?TINTE.oro:i<o?TINTE.verde:TINTE.tasto}}/><b style={{display:"block",marginTop:6,fontSize:FS.small,lineHeight:1.2,color:i===o?TINTE.oro:TINTE.sec}}>{n}</b></span>;})}</span>
           <span style={{display:"flex",gap:SP.sm,borderTop:"1px solid "+TINTE.bordo,paddingTop:12}}>{[[player.totalMatches|0,"presenza","presenze"],[player.totalGoals|0,"gol","gol"],[player.totalAssists|0,"assist","assist"]].map(x=><span key={x[2]} style={{flex:"1 1 0",minWidth:0,textAlign:"center"}}><b className="cpm-num" style={{display:"block",...fsTV(FS.display,FW.black)}}>{x[0]}</b><span style={{display:"block",marginTop:4,fontSize:FS.small,color:TINTE.sec}}>{x[0]===1?x[1]:x[2]}</span></span>)}</span></Decidi2796>;
       const an=d.seasonLeft|0,puo=(k.duration||2)<=1&&w<=35&&(player.renewalSeason||0)!==(player.season||1),bonus=Math.round((player.agentRenewalBonus||0)*100),prep=ag&&!d.compito&&bonus<30&&w<35,cerca=d.txOpen&&ag&&!player.windowOfferUsed;let su;
       const off=d.offerta&&d.offerta.o;
@@ -6234,7 +6438,7 @@ function Affari2796({vista:v,albero,player,vai,apri,dati:d}){albero=disegni2798(
     if(v==="compra"){const L=trova2796(albero,x=>/^bene24-/.test(x.props["data-cpm"]||"")&&x.props["data-own"]===0);return carta("compra",L.map((x,i)=>React.cloneElement(x,{style:{...x.props.style,padding:"10px 0",borderTop:i?"1px solid "+TINTE.bordo:"none"}})),{padding:"4px 14px"});}
     return null;};
   return(<div className="f2796" data-cpm="affari2796" data-vista={v} style={{display:"flex",flexDirection:"column",gap:_sb(9),paddingBottom:_sb(SP.sm)}}>{pagina()}{!VISTE2796[v].da&&v!=="staff"&&v!=="prop"&&resto.map(nudo)}{finestre.map((x,i)=><React.Fragment key={"f"+i}>{x}</React.Fragment>)}</div>);}
-function Coppe2796({vista:v,albero,player,vai,morta,turni,ex}){albero=disegni2798(albero);
+function Coppe2796({vista:v,albero,player,vai,morta,turni,ex}){albero=disegni2798(albero);player=vela4026(player);
   const pro=(player.proStatus||"u18")==="pro",cup=player.cup,eu=player.euro&&player.euro.active?player.euro:null,em=player.euroMondiale&&player.euroMondiale.active?player.euroMondiale:null,w=player.week||1,P=id=>uno2796(albero,id),basso=t=>{t=String(t||"");return t.charAt(0).toLowerCase()+t.slice(1).replace(" di Finale"," di finale");};
   const fis=trova2796(albero,x=>x.type===Fisarmonica).map(x=>x.props.id),note=new Set(FUORI2796.concat(...Object.values(VISTE2796).map(x=>x.p||[]))),resto=fis.filter(x=>!note.has(x));
   if(typeof window!=="undefined"&&window.__CPM_V2796)window.__CPM_V2796={vista:v,pezzi:fis,resto};
@@ -6462,10 +6666,10 @@ function EsitoProvino3001({player,club,n,last,results,opps,titolo,misura,fine,gu
     {torneo&&!fine&&<Classifica3770 t={torneo} fitta/>}
   </Scena3000>{guida.nodo}</>);}
 /* ---- 3002 · le offerte ---- */
-function Offerte3002({player,offers,prom,top,sel,setSel,gol,media,forti,vivaio,onChoose}){const s=offers[sel]||offers[0],nome=c=>String(c.name||c.n).replace(/ U18$/,"");
+function Offerte3002({player,offers,prom,top,sel,setSel,gol,media,forti,vivaio,onChoose}){const s=offers[sel]||offers[0],nome=c=>String(c.name||c.n).replace(_g4048()?/ (U18|Primavera)$/:/ U18$/,"");/* [giro 4048] «Primavera 1» e' gia' la riga sotto: col nome lungo tre offerte non stavano a 360x640 */
   const riga=(t,x)=><div style={{display:"flex",gap:SP.sm,fontSize:FS.body,lineHeight:1.4}}><span style={{width:72,flexShrink:0,color:TINTE.sec}}>{t}</span><span style={{minWidth:0}}>{x}</span></div>;
   return(<Scena3000 cpm="offerte3002" stretta={offers.length>2&&_g3000(3018)}/* [giro 3018] tre offerte a 360x640: la terza finiva sotto il tasto */ luogo="ufficio" club={{c:s.c,c2:s.c2}} sopra={_g3094()?<Cosa3094 c={{che:"contratto"}} club={s}/>:<Busto3000 chiave={player.name} voltoId={player.voltoEroe} tinta={s.c}/>} titolo={offers.length+" club ti vogliono"}
-    sotto={gol+" gol e media "+media+" nei provini."+(forti?" Sono fra i più forti.":"")} chi={1} voce="Tocca un club e guarda se parti titolare e quanto cresci."
+    sotto={gol+" gol e media "+media+" nei provini."+(forti?(_g4048()?" C'è anche una grande!":" Sono fra i più forti."):"")} chi={1} voce={forti&&_g4048()?"C'è anche una grande! Tocca un club e guarda se parti titolare.":"Tocca un club e guarda se parti titolare e quanto cresci."}
     piede={<Tasto3000 cpm="firma3002" dati={{"data-pesante213":""}} onClick={()=>onChoose(s,prom[offers.indexOf(s)])}>{"Firma con "+nome(s)}</Tasto3000>}>
     <div role="radiogroup" aria-label="Scegli il club" style={{display:"flex",flexDirection:"column",gap:SP.sm,marginTop:SP.md}}>{offers.map((c,i)=>{const on=i===offers.indexOf(s),p=prom[i];return(
       <button key={c.id} type="button" role="radio" aria-checked={on} data-cpm="offerta915" onClick={()=>setSel(i)} className="cpm-press cpm-focus" style={{width:"100%",padding:"10px 14px",borderRadius:RAD.lg,border:"2px solid "+(on?TINTE.oro:"rgba(255,255,255,0.16)"),background:on?"rgba(16,20,29,0.9)":"rgba(16,20,29,0.66)",color:TINTE.testo,fontFamily:"inherit",textAlign:"left",cursor:"pointer"}}>
@@ -6490,7 +6694,7 @@ function PrimaVisita3004({k,player}){const ch="cpm-prima3004-"+k,[su,setSu]=useS
    memoria dopo il primo avvio), il marchio grande, un solo tasto principale, i tre passi su una riga. Stesse voci di prima: Nuova carriera,
    Come si inizia, Crediti, Leggende, installazione, barra in basso. Non scorre a 384x758 ne' a 360x640. Finche' la foto non arriva si vede il
    cielo di notte: il tasto c'e' subito. Rosso window.__CPM_NO_G3019 = titolo di prima. */
-function Titolo3019({onVai,onCrediti}){
+function Titolo3019({onVai,onCrediti,provini=null}){
   const VOLTO=0.425/* dove finisce il volto nella foto */,[ok,setOk]=useState(false),[mis,setMis]=useState(null);
   const rad=React.useRef(null),testi=React.useRef(null),src=typeof _fo2995==='function'?_fo2995(3):"";
   /* la foto (648x1296) si alza quanto serve perche' il volto resti sopra il marchio: dipende da quanto spazio prendono i testi (telefono piccolo,
@@ -6522,11 +6726,20 @@ function Titolo3019({onVai,onCrediti}){
     <VersioneTestata269 col="rgba(255,255,255,0.85)" style={{position:"absolute",top:"calc(12px + env(safe-area-inset-top, 0px))",right:pc?64:12,zIndex:1}}/>
     <div ref={testi} style={{position:"absolute",display:"flex",flexDirection:"column",gap:basso?10:16,...(pc?{left:"calc(50% - 330px)",width:400,top:"50%",transform:"translateY(-50%)",gap:22}:{left:20,right:20,bottom:"calc("+(basso?74:80)+"px + env(safe-area-inset-bottom, 0px))"})}}>
       <div style={{animation:"t3019s .5s ease-out both"}}>{marchio}</div>
-      {_g401()&&<ol data-cpm="home401-come" aria-label="Come si inizia" style={{listStyle:"none",margin:0,padding:0,display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:8}}>
+      {!provini&&_g401()&&<ol data-cpm="home401-come" aria-label="Come si inizia" style={{listStyle:"none",margin:0,padding:0,display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:8}}>
         {["Crea il tuo calciatore","Gioca tre provini","Scegli il club"].map((t,i)=><li key={i} style={{display:"flex",flexDirection:"column",alignItems:"center",textAlign:"center",gap:4,minWidth:0}}>
           <span aria-hidden="true" style={{fontFamily:"'Barlow Condensed','Barlow',sans-serif",fontSize:FS.title,fontWeight:800,lineHeight:1,color:TINTE.oro}}>{i+1}</span>
           <span style={{fontSize:FS.small,lineHeight:1.25,color:TINTE.testo,fontWeight:FW.semibold,textWrap:"balance"}}>{t}</span></li>)}</ol>}
-      <button data-cpm="home-cta" data-main1535="1" onClick={onVai} className="cpm-press cpm-focus" style={{width:"100%",minHeight:basso?54:60,padding:"12px 18px",border:"none",borderRadius:RAD.md,background:TINTE.testo,color:TINTE.bg,fontFamily:"'Barlow Condensed','Barlow',sans-serif",fontSize:FS.h,fontWeight:800,lineHeight:1.1,cursor:"pointer",boxShadow:"0 12px 34px -12px rgba(232,180,74,0.65)"}}>Nuova carriera</button>
+      {provini&&<button data-cpm="provini4069" onClick={provini.fn} className="cpm-press cpm-focus" style={{width:"100%",minHeight:basso?54:60,padding:"12px 18px",border:"none",borderRadius:RAD.md,background:TINTE.testo,color:TINTE.bg,fontFamily:"'Barlow Condensed','Barlow',sans-serif",fontSize:FS.h,fontWeight:800,lineHeight:1.1,cursor:"pointer"}}>{provini.offerte?"Torna alle offerte dei club":"Riprendi i provini"}</button>}{/* [giro 4069] chi e' uscito dai provini li ritrova qui: al posto dei tre passi, e «Nuova carriera» diventa il secondo tasto */}
+      <button data-cpm="home-cta" data-main1535="1" onClick={onVai} className="cpm-press cpm-focus" style={{width:"100%",minHeight:basso?54:60,padding:"12px 18px",border:"none",borderRadius:RAD.md,background:TINTE.testo,color:TINTE.bg,fontFamily:"'Barlow Condensed','Barlow',sans-serif",fontSize:FS.h,fontWeight:800,lineHeight:1.1,cursor:"pointer",boxShadow:"0 12px 34px -12px rgba(232,180,74,0.65)",...(provini?{minHeight:48,background:"rgba(255,255,255,0.1)",color:TINTE.testo,fontSize:FS.bodyLg,boxShadow:"none"}:{})}}>Nuova carriera</button>
       <PwaInstallBanner/><BottoneLeggende382/>
       {crediti238On()&&<button data-cpm="crediti254-pulsante" onClick={onCrediti} className="cpm-press cpm-focus" style={{alignSelf:"center",minHeight:44,margin:"-8px 0",padding:"0 20px",border:"none",background:"transparent",color:TINTE.testo,fontFamily:"inherit",fontSize:FS.small,fontWeight:FW.semibold,cursor:"pointer"}}>Crediti</button>}
     </div></div>);}
+/* [giro 4109 · PO-4336] LA VOCE DI UNA PERSONA DEL CLUB (direttore sportivo, medico): ruolo, nome e cio' che dice, nato dai fatti veri
+   (paroleDS/paroleMedico in src/09). Il nome sta in un nodo suo: la traduzione inglese riconosce le frasi intere. */
+function Voce4109({ruolo,nome,frasi,tinta,cpm}){if(!frasi||!frasi.length)return null;return(
+  <div data-cpm={cpm||"voce4109"} style={{background:TH.surface2,borderRadius:RAD.sm,padding:"9px 12px",marginBottom:10,borderLeft:"3px solid "+(tinta||TH.primary)}}>
+    <div style={{fontSize:FS.caption,color:TH.muted,textTransform:"uppercase",letterSpacing:1.5,fontWeight:FW.bold}}>{ruolo}</div>
+    <div style={{fontSize:FS.body,fontWeight:FW.bold,color:TH.text,marginBottom:4}}>{nome}</div>
+    {frasi.map((f,i)=><div key={i} style={{fontSize:FS.body,color:TH.text,lineHeight:1.55,fontStyle:"italic",marginTop:i?4:0}}>{f}</div>)}
+  </div>);}

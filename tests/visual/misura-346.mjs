@@ -68,6 +68,7 @@ export async function caso(b, port, c, rosso, glb = GLB) {
        pallone che «torna indietro da solo» del giro 346. Il conto si ferma al primo fotogramma in cui il raccoglitore lo ha (il punto piu' vicino nella finestra d'esito). */
     { const q = d.S.find(r => r.ws === 63); if (q) { d.S = d.S.slice(0, d.S.indexOf(q)); let j = -1, m = 1.5, da = 0; d.pa.forEach((r, i) => { if (r.pt || r.arc) da = da || i; }); d.pa.forEach((r, i) => { const D = Math.hypot(r.bx - q.x, r.bz - q.z); if (i > da && r.bx <= q.x + 0.3 && r.pt && D < m) { m = D; j = i; } }); o.preso = +q.x.toFixed(1); if (j > 0) o.paUomo = j; } }
     /* [giro 3859] la finestra d'esito comincia col tiro: se la scelta cade mentre l'azione si costruisce ancora, quei fotogrammi (scrittore buildup-volo) non sono il pallone che torna dal legno */
+    const dd = L => arretra(L.map(r => ({ x: r.bx, z: r.bz, t: r.t, ws: 0 }))); o.Rtutto = dd(o.paUomo ? d.pa.slice(0, o.paUomo + 1) : d.pa);/* [giro 4041] la finestra intera, dalla scelta: la vuole tiro-diretto-2542, che misura proprio il pallone prima del tiro */
     { const i = d.pa.findIndex(r => r.arc || r.pt); if (i > 0) { d.pa = d.pa.slice(i); if (o.paUomo) o.paUomo -= i; } }
     o.R = arretra(d.S); o.Rpa = arretra((o.paUomo ? d.pa.slice(0, o.paUomo + 1) : d.pa).map(r => ({ x: r.bx, z: r.bz, t: r.t, ws: r.pt ? 16 : r.arc ? 2 : 0 })));
     o.c012 = /codice 012/.test(String(d.bozza || ''));

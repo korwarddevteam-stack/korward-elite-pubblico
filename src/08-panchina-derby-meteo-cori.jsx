@@ -178,7 +178,7 @@ function investSeason24(ret,prev){try{if(typeof window!=="undefined"&&window.__C
    patrimonio netto = saldo + investimento + meta' del valore dei beni). Peso «Leggero»: max 6% del punteggio. */
 const BENI24=[
   {k:"casa",e:"🏡",l:"Casa in città",c:250000,st:"sobrio",pop:1,trust:2,mor:0.5,fx:"Morale +0,5 a settimana",tif:"«Uno di noi: ha messo radici qui.»",mis:"Il mister approva: vivere vicino al centro sportivo aiuta."},
-  {k:"auto",e:"🏎️",l:"Auto sportiva",c:150000,st:"vistoso",pop:3,trust:-2,mor:0,fx:"Popolarità +3, fiducia del mister −2",tif:"I tifosi la fotografano fuori dal campo di allenamento.",mis:"Il mister storce il naso: «Meno motori, più allenamento.»"},
+  {k:"auto",e:"🏎️",l:"Auto sportiva",get c(){return no4262()?150000:250000;}/* [giro 4262] */,st:"vistoso",pop:3,trust:-2,mor:0,fx:"Popolarità +3, fiducia del mister −2",tif:"I tifosi la fotografano fuori dal campo di allenamento.",mis:"Il mister storce il naso: «Meno motori, più allenamento.»"},
   {k:"barca",e:"⛵",l:"Barca",c:700000,st:"vistoso",pop:4,trust:-3,mor:0.5,fx:"Popolarità +4, fiducia del mister −3, morale +0,5 a settimana",tif:"Le foto sulla barca fanno il giro dei social.",mis:"Il mister ti ricorda che le vacanze finiscono a luglio."},
   {k:"fondazione",e:"🤝",l:"Fondazione benefica",c:300000,st:"sobrio",pop:6,trust:2,mor:0,fx:"Popolarità +6, fiducia del mister +2, conta per l'eredità di carriera (valutazione finale)",tif:"La curva espone uno striscione di ringraziamento.",mis:"Il mister in conferenza: «Un esempio per i ragazzi.»"}];
 /* [giro 759 · PO-919/PO-904] GLI ACQUISTI SONO UN TRAGUARDO DI CARRIERA. Misurato prima (misura-759.mjs, 14 stagioni sugli handler
@@ -207,6 +207,16 @@ const BENI759=[
   {k:"hotel",e:"🏨",l:"Hotel sul lungomare",c:4000000,st:"sobrio",pop:3,trust:0,mor:0,tif:"Il tuo hotel ospita il ritiro della squadra giovanile.",mis:"Il mister ti chiede lo sconto per le famiglie dei ragazzi."},
   {k:"jet",e:"🛩️",l:"Jet privato",c:5000000,st:"vistoso",pop:4,trust:-3,mor:0,tif:"Il jet privato atterra in città: lo vede tutto il paese.",mis:"Il mister: «Con la squadra si viaggia in pullman.»"}].map(function(d){return {...d,fx:fx759(d)};});
 const BENI_LINEE759=["casa","auto","barca","fondazione"];
+/* [giro 4262 · PO-4262, Antonio 30/12 «la prima auto, la renderei un po' piu' difficile da comprare» + «Si, va bene» · 01/01 «Tutte e quattro»]
+   L'AUTO SPORTIVA SI SUDA. Prezzo da 150.000 a 250.000 € (la supercar resta a 500.000) e si compra solo DOPO la prima stagione da
+   professionista completa (season > proSeason). Chi l'ha gia' comprata la tiene, senza differenze da pagare: il blocco guarda solo chi
+   non ce l'ha. Senza proSeason (salvataggi vecchi) nessun blocco. La schermata dice il perche' (motivoBene4262). Rosso __CPM_NO_G4262 = 150.000 e
+   nessuna condizione (il prezzo vecchio e' nel prezzoAuto4262). */
+function no4262(){return typeof window!=="undefined"&&!!window.__CPM_NO_G4262;}
+function autoBloccata4262(p,d){if(no4262()||!d||d.k!=="auto"||!p)return false;if((p.beni24||[]).indexOf("auto")>=0)return false;
+  return (p.proStatus||"u18")!=="pro"||(typeof p.proSeason==="number"&&(p.season||1)<=p.proSeason);}
+function motivoBene4262(p,d){return autoBloccata4262(p,d)?"Disponibile dopo la prima stagione da professionista":"";}
+function prezzoBene4262(d){return d?d.c:0;}
 function _g2570(){return !(typeof window!=="undefined"&&window.__CPM_NO_G2570);}
 function beniCatalogo759(){return no759()?BENI24:BENI24.concat(_g2570()?BENI759:BENI759.filter(function(d){return d.k!=="casamare";}));}
 function bene759(k){const C=beniCatalogo759();for(let i=0;i<C.length;i++)if(C[i].k===k)return C[i];return null;}
@@ -216,7 +226,7 @@ function beniRighe759(p){const b=(p&&p.beni24)||[],C=beniCatalogo759(),own=funct
     let top=0;L.forEach(function(d,i){if(own(d.k))top=i+1;});if(top)out.push({d:L[top-1],own:true,liv:top,n:L.length});if(L[top])out.push({d:L[top],own:false,liv:top+1,n:L.length});});
   beniCatalogo759().filter(function(d){return !d.base&&BENI_LINEE759.indexOf(d.k)<0;}).sort(function(x,y){return x.c-y.c;}).forEach(function(d){out.push({d,own:own(d.k),liv:own(d.k)?1:0,n:1});});
   return out;}
-function beneComprabile759(p,d){const b=(p&&p.beni24)||[];return !!d&&b.indexOf(d.k)<0&&(!d.req||b.indexOf(d.req)>=0)&&((p&&p.bankBalance)||0)>=d.c;}
+function beneComprabile759(p,d){const b=(p&&p.beni24)||[];return !!d&&!autoBloccata4262(p,d)&&b.indexOf(d.k)<0&&(!d.req||b.indexOf(d.req)>=0)&&((p&&p.bankBalance)||0)>=d.c;}
 function beniMorale24(p){if(typeof window!=="undefined"&&window.__CPM_NO_BENI24)return 0;const b=(p&&p.beni24)||[];return BENI24.reduce(function(a,d){return a+(b.indexOf(d.k)>=0?d.mor:0);},0);}
   const _SPON_TIERS=[
   {k:"globale",min:86,e:"🌍",n:"testimonial globale",brands:["Aurea Sportswear","Orizzalba Worldwide","Vela Group"],wk:8000},
@@ -323,13 +333,13 @@ function uffOk289(p,spec){if(no289()||!p||!spec)return false;
   const w=String(spec).split(":"),t=w[0],k=w[1],b=(p.bankBalance||0),pro=((p.proStatus||"u18")==="pro");
   if(t==="accademia")return pro&&!p.academy24&&b>=academyCost24(p).found;
   if(t==="staff")return pro&&!staffLv24(p,k)&&!!STAFF24.find(function(s){return s.k===k;})&&b>=8*staffCost24(p,k,1);
-  if(t==="bene"){const d=BENI24.find(function(x){return x.k===k;});return !!d&&(p.beni24||[]).indexOf(k)<0&&b>=d.c;}
+  if(t==="bene"){const d=BENI24.find(function(x){return x.k===k;});return !!d&&!autoBloccata4262(p,d)&&(p.beni24||[]).indexOf(k)<0&&b>=prezzoBene4262(d);}
   if(t==="sponsor")return pro&&!!p.agent&&!(p.sponsors||[]).length&&!!sponsorView(p);
   return false;}
 /* cosa esce dal conto adesso (la gestione settimanale, se c'e', la paga l'economia dell'Ufficio come per ogni altra voce) */
 function uffCosto289(p,spec){const w=String(spec).split(":"),t=w[0],k=w[1];
   if(t==="accademia")return academyCost24(p).found;
-  if(t==="bene"){const d=BENI24.find(function(x){return x.k===k;});return d?d.c:0;}
+  if(t==="bene"){const d=BENI24.find(function(x){return x.k===k;});return d?prezzoBene4262(d):0;}
   return 0;}
 function uffSett289(p,spec){const w=String(spec).split(":"),t=w[0],k=w[1];
   if(t==="accademia")return academyCost24(p).week;
@@ -419,9 +429,18 @@ function misterInPartita(player,context){if(!(typeof window!=="undefined"&&windo
    misterLibero215: se il cognome proposto e' gia' nella tua carriera (storico + mister in carica) si prende il primo libero nella lista, a
    partire dallo stesso indice (deterministico: anteprima dell'offerta e firma danno lo stesso nome); finiti i 16 si passa ai cognomi italiani
    dell'anagrafe. Il mister in carica che resta non cambia nome. Rosso __CPM_NO_MISTER215 (estrazione di prima). */
+/* [giro 4030 · richiesta Antonio 31/12 «ma i mister sono tutti italiani??»] MISURATO: i mister dei club uscivano da COACH_NAMES (16 cognomi
+   italiani) qualunque fosse il Paese del club. Ora un club NON italiano prende il cognome dai nomi della sua nazione (gli stessi del CT,
+   gia' controllati dall'audit copyright), con lo stesso indice deterministico: stesso club + stessa stagione = stesso mister in ogni schermata.
+   I club italiani non cambiano nome. Il mister in carica nel tuo club (player.coach) resta quello salvato. I volti non cambiano. Rosso __CPM_NO_G4030. */
+function cognomiMister4030(club,h){try{if(typeof window!=="undefined"&&window.__CPM_NO_G4030)return COACH_NAMES;const IT="\u{1F1EE}\u{1F1F9}";let n=(club&&club.nat)||IT;
+  /* Antonio 31/12: «ci possono essere mister stranieri anche all'estero, ad esempio italiani ma non tutti» → 1 mister su 5 e' di un altro Paese (anche in Italia), scelto dallo stesso h: stabile */
+  const hh=(typeof _mix32==="function")?_mix32((h|0)^0x4030):(h|0);if((hh>>>0)%5===0&&typeof NAME_BY_NAT!=="undefined"){const K=Object.keys(NAME_BY_NAT).filter(k=>k!==n);if(K.length)n=K[((hh>>>8)>>>0)%K.length];}
+  if(n===IT)return COACH_NAMES;
+  const b=(typeof nomiNazione713==="function"&&nomiNazione713(n))||(typeof NAME_BY_NAT!=="undefined"&&NAME_BY_NAT[n])||null;const L=b&&(b.last||b.l);return(L&&L.length>=8)?L:COACH_NAMES;}catch(_e){return COACH_NAMES;}}
 function misterUsati215(p){const u=new Set();((p&&p.coachHistory)||[]).forEach(c=>{if(c&&c.name)u.add(c.name);});if(p&&p.coach&&p.coach.name)u.add(p.coach.name);return u;}
-function misterLibero215(nome,p,h){try{if(typeof window!=="undefined"&&window.__CPM_NO_MISTER215)return nome;if(!p)return nome;const u=misterUsati215(p);if(!u.has(nome))return nome;
-  const L=[...COACH_NAMES,...((typeof NAME_BY_NAT!=="undefined"&&NAME_BY_NAT["🇮🇹"]&&NAME_BY_NAT["🇮🇹"].last)||[]).filter(x=>COACH_NAMES.indexOf(x)<0)];
+function misterLibero215(nome,p,h,club){try{if(typeof window!=="undefined"&&window.__CPM_NO_MISTER215)return nome;if(!p)return nome;const u=misterUsati215(p);if(!u.has(nome))return nome;
+  const _c4030=cognomiMister4030(club,h);const L=[..._c4030,...((typeof NAME_BY_NAT!=="undefined"&&NAME_BY_NAT["🇮🇹"]&&NAME_BY_NAT["🇮🇹"].last)||[]).filter(x=>_c4030.indexOf(x)<0)];
   const i0=Math.abs(h|0)%L.length;for(let k=0;k<L.length;k++){const n="Mister "+L[(i0+k)%L.length];if(!u.has(n))return n;}return nome;}catch(_e){return nome;}}
 /* [giro 1014 · PO-1203, scelta PO 15/12 sulla scheda del giro 1012 «Il mister viene esonerato», versione completa] L'esonero c'era
    dal 7.28.0 (card in Home dopo >=5 sconfitte nelle ultime 7 di lega in zona retrocessione, esame di 4 gare), ma MISURATO nel codice:
@@ -433,7 +452,7 @@ function misterLibero215(nome,p,h){try{if(typeof window!=="undefined"&&window.__
    si presenta nell'ufficio 3D (presentazione1014: frase del suo stile + tre risposte che muovono la fiducia, che riparte da 48).
    Nessun campo obbligatorio nuovo (SAVE invariato). Rosso window.__CPM_NO_G1014 = come prima. Guardiano npm run esonero-1014. */
 const _g1014=()=>!(typeof window!=="undefined"&&window.__CPM_NO_G1014);
-function nuovoMister1014(p,seed){const h=Math.abs(seed|0);const name=misterLibero215("Mister "+COACH_NAMES[h%COACH_NAMES.length],p,h);
+function nuovoMister1014(p,seed){const h=Math.abs(seed|0);const _cn4030=cognomiMister4030(p&&p.club,h);const name=misterLibero215("Mister "+_cn4030[h%_cn4030.length],p,h,p&&p.club);
   if(!_g1014())return{name,style:["Difensivista","Offensivo","Bilanciato","Motivatore"][h%4],trustMod:0,desc:null};
   const old=(p&&p.coach&&p.coach.style)||null;const L=COACH_STYLES.filter(c=>c.style!==old);const cs=L[(h>>>3)%L.length];
   return{name,style:cs.style,trustMod:cs.trustMod,desc:cs.desc};}
@@ -450,8 +469,33 @@ function quota1014(p){const s=(p&&p.season)||1;const e=((p&&p.coachHistory)||[])
 function esonero1014(p,nuovo){if(!_g1014())return{};const old=(p&&p.coach)||{};const s=(p&&p.season)||1;
   const rigo={name:old.name||"Il Mister",style:old.style||"Bilanciato",season:s,club:(p.club&&(p.club.n||p.club.name))||null,goals:p.goals||0,assists:p.assists||0,matches:p.matches||0,ovr:p.ovr||60,coachTrust:p.coachTrust||60,esonerato1014:true,week:p.week||1};
   return{coach:{name:nuovo.name,style:nuovo.style,trustMod:nuovo.trustMod||0},coachHistory:[...((p&&p.coachHistory)||[]),rigo].slice(-20)};}
-function coachDiClub23(club,season,p){try{const k=String((club&&(club.id||club.n))||"x")+"|"+(season||1);let h=0;for(let i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))|0;h=Math.abs(h);
-  const cs=COACH_STYLES[(h>>>5)%COACH_STYLES.length];return{name:misterLibero215("Mister "+COACH_NAMES[h%COACH_NAMES.length],p,h),style:cs.style,trustMod:cs.trustMod,desc:cs.desc};}catch(_e){return null;}}
+/* [giro 4027 · PO-4254, Antonio 31/12 «anche nelle altre partita, sarebbe carino sapere chi sono gli ex compagni o mister che affronta l'eroe»]
+   DOVE ALLENANO GLI EX MISTER. Il legame e' solo quello scritto nello storico allenatori (nome, stagione, club; dove il club manca lo dice lo
+   storico delle stagioni, se quella stagione ne ha uno solo): niente storico, niente ex mister. Dove allena oggi lo decide il mondo, sempre uguale
+   per la stessa carriera: chi era in panchina quando sei andato via ci resta da una a tre stagioni; chi e' stato cambiato o esonerato, o ha finito,
+   trova un altro club dello stesso campionato (stagioni di due o tre anni, per otto stagioni al massimo). coachDiClub23 lo legge per primo, quindi
+   prepartita, formazioni, offerte e firma dicono lo stesso nome. Nessun campo salvato. Rosso __CPM_NO_G4027. */
+function _no4027(){try{return typeof window!=="undefined"&&!!window.__CPM_NO_G4027;}catch(_e){return false;}}
+function _primavera4027(h){return/primavera/i.test(String((h&&h.league)||"")+" "+String((h&&h.club)||""));}/* la Primavera ha lo stesso id del club: i grandi di allora non erano compagni */
+const _EXM4027=new WeakMap();
+function exMister4027(p){const CH=(p&&p.coachHistory)||[];if(_no4027()||!CH.length||(p.proStatus||"u18")!=="pro")return[];
+  const mio=(p.club&&p.club.id)||"",ora=(p.coach&&p.coach.name)||"",k=mio+"|"+ora+"|"+(p.history||[]).length,m0=_EXM4027.get(CH);if(m0&&m0.k===k)return m0.v;
+  const di=new Map();for(const c of CH){if(!c||!c.name||typeof c.season!=="number"||c.name===ora)continue;
+    let n=c.club;if(!n){const S=[...new Set((p.history||[]).filter(h=>h&&(h.season|0)===(c.season|0)).map(h=>h.club))];n=S.length===1?S[0]:null;}
+    const club=n&&CLUBS.find(x=>x&&!x.isU18&&x.n===n);if(!club)continue;/* Primavera o club sconosciuto: non si dice niente */
+    if(!di.has(c.name))di.set(c.name,[]);di.get(c.name).push({c,club});}
+  const v=[...di].map(([name,L])=>{const u=L[L.length-1],s0=u.c.season,h=_mix32(hashStr(name+"|"+u.club.id+"|4027|"+s0));
+    const via=!!(u.c.coachChanged||u.c.esonerato1014||u.club.id===mio),anni=new Set(L.filter(x=>x.club.id===u.club.id).map(x=>x.c.season)).size;
+    const tappe=[];let da=s0;if(!via){da=s0+1+h%3;tappe.push({id:u.club.id,da:s0,a:da});}
+    const P=CLUBS.filter(x=>x&&!x.isU18&&x.lg===u.club.lg&&x.id!==u.club.id&&!/-nt$/.test(String(x.id)));
+    if(P.length)for(let i=0,s=da+1;s<=s0+8;i++){const g=_mix32(h+i*7919),a=Math.min(s0+8,s+1+g%2);tappe.push({id:P[(g>>>3)%P.length].id,da:s,a});s=a+1;}
+    return{n:name,style:u.c.style||"Bilanciato",club:u.club.n,id:u.club.id,anni,ult:s0,tappe};}).sort((a,b)=>b.ult-a.ult);
+  _EXM4027.set(CH,{k,v});return v;}
+/* il tuo ex mister che allena quel club in quella stagione, o null (chi e' rimasto dov'eri viene prima di chi ci e' arrivato) */
+function misterDiClub4027(club,season,p){try{if(!club||!club.id||club.isU18)return null;const s=season||1,L=exMister4027(p).filter(m=>m.tappe.some(t=>t.id===club.id&&t.da<=s&&s<=t.a));
+  return L.find(m=>m.id===club.id)||L[0]||null;}catch(_e){return null;}}
+function coachDiClub23(club,season,p){try{if(!(typeof window!=="undefined"&&window.__CPM_NO_G4030)&&p&&p.coach&&p.coach.name&&p.club&&club&&club.id&&club.id===p.club.id&&(season||1)===(p.season||1)){return{name:p.coach.name,style:p.coach.style,trustMod:p.coach.trustMod||0,desc:p.coach.desc||null};}const _ex4027=misterDiClub4027(club,season,p);if(_ex4027){const cs=COACH_STYLES.find(c=>c.style===_ex4027.style)||{};return{name:_ex4027.n,style:_ex4027.style,trustMod:cs.trustMod||0,desc:cs.desc||null};}const k=String((club&&(club.id||club.n))||"x")+"|"+(season||1);let h=0;for(let i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))|0;h=Math.abs(h);
+  const cs=COACH_STYLES[(h>>>5)%COACH_STYLES.length];const _L4030=cognomiMister4030(club,h);return{name:misterLibero215("Mister "+_L4030[h%_L4030.length],p,h,club),style:cs.style,trustMod:cs.trustMod,desc:cs.desc};}catch(_e){return null;}}
 // Sprint 11 — S11.4 Derby database
 const DERBIES={
   "juve-inter":{name:"Derby del Monte Alto",e:"⚡"},"inter-juve":{name:"Derby del Monte Alto",e:"⚡"},

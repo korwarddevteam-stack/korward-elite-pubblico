@@ -1948,3 +1948,25 @@ Tutti e due avevano ragione: sbagliava il gioco. Soglie non toccate, muscoli del
 - Misure: gigante-212 cerimonie-tel verde, parata 1,68-1,88 m; mani a 0,8 e 0,5 cm dal centro del volante (max 3), polsi 26,6 e 25,2 gradi (max 35).
 - Guardiano: autista-2450, voce G (scala fra 0,95 e 1,05). Rosso `__CPM_NO_G4003` (1,35).
 - Non girati: gate completo, partita-vera, telefono.
+
+## Giro 4005 · PO-4232 · braccio sinistro al contrario nella serata di presentazione (31/12)
+
+Antonio 31/12 15:29 UTC: «tutti i giocatori hanno un braccio all'incontrario, il braccio sinistro».
+
+- **Quando succede**: la serata alterna due saluti, uno per stagione. Dopo il secondo (applauso e braccia in alto) l'avambraccio sinistro di tutta la fila restava girato di circa 30 gradi e la mano di 50-65, fino alla fine della serata. Prima dell'applauso le braccia sono giuste, come nelle due foto di Antonio.
+- **Causa**: in testa al fotogramma la regola della cerniera (giro 256) disfaceva la sua correzione, poi `_base3199` (giro 3199) trovava le ossa cambiate, le credeva riscritte dalla clip e prendeva la posa del saluto come posa di riposo.
+- **Correzione** (src/16): la posa di riposo torna prima che la cerniera si disfi; dentro la posa di riposo ci sono anche le ossa di torsione. Rosso `__CPM_NO_G4005`.
+- **Misura**: osso più lontano dal riposo dopo l'applauso 49-65 gradi prima, 2-7 dopo.
+- **Perché i controlli non l'hanno visto**: provavano solo il primo saluto. Nuovo guardiano `braccio-serata-4005` (tutt'e due i saluti, verde + rosso).
+- **Controlli**: braccio-serata-4005 verde e rosso; serata-261 verde nelle tre misure (A, B e C, rossi girati in due corse); presentazione-225 bracci verde e verde256, resta solo il rosso noto delle mani che si toccano (7,5 cm contro 8).
+- **Altre scene**: il secondo saluto con quella cerniera è usato solo dalla serata e dall'arrivo nel club nuovo, che è la stessa scena. La partita usa la cerniera con un'altra strada (la clip riscrive le ossa a ogni fotogramma).
+
+## Giro 4004 · PO-4231 · le braccia dell'eroe non entrano nel corpo di chi abbraccia
+Antonio 31/12: «occhio alle braccia dell'eroe che attraversano il corpo della moglie».
+- Misura: profondita' di omero, avambraccio e mano dentro il corpo dell'altro sulla pelle disegnata, in piu' momenti e con piu' eroi.
+- Divano della convocazione (moglie, mamma e papa', figlio): le braccia di lui passano sopra le spalle, quelle di lei attorno alla vita. Lei resta nel quadro anche col figlio.
+- Matrimonio, casa al mare, malga, lungomare, acquisti (`abbraccia2570`): lei 12 cm piu' avanti e un po' meno girata, gomito di lui dietro. Busto: da 6,7-8,5 a 2,8-5,2 cm (contatto della maglia).
+- Guardati e non toccati: nascita (pulita), non convocato (mano di lei sul braccio, 4-5 cm), addio (solo la mano del bambino), ritorno in campo (nessun abbraccio).
+- Resta: con l'eroe piu' basso (avatar 0) sul divano il braccio di lei sfiora quello di lui, fino a 6 cm fra omeri in due momenti.
+- Guardiano nuovo `braccia-moglie-4004` (verde 11 prove, rosso 5/5). Interruttore `__CPM_NO_G4004`.
+- Rosso gia' presente prima di questo giro: `braccia-vita-2570`, gomito del figlio nelle scene col pallone, un filo oltre il limite (-10 cm).

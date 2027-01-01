@@ -146,7 +146,7 @@ async function parteG() {
   try {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });/* le richieste del service worker non passano da page.route (lezione giro 120) */ const page = await ctx.newPage(); await installCdnRoutes(page);
     const err = []; page.on('pageerror', e => err.push(String(e.message).slice(0, 140)));
-    await page.addInitScript(({ s, rosso }) => { window.__CPM_GLB = false; if (rosso) { window.__CPM_NO_G236 = true; window.__CPM_NO_G224 = true; }
+    await page.addInitScript(({ s, rosso }) => { window.__CPM_GLB = false; if (rosso) { window.__CPM_NO_G236 = true; window.__CPM_NO_G224 = true; window.__CPM_NO_G4050 = 1;/* [giro 4050] la barra delle stagioni, dove stava «Under 18», c'e' solo nella schermata di prima */ }
       localStorage.setItem('cpm-v3', JSON.stringify({ phase: 'career', player: s })); }, { s: BASE, rosso: ROSSO });
     for (let t = 0; t < 3; t++) { try { await page.goto(`http://localhost:${port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 });
       await page.waitForFunction(() => { const r = document.getElementById('root'); return r && r.children.length > 0; }, null, { timeout: 90000 }); break; } catch (e) { if (t === 2) throw e; } }

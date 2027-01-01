@@ -50,8 +50,8 @@ if (opp) {
   ({ page, browser, srv, errors: errors } = await apri(U2));
   if (ROSSO) await page.evaluate(() => { window.__CPM_NO_G437 = 1; });
   await page.getByText(/^\s*continua/i).last().click().catch(() => {}); await sleep(2500);
-  P.riga = await page.evaluate(() => !!document.querySelector('[data-cpm="excompagno437"]'));
-  { const el = page.locator('[data-cpm="excompagno437"]'); if (await el.count()) { await el.evaluate(e => e.scrollIntoView({ block: 'center' })); await sleep(300); await page.screenshot({ path: process.env.CPM_SHOT2 || '/tmp/excompagno-437.png' }); } }
+  P.riga = await page.evaluate(() => !!document.querySelector('[data-cpm="excompagno437"],[data-cpm="ritrovi4027-home"]'));
+  { const el = page.locator('[data-cpm="excompagno437"],[data-cpm="ritrovi4027-home"]'); if (await el.count()) { await el.evaluate(e => e.scrollIntoView({ block: 'center' })); await sleep(300); await page.screenshot({ path: process.env.CPM_SHOT2 || '/tmp/excompagno-437.png' }); } }
   await page.getByText(/^\s*club\s*$/i).last().click().catch(() => {}); await sleep(1500);
   await page.getByText(/^\s*rosa\s*$/i).first().click().catch(() => {}); await sleep(800);
   P.eta = await page.evaluate(() => document.querySelectorAll('[data-cpm="eta437"]').length);

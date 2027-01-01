@@ -20,6 +20,7 @@ async function braccio(rosso) {
   await page.waitForFunction(() => window.__CPM_PHASE && window.__CPM_PHASE() === 'hl_choose', null, { timeout: 60000 }).catch(() => {}); await sleep(400);
   for (let k = 0; k < 8; k++) { try { await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now()) + 100 + k * 300)); break; } catch (e) {} }
   await page.clock.runFor(1000);
+  for (let k = 0; k < 40 && await page.evaluate(() => window.__CPM_PHASE()) !== 'hl_choose'; k++) { await page.clock.runFor(132); if (await page.evaluate(() => window.__CPM_PHASE()) === 'hl_choose') await page.clock.runFor(1000); }/* [giro 4074] si sceglie solo a scena pronta */
   await page.evaluate(a => { window.__CPM_FROZEN = false; window.__CPM_FORCE_OUTCOME = 'success'; window.__CPM_RESOLVE(a); }, AZ).catch(() => {});
   const R = [];
   for (let k = 0; k < 110 && R.length < 10; k++) { await page.clock.runFor(50);

@@ -2025,6 +2025,58 @@ function _auditCopyrightSafety(){
 }
 if(typeof window!=="undefined"){window._auditCopyright=_auditCopyrightSafety;try{if(localStorage.getItem("cpm-debug")==="1")_auditCopyrightSafety();}catch(e){}}
 function hashStr(s){let h=5381;for(let i=0;i<s.length;i++){h=((h<<5)+h)^s.charCodeAt(i);h=h>>>0;}return h;}
+/* [giro 4109 · Antonio 1/1 «il direttore sportivo e il medico sociale sono contorno, una frase buttata li' senza senso. Diamogli un
+   senso: che cosa fa, che ruolo ha, a che serve? Rendiamolo umano e veritiero». Rosso __CPM_NO_G4109]
+   LE DUE PERSONE DEL CLUB. Una sola fonte nel codice per chi sono, pura e derivata dal club (nessun campo nel salvataggio per la
+   persona): il cognome e' quello che il gioco mostrava gia' in sede dal 7.30 (stesso seme di staffNames), quindi le carriere in corso
+   ritrovano la stessa persona; si aggiungono nome e carattere. Il direttore generale non c'e' di proposito: nel gioco il lavoro del
+   dirigente di vertice (ambizioni, budget, promesse di mercato) lo fa gia' il presidente, un terzo dirigente lo ripeterebbe.
+   Ruoli, per non sovrapporsi: il PRESIDENTE chiama e promette, il MISTER decide chi gioca, il PROCURATORE fa i tuoi interessi, il
+   DIRETTORE SPORTIVO e' l'uomo del club al tavolo (rinnovi, offerte, prestiti) e ricorda cio' che ti ha detto; il MEDICO dice come
+   stai, quanto manca e quanto rischi se rientri prima, coi numeri del gioco. */
+const TRATTI_DS=["paterno","diretto","manager"];
+function _dsmNo(){return typeof window!=="undefined"&&!!window.__CPM_NO_G4109;}
+function dsDelClub(club){try{if(!club||!club.id)return null;const names=NAME_BY_NAT[club.nat]||NAME_BY_NAT["🇮🇹"];const seed=hashStr(club.id+"_staff");
+  const cognome=names.last[seed%names.last.length],nome=names.first[(seed>>>9)%names.first.length];
+  return{nome,cognome,completo:nome+" "+cognome,tratto:TRATTI_DS[(seed>>>13)%3]};}catch(_e){return null;}}
+function medicoDelClub(club){try{if(!club||!club.id)return null;const names=NAME_BY_NAT[club.nat]||NAME_BY_NAT["🇮🇹"];const seed=hashStr(club.id+"_staff");
+  let cognome=names.last[(seed>>>4)%names.last.length];const ds=names.last[seed%names.last.length];if(cognome===ds)cognome=names.last[((seed>>>4)+1)%names.last.length];
+  return{nome:names.first[(seed>>>17)%names.first.length],cognome,completo:"dottor "+cognome};}catch(_e){return null;}}
+/* cio' che il direttore sportivo ti ha detto: p.dsMem [{k,s,w,cid}], campo pigro (nessun bump del salvataggio), vale nel club in cui e'
+   stato detto. k: "rinnovo" (ti ha anticipato che vuole rinnovarti) · "intoccabile" (ti ha detto che non sei in vendita). */
+function ricordaDS(p,k){try{if(_dsmNo()||!p||!p.club||!p.club.id)return null;const L=Array.isArray(p.dsMem)?p.dsMem:[];const sn=p.season||1;
+  if(L.some(x=>x&&x.k===k&&x.s===sn&&x.cid===p.club.id))return null;return[...L.filter(x=>x&&x.s>=sn-3),{k,s:sn,w:p.week||1,cid:p.club.id}].slice(-12);}catch(_e){return null;}}
+function dsHaDetto(p,k,stagioni){const L=Array.isArray(p&&p.dsMem)?p.dsMem:[],sn=(p&&p.season)||1,cid=p&&p.club&&p.club.id;return L.find(x=>x&&x.k===k&&x.cid===cid&&sn-x.s<(stagioni||1))||null;}
+/* LE PAROLE DEL DIRETTORE SPORTIVO. Pure: nascono solo da fatti veri del salvataggio. occasione: "rinnovo" (al tavolo della trattativa) o
+   "offerta" (un altro club ti vuole: che cosa ne pensa il tuo club). Ritorna {ds, frasi[]} o null. Le frasi sono testo fisso (niente nomi
+   dentro: la traduzione inglese le riconosce intere). */
+function paroleDS(p,occ,o){try{if(_dsmNo()||!p||(p.proStatus||"u18")!=="pro"||!p.club||p.contractExpired)return null;const ds=dsDelClub(p.club);if(!ds)return null;const t=ds.tratto,F=[];
+  const gol=p.goals||0,pres=p.matches||0,sn=p.season||1;
+  if(occ==="rinnovo"){
+    if(dsHaDetto(p,"rinnovo"))F.push("«Te l'avevo anticipato qualche settimana fa: volevo rinnovarti. Adesso lo mettiamo nero su bianco.»");
+    else if((p.rinnRif165b||0)===sn)F.push("«L'altra volta non ci siamo trovati. Io sono ancora qui: ripartiamo dalle cifre.»");
+    else F.push(t==="paterno"?"«Qui sei a casa. Dimmi che cosa ti serve per restare e vediamo di arrivarci.»":t==="diretto"?"«Ti faccio una proposta seria. Se vuoi di più, dimmelo in faccia: non mi offendo.»":"«Il club ha un progetto e lei ne fa parte. Le condizioni sono queste: ne parliamo.»");
+    if(pres>=10&&gol>=8)F.push("«I tuoi numeri li conosco: quest'anno hai fatto la differenza.»");
+    else if(pres<6&&(p.week||1)>=20)F.push("«Quest'anno hai giocato poco, lo so. Il rinnovo è una scommessa anche per noi.»");
+    return{ds,frasi:F};}
+  if(occ==="offerta"){if(p.loan)return null;const tipo=String((o&&o.type)||"");
+    if(/prestito/i.test(tipo))F.push("«Un prestito ti fa giocare. Vai, fatti vedere e torna più forte: qui il posto te lo teniamo.»");
+    else if(p.transferListed)F.push("«Sei in lista, non ti trattengo. Però scegli un posto dove giochi, non solo dove ti pagano di più.»");
+    else if(dsHaDetto(p,"intoccabile",2))F.push("«Ti avevo detto che qui eri intoccabile, e lo penso ancora. La scelta però è tua: se vai, dimmelo guardandomi in faccia.»");
+    else if(((p.contract&&p.contract.duration)||2)<=1)F.push("«Hai un anno di contratto. Se non rinnovi, per il club è meglio chiudere adesso che perderti a zero.»");
+    else F.push(t==="paterno"?"«Non ti spingo da nessuna parte. Pensaci con la tua famiglia, poi vieni a dirmelo.»":t==="diretto"?"«Per me resti. Se vuoi andare, il prezzo lo fanno loro con me, non i giornali.»":"«È un'offerta che valutiamo. Per noi lei resta centrale: la decisione finale è sua.»");
+    return{ds,frasi:F};}
+  return null;}catch(_e){return null;}}
+/* LE PAROLE DEL MEDICO sull'infortunio: diagnosi, tempi e rischio del rientro anticipato letti dallo stato vero (settimane, gravita',
+   percentuale di ricaduta calcolata dal gioco, preparatore). rischio: 0..1 dal chiamante (injuryRelapseRisk). */
+function paroleMedico(p,rischio){try{if(_dsmNo()||!p||!p.injured||!p.club)return null;const med=medicoDelClub(p.club);if(!med)return null;const F=[],sev=p.injurySeverity||"lieve",wk=p.injuryWeeks||0;
+  const orig=Math.max(1,p.originalInjuryWeeks||wk||1),rec=(orig-wk)/orig;
+  F.push(sev==="grave"?"«Non è una corsa: questo infortunio si guarisce una volta sola, e bene.»":sev==="medio"?"«Se rispetti i tempi, torni come prima.»":"«Poca cosa, ma non bruciamo le tappe.»");
+  if(rec>=0.8&&wk>0)F.push("«Ci siamo quasi: gli ultimi giorni sono quelli in cui ci si fa male di nuovo.»");
+  if(wk>=2&&typeof rischio==="number"){const r=Math.round(rischio*100);/* la stessa percentuale del tasto «Forza il rientro» */
+    F.push(r>55?"«Se rientri adesso, una ricaduta è più probabile di no.»":r>=40?"«Se rientri adesso, è quasi una volta su due che ti rifai male.»":r>=20?"«Rientrare prima si può, ma il rischio è concreto.»":"«A questo punto il rischio di rientrare prima è contenuto. Decidi tu, io ti ho detto come stai.»");}
+  return{med,frasi:F};}catch(_e){return null;}}
+if(typeof window!=="undefined"){window.__CPM_DSM={dsDelClub,medicoDelClub,paroleDS,paroleMedico,ricordaDS};}
 /* [giro 112b PO-314 — PO 07/11 «Ma giocano tutti con il 4-3-3??» · «Ma anche nell'anteprima della partita è sempre 433». Rosso __CPM_NO_G112]
    MISURATO: generateTeamRoster dava a OGNI club gli stessi ruoli dei titolari (4-3-3), quindi rosa, anteprima e modulo dedotto erano
    sempre 4-3-3; il campo 2D (matchPlayers, DRIFT_PRESETS, posti del motore) aveva sagome fisse 4-3-3; il modulo «dichiarato»
@@ -2422,7 +2474,7 @@ function convocati3243(p,naz3989){/* [giro 3989] naz3989 = un'altra Nazionale: c
   if(_no3243()||!p||(p.proStatus||"u18")!=="pro"||!p.club)return vuoto;
   const nt=(typeof NAT_CLUB_DATA!=="undefined"&&NAT_CLUB_DATA[naz3989||p.nation||"Italia"])||null;if(!nt)return vuoto;
   const sn=p.season||1;const naz=generateTeamRoster(nt,sn,true)||[];
-  const H=(p.history||[]).filter(h=>h&&h.clubId&&h.clubId!==p.club.id);const memo={};
+  const H=(p.history||[]).filter(h=>h&&h.clubId&&h.clubId!==p.club.id&&(_no4027()||!_primavera4027(h)));const memo={};
   const rosaDi=(h)=>{const k=h.clubId+"|"+(h.season||1);if(!memo[k]){const c=_club3244(h.clubId);const R=c?generateTeamRoster(c,h.season||1,true)||[]:[];
     memo[k]=new Set([...R.map(q=>q&&q.name),...(Array.isArray(h.mates)?h.mates:[])]);}return memo[k];};
   const mio=generateTeamRoster(p.club,sn,true)||[];
@@ -2441,6 +2493,35 @@ function convocati3243(p,naz3989){/* [giro 3989] naz3989 = un'altra Nazionale: c
 function incroci3989(p,avversari){const visti=new Set();return(avversari||[]).map(a=>typeof a==="string"?{n:a}:a).filter(a=>a&&a.n&&!visti.has(a.n)&&visti.add(a.n)).map(a=>{
   const C=convocati3243(p,a.n),nd=(typeof NAT_DATA!=="undefined"&&NAT_DATA[a.n])||{},nc=(typeof NAT_CLUB_DATA!=="undefined"&&NAT_CLUB_DATA[a.n])||{};
   return{n:a.n,f:nd.flag||nc.nat||"🏳️",gara:a.gara||"",persone:[...C.club.map(x=>({n:x.nome,club:x.club,id:x.id||null,anni:x.anni||1,tipo:"compagno",naz:a.n})),...C.ex.map(x=>({n:x.nome,club:x.club,id:x.id||null,anni:x.anni||1,tipo:"ex",naz:a.n}))]};});}
+/* [giro 4027 · PO-4254] CHI RITROVI DALL'ALTRA PARTE in QUALUNQUE partita da professionista. Club: il tuo ex mister sulla loro panchina, i compagni
+   dello spogliatoio ceduti proprio a loro (exCompagni437), i giocatori della loro rosa di oggi che c'erano quando giocavi li'. Nazionale: compagni ed
+   ex convocati dall'altra parte (convocati3243). Pura, nessun campo salvato; nessuno = lista vuota. */
+const _RIT4027=new Map();
+function ritrovi4027(p,opp){try{
+  if(_no4027()||!p||!opp||!p.club||(p.proStatus||"u18")!=="pro"||opp.isU18||p.club.isU18)return[];
+  const on=opp.n||opp.name||"",sn=p.season||1;
+  const k=[p.name,sn,p.club.id,opp.id||"",on,(p.history||[]).length,(p.coachHistory||[]).length,(p.exCompagni437||[]).map(x=>x&&x.nome+x.tipo).join(),(p.coach&&p.coach.name)||""].join("|");
+  if(_RIT4027.has(k))return _RIT4027.get(k);
+  const out=[],c=CLUBS.find(x=>x&&!x.isU18&&(opp.id?x.id===opp.id:x.n===on));
+  if(!c){const C=convocati3243(p,on);
+    for(const x of C.club)out.push({n:x.nome,tipo:"compagno",club:x.club,id:x.id,anni:x.anni||1});for(const x of C.ex)out.push({n:x.nome,tipo:"ex",club:x.club,id:x.id,anni:x.anni||1});
+  }else if(c.id!==p.club.id){
+    const m=misterDiClub4027(c,sn,p);if(m)out.push({n:m.n,tipo:"mister",club:m.club,id:m.id,anni:m.anni,qui:m.id===c.id});
+    for(const x of (_no437()?[]:p.exCompagni437||[]).slice().reverse()){if(!x||x.tipo!=="ceduto"||x.clubId!==c.id||(x.eta||0)+Math.max(0,sn-(x.s||1)-1)>37||out.some(y=>y.n===x.nome))continue;
+      out.push({n:x.nome,tipo:"ex",arch:_giovane1514(x)?"":x.arch,club:x.da,anni:Math.max(1,(p.history||[]).filter(h=>h&&h.club===x.da&&(h.season||1)<=(x.s||1)&&!_primavera4027(h)).length)});}
+    const H=(p.history||[]).filter(h=>h&&h.clubId===c.id&&!_primavera4027(h)),S=new Map(H.map(h=>[h.season||1,h])),noti=new Set([].concat(...H.map(h=>h.mates||[])));/* prima chi stava piu' vicino a te */
+    if(S.size){const R=[...S].map(([s])=>new Set((generateTeamRoster(c,s,true)||[]).map(q=>q&&q.name)));
+      const L=(generateTeamRoster(c,sn,true)||[]).filter(q=>q&&q.name&&q.name!==p.name&&!out.some(y=>y.n===q.name)).map(q=>({n:q.name,tipo:"ex",club:c.n,id:c.id,anni:R.filter(r=>r.has(q.name)).length,qui:true})).filter(x=>x.anni>0);
+      L.sort((a,b)=>(noti.has(b.n)-noti.has(a.n))||b.anni-a.anni);out.push(...L);}}
+  if(_RIT4027.size>30)_RIT4027.clear();_RIT4027.set(k,out);return out;}catch(_e){return[];}}
+/* il legame in poche parole; «qui» = era proprio il club che affronti, e il nome non si ripete */
+function legame4027(x){const dove=artClub1426(x.club||"","a");
+  if(x.qui)return x.tipo==="mister"?(x.anni>1?"Il tuo mister lì per "+x.anni+" stagioni":"Il tuo mister quando giocavi lì"):(x.anni>1?"Insieme lì per "+x.anni+" stagioni":"Insieme lì per una stagione");
+  if(x.tipo==="mister")return(x.anni>1?"Il tuo mister per "+x.anni+" stagioni ":"Il tuo ex mister ")+dove;
+  if(x.tipo==="compagno")return"Tuo compagno "+dove;
+  const chi={mentore:"Il tuo vecchio mentore",capitano:"Il tuo ex capitano",ex_capitano:"Il tuo ex capitano",amico:"Il tuo amico",conflittuale:"Il tuo ex rivale di spogliatoio"}[x.arch];
+  if(chi)return chi+" "+dove;return(x.anni>1?x.anni+" stagioni insieme ":"Una stagione insieme ")+dove;}
+function cognomi4027(L,max){const N=L.slice(0,max).map(x=>x.tipo==="mister"?x.n:_cog3243(x.n)),r=L.length-N.length;return r>0?N.join(", ")+(r===1?" e un altro ex compagno":" e altri "+r+" ex compagni"):N.length>1?N.slice(0,-1).join(", ")+" e "+N[N.length-1]:N[0]||"";}
 /* al massimo due frasi (compagni di club, ex compagni), diverse fra una convocazione e l'altra; [] se non c'e' nessuno */
 function frasi3243(p,opp){try{
   const C=convocati3243(p);const out=[];if(!C.club.length&&!C.ex.length)return out;
@@ -2903,7 +2984,9 @@ function generateSeasonAwards(player, finalStandings){
   //   6 rivali con altra formula → il premio è coerente PER COSTRUZIONE con ciò che l'utente ha visto tutto l'anno.
   const allLeagueScorers=(typeof generateLeagueScorers==="function"?generateLeagueScorers(player,{week:38,fullClub:true,all:true}):[])
     .filter(Boolean);
-  if(!allLeagueScorers.some(s=>s.isPlayer))allLeagueScorers.push({name:player.name,goals:myGoals,club:player.club?.n,isPlayer:true}),allLeagueScorers.sort((a,b)=>b.goals-a.goals);
+  if(!allLeagueScorers.some(s=>s.isPlayer))allLeagueScorers.push({name:player.name,goals:myGoals,club:player.club?.n,isPlayer:true}),(typeof ordina4114==="function"?ordina4114(allLeagueScorers):allLeagueScorers.sort((a,b)=>b.goals-a.goals));
+  /* [giro 4114 · PO-4341] a pari gol col primo l'eroe e' capocannoniere insieme a lui (ordina4114 lo mette davanti): pari4114 = gli altri primi */
+  const pariLega4114=(typeof con4114==="function")?con4114(allLeagueScorers):[];
   const playerLeagueScorerPos=allLeagueScorers.findIndex(s=>s.isPlayer);
   const playerWinsLeagueTopScorer=playerLeagueScorerPos===0;
 
@@ -2975,8 +3058,9 @@ function generateSeasonAwards(player, finalStandings){
   });
   const myEuGoals=(typeof euroSeasonGoalsOf==="function")?euroSeasonGoalsOf(player):myGoals;/* [7.538.0] in Europa contano i gol di lega di TUTTE le maglie della stagione */
   const allEuScorers=[...euScorerCands,...(_topFl?allLeagueScorers.filter(s=>!s.isPlayer).slice(0,3).map(s=>({...s,league:lg})):[]),/* [7.9.2] i 3 top di lega per la Scarpa d'Oro ora vengono dalla STESSA classifica marcatori (coerenza premi⟺tabella) · [7.336.0] solo se la lega è massima divisione */
-    ...(_topFl?[{name:player.name,goals:myEuGoals,club:player.club?.n,league:lg,isPlayer:true}]:[])]
-    .sort((a,b)=>b.goals-a.goals);
+    ...(_topFl?[{name:player.name,goals:myEuGoals,club:player.club?.n,league:lg,isPlayer:true}]:[])];
+  if(typeof ordina4114==="function")ordina4114(allEuScorers);else allEuScorers.sort((a,b)=>b.goals-a.goals);/* [giro 4114] a pari gol l'eroe davanti */
+  const pariEu4114=(typeof con4114==="function")?con4114(allEuScorers):[];
   const euScorerPos=allEuScorers.findIndex(s=>s.isPlayer);
   const playerWinsScarpaOro=euScorerPos===0&&myEuGoals>=28; // 28+ gol E primo in Europa
 
@@ -3056,9 +3140,11 @@ function generateSeasonAwards(player, finalStandings){
     const _nm=(seed)=>{const n=_clubFwd(_cl,seed);return(n&&n!==player.name)?n:null;};
     if(_k==="assist"){
       const ass=10+_h(391)%6,nm=_nm(`sp388a_${season}`);
-      const eroe=myAssists>ass;
+      const _pa4114=!(typeof _no4114==="function"&&_no4114())&&myAssists===ass;/* [giro 4114] a pari assist il premio e' diviso */
+      const eroe=myAssists>ass||(_pa4114&&!!nm);
       if(eroe||nm)special388={kind:"assist",e:"🎯",title:"Miglior assistman",sub:`Chi ha fatto segnare di più in ${lg}`,playerWins:eroe,
-        winner:eroe?{name:player.name,club:player.club?.n,assists:myAssists,isPlayer:true}:{name:nm,club:_cl&&_cl.n,assists:ass},rivalAssists:ass};
+        winner:eroe?{name:player.name,club:player.club?.n,assists:myAssists,isPlayer:true}:{name:nm,club:_cl&&_cl.n,assists:ass},rivalAssists:ass,
+        pari:eroe&&_pa4114?[{name:nm,club:_cl&&_cl.n,assists:ass}]:[]};
     }else if(_k==="rivelazione"&&!isYoung){
       const nm=(()=>{const n=_clubYoung(_cl,`sp388r_${season}`);return(n&&n!==player.name)?n:null;})();
       if(nm)special388={kind:"rivelazione",e:"🌟",title:"Rivelazione della stagione",sub:`Il giovane che nessuno si aspettava, in ${lg}`,playerWins:false,winner:{name:nm,club:_cl&&_cl.n}};
@@ -3075,10 +3161,10 @@ function generateSeasonAwards(player, finalStandings){
     special:special388,
     // Europei
     palloneOro:{winner:allEuPal[0],playerWins:playerWinsPalloneOro,top3:allEuPal.slice(0,3)},
-    scarpaOro:{winner:allEuScorers[0],playerWins:playerWinsScarpaOro,top3:allEuScorers.slice(0,3),playerPos:euScorerPos,playerGoals:myEuGoals},/* [7.289.0] il numero mostrato dev'essere QUELLO su cui si fa la classifica (gol di lega): la riga stampava `player.goals` di TUTTE le competizioni, quindi si leggeva «5ª con 48 gol» sotto un podio che partiva da 39 */
+    scarpaOro:{winner:allEuScorers[0],playerWins:playerWinsScarpaOro,pari:playerWinsScarpaOro?pariEu4114:[],top3:allEuScorers.slice(0,3),playerPos:(typeof posto4114==="function"&&euScorerPos>=0)?posto4114(allEuScorers,euScorerPos):euScorerPos,playerGoals:myEuGoals},/* [7.289.0] il numero mostrato dev'essere QUELLO su cui si fa la classifica (gol di lega): la riga stampava `player.goals` di TUTTE le competizioni, quindi si leggeva «5ª con 48 gol» sotto un podio che partiva da 39 */
     // Di lega (Sprint 134)
     leagueMvp:{winner:allLeagueMvp[0],playerWins:playerWinsLeagueMvp,top3:allLeagueMvp.slice(0,3)},
-    leagueTopScorer:{winner:allLeagueScorers[0],playerWins:playerWinsLeagueTopScorer,top3:allLeagueScorers.slice(0,3),playerPos:playerLeagueScorerPos},
+    leagueTopScorer:{winner:allLeagueScorers[0],playerWins:playerWinsLeagueTopScorer,pari:playerWinsLeagueTopScorer?pariLega4114:[],top3:allLeagueScorers.slice(0,3),playerPos:(typeof posto4114==="function"&&playerLeagueScorerPos>=0)?posto4114(allLeagueScorers,playerLeagueScorerPos):playerLeagueScorerPos},/* [giro 4114] il posto dei gol */
     leagueYoung:{winner:leagueYoungWinner,playerWins:playerWinsLeagueYoung,isYoungEligible:isYoung},
     leagueTeamOfYear:playerInTeamOfYear,
     youngPlayer:{winner:leagueYoungWinner,playerWins:playerWinsLeagueYoung,isYoungEligible:isYoung}, // compat

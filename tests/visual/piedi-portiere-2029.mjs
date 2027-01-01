@@ -57,7 +57,7 @@ async function scena(gi, az, nome, flag) {
 const braccio = async flag => { const r = [], coda = CASI.slice(); await Promise.all([0, 1].map(async () => { while (coda.length) { const [g, a, nm] = coda.shift(); let x = await scena(g, a, nm, flag); if (x.gesto == null) { console.log('  (scena non partita: la rifaccio una volta)'); x = await scena(g, a, nm, flag); } r.push(x); } })); return r; };
 /* [giro 3430] quanto cammina il portiere cambia da una corsa all'altra (142 fotogrammi su 150 chiesti, 0,25 di scivolamento): se i passi non bastano le stesse scene si rigiocano UNA volta e si sommano; soglie invariate */
 const passi = L => L.reduce((x, r) => x + (r.moto || 0), 0);
-const tutto = async flag => { const r = await braccio(flag); if (passi(r) < 150) { console.log(`  (solo ${passi(r)} fotogrammi in moto: rigioco le scene una volta)`); r.push(...await braccio(flag)); } return r; };
+const tutto = async flag => { const r = await braccio(flag); for (let k = 0; k < 2 && passi(r) < 150; k++) { console.log(`  (solo ${passi(r)} fotogrammi in moto: rigioco le scene, volta ${k + 1} di 2)`); r.push(...await braccio(flag)); } return r;/* [giro 4074] su GitHub il rosso ne contava 143 dopo due passate (rapporto 1,03, netto): fino a due ripetizioni, soglie invariate */ };
 const V = await tutto(''), R = await tutto('__CPM_NO_G2029');
 await b.close(); srv.close();
 const tot = L => { const n = L.reduce((x, r) => x + (r.moto || 0), 0), c = L.reduce((x, r) => x + (r.corpo || 0), 0), p = L.reduce((x, r) => x + (r.piede || 0), 0); return { n, q: c > 0 ? +(p / c).toFixed(2) : null }; };

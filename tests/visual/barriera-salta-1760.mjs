@@ -17,6 +17,7 @@ async function scena(gi, kind, rosso) {
     await page.evaluate(g => window.__CPM_FORCE_SIT(g, true), gi); await sleep(3500);
     for (let k = 0; k < 8; k++) { try { await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now()) + 100 + k * 300)); break; } catch (e) { if (k === 7) throw e; } }
     await page.clock.runFor(1200);
+    for (let k = 0; k < 40 && await page.evaluate(() => window.__CPM_PHASE()) !== 'hl_choose'; k++) { await page.clock.runFor(132); if (await page.evaluate(() => window.__CPM_PHASE()) === 'hl_choose') await page.clock.runFor(1000); }/* [giro 4074] si sceglie solo a scena pronta */
     await page.evaluate(k => { window.__CPM_FROZEN = false; window.__CPM_GK229 = []; window.__CPM_REC229 = 1; window.__CPM_FORCE_OUTCOME = 'fail'; window.__CPM_FORCE_KIND = k; window.__CPM_RESOLVE(0); }, kind);
     const S = []; let dopo = 0;
     for (let n = 0; n < 200 && dopo < 22; n++) {

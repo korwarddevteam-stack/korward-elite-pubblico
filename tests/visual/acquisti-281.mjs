@@ -64,7 +64,7 @@ async function giro(rosso) {
       const ultima = (p.stampa281 || []).slice(-1)[0] || null; o.T5 = { reazioni: n, dPop: dP, ultima: ultima && (ultima.headline + ' — ' + ultima.body) }; }
     // T6 — eventi di vita
     { const e = VITA_EVENTS.filter(x => x.id === 'vita_auto' || x.id === 'vita_casa');
-      o.T6 = { cond: e.map(x => !!x.cond({ bankBalance: 5000000, season: 3, week: 5 })), conto: vitaConto281({ bankBalance: 100000, teamChemistry: 60 }, { bank: -45000, morale: 10 }) }; }
+      o.T6 = { cond: e.map(x => !!x.cond({ bankBalance: 5000000, season: 3, week: 5, proStatus: 'pro', proSeason: 1 })), conto: vitaConto281({ bankBalance: 100000, teamChemistry: 60 }, { bank: -45000, morale: 10 }) }; }
     return o;
   });
   // T4 bis — il rischio si legge sulla scelta vera dell'impulso (pop-up aperto col varco di collaudo)

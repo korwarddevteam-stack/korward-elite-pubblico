@@ -1039,7 +1039,7 @@ function Pannello2940({children,testa:_te,title,footer,onClose,dismissable,width
   const chiudi=dismissable&&onClose?onClose:null;
   React.useLayoutEffect(()=>{spoglia2797(rif.current,null,_EMOF2797);});
   const{border:_b,borderRadius:_r,background:_g,boxShadow:_o,...st}=style||{};
-  return(<div ref={rif} data-cpm={cpm} data-pan2940="1" onClick={e=>e.stopPropagation()} role="dialog" aria-modal="true" {...(testa?{"aria-labelledby":idT}:{"aria-label":"Finestra"})} className="cpm-rise cpm-pan150" style={{...finestraStd(),maxWidth:width,width:"100%",maxHeight:"90vh",overflow:"auto",...st,...(foglia||{})}}>
+  return(<div ref={rif} data-cpm={cpm} data-pan2940="1" onClick={e=>e.stopPropagation()} role="dialog" aria-modal="true" {...(testa?{"aria-labelledby":idT}:{"aria-label":"Finestra"})} className="cpm-rise cpm-pan150" style={{...finestraStd(),maxWidth:width,width:"100%",maxHeight:alto4044(90),overflow:"auto",...st,...(foglia||{})}}>
     {testa&&<Testa2940 cpm="finestra-testa" id={idT} occhiello={testa.occhiello} titolo={testa.titolo} sotto={testa.sotto.join(" · ")} vis={testa.vis} ico={testa.ico} club={testa.club} onClose={chiudi}/>}
     <Dentro2940.Provider value={true}><div data-cpm="finestra-corpo" style={{padding:`${SP.lg}px ${SP.lg}px`,position:"relative"}}>{!testa&&chiudi&&<button type="button" onClick={chiudi} aria-label="Chiudi" className="cpm-press cpm-focus" style={{float:"right",minWidth:44,minHeight:44,padding:0,background:"transparent",border:0,color:TINTE.sec,fontSize:FS.title,lineHeight:1,cursor:"pointer"}}>×</button>}{corpo}</div></Dentro2940.Provider>
     {footer!=null&&<div data-cpm="finestra-piede" style={{padding:`${SP.md}px ${SP.lg}px`,borderTop:"1px solid "+TINTE.bordo,display:"flex",gap:SP.sm,justifyContent:"flex-end",position:"sticky",bottom:0,zIndex:4,background:TINTE.sup,borderRadius:`0 0 ${RAD.xl}px ${RAD.xl}px`}}>{footer}</div>}
@@ -1048,7 +1048,7 @@ function ModalPannello({children,testa,title,footer,onClose,dismissable=true,wid
   useEffect(()=>{_modali256.n++;_avvisaModali256();return()=>{_modali256.n=Math.max(0,_modali256.n-1);_avvisaModali256();};},[]);
   if(_filo2940())return <Pannello2940 {...{testa,title,footer,onClose,dismissable,width,style,cpm}}>{children}</Pannello2940>;
   const g=_g234(),idT=React.useMemo(()=>"fin234-"+Math.random().toString(36).slice(2,8),[]);/* [giro 234 PO-459 · G195-06] ogni finestra del kit e' un dialog modale col suo titolo come nome (prima: 0 segnali di finestra aperta). Solo attributi. Rosso __CPM_NO_G234 */
-  return(<div data-cpm={cpm} onClick={e=>e.stopPropagation()} {...(g?{role:"dialog","aria-modal":"true",...(title!=null?{"aria-labelledby":idT}:{"aria-label":"Finestra"})}:{})} className="cpm-rise cpm-pan150" style={{...finestraStd(),maxWidth:width,width:"100%",maxHeight:"90vh",overflow:"auto",...style}}>
+  return(<div data-cpm={cpm} onClick={e=>e.stopPropagation()} {...(g?{role:"dialog","aria-modal":"true",...(title!=null?{"aria-labelledby":idT}:{"aria-label":"Finestra"})}:{})} className="cpm-rise cpm-pan150" style={{...finestraStd(),maxWidth:width,width:"100%",maxHeight:alto4044(90),overflow:"auto",...style}}>
       {title!=null&&<div data-cpm="finestra-testa" style={{padding:`${SP.lg}px ${SP.xl}px`,borderBottom:`1px solid ${TH.divider}`,display:"flex",alignItems:"center",justifyContent:"space-between"}}>
         <div data-cpm="finestra-titolo" id={g?idT:undefined} role={g?"heading":undefined} aria-level={g?2:undefined} style={{fontSize:FS.subhead,fontWeight:FW.bold,color:TH.text}}>{title}</div>
         {dismissable&&onClose&&<button onClick={onClose} aria-label={g?"Chiudi":undefined} className="cpm-press cpm-focus cpm-t40" style={{background:"none",border:"none",fontSize:FS.title,color:TH.faint,cursor:"pointer",lineHeight:1,padding:4,...(_tocco292()?{minWidth:44,minHeight:44}:{})}}>×</button>}
@@ -1177,9 +1177,9 @@ function BottomSheet({open=true,onClose,children,title,style={}}){
   if(!open)return null;
   if(_filo2940())return(<div onClick={onClose} className="cpm-fade cpm-velo150 cpm-foglio114" style={{position:"fixed",inset:0,background:TINTE.bg,zIndex:9998,display:"flex",alignItems:"flex-end",justifyContent:"center"}}>
     {!(typeof window!=="undefined"&&window.__CPM_NO_G2797Q)&&<Quadro2797/>}
-    <Pannello2940 title={title} onClose={onClose} dismissable={true} width={640} style={{maxHeight:"88vh",...style}}>{children}</Pannello2940></div>);
+    <Pannello2940 title={title} onClose={onClose} dismissable={true} width={640} style={{maxHeight:alto4044(88),...style}}>{children}</Pannello2940></div>);
   return(<div onClick={onClose} className="cpm-fade" style={{position:"fixed",inset:0,background:TH.scrim,zIndex:9998,display:"flex",alignItems:"flex-end",justifyContent:"center"}}>
-    <div onClick={e=>e.stopPropagation()} style={{background:TH.surface3,borderRadius:`${RAD.xl}px ${RAD.xl}px 0 0`,boxShadow:TH.el3,width:"100%",maxWidth:640,maxHeight:"88vh",overflow:"auto",animation:`cpmSheetUp ${MO.slow}ms ${MO.easeOut} both`,...style}}>
+    <div onClick={e=>e.stopPropagation()} style={{background:TH.surface3,borderRadius:`${RAD.xl}px ${RAD.xl}px 0 0`,boxShadow:TH.el3,width:"100%",maxWidth:640,maxHeight:alto4044(88),overflow:"auto",animation:`cpmSheetUp ${MO.slow}ms ${MO.easeOut} both`,...style}}>
       <div style={{display:"flex",justifyContent:"center",padding:"8px 0 2px"}}><div style={{width:36,height:4,borderRadius:RAD.pill,background:TH.divider}}/></div>
       {title!=null&&<div style={{padding:`4px ${SP.xl}px ${SP.sm}px`,fontSize:FS.subhead,fontWeight:FW.bold,color:TH.text}}>{title}</div>}
       <div style={{padding:`${SP.sm}px ${SP.xl}px ${SP.xxl}px`}}>{children}</div>
@@ -1657,6 +1657,9 @@ function passo1632(now,fase,chiave){if(!_g1632())return;const Q=Q1632;if(Q.scena
   Q.fr=0;Q.t=0;Q.fin++;Q.fps=+fps.toFixed(1);if(Q.fin<2)return;_finestra3043(fps);
   if(Q.liv==='piena'){Q.bassi=fps<24?Q.bassi+1:0;if(Q.bassi>=2){Q.liv='ridotta';Q.bassi=0;Q.alti=0;if(Q.su>0&&_g1955())Q.blocco=1;try{if(!(typeof _CPM_TEST!=='undefined'&&_CPM_TEST))localStorage.setItem('cpm-qualita-auto','ridotta');}catch(_e){}}}
   else{Q.alti=fps>45&&!Q.blocco?Q.alti+1:0;if(Q.alti>=3){Q.liv='piena';Q.alti=0;Q.bassi=0;Q.su++;try{if(!(typeof _CPM_TEST!=='undefined'&&_CPM_TEST))localStorage.removeItem('cpm-qualita-auto');}catch(_e){}}}}
+/* [giro 4058 · PO-4285] un ingresso in campo sotto i 3,5 fotogrammi al secondo (quattro-sei volte piu' pesante di un'azione) dice gia' che le azioni staranno sotto i 24: la qualita'
+   ridotta vale dalla PRIMA azione, non dalla seconda o terza, e si ricorda con le regole del 1632/3043 (torna piena da sola se il telefono regge). Rosso __CPM_NO_G4058Q. */
+function lento4058(){try{if(!_g1632()||(typeof window!=='undefined'&&window.__CPM_NO_G4058Q))return;const Q=Q1632;if(Q.scena==null)inizio1632();if(!Q.on||Q.liv==='ridotta')return;Q.liv='ridotta';Q.bassi=0;Q.alti=0;Q.da='ingresso';if(!(typeof _CPM_TEST!=='undefined'&&_CPM_TEST))localStorage.setItem('cpm-qualita-auto','ridotta');}catch(_e){}}
 (function(){try{if(typeof window==='undefined'||!window.location)return;const q=new URLSearchParams(window.location.search||"").get('qualita');
   if(q==='piena'||q==='ridotta')localStorage.setItem('cpm-qualita-forma',q);else if(q==='auto'){localStorage.removeItem('cpm-qualita-forma');localStorage.removeItem('cpm-qualita-auto');localStorage.removeItem('cpm-qualita-risale');}}catch(_e){}})();
 let _F129_ATLAS=null;
@@ -2717,6 +2720,22 @@ function torce1733(parent,liste,alto){
       "gl_PointSize=clamp(uH*1.05*projectionMatrix[1][1]*0.5/-mv.z,5.0,30.0)*step(0.01,on);}",
     fragmentShader:"varying float vA;\nvoid main(){float d=length(gl_PointCoord-0.5)*2.0;if(d>1.0)discard;float c=smoothstep(0.34,0.10,d),h=pow(1.0-d,2.6)*0.55;gl_FragColor=vec4(vec3(0.93,0.97,1.0)*(c+h)*vA,1.0);}"}));
   m.frustumCulled=false;m.raycast=()=>{};m.visible=false;m.renderOrder=6;m.name='torce1733';parent.add(m);return {m,U,n:S.length};}
+/* [giro 4125 · coreografie nuove — rosso __CPM_NO_G4125] LE STELLE. Di notte ogni tifoso della curva alza il telefono acceso: chi sta dentro il disegno
+   (maschera(u,v) = 1) ha la luce bianca, gli altri la coprono col cartoncino colorato del club. Prima si accendono dal basso verso l'alto, poi il disegno
+   respira e ogni tanto un'onda di luce corre da un capo all'altro. Un punto per tifoso vero (niente luci sui posti vuoti), una sola geometria. */
+function stelle4125(posti,uvDi,maschera,c1){
+  const P=[],A=[],col=new THREE.Color(c1);for(let i=0;i<posti.length;i+=4){const uv=uvDi(posti[i],posti[i+1],posti[i+2]);if(!uv)continue;const h=(Math.imul((i>>2)+7,2654435761)>>>0)/4294967296;
+    P.push(posti[i]+Math.sin(posti[i+3])*0.3,posti[i+1]+1.85+h*0.35,posti[i+2]+Math.cos(posti[i+3])*0.3);A.push(uv[0],uv[1],maschera(uv[0],uv[1])?1:0,h);}
+  if(P.length<90)return null;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('aS',new THREE.Float32BufferAttribute(A,4));
+  const U={uT:{value:0},uA:{value:0},uH:{value:900},uC:{value:new THREE.Vector3(col.r,col.g,col.b)}};
+  const m=new THREE.Points(g,new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+    vertexShader:"attribute vec4 aS;uniform float uT;uniform float uA;uniform float uH;uniform vec3 uC;varying vec3 vC;\nvoid main(){vec3 p=position;float w=uT*1.3+aS.w*6.28;p.z+=0.05*sin(w);p.y+=0.04*cos(w*1.7);\n"+
+      "vec4 mv=modelViewMatrix*vec4(p,1.0);gl_Position=projectionMatrix*mv;float on=smoothstep(aS.y*0.55+aS.w*0.12,aS.y*0.55+aS.w*0.12+0.18,uA*1.4-0.15);"+
+      "float on2=smoothstep(0.0,0.6,uT-3.4-aS.y*1.2);float cy=mod(uT-6.0,6.5),dq=(cy*0.55-aS.x)*9.0,ond=step(6.0,uT)*exp(-dq*dq);"+
+      "float lit=aS.z*on2;vec3 bi=vec3(1.0,0.97,0.90),cl=uC*1.35+vec3(0.06);vC=mix(bi*0.55,mix(cl,bi*1.15,lit),on2)*on*(0.82+0.18*sin(uT*2.1+aS.w*40.0))*(1.0+1.1*ond);\n"+
+      "gl_PointSize=clamp(uH*(0.95+0.45*lit)*projectionMatrix[1][1]*0.5/-mv.z,4.0,26.0)*step(0.01,on);}",
+    fragmentShader:"varying vec3 vC;\nvoid main(){float d=length(gl_PointCoord-0.5)*2.0;if(d>1.0)discard;float c=smoothstep(0.55,0.15,d),h=pow(1.0-d,2.2)*0.5;gl_FragColor=vec4(vC*(c+h),1.0);}"}));
+  m.frustumCulled=false;m.raycast=()=>{};m.visible=false;m.renderOrder=7;m.name='stelle4125';return {m,U,n:A.length/4,accese:A.filter((v,i)=>i%4===2&&v>0).length};}
 /* [giro 1736 · PO-1963 — rosso __CPM_NO_G1736] LE GARE CHE CONTANO. Il bandierone copre-settore: una tela sola stesa sulle teste dell'anello basso, che si
    srotola dall'alto e ondeggia sotto le mani di chi la regge. a/b = [x,y] del bordo alto e basso (l'anello e' un piano inclinato), semi = mezza larghezza. */
 function _g1736(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1736);}
@@ -2843,21 +2862,28 @@ function tessere1732(posti,tx,modo,uvDi,cella){
   const m=new THREE.InstancedMesh(g,mat,n),M=new THREE.Matrix4(),q=new THREE.Quaternion(),E=new THREE.Euler(),P=new THREE.Vector3(),S=new THREE.Vector3(1,1,1);
   Q.forEach((c,k)=>{const i=c[0],yw=posti[i+3],h=(Math.imul(k+1,2654435761)>>>0)/4294967296;E.set(0,yw,0);q.setFromEuler(E);P.set(posti[i]+Math.sin(yw)*0.26,posti[i+1]+1.08,posti[i+2]+Math.cos(yw)*0.26);M.compose(P,q,S);m.setMatrixAt(k,M);iT.set([c[1],c[2],h,Math.abs(c[1]-0.5)*2],k*4);});
   g.setAttribute("iT",new THREE.InstancedBufferAttribute(iT,4));
-  const gira=(modo==='gira'||modo==='svela')?1:0,svela=modo==='svela'?1:0,netta=modo==='netta'?1:0,uA={get value(){return Math.min(1,mat.opacity/0.94);}},uT={get value(){return (typeof performance!=='undefined'?performance.now():0)*0.001;}};
+  const gira=(modo==='gira'||modo==='svela')?1:0,svela=modo==='svela'?1:0,netta=modo==='netta'?1:0,film=modo==='film'?1:0,f4=v=>(+v).toFixed(5),uA={get value(){return Math.min(1,mat.opacity/0.94);}},uT={get value(){return (typeof performance!=='undefined'?performance.now():0)*0.001;}};
   mat.onBeforeCompile=sh=>{sh.uniforms.uA=uA;sh.uniforms.uTm=uT;sh.uniforms.uOf={value:tx.offset};
     sh.vertexShader="attribute vec4 iT;uniform float uA;uniform float uTm;uniform vec2 uOf;varying vec2 vC;varying float vO;\n"+sh.vertexShader.replace("#include <begin_vertex>",[
       "float ap=clamp(uA*1.7-0.45*iT.w-0.25*iT.z,0.0,1.0);ap=ap*ap*(3.0-2.0*ap);",
       "vec3 p=vec3(position);float a=mix(1.75,-0.10+0.22*(iT.z-0.5)+0.05*sin(uTm*2.3+iT.z*40.0),ap);",
       "float lato=0.0,gy=0.10*(fract(iT.z*7.3)-0.5);",
+      /* [giro 4125 · coreografie nuove — rosso __CPM_NO_G4125] IL CARTONE: la tela e' un foglio di NC x NR fotogrammi e uOf.x conta i fotogrammi passati.
+         Ogni colonna cambia fotogramma con un fronte che corre lungo la curva (SP = quanti fotogrammi di ritardo fra un capo e l'altro); il cartoncino si chiude
+         di taglio prima del cambio e si riapre dopo, come le mani che lo girano. Dopo l'ultimo fotogramma se ne tengono HO fermi, poi si ricomincia. */
+      film?("float lf=max(0.0,uOf.x-"+f4(cella[4])+"*iT.x-0.05*iT.z);float L=float("+(cella[2]*cella[3])+"+"+cella[5]+"),fs=mod(floor(lf),L),fr=min(fs,float("+(cella[2]*cella[3]-1)+")),ff=fract(lf);"+
+        "float ch0=step(fs,float("+(cella[2]*cella[3]-1)+"))*step(0.5,lf),ch1=(fs+1.0>float("+(cella[2]*cella[3]-1)+")&&fs+1.0<L)?0.0:1.0;float sp=min(mix(1.0,smoothstep(0.0,0.12,ff),ch0),mix(1.0,1.0-smoothstep(0.88,1.0,ff),ch1));"+
+        "gy+=acos(clamp(0.04+0.96*sp,0.0,1.0));"):"",
       gira?"float kk=floor(uOf.x),f=(uOf.x-kk)*1.15,st=1.0-smoothstep(f-0.07,f+0.001,"+(svela?"iT.w*0.93+0.04*iT.z":"iT.x+0.04*(iT.z-0.5)")+");if(mod(kk,2.0)>0.5)st=1.0-st;gy+=st*3.14159;lato=step(0.5,st);":"",
       sci?"float ond=sin(6.2832*(uOf.x+iT.x*1.6)+iT.z*0.7);a*=1.0-ap;p.y-=0.05*(1.0-abs(position.x)*2.5);p.x+=0.16*ond*ap;p.y+=0.10*ap*abs(ond)+position.x*0.30*ond*ap;gy*=0.4;":"",
       "p.x=p.x*cos(gy);p.z+=position.x*sin(gy);",
       "p=vec3(p.x,p.y*cos(a),p.z+p.y*sin(a));p*=step(0.01,ap);p.y-=(1.0-ap)*0.35;",
+      film?("float fc=mod(fr,"+cella[2]+".0),fw=float("+(cella[3]-1)+")-floor(fr/"+cella[2]+".0);vC=vec2((clamp(iT.x+(uv.x-0.5)*"+f4(cella[0])+",0.003,0.997)+fc)/"+cella[2]+".0,(clamp(iT.y+(uv.y-0.5)*"+f4(cella[1])+",0.006,0.994)+fw)/"+cella[3]+".0);"):
       svela?("vC=vec2((iT.x+(uv.x-0.5)*"+cella[0].toFixed(5)+"*(1.0-2.0*lato))*0.5+lato*0.5,iT.y+(uv.y-0.5)*"+cella[1].toFixed(5)+");"):sci?"vC=vec2(uv.x,(floor(iT.z*2.999)+0.04+0.92*uv.y)/3.0);":gira?"vC=vec2(iT.x*0.5+lato*0.5,iT.y);":netta?("vC=iT.xy+vec2(uv.x-0.5,uv.y-0.5)*vec2("+cella[0].toFixed(5)+","+cella[1].toFixed(5)+");"):"vC=iT.xy+vec2(uOf.x,0.0);",
-      "vO=(0.86+0.16*fract(iT.z*13.7))*(0.90+0.10*uv.y);",
+      "vO=(0.86+0.16*fract(iT.z*13.7))*(0.90+0.10*uv.y);",film?"vO*=0.55+0.45*sp;":"",
       "vec3 transformed=p;"].join("\n"));
     sh.fragmentShader="varying vec2 vC;varying float vO;\n"+sh.fragmentShader.replace("#include <map_fragment>","vec4 tc=mapTexelToLinear(texture2D(map,vC));diffuseColor=vec4("+(largo2472()>0.7?"max(tc.rgb,vec3(0.020))":"tc.rgb")+"*vO,1.0);");};/* [giro 2472] un cartoncino nero prende luce: a zero sembrava un buco nella curva */
-  mat.customProgramCacheKey=()=>"tessere1732"+modo+(largo2472()>0.7?"n":"")+(netta||svela?cella.join():"");
+  mat.customProgramCacheKey=()=>"tessere1732"+modo+(largo2472()>0.7?"n":"")+(netta||svela||film?cella.join():"");
   m.frustumCulled=false;m.raycast=()=>{};m.userData.n1732=n;return m;
 }
 /* [giro 1671 PO-1898] IL PRATO SI LEGGEVA COME UN PANNO VERDE. Misurato a 412 px: rosso del pixel a zero (verde fluorescente), due sole fasce in
@@ -5988,7 +6014,22 @@ const CELEBRATIONS=[
   {id:"badge_tap",    clip:"lift", gesto:"petto577", jump:0.35,    heat:[0,3], run:0, desc:"batte lo stemma, l'altro braccio al cielo"},
   {id:"applause",     clip:"lift", gesto:"applauso577", jump:0.35, heat:[0,2], run:0, desc:"applaude i tifosi"},
   {id:"fists_roar",   clip:"lift", gesto:"pugni577",    heat:[2,3], run:0, desc:"l'urlo coi pugni chiusi"},
+  /* [giro 4063 PO-4290] LE ESULTANZE-SPETTACOLO: rare, fuori dal sorteggio di sempre (`mute`), le sceglie esultanzaRara4063 */
+  {id:"bachata",      clip:"lift", gesto:"ballo577", show:"bachata", mute:1, raro:1, heat:[0,3], run:8, toward:"crowd", dur:11.9, desc:"balla la bachata sotto la curva coi compagni"},
+  {id:"maglia_testa", clip:"lift", gesto:"ballo577", show:"cappuccio", mute:1, raro:1, heat:[0,3], run:8, toward:"crowd", dur:11.2, desc:"si tira la maglia sulla testa e corre a braccia aperte"},
+  {id:"maglia_via",   clip:"lift", gesto:"ballo577", show:"maglia", mute:1, raro:1, heat:[1,3], run:8, toward:"crowd", dur:11.5, desc:"si toglie la maglia, la fa girare in aria e mostra nome e numero"},
+  {id:"trenino",      clip:"lift", gesto:"ballo577", show:"treno", mute:1, raro:1, heat:[0,3], run:8, toward:"crowd", dur:14.2, desc:"si mette carponi e fa il trenino coi compagni"},
 ];
+/* [giro 4063 PO-4290] una volta ogni tanto, solo sul gol dell'eroe: piu' il gol pesa, piu' spesso; mai la stessa due volte di fila (`ultima`). Stesso seme, stessa scelta. */
+function esultanzaRara4063(ctx,opt){
+  const c=ctx||{},o=opt||{};
+  if(typeof window!=='undefined'&&(window.__CPM_NO_G4063||window.__CPM_NO_G577))return null;
+  if(c.tier==="OWN_GOAL"||c.by!=="hero")return null;
+  const heat=Math.max(0,Math.min(3,+c.heat||0)),h=Math.imul((Math.abs(+o.seed||0)|0)^0x5bd1e995,1540483477)>>>0;
+  if((h>>>12)%100>=[8,14,26,38][heat])return null;
+  const L=CELEBRATIONS.filter(x=>x.raro&&x.id!==o.ultima&&!(x.id==='maglia_testa'&&typeof _lento4065!=='undefined'&&_lento4065)&&heat>=x.heat[0]);
+  return L.length?L[(h>>>3)%L.length]:null;
+}
 
 /* Sceglie l'esultanza. Deterministica (seed), compatibile con lo SPAZIO reale e con le clip
    davvero montate, e con anti-ripetizione: se l'eroe segna due volte non rifa la stessa cosa. */
@@ -6021,7 +6062,7 @@ function pickCelebration(ctx,opt){
   const seed=Math.abs(Math.floor(+o.seed||0))||1;
   return use[seed%use.length];
 }
-if(typeof window!=='undefined'){window.goalContext=goalContext;window.pickCelebration=pickCelebration;window.CELEBRATIONS=CELEBRATIONS;}/* esposti per i guardiani in node */
+if(typeof window!=='undefined'){window.goalContext=goalContext;window.pickCelebration=pickCelebration;window.CELEBRATIONS=CELEBRATIONS;window.esultanzaRara4063=esultanzaRara4063;}/* esposti per i guardiani in node */
 
 // CINE-VAR: palette zone-ring per hlType — colori distinti per ogni tipo di azione
 const HL_ZONE_COL={shot:0xf97316,penalty:0xef4444,cross:0x22d3ee,freekick:0x22d3ee,tackle:0xfbbf24,save:0x60a5fa,pass:0xa3e635,dribble:0x8b5cf6,header:0xfbbf24,build:0x64748b};

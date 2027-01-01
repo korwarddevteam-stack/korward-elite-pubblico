@@ -13,7 +13,7 @@ import { startServer, launchBrowser, sleep, apriPartita780 } from './lib/harness
 
 /* [giro 3888 · PO-4115] chi batte la punizione prende la rincorsa (passi indietro, pausa, corsa): dalla scelta al tocco 2,15 s, 3,4 s nel caso peggiore (rapporto 3888). Il tetto passa da 3 a 4 s;
    il rosso (__CPM_NO_G1762: il tiro non parte mai, 6,6 s di attesa) resta lontano. */
-const TETTO_A = 4;
+const TETTO_A = 4.6; /* [giro 4040] col 3890 (tiro a giro: due passi in piu, corsa curva) 4,1 s su GitHub; il rosso non parte mai in 6,6 s */
 const CASI = { R: { gi: 5, kind: 'goal', no: 1761 }, P: { gi: 5, kind: 'post', no: 1763, passo: 20 }, A: { gi: 161, kind: 'post', no: 1762, prov: true }, B: { gi: 161, kind: 'post', no: 1764, intro: true } };
 const SOLO = process.env.CPM_SOLO || '', SCELTI = (process.env.CPM_CASI || 'R,P,A,B').split(',');
 const srv = await startServer(); const port = srv.address().port;
@@ -24,6 +24,7 @@ async function scena(c, rosso) {
     await page.evaluate(([g, i]) => { if (i) window.__CPM_FORCE_INTRO = 1; window.__CPM_FORCE_SIT(g, true); }, [c.gi, !!c.intro]);
     if (c.intro) { await page.waitForFunction(() => /hl_(intro|move)/.test(window.__CPM_PHASE()), null, { timeout: 30000 }); await page.waitForFunction(() => window.__CPM_PHASE() === 'hl_choose', null, { timeout: 60000 }); await sleep(2500); } else await sleep(3500);
     for (let k = 0; k < 8; k++) { try { await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now()) + 100 + k * 300)); break; } catch (e) { if (k === 7) throw e; } }
+    for (let k = 0; k < 40 && await page.evaluate(() => window.__CPM_PHASE()) !== 'hl_choose'; k++) { await page.clock.runFor(132); if (await page.evaluate(() => window.__CPM_PHASE()) === 'hl_choose') await page.clock.runFor(1000); }/* [giro 4074] sul banco carico l'introduzione era ancora in corso: la scelta veniva scartata e la scena restava «non giudicata» */
     await page.evaluate(k => { window.__CPM_FROZEN = false; window.__CPM_GK229 = []; window.__CPM_REC229 = 1; if (k === 'goal') window.__CPM_FORCE_OUTCOME = 'success'; else { window.__CPM_FORCE_OUTCOME = 'fail'; window.__CPM_FORCE_KIND = k; } window.__CPM_RESOLVE(0); }, c.kind);
     const S = []; let dopo = 0;
     for (let n = 0; n < 6600 / (c.passo || 60) && dopo < 2160 / (c.passo || 60); n++) {

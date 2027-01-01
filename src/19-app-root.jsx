@@ -1258,6 +1258,7 @@ function _B1451(){return _no1451()?"(max-width:899px)":"(max-width:899px) and (m
 function _C1451(){return _no1451()?"(pointer:coarse) and (max-width:899px)":"(pointer:coarse) and (max-width:899px) and (min-height:501px),(pointer:coarse) and (max-width:639px),(pointer:coarse) and (orientation:portrait) and (max-width:899px)";}
 function App(){
   const[phase,setPhase]=useState("loading");
+  try{if(phase!=="career")window.__CPM_PROC_F4098=false;}catch(_e){}/* [giro 4098] fuori dalla carriera nessuna procuratrice */
   if(phase!=="career")_TP235.c=null;/* [giro 235] fuori dalla carriera il tasto principale e' crema (src/11, tasto235) */
   /* [giro 1295 · PO-1522] lo scorritore .cpm-scroll e' uno solo per tutte le fasi: chi scendeva nel menu per toccare «Nuova carriera»
      arrivava alla creazione a meta' pagina, senza titolo ne' passi (misurato: scrollTop 743 su 744). Al cambio di fase fuori dalla carriera
@@ -1337,6 +1338,13 @@ function App(){
          creazione e a ogni provino concluso) → chiudere/uccidere l'app a metà provini non butta più nome, avatar
          e risultati. La ripresa in carriera (cpm-active) ha la precedenza; l'envelope si azzera quando la carriera
          viene davvero salvata (onChoose) o quando si crea un nuovo giocatore. */
+        if(await _riprendiProvini4069())return;
+      }
+      setPhase("home");
+    });
+  },[]);// eslint-disable-line — [6.44.0] la catch garantisce che si raggiunga SEMPRE una fase valida (niente spinner infinito con site-data bloccati)
+
+  const _riprendiProvini4069=async()=>{/* [giro 4069] la ripresa dei provini (7.330.0) in un punto solo: all'avvio e dal tasto della Home */
         try{const _tp=safeLS.get("cpm-trial-prog");if(_tp){const env=JSON.parse(_tp);
           /* [7.332.0 BUG GRAVE collaudo PO «mi ha sovrascritto una carriera»] la ripresa RESTAURA lo slot scelto
              alla creazione: senza, currentSlot restava 0 e la firma del contratto salvava la nuova carriera SOPRA
@@ -1349,16 +1357,12 @@ function App(){
           }
           if(env&&env.p&&(env.ph==="offers"||(env.ph==="trial"&&Array.isArray(env.res)&&env.res.length>=3&&!(typeof window!=="undefined"&&window.__CPM_RIEPILOGO915/* [giro 915] solo collaudo: riapre sul riepilogo del terzo provino */)))&&Array.isArray(env.res)&&env.res.length>=3){
             if(_rSlot==null){try{safeLS.set("cpm-trial-prog","");}catch(_e4){}}
-            else{setCurrentSlot(_rSlot);setPlayer(env.p);setTrials(env.res.slice(0,3));setPhase("offers");return;}}
+            else{setCurrentSlot(_rSlot);setPlayer(env.p);setTrials(env.res.slice(0,3));setPhase("offers");return true;}}
           else if(env&&env.p&&env.ph==="trial"){
             if(_rSlot==null){try{safeLS.set("cpm-trial-prog","");}catch(_e4){}}
-            else{setCurrentSlot(_rSlot);trialResumeRef.current={res:Array.isArray(env.res)?env.res.slice(0,3):[],opps:env.opps||null};setPlayer(env.p);setPhase("trial");return;}}
+            else{setCurrentSlot(_rSlot);trialResumeRef.current={res:Array.isArray(env.res)?env.res.slice(0,3):[],opps:env.opps||null};setPlayer(env.p);setPhase("trial");return true;}}
         }}catch(_e){}
-      }
-      setPhase("home");
-    });
-  },[]);// eslint-disable-line — [6.44.0] la catch garantisce che si raggiunga SEMPRE una fase valida (niente spinner infinito con site-data bloccati)
-
+    return false;};
   const loadSave=async(slot=0)=>{
     const d=await storage.load(slot);
     if(d?.player&&troppoNuovo399(d)){setNuovo399({slot,v:versioneSalvataggio399(d)});return;}/* [giro 399 PO-573] rifiutato: niente carriera, niente migrazione, niente scrittura */
@@ -1369,9 +1373,31 @@ function App(){
     }
     else appNotify("Salvataggio non valido o corrotto.");
   };
+  const _provini4069=()=>{try{const e=JSON.parse(safeLS.get("cpm-trial-prog")||"null");if(!e||!e.p||!["trial","offers"].includes(e.ph)||!Number.isInteger(e.slot)||slots[e.slot])return null;/* mai sopra una carriera salvata */
+    return{offerte:e.ph==="offers"||(e.res||[]).length>=3,fn:()=>_riprendiProvini4069()};}catch(_e){return null;}};/* [giro 4069] */
   const startNew=(slot=0)=>{setCurrentSlot(slot);trialResumeRef.current=null;try{safeLS.set("cpm-trial-prog","");}catch(_e){}setPhase("create");};/* [7.330.0] nuova partenza esplicita = i provini in sospeso si abbandonano */
   /* [giro 120 PO-322 TWA] tasto Indietro di Android nell'app: la carriera decide da sé (__CPM_BACK_CAREER), dalla creazione si torna
      alla Home, dalla Home si esce, provini/offerte/partita restano dove sono. Solo modalita' app (src/00-head.html). Rosso __CPM_NO_G120. */
+  /* [giro 4069 · Antonio 31/12 «Deve essere sempre possibile tornare indietro… altrimenti il player viene bloccato»] INDIETRO HA SEMPRE UN EFFETTO.
+     Dove la schermata non ha un passo prima (partita in corso, provini, offerte, una scelta obbligata) la freccia non risponde piu' solo con un
+     avviso: apre la domanda «Vuoi uscire?», con quello che si ritrova rientrando. Restare e' il tasto pieno, ed e' anche quello che fa un altro
+     Indietro. Niente si perde: la carriera si salva prima di uscire, la partita riprende dal minuto dell'istantanea, i provini e le offerte si
+     riaprono dalla Home. Rosso window.__CPM_NO_G4069 = gli avvisi di prima. Guardiano tests/visual/indietro-4069.mjs. */
+  const[esci4069,setEsci4069]=useState(null);
+  const _domanda4069=()=>{const M=window.__CPM_BACK_MATCH||null;let q;
+    if(phase==="offers")q={t:"Vuoi uscire?",d:"Le offerte dei club restano valide: le ritrovi dalla schermata iniziale."};
+    else if(phase==="trial")q=M&&M.fase!=="matchday"&&M.fase!=="ended"?{t:"Vuoi uscire dal provino?",d:"Questo provino si rigioca dall'inizio. Quelli già finiti restano: li ritrovi dalla schermata iniziale."}:{t:"Vuoi uscire dai provini?",d:"Li ritrovi dalla schermata iniziale, da dove sei arrivato."};
+    else if(M&&phase==="career"){const m=M.salva();
+      q=m>0?{t:"Vuoi uscire dalla partita?",d:`La partita si ferma al ${m}' e la riprendi con «Continua».`,m}
+        :M.fase==="shootout"?{t:"Vuoi uscire dai rigori?",d:"La gara non si rigioca: il risultato è già salvato, rigori compresi. Se esci non vedi gli altri tiri e scopri subito com'è finita."}/* [giro 4070] */
+        :{t:"Vuoi uscire dalla partita?",d:"La partita si rigioca dall'inizio, quando vuoi."};}
+    else q={t:"Vuoi uscire?",d:"Per andare avanti qui serve una risposta. Se esci, la carriera resta salvata fino a questo punto, ma questa domanda potrebbe non tornare."};
+    if(M)M.pausa(true);setAvv1570(null);setEsci4069(q);return "handled";};
+  const _resta4069=()=>{setEsci4069(null);const M=window.__CPM_BACK_MATCH;if(M)M.pausa(false);};
+  const _esce4069=()=>{const q=esci4069,M=window.__CPM_BACK_MATCH;setEsci4069(null);
+    if(phase==="career"){if(M&&!(q&&q.m)){M.pausa(false);M.lascia();return;}/* niente da riprendere: si torna alla Home della carriera, la gara resta da giocare */
+      const h=window.__CPM_BACK_CAREER;if(h&&h.alMenu)h.alMenu(!!(q&&q.m));return;}
+    setPlayer(null);setPhase("home");refreshSlots();};
   useEffect(()=>{const _filo=_F2794();if(typeof window==="undefined"||!(window.__CPM_APP_TWA||_filo))return;
     if(_filo&&typeof window.__CPM_GUARDIA2797==="function")window.__CPM_GUARDIA2797();
     window.__CPM_BACK_APP=()=>{
@@ -1382,22 +1408,27 @@ function App(){
          una scelta (due o piu' tasti, o un tasto di firma/accetta/conferma) resta aperta e l'avviso chiede la risposta; (2) in partita
          Indietro mette in pausa (se gia' in pausa lo dice); (3) quando la prossima pressione uscira' dall'app, lo si dice. Rosso
          window.__CPM_NO_G1570 = regole del giro 120 come prima. Guardiano tests/visual/indietro-1570.mjs. */
-      const _g1570=!window.__CPM_NO_G1570;
+      const _g1570=!window.__CPM_NO_G1570,_n4069=!window.__CPM_NO_G4069&&_g1570;
+      if(esci4069){_resta4069();return "handled";}
+      const M4069=_n4069?window.__CPM_BACK_MATCH:null;
+      if(M4069&&M4069.fase==="walkout")return _domanda4069();/* «Salta» dell'ingresso porterebbe in campo, non indietro */
       /* [giro 2797] col filo Indietro chiude QUALUNQUE cosa stia sopra la pagina (finestre senza role=dialog, scene 3D, fogli): cerca il riquadro fisso
          in primo piano e preme il suo tasto d'uscita, mai uno che decide. In partita, a campo aperto, vale la pausa qui sotto */
       if(_filo){try{
         const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(e).visibility!=="hidden"&&!e.disabled;};
         const W=window.innerWidth,H=window.innerHeight,campo=document.querySelector('[data-cpm="pausa475"]');
         const sopra=(y)=>{let e=document.elementFromPoint(W/2,H*y),f=null;for(;e&&e!==document.body;e=e.parentElement)if(getComputedStyle(e).position==="fixed"){const r=e.getBoundingClientRect();if(r.width>=W*0.6&&r.height>=H*0.18&&!e.querySelector(".cpm-nav-tabs"))f=e;}return f;};
-        const q=sopra(0.4)||sopra(0.65)||sopra(0.85);
+        let q=sopra(0.4)||sopra(0.65)||sopra(0.85);if(_n4069&&q&&q.getAttribute("data-cpm")==="titolo3019")q=null;/* [giro 4069] il titolo e' la prima schermata, non una finestra: da li' si esce */
         const testo=b=>((b.getAttribute("aria-label")||"")+"|"+(b.innerText||"").trim()).toLowerCase();
         const esce=b=>testo(b).split("|").some(t=>/^\W*(chiudi|salta|annulla|indietro|torna|rimanda a dopo|più tardi|ci penso|ho capito|continua|tocca per continuare)\b/.test(t)||/^[×✕‹←]$/.test(t.trim()));
         if(q&&!(campo&&vis(campo))){const bt=[...q.querySelectorAll('button,[role="button"]')].filter(vis);
           const x=bt.find(b=>b.hasAttribute("data-indietro3984"))/* [conferma Simula] Indietro = Annulla, anche in inglese */||bt.find(b=>/^\W*(chiudi|annulla|indietro|torna|rimanda a dopo|più tardi)\b/.test(testo(b).split("|")[1])||/^chiudi/.test(testo(b))||/^[×✕‹←]$/.test((b.innerText||"").trim()))||bt.find(esce)||(bt.length===1&&!/firm|accett|confer|rinnov|trasfer|compr|pag|acquist|rifiut|scegli/i.test(bt[0].textContent||"")?bt[0]:null);
           if(x){x.click();return "handled";}
           if(!bt.length){q.click();return "handled";}
+          if(_n4069){if(M4069&&q.getAttribute("role")!=="dialog"&&!q.querySelector('[role="dialog"]')&&M4069.indietro())return "handled";return _domanda4069();}
           _avv1570("Scegli una risposta per andare avanti.");return "stay";}
-        if(!q&&!(campo&&vis(campo))&&(phase!=="career"||!document.querySelector(".cpm-nav-tabs"))){const x=[...document.querySelectorAll("button")].filter(vis).find(b=>/^\W*(indietro|torna indietro|torna alla home|annulla|salta l.ingresso|salta ingresso)\b/.test(testo(b).split("|")[1])||/^(indietro|torna)/.test(testo(b)));if(x){x.click();return "handled";}}
+        if(!q&&M4069&&M4069.indietro())return "handled";
+        if(!q&&!(campo&&vis(campo))&&(phase!=="career"||!document.querySelector(".cpm-nav-tabs"))){const x=[...document.querySelectorAll("button")].filter(vis).find(b=>/^\W*(indietro|torna indietro|torna alla home|annulla|salta l.ingresso|salta ingresso)\b/.test(testo(b).split("|")[1])&&!(_n4069&&/^\W*salta/.test(testo(b).split("|")[1]))||/^(indietro|torna)/.test(testo(b)));if(x){x.click();return "handled";}}
       }catch(_e){}}
       if(_g1570){try{
         const _vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0;};
@@ -1406,15 +1437,18 @@ function App(){
           const _x=_bt.find(b=>b.hasAttribute("data-indietro3984")||b.getAttribute("aria-label")==="Chiudi"||/^(chiudi|[×✕])$/i.test((b.textContent||"").trim()));
           const _unico=_bt.length===1&&!/firm|accett|confer|rinnov|trasfer|compr|pag|acquist|rifiut|scegli/i.test(_bt[0].textContent||"")?_bt[0]:null;
           if(_x||_unico){(_x||_unico).click();return "handled";}
+          if(_n4069)return _domanda4069();
           _avv1570("Scegli una risposta per chiudere la finestra.");return "stay";}
         const _p=document.querySelector('[data-cpm="pausa475"]');
         if(_p&&_vis(_p)){if(_p.getAttribute("aria-pressed")!=="true"){_p.click();return "handled";}
+          if(_n4069)return _domanda4069();/* prima la pausa, poi la domanda */
           _avv1570("Partita in pausa: tocca Riprendi per continuare.");return "stay";}
       }catch(_e){}}
       const _esito1570=(()=>{
-      if(phase==="career"){const h=window.__CPM_BACK_CAREER;const r=typeof h==="function"?(h()||"exit"):"exit";if(_filo&&r==="stay")_avv1570(document.querySelector(".cpm-nav-tabs")?"Scegli una risposta per andare avanti.":"Da qui si va solo avanti: tocca lo schermo.");return r;}
+      if(phase==="career"){const h=window.__CPM_BACK_CAREER;const r=typeof h==="function"?(h()||"exit"):"exit";if(_n4069&&r==="stay")return _domanda4069();if(_filo&&r==="stay")_avv1570(document.querySelector(".cpm-nav-tabs")?"Scegli una risposta per andare avanti.":"Da qui si va solo avanti: tocca lo schermo.");return r;}
       if(phase==="create"){setPhase("home");return "handled";}
       if(phase==="home"||phase==="loading")return "exit";
+      if(_n4069)return _domanda4069();
       if(_filo)_avv1570(phase==="trial"?"I provini si finiscono: puoi mettere in pausa e riprendere quando vuoi.":"Da qui si va solo avanti: scegli per continuare.");
       return "stay";})();
       if(_g1570&&_esito1570==="exit"){try{_avv1570("Premi di nuovo Indietro per uscire dal gioco.");}catch(_e){}}
@@ -1534,7 +1568,7 @@ function App(){
            finestra sale (al massimo tutta l'altezza meno i margini). Il telefono (<768) non cambia. Rosso __CPM_NO_G373A = com'era. */
         @media(min-width:768px){.cpm-velo150.cpm-scena150{flex-direction:column!important;justify-content:flex-start!important;padding-top:${SP.lg}px!important;}.cpm-velo150.cpm-scena150::before{content:"";display:block;flex:0 1 31vh;min-height:0;}.cpm-velo150.cpm-scena150>.cpm-pan150{flex-shrink:0;margin-top:auto!important;margin-bottom:auto!important;max-height:calc(100vh - ${2*SP.lg}px)!important;}}`}
         ${_noG160()?'':`/* [giro 160, aperto dal giro 150] SUL TELEFONO le finestre dentro lo scorrimento della home (.cpm-scroll, zoom 1,12) uscivano di 3-4 px sopra e sotto: il pannello porta maxHeight 90vh, che sotto lo zoom diventa ~101vh (misurato 806 px su 800 al 360, 851 su 844 al 390: offerta e privacy). Stessa correzione del giro 150 per PC e tablet: la misura si divide per 1,12. Rosso: banco noG160. */
-        @media(max-width:767px){.cpm-scroll .cpm-velo150>.cpm-pan150{max-height:calc(90vh / 1.12)!important;}}`}
+        @media(max-width:767px){.cpm-scroll .cpm-velo150>.cpm-pan150{max-height:calc(${alto4044(90)} / 1.12)!important;}}`}
         .cpm-page{width:100%;}
         @media(min-width:900px){.cpm-page{max-width:960px;margin:0 auto;}}
         @media(min-width:1280px){.cpm-page{max-width:1140px;}}
@@ -1608,6 +1642,7 @@ function App(){
           .cpm-nav-tabs button div:nth-child(3){display:none;}
           .cpm-nav-lang{display:none;}
         }
+        ${(typeof window!=='undefined'&&(window.__CPM_NO_G97D17||window.__CPM_NO_GORD2760))?'':'@media'+_R1451()+'{.cpm-nav-bar>[data-cpm="blocco2760"]{order:2;flex-shrink:0;}}'}/* [bug carriera 31/12] dal giro 2760 le strisce Sostieni/Idee stanno dentro il blocco di «Gioca», che e' figlio diretto della barra laterale: la regola order:2 del giro 97 D17 toccava le strisce e non piu' il blocco, e su PC e tablet orizzontale le due voci erano salite in cima (sopra Home). Ora l'ordine vale per il blocco. Rosso __CPM_NO_GORD2760, guardiano grafica-v2 (NAV) */
         ${(typeof window!=='undefined'&&window.__CPM_NO_G97D17)?'':'@media'+_R1451()+'{.cpm-nav-strisce{order:2;flex-direction:column;flex-shrink:0;border-top:1px solid rgba(100,116,139,0.18)!important;}.cpm-nav-strisce>button{flex:none!important;width:100%;text-align:left;padding-left:16px!important;padding-right:16px!important;border-left:none!important;}.cpm-nav-strisce>button+button{border-top:1px solid rgba(100,116,139,0.18)!important;}}'}/* [giro 97 PO-299 D17] su PC e tablet orizzontale le due strisce Sostieni/Idee stavano affiancate in cima alla sidebar, 122 px ciascuna e troncate («Sostieni il pro…»): ora una sotto l'altra, a tutta larghezza, in fondo alla sidebar. Rosso __CPM_NO_G97D17 */
         ${(typeof window!=='undefined'&&window.__CPM_NO_G97D16)?'':'@media(pointer:coarse){.cpm-t40:not([style*="position"]){position:relative;}.cpm-t40::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,'+(_no108("44")?42:44)+'px);height:max(100%,'+(_no108("44")?42:44)+'px);transform:translate(-50%,-50%);}.cpm-t40i{min-height:42px;}.cpm-tabs40>button{min-height:42px;}.cpm-gap40{gap:12px!important;}.cpm-t40h{min-height:40px!important;}.cpm-scroll .cpm-t40h{min-height:36px!important;}.cpm-nav-strisce>.cpm-t40::after{top:auto;bottom:0;transform:translateX(-50%);}}@media'+_C1451()+'{.cpm-root:has(.cpm-nav-bar) .cpm-scroll{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px));}}'}/* [giro 97 PO-299 D16] al tocco i tasti sotto i 40 px (Salva 23, strisce 26, Licenzia 24, Calendario 16, testate delle fisarmoniche 31-36, x delle finestre): .cpm-t40 allarga SOLO l'area che riceve il tocco (pseudo-elemento trasparente centrato, 42x42 minimo), la grafica e lo spazio fra i box del giro 91 non cambiano. Dove il tasto taglia il contenuto (overflow) o e' un campo di testo serve l'altezza vera: .cpm-tabs40 (linguette) e .cpm-t40i (campi). Le strisce allargano solo VERSO L'ALTO (sotto c'e' la barra dei tab, che le copriva e non va derubata); .cpm-gap40 allarga lo spazio fra due tasti attaccati (- e + dello staff, 5 px) che si rubavano l'area a vicenda. In fondo alla colonna 16 px d'aria in piu' (80 -> 96): l'area allargata delle strisce sale di ~18 px sopra la barra e copriva l'ultima riga a fine scorrimento (Milestone 36 px). Le testate delle fisarmoniche (.cpm-t40h) stanno a 0-8 px l'una dall'altra e le aree allargate si coprivano: li' serve l'altezza vera, 36 px dentro la .cpm-scroll (zoom 1,12 = 40 a schermo) e 40 fuori. Rosso __CPM_NO_G97D16 */
         @media(max-width:380px){
@@ -1665,6 +1700,13 @@ function App(){
       `}</style>
       <Notif msg={appMsg?.msg} color={appMsg?.color}/>
       {avv1570&&<div data-cpm="indietro1570" role="status" aria-live="polite" style={{position:"fixed",left:"50%",transform:"translateX(-50%)",bottom:"calc(132px + env(safe-area-inset-bottom,0px))",zIndex:10060,maxWidth:"calc(100vw - 32px)",padding:`${SP.sm}px ${SP.lg}px`,borderRadius:RAD.pill,background:TH.surface3,color:TH.text,border:`1px solid ${TH.divider}`,boxShadow:TH.el3,fontSize:FS.small,fontWeight:FW.semibold,textAlign:"center",pointerEvents:"none"}}>{avv1570}</div>}
+      {esci4069&&<Modal open dismissable onClose={_resta4069} width={400} z={10070} cpm="esci4069" pannelloCpm="esci4069-pannello" quadro={{cinema:0}} title={esci4069.t}>
+        <div style={{display:"flex",flexDirection:"column",gap:SP.md}}>
+          <div style={{fontSize:FS.body,color:TH.text,lineHeight:1.45}}>{esci4069.d}</div>
+          <div style={{display:"flex",justifyContent:"space-between",gap:SP.xl}}>
+            <Btn data-cpm="esci4069-si" v="secondary" onClick={_esce4069} style={{flex:"0 1 42%",minHeight:48}}>Esci</Btn>
+            <Btn data-cpm="esci4069-no" data-indietro3984="1" v="primary" onClick={_resta4069} style={{flex:"0 1 42%",minHeight:48}}>Resta</Btn>
+          </div></div></Modal>}{/* [giro 4069] */}
       <div className="cpm-scroll">{ch}</div>
       {phase==="home"&&<HomeNavBar onImport={importSave} onSettings={()=>setShowSettings(true)}/>}{/* [7.134.0 collaudo PO «riproporre la navbar anche in home con pulsanti diversi»] */}
     </div>
@@ -1675,7 +1717,7 @@ function App(){
   if(phase==="review"){try{window.__CPM_REVIEW=true;if(typeof AudioMgr!=="undefined")AudioMgr.setSuspended(true);}catch(_e){}/* [7.243.0 direttiva PO] il wizard e MUTO: sospende anche l audio gia in corso (musica menu) */
     return wrap(<ReviewWizard onExit={()=>{try{window.__CPM_REVIEW=false;window.__CPM_FORCED_MODE=false;if(typeof AudioMgr!=="undefined")AudioMgr.setSuspended(false);}catch(_e){}setPhase("home");}}/>);}
   if(phase==="loading")return wrap(<div style={{textAlign:"center",paddingTop:80,color:TH.faint}}>Caricamento…</div>);
-  if(phase==="home")return wrap(<><HomeScreen slots={slots} onNew={startNew} onLoad={loadSave} onDelete={deleteSlot} onImport={importSave}/>
+  if(phase==="home")return wrap(<><HomeScreen slots={slots} onNew={startNew} onLoad={loadSave} onDelete={deleteSlot} onImport={importSave} provini4069={_provini4069()}/>
     {nuovo399&&<Modal open quadro={{cinema:0}} cpm="nuovo-399" pannelloCpm="nuovo-399-pannello" onClose={()=>setNuovo399(null)} title="Salvataggio di una versione più nuova"
       footer={<Btn v="primary" onClick={()=>setNuovo399(null)}>Ho capito</Btn>}>{/* [giro 399 PO-573] messaggio del rifiuto, grafica unica (Modal + TH) */}
       <div style={{fontSize:FS.body,color:TH.text,lineHeight:1.45}}>{nuovo399.slot!=null?`Il salvataggio ${nuovo399.slot+1}`:"Questo salvataggio"} è stato creato con una versione più nuova del gioco. Questa versione non lo può aprire.</div>
@@ -1696,7 +1738,7 @@ function App(){
   if(phase==="cinematic"&&player)return wrap(<Intro2995 nome={player&&player.name} avatarId={player&&player.avatarId} onDone={()=>{try{safeLS.set("cpm-intro-seen","1");}catch(_e){}setPhase("trial");}}/>);/* [7.32.0] */
   if(phase==="trial"&&player)return wrap(<TrialFlow player={player} onComplete={onTrials} resume={trialResumeRef.current}/>);{/* [7.330.0] ripresa provini · [7.331.0] niente più segnale onLive: il tasto Opzioni non esiste nelle fasi pre-carriera */}
   if(phase==="offers"&&player)return wrap(<OffersScreen player={player} trialStats={trials} onChoose={onChoose}/>);
-  if(phase==="career"&&player)return wrap(<CareerApp player={player} currentSlot={currentSlot} onRefreshSlots={refreshSlots} lang={lang} toggleLang={toggleLang} onNewGamePlusCB={(bonus)=>{setLegacyBonus(bonus);setPhase("create");}} onExitToMenu={()=>{try{safeLS.set("cpm-active","");safeLS.set("cpm-match-resume","");}catch(_e){}setPlayer(null);setPhase("home");refreshSlots();}}/>);/* [7.149.0] uscita al menu: azzera l'auto-ripresa (carriera + partita) → prossimo boot torna alla home */
+  if(phase==="career"&&player)return wrap(<CareerApp player={player} currentSlot={currentSlot} onRefreshSlots={refreshSlots} lang={lang} toggleLang={toggleLang} onNewGamePlusCB={(bonus)=>{setLegacyBonus(bonus);setPhase("create");}} onExitToMenu={(tieni)=>{try{safeLS.set("cpm-active","");if(tieni!==true)safeLS.set("cpm-match-resume","");/* [giro 4069] uscita a meta' partita: l'istantanea resta */}catch(_e){}setPlayer(null);setPhase("home");refreshSlots();}}/>);/* [7.149.0] uscita al menu: azzera l'auto-ripresa (carriera + partita) → prossimo boot torna alla home */
   return wrap(<div style={{textAlign:"center",color:TH.faint}}>Stato non riconosciuto.</div>);
 }
 
@@ -2035,5 +2077,19 @@ function Misura1250({riga}){const [on,setOn]=React.useState(()=>{try{return loca
   new MutationObserver(m=>{for(const r of m){if(r.addedNodes.length||r.removedNodes.length){pianifica();return;}}}).observe(document.body,{childList:true,subtree:true});
 }catch(_e){}})();
 try{if(window.__LINGUA)window.__LINGUA.installa(React);}catch(_e){}/* [giro 3410] solo in inglese: si traduce cio' che va a schermo */
+/* [giro 4098 · PO-4325] LA PROCURATRICE. Quando chi ti segue e' una donna (window.__CPM_PROC_F4098, lo scrive CareerApp a ogni disegno)
+   i testi che parlano del tuo procuratore vanno a schermo al femminile (femProc4098, src/06). Sta FUORI dallo strato dell'inglese:
+   prima l'accordo in italiano, poi la traduzione (il dizionario ha le frasi al femminile). Senza procuratrice non tocca niente. */
+try{(function(){if(typeof femProc4098!=="function")return;const ce=React.createElement;if(ce.__g4098)return;
+  const ATT=["title","aria-label","placeholder","alt"];
+  const f=function(t,p){if(!window.__CPM_PROC_F4098||window.__CPM_NO_G4098)return ce.apply(this,arguments);
+    let q=p,cambia=false;const n=arguments.length;
+    if(p){for(const k of ATT){const v=p[k];if(typeof v==="string"){const w=femProc4098(v);if(w!==v){if(q===p)q=Object.assign({},p);q[k]=w;}}}
+      if(n<3&&p.children!=null){const c=p.children;if(typeof c==="string"){const w=femProc4098(c);if(w!==c){if(q===p)q=Object.assign({},p);q.children=w;}}
+        else if(Array.isArray(c)){let d=null;c.forEach((x,i)=>{if(typeof x==="string"){const w=femProc4098(x);if(w!==x){d=d||c.slice();d[i]=w;}}});if(d){if(q===p)q=Object.assign({},p);q.children=d;}}}}
+    if(n>2){const L=Array.prototype.slice.call(arguments,2);for(let i=0;i<L.length;i++){const x=L[i];if(typeof x==="string"){const w=femProc4098(x);if(w!==x){L[i]=w;cambia=true;}}}
+      if(cambia||q!==p)return ce.apply(this,[t,q].concat(L));return ce.apply(this,arguments);}
+    return q===p?ce.apply(this,arguments):ce.call(this,t,q);};
+  f.__g4098=true;Object.keys(ce).forEach(k=>{try{f[k]=ce[k];}catch(_e){}});React.createElement=f;})();}catch(_e){}
 ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(RootErrorBoundary,null,React.createElement(App)));
 requestAnimationFrame(window._hide);

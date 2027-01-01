@@ -34,7 +34,11 @@ async function scena(gi, flag) {
           const davanti = (p.x - 50 - S.camera.x) * (L.x - S.camera.x) + ((p.y - 50) * 0.68 - S.camera.z) * (L.z - S.camera.z) > 0;
           /* [27/12] nella festa la regia chiude sull'eroe e i compagni che lo abbracciano (entro 2,6 u da lui) SONO la scena: non lo coprono, salvo a meno di 3 u dalla camera */
           const abbr = gol && S.hero && p.team === S.hero.team && Math.hypot(p.x - S.hero.x, (p.y - S.hero.y) * 0.68) < 2.6;
-          if (davanti && (d < 3 || (!abbr && p.onScreen && d < 5))) { c = 1; break; } }
+          /* [giro 4038] «davanti» contava anche chi sta di fianco, a 80 gradi dallo sguardo e fuori dal quadro (filmato: niente copre l'eroe). Entro 3 u conta
+             solo chi puo' entrare nel quadro verticale: 17 gradi per lato piu' la larghezza del corpo (0,5 u) vista da quella distanza */
+          const ang = Math.abs(((Math.atan2((p.y - 50) * 0.68 - S.camera.z, p.x - 50 - S.camera.x) - Math.atan2(L.z - S.camera.z, L.x - S.camera.x) + 3 * Math.PI) % (2 * Math.PI)) - Math.PI) * 57.3;
+          const nelQuadro = ang < 17 + Math.atan(0.5 / Math.max(d, 0.1)) * 57.3;
+          if (davanti && ((d < 3 && nelQuadro) || (!abbr && p.onScreen && d < 5))) { c = 1; break; } }
         const R = window.__CPM_R2112; let k = null; if (R && R.m) { k = 0; for (const q of Object.values(R.m)) if (q.x >= 58 && q.x <= 82 && Math.abs(q.y - 50) * 0.68 < 7) k++; }
         return { c, k }; }).catch(() => null);
       if (r) { tot++; cop += r.c; if (r.k != null) corr = r.k; }

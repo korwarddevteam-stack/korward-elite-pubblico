@@ -27,6 +27,7 @@ if (!process.env.CPM_CHROME) process.env.CPM_CHROME = '/opt/pw-browsers/chromium
 if (!process.env.PLAYWRIGHT_BROWSERS_PATH) process.env.PLAYWRIGHT_BROWSERS_PATH = '/opt/pw-browsers';
 const ROSSO = !!process.env.CPM_PROVA_ROSSO;
 const ROSSO269 = !!process.env.CPM_ROSSO269;
+const ROSSO2760 = !!process.env.CPM_ROSSO2760;/* [bug carriera 31/12] braccio rosso della barra laterale: __CPM_NO_GORD2760 rimette le strisce Sostieni/Idee in cima, deve cadere NAV su tabo e pc */
 const ROSSO456 = !!process.env.CPM_ROSSO456;/* [giro 495] braccio rosso della card «Prossima»: __CPM_NO_G456 (card nel colore del club del giro 106) deve far cadere HOME in ogni formato *//* [giro 269] braccio rosso della misura dei gradini del Club: __CPM_NO_G235 (anelli di prima) deve cadere in ogni formato */
 const FORMATI = {
   tel: { k: 'tel', w: 412, h: 915, touch: true }, tabv: { k: 'tabv', w: 820, h: 1180, touch: true },
@@ -96,7 +97,7 @@ for (const f of SCELTI) {
   const opt = { viewport: { width: f.w, height: f.h }, deviceScaleFactor: 1 }; if (f.touch) { opt.isMobile = true; opt.hasTouch = true; }
   const ctx = await b.newContext(opt); const page = await ctx.newPage(); await installCdnRoutes(page);
   page.on('pageerror', e => errs.push(`${f.k} · ${String(e.message).slice(0, 120)}`));
-  await page.addInitScript(INIT, { seme: 4242, tema: 'chiaro', rossi: ROSSO269 ? ['__CPM_NO_G2550']/* [giro 2550] i gradini del Club erano la copia di quelli di Home: il rosso li rimette */ : ROSSO456 ? ['__CPM_NO_G456'] : [], save: SAVE });
+  await page.addInitScript(INIT, { seme: 4242, tema: 'chiaro', rossi: ROSSO2760 ? ['__CPM_NO_GORD2760'] : ROSSO269 ? ['__CPM_NO_G2550']/* [giro 2550] i gradini del Club erano la copia di quelli di Home: il rosso li rimette */ : ROSSO456 ? ['__CPM_NO_G456'] : [], save: SAVE });
   if (ROSSO) await armaTemaRosso(page);
   await page.addInitScript(() => { try { const v = sessionStorage.getItem('v2s'); if (v) localStorage.setItem('cpm-v3', v); } catch (e) {} });
   await page.addInitScript(() => { const s = document.createElement('style'); s.textContent = '*,*::before,*::after{transition:none!important;animation:none!important}'; document.addEventListener('DOMContentLoaded', () => document.head.appendChild(s)); });
@@ -196,7 +197,11 @@ if (errs.length) console.log('errori di pagina: ' + errs.slice(0, 4).join(' | ')
 if (mancanti.length) console.log('non raggiunte: ' + mancanti.join(', '));
 for (const [k, v] of Object.entries(fail)) v.forEach(x => console.log(`  ✗ ${k} ${x}`));
 let esito;
-if (ROSSO456) {
+if (ROSSO2760) {
+  const lat = SCELTI.filter(f => f.k === 'tabo' || f.k === 'pc');
+  esito = lat.length > 0 && lat.every(f => fail.NAV.some(x => x.startsWith(f.k + ': Sostieni/Idee non in fondo'))) && !errs.length;
+  console.log(esito ? 'ROSSO 2760 OK: con __CPM_NO_GORD2760 Sostieni/Idee risalgono in cima alla barra laterale' : 'ROSSO 2760 NON RIUSCITO: NAV non cade su tabo/pc');
+} else if (ROSSO456) {
   esito = SCELTI.every(f => fail.HOME.some(x => x.startsWith(f.k + ': prossima partita'))) && !errs.length;
   console.log(esito ? 'ROSSO 456 OK: con __CPM_NO_G456 (card del giro 106) cade HOME in ogni formato' : 'ROSSO 456 NON RIUSCITO: HOME non cade in ogni formato');
 } else if (ROSSO269) {

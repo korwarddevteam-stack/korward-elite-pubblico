@@ -10,11 +10,14 @@
    pallone 0,1-0,5 u; nel rosso porta 31-40 u e pallone fino a 2,0 u. Ciascuna soglia sta a meta' strada o oltre il doppio del verde.
    ROSSO (__CPM_NO_G117A): sui casi lontani l'eroe stacca a ≥ 25 u dalla porta (la nota del PO), il guardiano deve vederlo.
    ROSSO g121 (giro 121): __CPM_NO_G121H+__CPM_NO_G121C sui casi in area, l'eroe al contatto deve risultare girato oltre 35°.
+   [giro 4038] tetto della porta da 10,5 a 13,5 u: dal giro 2931 (richiesta di Antonio 25/12, conclusioni troppo addosso al portiere) su cross e angoli si
+   colpisce apposta piu' lontano, 9,6-12,6 u dalla linea; il cross da lontano sta a 12,3 u, il rosso resta oltre 25.
+   [giro 4038] il braccio g121 gira l'eroe dalla sonda (2,4 rad): il gioco non produce piu' quello stato da solo.
    Uso: node angolo-117.mjs · CPM_SOLO=verde|rosso|g121 · CPM_CASI=k1,k2 */
 import path from 'node:path'; import { fileURLToPath } from 'node:url';
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const { startServer, launchBrowser, installCdnRoutes, openMatch, sleep } = await import(path.join(DIR, 'lib/harness.mjs'));
-const SOGLIA = { ang: 35, porta: 10.5, palla: 1.0, rossoPorta: 25 };
+const SOGLIA = { ang: 35, porta: 13.5, palla: 1.0, rossoPorta: 25 };
 const CASI = [
   { k: 'angolo-centro-dx-fail', tipo: 'angolo', x: 48, y: 50, out: 'fail', s0: 1, lontano: 1 },
   { k: 'angolo-centro-dx-ok', tipo: 'angolo', x: 48, y: 50, out: 'success', s0: 1, lontano: 1 },
@@ -36,7 +39,10 @@ for (const braccio of ['verde', 'rosso', 'g121']) {
     if (process.env.CPM_CASI && !process.env.CPM_CASI.split(',').includes(caso.k)) continue;
     if (rosso && !caso.lontano) continue;
     const page = await b.newPage({ viewport: { width: 412, height: 915 } }); await installCdnRoutes(page);
-    await page.addInitScript(r => { window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; window.__CPM_GLB = true; window.__CPM_REC = 1; window.__CPM_REALWAIT = 1; if (r === 'rosso') window.__CPM_NO_G117A = 1; if (r === 'g121') { window.__CPM_NO_G121H = 1; window.__CPM_NO_G121C = 1; window.__CPM_NO_G121M = 1; } }, braccio);
+    await page.addInitScript(r => { window.__CPM_PRESENT = 1; window.__CPM_CINE = 1; window.__CPM_GLB = true; window.__CPM_REC = 1; window.__CPM_REALWAIT = 1; if (r === 'rosso') window.__CPM_NO_G117A = 1; if (r === 'g121') { window.__CPM_NO_G121H = 1; window.__CPM_NO_G121C = 1; window.__CPM_NO_G121M = 1;
+      /* [giro 4038] coi tre rossi spenti il difetto non torna piu' (0/2, anche spegnendo 274, 342, 422, 517, 3264, 3296, 3346, 3671): l'attesa del colpo non
+         arriva piu' al tetto e il gesto e' vivo al contatto. Lo stato «eroe girato» si provoca da qui, fra un fotogramma e l'altro: prova che la misura lo vede. */
+      setInterval(() => { try { if (window.__CPM_PHASE() !== 'hl_result') return; const a = (window.__CPM_AV1029() || []).find(x => x && x.proc && x.proc._isHero); if (!a) return; const h = a.proc.position; (a.root || a.visualRoot).rotation.y = Math.atan2(48.6 - h.x, -h.z) + 2.4; } catch (e) {} }, 4); } }, braccio);
     await openMatch(page, port, { skipLoadAll: true, name: 'Angolo 117' }); await sleep(1500);
     await page.waitForFunction(() => (window.__CPM_MXCLIP | 0) > 0, null, { timeout: 90000 }).catch(() => {});
     const pr = await page.evaluate(({ caso }) => { const C = { ricevente: { nome: 'Leo SPENCER' }, difensore: { nome: 'Max BAILEY' }, portiere: { nome: 'Ian CARR' }, crossatore: { nome: 'Tom HOWARD' } }, P = { stats: {}, foot: 'R' };
