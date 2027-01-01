@@ -1964,7 +1964,7 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
       const k=e.key.toUpperCase();
       // Tab shortcuts: 1-5 or letters
       if(k==="P"&&screen==="dashboard"){e.preventDefault();if(getThisWeekMatchday())startMatch();}
-      else if(k==="A"&&screen==="dashboard"){e.preventDefault();{const _a=attesa4026(player);if(_a&&_a.pronta){handleContinua();return;}}const mdA=getThisWeekMatchday();if(mdA&&player.weekLived){setShowMatchPrompt(mdA);}else{setShowAdvanceConfirm(true);}}
+      else if(k==="A"&&screen==="dashboard"){e.preventDefault();{const _a=attesa4026(player);if((_a&&_a.pronta)||parata4088(player)/* [giro 4088] */){handleContinua();return;}}const mdA=getThisWeekMatchday();if(mdA&&player.weekLived){setShowMatchPrompt(mdA);}else{setShowAdvanceConfirm(true);}}
       else if(k==="S"){e.preventDefault();doSave();}
       else if(k==="F"){e.preventDefault();goTab("standings");}
       else if(k==="C"){e.preventDefault();goTab("calendar");}
@@ -2989,6 +2989,7 @@ const getThisWeekMatchday=()=>{
     if(continuaBusyRef.current)return; // debounce rapid keypresses
     continuaBusyRef.current=true;
     setTimeout(()=>{continuaBusyRef.current=false;},_r23?600:1200); // unlock
+    {const _p4088=parata4088(player);if(_p4088){apriParata4088(_p4088);return;}}/* [giro 4088] prima la parata del club, poi la lista del CT */
     {const _a=attesa4026(player);if(_a&&_a.pronta){apriLista4026(_a);return;}}/* [giro 4026] prima esce la lista, poi si sa se si gioca */
     // Injured flow: rehab session if week not lived, else advance week
     if(player.injured){
@@ -3019,7 +3020,7 @@ const getThisWeekMatchday=()=>{
   const nov2729Ref=useRef(null);
   useEffect(()=>{const nv=nov2729Ref.current;if(!nv||screen!=="dashboard")return;nov2729Ref.current=null;const s=player.season||1,w=player.week||1;
     setPlayer(p=>(p.nov2729&&p.nov2729.s===s&&p.nov2729.w===w)||(p.season||1)!==s||(p.week||1)!==w?p:applica2729(p,nv));});// eslint-disable-line
-  const _occupata2391=()=>!!((attesa4026(player)||{}).pronta/* [giro 4026] la lista la apri tu */||["match","careerEnd","clubPresentation","nationalCallup","proTransition","seasonAwards","seasonEnd"].indexOf(screen)>=0||salta163||tab!=="dashboard"||openingPending().length||weekLiveModal||showMatchPrompt||transferOffer||agentIntro||milestoneModal||careerMomentModal||negoModal||presEvent||ritiroEvent||interviewModal||monthlyReviewModal||nationalCallupData||richiamo198||svinc198||(coachModal&&!coachModal.chosen)||(player.agentCheckin&&player.agentCheckin.due&&player.hasAgent)||scenaDom1308()||document.querySelector('.cpm-velo150'));/* [giro 2391] un'altra finestra o un'altra schermata: niente parte da solo */
+  const _occupata2391=()=>!!((attesa4026(player)||{}).pronta/* [giro 4026] la lista la apri tu */||parata4088(player)/* [giro 4088] */||screen==="parata4088"||["match","careerEnd","clubPresentation","nationalCallup","proTransition","seasonAwards","seasonEnd"].indexOf(screen)>=0||salta163||tab!=="dashboard"||openingPending().length||weekLiveModal||showMatchPrompt||transferOffer||agentIntro||milestoneModal||careerMomentModal||negoModal||presEvent||ritiroEvent||interviewModal||monthlyReviewModal||nationalCallupData||richiamo198||svinc198||(coachModal&&!coachModal.chosen)||(player.agentCheckin&&player.agentCheckin.due&&player.hasAgent)||scenaDom1308()||document.querySelector('.cpm-velo150'));/* [giro 2391] un'altra finestra o un'altra schermata: niente parte da solo */
   const vai2391Ref=useRef(null);const[tick2391,setTick2391]=useState(0);const[via2391,setVia2391]=useState(0);
   /* [giro 4032] la settimana che parte da sola ha il suo velo da quando il gioco lo sa: sul telefono lento (o sul banco carico) prepararla costa 1-2 s di calcolo e intanto si vedeva la Home toccabile. Si toglie quando arriva la finestra, 1,5 s dopo che la settimana e' partita, o al massimo dopo 8 s */
   const _sub4032=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G4032);const[parte4032,setParte4032]=useState(0);
@@ -6475,6 +6476,7 @@ const getThisWeekMatchday=()=>{
         if(_dopo)return null;return(<div style={{marginBottom:_sb(SP.md)}}><TitoloV2 cpm="stagione-v2" occhiello={(lg?lg+" \u00b7 ":"")+"St. "+(player.season||1)} titolo={tab==="standings"?"Classifica":tab==="calendar"?"Calendario":"Coppe"}
           destra={tab==="standings"&&gap?<div style={{display:"flex",flexDirection:"column",alignItems:"flex-end",gap:6}}><span data-cpm="vetta-v2" data-ob298={r298?r298.ob+"/"+r298.usato:undefined} className="cpm-num" style={{...fsTV(FS.title,FW.bold),color:mi===0?TINTE.oro:TINTE.testo,textTransform:"uppercase"}}>{gap}</span><FormaV2 lista={player.matchHistory} lato={20}/></div>:null}/></div>);};
   const getContinuaState=()=>{
+    {const _p=parata4088(player);if(_p)return{label:"🚌 La parata dei campioni",sub:"Prima "+_p.di+", la festa con i tifosi",color:TH.goldText,disabled:false,action:"parata4088"};}/* [giro 4088] prima la parata, poi la lista */
     {const _a=attesa4026(player);if(_a&&_a.pronta)return{label:"📋 Segui le convocazioni",sub:"Il CT annuncia la lista per "+_a.per,color:TH.txBlue,disabled:false,action:"lista4026"};}/* [giro 4026] stesse parole per chi e' chiamato e per chi no */
     if(player.injured){
       const iWeeks=player.injuryWeeks||1;
@@ -8989,6 +8991,11 @@ const getThisWeekMatchday=()=>{
       if(r&&r.avviso)setTimeout(()=>notify(r.avviso,TH.accent),50);}}catch(_e){}
     setScreen("match");};
   /* [giro 4026 · PO-4253] il tasto «Segui le convocazioni»: apre la lista (con te o senza di te) e torna alla Home, dove solo adesso compare la partita */
+  /* [giro 4088 · PO-4315] la parata della W.39, prima della lista del CT: i dati si fissano all'apertura; vista (Continua) si segna sul salvataggio */
+  const[par4088,setPar4088]=useState(null);
+  const apriParata4088=(d)=>{try{if(!d||festa848)return false;setPar4088({...d,rosa:rosaParata2452({...player,club:d.club,season:d.season})});setScreen("parata4088");return true;}catch(_e){return false;}};
+  const chiudiParata4088=()=>{const d=par4088;setPar4088(null);if(d)setPlayer(p=>vista4088(p,d.season)?p:fatta4088(p,d));setScreen("dashboard");};
+  useEffect(()=>{if(screen!=="dashboard"||typeof preparaParata3441!=='function')return;const d=parata4088(player);if(!d)return;return dopoVelo3441(()=>preparaParata3441({...d,prima4088:1},player),presto3625);},[screen,player.season,player.week,player.parata4088]);// eslint-disable-line
   const apriLista4026=(a)=>{try{if(!a||festa848)return false;const r=a.r;
       if(a.fuori){let d=r.dati;if(d.scena2461.tipo==="torneo"&&!(typeof sala3246==='function'&&sala3246(player,d)))d=dati3988(player,{comp:r.torneo,avv:[]},"",r.motivo)||d;/* dove il 3D non parte: la versione breve */
         setPlayer(rivela4026);setFesta848({dati:d,chiavi:r.chiavi,fuori3247:r});}
@@ -9602,7 +9609,7 @@ const getThisWeekMatchday=()=>{
      presentazione, fine stagione. Un solo effetto dichiara quale cerimonia e' in scena (null = nessuna) e l'AudioMgr accende o
      spegne il brano; rosso __CPM_NO_G161 = nessuna musica, come prima. Prima dei return anticipati: ordine degli hook invariato. */
   const _fin3516=_g3516()&&screen==="seasonEnd"&&seasonEndData?esito3516(seasonEndData,player):null;/* [giro 3516] la musica di fine stagione segue l'esito */
-  const _cer161=(screen==="seasonAwards"&&seasonAwardsData)?"premiazioni":(screen==="convocazione848"&&festa848&&festa848.dati&&festa848.dati.scena2461&&_g2461())?(festa848.sala3246===1||(festa848.dati.scena2461.tipo==="breve"&&festa848.dati.scena2461.fuori)?null:"presentazione")/* [giro 3246] in salotto si sente la TV, non la musica */:/* [giro 2461] la lista dei convocati ha la sua musica */presEvent?"presentazione":(screen==="clubPresentation"&&presentationData&&!((firma1019||infScena1018)&&!(typeof window!=="undefined"&&window.__CPM_NO_G2696)))?/* [giro 2696] firma e visite stanno SOPRA la presentazione gia' montata: il suo brano parte quando si vede */"presentazione":(screen==="seasonEnd"&&seasonEndData)?(_fin3516&&_fin3516!=="festa"?null:"finestagione"):null;
+  const _cer161=(screen==="seasonAwards"&&seasonAwardsData)?"premiazioni":(screen==="convocazione848"&&festa848&&festa848.dati&&festa848.dati.scena2461&&_g2461())?(festa848.sala3246===1||(festa848.dati.scena2461.tipo==="breve"&&festa848.dati.scena2461.fuori)?null:"presentazione")/* [giro 3246] in salotto si sente la TV, non la musica */:/* [giro 2461] la lista dei convocati ha la sua musica */presEvent?"presentazione":(screen==="clubPresentation"&&presentationData&&!((firma1019||infScena1018)&&!(typeof window!=="undefined"&&window.__CPM_NO_G2696)))?/* [giro 2696] firma e visite stanno SOPRA la presentazione gia' montata: il suo brano parte quando si vede */"presentazione":(screen==="seasonEnd"&&seasonEndData)?(_fin3516&&_fin3516!=="festa"?null:"finestagione"):(screen==="parata4088"&&par4088)?"finestagione"/* [giro 4088] */:null;
   useEffect(()=>{try{let _b=null;if(_cer161==="presentazione"&&screen!=="convocazione848"){const _arr=!presEvent&&!!presentationData,_c=(_arr?presentationData.club:player.club)||{};_b=AudioMgr.brano2562(livello2413(_c),Math.abs(hashStr(String(_c.id||_c.n||"x")))%2+(player.season|0)+(_arr?1:0));}/* [giro 2562] la musica segue il club; l'arrivo non ha quella della squadra dello stesso anno */AudioMgr.ceremony(_cer161,_b);}catch(_e){}return()=>{try{AudioMgr.ceremony(null);}catch(_e){}};},[_cer161]);
   useTema2696((richiamo198||negoModal||cess870)&&screen==="dashboard"?"presidente":null);/* [giro 2696] richiami, trattativa e cessione */
   useTema2696(_fin3516==="giu"?"sconfitta":_fin3516==="cosi"?"sfida":null);/* [giro 3520] */
@@ -9755,6 +9762,7 @@ const getThisWeekMatchday=()=>{
   if(ritiroEvent)return _ritOverlay;
 
 
+  if(screen==="parata4088"&&par4088)return(<VistaParata4088 club={par4088.club} euroWin={par4088.euroWin} player={player} rosa={par4088.rosa} prima={par4088.torneo} onContinue={chiudiParata4088}/>);/* [giro 4088] */
   if(screen==="seasonEnd"&&seasonEndData)return(
     <div style={{width:"100%"}}>
       <SeasonEndScreen data={seasonEndData} player={player} notifBusy={notifPending||attesa1548} avvisi1548={riep1548} onChiudiAvvisi1548={()=>setRiep1548([])} onNewSeason={doStartNewSeason} onRetire={(player.retireAnnounced===(player.season||1)||(player.age||17)>=35)?doRetire:undefined} farewell={player.retireAnnounced===(player.season||1)}/>

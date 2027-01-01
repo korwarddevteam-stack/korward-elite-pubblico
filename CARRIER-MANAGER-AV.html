@@ -82853,7 +82853,7 @@ function parataDa3441(data,player){const club=data&&data.club,euro=data&&data.eu
 const _ROSSI3657=['3661','3657','3501','3561','3562','3563','3596','3625'];/* chi aveva gia' accorciato la sua attesa ha il braccio rosso che torna ai 3,6 s: resta com'era */
 function _calma3657(){return typeof window!=='undefined'&&_ROSSI3657.some(g=>window['__CPM_NO_G'+g])?12:4;}
 function dopoVelo3441(f,passi,quiete){let calmo=0,vista=false;const iv=setInterval(()=>{if(_VELATI1029>0){vista=true;calmo=0;return;}if(++calmo>=(passi||(vista?5:(quiete||_calma3657())))){clearInterval(iv);try{f();}catch(_e){}}},300);return()=>clearInterval(iv);}
-function preparaParata3441(data,player){try{if(!data||!(data.isChampion||(data.euro&&data.euro.champion))||(typeof window!=='undefined'&&(window.__CPM_NO_PARATA198||window.__CPM_NO_G2716)))return false;return preparaScena3441('parata',React.createElement(ParataBus3D,parataDa3441(data,player)));}catch(_e){return false;}}
+function preparaParata3441(data,player){try{if(!data||!(data.isChampion||(data.euro&&data.euro.champion))||(!data.prima4088&&typeof vista4088==='function'&&vista4088(player,data.season))/* [giro 4088] gia' vista prima della Nazionale */||(typeof window!=='undefined'&&(window.__CPM_NO_PARATA198||window.__CPM_NO_G2716)))return false;return preparaScena3441('parata',React.createElement(ParataBus3D,parataDa3441(data,player)));}catch(_e){return false;}}
 function ParataCompleta198({club,euroWin=false,avatarId=0,heroNum=10,coachName=null,rosa=null,nome=null}){
   const rosso=!!(typeof window!=='undefined'&&window.__CPM_NO_PARATA198);
   React.useEffect(()=>{try{AudioMgr.corteo2757(true,(club&&club.id)||'');}catch(_e){}return()=>{try{AudioMgr.corteo2757(false);}catch(_e){}};},[]);/* [giro 2757] la voce della gente lungo la via */
@@ -86407,6 +86407,21 @@ function RigaCoppa666({c,color}){const n=(c.w&&(c.w.n||c.w.name))||"";
 function esito3516(d,player){const lg=(d.club&&d.club.lg)||"",pos=d.playerPos,n=(d.finalStandings&&d.finalStandings.length)||18,cop=LEAGUE_PAIRS.find(([u,l])=>u===lg||l===lg)||null,gio=/^Primavera/i.test(lg),alta=!!cop&&cop[0]===lg;
   if(d.isChampion||(d.euro&&d.euro.champion)||(player&&player.cup&&player.cup.champion))return 'festa';if(gio)return pos>=0&&pos<=2?'festa':'cosi';if(alta&&pos>=n-3)return 'giu';
   if(cop&&!alta)return pos>=0&&pos<=2?'festa':'cosi';return pos>=0&&pos<postiEuropa530(lg)?'festa':'cosi';}
+/* [giro 4088 · PO-4315] la vista della parata, la stessa a fine stagione e alla W.39 prima del torneo della Nazionale (prima = «Poi si parte per …») */
+function VistaParata4088({club,euroWin,player,rosa,onContinue,prima=null}){return(
+    <div data-cpm={prima?"parata4088":undefined} style={{position:"fixed",inset:0,zIndex:400}}>
+      <ParataCompleta198 club={club} euroWin={!!euroWin} avatarId={player?.avatarId||0} heroNum={player?.jerseyNum||10} coachName={player?.coach?.name||null} rosa={rosa} nome={player?.name||null}/>
+      {/* [giro 2757] sui palazzi accesi la riga del club non si leggeva: una sfumatura scura dietro al titolo, che si perde prima della scena */}
+      {_g2757()&&<div data-velo2757="1" style={{position:"absolute",top:0,left:0,right:0,height:132,pointerEvents:"none",background:"linear-gradient(180deg,rgba(26,36,74,0.72) 0%,rgba(26,36,74,0.70) 62%,rgba(26,36,74,0) 100%)"}}/>}
+      <div style={{position:"absolute",top:26,left:0,right:0,textAlign:"center",pointerEvents:"none"}}>
+        <div style={{fontSize:FS.caption,fontWeight:800,letterSpacing:3,color:"#ffd34d",textShadow:"0 2px 10px rgba(0,0,0,0.8)"}}>🚌 LA PARATA</div>
+        <div style={{fontSize:FS.title,fontWeight:900,color:"#fff",textShadow:"0 2px 12px rgba(0,0,0,0.85)",marginTop:4}}>{euroWin?"CAMPIONI D'EUROPA!":"CAMPIONI!"}</div>
+        <div style={{fontSize:FS.small,color:"rgba(255,255,255,0.85)",textShadow:"0 1px 8px rgba(0,0,0,0.8)",marginTop:2}}>{club?.n||""} · la città in festa</div>
+        {prima&&<div data-cpm="prima4088" style={{fontSize:FS.small,fontWeight:700,color:"#ffd34d",textShadow:"0 1px 8px rgba(0,0,0,0.8)",marginTop:4}}>Poi si parte per {prima}</div>}
+      </div>
+      <button onClick={onContinue} style={{position:"absolute",bottom:26,left:"50%",transform:"translateX(-50%)",padding:"12px 34px",borderRadius:RAD.md,border:"none",background:_filo2940()?TINTE.testo:"#7f1d2d",color:_filo2940()?TINTE.bg:"#fff",fontWeight:800,fontSize:FS.bodyLg,boxShadow:"0 4px 18px rgba(0,0,0,0.5)"}}>Continua →</button>
+    </div>
+  );}
 function SeasonEndScreen({data,player,onNewSeason,onRetire,notifBusy,farewell,avvisi1548,onChiudiAvvisi1548}){/* [7.432.0] farewell = ritiro ANNUNCIATO a inizio stagione: la fine stagione onora l'annuncio */
   /* [giro 1296 · PO-1523] lo scorritore .cpm-scroll tiene 80 px in fondo per la barra delle schede, che qui non c'e': il piede fisso
      «Inizia stagione» si fermava 90 px sopra il bordo e sotto il tasto scorreva la fine stagione (misurato a 360/130%). Come la
@@ -86418,22 +86433,10 @@ function SeasonEndScreen({data,player,onNewSeason,onRetire,notifBusy,farewell,av
   const{season,club,finalStandings,playerStats,champion,playerPos,isChampion,awards,seasonObjectives,rival,euro,leagueOverrides}=data;
   /* [7.423.0 evolutiva PO] LA PARATA DEL PULLMAN SCOPERTO: su scudetto o coppa europea, prima del
      resoconto la citta' fa festa. Stato locale (non tocca il salvataggio), si chiude con Continua. */
-  const[parata423,setParata423]=React.useState(()=>!!(isChampion||euro?.champion));
+  const[parata423,setParata423]=React.useState(()=>!!(isChampion||euro?.champion)&&!(typeof vista4088==='function'&&vista4088(player,season)));/* [giro 4088] vista alla W.39, prima della Nazionale: non si ripete */
   const[vista2992,setVista2992]=React.useState("");const _tt=_g2992();/* "" sintesi · "tutto" · "premi" */
-  const[rosa2452]=React.useState(()=>(isChampion||euro?.champion)?rosaParata2452(club?{...player,club,season:season||player?.season}:player):null);
-  if(parata423)return(
-    <div style={{position:"fixed",inset:0,zIndex:400}}>
-      <ParataCompleta198 club={club} euroWin={!!euro?.champion} avatarId={player?.avatarId||0} heroNum={player?.jerseyNum||10} coachName={player?.coach?.name||null} rosa={rosa2452} nome={player?.name||null}/>
-      {/* [giro 2757] sui palazzi accesi la riga del club non si leggeva: una sfumatura scura dietro al titolo, che si perde prima della scena */}
-      {_g2757()&&<div data-velo2757="1" style={{position:"absolute",top:0,left:0,right:0,height:132,pointerEvents:"none",background:"linear-gradient(180deg,rgba(26,36,74,0.72) 0%,rgba(26,36,74,0.70) 62%,rgba(26,36,74,0) 100%)"}}/>}
-      <div style={{position:"absolute",top:26,left:0,right:0,textAlign:"center",pointerEvents:"none"}}>
-        <div style={{fontSize:FS.caption,fontWeight:800,letterSpacing:3,color:"#ffd34d",textShadow:"0 2px 10px rgba(0,0,0,0.8)"}}>🚌 LA PARATA</div>
-        <div style={{fontSize:FS.title,fontWeight:900,color:"#fff",textShadow:"0 2px 12px rgba(0,0,0,0.85)",marginTop:4}}>{euro?.champion?"CAMPIONI D'EUROPA!":"CAMPIONI!"}</div>
-        <div style={{fontSize:FS.small,color:"rgba(255,255,255,0.85)",textShadow:"0 1px 8px rgba(0,0,0,0.8)",marginTop:2}}>{club?.n||""} · la città in festa</div>
-      </div>
-      <button onClick={()=>setParata423(false)} style={{position:"absolute",bottom:26,left:"50%",transform:"translateX(-50%)",padding:"12px 34px",borderRadius:RAD.md,border:"none",background:_filo2940()?TINTE.testo:"#7f1d2d",color:_filo2940()?TINTE.bg:"#fff",fontWeight:800,fontSize:FS.bodyLg,boxShadow:"0 4px 18px rgba(0,0,0,0.5)"}}>Continua →</button>
-    </div>
-  );
+  const[rosa2452]=React.useState(()=>((isChampion||euro?.champion)&&!(typeof vista4088==='function'&&vista4088(player,season)))?rosaParata2452(club?{...player,club,season:season||player?.season}:player):null);
+  if(parata423)return(<VistaParata4088 club={club} euroWin={!!euro?.champion} player={player} rosa={rosa2452} onContinue={()=>setParata423(false)}/>);
   // Find LEAGUE_PAIRS for current league to show destination labels
   const _curLg99=club?.lg||"";
   const _pair99=LEAGUE_PAIRS.find(([u,l])=>u===_curLg99||l===_curLg99)||null;
@@ -102338,6 +102341,29 @@ function vela4026(p){if(!p||!_g4026()||(p.proStatus||"u18")!=="pro")return p;try
     if(sua("euroMondiale")||(em&&em.active&&!em.done&&_emInAttesa(em,p)&&(em.phase==="group"||(em.phase==="qualificazioni"&&em.qualDone&&em.qualQualified))&&!V.includes(em.type+"|"+(em.season||s)))||(em&&em.active&&!em.done&&_emInAttesa(em,p)&&em.phase==="qualificazioni"&&!em.qualDone&&!(em.qualMatchIdx||0)&&!V.includes("Qualificazioni "+em.type+"|"+(em.season||s))))n.euroMondiale=null;
     M.v=Object.keys(n).length?{...p,...n}:p;_mem4026.set(M.v,{a,v:M.v});return M.v;}catch(_e){return p;}}
 /* la lista si e' aperta: la riga di registro rimasta in attesa si scrive adesso, e in campo non si ripete l'avviso */
+/* [giro 4088 · PO-4315, Antonio 01/01 «la parata con i tifosi del club, dopo una stagione di trofei, deve avvenire prima della competizione con la nazionale
+   e non dopo, altrimenti non ha senso»] Prima la parata viveva solo nella fine stagione, che si chiude DOPO l'estate: negli anni con Europeo, Mondiale o Coppa
+   delle Nazioni l'ordine era campionato → lista del CT → torneo → parata. Ora alla W.39, se il club ha vinto (stesse regole della fine stagione: primo in
+   classifica o coppa europea; da svincolato niente) e il torneo della Nazionale deve ancora cominciare (la lista e' in attesa, o nessuna gara giocata), il
+   tasto grande porta prima alla parata; vista, p.parata4088 = stagione e la fine stagione non la ripete. Torneo gia' cominciato (salvataggi di prima): la
+   parata resta a fine stagione, come prima. Negli anni senza torneo niente cambia. Rosso __CPM_NO_G4088. */
+function _g4088(){return !(typeof window!=='undefined'&&window.__CPM_NO_G4088);}
+function vista4088(p,s){return _g4088()&&!!p&&p.parata4088!=null&&p.parata4088===(s==null?(p.season||1):s);}
+function parata4088(p){try{if(!_g4088()||!p||(p.proStatus||"u18")!=="pro"||(p.week||1)<=38)return null;const sn=p.season||1;
+    if((p.seasonClosedAt||0)===sn||vista4088(p,sn)||(typeof svincAnno1353==='function'&&svincAnno1353(p,sn)))return null;
+    const st=ordinaClassifica259(p.standings||[],(a,b)=>b.pts-a.pts||b.gd-a.gd||b.gf-a.gf),c=p.club||{},i=st.findIndex(t=>t.id===(c.id||c.n)||(t.n||t.name)===(c.n||c.name));
+    const camp=i===0&&st.some(t=>(t.played||0)>0),eu=!!(p.euro&&p.euro.champion);if(!camp&&!eu)return null;
+    const q=p.nationsCupQueue,em=p.euroMondiale;let t=null;
+    if(q&&q.active&&!q.done){if(!(q.matchIdx||0))t="la Coppa delle Nazioni";}
+    else if(em&&em.active&&!em.done){if(em.phase==="group"&&!(em.groupMatchIdx||0)&&!(em.matches||[]).length&&!_emInAttesa(em,p))t=(em.type==="Mondiale"?"il Mondiale":"l'Europeo");}/* torneo gia' cominciato: la parata resta a fine stagione */
+    else{const a=typeof attesa4026==='function'?attesa4026(p):null;if(a&&a.nome)t=/Mondiale/.test(a.nome)?"il Mondiale":/Europeo/.test(a.nome)?"l'Europeo":/Nazioni/.test(a.nome)?"la Coppa delle Nazioni":"il torneo della Nazionale";}
+    if(!t)return null;
+    const di={"l'Europeo":"dell'Europeo","il Mondiale":"del Mondiale","la Coppa delle Nazioni":"della Coppa delle Nazioni"}[t]||"del torneo della Nazionale";
+    return{season:sn,club:c,camp,euroWin:eu,torneo:t,di,isChampion:camp,euro:eu?p.euro:null};}catch(_e){return null;}}
+/* la parata vista: la riga di registro e il diario dicono che e' venuta prima della partenza */
+function fatta4088(p,d){if(!d)return p;const n=(d.club&&(d.club.n||d.club.name))||"club",sn=d.season||p.season||1,cosa=d.camp&&d.euroWin?"scudetto e coppa europea":d.euroWin?"la coppa europea":"lo scudetto";
+  return{...p,parata4088:sn,log:[`🚌 Parata con i tifosi del ${n} per ${cosa}: adesso ${d.torneo}.`,...(p.log||[])].slice(0,60),
+    diary:capDiary([...(p.diary||[]),{season:sn,week:39,type:"parata4088",e:"🚌",headline:"La città in festa",body:`Parata del ${n} per ${cosa}, prima di partire per ${d.torneo}.`,color:TH.goldText}])};}
 function rivela4026(p){const L=p.lista4026,n={...p,vista4026:(p.season||1)+"|"+(p.week||1)};delete n.lista4026;return L&&L.log?{...n,log:[L.log,...(p.log||[])].slice(0,60)}:n;}
 /* nella Home, al posto della prossima partita: la stessa carta per tutti */
 function Lista4026({player,per,nome}){const nd=NAT_DATA[player.nation||"Italia"]||{flag:"🏳️"};
@@ -108956,7 +108982,7 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
       const k=e.key.toUpperCase();
       // Tab shortcuts: 1-5 or letters
       if(k==="P"&&screen==="dashboard"){e.preventDefault();if(getThisWeekMatchday())startMatch();}
-      else if(k==="A"&&screen==="dashboard"){e.preventDefault();{const _a=attesa4026(player);if(_a&&_a.pronta){handleContinua();return;}}const mdA=getThisWeekMatchday();if(mdA&&player.weekLived){setShowMatchPrompt(mdA);}else{setShowAdvanceConfirm(true);}}
+      else if(k==="A"&&screen==="dashboard"){e.preventDefault();{const _a=attesa4026(player);if((_a&&_a.pronta)||parata4088(player)/* [giro 4088] */){handleContinua();return;}}const mdA=getThisWeekMatchday();if(mdA&&player.weekLived){setShowMatchPrompt(mdA);}else{setShowAdvanceConfirm(true);}}
       else if(k==="S"){e.preventDefault();doSave();}
       else if(k==="F"){e.preventDefault();goTab("standings");}
       else if(k==="C"){e.preventDefault();goTab("calendar");}
@@ -109981,6 +110007,7 @@ const getThisWeekMatchday=()=>{
     if(continuaBusyRef.current)return; // debounce rapid keypresses
     continuaBusyRef.current=true;
     setTimeout(()=>{continuaBusyRef.current=false;},_r23?600:1200); // unlock
+    {const _p4088=parata4088(player);if(_p4088){apriParata4088(_p4088);return;}}/* [giro 4088] prima la parata del club, poi la lista del CT */
     {const _a=attesa4026(player);if(_a&&_a.pronta){apriLista4026(_a);return;}}/* [giro 4026] prima esce la lista, poi si sa se si gioca */
     // Injured flow: rehab session if week not lived, else advance week
     if(player.injured){
@@ -110011,7 +110038,7 @@ const getThisWeekMatchday=()=>{
   const nov2729Ref=useRef(null);
   useEffect(()=>{const nv=nov2729Ref.current;if(!nv||screen!=="dashboard")return;nov2729Ref.current=null;const s=player.season||1,w=player.week||1;
     setPlayer(p=>(p.nov2729&&p.nov2729.s===s&&p.nov2729.w===w)||(p.season||1)!==s||(p.week||1)!==w?p:applica2729(p,nv));});// eslint-disable-line
-  const _occupata2391=()=>!!((attesa4026(player)||{}).pronta/* [giro 4026] la lista la apri tu */||["match","careerEnd","clubPresentation","nationalCallup","proTransition","seasonAwards","seasonEnd"].indexOf(screen)>=0||salta163||tab!=="dashboard"||openingPending().length||weekLiveModal||showMatchPrompt||transferOffer||agentIntro||milestoneModal||careerMomentModal||negoModal||presEvent||ritiroEvent||interviewModal||monthlyReviewModal||nationalCallupData||richiamo198||svinc198||(coachModal&&!coachModal.chosen)||(player.agentCheckin&&player.agentCheckin.due&&player.hasAgent)||scenaDom1308()||document.querySelector('.cpm-velo150'));/* [giro 2391] un'altra finestra o un'altra schermata: niente parte da solo */
+  const _occupata2391=()=>!!((attesa4026(player)||{}).pronta/* [giro 4026] la lista la apri tu */||parata4088(player)/* [giro 4088] */||screen==="parata4088"||["match","careerEnd","clubPresentation","nationalCallup","proTransition","seasonAwards","seasonEnd"].indexOf(screen)>=0||salta163||tab!=="dashboard"||openingPending().length||weekLiveModal||showMatchPrompt||transferOffer||agentIntro||milestoneModal||careerMomentModal||negoModal||presEvent||ritiroEvent||interviewModal||monthlyReviewModal||nationalCallupData||richiamo198||svinc198||(coachModal&&!coachModal.chosen)||(player.agentCheckin&&player.agentCheckin.due&&player.hasAgent)||scenaDom1308()||document.querySelector('.cpm-velo150'));/* [giro 2391] un'altra finestra o un'altra schermata: niente parte da solo */
   const vai2391Ref=useRef(null);const[tick2391,setTick2391]=useState(0);const[via2391,setVia2391]=useState(0);
   /* [giro 4032] la settimana che parte da sola ha il suo velo da quando il gioco lo sa: sul telefono lento (o sul banco carico) prepararla costa 1-2 s di calcolo e intanto si vedeva la Home toccabile. Si toglie quando arriva la finestra, 1,5 s dopo che la settimana e' partita, o al massimo dopo 8 s */
   const _sub4032=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G4032);const[parte4032,setParte4032]=useState(0);
@@ -113467,6 +113494,7 @@ const getThisWeekMatchday=()=>{
         if(_dopo)return null;return(<div style={{marginBottom:_sb(SP.md)}}><TitoloV2 cpm="stagione-v2" occhiello={(lg?lg+" \u00b7 ":"")+"St. "+(player.season||1)} titolo={tab==="standings"?"Classifica":tab==="calendar"?"Calendario":"Coppe"}
           destra={tab==="standings"&&gap?<div style={{display:"flex",flexDirection:"column",alignItems:"flex-end",gap:6}}><span data-cpm="vetta-v2" data-ob298={r298?r298.ob+"/"+r298.usato:undefined} className="cpm-num" style={{...fsTV(FS.title,FW.bold),color:mi===0?TINTE.oro:TINTE.testo,textTransform:"uppercase"}}>{gap}</span><FormaV2 lista={player.matchHistory} lato={20}/></div>:null}/></div>);};
   const getContinuaState=()=>{
+    {const _p=parata4088(player);if(_p)return{label:"🚌 La parata dei campioni",sub:"Prima "+_p.di+", la festa con i tifosi",color:TH.goldText,disabled:false,action:"parata4088"};}/* [giro 4088] prima la parata, poi la lista */
     {const _a=attesa4026(player);if(_a&&_a.pronta)return{label:"📋 Segui le convocazioni",sub:"Il CT annuncia la lista per "+_a.per,color:TH.txBlue,disabled:false,action:"lista4026"};}/* [giro 4026] stesse parole per chi e' chiamato e per chi no */
     if(player.injured){
       const iWeeks=player.injuryWeeks||1;
@@ -115981,6 +116009,11 @@ const getThisWeekMatchday=()=>{
       if(r&&r.avviso)setTimeout(()=>notify(r.avviso,TH.accent),50);}}catch(_e){}
     setScreen("match");};
   /* [giro 4026 · PO-4253] il tasto «Segui le convocazioni»: apre la lista (con te o senza di te) e torna alla Home, dove solo adesso compare la partita */
+  /* [giro 4088 · PO-4315] la parata della W.39, prima della lista del CT: i dati si fissano all'apertura; vista (Continua) si segna sul salvataggio */
+  const[par4088,setPar4088]=useState(null);
+  const apriParata4088=(d)=>{try{if(!d||festa848)return false;setPar4088({...d,rosa:rosaParata2452({...player,club:d.club,season:d.season})});setScreen("parata4088");return true;}catch(_e){return false;}};
+  const chiudiParata4088=()=>{const d=par4088;setPar4088(null);if(d)setPlayer(p=>vista4088(p,d.season)?p:fatta4088(p,d));setScreen("dashboard");};
+  useEffect(()=>{if(screen!=="dashboard"||typeof preparaParata3441!=='function')return;const d=parata4088(player);if(!d)return;return dopoVelo3441(()=>preparaParata3441({...d,prima4088:1},player),presto3625);},[screen,player.season,player.week,player.parata4088]);// eslint-disable-line
   const apriLista4026=(a)=>{try{if(!a||festa848)return false;const r=a.r;
       if(a.fuori){let d=r.dati;if(d.scena2461.tipo==="torneo"&&!(typeof sala3246==='function'&&sala3246(player,d)))d=dati3988(player,{comp:r.torneo,avv:[]},"",r.motivo)||d;/* dove il 3D non parte: la versione breve */
         setPlayer(rivela4026);setFesta848({dati:d,chiavi:r.chiavi,fuori3247:r});}
@@ -116594,7 +116627,7 @@ const getThisWeekMatchday=()=>{
      presentazione, fine stagione. Un solo effetto dichiara quale cerimonia e' in scena (null = nessuna) e l'AudioMgr accende o
      spegne il brano; rosso __CPM_NO_G161 = nessuna musica, come prima. Prima dei return anticipati: ordine degli hook invariato. */
   const _fin3516=_g3516()&&screen==="seasonEnd"&&seasonEndData?esito3516(seasonEndData,player):null;/* [giro 3516] la musica di fine stagione segue l'esito */
-  const _cer161=(screen==="seasonAwards"&&seasonAwardsData)?"premiazioni":(screen==="convocazione848"&&festa848&&festa848.dati&&festa848.dati.scena2461&&_g2461())?(festa848.sala3246===1||(festa848.dati.scena2461.tipo==="breve"&&festa848.dati.scena2461.fuori)?null:"presentazione")/* [giro 3246] in salotto si sente la TV, non la musica */:/* [giro 2461] la lista dei convocati ha la sua musica */presEvent?"presentazione":(screen==="clubPresentation"&&presentationData&&!((firma1019||infScena1018)&&!(typeof window!=="undefined"&&window.__CPM_NO_G2696)))?/* [giro 2696] firma e visite stanno SOPRA la presentazione gia' montata: il suo brano parte quando si vede */"presentazione":(screen==="seasonEnd"&&seasonEndData)?(_fin3516&&_fin3516!=="festa"?null:"finestagione"):null;
+  const _cer161=(screen==="seasonAwards"&&seasonAwardsData)?"premiazioni":(screen==="convocazione848"&&festa848&&festa848.dati&&festa848.dati.scena2461&&_g2461())?(festa848.sala3246===1||(festa848.dati.scena2461.tipo==="breve"&&festa848.dati.scena2461.fuori)?null:"presentazione")/* [giro 3246] in salotto si sente la TV, non la musica */:/* [giro 2461] la lista dei convocati ha la sua musica */presEvent?"presentazione":(screen==="clubPresentation"&&presentationData&&!((firma1019||infScena1018)&&!(typeof window!=="undefined"&&window.__CPM_NO_G2696)))?/* [giro 2696] firma e visite stanno SOPRA la presentazione gia' montata: il suo brano parte quando si vede */"presentazione":(screen==="seasonEnd"&&seasonEndData)?(_fin3516&&_fin3516!=="festa"?null:"finestagione"):(screen==="parata4088"&&par4088)?"finestagione"/* [giro 4088] */:null;
   useEffect(()=>{try{let _b=null;if(_cer161==="presentazione"&&screen!=="convocazione848"){const _arr=!presEvent&&!!presentationData,_c=(_arr?presentationData.club:player.club)||{};_b=AudioMgr.brano2562(livello2413(_c),Math.abs(hashStr(String(_c.id||_c.n||"x")))%2+(player.season|0)+(_arr?1:0));}/* [giro 2562] la musica segue il club; l'arrivo non ha quella della squadra dello stesso anno */AudioMgr.ceremony(_cer161,_b);}catch(_e){}return()=>{try{AudioMgr.ceremony(null);}catch(_e){}};},[_cer161]);
   useTema2696((richiamo198||negoModal||cess870)&&screen==="dashboard"?"presidente":null);/* [giro 2696] richiami, trattativa e cessione */
   useTema2696(_fin3516==="giu"?"sconfitta":_fin3516==="cosi"?"sfida":null);/* [giro 3520] */
@@ -116747,6 +116780,7 @@ const getThisWeekMatchday=()=>{
   if(ritiroEvent)return _ritOverlay;
 
 
+  if(screen==="parata4088"&&par4088)return(<VistaParata4088 club={par4088.club} euroWin={par4088.euroWin} player={player} rosa={par4088.rosa} prima={par4088.torneo} onContinue={chiudiParata4088}/>);/* [giro 4088] */
   if(screen==="seasonEnd"&&seasonEndData)return(
     <div style={{width:"100%"}}>
       <SeasonEndScreen data={seasonEndData} player={player} notifBusy={notifPending||attesa1548} avvisi1548={riep1548} onChiudiAvvisi1548={()=>setRiep1548([])} onNewSeason={doStartNewSeason} onRetire={(player.retireAnnounced===(player.season||1)||(player.age||17)>=35)?doRetire:undefined} farewell={player.retireAnnounced===(player.season||1)}/>
