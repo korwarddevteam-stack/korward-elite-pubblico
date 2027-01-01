@@ -10700,18 +10700,20 @@ function SeasonAwardsScreen({awards,player,season,club,onContinue,richiesta}){/*
         const _fuori2246=!(typeof window!=='undefined'&&window.__CPM_NO_G2246)&&!_galaSeq.some(a=>(a.rows||[]).some(r=>r&&r.isPlayer));
         const _breve2388=_fuori2246&&!(typeof window!=='undefined'&&window.__CPM_NO_G2388);
         const _rv199=(typeof window!=='undefined'&&window.__CPM_NO_BUSTA199)?3:busta199;
+        const _s4119=_g4119()?serata4119(player,season):null,_f4119=(k,j,vecchia)=>_s4119?_s4119.frase(k,j):vecchia;
         return(<div data-cpm="gala51" style={{position:"fixed",inset:0,zIndex:9997,background:"#07060c"}}>
           <ScenaPronta3441 k="gala" firma={firmaGala3466(player,season)}><GalaStage3D beat={mom&&_rv199>=3?3:0} act={mom?mom.i:(g51===0?0:1)} heroWins={!!mom&&_rv199>=3&&!!(mom.a.rows&&mom.a.rows[0]&&mom.a.rows[0].isPlayer)} avatarId={player.avatarId||0} seed={_semeGala1912(player&&player.name,season)} senzaCorpi={false}/></ScenaPronta3441>
           <div style={{position:"absolute",inset:0,background:"linear-gradient(180deg,rgba(7,6,12,0.45) 0%,rgba(7,6,12,0) 16%,rgba(7,6,12,0) 60%,rgba(7,6,12,0.7) 100%)",pointerEvents:"none"}}/>
           <div style={{position:"absolute",top:"calc(14px + env(safe-area-inset-top, 0px))",left:0,right:0,textAlign:"center",fontSize:FS.caption,fontWeight:FW.bold,color:"#d4a017",textTransform:"uppercase",letterSpacing:2.4}}>
-            {mom?`Premio · ${mom.a.title}`:breve?"I vincitori della serata":rie?"Gli altri premi della serata":`La notte del Galà · Stagione ${season}`}</div>
+            {mom?`Premio · ${mom.a.title}`:breve?"I vincitori della serata":rie?"Gli altri premi della serata":`La notte del Galà · Stagione ${season}`}
+            {_s4119&&!mom&&!breve&&!rie&&<div data-cpm="sala4119" style={{marginTop:3,fontSize:FS.caption,fontWeight:FW.medium,color:"rgba(255,255,255,0.78)",textTransform:"none",letterSpacing:0.4}}><span>{_s4119.sala}</span>{_s4119.citta&&<React.Fragment> · <span>{_s4119.citta}</span></React.Fragment>}</div>}</div>
           <div data-cpm="gala51-fascia" style={{position:"absolute",left:12,right:12,bottom:"calc(16px + env(safe-area-inset-bottom, 0px))",maxWidth:460,margin:"0 auto",display:"flex",flexDirection:"column",gap:6}}>
             {g51===0&&(<React.Fragment>
               <span style={{alignSelf:"flex-start",background:(_no108("22")?TH.primary:TINTE.oro),color:(_no108("22")?"#fff":TINTE.bg),fontSize:FS.caption,fontWeight:FW.black,letterSpacing:1.6,textTransform:"uppercase",padding:"3px 9px",borderRadius:RAD.xs}}>{(()=>{const Nt=(typeof window!=="undefined"&&window.__CPM_NO_PICCOLI85)?N:_mom201.filter(x=>(!(typeof window!=="undefined"&&window.__CPM_NO_G1354))?!!(x.a.rows&&x.a.rows[0]&&x.a.rows[0].isPlayer):(x.a.rows||[]).some(r=>r&&r.isPlayer)).length;/* [giro 1354 · PO-1581] «1 è per te» conta i premi VINTI (primo della busta), non i podi: col 2° posto all'MVP la serata diceva «1 è per te» e poi il premio andava a un altro. Rosso __CPM_NO_G1354. */return `Stasera ${_galaSeq.length} ${_galaSeq.length===1?"premio":"premi"}`+(Nt===0&&!(typeof window!=="undefined"&&window.__CPM_NO_PICCOLI85)?"":` · ${Nt===0?"nessuno per te":Nt===1?"1 è per te":Nt+" sono per te"}`);})()}</span>
               <div style={{background:(_no108("02")?"rgba(255,255,255,0.95)":TINTE.sup),border:"1px solid "+(_no108("02")?"transparent":TINTE.bordo),borderRadius:RAD.sm,padding:"8px 10px",display:"flex",alignItems:"center",gap:10,boxShadow:"0 6px 18px rgba(0,0,0,0.4)"}}>
                 {(()=>{try{return <Figurina tipo="giornalista_f" chiave="Chiara Loreti" larg={30}/>;}catch(_e){return null;}})()}
                 <div style={{minWidth:0}}>
-                  <div style={{fontSize:FS.small,fontWeight:FW.bold,color:TH.text}}>{_fuori2246?"Stasera non sei fra i primi tre":N>0?"Chiara Loreti apre la prima busta":"Chiara Loreti e Tommaso Varesi presentano la serata"}</div>
+                  <div style={{fontSize:FS.small,fontWeight:FW.bold,color:TH.text}}>{_fuori2246?"Stasera non sei fra i primi tre":N>0?_f4119('prima',0,"Chiara Loreti apre la prima busta"):_f4119('apre',0,"Chiara Loreti e Tommaso Varesi presentano la serata")}</div>
                   <div style={(typeof window!=="undefined"&&window.__CPM_NO_MOD230)?{fontSize:FS.caption,color:TH.muted,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}:{fontSize:FS.caption,color:TH.muted,lineHeight:1.4}}>{_galaSeq.map(a=>a.title).join(" · ")}</div>{/* [7.999.162 PO-230, collaudo 161] l'elenco dei premi della serata va a capo invece di finire tagliato a 360-412 px. Rosso __CPM_NO_MOD230 */}
                 </div>
               </div>
@@ -10729,7 +10731,7 @@ function SeasonAwardsScreen({awards,player,season,club,onContinue,richiesta}){/*
               <div data-cpm="busta199" data-rev={_rv199} style={{background:(_no108("02")?"rgba(255,255,255,0.95)":TINTE.sup),border:"1px solid "+(_no108("02")?"transparent":TINTE.bordo),borderRadius:RAD.sm,padding:"8px 10px",display:"flex",flexDirection:"column",gap:6,boxShadow:"0 6px 18px rgba(0,0,0,0.4)"}}>
                 <div style={{display:"flex",alignItems:"center",gap:10}}>
                   {(()=>{try{return <Figurina tipo="giornalista_f" chiave="Chiara Loreti" larg={30}/>;}catch(_e){return null;}})()}
-                  <div style={{fontSize:FS.small,fontWeight:FW.bold,color:TH.text}}>{_rv199===0?"Chiara Loreti apre la busta…":"E il premio va a…"}</div>
+                  <div style={{fontSize:FS.small,fontWeight:FW.bold,color:TH.text}}>{_rv199===0?_f4119('busta',g51,"Chiara Loreti apre la busta…"):_f4119('podio',g51,"E il premio va a…")}</div>
                 </div>
                 {_pos.map(q=>{const c=rows[q.k];if(!c||_rv199<(q.k===2?1:2))return null;return(
                   <div key={q.k} style={{display:"flex",alignItems:"center",gap:8,fontSize:FS.small,color:TH.text,minWidth:0,animation:"logoIn 0.45s ease-out"}}>
@@ -12238,6 +12240,24 @@ function _semeVario1912(h){h=Math.abs(h|0)>>>0;return _g1912()&&typeof _mix32===
 /* [giro 3466 · PO-3693] la serata dei premi si monta di nascosto nella Home a campionato finito, prima di «Chiudi la stagione». Rosso __CPM_NO_G3466 */
 function firmaGala3466(p,sn){return [p&&p.name,sn||1,p&&p.avatarId||0].join('|');}
 function preparaGala3466(p){if(typeof window!=='undefined'&&(window.__CPM_NO_G3466||window.__CPM_NO_GALA51))return false;const sn=p&&p.season||1;return preparaScena3441('gala',<GalaStage3D beat={0} act={0} heroWins={false} avatarId={p&&p.avatarId||0} seed={_semeGala1912(p&&p.name,sn)} senzaCorpi={false}/>,firmaGala3466(p,sn));}
+/* [giro 4119 · PO-4346, Antonio 01/01/2027 «Il galà di fine stagione deve essere sempre un po' diverso, ad esempio location, ospiti o quant'altro, altrimenti diventa
+   ripetitivo»; scelta sua 11:18 «Tutte e quattro» = oggi solo SALA E TESTI] OGNI ANNO UNA SALA E UNA CITTA' DIVERSE, E I PRESENTATORI NON DICONO LE STESSE PAROLE. Prima il titolo
+   era sempre «La notte del Galà · Stagione N» e le quattro frasi della serata sempre uguali. Ora la serata si tiene in una delle 8 sale inventate (passo 3 su 8: mai la stessa
+   dell'anno prima, tutte prima di ripetersi) in una citta' del campionato (una di quelle che il gioco disegna gia', mai la stessa dell'anno prima se ce n'e' piu' d'una), e ogni
+   frase ha 4 varianti che cambiano con la stagione (e con la busta: due buste di fila non dicono la stessa cosa). Dipende solo da nome e stagione: riaprendo l'app la serata e'
+   la stessa, niente nel salvataggio. Presentatori, palco, luci e ospiti restano come sono (dopo la produzione). Rosso window.__CPM_NO_G4119 = la serata di prima. */
+const _g4119=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G4119);
+const SALE4119=["Teatro Aurora","Padiglione delle Vele","Auditorium Stella Polare","Villa Belvedere","Salone degli Specchi","Nuovo Teatro Lirico","Galleria delle Arti","Terrazza Panorama"];
+const FRASI4119={
+  apre:["Chiara Loreti e Tommaso Varesi presentano la serata","Chiara Loreti e Tommaso Varesi salgono sul palco","Luci in sala: Chiara Loreti e Tommaso Varesi danno il via","Chiara Loreti e Tommaso Varesi accolgono gli ospiti"],
+  prima:["Chiara Loreti apre la prima busta","Si comincia: Chiara Loreti ha in mano la prima busta","Silenzio in sala, Chiara Loreti prende la prima busta","Tommaso Varesi passa la prima busta a Chiara Loreti"],
+  busta:["Chiara Loreti apre la busta…","Chiara Loreti rompe il sigillo…","La busta è nelle mani di Chiara Loreti…","Chiara Loreti legge il biglietto…"],
+  podio:["E il premio va a…","Ecco chi è salito sul podio…","La classifica, dal terzo posto…","Tensione in sala…"]};
+function serata4119(player,season){try{const sn=Math.max(1,season|0||1),h=(typeof hashStr==='function'?hashStr(String(player&&player.name||'H')+'|serata4119'):7)>>>0;
+  const lg=player&&player.club&&player.club.lg,C=(typeof CITTA2508!=='undefined'&&CITTA2508)||{},cit=[];
+  if(lg&&typeof CLUBS!=='undefined')for(const c of CLUBS){const n=c&&c.lg===lg&&C[c.id]&&C[c.id].nome;if(n&&cit.indexOf(n)<0)cit.push(n);}cit.sort();
+  const frase=(k,j)=>{const L=FRASI4119[k];return L[(h+sn+(j|0))%L.length];};
+  return {sala:SALE4119[(h+sn*3)%SALE4119.length],citta:cit.length?cit[(h+sn)%cit.length]:null,frase};}catch(_e){return null;}}
 function _semeGala1912(nome,sn){return _g1912()?_semeVario1912(hashStr(String(nome||"H")+"|gala3d|"+(sn||1))):7;}
 function _oraRitiro1911(seme){const r=(((Math.imul((seme+Math.imul(9001,2654435761))>>>0,1664525)+1013904223)>>>0)/4294967296);return r<0.5?"day":"dusk";}
 function _paes1911(plan){const c=String((plan&&plan.loc&&plan.loc.clima)||"")+" "+String((plan&&plan.loc&&plan.loc.n)||"");
