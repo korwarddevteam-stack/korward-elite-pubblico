@@ -1,7 +1,7 @@
 # «Vai al prossimo momento» a 8 settimane alla volta
 
 Richiesta di Antonio, 01/01/2027 01:41 (Roma): «il vai al prossimo momento deve essere limitato a 8 settimane alla volta».
-Voce nuova: numero di giro e PO da assegnare dal treno.
+Giro 4097 / PO-4324 (numeri dal treno), nella 847.
 
 ## Cosa fa adesso
 - Un tocco porta avanti il calendario di **8 settimane al massimo**. Se prima arriva un momento vero (partita chiave, mercato,
