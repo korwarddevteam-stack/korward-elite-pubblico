@@ -1563,7 +1563,7 @@ function pickInterviewByCtx(p,matchResult=null,escludi183=null){/* [giro 183] es
   if(!_noG2850()){const P2850=pool.filter(q=>!temaChiusoSett2850(q,p));if(P2850.length&&P2850.length<pool.length){pool.length=0;P2850.forEach(x=>pool.push(x));}}/* [giro 2850] niente storie chiuse dal verdetto di oggi */
   const fresh=pool.filter(q=>!_recentInterviewQs.includes(q.q));
   if(!matchResult&&campionatoNonIniziato1024(p)){const P0=pool.filter(senzaPassato1024);if(P0.length){pool.length=0;P0.forEach(x=>pool.push(x));fresh.length=0;pool.filter(q=>!_recentInterviewQs.includes(q.q)).forEach(x=>fresh.push(x));}}/* [giro 1024] */
-  if(escludi183){const f2=pool.filter(q=>!escludi183.has(hIv183(q)));if(!f2.length)return null;const f3=f2.filter(q=>!_recentInterviewQs.includes(q.q));const ch=(f3.length?f3:f2)[Math.floor(Math.random()*(f3.length||f2.length))];_recentInterviewQs.push(ch.q);if(_recentInterviewQs.length>10)_recentInterviewQs.shift();return{q:ch,paper:NEWSPAPERS[Math.floor(Math.random()*NEWSPAPERS.length)]};}
+  if(escludi183){const f2=nuove4078(pool.filter(q=>!escludi183.has(hIv183(q))),p);if(!f2||!f2.length)return null;/* [giro 4078] prima le mai fatte in carriera */const f3=f2.filter(q=>!_recentInterviewQs.includes(q.q));const ch=(f3.length?f3:f2)[Math.floor(Math.random()*(f3.length||f2.length))];_recentInterviewQs.push(ch.q);if(_recentInterviewQs.length>10)_recentInterviewQs.shift();return{q:ch,paper:NEWSPAPERS[Math.floor(Math.random()*NEWSPAPERS.length)]};}
   const chosen=(fresh.length?fresh:pool.length?pool:INTERVIEW_QS)[Math.floor(Math.random()*((fresh.length||pool.length)||INTERVIEW_QS.length))];
   _recentInterviewQs.push(chosen.q);
   if(_recentInterviewQs.length>10)_recentInterviewQs.shift();
@@ -1935,6 +1935,15 @@ function fatti183(p,r,posta){
   if(/Contratto/.test(L))f.add("f_contratto");
   if(/Coppa europea/.test(L))f.add("f_europa");else if(/Coppa/.test(L)&&!f.has("f_nazionale")&&!f.has("f_europa"))f.add("f_coppa");
   if(/Nazionale/.test(L))f.add("f_nazionale");
+  if(!_no4078()){try{const S=storia4078(p,r);/* [giro 4078] la tua serie: digiuno, gol di fila, risultati di fila */
+    if(g>0&&S.digPrima>=3&&_ATT4078(p)){f.add("f_digiuno_rotto");f._n4078={digiunoRotto:S.digPrima};}
+    else if(g===0&&S.dig>=4&&_ATT4078(p)){f.add("f_digiuno");f._n4078={digiuno:S.dig};}
+    if(g>0&&S.ser>=3){f.add("f_serie_gol");f._n4078={...(f._n4078||{}),serieGol:S.ser};}
+    if(r.won&&S.diff>=3)f.add("f_goleada");else if(!r.won&&!r.drew&&S.diff>=3)f.add("f_batosta");
+    if(r.won&&S.sv>=4){f.add("f_serie_v");f._n4078={...(f._n4078||{}),serieV:S.sv};}else if(!r.won&&!r.drew&&S.ss>=3){f.add("f_serie_s");f._n4078={...(f._n4078||{}),serieS:S.ss};}
+    if((p.proStatus||"u18")==="pro"&&r.opponent&&typeof ritrovi4027==="function"){const op=(typeof CLUBS!=="undefined")?CLUBS.find(c=>c&&!c.isU18&&c.n===r.opponent):null;
+      const R=op?(ritrovi4027(p,op)||[]).filter(x=>x&&(x.tipo==="ex"||x.tipo==="compagno")):[];if(R.length){f.add("f_ritrovi");f._n4078={...(f._n4078||{}),ex:R[0].n};}}
+  }catch(_e){}}
   return f;
 }
 const _POSTA183=["f_titolo_vinto","f_salvo","f_retro","f_derby","f_ex","f_rivale","f_vertice","f_titolo","f_salvezza","f_scontro","f_finale","f_presenze","f_traguardo_gol","f_rientro","f_contratto","f_coppa","f_europa","f_nazionale"];
@@ -1953,10 +1962,11 @@ function testoRivale378(p,q){try{
   const chi=n>=3?`il tuo rivale da ${n} stagioni`:n===2?"il tuo rivale dalla scorsa stagione":"il tuo rivale";
   return{...q,q:String(q.q).replace("il tuo rivale di sempre",chi),_q378:q._q378||q.q};
 }catch(_e){return q;}}
-const hIv183=q=>hashStr(String((q&&(q._q378||q.q))||q||""));
+const hIv183=q=>hashStr(String((q&&(q._q378||q._q4078||q.q))||q||""));/* [giro 4078] la domanda vestita (numeri, aggancio) conta come la sua originale */
 function memSetIv183(p){const m=p&&p.ivMem183;return new Set((m&&m.s===(p.season||1)&&Array.isArray(m.h))?m.h:[]);}
 function memIv183(p,q){const sn=(p&&p.season)||1;const m=p&&p.ivMem183;const h=(m&&m.s===sn&&Array.isArray(m.h))?m.h:[];const k=hIv183(q);
-  return{...p,ivMem183:{s:sn,h:h.indexOf(k)>=0?h:[...h,k].slice(-400)}};}
+  const c0=(m&&Array.isArray(m.c))?m.c:[];/* [giro 4078] memoria di CARRIERA: ordine dell'ultimo uso, la piu' vecchia in testa */
+  return{...p,ivMem183:{s:sn,h:h.indexOf(k)>=0?h:[...h,k].slice(-400),...(_no4078()?(m&&m.c?{c:m.c}:{}):{c:[...c0.filter(x=>x!==k),k].slice(-500)})}};}
 const _okIv183=(q,p,v)=>{if((p.proStatus||"u18")!=="pro"&&q.y!==1)return false;if(!q.cond)return true;try{return !!q.cond(p,v);}catch(e){return false;}};
 function _pickSeed183(pool,seed){return pool.length?pool[hashStr(seed)%pool.length]:null;}
 /* [giro 211 · PO-473] il PO dal telefono, dopo una SCONFITTA con ELIMINAZIONE agli ottavi di coppa europea: «Serata europea.
@@ -2114,7 +2124,10 @@ function poolPost183(p,r,posta){
   /* [giro 211] a eliminazione diretta, fra i fatti della posta prima quelli che parlano dell'esito del turno */
   const tierA0=(es&&(es.ko||(es.girone&&!_no222iv())))?tierA.filter(q=>!!q.e211&&q.e211.indexOf("nessuno")<0):[];
   const tA2850=(a2850.titolo||a2850.salvezza||a2850.retro)?tierA.filter(q=>!!q.t2850):[];/* [giro 2850] il verdetto appena scritto e' la notizia */
-  const pool=tierA0.length?tierA0:tA2850.length?tA2850:tierA.length?tierA:tierB.length?tierB:tierC1.length?tierC1:tierC;
+  /* [giro 4078] la notizia del turno (passa, eliminato, campione) e il verdetto restano davanti a tutto; negli altri casi vince il
+     livello piu' specifico che ha ancora una domanda MAI fatta in carriera, e solo se non ce n'e' nessuna si ripete la piu' vecchia */
+  const _ord=[tierA,tierB,tierC1,tierC],_mai=_no4078()?null:_ord.find(t=>t.length&&mai4078(t,p).length);
+  const pool=tierA0.length?nuove4078(tierA0,p):tA2850.length?nuove4078(tA2850,p):_mai?mai4078(_mai,p):nuove4078(tierA.length?tierA:tierB.length?tierB:tierC1.length?tierC1:tierC,p);
   return{pool,tierA,tierB,tierC,esito:es,res};
 }
 function scegliPost183(p,r,posta){
@@ -2140,7 +2153,8 @@ function intervista183(p,md,r){try{
     if(_a2850&&_a2850.titolo)posta="🏆 Titolo vinto";else if(_a2850&&_a2850.retro)posta="📉 Retrocessione matematica";else if(_a2850&&_a2850.salvezza)posta="✅ Salvezza matematica";}
   const sorpresa=!posta&&(hashStr((p.name||"")+"|"+(p.season||1)+"|"+(p.week||1)+"|"+_avv259+"|sorpresa183")%8===0);
   if(!posta&&!sorpresa)return{si:false,motivo:"nessuna posta"};
-  const q=testoRivale378(p,scegliPost183(p,r,posta));/* [giro 378] */
+  let q=testoRivale378(p,scegliPost183(p,r,posta));/* [giro 378] */
+  if(q&&!_no4078()){const N=fatti183(p,r,posta)._n4078||{};const q2=riempi4078(q,N);if(q2)q=q2;else if(/\{(n|ex)\}/.test(String(q.q||"")))return{si:false,motivo:"numeri mancanti (4078)"};q=aggancio4078(q,p,r,(p.name||"")+"|"+(p.season||1)+"|"+(p.week||1)+"|"+(r.opponent||"")+"|post4078");}/* [giro 4078] */
   if(!q)return{si:false,motivo:"catalogo della stagione esaurito"};
   return{si:true,q,paper:NEWSPAPERS[hashStr((p.name||"")+"|"+(p.week||1)+"|carta183")%NEWSPAPERS.length],motivo:posta||"🎲 Sorpresa"};
 }catch(e){return{si:false,motivo:"errore "+(e&&e.message)};}}
@@ -2148,8 +2162,239 @@ function intervista183(p,md,r){try{
 function intervistaSett183(p){try{
   if(!_g183()){const iw=pickInterviewByCtx(p);return{q:iw.q,paper:iw.paper};}
   const iw=pickInterviewByCtx(p,null,memSetIv183(p));
+  {const tv=tvClub4078(p);if(tv)return tv;}/* [giro 4078] nei club grandi, a volte, la TV o la radio del club */
+  if(iw&&!_no4078())iw.q=aggancio4078(iw.q,p,null,(p.name||"")+"|"+(p.season||1)+"|"+(p.week||1)+"|sett4078");/* [giro 4078] */
   return iw?{q:iw.q,paper:iw.paper}:null;
 }catch(e){return null;}}
+/* [giro 4078 · PO-4305, Antonio 01/01 «Cerca di variare sempre le interviste pre-partita, post-partita e in generale. Sono sempre le
+   stesse domande e le stesse risposte. Alla lunga diventa noioso»] MISURATO PRIMA (sonda tests/visual/interviste-varieta.mjs, 4 stagioni
+   da professionista con gli handler veri): pre partita 27 conferenze con 7 domande diverse (74% ripetute, le 8 «prematch» tornano ogni
+   stagione), post partita 74 interviste con 42 domande (43% ripetute, una domanda torna dopo una mediana di 47 partite), settimana 10%.
+   La memoria del giro 183 vale per la STAGIONE: a stagione nuova si riparte da capo. ORA:
+   1) memoria di CARRIERA nel salvataggio (ivMem183.c, ordine dell'ultimo uso, campo additivo): fra le domande adatte escono prima quelle
+      mai fatte, poi quelle fatte da piu' tempo (`nuove4078`). Vale per post partita, settimana e pre partita, anche dopo aver chiuso il gioco;
+   2) pre partita: 40 domande nuove, quasi tutte legate alla situazione VERA (digiuno di gol, gol di fila, ultimo risultato, serie di
+      vittorie o sconfitte, prima o in fondo alla classifica, casa o trasferta, favoriti o sfavoriti, ex club, un ex compagno dall'altra
+      parte, derby, rientro dall'infortunio, contratto, titolo, salvezza, coppa, Europa, Nazionale, prima partita della stagione);
+   3) post partita: 11 domande nuove sui fatti della tua serie (digiuno rotto, digiuno che continua, gol di fila, vittoria larga,
+      batosta, serie di vittorie o sconfitte, ex compagno ritrovato);
+   4) l'aggancio del cronista: a volte, sulle domande generiche, il giornalista apre con un fatto vero («Quarta partita senza gol.»), in tre
+      voci diverse (asciutta, pungente, affettuosa), mai sullo stesso argomento della domanda.
+   Le risposte nuove hanno tre voci vere (chi fa squadra, chi si espone, chi si mette in discussione), non la stessa frase girata; gli
+   effetti restano quelli di oggi (stessi valori delle domande dello stesso tipo). Rosso __CPM_NO_G4078 = il comportamento di prima.
+   Guardiano tests/visual/interviste-4078.mjs. */
+function _no4078(){try{return typeof window!=="undefined"&&!!window.__CPM_NO_G4078;}catch(_e){return false;}}
+const _E4078={pre:[{m:3,t:3,p:2},{m:6,t:-2,p:5,f:1},{m:2,t:4,p:1,f:1}],pos:[{m:5,p:4,t:6},{m:9,p:8,t:-4},{m:3,p:3,t:8}],neg:[{m:-2,p:3,t:5},{m:-3,p:3,t:-4},{m:-2,p:2,t:7}]};
+/* una domanda: [fatti richiesti (tutti), testo, diplomatico, ambizioso, umile, effetti, giovanili ok] */
+function _iv4078(ctx,pv,q,d,a,u,e,y,nk,extra){const E=_E4078[e];return{ctx,...(pv&&pv.length?{pv4078:pv}:{}),...(nk?{nk4078:nk}:{}),...(y?{y:1}:{}),...(extra||{}),q,a:[
+  {tone:"diplomatico",txt:d,ef:{...E[0]}},{tone:"diretto",txt:a,ef:{...E[1]}},{tone:"umile",txt:u,ef:{...E[2]}}]};}
+const IV_PRE4078=[
+_iv4078(["prematch"],["digiuno"],"Sono {n} partite che non segni. Ci pensi quando entri in campo?","Ci penso il giusto. Il gol è un dettaglio: se la squadra gira, arriva da sé.","No. Chi ha sempre segnato torna a segnare, e oggi ho fame arretrata.","Sì, ci penso. Non mi nascondo: sotto porta devo fare di più.","pre",1,"digiuno"),
+_iv4078(["prematch"],["digiuno"],"Dicono che ti sei spento. Cosa rispondi a chi ha già smesso di aspettarti?","Li capisco, giudicare è il loro mestiere. Il mio è lavorare.","Rispondo in campo. Ricordatevi di questa domanda a fine partita.","Che hanno diritto di dirlo. Tocca a me fargli cambiare idea.","pre",0),
+_iv4078(["prematch"],["digiuno"],"In allenamento si dice che resti dopo gli altri a tirare in porta. Serve davvero?","Serve a non lasciare niente al caso. Poi la partita è un'altra cosa.","Servirà oggi. Ho preso la mira abbastanza a lungo.","Non lo so, ma quando le cose non vanno so fare solo questo: lavorare.","pre",1),
+_iv4078(["prematch"],["serieGol"],"Hai segnato nelle ultime {n} partite. La porta ti sembra più grande?","Sento la fiducia dei compagni: mi mettono nelle condizioni giuste.","La porta è sempre quella. Sono io che adesso la vedo prima degli altri.","Sono periodi, vanno e vengono. Lo so bene, e me lo godo finché dura.","pre",1,"serieGol"),
+_iv4078(["prematch"],["serieGol"],"Adesso ti conoscono tutti: oggi ti raddoppieranno. Hai pensato a come liberarti?","Se raddoppiano me, si libera un compagno. Va bene lo stesso.","Che raddoppino pure. Mi hanno già marcato in tre, prima di loro.","Dovrò muovermi di più e toccare meno palla. Ne ho parlato col mister.","pre",1),
+_iv4078(["prematch"],["dopoS"],"Arrivate da una sconfitta. Cosa vi siete detti nello spogliatoio in settimana?","Ci siamo guardati in faccia, con calma. Sappiamo cosa non ha funzionato.","Resta nello spogliatoio. Dico solo che oggi si vedrà la differenza.","Io ho parlato poco e ascoltato molto. Prima di chiedere agli altri, guardo me.","pre",1),
+_iv4078(["prematch"],["dopoS","casa"],"Dopo l'ultima sconfitta qualcuno ha fischiato. Li avete sentiti?","Li abbiamo sentiti e li capiamo. Oggi vogliamo riprenderceli.","Fischi meritati. Oggi voglio sentire l'altro rumore, quello dopo un gol.","Sì, e fanno male. Ma chi fischia ci tiene, e questo conta.","pre",1),
+_iv4078(["prematch"],["dopoV"],"Venite da una vittoria. C'è il rischio di rilassarsi?","Il rischio c'è sempre. In settimana il mister non ci ha fatto respirare.","Rilassarsi? Una vittoria mi mette solo voglia della prossima.","Un po' sì, lo ammetto. Per questo oggi serve ancora più attenzione.","pre",1),
+_iv4078(["prematch"],["dopoP"],"L'ultimo pareggio vi ha lasciato più contenti o più arrabbiati?","Un punto si rispetta sempre, anche quando ne volevi tre.","Arrabbiati. Era una partita da vincere e l'abbiamo lasciata lì.","Un po' tutte e due. Ci abbiamo messo tanto, ci è mancato poco.","pre",1),
+_iv4078(["prematch"],["dopoGol"],"Nell'ultima partita hai segnato. Le riguardi mai, la sera, le tue reti?","Le riguardo per capire cosa ho fatto bene, poi basta. Non si vive di ricordi.","Sempre. Poi spengo e penso a quella di oggi.","Riguardo più gli errori che i gol. È lì che si migliora.","pre",1),
+_iv4078(["prematch"],["serieV"],"Sono {n} vittorie di fila. Vi sentite imbattibili?","Ci sentiamo in fiducia, che è diverso. Imbattibile non è nessuno.","Oggi sì. Chi ci vuole fermare deve giocare la partita della vita.","Mai. Le serie finiscono il giorno in cui smetti di avere paura di perdere.","pre",1,"serieV"),
+_iv4078(["prematch"],["serieS"],"Sono {n} sconfitte di fila. È crisi?","È un momento difficile, inutile girarci intorno. Ne usciamo insieme.","La crisi la vedete voi. Io vedo una squadra che oggi ha voglia di rabbia.","Sì, e la prima cosa è ammetterlo. Da lì si riparte.","pre",1,"serieS"),
+_iv4078(["prematch"],["primi"],"Siete in testa e tutti vogliono battervi. Vi pesa essere la squadra da battere?","È il prezzo di stare in alto, e lo paghiamo volentieri.","Pesa a chi ci insegue. Noi lassù ci stiamo comodi.","Un po' pesa. Ma preferisco questo peso a quello di rincorrere.","pre",1),
+_iv4078(["prematch"],["ultimi"],"In fondo alla classifica ogni partita è una finale. Come la state vivendo?","Con lucidità. Non servono drammi, servono punti.","Come una finale, appunto. E le finali si giocano per vincerle.","Con paura, te lo dico sinceramente. Ma la paura ci tiene svegli.","pre",1),
+_iv4078(["prematch"],["trasferta"],"Si gioca in casa loro, con tutto lo stadio contro. Ti piacciono queste atmosfere?","Sono il bello del mestiere. Il pubblico avversario va rispettato.","Tantissimo. Zittire uno stadio intero non ha prezzo.","Un po' di ansia me la mettono, lo ammetto. Al fischio d'inizio sparisce.","pre",1),
+_iv4078(["prematch"],["casa"],"Si gioca davanti alla vostra gente. Quanto conta il pubblico oggi?","Tanto. Ci spinge quando le gambe non vanno più.","È il nostro uomo in più. Li voglio sentire già dal riscaldamento.","Tantissimo. Il loro tifo va meritato, non dato per scontato.","pre",1),
+_iv4078(["prematch"],["sfavoriti"],"Sulla carta loro sono più forti. Un pareggio vi andrebbe bene?","Sulla carta sì, ma in campo si parte dallo zero a zero.","Accontentarci non è una parola che mi piace. Andiamo a prenderci tutto.","Sono più forti, è vero. Ma partite così si vincono con l'umiltà.","pre",1),
+_iv4078(["prematch"],["sfavoriti"],"Contro una squadra così forte, è l'occasione per farti notare?","Ogni partita è un'occasione. Questa si vede di più, tutto qui.","Sì. Le vetrine grandi sono fatte per chi non ha paura.","Non la vivo così. Se penso a me, tolgo qualcosa alla squadra.","pre",1),
+_iv4078(["prematch"],["favoriti"],"Tutti vi danno per favoriti. È la partita più pericolosa?","È quella in cui serve più testa. Nessuno ci regalerà niente.","Pericolosa per loro. Non abbiamo intenzione di sbagliare.","Sì, la più pericolosa. Se la prendi alla leggera, la paghi.","pre",1),
+_iv4078(["prematch"],["ex"],"Ritrovi la tua vecchia squadra. Se segni, esulti?","Per rispetto no. Lì ho passato anni importanti, non si dimenticano.","Sì. Oggi gioco per questa maglia, e un gol è un gol.","Non lo so, deciderà l'istinto. Spero solo di dare tutto.","pre",1),
+_iv4078(["prematch"],["ex"],"Cosa ti ha lasciato la tua ex squadra, e cosa hai lasciato tu a loro?","Mi hanno fatto crescere. Spero di aver lasciato un buon ricordo.","Loro mi hanno dato la vetrina, io i gol. Direi che siamo pari.","A me hanno lasciato tanto. Quello che ho lasciato io lo diranno loro.","pre",1),
+_iv4078(["prematch"],["ritrovi"],"Dall'altra parte c'è {ex}, un tuo ex compagno. Vi siete sentiti in settimana?","Sì, un messaggio. In campo saremo avversari, fuori resta l'amicizia.","Ci siamo sentiti: gli ho promesso che oggi non avrà vita facile.","Ci siamo scritti, come sempre. Gli auguro tutto il bene, tranne oggi.","pre",0),
+_iv4078(["prematch"],["derby"],"La città è divisa a metà. Come si vive la settimana del derby?","Con attenzione. Se ne parla in ogni bar, ma dentro serve calma.","È la settimana più bella dell'anno. Non vedo l'ora di entrare in campo.","Con un po' di tensione. Te lo chiedono ovunque, ti resta addosso.","pre",0),
+_iv4078(["prematch"],["derby"],"Nei derby spesso decide un episodio. Sei pronto a esserlo tu?","Sono pronto a fare la mia parte, qualunque sia.","Sono nato per questi momenti. Datemi un pallone e vediamo.","Spero solo di non essere l'episodio sbagliato. Resterò concentrato.","pre",0),
+_iv4078(["prematch"],["rientro"],"È la tua prima partita dopo l'infortunio. Hai paura di farti male di nuovo?","Lo staff mi ha seguito bene: se sono qui è perché sono pronto.","Paura no. Ho solo tanta voglia arretrata di giocare.","Un pensiero c'è, non lo nego. Lo lascio negli spogliatoi.","pre",1),
+_iv4078(["prematch"],["rientro"],"Quanto ti è mancato il campo in queste settimane?","Tanto. Ho seguito i compagni da fuori, e ho imparato anche così.","Da impazzire. Oggi mi riprendo quello che ho perso.","Più di quanto immaginassi. Non darò più niente per scontato.","pre",1),
+_iv4078(["prematch"],["contratto"],"Il tuo contratto è in scadenza. Giochi anche per il rinnovo?","Gioco per la squadra. Del contratto si occupano altre persone.","Gioco per dimostrare quanto valgo. Chi deve capire, capirà.","In campo non ci penso. Se faccio bene, il resto viene da sé.","pre",0),
+_iv4078(["prematch"],["titolo"],"La corsa al titolo passa anche da qui. Riesci a dormire la notte?","Dormo tranquillo. Pensare troppo al traguardo toglie energie.","Poco, ma per la voglia. Partite così le aspetti da bambino.","Meno del solito, lo confesso. È la tensione giusta.","pre",0),
+_iv4078(["prematch"],["salvezza"],"Si gioca per la salvezza. Senti il peso di una città che vi guarda?","Lo sentiamo e lo rispettiamo. Dobbiamo restare lucidi.","Il peso lo trasformo in rabbia. Oggi non si sbaglia.","Sì, e non lo nascondo. Sono queste le partite che ti cambiano.","pre",1),
+_iv4078(["prematch"],["coppa"],"Partita secca di coppa, niente calcoli. Ti piace giocare dentro o fuori?","Ha un fascino suo. Serve pazienza, anche se non si può sbagliare.","È il calcio che preferisco. Passa chi ha più fame.","Mette pressione, ma è bello. Ogni pallone pesa il doppio.","pre",1),
+_iv4078(["prematch"],["europa"],"Si gioca in Europa. Cosa cambia rispetto al campionato?","Il ritmo e l'attenzione ai dettagli. Ci siamo preparati su quello.","Cambia la vetrina. Qui ti guardano in tutto il continente.","Cambia quasi tutto. Dobbiamo imparare in fretta a stare a questo livello.","pre",0),
+_iv4078(["prematch"],["nazionale"],"Con la maglia della Nazionale addosso senti più l'onore o la responsabilità?","Tutte e due. È un privilegio e va onorato ogni minuto.","L'onore. La responsabilità la lascio a chi ha paura.","La responsabilità. Rappresenti gente che non conoscerai mai.","pre",0),
+_iv4078(["prematch"],["inizio"],"Prima partita ufficiale della stagione. Cosa ti porti dietro dall'estate?","Tanto lavoro nelle gambe e un gruppo più unito. Si parte bene.","Fame. Quest'anno voglio una stagione da ricordare.","Tanta fatica in ritiro. Adesso vediamo se è servita.","pre",1),
+_iv4078(["prematch"],["traguardo"],"Ti manca un gol per un traguardo in carriera. Ci pensi?","Arriverà quando deve. Prima vengono i tre punti.","Ci penso, certo. E mi piacerebbe festeggiarlo oggi.","Cerco di non pensarci, se no il piede si irrigidisce.","pre",1),
+_iv4078(["prematch"],[],"Com'è andata la settimana di allenamenti? Avete provato qualcosa di nuovo?","Una settimana intensa. Qualche idea nuova, ma resta tra noi.","Abbiamo preparato una sorpresa. La vedrete in campo.","Si è lavorato tanto. Io ho cercato di migliorare le piccole cose.","pre",1),
+_iv4078(["prematch"],[],"Cosa ti ha detto il mister all'ultimo allenamento?","Di giocare semplice e di fidarci l'uno dell'altro.","Di prendermi le responsabilità. Ed è quello che farò.","Mi ha corretto un paio di movimenti. Aveva ragione lui.","pre",1),
+_iv4078(["prematch"],[],"Un messaggio per i tifosi prima del calcio d'inizio?","Restate con noi fino all'ultimo minuto: ne avremo bisogno.","Preparate la voce, perché oggi ci sarà da cantare.","Grazie per esserci sempre. Proveremo a restituirvi qualcosa.","pre",1),
+_iv4078(["prematch"],[],"Come gestisci la tensione nelle ore prima di una partita così?","Seguo le mie abitudini: musica, pochi messaggi, tanta calma.","Non la gestisco, la uso. Più tensione, più adrenalina.","A volte male. Parlo con i compagni più esperti e mi passa.","pre",1),
+_iv4078(["prematch"],[],"C'è un avversario in particolare che ti preoccupa?","Non faccio nomi: li rispetto tutti allo stesso modo.","Sono loro che devono preoccuparsi di me.","Più d'uno, a dire il vero. Sono forti in ogni reparto.","pre",1),
+_iv4078(["prematch"],[],"Se oggi decidesse un tuo errore, come reagiresti?","Come sempre: testa alta e pallone dopo. Si vince e si perde insieme.","Non ci penso. Chi ha paura di sbagliare non combina niente.","Male, lo so già. Ma imparerei anche da quello.","pre",1),
+];
+/* post partita: fatti della tua serie (non della posta), li calcola fatti183 dalla storia della stagione */
+const IV_POST4078=[
+_iv4078(["f_digiuno_rotto"],null,"Non segnavi da {n} partite. Cosa hai provato quando hai visto la rete muoversi?","Liberazione. E l'abbraccio dei compagni valeva più del gol.","Che il mondo era tornato al suo posto.","Sollievo, più che gioia. Adesso non devo smettere di lavorare.","pos",1,"digiunoRotto"),
+_iv4078(["f_digiuno_rotto"],null,"Ora che il gol è tornato, hai un pensiero per chi ti criticava?","Nessuna polemica. Le critiche fanno parte del gioco.","Un sorriso, niente di più. I numeri parlano da soli.","Avevano ragione a chiedermi di più. Oggi ho dato qualcosa.","pos",1),
+_iv4078(["f_digiuno"],null,"Altra partita senza gol, sono {n}. Cosa ti manca in questo momento?","Forse un pizzico di fortuna. Le occasioni le creo, devo essere più freddo.","Mi manca solo che entri. Non cambio niente: tornerò a segnare.","Lucidità. Arrivo stanco davanti alla porta, devo lavorarci.","neg",1,"digiuno"),
+_iv4078(["f_digiuno"],null,"Il mister ti difende, ma fuori se ne parla. Quanto ti pesa questo digiuno?","Il giusto. Ho la fiducia del gruppo, ed è quella che conta.","Per niente. Chi parla adesso parlerà anche quando segnerò.","Pesa, inutile negarlo. Ma non mi fermo.","neg",1),
+_iv4078(["f_serie_gol"],null,"Sono {n} partite di fila in gol. Dove vuoi arrivare?","Voglio continuare ad aiutare la squadra. I numeri li guardo a fine anno.","Il più lontano possibile. Non mi metto limiti.","Non lo so. Vivo partita per partita, è l'unico modo che conosco.","pos",1,"serieGol"),
+_iv4078(["f_serie_gol"],null,"Chi ti conosce dice che quando sei in serie diventi un altro. È vero?","La fiducia aiuta, ma dietro c'è il lavoro di tutti.","È vero. Quando sento la porta, non mi ferma nessuno.","Spero di no: voglio restare lo stesso, nel bene e nel male.","pos",1),
+_iv4078(["f_goleada"],null,"Vittoria larga, partita chiusa presto. È stata facile come sembra?","Sembra facile perché l'abbiamo preparata bene. Loro restano una buona squadra.","Sì, oggi non c'era partita. Eravamo di un altro livello.","Nessuna partita è facile. Siamo stati bravi a sfruttare il momento.","pos",1,null,{r:["win"]}),
+_iv4078(["f_batosta"],null,"Una sconfitta pesante. Da dove si riparte dopo una giornata così?","Dall'analisi, a mente fredda. Oggi non servono colpevoli.","Dall'orgoglio. Una figura così non la voglio rivivere.","Da me. Io per primo ho sbagliato troppo.","neg",1,null,{r:["loss"]}),
+_iv4078(["f_serie_v"],null,"Sono {n} vittorie di fila. Cosa vi dite tra voi?","Che non è ancora niente. Si continua a lavorare uguale.","Che possiamo vincerle tutte. Ed è quello che proveremo a fare.","Poco, in realtà. Meno se ne parla, meglio è.","pos",1,"serieV",{r:["win"]}),
+_iv4078(["f_serie_s"],null,"Sono {n} sconfitte di fila. La squadra è ancora con il mister?","Assolutamente sì. Le colpe sono di chi va in campo.","Sì, e lo dimostreremo. Basta chiacchiere.","Lo è. Siamo noi che dobbiamo dare di più, io per primo.","neg",1,"serieS",{r:["loss"]}),
+_iv4078(["f_ritrovi"],null,"Dall'altra parte c'era {ex}, un tuo ex compagno. Cosa vi siete detti a fine partita?","Ci siamo abbracciati. Certe amicizie valgono più di un risultato.","Gli ho ricordato com'è finita, con il sorriso s'intende.","Poche parole e un abbraccio. Lui sa quanto lo stimo.","pos",0),_iv4078(["f_europa"],null,"Partita europea e stadio pieno. Ti senti all'altezza di questo livello?","Lo scopro partita dopo partita. Oggi la squadra mi ha aiutato tanto.","Sì. È il livello dove voglio restare per tutta la carriera.","Sto ancora imparando. In Europa ogni errore costa il doppio.","pos",0,null,{r:["win","draw"],e211:["nessuno"]}),
+_iv4078(["f_europa"],null,"In Europa vi guardano in tanti. Hai sentito gli occhi addosso?","Ci pensi prima, poi in campo sparisce tutto.","Mi piace. Più gente guarda, meglio gioco.","Un po' sì. Ho cercato di fare le cose semplici.","pos",0,null,{r:["win","draw"],e211:["nessuno"]}),
+_iv4078(["f_europa"],null,"In Europa basta un calo e ti puniscono. È andata così anche oggi?","Sì, qualche minuto di troppo a vuoto. Impariamo.","Ci hanno punito più di quanto meritassimo, ma il cammino è lungo.","È andata così, e una parte di colpa è mia.","neg",0,null,{r:["loss"],e211:["nessuno"]}),
+_iv4078(["f_europa"],null,"Il cammino europeo è ancora lungo. Cosa vi serve per andare avanti?","Continuità e concentrazione, una partita alla volta.","Vincere in casa e fare punti fuori. Semplice, a dirlo.","Crescere in fretta. Questo livello non aspetta nessuno.","pre",0,null,{e211:["nessuno"]}),
+_iv4078(["f_coppa"],null,"Siete avanti nel torneo. Chi vorresti pescare al prossimo sorteggio?","Chiunque arrivi, lo rispetteremo.","Una grande. Se vuoi vincere la coppa, prima o poi le devi battere.","La più abbordabile possibile, te lo dico sinceramente.","pos",1,null,{r:["win"],r211:["win","draw"],e211:["passa"]}),
+_iv4078(["f_coppa"],null,"Fuori dalla coppa. Vi resta il campionato: può essere un bene?","Nessuna eliminazione è un bene, ma adesso la testa va tutta lì.","Non cerco scuse. Dovevamo passare e non l'abbiamo fatto.","Proviamo a trasformarla in energia per il campionato.","neg",1,null,{r:["loss","draw"],e211:["eliminato"]}),
+_iv4078(["f_nazionale"],null,"Una partita con la Nazionale. Com'è il clima nel ritiro?","Sereno. C'è un bel gruppo, e si vede in campo.","Ottimo. E siamo qui per vincere qualcosa.","Bello. Io cerco di imparare dai più esperti.","pre",0,null,{e211:["nessuno"]}),
+_iv4078(["f_nazionale"],null,"Adesso torni al club. Cosa ti porti dietro da questi giorni in Nazionale?","Tanta esperienza: si gioca con i migliori e si cresce.","La convinzione di meritare questa maglia, ogni volta.","La voglia di tornarci. Non è mai scontato.","pre",0,null,{e211:["nessuno"]}),
+_iv4078(["f_gol"],null,"Hai segnato e avete vinto. A chi va il pensiero dopo un gol così?","Ai compagni, che mi hanno dato il pallone giusto.","A me stesso, lo ammetto: ci ho lavorato tanto.","Alla mia famiglia. Senza di loro non sarei qui.","pos",1,null,{r:["win"]}),
+_iv4078(["f_gol"],null,"Com'è nato il tuo gol? Lo avevi in testa prima di calciare?","Ho letto il movimento del compagno, poi è venuto da sé.","Sì. L'ho visto prima che arrivasse il pallone.","Sinceramente no. Ho calciato e basta, è andata bene.","pos",1,null,{r:["win"]}),
+_iv4078(["f_gol"],null,"Un gol tuo e un pareggio. Più soddisfatto o più deluso?","Un punto va rispettato, e il gol aiuta la squadra.","Deluso. Il mio gol doveva valere tre punti.","Soddisfatto a metà. Dopo potevo fare di più.","pos",1,null,{r:["draw"]}),
+_iv4078(["f_gol"],null,"Il tuo gol non è bastato. Adesso cosa ti resta?","La prestazione di squadra, da cui ripartire.","Rabbia. Un gol senza punti vale poco.","Poco, in realtà. Preferivo non segnare e vincere.","neg",1,null,{r:["loss"]}),
+_iv4078(["f_assist"],null,"Hai servito il pallone del gol. Cosa hai visto in quel momento?","Il compagno libero. Poi ha fatto tutto lui.","Tutto. Sapevo dove sarebbe andato prima che si muovesse.","Una linea di passaggio, niente di più. Il merito è di chi ha segnato.","pos",1),
+_iv4078(["f_assist"],null,"Un assist e una vittoria. Ti senti più regista o più attaccante?","Mi sento uno che fa quello che serve alla squadra.","Tutte e due. Oggi ho deciso la partita anche senza segnare.","Non lo so. Provo a essere utile dove mi mettono.","pos",1,null,{r:["win"]}),
+_iv4078(["f_voto_alto"],null,"Tutti parlano della tua partita. Come ti senti?","Contento, ma la vittoria è di tutti.","Bene. E voglio che se ne parli ancora a lungo.","Stanco e felice. Domani torno a lavorare.","pos",1,null,{r:["win"]}),
+_iv4078(["f_voto_alto"],null,"Partita di alto livello. Cosa ti è riuscito meglio?","I movimenti senza palla: la squadra mi trovava sempre.","Tutto. Giornate così le aspetto e me le prendo.","Le cose semplici. Ho sbagliato poco, tutto qui.","pos",1),
+_iv4078(["f_voto_basso"],null,"Una giornata storta. Cosa ti dici adesso?","Che capita a tutti. Rivedrò la partita con calma.","Che la prossima la gioco il doppio. Voglio rifarmi subito.","Che devo chiedere scusa ai compagni. Non ero in partita.","neg",1),
+_iv4078(["f_voto_basso"],null,"Ti hanno cercato poco o ti sei nascosto tu?","Un po' e un po'. Dobbiamo trovarci meglio.","Nascosto mai. Il pallone è arrivato poco e male.","Forse mi sono nascosto io. Devo chiedere di più la palla.","neg",1),
+_iv4078(["f_doppietta"],null,"Doppietta. Il pallone della partita te lo porti a casa?","Lo lascio ai compagni: senza di loro niente doppietta.","Certo. E presto spero di portarne a casa un altro.","No, quello è per le triplette. Oggi ho fatto il mio.","pos",1),_iv4078(["f_europa"],null,"Avete giocato contro una squadra di un altro campionato. Cosa ti ha colpito di loro?","L'organizzazione. Si vedeva che si conoscevano a memoria.","Poco, onestamente. Ci aspettavamo di più.","L'intensità. Ogni pallone era una battaglia, devo abituarmi.","pos",0,null,{r:["win","draw"],e211:["nessuno"]}),
+_iv4078(["f_europa"],null,"Lunghi viaggi, partite ravvicinate. Come si regge il doppio impegno?","Con la rosa intera: oggi si è visto che contano tutti.","Si regge con la testa. Se vinci, la stanchezza non la senti.","Con fatica, non lo nascondo. Lo staff ci sta aiutando tanto.","pre",0,null,{e211:["nessuno"]}),
+_iv4078(["f_europa"],null,"Che cosa diresti a chi pensava che questa squadra non fosse da Europa?","Niente: rispondono le partite, non le parole.","Che si sono sbagliati, e che non è finita qui.","Che avevano qualche ragione. Stiamo imparando a starci.","pos",0,null,{r:["win"],e211:["nessuno"]}),
+_iv4078(["f_europa"],null,"Pareggio in Europa. Punto guadagnato o due persi?","Guadagnato. Fuori dal nostro campionato ogni punto pesa.","Due persi. Era una partita che dovevamo vincere.","Dipende da come andranno le prossime. Oggi lo prendiamo.","pre",0,null,{r:["draw"],e211:["nessuno"]}),
+_iv4078(["f_europa"],null,"Sconfitta in Europa. Il campionato ne risentirà?","Non deve. Sono due strade diverse e le teniamo separate.","No. Anzi, ci arrabbiamo e la prossima la paghiamo noi agli altri.","Un po' sì, è normale. Sta a noi ripartire in fretta.","neg",0,null,{r:["loss"],e211:["nessuno"]}),
+_iv4078(["f_europa"],null,"Che cosa hai imparato oggi, giocando a questo livello?","Che i dettagli fanno la differenza, sempre.","Che posso starci, e anche bene.","Che devo essere più veloce a pensare. Qui non ti aspetta nessuno.","pre",0,null,{e211:["nessuno"]}),
+_iv4078(["f_coppa"],null,"Si va avanti. La coppa è un obiettivo vero o un premio in più?","È un obiettivo, e lo trattiamo con rispetto.","Un obiettivo vero. Voglio alzare un trofeo con questa maglia.","Un premio, per ora. Pensiamo al prossimo turno, non oltre.","pos",1,null,{r:["win"],r211:["win","draw"],e211:["passa"]}),
+_iv4078(["f_coppa"],null,"Avanti anche con qualche cambio in campo. Com'è andata a chi ha giocato meno?","Bene. Chi è entrato ha dimostrato di esserci.","La rosa è forte, e oggi lo ha visto anche chi non ci credeva.","Sono contento per loro. Aspettare il proprio turno non è facile.","pos",1,null,{r:["win"],r211:["win","draw"],e211:["passa"]}),
+_iv4078(["f_coppa"],null,"Un altro turno alle spalle, si va avanti. Cosa vi ha dato questa partita?","Fiducia, e qualche minuto in più per chi ne aveva bisogno.","La conferma che possiamo arrivare in fondo.","Una lezione: anche le partite da favoriti vanno giocate fino all'ultimo.","pos",1,null,{r211:["win","draw"],e211:["passa"]}),
+_iv4078(["f_goleada"],null,"Tanti gol e partita mai in discussione. C'è qualcosa che non ti è piaciuto?","Qualche minuto di calo alla fine. Da correggere, anche sul largo vantaggio.","Niente. Oggi era tutto perfetto.","Io ho sbagliato un paio di palloni facili. Li riguarderò.","pos",1,null,{r:["win"]}),
+_iv4078(["f_goleada"],null,"Vittoria larga: i tifosi si divertono. E voi in campo?","Tanto. Quando gira così, giocare è facile.","Ci siamo divertiti e li abbiamo fatti divertire. È il nostro mestiere.","Ci siamo divertiti, ma senza mancare di rispetto agli avversari.","pos",1,null,{r:["win"]}),
+_iv4078(["f_batosta"],null,"Avete preso tanti gol. Il problema è la difesa o tutta la squadra?","Tutta la squadra. Si difende e si attacca in undici.","Oggi non ha funzionato niente. Punto. Ripartiamo da zero.","Tutta la squadra, e io per primo non ho dato una mano.","neg",1,null,{r:["loss"]}),
+];
+IV_FATTI183.push(...IV_POST4078);
+/* LA STORIA DELLA STAGIONE: serie di gol, digiuno, serie di risultati, ultimo risultato. `esclusa` = la partita appena giocata
+   (gia' nella storia o no), `r` = il suo risultato, che si conta in coda. Solo la stagione in corso: a campionato non iniziato non c'e'
+   niente da dire (regola del giro 1024). */
+function storia4078(p,r){const sn=(p&&p.season)||1;let L=((p&&p.matchHistory)||[]).filter(m=>m&&(m.season||sn)===sn);
+  if(r){const u=L[L.length-1];if(u&&u.opponent===r.opponent&&(u.goals|0)===(r.goals|0)&&!!u.won===!!r.won&&!!u.drew===!!r.drew)L=L.slice(0,-1);
+    L=[...L,{goals:r.goals|0,won:!!r.won,drew:!!r.drew,rating:r.rating==null?6:r.rating,homeScore:r.homeScore,awayScore:r.awayScore,isHome:r.isHome}];}
+  const gioc=L.filter(m=>m.rating!=null&&!m.injured&&!m.svincolato&&!m.squalificato);
+  let dig=0,ser=0;for(let i=gioc.length-1;i>=0&&(gioc[i].goals|0)===0;i--)dig++;for(let i=gioc.length-1;i>=0&&(gioc[i].goals|0)>0;i--)ser++;
+  const esito=m=>m.won?"v":m.drew?"p":"s";let sv=0,ss=0;for(let i=L.length-1;i>=0&&esito(L[i])==="v";i--)sv++;for(let i=L.length-1;i>=0&&esito(L[i])==="s";i--)ss++;
+  const u=L[L.length-1],ug=gioc[gioc.length-1];
+  /* il digiuno prima dell'ultima partita giocata (per «digiuno rotto») */
+  let digPrima=0;if(ug&&(ug.goals|0)>0){for(let i=gioc.length-2;i>=0&&(gioc[i].goals|0)===0;i--)digPrima++;}
+  const diff=u&&u.homeScore!=null&&u.awayScore!=null?Math.abs((u.homeScore|0)-(u.awayScore|0)):0;
+  return{n:L.length,dig,ser,sv,ss,digPrima,ultimo:u?esito(u):null,ultimoGol:!!(ug&&ug===u&&(ug.goals|0)>0),diff};}
+const _ATT4078=p=>/^att/i.test(String((p&&p.position)||"Attaccante"));
+/* I FATTI PRIMA DELLA PARTITA (chiavi di pv4078), coi numeri da mettere nella domanda */
+function fattiPre4078(p,md,derby){const F=new Set(),N={};if(!p)return{F,N};try{
+  const S=storia4078(p,null),pro=(p.proStatus||"u18")==="pro";
+  if(S.n===0)F.add("inizio");
+  if(S.dig>=3&&_ATT4078(p)){F.add("digiuno");N.digiuno=S.dig;}
+  if(S.ser>=2){F.add("serieGol");N.serieGol=S.ser;}
+  if(S.ultimo==="v")F.add("dopoV");else if(S.ultimo==="s")F.add("dopoS");else if(S.ultimo==="p")F.add("dopoP");
+  if(S.ultimoGol)F.add("dopoGol");
+  if(S.sv>=3){F.add("serieV");N.serieV=S.sv;}if(S.ss>=3){F.add("serieS");N.serieS=S.ss;}
+  if(md){if(md.isHome===true)F.add("casa");else if(md.isHome===false)F.add("trasferta");
+    const t=String(md.type||"league");if(t==="cup")F.add("coppa");else if(/^euro/.test(t))F.add("europa");else if(/^(national|nationsCup|euroMondiale)/.test(t))F.add("nazionale");
+    let posta=null;try{posta=(typeof posta165==="function")?posta165(p,md):null;}catch(_e){}
+    const L=String(posta||"");
+    if(derby||/Derby|🔥/.test(L))F.add("derby");if(/Ex club/.test(L))F.add("ex");if(/infortunio/.test(L))F.add("rientro");
+    if(/Contratto/.test(L))F.add("contratto");if(/Corsa al titolo/.test(L))F.add("titolo");if(/salvezza/i.test(L))F.add("salvezza");if(/A un gol dai/.test(L))F.add("traguardo");
+    if((!t||t==="league")&&(p.week||1)>=6&&Array.isArray(p.standings)&&p.standings.some(x=>(x.pts||0)>0)&&typeof ordinaClassifica259==="function"){
+      const st=ordinaClassifica259(p.standings,(a,b)=>(b.pts||0)-(a.pts||0)||(b.gd||0)-(a.gd||0)),cid=p.club&&p.club.id,i=st.findIndex(x=>x&&x.id===cid);
+      if(i===0)F.add("primi");else if(i>=0&&i>=st.length-3)F.add("ultimi");}
+    const op=(typeof CLUBS!=="undefined")?CLUBS.find(c=>c&&(md.opponentId?c.id===md.opponentId:c.n===md.opponentName)):null,mp=(p.club&&(p.club.p||p.club.prestige))||0;
+    if(op&&mp&&pro){if((op.p||0)-mp>=8)F.add("sfavoriti");else if(mp-(op.p||0)>=8)F.add("favoriti");}
+    if(pro&&op&&typeof ritrovi4027==="function"){const R=(ritrovi4027(p,op)||[]).filter(x=>x&&(x.tipo==="ex"||x.tipo==="compagno"));if(R.length){F.add("ritrovi");N.ex=R[0].n;}}}
+  if(!pro){F.delete("contratto");F.delete("sfavoriti");F.delete("favoriti");}
+  }catch(_e){}return{F,N};}
+function riempi4078(q,N){if(!q||!/\{(n|ex)\}/.test(q.q||""))return q;const n=q.nk4078?N[q.nk4078]:null,ex=N.ex;
+  if((/\{n\}/.test(q.q)&&n==null)||(/\{ex\}/.test(q.q)&&!ex))return null;
+  return{...q,_q4078:q._q4078||q.q,q:String(q.q).replace(/\{n\}/g,String(n)).replace(/\{ex\}/g,String(ex))};}
+/* fra le domande adatte, prima quelle mai fatte in carriera, poi quelle fatte da piu' tempo (un terzo della lista) */
+function mai4078(pool,p){const c=(p&&p.ivMem183&&Array.isArray(p.ivMem183.c))?p.ivMem183.c:[];return (pool||[]).filter(q=>c.indexOf(hIv183(q))<0);}
+function nuove4078(pool,p){if(_no4078()||!Array.isArray(pool)||pool.length<2)return pool;const c=(p&&p.ivMem183&&Array.isArray(p.ivMem183.c))?p.ivMem183.c:[];if(!c.length)return pool;
+  const ix=q=>c.lastIndexOf(hIv183(q));const mai=pool.filter(q=>ix(q)<0);if(mai.length)return mai;
+  const o=pool.slice().sort((a,b)=>ix(a)-ix(b));return o.slice(0,Math.max(1,Math.ceil(o.length/3)));}
+/* LA CONFERENZA PRIMA DELLA PARTITA: prima le domande sulla situazione vera, poi le generiche; mai una gia' fatta nella stagione,
+   prima quelle mai fatte in carriera. Seme: nome + stagione + settimana + avversario (nessun sorteggio libero). */
+const _DEB4078=["casa","trasferta","dopoV","dopoP","dopoGol"];
+function domandaPre4078(p,md,derby){try{
+  const mem=memSetIv183(p),{F,N}=fattiPre4078(p,md,derby),u18=(p.proStatus||"u18")!=="pro";
+  const okOld=q=>(q.ctx||[]).includes("prematch")&&!q.pv4078&&!temaChiusoSett2850(q,p)&&(!q.cond||(function(){try{return !!q.cond(p,{derby:derby||null});}catch(_e){return false;}})());
+  const okNew=q=>(!u18||q.y===1)&&(q.pv4078||[]).every(k=>F.has(k));
+  const libera=q=>!mem.has(hIv183(q));
+  /* i fatti «deboli» (casa, trasferta, ultimo risultato) valgono quasi sempre: stanno con le generiche, non davanti a tutto */
+  const deb=q=>(q.pv4078||[]).every(k=>_DEB4078.indexOf(k)>=0);
+  const sit=IV_PRE4078.filter(q=>q.pv4078&&!deb(q)&&okNew(q)&&libera(q)).map(q=>riempi4078(q,N)).filter(Boolean);
+  const gen=[...INTERVIEW_QS.filter(q=>okOld(q)&&libera(q)),...IV_PRE4078.filter(q=>(!q.pv4078||deb(q))&&okNew(q)&&libera(q)).map(q=>riempi4078(q,N)).filter(Boolean)];
+  /* la situazione vera ha la precedenza due volte su tre, se c'e': una conferenza che parla solo di numeri stanca anche lei */
+  const seed=(p.name||"")+"|"+(p.season||1)+"|"+(p.week||1)+"|"+((md&&(md.opponentId||md.opponentName))||"")+"|pre4078";
+  const sitM=mai4078(sit,p),genM=mai4078(gen,p);/* prima le mai fatte in carriera, anche a costo di lasciare la situazione a una generica */
+  const A=sitM.length||genM.length?sitM:sit,B=sitM.length||genM.length?genM:gen;
+  const usaSit=A.length&&(!B.length||hashStr(seed+"|sit")%3!==0);
+  const pool=nuove4078(usaSit?A:B,p);if(!pool||!pool.length)return null;
+  let q=_pickSeed183(pool,seed);if(q&&!q.pv4078)q=aggancio4078(q,p,null,seed);
+  return{q,paper:NEWSPAPERS[hashStr(seed+"|carta")%NEWSPAPERS.length],fatti:[...F]};
+}catch(_e){return null;}}
+/* L'AGGANCIO DEL CRONISTA: un fatto vero detto prima della domanda, in tre voci. Solo sulle domande generiche, una volta su due,
+   mai sullo stesso argomento della domanda. */
+const AGG4078={
+  digiuno:[["Sono {n} partite senza gol.","Ancora a secco: {n} partite.","Il gol ti manca da {n} partite, ma la gente ti aspetta."],/gol|segn|rete|porta|attacc|digiun/i],
+  serieGol:[["In gol nelle ultime {n} partite.","{n} partite di fila in gol: adesso ti aspettano al varco.","{n} partite di fila in gol, e in città non si parla d'altro."],/gol|segn|rete|porta|serie|forma/i],
+  serieV:[["{n} vittorie di fila.","{n} vittorie di fila: prima o poi la serie finisce.","{n} vittorie di fila, i tifosi sognano."],/vittori|vinc|vinto|sconfitt|serie|di fila|punti|classifica/i],
+  serieS:[["{n} sconfitte di fila.","{n} sconfitte consecutive: qualcuno parla già di crisi.","{n} sconfitte di fila, ma la curva non vi ha lasciati soli."],/vittori|vinc|sconfitt|perso|serie|di fila|crisi|punti|classifica/i],
+  primi:[["Siete in testa alla classifica.","Primi in classifica: adesso vi tocca restarci.","In testa alla classifica, e la città se lo gode."],/classifica|prim|testa|vetta|titolo|scudetto|punti/i],
+  ultimi:[["Siete in fondo alla classifica.","Ultimi posti: il tempo stringe.","In fondo alla classifica, ma la gente crede ancora in voi."],/classifica|salvezza|retroc|fondo|zona calda|punti/i],
+};
+function aggancio4078(q,p,r,seed){try{if(_no4078()||!q||!p||q.pv4078||q._agg4078||(q.ctx||[]).some(c=>/^f_/.test(c)))return q;
+  if(campionatoNonIniziato1024(p)&&!r)return q;
+  const S=storia4078(p,r),testo=String(q.q||"")+" "+(q.a||[]).map(x=>x&&x.txt).join(" ");
+  const cand=[];if(S.dig>=3&&_ATT4078(p))cand.push(["digiuno",S.dig]);if(S.ser>=2)cand.push(["serieGol",S.ser]);if(S.sv>=3)cand.push(["serieV",S.sv]);if(S.ss>=3)cand.push(["serieS",S.ss]);
+  try{if((p.week||1)>=6&&Array.isArray(p.standings)&&p.standings.some(x=>(x.pts||0)>0)&&!(r&&/^(national|nationsCup|euroMondiale|euro|cup)/.test(String(r.context||"")))){const st=ordinaClassifica259(p.standings,(a,b)=>(b.pts||0)-(a.pts||0)||(b.gd||0)-(a.gd||0)),i=st.findIndex(x=>x&&x.id===(p.club&&p.club.id));
+    if(i===0&&!classificaChiusa8(p))cand.push(["primi",0]);else if(i>=0&&i>=st.length-3&&!classificaChiusa8(p))cand.push(["ultimi",0]);}}catch(_e){}
+  const ok=cand.filter(([k])=>!AGG4078[k][1].test(testo));if(!ok.length)return q;
+  const h=hashStr(String(seed||"")+"|agg4078");if(h%2)return q;
+  const [k,n]=ok[(h>>>1)%ok.length],frase=AGG4078[k][0][(h>>>3)%3].replace(/\{n\}/g,String(n));
+  return{...q,_q4078:q._q4078||q._q378||q.q,_agg4078:k,q:frase+" "+q.q};}catch(_e){return q;}}
+/* [giro 4078 · PO-4305, Antonio 01/01 «I club più importanti e grandi hanno anche una propria TV e radio, quindi ogni tanto, sempre in
+   maniera armonica, fare delle interviste oppure degli eventi legati al club»] LA PARTE SEMPLICE: nei club grandi (prestigio 88 o piu',
+   da professionista) una volta su tre l'intervista della settimana NON si aggiunge: la fa la TV o la radio del club al posto del
+   giornale, con un tono di casa e una domanda legata a un fatto vero della stagione (gol, assist, presenze, ultima partita, serie).
+   Stessa scena e stessi effetti tarati delle interviste di oggi (_E4078.pre). Niente fatto vero = niente TV (torna il giornale).
+   Studio 3D del club ed eventi del club: dopo la produzione. Rosso __CPM_NO_G4078. */
+const IV_TV4078=[
+_iv4078(["weekly"],["tvGol"],"In redazione abbiamo contato i tuoi gol: sono {n} in stagione. Ce n'è uno a cui sei più affezionato?","Tutti, perché ognuno è arrivato grazie a un compagno.","L'ultimo. E il prossimo sarà ancora più bello.","Forse il primo: mi ha tolto un peso di dosso.","pre",0,"gol"),
+_iv4078(["weekly"],["tvGol"],"{n} gol con la nostra maglia, quest'anno. Cosa provi quando senti lo stadio gridare il tuo nome?","Un'emozione che non si spiega. Cerco di ripagarla ogni domenica.","La pelle d'oca. E voglio sentirlo ancora tante volte.","Mi emoziono ancora, come il primo giorno.","pre",0,"gol"),
+_iv4078(["weekly"],["tvAssist"],"{n} assist in stagione: qui in sede ti chiamano l'uomo in più. Ti piace servire i compagni?","Mi piace vincere: se il gol lo fa un altro, va benissimo.","Moltissimo. Un assist è un gol fatto in due.","Cerco solo di fare la scelta giusta per la squadra.","pre",0,"assist"),
+_iv4078(["weekly"],["tvAssist"],"I compagni dicono che con te in campo arrivano palloni migliori. Sono {n} assist: a chi vuoi dedicarli?","A chi li ha trasformati in gol: il lavoro difficile l'hanno fatto loro.","A tutti i tifosi che ci seguono. Ne arriveranno altri.","Al mister, che mi ha chiesto di guardare di più i compagni.","pre",0,"assist"),
+_iv4078(["weekly"],["tvPres"],"Sono già {n} partite con questa maglia in stagione. Cosa ti dice la gente quando ti incontra in città?","Mi chiedono di non mollare mai. È quello che provo a fare.","Mi chiedono un trofeo. E io voglio regalarglielo.","Mi salutano come uno di famiglia. È la cosa più bella.","pre",0,"pres"),
+_iv4078(["weekly"],["tvPres"],"{n} presenze in stagione: ormai sei di casa. Com'è una tua giornata qui al centro sportivo?","Lavoro, ascolto lo staff e cerco di migliorare ogni giorno.","Arrivo presto e vado via tardi. Qui non si regala niente.","Tanta fatica e tante risate con i compagni. Qui sto bene.","pre",0,"pres"),
+_iv4078(["weekly"],["tvV"],"Dopo l'ultima vittoria i tifosi hanno riempito i nostri messaggi. Vuoi salutare chi ci sta ascoltando?","Grazie a tutti: quella vittoria è anche vostra.","Ciao a tutti! Tenetevi pronti, che non abbiamo finito.","Grazie davvero. Sentirvi vicini ci dà una forza enorme.","pre",0),
+_iv4078(["weekly"],["tvV"],"Un'altra vittoria da raccontare. Qual è il momento della partita che ti porti a casa?","L'abbraccio di squadra alla fine. Quello non si vede in televisione.","Il fischio finale, con lo stadio in piedi.","Un recupero difensivo: sembrano piccole cose, ma contano.","pre",0),
+_iv4078(["weekly"],["tvS"],"L'ultima è andata male, e tanti tifosi ci chiedono come stai. Cosa vuoi rispondergli?","Sto bene, e sono già concentrato sulla prossima. Grazie per il pensiero.","Arrabbiato, ma con la voglia giusta. La prossima sarà diversa.","Dispiaciuto. Ma il loro affetto in questi giorni mi aiuta tanto.","pre",0),
+_iv4078(["weekly"],["tvSerieV"],"{n} vittorie di fila: in sede si respira un'aria speciale. Com'è lo spogliatoio in questi giorni?","Sereno e concentrato. Nessuno si sente arrivato.","Carico. Si sente che possiamo fare qualcosa di grande.","Unito come non mai. Ed è il merito più bello.","pre",0,"sv"),
+_iv4078(["weekly"],["tvDig"],"I tifosi ci scrivono per dirti di non mollare: {n} partite senza gol non cambiano quello che pensano di te. Cosa vuoi dirgli?","Grazie. Il gol tornerà, intanto lavoro per la squadra.","Che li ripagherò presto. Questa fiducia me la ricordo.","Che mi fanno commuovere. Non li deluderò.","pre",0,"dig"),
+_iv4078(["weekly"],["tvGol"],"Stasera in radio facciamo il gioco delle domande dei tifosi. La più votata: «Come si fa a segnare {n} gol in una stagione?»","Con dei compagni che ti cercano sempre. Senza di loro non si fa.","Con la fame. Ogni pallone in area è un'occasione.","Con tanto allenamento e un po' di fortuna, non lo nego.","pre",0,"gol"),
+];
+function tvClub4078(p){try{
+  if(_no4078()||!p||(p.proStatus||"u18")!=="pro"||!p.club||campionatoNonIniziato1024(p))return null;
+  const pr=(p.club.p!=null?p.club.p:p.club.prestige)|0;if(pr<88)return null;
+  const h=hashStr((p.name||"")+"|"+(p.season||1)+"|"+(p.week||1)+"|tv4078");if(h%3)return null;
+  const S=storia4078(p,null),sn=(p.season||1),L=((p.matchHistory)||[]).filter(m=>m&&(m.season||sn)===sn);
+  const gol=p.goals!=null?(p.goals|0):L.reduce((a,m)=>a+(m.goals|0),0),ass=p.assists!=null?(p.assists|0):L.reduce((a,m)=>a+(m.assists|0),0),pres=L.filter(m=>m.rating!=null&&!m.injured).length;
+  const F=new Set(),N={gol,assist:ass,pres,sv:S.sv,dig:S.dig};
+  if(gol>=3)F.add("tvGol");if(ass>=3)F.add("tvAssist");if(pres>=10)F.add("tvPres");if(S.ultimo==="v")F.add("tvV");if(S.ultimo==="s")F.add("tvS");
+  if(S.sv>=3)F.add("tvSerieV");if(S.dig>=4&&_ATT4078(p))F.add("tvDig");
+  const mem=memSetIv183(p);let pool=IV_TV4078.filter(q=>(q.pv4078||[]).every(k=>F.has(k))&&!mem.has(hIv183(q)));if(!pool.length)return null;
+  pool=nuove4078(pool,p);const q=riempi4078(pool[(h>>>2)%pool.length],N);if(!q)return null;
+  const c=p.club,nf=String(c.n||c.name||"Club"),nome=nf.length<=16?nf:(nomeCorto296(c)||nf),radio=(h>>>5)%2===1;
+  return{q,paper:{id:"tv4078",tv4078:1,name:radio?("Radio "+nome):(nome+" TV"),short:radio?"Radio":"TV",color:c.c||"#0099d6",e:radio?"📻":"📺",tone:"casa"}};
+}catch(_e){return null;}}
 /* [giro 911 · PO-598 pezzo 1 di 2 — Antonio 21/11 «Sì, in un vagone dopo»: infortuni dei compagni] STATO FISICO DELLA ROSA.
    MISURATO: la rosa (generateTeamRoster, src/09) porta solo nome, ruolo, linea e numero; nessun compagno ha una condizione, una
    fragilita' o un infortunio, quindi il rischio dell'eroe non si puo' applicare a nessun altro. ORA il salvataggio porta
