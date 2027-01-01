@@ -3440,6 +3440,11 @@ function colClub1964(p,cid){const hs=((p&&p.history)||[]).filter(h=>h&&h.clubId=
 function storico1964(p){const c=parteClub1964(p);return c.d?{gClub1964:c.g,mClub1964:c.m}:{};}
 function fuoriCT1485(p){if(typeof window!=='undefined'&&window.__CPM_NO_G1485)return true;
   return (p&&p.ovr||70)<(NAT_CALL_LEVEL_1485[p&&p.nation]||72)-8;}
+/* [giro 4149 · PO-4376] «Non sei nella lista per il prossimo torneo» arrivava anche prima della lista, mentre la Home dice ancora «Segui le convocazioni»: uno
+   spoiler (Antonio 31/12, giro 4026). Ora il CT telefona solo dopo una lista di questa stagione, o di questo ciclo di qualificazione, gia' vista e senza di te.
+   Rosso __CPM_NO_G4149. */
+function dopoLista4149(p){if(!p||!_g4026()||(typeof window!=='undefined'&&window.__CPM_NO_G4149))return true;if(attesa4026(p))return false;const s=p.season||1,sT=(p.cammino440||{}).sT;
+  return _viste4026(p).some(k=>{const m=/^(.*)\|(\d+)\|(fuori|senza)$/.exec(k);return !!m&&(+m[2]===s||(/^Qualificazioni/.test(m[1])&&+m[2]===sT));});}
 /* [giro 1961 · PO-2188] COGNOMI UNICI NELLA CLASSIFICA MARCATORI. Quindici cognomi per diciassette club: due «Schmidt» o «Costa»
    nella stessa lega erano certi (misurato: Victor, Robert e Lucas Schmidt ai primi tre posti della Lega A). Ora, nell'ordine degli id
    dei club, chi trova il cognome gia' preso passa al primo libero della lista di riserva (stesso seme): nessun cognome ripetuto e
@@ -6546,7 +6551,7 @@ function Benvenuto3018({onIndietro,onFine}){const[n,setN]=useState(0),c=_GRANATA
   const salta=<button type="button" data-cpm="salta3018" onClick={onFine} className="cpm-press cpm-focus" style={{minHeight:44,border:0,background:"none",color:TINTE.testo,fontFamily:"inherit",fontSize:FS.body,fontWeight:FW.bold,cursor:"pointer"}}>Salta</button>;
   if(!n)return(<Scena3000 key="b0" cpm="benvenuto3018" dati={{"data-passo":0}} luogo="stadio" club={c} indietro={onIndietro} sopra={sopra} occhiello={"In diretta su "+TELECRONISTI[0].em} titolo="Benvenuto!"
     piede={<><Tasto3000 cpm="benvenuto3018-avanti" onClick={()=>setN(1)}>Piacere mio</Tasto3000>{salta}</>}>
-    <Voce3018 chi={0}>Sono la voce delle tue partite: ogni tua giocata la racconto io.</Voce3018><Voce3018 chi={1}>{_g3758()?"E io ti spiego come si gioca, un passo alla volta. Siamo con te fino al tuo primo club.":"E io te la spiego. Ti accompagniamo noi fino alla tua prima squadra."}</Voce3018></Scena3000>);
+    <Voce3018 chi={0}>Sono la voce delle tue partite: ti racconto la gara mentre si gioca.</Voce3018><Voce3018 chi={1}>{_g3758()?"E io ti spiego come si gioca, un passo alla volta. Siamo con te nei tuoi primi passi.":"E io te la spiego. Ti accompagniamo noi fino alla tua prima squadra."}</Voce3018></Scena3000>);
   return(<Scena3000 key="b1" cpm="benvenuto3018" dati={{"data-passo":1}} luogo="citta" club={c} indietro={()=>setN(0)} sopra={<Busto3000 chiave="avatar-0" tinta={c.c}/>} titolo="Il calciatore sei tu" chi={1} voce={_g3758()?"Non guidi una squadra: guidi un solo giocatore, dai 17 anni al ritiro.":"Non alleni una squadra: sei un giocatore, e vivi la sua carriera dalla Primavera."}
     piede={<><Tasto3000 cpm="benvenuto3018-crea" onClick={onFine}>Crea il tuo calciatore</Tasto3000></>}>
         {/* [giro 3758 · PO-3985, Antonio 29/12 «spiega meglio»] da dove si parte, cosa si decide, cosa succede fra due partite, dove si arriva */}
