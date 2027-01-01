@@ -278,7 +278,7 @@ const MOTTI1736=["QUESTA È CASA NOSTRA","QUI BATTE IL CUORE","VOCE CUORE COLORI
    La prima voce di `m` parla di casa: la curva ospite non la prende mai. Rosso __CPM_NO_G2945. Guardiano lingua-tifo-2945. */
 const _g2945=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G2945);
 const linguaTifo2945=(nat)=>{const f=String(nat||"");
-  for(const [r,l] of [[/🇩🇪|🇦🇹|🇨🇭/,"de"],[/🇪🇸|🇦🇷|🇲🇽|🇺🇾|🇨🇴|🇨🇱/,"es"],[/🇫🇷|🇲🇨/,"fr"],[/🇵🇹|🇧🇷/,"pt"],[/🇳🇱|🇧🇪/,"nl"],[/🇹🇷/,"tr"],[/🇬🇧|🇮🇪|🇺🇸|🏴/,"en"]])if(r.test(f))return l;
+  for(const [r,l] of [[/🇩🇪|🇦🇹|🇨🇭/,"de"],[/🇪🇸|🇦🇷|🇲🇽|🇺🇾|🇨🇴|🇨🇱|🇪🇨|🇵🇾|🇵🇪|🇻🇪|🇧🇴/,"es"],[/🇫🇷|🇲🇨/,"fr"],[/🇵🇹|🇧🇷/,"pt"],[/🇳🇱|🇧🇪/,"nl"],[/🇹🇷/,"tr"],[/🇬🇧|🇮🇪|🇺🇸|🏴/,"en"]])if(r.test(f))return l;
   if(!_g2945())return "it";
   for(const [r,l] of [[/🇨🇦|🇦🇺|🇳🇬|🇬🇭/,"en"],[/🇸🇳|🇨🇲/,"fr"],[/🇭🇷/,"hr"],[/🇷🇸/,"sr"],[/🇵🇱/,"pl"],[/🇸🇪/,"sv"],[/🇩🇰/,"da"],[/🇯🇵/,"ja"],[/🇰🇷/,"ko"],[/🇲🇦|🇪🇬/,"ar"]])if(r.test(f))return l;
   return (!f||/🇮🇹/.test(f))?"it":"en";};
@@ -286,7 +286,7 @@ const linguaTifo2945=(nat)=>{const f=String(nat||"");
 const NAZ_TIFO2945={"Italia":["ITALIA","it"],"Spagna":["ESPAÑA","es"],"Francia":["FRANCE","fr"],"Germania":["DEUTSCHLAND","de"],"Inghilterra":["ENGLAND","en"],"Portogallo":["PORTUGAL","pt"],"Brasile":["BRASIL","pt"],
   "Argentina":["ARGENTINA","es"],"Olanda":["NEDERLAND","nl"],"Belgio":["BELGIQUE","fr"],"Uruguay":["URUGUAY","es"],"Croazia":["HRVATSKA","hr","PONOS HRVATSKE"],"Messico":["MÉXICO","es"],"Colombia":["COLOMBIA","es"],"Svizzera":["SCHWEIZ","de"],
   "Danimarca":["DANMARK","da","DANMARKS STOLTHED"],"Marocco":["المغرب","ar","فخر المغرب"],"Senegal":["SÉNÉGAL","fr"],"Giappone":["日本","ja"],"USA":["USA","en"],"Stati Uniti":["USA","en"],"Serbia":["СРБИЈА","sr","ПОНОС СРБИЈЕ"],"Polonia":["POLSKA","pl","DUMA POLSKI"],
-  "Svezia":["SVERIGE","sv","SVERIGES STOLTHET"],"Turchia":["TÜRKİYE","tr"],"Corea del Sud":["대한민국","ko"],"Nigeria":["NIGERIA","en"],"Cile":["CHILE","es"],"Australia":["AUSTRALIA","en"],"Camerun":["CAMEROUN","fr"],"Egitto":["مصر","ar","فخر مصر"],"Ghana":["GHANA","en"],"Canada":["CANADA","en"]};
+  "Svezia":["SVERIGE","sv","SVERIGES STOLTHET"],"Turchia":["TÜRKİYE","tr"],"Corea del Sud":["대한민국","ko"],"Nigeria":["NIGERIA","en"],"Cile":["CHILE","es"],"Ecuador":["ECUADOR","es"],"Paraguay":["PARAGUAY","es"],"Perù":["PERÚ","es"],"Venezuela":["VENEZUELA","es"],"Bolivia":["BOLIVIA","es"],"Australia":["AUSTRALIA","en"],"Camerun":["CAMEROUN","fr"],"Egitto":["مصر","ar","فخر مصر"],"Ghana":["GHANA","en"],"Canada":["CANADA","en"]};
 const nazTifo2945=(nm)=>_g2945()&&Object.prototype.hasOwnProperty.call(NAZ_TIFO2945,String(nm||""))?NAZ_TIFO2945[nm]:null;
 /* [gruppi e curva ({T} = nome), motti] */
 const NAZ_MOTTI2945={
