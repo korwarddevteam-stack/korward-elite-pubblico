@@ -291,10 +291,10 @@ function _sigla1360(n){const w=String(n||"").replace(/[^A-Za-z\u00C0-\u017F0-9 ]
 /* la competizione di una partita, dal contesto: nome come in partita (src/15 _compLabel), sigla, colore e forma dell'emblema */
 function compIntervista1360(player,context){try{if(!_g1360())return null;const p=player||{},cx=String(context||"");
   /* [qualificazioni 27/12] la qualificazione (girone o sosta) ha il suo nome e non il logo della fase finale. Rosso __CPM_NO_GQUALIF */
-  if(!(typeof window!=='undefined'&&window.__CPM_NO_GQUALIF)){let t=cx==="euroMondiale_qualif"?((p.euroMondiale&&p.euroMondiale.type)==="Mondiale"?"Mondiale":"Europeo"):null;
+  if(!(typeof window!=='undefined'&&window.__CPM_NO_GQUALIF)){let t=cx==="euroMondiale_qualif"?((p.euroMondiale&&p.euroMondiale.type)==="Mondiale"?"Mondiale":(p.euroMondiale&&p.euroMondiale.type)===SUD4140?"Coppa del Sudamerica":"Europeo"):null;
     if(cx==="national"){const md=(p.calendar||[]).find(m=>m&&m.type==="national"&&m.q440&&m.week===(p.week||1));if(md)t=(/Qualificazioni (Mondiale|Europeo)/.exec(md.competition||"")||[])[1]||"Europeo";}
     if(t)return {nome:"Qualificazioni "+t,sigla:t==="Mondiale"?"Q·MND":"Q·EUR",col:"#3b3f8f",tipo:"nazioni"};}
-  if(/^euroMondiale/.test(cx)){const mo=(p.euroMondiale&&p.euroMondiale.type)==="Mondiale";const nome=(cx==="euroMondiale_qualif"?"Qualificazioni ":"")+(mo?"Mondiale":"Europeo");
+  if(/^euroMondiale/.test(cx)){if((p.euroMondiale&&p.euroMondiale.type)===SUD4140)return {nome:SUD4140,sigla:"SUD",col:"#f5c542",tipo:"sudamerica"};const mo=(p.euroMondiale&&p.euroMondiale.type)==="Mondiale";const nome=(cx==="euroMondiale_qualif"?"Qualificazioni ":"")+(mo?"Mondiale":"Europeo");
     return {nome,sigla:mo?"MND":"EURO",col:mo?"#f5c542":"#1b4fc0",tipo:mo?"mondiale":"europeo"};}
   if(cx==="nationsCup")return {nome:"Coppa delle Nazioni",sigla:"CdN",col:"#12756d",tipo:"nazioni"};
   if(/^(national|nazionale)/.test(cx))return {nome:"Nazionale",sigla:"NAZ",col:"#3b3f8f",tipo:"nazioni"};
@@ -307,8 +307,8 @@ function compIntervista1360(player,context){try{if(!_g1360())return null;const p
 /* l'emblema della competizione su una tela: disco scuro con anello nel colore della competizione e la sua forma (stelle, coppa, globo, pallone) */
 function emblemaComp1360(g,cx,cy,R,comp,FONT){if(!comp)return;g.save();const col=comp.col||"#e2e8f0",F=FONT||"Arial,sans-serif";
   const stella=(x,y,r)=>{g.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,rr=i%2===0?r:r*0.44;i?g.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr):g.moveTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr);}g.closePath();g.fill();};
-  const fondo=comp.tipo==="europeo"?"#0c2a72":comp.tipo==="mondiale"?"#161c30":"#0b1222";
-  const rg=g.createRadialGradient(cx,cy-R*0.3,R*0.1,cx,cy,R);rg.addColorStop(0,comp.tipo==="europeo"?"#1b4fc0":"#1a2238");rg.addColorStop(1,fondo);
+  const fondo=comp.tipo==="europeo"?"#0c2a72":comp.tipo==="mondiale"?"#161c30":comp.tipo==="sudamerica"?"#073d22":"#0b1222";
+  const rg=g.createRadialGradient(cx,cy-R*0.3,R*0.1,cx,cy,R);rg.addColorStop(0,comp.tipo==="europeo"?"#1b4fc0":comp.tipo==="sudamerica"?"#12854a":"#1a2238");rg.addColorStop(1,fondo);
   g.fillStyle=rg;g.beginPath();g.arc(cx,cy,R,0,Math.PI*2);g.fill();g.lineWidth=Math.max(2,R*0.09);g.strokeStyle=comp.tipo==="europeo"?"#f5c542":col;g.stroke();
   g.lineWidth=Math.max(1,R*0.025);g.globalAlpha=0.55;g.beginPath();g.arc(cx,cy,R*0.86,0,Math.PI*2);g.stroke();g.globalAlpha=1;
   const testo=(t,y,k)=>{g.fillStyle="#f2f5fa";g.textAlign="center";g.textBaseline="middle";let f=Math.round(R*k);g.font="900 "+f+"px "+F;while(g.measureText(t).width>R*1.15&&f>8){f-=1;g.font="900 "+f+"px "+F;}g.fillText(t,cx,y);};
@@ -319,6 +319,8 @@ function emblemaComp1360(g,cx,cy,R,comp,FONT){if(!comp)return;g.save();const col
   else if(comp.tipo==="mondiale"){g.strokeStyle=col;g.lineWidth=Math.max(1.5,R*0.05);g.beginPath();g.arc(cx,cy-R*0.08,R*0.46,0,Math.PI*2);g.stroke();for(const k of [0.18,0.34])
       {g.beginPath();g.ellipse(cx,cy-R*0.08,R*k,R*0.46,0,0,Math.PI*2);g.stroke();}g.beginPath();g.moveTo(cx-R*0.46,cy-R*0.08);g.lineTo(cx+R*0.46,cy-R*0.08);g.stroke();
     g.fillStyle=col;stella(cx,cy-R*0.7,R*0.1);testo(comp.sigla,cy+R*0.6,0.24);}
+  else if(comp.tipo==="sudamerica"){/* [giro 4140] la Croce del Sud: quattro stelle in croce e la piccola, sopra la sigla */
+    g.fillStyle=col;for(const [x,y,k] of [[0,-0.66,0.13],[-0.3,-0.36,0.13],[0.27,-0.42,0.11],[0.11,-0.22,0.07],[-0.02,-0.02,0.15]])stella(cx+R*x,cy+R*y,R*k);testo(comp.sigla,cy+R*0.46,0.42);}
   else{/* campionato, Nazionale, Coppa delle Nazioni: una stella e la sigla, sotto un filo nel colore della competizione */
     g.fillStyle=col;stella(cx,cy-R*0.5,R*0.14);testo(comp.sigla,cy+R*0.02,comp.sigla.length>3?0.36:0.48);g.fillStyle=col;g.fillRect(cx-R*0.34,cy+R*0.4,R*0.68,Math.max(2,R*0.06));}
   g.restore();}
@@ -11314,7 +11316,7 @@ function SeasonEndScreen({data,player,onNewSeason,onRetire,notifBusy,farewell,av
     const _pr=premi2992(awards),_miei=_pr.filter(x=>x.tu===0).map(x=>x.t),_pod=_pr.filter(x=>x.tu>0),_xi=!!(awards&&awards.leagueTeamOfYear),_mvp=_pr.find(x=>/^MVP/.test(x.t))||_pr[0];if(_xi)_miei.push("Squadra dell'Anno");
     const _v=(player.matchHistory||[]).filter(m=>m&&typeof m.rating==="number"),_ok=objs.filter(o=>o.done).length,_cup=!!player.cup?.champion;
     const _ko=(euro?.koResults||[]),_ul=_ko.length?String(_ko[_ko.length-1].phase||""):"",_dv={r16:"Fuori agli ottavi",quarti:"Fuori ai quarti",sf:"Fuori in semifinale",final:"Finale persa"}[_ul];
-    const _natT=_natWin25?(_natWin25.type==="nations_cup"?"Coppa delle Nazioni vinta":_natWin25.type_em==="Mondiale"?"Campioni del mondo":"Campioni d'Europa"):null;
+    const _natT=_natWin25?(_natWin25.type==="nations_cup"?"Coppa delle Nazioni vinta":_natWin25.type_em==="Mondiale"?"Campioni del mondo":_natWin25.type_em===SUD4140?"Campioni del Sudamerica":"Campioni d'Europa"):null;
     const _cop=[_cup&&"Coppa Nazionale vinta",euroChamp&&nomeEC1665(euro.competition)+" vinta",_natT].filter(Boolean),_dove=nomeEC1665(_isCL132?"UCL":_isEL132?"UEL":"UECL");
     const _kit=typeof kitPatternFor==="function"&&club&&club.c2?kitPatternFor(club):null;
     const _b4059=typeof finale4059==="function"?finale4059({...player,club:club||player.club},playerPos+1):null;/* [giro 4061] il finale dell'anno in Lega B */
@@ -11342,7 +11344,7 @@ function SeasonEndScreen({data,player,onNewSeason,onRetire,notifBusy,farewell,av
           UEL:{bg:"linear-gradient(150deg,#431c03,#ea7c1a 45%,#431c03)",fg:"#ffedd5",title:"L'EUROPA È VOSTRA!",sub:"Un trofeo continentale: vale più di qualsiasi campionato."},
           UECL:{bg:"linear-gradient(150deg,#26103f,#7c3aed 45%,#26103f)",fg:"#ede9fe",title:"CAMPIONI DI CONFERENCE!",sub:"La prima stella europea: una notte che vale una storia intera."}};
         const _isNat=!!_natWin25&&!euroChamp;
-        const _natTitle=_natWin25?(_natWin25.type==="nations_cup"?"COPPA DELLE NAZIONI!":(_natWin25.type_em==="Mondiale"?"CAMPIONI DEL MONDO!":"CAMPIONI D'EUROPA!")):"";
+        const _natTitle=_natWin25?(_natWin25.type==="nations_cup"?"COPPA DELLE NAZIONI!":(_natWin25.type_em==="Mondiale"?"CAMPIONI DEL MONDO!":_natWin25.type_em===SUD4140?"CAMPIONI DEL SUDAMERICA!":"CAMPIONI D'EUROPA!")):"";
         const _cfg=euroChamp?(_CFG[euro?.competition]||_CFG.UCL):null;
         return(
         <div style={{marginTop:4,marginBottom:12,borderRadius:RAD.xl,padding:"22px 14px 20px",textAlign:"center",background:_isNat?"linear-gradient(150deg,#3b2a07,#d4a017 45%,#3b2a07)":_cfg.bg,boxShadow:"0 10px 34px rgba(0,0,0,0.35)"}}>
@@ -25085,7 +25087,7 @@ function Salotto3246({player,sc,onFine}){const K3669=React.useMemo(()=>{const K=
       W.t=ctl.t;if(ctl.t>=ctl.fine&&!(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_TIENI1095))fine('tempo');},70);return ()=>clearInterval(id);},[]);
   const k=v.k,g=sc.gruppi[v.r||0],BF="'Barlow Condensed',sans-serif",ora=(sc.compagni||[]).reduce((m,c)=>{m[c.n]=c;return m;},{}),sotto={position:"absolute",left:0,right:0,bottom:0,padding:"56px 18px max(26px, env(safe-area-inset-bottom))",background:"linear-gradient(0deg,rgba(4,8,16,0.88),rgba(4,8,16,0))",color:TINTE.bianco||"#fff",pointerEvents:"none"};
   const tit=k==='spento'||k==='conforto'?'Fuori dalla lista':k==='carica'?'La prossima volta':k==='tv'||k==='teso'||k==='nome'||k==='altro'?'La lista del CT':k==='sente'||k==='festa'||k==='abbraccio'?'Convocato!':'Stasera la lista';
-  const msg=[['Lo spogliatoio','Ti abbiamo visto in diretta! Qui festeggiano tutti.'],[(player&&player.club&&player.club.n)||'Il club','Un nostro giocatore va '+(sc.torneo==='Mondiale'?'al Mondiale':"all'Europeo")+'. Complimenti!'],['Il tuo primo allenatore','Ricordati da dove sei partito. Goditela.']];if(!(player&&player.club&&player.club.n)||(typeof svincolato2100==='function'&&svincolato2100(player)))msg.splice(1,1);/* senza squadra il club non scrive */
+  const msg=[['Lo spogliatoio','Ti abbiamo visto in diretta! Qui festeggiano tutti.'],[(player&&player.club&&player.club.n)||'Il club','Un nostro giocatore va '+(sc.torneo==='Mondiale'?'al Mondiale':sc.torneo===SUD4140?"alla Coppa del Sudamerica":"all'Europeo")+'. Complimenti!'],['Il tuo primo allenatore','Ricordati da dove sei partito. Goditela.']];if(!(player&&player.club&&player.club.n)||(typeof svincolato2100==='function'&&svincolato2100(player)))msg.splice(1,1);/* senza squadra il club non scrive */
   return <Velo2569 titolo={tit} sopra={sc.torneo+(sc.host?' · '+sc.host:'')} durata={60000} onFine={()=>fine('salta')} fondo="#070d18"><div data-cpm="salotto3246" onClick={()=>ctl.salta()} style={{position:"absolute",inset:0}}>
     <ScenaPronta3441 k="salotto" firma={K3669.f}><SalottoStage3246 player={player} sc={sc} ctl={ctl}/></ScenaPronta3441>
     {k==='salotto'&&<div style={{...sotto,fontSize:FS.bodyLg,lineHeight:1.4}}>{sc.ct} sta per leggere i {sc.n} convocati.</div>}
@@ -25100,7 +25102,7 @@ function Salotto3246({player,sc,onFine}){const K3669=React.useMemo(()=>{const K=
     {k==='spento'&&v.n>0&&<div style={{...sotto,textAlign:"center",fontSize:FS.title}}>Il tuo nome non c'è.</div>}
     {k==='conforto'&&v.n>0&&<div style={{...sotto,fontSize:FS.bodyLg,lineHeight:1.4}}><b style={{color:TINTE.oro}}>{chi3247(player||{})}</b><br/>«Fa male, lo so. Ma non finisce qui.»</div>}
     {k==='carica'&&v.n>0&&<div data-cpm="carica3247" style={{...sotto,textAlign:"center"}}><style>{_CSS2461}</style><div style={{fontFamily:BF,fontWeight:800,fontSize:FS.displayLg,textTransform:"uppercase",lineHeight:1.05,color:TINTE.oro,animation:"cpm2461In .4s ease-out both"}}>Gli farò cambiare idea</div>{v.n>1&&<div style={{marginTop:SP.sm,fontSize:FS.bodyLg,lineHeight:1.4,animation:"cpm2461In .3s ease-out both"}}>{sc.motivo}</div>}</div>}
-    {k==='festa'&&<div style={{...sotto,textAlign:"center",fontFamily:BF,fontWeight:800,fontSize:FS.displayLg,textTransform:"uppercase",lineHeight:1.05}}>{sc.torneo==='Mondiale'?'Vai al Mondiale!':"Vai all'Europeo!"}</div>}
+    {k==='festa'&&<div style={{...sotto,textAlign:"center",fontFamily:BF,fontWeight:800,fontSize:FS.displayLg,textTransform:"uppercase",lineHeight:1.05}}>{sc.torneo==='Mondiale'?'Vai al Mondiale!':sc.torneo===SUD4140?"Vai alla Coppa del Sudamerica!":"Vai all'Europeo!"}</div>}
     {k==='abbraccio'&&<div data-cpm="messaggi3246" style={{...sotto,display:"flex",flexDirection:"column",gap:8,padding:"40px 14px max(18px, env(safe-area-inset-bottom))"}}><style>{_CSS2461}</style>{msg.slice(0,v.n).map(m=><div key={m[0]} style={{width:"100%",maxWidth:460,margin:"0 auto",boxSizing:"border-box",background:"rgba(20,28,42,0.92)",border:"1px solid rgba(255,255,255,0.16)",borderRadius:RAD.lg,padding:"8px 12px",animation:"cpm2461In .3s ease-out both"}}><div style={{fontSize:FS.caption,fontWeight:800,color:TINTE.oro}}>{m[0]}</div><div style={{fontSize:FS.body,lineHeight:1.35}}>{m[1]}</div></div>)}</div>}
   </div></Velo2569>;}
 /* il salotto apre la convocazione della fase finale (mai qualificazioni e amichevoli); senza 3D resta la scena 2461. Sul banco solo con __CPM_SCENE2569 */
