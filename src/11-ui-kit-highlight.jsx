@@ -6001,7 +6001,7 @@ function esultanzaRara4063(ctx,opt){
   if(c.tier==="OWN_GOAL"||c.by!=="hero")return null;
   const heat=Math.max(0,Math.min(3,+c.heat||0)),h=Math.imul((Math.abs(+o.seed||0)|0)^0x5bd1e995,1540483477)>>>0;
   if((h>>>12)%100>=[8,14,26,38][heat])return null;
-  const L=CELEBRATIONS.filter(x=>x.raro&&x.id!==o.ultima&&heat>=x.heat[0]);
+  const L=CELEBRATIONS.filter(x=>x.raro&&x.id!==o.ultima&&!(x.id==='maglia_testa'&&typeof _lento4065!=='undefined'&&_lento4065)&&heat>=x.heat[0]);
   return L.length?L[(h>>>3)%L.length]:null;
 }
 
