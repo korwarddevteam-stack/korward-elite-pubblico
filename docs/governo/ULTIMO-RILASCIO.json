@@ -1,10 +1,10 @@
 {
-  "versione": "7.999.861",
-  "precedente": "7.999.860",
+  "versione": "7.999.862",
+  "precedente": "7.999.861",
   "quando": "2026-12-31T10:00:00Z",
   "tag": null,
   "modo": "manuale-PO",
   "corsa_treno": "gate completo sul ramo",
-  "nota": "L'avvio in inglese è più veloce, la scheda del salvataggio mostra il volto scelto, e telecronisti, diario e tornei sono tradotti per intero in inglese (4150, 4152, 3412).",
+  "nota": "Schermate fuori standard nello stile del gioco: errori, numero di maglia, 404 e privacy.",
   "data": "2026-12-21T12:10:00Z"
 }
