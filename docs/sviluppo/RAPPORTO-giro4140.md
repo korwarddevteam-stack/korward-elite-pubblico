@@ -30,10 +30,13 @@ Calendario e avversarie delle nazioni europee, Mondiale e qualificazioni al Mond
 - Carriera di un brasiliano simulata dalla stagione 4 alla 10: Mondiale, Nazioni, Sudamerica, Nazioni, Mondiale, Nazioni, Sudamerica. Nessun errore di pagina.
 - Partita vera coi corpi 3D fino al primo highlight: guardata, nessun errore.
 - Verdi: save-compat 15/15, i 13 passi di career-critical, stab-nat-trigger, tripath-chokepoint, mondiale-706, mondiale-713, divise-nazionali, nazionale-155, estate-723, convocazioni-3988, parata-4088, nadia-torneo-3956t, lingua-3410, test:logic, mappa-unica, audit-copyright 0.
-- `segui-4026`: **rosso nel giro intero** con altre prove in parallelo (casi «e» e «S»). Ripetuto da solo: «e» ok 1 su 1, «S» ok 2 su 3. Su main «S» è ok 2 su 2 da solo e rosso una volta sotto carico, con lo stesso motivo («manca Salta»). Lettura: instabile, non di questo giro; i due casi usano l'Italia. Da rigiocare sul treno.
-- Non girati: gate completo `validate-situations`, `partita-vera`, mappa intera (li gira il treno).
+- Su GitHub, commit 4bd88cab: gate `validate-situations` e Critical Career Suite verdi (corsa 53180128457); verdi partita-vera, replay, festa-848, qualif-nome, design-system, nazionale-ko-793, bordo-3987, sudamerica-4140 (53180130618) e 26 delle 28 prove rimandate dal trenino del giro (53180234018).
+- `avvio-1572` e `avviso-923`: rossi, **uguali su main** con gli stessi messaggi (53192472432). Non sono di questo giro.
+- `segui-4026`: rosso 4 volte su 5 su questo ramo contro 1 su 6 su main. Causa fotografata sul banco rallentato: la finestra «La Telefonata del CT», un momento sorteggiato col caso vero a ogni cambio settimana, arrivava dopo l'attesa del controllo e copriva la Home. Il sorteggio e i suoi testi non sono toccati da questo giro. Corretto il guardiano (000d071a): i momenti sorteggiati risultano gia' visti, nessuna soglia cambiata. Dopo: verde 3 volte su 3 su GitHub e 1 su 1 sul banco, il rosso cade ancora. Resta non spiegata dai conti la differenza fra ramo e main (pochi giri, puo' essere caso).
+- Non girata: la mappa intera (la gira il treno).
 
 ## Aperti
 - Nomi dei giocatori: le sudamericane diverse da Brasile e Argentina usano i nomi argentini. I gruppi per nazione li aggiunge il lavoro sui volti (ramo `claude/project-thread-5ll3ft`).
 - In inglese alcune battute del commento sul girone restano in italiano, come già per Europeo e Mondiale.
 - Nella carriera simulata dal banco una gara degli ottavi del Mondiale compare due volte nel registro: il banco ha premuto due volte prima dell'aggiornamento. Non verificato a mano.
+- **Difetto trovato, non di questo giro (voce nuova da numerare):** «La Telefonata del CT» («Non sei nella lista per il prossimo torneo») puo' uscire mentre la Home dice ancora «Segui le convocazioni», e anticipa l'esclusione che la lista deve svelare (regola di Antonio, giro 4026). Innesco in src/03, `cm_nazionale_escluso`: manca il controllo su `attesa4026(p)`. Non corretto qui.
