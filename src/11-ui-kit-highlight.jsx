@@ -1657,6 +1657,9 @@ function passo1632(now,fase,chiave){if(!_g1632())return;const Q=Q1632;if(Q.scena
   Q.fr=0;Q.t=0;Q.fin++;Q.fps=+fps.toFixed(1);if(Q.fin<2)return;_finestra3043(fps);
   if(Q.liv==='piena'){Q.bassi=fps<24?Q.bassi+1:0;if(Q.bassi>=2){Q.liv='ridotta';Q.bassi=0;Q.alti=0;if(Q.su>0&&_g1955())Q.blocco=1;try{if(!(typeof _CPM_TEST!=='undefined'&&_CPM_TEST))localStorage.setItem('cpm-qualita-auto','ridotta');}catch(_e){}}}
   else{Q.alti=fps>45&&!Q.blocco?Q.alti+1:0;if(Q.alti>=3){Q.liv='piena';Q.alti=0;Q.bassi=0;Q.su++;try{if(!(typeof _CPM_TEST!=='undefined'&&_CPM_TEST))localStorage.removeItem('cpm-qualita-auto');}catch(_e){}}}}
+/* [giro 4058 · PO-4285] un ingresso in campo sotto i 3,5 fotogrammi al secondo (quattro-sei volte piu' pesante di un'azione) dice gia' che le azioni staranno sotto i 24: la qualita'
+   ridotta vale dalla PRIMA azione, non dalla seconda o terza, e si ricorda con le regole del 1632/3043 (torna piena da sola se il telefono regge). Rosso __CPM_NO_G4058Q. */
+function lento4058(){try{if(!_g1632()||(typeof window!=='undefined'&&window.__CPM_NO_G4058Q))return;const Q=Q1632;if(Q.scena==null)inizio1632();if(!Q.on||Q.liv==='ridotta')return;Q.liv='ridotta';Q.bassi=0;Q.alti=0;Q.da='ingresso';if(!(typeof _CPM_TEST!=='undefined'&&_CPM_TEST))localStorage.setItem('cpm-qualita-auto','ridotta');}catch(_e){}}
 (function(){try{if(typeof window==='undefined'||!window.location)return;const q=new URLSearchParams(window.location.search||"").get('qualita');
   if(q==='piena'||q==='ridotta')localStorage.setItem('cpm-qualita-forma',q);else if(q==='auto'){localStorage.removeItem('cpm-qualita-forma');localStorage.removeItem('cpm-qualita-auto');localStorage.removeItem('cpm-qualita-risale');}}catch(_e){}})();
 let _F129_ATLAS=null;
