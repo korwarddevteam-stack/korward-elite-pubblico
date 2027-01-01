@@ -746,7 +746,7 @@ function MatchdayCard({homeTeam,awayTeam,stadium,stadiumKind=null,attendance,lea
   },[onContinue]);
   const leagueName=league||(homeTeam?.isU18?(homeTeam?.lg||"Primavera"):(homeTeam?.lg||"Campionato"));
   // Sprint 99: competition identity
-  const _isNatComp99=leagueName==="Nazionale"||leagueName==="Europeo"||leagueName==="Mondiale"||leagueName==="Coppa delle Nazioni"||(typeof leagueName==="string"&&leagueName.indexOf("Qualif.")===0);/* [6.47.0] le competizioni nazionali specifiche usano lo stile NAT (verde 🌍) con la loro etichetta */
+  const _isNatComp99=leagueName==="Nazionale"||leagueName==="Europeo"||leagueName==="Mondiale"||leagueName==="Coppa delle Nazioni"||leagueName===SUD4140||(typeof leagueName==="string"&&leagueName.indexOf("Qualif.")===0);/* [6.47.0] le competizioni nazionali specifiche usano lo stile NAT (verde 🌍) con la loro etichetta */
   const _compId99=(leagueName==="UCL"||leagueName==="KCC")?"UCL":(leagueName==="UEL"||leagueName==="KEC")?"UEL":(leagueName==="UECL"||leagueName==="KCF")?"UECL":(leagueName&&String(leagueName).indexOf("Coppa Nazionale")===0)?"CUP":_isNatComp99?"NAT":"LEAGUE";/* [7.180.0 collaudo PO «nelle coppe il prepartita deve prendere il colore della COMPETIZIONE, non la bandiera»] le gare europee arrivano con la SIGLA (KEC/KCC/KCF) e cadevano nel bucket LEAGUE col gradiente-bandiera; anche la Coppa Nazionale tier-aware («Coppa Nazionale Lega B») non matchava l uguaglianza stretta */
   const _lgFlag=leagueFlagBg(homeTeam?.nat);/* [7.148.0] sfondo bandiera nazionale per il banner di campionato */
   const _compStyle99={UCL:{bg:"linear-gradient(135deg,#1e3a8a,#2563eb)",e:"⭐",label:"Korward Champions Cup",col:"#93c5fd"},UEL:{bg:"linear-gradient(135deg,#9a3412,#f97316)",e:"🌍",label:"Korward Europa Cup",col:"#fed7aa"},UECL:{bg:"linear-gradient(135deg,#4c1d95,#7c3aed)",e:"🌍",label:"Korward Conference Cup",col:"#ddd6fe"},CUP:{bg:"linear-gradient(135deg,#713f12,#f59e0b)",e:"🏆",label:"Coppa Nazionale",col:"#fef08a"},NAT:{bg:"linear-gradient(135deg,#064e3b,#059669)",e:"🌍",label:"Competizione Nazionale",col:"#6ee7b7"},LEAGUE:{bg:_lgFlag||`linear-gradient(135deg,${homeTeam?.c||"#1e293b"},${homeTeam?.c2||"#334155"})`,e:"⚽",label:leagueName,col:"rgba(255,255,255,0.85)",flag:!!_lgFlag}};
@@ -1053,7 +1053,8 @@ const NAZ_DIVISE={"it-nt":["#f2f1ec","#0b5d3b"],"es-nt":["#f2f1ec","#13204a"],"f
   "den-nt":["#f2f1ec","#15151c"],"mar-nt":["#f2f1ec","#006233"],"sen-nt":["#f2f1ec","#fdef42"],"jpn-nt":["#f2f1ec","#c8102e"],"usa-nt":["#f2f1ec","#c8102e"],
   "srb-nt":["#f2f1ec","#12337a"],"pol-nt":["#dc143c","#12337a"],"swe-nt":["#12477f","#f2f1ec"],"tur-nt":["#f2f1ec","#15151c"],"kor-nt":["#f2f1ec","#15151c"],
   "nga-nt":["#f2f1ec","#15151c"],"chi-nt":["#f2f1ec","#12337a"],"aus-nt":["#00573a","#12337a"],"cmr-nt":["#fcd116","#c8102e"],"egy-nt":["#f2f1ec","#15151c"],
-  "gha-nt":["#c8102e","#fcd116"],"can-nt":["#f2f1ec","#15151c"]};
+  "gha-nt":["#c8102e","#fcd116"],"can-nt":["#f2f1ec","#15151c"],
+  "ecu-nt":["#12337a","#f2f1ec"],"par-nt":["#f2f1ec","#12337a"],"per-nt":["#c8102e","#15151c"],"ven-nt":["#f2f1ec","#15151c"],"bol-nt":["#f2f1ec","#15151c"]};
 const _naz3939=club=>!!(club&&/-nt$/.test(String(club.id||""))&&!(typeof window!=='undefined'&&window.__CPM_NO_G3939));
 const kitPatternFor=(club,stemma,indosso)=>{
   if(!club)return null;
