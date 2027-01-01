@@ -1262,13 +1262,16 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
      quando il secondo tocco non e' piu' un duplicato ma una nuova intenzione. Nessun blocco permanente
      possibile: il rilascio non dipende dalla riuscita dell'operazione. */
   const _tapAdv449=useRef(false),_tapEvt449=useRef(false);
+  /* [giro 4098 · PO-4325] chi ti segue e' una donna? lo legge lo strato dei testi al femminile (src/19) */
+  try{if(typeof window!=='undefined')window.__CPM_PROC_F4098=!window.__CPM_NO_G4098&&!!(player&&player.hasAgent&&player.agent&&player.agent.sesso==="f");}catch(_e){}
   /* [23/09 POC — collaudo PO «una cavolata questi fondi insufficienti, mettine uno di default»] IL PROCURATORE C'E'
      DAL PRIMO GIORNO. Chi non ne ha uno lo riceve senza onorario d'ingaggio (resta la commissione sullo
      stipendio, come per tutti): niente piu' «Fondi insufficienti» a un diciassettenne con 1.000 € sul conto.
      Il procuratore si puo' sempre cambiare dal catalogo. Rosso __CPM_NO_AGENTE23. */
   useEffect(()=>{try{if(typeof window!=='undefined'&&window.__CPM_NO_AGENTE23)return;
     if(player&&!player.hasAgent&&typeof agentHirePatch==="function")
-      setPlayer(p=>p.hasAgent?p:({...agentHirePatch(p,0,null,null),agentDefault23:true,log:["🤵 "+agentNameFor(p)+" segue la tua carriera dal primo giorno.",...(p.log||[])].slice(0,60)}));
+      setPlayer(p=>{if(p.hasAgent)return p;const _h=agentHirePatch(p,0,null,null);/* [giro 4098] il nome e' quello della persona sorteggiata, non la vecchia derivazione dal nome */
+        const _n=(_h.agent&&_h.agent.name)||agentNameFor(p);return {..._h,agentDefault23:true,log:["🤵 "+_n+" segue la tua carriera dal primo giorno.",...(p.log||[])].slice(0,60)};});
   }catch(_e){}},[player&&player.hasAgent]);
   useEffect(()=>{_tapAdv449.current=false;_tapEvt449.current=false;});
   const[lastMatch,setLastMatch]=useState(null);
@@ -12968,7 +12971,7 @@ const getThisWeekMatchday=()=>{
                 }
                 const _f=agentIntro.fee||agentHireFee(player);
                 if((player.bankBalance||0)<_f){notify("💸 Fondi insufficienti: l'ingaggio costa "+_f.toLocaleString("it-IT")+"€",TH.danger);setAgentIntro(null);return;}
-                setPlayer(p=>({...agentHirePatch(p,_f,_a),log:[`🤵 Hai ingaggiato ${_nm376}.`,...(p.log||[])].slice(0,60)}));
+                setPlayer(p=>({...agentHirePatch(p,_f,_a,null,_nm376)/* [giro 4098] si ingaggia chi la card ha presentato */,log:[`🤵 Hai ingaggiato ${_nm376}.`,...(p.log||[])].slice(0,60)}));
                 notify("🤵 Agente ingaggiato! (onorario d'ingaggio "+_f.toLocaleString("it-IT")+"€)",TH.success);
                 setAgentIntro(null);
               };
@@ -16134,6 +16137,8 @@ const getThisWeekMatchday=()=>{
            solo l'ultima gara di campionato; ora vale la partita piu' recente giocata, qualunque competizione. Rosso __CPM_NO_VOTO12. */
         var _uv12=player.ultimoVoto12;if(!(typeof window!=='undefined'&&window.__CPM_NO_VOTO12)&&_uv12&&_uv12.r>0&&(!lastRated||((_uv12.s||0)*100+(_uv12.w||0))>=((lastRated.season||0)*100+(lastRated.week||0))))lastRating=_uv12.r;
         var speechLine=lastRating>=8?"Sei il giocatore più richiesto sul mercato. Aspettiamo le offerte giuste.":lastRating>=7?"Momento positivo. Sto spingendo il tuo nome nei posti giusti.":lastRating>=6?"Rendimento regolare. Serve il salto di qualità per attirare top club.":lastRating>0?(_fil?"Le ultime prestazioni mi preoccupano: serve una partita buona.":"Dobbiamo parlare. Le ultime prestazioni mi preoccupano."):"Sono qui per te. Dimmi i tuoi obiettivi per questa stagione.";
+        /* [giro 4098] ognuno ha il suo modo di parlare: la frase d'apertura viene dalla sua voce */
+        if(_g4098()&&player.agent&&player.agent.voce&&speechLine)speechLine=voceAgente4098(player.agent,(player.week||1)+(player.season||1)*7)+" "+speechLine;
         // Contract stats
         var wage=player.contract?.wage||577;
         var wageYear=_eur49(wage*52); // Sprint 133: formatted annual wage · [7.999.49 parte A] «€11,4 mln»
@@ -16542,15 +16547,15 @@ const getThisWeekMatchday=()=>{
                               <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:7}}>
                                 <Figurina tipo="procuratore" chiave={c.name} larg={34} col={TH.primary}/>
                                 <div style={{flex:1}}><div style={{fontSize:FS.body,fontWeight:900,color:TH.text}}>{c.name}</div>
-                                  <div style={{fontSize:FS.caption,color:TH.brandText,fontWeight:700}}>{c.nome} · {c.forte}</div></div>
+                                  <div style={{fontSize:FS.caption,color:TH.brandText,fontWeight:700}}>{c.sesso==="f"?femArch4098(c.nome):c.nome} · {c.forte}{c.naz4098?" · "+c.naz4098:""}</div></div>
                               </div>
                               <div style={{fontSize:FS.caption,color:TH.muted,lineHeight:1.55,marginBottom:8}}>{c.desc}</div>
                               <Btn v="primary" fw style={{padding:"10px"}} onClick={()=>{
                                 const _f=agentHireFee(player);
                                 if((player.bankBalance||0)<_f){notify("💸 Fondi insufficienti: l'ingaggio costa "+_f.toLocaleString("it-IT")+"€",TH.danger);return;}
-                                setPlayer(p=>({...agentHirePatch(p,_f,null,c.arch,c.name),log:[`🤵 Hai ingaggiato ${c.name}.`,...(p.log||[])].slice(0,60)}));
+                                setPlayer(p=>({...agentHirePatch(p,_f,null,c.arch,c.pers4098||c.name),log:[`🤵 Hai ingaggiato ${c.name}.`,...(p.log||[])].slice(0,60)}));
                                 setSw379(null);setAgentIntro({fee:0,amb:null,solo:true});/* §25: la nuova relazione riparte dalle ambizioni */
-                              }}>Scelgo lui · {fmtEuro23(agentHireFee(player))}</Btn>
+                              }}>{c.sesso==="f"?"Scelgo lei":"Scelgo lui"} · {fmtEuro23(agentHireFee(player))}</Btn>
                             </Card>))}
                         </div>
                       </>)}

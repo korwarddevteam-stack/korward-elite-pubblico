@@ -296,6 +296,76 @@ const AGENT_AMBITIONS=[
    in futuro non deve poter far cambiare procuratore a chi ce l'ha gia'. */
 const AGENT_NAME_POOL=["Marco Gestini","Luigi Pastore","Gianni Ferretti","Roberto Manconi","Fabio Lanzi","Sergio Donato","Andrea Turati","Claudio Venturi"];
 function agentNameFor(p){try{return AGENT_NAME_POOL[Math.abs(hashStr((p&&p.name)||"x"))%AGENT_NAME_POOL.length];}catch(_e){return AGENT_NAME_POOL[0];}}
+/* [giro 4098 · PO-4325, Antonio 01/01 «Vedo sempre lo stesso quasi per tutte le carriere, il famoso Lanzi. Può esserci anche un procuratore donna»]
+   MISURATO: il procuratore dipendeva SOLO dal nome del giocatore (hash del nome su 8 nomi, tutti uomini, e il volto su 6 ritratti):
+   chi ricomincia col suo nome ritrova sempre la stessa persona. Ora ogni carriera NUOVA sorteggia una volta (e salva) una persona vera
+   del gioco: nome, uomo o donna, Paese, volto fisso e modo di parlare; quasi sempre del Paese dell'eroe, a volte di fuori (e
+   l'«Internazionale» del catalogo viene da fuori). Le carriere in corso tengono chi hanno: il campo `agent` salvato non si riscrive.
+   Nomi inventati. Nessun effetto economico: archetipo, onorario e commissione restano quelli di prima. Rosso __CPM_NO_G4098. */
+const AGENTI4098=[
+  {n:"Ettore Bandinelli",s:"m",naz:"Italia",vo:7,voce:"diretta"},{n:"Sandro Moltrasi",s:"m",naz:"Italia",vo:173,voce:"formale"},
+  {n:"Dario Scalzotto",s:"m",naz:"Italia",vo:73,voce:"ironica"},{n:"Giada Ferraris",s:"f",naz:"Italia",vo:44,voce:"calorosa"},
+  {n:"Lucia Vantaggiato",s:"f",naz:"Italia",vo:316,voce:"diretta"},{n:"Rossana Pieroni",s:"f",naz:"Italia",vo:216,voce:"formale"},
+  {n:"Carla Mezzadri",s:"f",naz:"Italia",vo:430,voce:"ironica"},
+  {n:"Íñigo Larrazábal",s:"m",naz:"Spagna",vo:287,voce:"calorosa"},{n:"Nuria Castellví",s:"f",naz:"Spagna",vo:716,voce:"diretta"},
+  {n:"Tomás Albendea",s:"m",naz:"Spagna",vo:7,voce:"formale"},{n:"Marta Ezquerra",s:"f",naz:"Spagna",vo:830,voce:"ironica"},
+  {n:"Maryse Lacombe",s:"f",naz:"Francia",vo:616,voce:"formale"},{n:"Karim Belhadi",s:"m",naz:"Francia",vo:201,voce:"diretta"},
+  {n:"Antoine Perrichon",s:"m",naz:"Francia",vo:173,voce:"ironica"},{n:"Nadia Ouazzani",s:"f",naz:"Francia",vo:116,voce:"calorosa"},
+  {n:"Jutta Vogelsang",s:"f",naz:"Germania",vo:44,voce:"formale"},{n:"Henrik Wassermeyer",s:"m",naz:"Germania",vo:173,voce:"diretta"},
+  {n:"Birte Haldenwang",s:"f",naz:"Germania",vo:830,voce:"calorosa"},{n:"Lukas Brandhorst",s:"m",naz:"Germania",vo:73,voce:"ironica"},
+  {n:"Fiona Ashcombe",s:"f",naz:"Inghilterra",vo:830,voce:"ironica"},{n:"Gareth Pembley",s:"m",naz:"Inghilterra",vo:7,voce:"calorosa"},
+  {n:"Nadine Okafor-Lewis",s:"f",naz:"Inghilterra",vo:116,voce:"diretta"},{n:"Darren Whitlow",s:"m",naz:"Inghilterra",vo:359,voce:"formale"},
+  {n:"Inês Valadares",s:"f",naz:"Portogallo",vo:316,voce:"calorosa"},{n:"Rui Tavira",s:"m",naz:"Portogallo",vo:73,voce:"diretta"},
+  {n:"Filipa Casqueiro",s:"f",naz:"Portogallo",vo:716,voce:"formale"},
+  {n:"Cleide Amorim",s:"f",naz:"Brasile",vo:116,voce:"calorosa"},{n:"Jefferson Maciel",s:"m",naz:"Brasile",vo:359,voce:"ironica"},
+  {n:"Luciana Bittencourt",s:"f",naz:"Brasile",vo:430,voce:"formale"},{n:"Wagner Tolentino",s:"m",naz:"Brasile",vo:201,voce:"diretta"},
+  {n:"Verónica Iturralde",s:"f",naz:"Argentina",vo:430,voce:"diretta"},{n:"Gustavo Arrieta",s:"m",naz:"Argentina",vo:287,voce:"ironica"},
+  {n:"Silvina Echagüe",s:"f",naz:"Argentina",vo:216,voce:"calorosa"},
+  {n:"Marloes Verhagen",s:"f",naz:"Olanda",vo:44,voce:"diretta"},{n:"Joost Hendriksma",s:"m",naz:"Olanda",vo:173,voce:"calorosa"},
+  {n:"Femke Oosterwijk",s:"f",naz:"Olanda",vo:830,voce:"formale"},
+  {n:"Sofie Vanderhaeghen",s:"f",naz:"Belgio",vo:216,voce:"ironica"},{n:"Olivier Lambrechts",s:"m",naz:"Belgio",vo:7,voce:"formale"},
+  {n:"Yasmina Bouzidi",s:"f",naz:"Belgio",vo:116,voce:"calorosa"},
+];
+/* il modo di parlare: frasi d'apertura senza accordi di genere (valgono per lei e per lui) */
+const VOCI4098={
+  diretta:["Vado dritto al punto.","Due parole, chiare.","Senza giri di parole."],
+  calorosa:["Come stai? Prima di tutto questo.","Ti seguo sempre, lo sai.","Ci tengo a te, e si vede."],
+  formale:["Ho preparato un quadro preciso della situazione.","Metto in ordine i fatti, come sempre.","Ti riassumo la situazione con calma."],
+  ironica:["Il telefono ce l'ho io, tu pensa a segnare.","Ti porto buone notizie e un caffè.","Io tratto, tu giochi: funziona così."],
+};
+function _g4098(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G4098);}catch(_e){return true;}}
+function _mix4098(s){let h=hashStr(String(s))|0;h=Math.imul(h^(h>>>16),0x45d9f3b);h=Math.imul(h^(h>>>16),0x45d9f3b);return (h^(h>>>16))>>>0;}
+function agente4098(nome){if(!nome)return null;for(const a of AGENTI4098)if(a.n===nome)return a;return null;}
+/* il sorteggio di chi ti segue dal primo giorno: una volta per carriera (poi e' salvato). Sul banco il seme e' il nome
+   (riproducibile) o window.__CPM_SORTE4098; nel gioco vero un numero a caso, cosi' lo stesso nome non ritrova la stessa persona. */
+function scegliAgente4098(p){
+  const _p=p||{},W=typeof window!=='undefined'?window:{};
+  const sorte=W.__CPM_SORTE4098!=null?W.__CPM_SORTE4098:((typeof _CPM_TEST!=='undefined'&&_CPM_TEST)?0:Math.floor(Math.random()*1e9));
+  const h=_mix4098((_p.name||"x")+"|"+(_p.nation||"")+"|"+sorte);
+  const casa=AGENTI4098.filter(a=>a.naz===(_p.nation||"Italia")),fuori=AGENTI4098.filter(a=>a.naz!==(_p.nation||"Italia"));
+  const L=(casa.length&&(h%100)>=12)||!fuori.length?casa:fuori;/* circa una volta su otto arriva qualcuno da fuori */
+  return L[(h>>>8)%L.length];
+}
+function femArch4098(n){return n==="Economico"?"Economica":n==="Ambizioso"?"Ambiziosa":n;}
+function voceAgente4098(ag,k){const a=ag||{};const V=VOCI4098[a.voce]||null;if(!V)return "";return V[Math.abs(k|0)%V.length];}
+/* gli accordi al femminile dei testi che parlano del TUO procuratore (li applica lo strato di src/19 a cio' che va a schermo,
+   solo quando chi ti segue e' una donna). «un procuratore», «nessun procuratore» e il plurale restano generici. */
+function femProc4098(s){
+  if(typeof s!=='string'||(s.indexOf('rocurat')<0&&s.indexOf('ROCURAT')<0&&s.indexOf('ispondigli')<0&&s.indexOf('icenziandolo')<0&&s.indexOf('starei tranquillo')<0))return s;
+  const ART={il:"la",al:"alla",del:"della",dal:"dalla",nel:"nella",sul:"sulla"};
+  const cap=(a,x)=>a[0]===a[0].toUpperCase()?x[0].toUpperCase()+x.slice(1):x;
+  let t=s;
+  t=t.replace(/\b([Ii]l|[Aa]l|[Dd]el|[Dd]al|[Nn]el|[Ss]ul) (tuo|mio) ([Pp])rocuratore\b/g,(m,a,b,P)=>cap(a,ART[a.toLowerCase()])+" "+(b==="tuo"?"tua":"mia")+" "+P+"rocuratrice");
+  t=t.replace(/\b([Cc]ol|[Cc]on il) (tuo|mio) ([Pp])rocuratore\b/g,(m,a,b,P)=>cap(a,"con")+" la "+(b==="tuo"?"tua":"mia")+" "+P+"rocuratrice");
+  t=t.replace(/\b([Ii]l|[Aa]l|[Dd]el|[Dd]al|[Nn]el|[Ss]ul) ([Pp])rocuratore\b/g,(m,a,P)=>cap(a,ART[a.toLowerCase()])+" "+P+"rocuratrice");
+  t=t.replace(/\b([Cc]ol|[Cc]on il) ([Pp])rocuratore\b/g,(m,a,P)=>cap(a,"con")+" la "+P+"rocuratrice");
+  t=t.replace(/\b(tuo|mio|Tuo|Mio) ([Pp])rocuratore\b/g,(m,a,P)=>({tuo:"tua",mio:"mia",Tuo:"Tua",Mio:"Mia"}[a])+" "+P+"rocuratrice");
+  t=t.replace(/\brispondigli\b/g,"rispondile").replace(/\bLicenziandolo\b/g,"Licenziandola").replace(/\bIo starei tranquillo\b/g,"Io starei tranquilla");
+  /* cio' che resta al singolare e' il ruolo del tuo (Cambia procuratore, Procuratore): tranne dopo «un»/«nessun» */
+  t=t.replace(/([Pp])rocuratore\b/g,(m,P,o,str)=>/\b([Uu]n|[Nn]essun) $/.test(str.slice(Math.max(0,o-8),o))?m:P+"rocuratrice");
+  return t.replace(/PROCURATORE\b/g,"PROCURATRICE");
+}
+if(typeof window!=='undefined'){window.AGENTI4098=AGENTI4098;window.scegliAgente4098=scegliAgente4098;window.femProc4098=femProc4098;window.agente4098=agente4098;window.voceAgente4098=voceAgente4098;}
 
 /* L'INGAGGIO, in una funzione sola. Prima viveva inline dentro il bottone della card: da quando il
    reminder (§2) offre un secondo punto d'ingresso, avere due copie della stessa logica economica
@@ -309,7 +379,11 @@ function agentHirePatch(p,fee,amb,archId,nomeSc){
   const _ar=archId||(p.agentStyle==="global"?"commerciale":"prudente");/* [7.379.0 R6] col catalogo l'archetipo lo sceglie l'Eroe; senza, resta la deduzione dello stile */
   /* [7.376.0 R3] l'ambizione dichiarata all'incontro entra SUBITO nella memoria: e' il primo
      ricordo della relazione, e da li' in avanti piega i consigli (R1 `agentAdvice`). */
-  const _ag=(typeof agentInit==="function")?agentInit({id:_ar,arch:_ar,name:nomeSc||agentNameFor(p),season:p.season||1,week:p.week||1}):null;
+  /* [giro 4098] chi arriva: il candidato scelto (oggetto o nome) o, il primo giorno, una persona sorteggiata e salvata */
+  const _pers4098=_g4098()?(nomeSc&&typeof nomeSc==="object"?nomeSc:(nomeSc?agente4098(nomeSc):scegliAgente4098(p))):null;
+  const _nomeSc=nomeSc&&typeof nomeSc==="object"?(nomeSc.n||nomeSc.name):nomeSc;
+  const _ag=(typeof agentInit==="function")?agentInit({id:_ar,arch:_ar,name:(_pers4098&&_pers4098.n)||_nomeSc||agentNameFor(p),season:p.season||1,week:p.week||1}):null;
+  if(_ag&&_pers4098){_ag.sesso=_pers4098.s;_ag.naz=_pers4098.naz;_ag.voce=_pers4098.voce;}
   if(_ag&&amb&&typeof agentRemember==="function")_ag.memory=agentRemember(_ag.memory,{k:"ambizione",v:amb});
   return{..._np,
     agent:_ag||undefined,
@@ -922,6 +996,14 @@ function agentCandidates(p,escludi){
     const a=pool[i];if(a.id===ex)continue;
     let nm=AGENT_NAME_POOL[0];
     try{nm=AGENT_NAME_POOL[Math.abs(hashStr((_p.name||"x")+"|"+a.id))%AGENT_NAME_POOL.length];}catch(_e){}
+    /* [giro 4098] i candidati sono persone del gruppo: del tuo Paese, tranne l'«Internazionale» che viene da fuori; mai chi hai
+       adesso, mai due con lo stesso volto, la stessa carriera ritrova le stesse persone */
+    if(_g4098()){const naz=_p.nation||"Italia",ora=(_p.agent&&_p.agent.name)||null;
+      const usati=new Set(out.map(o=>o.pers4098&&o.pers4098.vo));const ag0=agente4098(ora);if(ag0)usati.add(ag0.vo);
+      const L=AGENTI4098.filter(x=>(a.id==="internazionale"?x.naz!==naz:x.naz===naz)&&x.n!==ora&&!usati.has(x.vo)&&!out.some(o=>o.name===x.n));
+      const L2=L.length?L:AGENTI4098.filter(x=>x.n!==ora&&!usati.has(x.vo)&&!out.some(o=>o.name===x.n));
+      if(L2.length){const x=L2[_mix4098((_p.name||"x")+"|"+a.id+"|"+(_p.season||1))%L2.length];
+        out.push({arch:a.id,nome:a.nome,desc:a.desc,forte:a.forte,name:x.n,sesso:x.s,naz4098:x.naz!==naz?x.naz:null,pers4098:x});continue;}}
     out.push({arch:a.id,nome:a.nome,desc:a.desc,forte:a.forte,name:nm});
   }
   return out;

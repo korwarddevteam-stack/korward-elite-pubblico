@@ -36,7 +36,7 @@ async function braccio(rosso) {
   const r = { nome: null, ng: [] };
   const page = await apri(rosso, 384, 758, 130);
   const nome = await page.evaluate(() => { const p = window.__CPM_CAREER.get(); return p && (p.agentName || (p.agent && p.agent.name)) || null; });
-  if (!await sotto(page, 'agente', 'Procuratore')) r.ng.push('Procuratore non trovato');
+  if (!await sotto(page, 'agente', 'Procuratore') && !await sotto(page, 'agente', 'Procuratrice')) r.ng.push('Procuratore non trovato');/* giro 4098: con una procuratrice la scheda si chiama «Procuratrice» */
   const m = await page.evaluate(() => { const n = document.querySelector('[data-cpm=nomeproc2525]'); if (!n) return null; const nome = n.textContent.trim(); let c = n; while (c && !/ ti dice/i.test(c.innerText || '')) c = c.parentElement; if (!c) return null; const parti = nome.split(' '); const t = c.innerText.toLowerCase(); return { nome, volte: Math.max(...parti.filter(x => x.length > 2).map(x => t.split(x.toLowerCase()).length - 1)) }; });
   r.nome = m && m.nome; r.nomeRiq = m ? m.volte : null;
   const tA = await testo(page);
@@ -50,7 +50,7 @@ async function braccio(rosso) {
   const tS = await testo(page); r.nonAttivo = tS.split('non attivo').length - 1;
   await page.close();
   const p2 = await apri(rosso, 360, 758, 200);
-  await sotto(p2, 'agente', 'Procuratore');
+  if (!await sotto(p2, 'agente', 'Procuratore')) await sotto(p2, 'agente', 'Procuratrice');
   r.compiti = await p2.evaluate(() => { const g = document.querySelector('[data-cpm=compiti2523]') || [...document.querySelectorAll('[data-cpm^="agente198-compito-"]')].map(b => b.parentElement)[0]; if (!g) return null; let n = 0;
     for (const b of g.querySelectorAll('button')) { const rb = b.getBoundingClientRect(); for (const s of b.querySelectorAll('span')) { if (s.children.length) continue; const rs = s.getBoundingClientRect(); if (rs.width && (rs.right > rb.right + 1 || rs.left < rb.left - 1 || s.scrollWidth > s.clientWidth + 1)) { n++; break; } } } return n; });
   await p2.screenshot({ path: path.join(OUT, `${rosso ? 'rosso' : 'verde'}-compiti-360-200.png`) });
