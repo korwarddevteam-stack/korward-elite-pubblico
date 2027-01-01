@@ -32,6 +32,7 @@ async function scena(caso, rosso) {
     await page.waitForFunction(() => window.__CPM_PHASE && window.__CPM_PHASE() === 'hl_choose', null, { timeout: 90000 }); await sleep(400);
     for (let k = 0; k < 8; k++) { try { await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now()) + 100 + k * 300)); break; } catch { /* l'orologio e' andato avanti: si riprova piu' in la' */ } }
     await page.clock.runFor(1000);
+    for (let k = 0; k < 40 && await page.evaluate(() => window.__CPM_PHASE()) !== 'hl_choose'; k++) { await page.clock.runFor(132); if (await page.evaluate(() => window.__CPM_PHASE()) === 'hl_choose') await page.clock.runFor(1000); }/* [giro 4074] sul banco carico l'introduzione era ancora in corso: la scelta veniva scartata e la scena restava «non giudicata» */
     await page.evaluate(([k, a]) => { window.__REC29 = 1; window.__CPM_FROZEN = false; window.__CPM_FORCE_OUTCOME = k === 'goal' ? 'success' : 'fail'; if (k !== 'goal') window.__CPM_FORCE_KIND = k; window.__CPM_RESOLVE(a); }, [kind, +az]);
     for (let i = 0, d = 0; i < 90 && d < 34; i++) { await page.clock.runFor(66); if (await page.evaluate(() => window.__CPM_CONT121.length)) d++; }
     const T = (await page.evaluate(() => window.__M29)).filter((r, i, a) => !i || r[0] > a[i - 1][0] + 1e-4), c = T.findIndex(r => r[5]);

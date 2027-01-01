@@ -19,3 +19,15 @@ Ora lo sguardo parte prima (quando chi riceve è a metà strada dal bordo), l'ot
 # Giro 4073 · PO-4300 — cross-area-1281 provoca i suoi cross (solo prova)
 
 Su GitHub (corsa 53085542953) la partita vera col seme 7 è finita senza nessun cross: «non giudicato», dopo nove minuti. Due ore prima, stessa prova e quasi stesso codice, era verde. Ora la prova provoca tre cross riusciti (gi16, gi17, gi46) e gira anche il braccio rosso: 50 secondi. Soglie invariate; il compagno si giudica fino a un secondo dopo il suo colpo, perché dopo la camera segue il pallone in rete.
+
+## Giro 4074 (PO-4301)
+
+**Gioco** (rosso `__CPM_NO_G4074`, guardiano `portiere-265`, caso nuovo «scelta scaduta»): se si lascia scadere la scelta su un'azione defilata, l'esito «Troppo tardi» risolve l'azione peggiore, che non
+è un colpo di testa né un tiro né un cross: le tre regole che tengono il portiere fra i pali non valevano e lui correva a z 5,39, quasi due metri oltre il palo, a 3,2 u/s. Ora resta entro ±2,9 (misurato 0,78 u/s al calcio).
+
+**Prove** (censimento di 28 su GitHub, corsa 53102960293):
+- diciotto prove sceglievano mentre la scena era ancora in introduzione: la scelta veniva scartata e il caso restava «non giudicato». Ora aspettano la fase di scelta.
+- `portiere-265`: nei tiri il tempo per scegliere non scade più prima della scelta della sonda.
+- `consegna-1861`: finestra più lunga, la rincorsa (3888-3890) fa partire il calcio più tardi.
+- `marcatore-nominato-3599`, `piedi-portiere-2029`, `tiro-subito-3697`, `volo-fuori-1624`, `parata-705`: tempo di scena e non di parete, oppure una seconda prova dichiarata quando la scena non è stata giudicata.
+- `caricamento-1201`: il braccio rosso spegne anche il 2756, che lo copriva. `piede-598`: nel braccio rosso si accetta anche la mediana con almeno due scarti larghi.

@@ -24,12 +24,12 @@
       la distanza da «un» punto li' non e' un metro, e non si giudica.)
    Un caso senza i fotogrammi che servono e' NON GIUDICATO = rosso.
    RIPETIZIONE DICHIARATA: per braccio 3 rientri provocati (gi86) + 4 tiri spontanei (gi86 fuori x2, gi86 palo, gi62 fuori).
-   VERDE = 0 difetti su 7. ROSSO (__CPM_NO_G265, comportamento di prima) = tutti e 3 i rientri provocati con un difetto.
+   + 1 scelta lasciata scadere (gi86, giro 4074). VERDE = 0 difetti su 8. ROSSO (__CPM_NO_G265, comportamento di prima) = tutti e 3 i rientri provocati con un difetto.
 
      CPM_CHROME=… node tests/visual/portiere-265.mjs            (verde, poi rosso)
      CPM_SOLO=verde|rosso · CPM_SCENE=86:0:wide:p,62:1:wide · CPM_PRESENT=1 (stacco di scena attivo) · CPM_TRACCIA=<passo> (fotogrammi) */
 import { startServer, launchBrowser, installCdnRoutes, openMatch, sleep } from './lib/harness.mjs';
-const SCENE = (process.env.CPM_SCENE || '86:0:wide:p,86:0:wide:p,86:0:wide:p,86:0:wide,86:0:wide,86:0:post,62:1:wide').split(',').map(s => { const [gi, ai, k, p] = s.split(':'); return { gi: +gi, ai: +ai, k: k || 'wide', p: p === 'p' }; });
+const SCENE = (process.env.CPM_SCENE || '86:0:wide:p,86:0:wide:p,86:0:wide:p,86:0:wide,86:0:wide,86:0:post,62:1:wide,86:0:wide:s').split(',').map(s => { const [gi, ai, k, p] = s.split(':'); return { gi: +gi, ai: +ai, k: k || 'wide', p: p === 'p', s: p === 's' }; }); /* [giro 4074] s = scelta lasciata SCADERE («Troppo tardi»), come chi guarda e non tocca */
 const PUNTO = { x: 97, y: 47 }; /* il punto del portiere in gi86 (misurato: 97; 45,6-47,6), coordinate di gioco */
 const FUORI = { x: 87, y: 41 }; /* bersaglio provocato, coordinate di gioco: ~5 u dal punto del portiere (97; 46-47) */
 const PALI = 3.4; /* [giro 3434 PO-3661] al calcio il punto dove il portiere sta andando resta fra i pali (misurato: verde 2,9, rosso __CPM_NO_G3434 5,8) */
@@ -43,7 +43,7 @@ async function tiro(sc, rosso, spento) {
      (massimo 1,01 u/s). Ora i tiri girano SEMPRE con lo stacco. 2) Rientri: il tempo per scegliere (9/12/16 s di orologio) scadeva sul banco lento prima dei 2,5 s
      di scena → «non giudicato». Qui il tempo per scegliere dura 90 s (il gioco arma il tempo RIMASTO, sempre un po' sotto i 9 s: percio' da 4 s in su): la frenata del portiere non dipende da lui. Soglie invariate. */
   if (sc.p) await page.addInitScript(() => { const st = window.setTimeout; window.setTimeout = (f, ms, ...a) => st(f, ms > 4000 && ms <= 16000 ? 90000 : ms, ...a); });
-  await page.addInitScript(r => { window.__CPM_REC = true; window.__CPM_CINE = 1; if (r[0]) window.__CPM_NO_G265 = 1; if (r[1]) window.__CPM_PRESENT = 1; if (r[2]) window.__CPM_NO_G2031 = 1; for (const f of r[3].split(',')) if (f) window[f] = 1; }, [rosso, !!process.env.CPM_PRESENT || !sc.p, sc.p, spento || '']); /* [giro 2031] SOLO nei rientri provocati, nei due bracci: la sonda manda il portiere a x 87 e il tetto d'uscita del 2031 non ce lo lascia arrivare; correva parallelo alla porta e la stessa frenata (1,8 u) contava come scarto di lato (1,18 u). Soglie invariate; nelle altre scene il 2031 resta acceso */
+  await page.addInitScript(r => { window.__CPM_REC = true; window.__CPM_CINE = 1; if (!r[4]) window.__CPM_NO_ESIT2112 = 1;/* [giro 4074] sul banco carico il tempo per scegliere scadeva prima della scelta della sonda */ if (r[0]) window.__CPM_NO_G265 = 1; if (r[1]) window.__CPM_PRESENT = 1; if (r[2]) window.__CPM_NO_G2031 = 1; for (const f of r[3].split(',')) if (f) window[f] = 1; }, [rosso, !!process.env.CPM_PRESENT || !sc.p, sc.p, spento || '', sc.p || sc.s]); /* [giro 2031] SOLO nei rientri provocati, nei due bracci: la sonda manda il portiere a x 87 e il tetto d'uscita del 2031 non ce lo lascia arrivare; correva parallelo alla porta e la stessa frenata (1,8 u) contava come scarto di lato (1,18 u). Soglie invariate; nelle altre scene il 2031 resta acceso */
   try {
     await openMatch(page, port); await sleep(800);
     if (!await page.evaluate(g => window.__CPM_FORCE_SIT(g, true), sc.gi)) { await page.close(); return { nonGiud: 'force fallito' }; }
@@ -74,7 +74,7 @@ async function tiro(sc, rosso, spento) {
     /* [giro 3433 PO-3660] si sceglie dopo 1,2 s di SCENA nella fase di scelta, come un giocatore: scegliendo 0,1 s dopo lo stacco l'azione partiva senza costruzione e il portiere era ancora
        in viaggio verso il suo punto (1,1 u, 2,4 u/s al calcio sul runner). */
     for (const tw = Date.now(); Date.now() - tw < 40000;) { const d = await page.evaluate(() => { const R = (window.__CPM_GK229 || []).filter(f => f.ph === 'hl_choose'); return R.length > 1 ? R[R.length - 1].ck - R[0].ck : 0; }); if (d >= 1.2) break; await sleep(100); }
-    await page.evaluate(a => window.__CPM_RESOLVE(a), sc.ai);
+    if (sc.s) await page.waitForFunction(() => window.__CPM_PHASE() === 'hl_result', null, { timeout: 60000 }); else await page.evaluate(a => window.__CPM_RESOLVE(a), sc.ai);
     /* si aspetta un EVENTO in tempo di scena: arco finito + 1 s di scena (tetto di parete 60 s) */
     const t0 = Date.now();
     while (Date.now() - t0 < 60000) { await sleep(300);
@@ -100,7 +100,7 @@ async function braccio(rosso) {
   for (const sc of SCENE) { n++; let o = await tiro(sc, rosso);
     /* [giro 3031] rientro provocato senza partenza = la sonda non ha provocato niente (sul runner succede alla prima pagina, ancora fredda): si riapre la pagina, al massimo 2 volte. Un rientro misurato non si rifa' mai */
     for (let q = 0; q < 2 && sc.p && /^il portiere non parte/.test(o.nonGiud || ''); q++) { console.log('  ↻ rientro non partito: pagina riaperta'); o = await tiro(sc, rosso); }
-    const id = sc.p ? `gi${sc.gi} rientro provocato #${n}` : `gi${sc.gi} ${sc.k} #${n}`;
+    const id = sc.p ? `gi${sc.gi} rientro provocato #${n}` : `gi${sc.gi} ${sc.s ? 'scelta scaduta' : sc.k} #${n}`;
     if (o.nonGiud) { console.log(`  ⚠ ${id}: NON GIUDICATO (${o.nonGiud})`); dif.push(`${id}: non giudicato (${o.nonGiud})`); continue; }
     const d = [];
     if (o.prov) { if (o.lat > GIRO) d.push(`giro largo (${o.lat} u di lato rispetto alla retta verso il suo punto)`); if (o.xMax > LINEA) d.push(`in porta (x ${o.xMax}, linea ${LINEA})`); if (o.dF > 1.0 || o.vF > 1.0) d.push(`non torna (dopo 2,5 s a ${o.dF} u dal suo punto, ${o.vF} u/s)`);
@@ -113,6 +113,7 @@ async function braccio(rosso) {
 const SOLO = process.env.CPM_SOLO || '';
 let ok = true; const fine = [];
 if (!SOLO) { const o = await tiro({ gi: 86, ai: 0, k: 'wide' }, false, '__CPM_NO_G3434,__CPM_NO_G3651'), z = o.zB; if (Math.abs(z) > PALI) fine.push(`braccio ROSSO 3434: senza la regola il portiere va a z ${z}, fuori dai pali`); else { ok = false; fine.push(`braccio ROSSO 3434 non separa (z ${z}${o.nonGiud ? ', non giudicato: ' + o.nonGiud : ''})`); } }
+if (!SOLO) { const o = await tiro({ gi: 86, ai: 0, k: 'wide', s: true }, false, '__CPM_NO_G4074'), z = o.zB; if (Math.abs(z) > PALI) fine.push(`braccio ROSSO 4074: senza la regola, a scelta scaduta, il portiere va a z ${z}`); else { ok = false; fine.push(`braccio ROSSO 4074 non separa (z ${z}${o.nonGiud ? ', non giudicato: ' + o.nonGiud : ''})`); } }
 if (SOLO !== 'rosso') { const d = await braccio(false); if (d.length) { ok = false; fine.push(`braccio VERDE: ${d.length} difetti su ${SCENE.length} casi — ${d.join(' | ')}`); } else fine.push(`braccio VERDE: 0 difetti su ${SCENE.length} casi`); }
 if (SOLO !== 'verde') { const d = await braccio(true); const np = SCENE.filter(q => q.p).length; if ((d.prov | 0) < np || !np) { ok = false; fine.push(`braccio ROSSO: ${d.prov | 0} rientri provocati con un difetto su ${np} (attesi tutti): il guardiano non separa`); } else fine.push(`braccio ROSSO: ${d.prov} rientri provocati su ${np} con un difetto (${d.length} casi su ${SCENE.length} in tutto)`); }
 await b.close(); srv.close();

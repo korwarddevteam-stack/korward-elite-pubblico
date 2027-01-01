@@ -28,6 +28,7 @@ async function gioca(br, s) {
     await page.waitForFunction(() => (window.__CPM_MXCLIP | 0) > 0, null, { timeout: 90000 }).catch(() => {});
     await page.evaluate(g => window.__CPM_FORCE_SIT(g, true), s.gi); await sleep(3500);
     for (let k = 0; k < 8; k++) { try { await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now()) + 100 + k * 300)); break; } catch (e) { if (k === 7) throw e; } }
+    for (let k = 0; k < 40 && await page.evaluate(() => window.__CPM_PHASE()) !== 'hl_choose'; k++) { await page.clock.runFor(132); if (await page.evaluate(() => window.__CPM_PHASE()) === 'hl_choose') await page.clock.runFor(1000); }/* [giro 4074] si sceglie solo a scena pronta: prima la scelta veniva scartata */
     await page.evaluate(a => { window.__CPM_FROZEN = false; window.__CPM_GK229 = []; window.__CPM_REC229 = 1; window.__CPM_FORCE_OUTCOME = 'fail'; window.__CPM_FORCE_KIND = 'wide'; window.__CPM_RESOLVE(a); }, s.ai);
     const fr = []; let dopo = 0;
     for (let n = 0; n < 170 && dopo <= 52; n++) {
@@ -41,7 +42,7 @@ async function gioca(br, s) {
 function misura(fr, s) {
   const V = []; for (let i = 1; i < fr.length; i++) { const a = fr[i - 1], b = fr[i], d = b.ck - a.ck; V.push({ ...b, x0: a.x, y0: a.y, vh: Math.hypot(b.x - a.x, b.z - a.z) / d, vx: (b.x - a.x) / d, vy: (b.y - a.y) / d }); }
   const volo = V.filter(v => v.at && v.aT > 0.05 && v.x < 48.4), oltre = V.filter(v => v.x > 48.4), e = {};
-  if (volo.length < 4 || oltre.length < 5) return null;
+  if (volo.length < 3 || oltre.length < 5) return null;/* [giro 4074] tre fotogrammi di volo bastano: col rosso il rigore ne ha solo tre e restava «non giudicato» */
   const fine = volo.slice(-3), vf = fine.reduce((t, v) => t + v.vx, 0) / fine.length;
   if (s.cose.includes('linea')) { const p = oltre[0].x0 < 48.4 && oltre[1] && oltre[0].x < 49.2 ? Math.max(oltre[0].vx, oltre[1].vx) : oltre[0].vx; e.linea = { v: +(p / vf).toFixed(2), ok: p / vf >= 0.75 }; }
   if (s.cose.includes('caduta')) { const T = V.filter(v => v.aT > 0.05 && v.y > 0.6 && v.y0 > 0.6 && v.x < 52.5); let g = 0; for (let i = V.indexOf(T[0]) + 1; i < V.length; i++) if (T.includes(V[i]) && T.includes(V[i - 1]) && V[i - 1].x > 40) g = Math.min(g, V[i].vy - V[i - 1].vy); e.caduta = { v: +g.toFixed(1), ok: g >= -3 }; }
@@ -50,9 +51,9 @@ function misura(fr, s) {
   if (s.cose.includes('tribuna')) { const x = Math.max(...V.map(v => v.x)); e.tribuna = { v: x, ok: x > 53 }; }
   e.fine = { v: fr[fr.length - 1].x, ok: fr[fr.length - 1].x <= 52 }; return e;
 }
-const lavori = SOLO === 'verde' ? [] : [['rosso3305', SCENE[3]]]; let visto3305 = false; for (const br of ['verde', 'rosso']) if (!SOLO || SOLO === br) for (const s of SCENE) lavori.push([br, s]);
+const lavori = SOLO === 'verde' ? [] : [['rosso3305', SCENE[3]], ['rosso3305', SCENE[3]], ['rosso3305', SCENE[3]]];/* [giro 4074] il caso vuole il pallone che sfiora il muretto: capita due volte su tre, quindi tre tentativi, e deve vedersi almeno una volta */ let visto3305 = false; for (const br of ['verde', 'rosso']) if (!SOLO || SOLO === br) for (const s of SCENE) lavori.push([br, s]);
 await Promise.all([0, 1].map(async () => { while (lavori.length) {
-  const [br, s] = lavori.shift(), chi = `${br} gi${s.gi} ${s.chi}`; let e = null;
+  const [br, s] = lavori.shift(); if (br === 'rosso3305' && visto3305) continue; const chi = `${br} gi${s.gi} ${s.chi}`; let e = null;
   for (let n = 0; n < 2 && !e; n++) { try { e = misura(await gioca(br, s), s); } catch (x) { console.log(`  [${chi}] errore ${String(x).slice(0, 140)}`); } }
   if (!e) { motivi.push(`${chi}: non giudicato`); continue; }
   console.log(`  [${chi}] ` + Object.entries(e).map(([k, m]) => `${k} ${m.v}${m.ok ? '' : ' ✗'}`).join(' · '));
