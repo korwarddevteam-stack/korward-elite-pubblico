@@ -1,0 +1,608 @@
+{
+  "lotto": "lotto-asia",
+  "modello": "gpt-image-1-mini",
+  "qualita": "medium",
+  "dimensione": "1024x1024",
+  "fogli": [
+    {
+      "numero": 1,
+      "prompt": "Crea un'unica immagine quadrata 1024×1024 divisa in una griglia 2×2 di quattro ritratti fotografici realistici, senza bordi né spazi tra i riquadri. Regole uguali per tutti e quattro i ritratti: persona adulta inventata, calciatore professionista, non somigliante a nessuna persona reale o famosa; inquadratura a mezzo busto, testa e spalle, viso centrato, sguardo in camera, espressione neutra o leggero sorriso; fondale bianco pieno e uniforme, nessuna ombra sullo sfondo; maglietta sportiva grigio chiaro identica per tutti, girocollo, senza loghi, numeri, scritte, stemmi o sponsor; luce morbida frontale da studio, stessa luce, stessa distanza e stessa altezza di camera nei quattro riquadri; stile fotografico naturale, pelle realistica, niente filtri, niente effetto illustrazione; nessun testo, cornice o filigrana. I quattro volti (alto sinistra, alto destra, basso sinistra, basso destra): 1. Uomo giapponese di 19 anni, carnagione chiara, capelli neri corti lisci con ciuffo sulla fronte, rasato, viso ovale, occhi sottili e naso piccolo. 2. Uomo giapponese di 24 anni, carnagione media dorata, capelli neri corti ai lati e testurizzati sopra, rasato, viso quadrato, mascella larga. 3. Uomo giapponese di 28 anni, carnagione olivastra, capelli neri medi mossi pettinati indietro, barba: pizzetto corto, viso allungato, zigomi alti. 4. Uomo giapponese di 33 anni, carnagione abbronzata, capelli neri rasati, barba: barba di tre giorni, viso largo, collo robusto e naso largo. I quattro volti devono essere chiaramente diversi per tratti del viso, naso, occhi, sopracciglia e forma della testa.",
+      "volti": [
+        {
+          "id": "ai-1101",
+          "categoria": "giocatore",
+          "eta": 19,
+          "carnagione": "chiara",
+          "capelli": "neri corti lisci con ciuffo sulla fronte",
+          "barba": "rasato",
+          "viso": "ovale",
+          "tratto": "occhi sottili e naso piccolo",
+          "paese": "giapponese"
+        },
+        {
+          "id": "ai-1102",
+          "categoria": "giocatore",
+          "eta": 24,
+          "carnagione": "media dorata",
+          "capelli": "neri corti ai lati e testurizzati sopra",
+          "barba": "rasato",
+          "viso": "quadrato",
+          "tratto": "mascella larga",
+          "paese": "giapponese"
+        },
+        {
+          "id": "ai-1103",
+          "categoria": "giocatore",
+          "eta": 28,
+          "carnagione": "olivastra",
+          "capelli": "neri medi mossi pettinati indietro",
+          "barba": "pizzetto corto",
+          "viso": "allungato",
+          "tratto": "zigomi alti",
+          "paese": "giapponese"
+        },
+        {
+          "id": "ai-1104",
+          "categoria": "giocatore",
+          "eta": 33,
+          "carnagione": "abbronzata",
+          "capelli": "neri rasati",
+          "barba": "barba di tre giorni",
+          "viso": "largo",
+          "tratto": "collo robusto e naso largo",
+          "paese": "giapponese"
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "prompt": "Crea un'unica immagine quadrata 1024×1024 divisa in una griglia 2×2 di quattro ritratti fotografici realistici, senza bordi né spazi tra i riquadri. Regole uguali per tutti e quattro i ritratti: persona adulta inventata, calciatore professionista, non somigliante a nessuna persona reale o famosa; inquadratura a mezzo busto, testa e spalle, viso centrato, sguardo in camera, espressione neutra o leggero sorriso; fondale bianco pieno e uniforme, nessuna ombra sullo sfondo; maglietta sportiva grigio chiaro identica per tutti, girocollo, senza loghi, numeri, scritte, stemmi o sponsor; luce morbida frontale da studio, stessa luce, stessa distanza e stessa altezza di camera nei quattro riquadri; stile fotografico naturale, pelle realistica, niente filtri, niente effetto illustrazione; nessun testo, cornice o filigrana. I quattro volti (alto sinistra, alto destra, basso sinistra, basso destra): 1. Uomo giapponese di 21 anni, carnagione chiara, capelli castano scuro tinti a ciuffo lungo, rasato, viso triangolare, mento sottile. 2. Uomo giapponese di 26 anni, carnagione media dorata, capelli neri con riga laterale, rasato, viso tondo, guance piene. 3. Uomo giapponese di 30 anni, carnagione abbronzata, capelli neri corti spettinati, barba: baffi e pizzetto leggeri, viso ovale, naso dritto e sopracciglia folte. 4. Uomo giapponese di 23 anni, carnagione olivastra, capelli neri lunghi raccolti dietro, rasato, viso allungato, occhi grandi a mandorla. I quattro volti devono essere chiaramente diversi per tratti del viso, naso, occhi, sopracciglia e forma della testa.",
+      "volti": [
+        {
+          "id": "ai-1105",
+          "categoria": "giocatore",
+          "eta": 21,
+          "carnagione": "chiara",
+          "capelli": "castano scuro tinti a ciuffo lungo",
+          "barba": "rasato",
+          "viso": "triangolare",
+          "tratto": "mento sottile",
+          "paese": "giapponese"
+        },
+        {
+          "id": "ai-1106",
+          "categoria": "giocatore",
+          "eta": 26,
+          "carnagione": "media dorata",
+          "capelli": "neri con riga laterale",
+          "barba": "rasato",
+          "viso": "tondo",
+          "tratto": "guance piene",
+          "paese": "giapponese"
+        },
+        {
+          "id": "ai-1107",
+          "categoria": "giocatore",
+          "eta": 30,
+          "carnagione": "abbronzata",
+          "capelli": "neri corti spettinati",
+          "barba": "baffi e pizzetto leggeri",
+          "viso": "ovale",
+          "tratto": "naso dritto e sopracciglia folte",
+          "paese": "giapponese"
+        },
+        {
+          "id": "ai-1108",
+          "categoria": "giocatore",
+          "eta": 23,
+          "carnagione": "olivastra",
+          "capelli": "neri lunghi raccolti dietro",
+          "barba": "rasato",
+          "viso": "allungato",
+          "tratto": "occhi grandi a mandorla",
+          "paese": "giapponese"
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "prompt": "Crea un'unica immagine quadrata 1024×1024 divisa in una griglia 2×2 di quattro ritratti fotografici realistici, senza bordi né spazi tra i riquadri. Regole uguali per tutti e quattro i ritratti: persona adulta inventata, calciatore professionista, non somigliante a nessuna persona reale o famosa; inquadratura a mezzo busto, testa e spalle, viso centrato, sguardo in camera, espressione neutra o leggero sorriso; fondale bianco pieno e uniforme, nessuna ombra sullo sfondo; maglietta sportiva grigio chiaro identica per tutti, girocollo, senza loghi, numeri, scritte, stemmi o sponsor; luce morbida frontale da studio, stessa luce, stessa distanza e stessa altezza di camera nei quattro riquadri; stile fotografico naturale, pelle realistica, niente filtri, niente effetto illustrazione; nessun testo, cornice o filigrana. I quattro volti (alto sinistra, alto destra, basso sinistra, basso destra): 1. Uomo giapponese di 20 anni, carnagione media dorata, capelli neri a caschetto corto con frangia, rasato, viso tondo, orecchie un po' sporgenti. 2. Uomo giapponese di 27 anni, carnagione chiara, capelli neri rasati ai lati con cresta bassa, rasato, viso quadrato, palpebra liscia senza piega. 3. Uomo giapponese di 31 anni, carnagione abbronzata, capelli neri cortissimi, barba: barba corta rada sul mento, viso ovale, occhi infossati. 4. Uomo giapponese di 35 anni, carnagione olivastra, capelli neri brizzolati corti, barba: barba di tre giorni, viso allungato, lievi rughe sulla fronte. I quattro volti devono essere chiaramente diversi per tratti del viso, naso, occhi, sopracciglia e forma della testa.",
+      "volti": [
+        {
+          "id": "ai-1109",
+          "categoria": "giocatore",
+          "eta": 20,
+          "carnagione": "media dorata",
+          "capelli": "neri a caschetto corto con frangia",
+          "barba": "rasato",
+          "viso": "tondo",
+          "tratto": "orecchie un po' sporgenti",
+          "paese": "giapponese"
+        },
+        {
+          "id": "ai-1110",
+          "categoria": "giocatore",
+          "eta": 27,
+          "carnagione": "chiara",
+          "capelli": "neri rasati ai lati con cresta bassa",
+          "barba": "rasato",
+          "viso": "quadrato",
+          "tratto": "palpebra liscia senza piega",
+          "paese": "giapponese"
+        },
+        {
+          "id": "ai-1111",
+          "categoria": "giocatore",
+          "eta": 31,
+          "carnagione": "abbronzata",
+          "capelli": "neri cortissimi",
+          "barba": "barba corta rada sul mento",
+          "viso": "ovale",
+          "tratto": "occhi infossati",
+          "paese": "giapponese"
+        },
+        {
+          "id": "ai-1112",
+          "categoria": "giocatore",
+          "eta": 35,
+          "carnagione": "olivastra",
+          "capelli": "neri brizzolati corti",
+          "barba": "barba di tre giorni",
+          "viso": "allungato",
+          "tratto": "lievi rughe sulla fronte",
+          "paese": "giapponese"
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "prompt": "Crea un'unica immagine quadrata 1024×1024 divisa in una griglia 2×2 di quattro ritratti fotografici realistici, senza bordi né spazi tra i riquadri. Regole uguali per tutti e quattro i ritratti: persona adulta inventata, calciatore professionista, non somigliante a nessuna persona reale o famosa; inquadratura a mezzo busto, testa e spalle, viso centrato, sguardo in camera, espressione neutra o leggero sorriso; fondale bianco pieno e uniforme, nessuna ombra sullo sfondo; maglietta sportiva grigio chiaro identica per tutti, girocollo, senza loghi, numeri, scritte, stemmi o sponsor; luce morbida frontale da studio, stessa luce, stessa distanza e stessa altezza di camera nei quattro riquadri; stile fotografico naturale, pelle realistica, niente filtri, niente effetto illustrazione; nessun testo, cornice o filigrana. I quattro volti (alto sinistra, alto destra, basso sinistra, basso destra): 1. Uomo giapponese di 22 anni, carnagione abbronzata, capelli neri ricci per permanente, corti, rasato, viso ovale, labbra piene. 2. Uomo giapponese di 25 anni, carnagione chiara, capelli neri medi con riga in mezzo, rasato, viso a cuore, sopracciglia dritte. 3. Uomo giapponese di 29 anni, carnagione media dorata, capelli neri pettinati all'indietro, rasato, viso largo, naso ampio e zigomi larghi. 4. Uomo giapponese di 32 anni, carnagione olivastra, capelli neri corti lisci, barba: baffi sottili, viso triangolare, sguardo severo. I quattro volti devono essere chiaramente diversi per tratti del viso, naso, occhi, sopracciglia e forma della testa.",
+      "volti": [
+        {
+          "id": "ai-1113",
+          "categoria": "giocatore",
+          "eta": 22,
+          "carnagione": "abbronzata",
+          "capelli": "neri ricci per permanente, corti",
+          "barba": "rasato",
+          "viso": "ovale",
+          "tratto": "labbra piene",
+          "paese": "giapponese"
+        },
+        {
+          "id": "ai-1114",
+          "categoria": "giocatore",
+          "eta": 25,
+          "carnagione": "chiara",
+          "capelli": "neri medi con riga in mezzo",
+          "barba": "rasato",
+          "viso": "a cuore",
+          "tratto": "sopracciglia dritte",
+          "paese": "giapponese"
+        },
+        {
+          "id": "ai-1115",
+          "categoria": "giocatore",
+          "eta": 29,
+          "carnagione": "media dorata",
+          "capelli": "neri pettinati all'indietro",
+          "barba": "rasato",
+          "viso": "largo",
+          "tratto": "naso ampio e zigomi larghi",
+          "paese": "giapponese"
+        },
+        {
+          "id": "ai-1116",
+          "categoria": "giocatore",
+          "eta": 32,
+          "carnagione": "olivastra",
+          "capelli": "neri corti lisci",
+          "barba": "baffi sottili",
+          "viso": "triangolare",
+          "tratto": "sguardo severo",
+          "paese": "giapponese"
+        }
+      ]
+    },
+    {
+      "numero": 5,
+      "prompt": "Crea un'unica immagine quadrata 1024×1024 divisa in una griglia 2×2 di quattro ritratti fotografici realistici, senza bordi né spazi tra i riquadri. Regole uguali per tutti e quattro i ritratti: persona adulta inventata, calciatore professionista, non somigliante a nessuna persona reale o famosa; inquadratura a mezzo busto, testa e spalle, viso centrato, sguardo in camera, espressione neutra o leggero sorriso; fondale bianco pieno e uniforme, nessuna ombra sullo sfondo; maglietta sportiva grigio chiaro identica per tutti, girocollo, senza loghi, numeri, scritte, stemmi o sponsor; luce morbida frontale da studio, stessa luce, stessa distanza e stessa altezza di camera nei quattro riquadri; stile fotografico naturale, pelle realistica, niente filtri, niente effetto illustrazione; nessun testo, cornice o filigrana. I quattro volti (alto sinistra, alto destra, basso sinistra, basso destra): 1. Uomo giapponese di 18 anni, carnagione chiara, capelli neri corti a spazzola, rasato, viso tondo, viso da ragazzo, piccole lentiggini. 2. Uomo giapponese di 24 anni, carnagione abbronzata, capelli biondo cenere tinti, radice nera, corti, rasato, viso quadrato, mento pronunciato. 3. Uomo giapponese di 27 anni, carnagione olivastra, capelli neri mossi medi fino alle orecchie, barba: barba rada, viso ovale, naso leggermente aquilino. 4. Uomo giapponese di 30 anni, carnagione media dorata, capelli neri rasati quasi a zero, rasato, viso ovale, testa rotonda e orecchie piccole. I quattro volti devono essere chiaramente diversi per tratti del viso, naso, occhi, sopracciglia e forma della testa.",
+      "volti": [
+        {
+          "id": "ai-1117",
+          "categoria": "giocatore",
+          "eta": 18,
+          "carnagione": "chiara",
+          "capelli": "neri corti a spazzola",
+          "barba": "rasato",
+          "viso": "tondo",
+          "tratto": "viso da ragazzo, piccole lentiggini",
+          "paese": "giapponese"
+        },
+        {
+          "id": "ai-1118",
+          "categoria": "giocatore",
+          "eta": 24,
+          "carnagione": "abbronzata",
+          "capelli": "biondo cenere tinti, radice nera, corti",
+          "barba": "rasato",
+          "viso": "quadrato",
+          "tratto": "mento pronunciato",
+          "paese": "giapponese"
+        },
+        {
+          "id": "ai-1119",
+          "categoria": "giocatore",
+          "eta": 27,
+          "carnagione": "olivastra",
+          "capelli": "neri mossi medi fino alle orecchie",
+          "barba": "barba rada",
+          "viso": "ovale",
+          "tratto": "naso leggermente aquilino",
+          "paese": "giapponese"
+        },
+        {
+          "id": "ai-1120",
+          "categoria": "giocatore",
+          "eta": 30,
+          "carnagione": "media dorata",
+          "capelli": "neri rasati quasi a zero",
+          "barba": "rasato",
+          "viso": "ovale",
+          "tratto": "testa rotonda e orecchie piccole",
+          "paese": "giapponese"
+        }
+      ]
+    },
+    {
+      "numero": 6,
+      "prompt": "Crea un'unica immagine quadrata 1024×1024 divisa in una griglia 2×2 di quattro ritratti fotografici realistici, senza bordi né spazi tra i riquadri. Regole uguali per tutti e quattro i ritratti: persona adulta inventata, calciatore professionista, non somigliante a nessuna persona reale o famosa; inquadratura a mezzo busto, testa e spalle, viso centrato, sguardo in camera, espressione neutra o leggero sorriso; fondale bianco pieno e uniforme, nessuna ombra sullo sfondo; maglietta sportiva grigio chiaro identica per tutti, girocollo, senza loghi, numeri, scritte, stemmi o sponsor; luce morbida frontale da studio, stessa luce, stessa distanza e stessa altezza di camera nei quattro riquadri; stile fotografico naturale, pelle realistica, niente filtri, niente effetto illustrazione; nessun testo, cornice o filigrana. I quattro volti (alto sinistra, alto destra, basso sinistra, basso destra): 1. Uomo giapponese di 21 anni, carnagione olivastra, capelli neri folti dritti verso l'alto, rasato, viso allungato, collo lungo. 2. Uomo giapponese di 26 anni, carnagione abbronzata, capelli neri corti sfumati, barba: pizzetto, viso largo, fronte bassa e sopracciglia folte. 3. Uomo giapponese di 28 anni, carnagione chiara, capelli castano scuro mossi corti, rasato, viso quadrato, zigomi alti e occhi sottili. 4. Uomo giapponese di 34 anni, carnagione media dorata, capelli neri radi sulle tempie, corti, barba: barba corta, viso tondo, mascella piena. I quattro volti devono essere chiaramente diversi per tratti del viso, naso, occhi, sopracciglia e forma della testa.",
+      "volti": [
+        {
+          "id": "ai-1121",
+          "categoria": "giocatore",
+          "eta": 21,
+          "carnagione": "olivastra",
+          "capelli": "neri folti dritti verso l'alto",
+          "barba": "rasato",
+          "viso": "allungato",
+          "tratto": "collo lungo",
+          "paese": "giapponese"
+        },
+        {
+          "id": "ai-1122",
+          "categoria": "giocatore",
+          "eta": 26,
+          "carnagione": "abbronzata",
+          "capelli": "neri corti sfumati",
+          "barba": "pizzetto",
+          "viso": "largo",
+          "tratto": "fronte bassa e sopracciglia folte",
+          "paese": "giapponese"
+        },
+        {
+          "id": "ai-1123",
+          "categoria": "giocatore",
+          "eta": 28,
+          "carnagione": "chiara",
+          "capelli": "castano scuro mossi corti",
+          "barba": "rasato",
+          "viso": "quadrato",
+          "tratto": "zigomi alti e occhi sottili",
+          "paese": "giapponese"
+        },
+        {
+          "id": "ai-1124",
+          "categoria": "giocatore",
+          "eta": 34,
+          "carnagione": "media dorata",
+          "capelli": "neri radi sulle tempie, corti",
+          "barba": "barba corta",
+          "viso": "tondo",
+          "tratto": "mascella piena",
+          "paese": "giapponese"
+        }
+      ]
+    },
+    {
+      "numero": 7,
+      "prompt": "Crea un'unica immagine quadrata 1024×1024 divisa in una griglia 2×2 di quattro ritratti fotografici realistici, senza bordi né spazi tra i riquadri. Regole uguali per tutti e quattro i ritratti: persona adulta inventata, calciatore professionista, non somigliante a nessuna persona reale o famosa; inquadratura a mezzo busto, testa e spalle, viso centrato, sguardo in camera, espressione neutra o leggero sorriso; fondale bianco pieno e uniforme, nessuna ombra sullo sfondo; maglietta sportiva grigio chiaro identica per tutti, girocollo, senza loghi, numeri, scritte, stemmi o sponsor; luce morbida frontale da studio, stessa luce, stessa distanza e stessa altezza di camera nei quattro riquadri; stile fotografico naturale, pelle realistica, niente filtri, niente effetto illustrazione; nessun testo, cornice o filigrana. I quattro volti (alto sinistra, alto destra, basso sinistra, basso destra): 1. Uomo coreano di 20 anni, carnagione molto chiara, capelli neri lisci con frangia pettinata in avanti, rasato, viso ovale, naso sottile e mento delicato. 2. Uomo coreano di 25 anni, carnagione media dorata, capelli neri corti con riga laterale netta, rasato, viso largo, zigomi larghi e occhi stretti. 3. Uomo coreano di 29 anni, carnagione chiara, capelli neri medi mossi divisi in mezzo, rasato, viso allungato, ponte del naso alto. 4. Uomo coreano di 32 anni, carnagione abbronzata, capelli neri cortissimi, barba: barba di tre giorni, viso quadrato, mascella forte. I quattro volti devono essere chiaramente diversi per tratti del viso, naso, occhi, sopracciglia e forma della testa.",
+      "volti": [
+        {
+          "id": "ai-1125",
+          "categoria": "giocatore",
+          "eta": 20,
+          "carnagione": "molto chiara",
+          "capelli": "neri lisci con frangia pettinata in avanti",
+          "barba": "rasato",
+          "viso": "ovale",
+          "tratto": "naso sottile e mento delicato",
+          "paese": "coreano"
+        },
+        {
+          "id": "ai-1126",
+          "categoria": "giocatore",
+          "eta": 25,
+          "carnagione": "media dorata",
+          "capelli": "neri corti con riga laterale netta",
+          "barba": "rasato",
+          "viso": "largo",
+          "tratto": "zigomi larghi e occhi stretti",
+          "paese": "coreano"
+        },
+        {
+          "id": "ai-1127",
+          "categoria": "giocatore",
+          "eta": 29,
+          "carnagione": "chiara",
+          "capelli": "neri medi mossi divisi in mezzo",
+          "barba": "rasato",
+          "viso": "allungato",
+          "tratto": "ponte del naso alto",
+          "paese": "coreano"
+        },
+        {
+          "id": "ai-1128",
+          "categoria": "giocatore",
+          "eta": 32,
+          "carnagione": "abbronzata",
+          "capelli": "neri cortissimi",
+          "barba": "barba di tre giorni",
+          "viso": "quadrato",
+          "tratto": "mascella forte",
+          "paese": "coreano"
+        }
+      ]
+    },
+    {
+      "numero": 8,
+      "prompt": "Crea un'unica immagine quadrata 1024×1024 divisa in una griglia 2×2 di quattro ritratti fotografici realistici, senza bordi né spazi tra i riquadri. Regole uguali per tutti e quattro i ritratti: persona adulta inventata, calciatore professionista, non somigliante a nessuna persona reale o famosa; inquadratura a mezzo busto, testa e spalle, viso centrato, sguardo in camera, espressione neutra o leggero sorriso; fondale bianco pieno e uniforme, nessuna ombra sullo sfondo; maglietta sportiva grigio chiaro identica per tutti, girocollo, senza loghi, numeri, scritte, stemmi o sponsor; luce morbida frontale da studio, stessa luce, stessa distanza e stessa altezza di camera nei quattro riquadri; stile fotografico naturale, pelle realistica, niente filtri, niente effetto illustrazione; nessun testo, cornice o filigrana. I quattro volti (alto sinistra, alto destra, basso sinistra, basso destra): 1. Uomo coreano di 22 anni, carnagione media dorata, capelli neri ricci per permanente, rasato, viso tondo, guance piene, palpebra singola. 2. Uomo coreano di 27 anni, carnagione chiara, capelli castano caldo tinti corti, rasato, viso quadrato, sopracciglia dritte e folte. 3. Uomo coreano di 24 anni, carnagione abbronzata, capelli neri rasati ai lati, lisci sopra, rasato, viso triangolare, naso piccolo. 4. Uomo coreano di 36 anni, carnagione olivastra, capelli neri brizzolati sulle tempie, corti, barba: barba corta rada, viso largo, rughe leggere agli occhi. I quattro volti devono essere chiaramente diversi per tratti del viso, naso, occhi, sopracciglia e forma della testa.",
+      "volti": [
+        {
+          "id": "ai-1129",
+          "categoria": "giocatore",
+          "eta": 22,
+          "carnagione": "media dorata",
+          "capelli": "neri ricci per permanente",
+          "barba": "rasato",
+          "viso": "tondo",
+          "tratto": "guance piene, palpebra singola",
+          "paese": "coreano"
+        },
+        {
+          "id": "ai-1130",
+          "categoria": "giocatore",
+          "eta": 27,
+          "carnagione": "chiara",
+          "capelli": "castano caldo tinti corti",
+          "barba": "rasato",
+          "viso": "quadrato",
+          "tratto": "sopracciglia dritte e folte",
+          "paese": "coreano"
+        },
+        {
+          "id": "ai-1131",
+          "categoria": "giocatore",
+          "eta": 24,
+          "carnagione": "abbronzata",
+          "capelli": "neri rasati ai lati, lisci sopra",
+          "barba": "rasato",
+          "viso": "triangolare",
+          "tratto": "naso piccolo",
+          "paese": "coreano"
+        },
+        {
+          "id": "ai-1132",
+          "categoria": "giocatore",
+          "eta": 36,
+          "carnagione": "olivastra",
+          "capelli": "neri brizzolati sulle tempie, corti",
+          "barba": "barba corta rada",
+          "viso": "largo",
+          "tratto": "rughe leggere agli occhi",
+          "paese": "coreano"
+        }
+      ]
+    },
+    {
+      "numero": 9,
+      "prompt": "Crea un'unica immagine quadrata 1024×1024 divisa in una griglia 2×2 di quattro ritratti fotografici realistici, senza bordi né spazi tra i riquadri. Regole uguali per tutti e quattro i ritratti: persona adulta inventata, calciatore professionista, non somigliante a nessuna persona reale o famosa; inquadratura a mezzo busto, testa e spalle, viso centrato, sguardo in camera, espressione neutra o leggero sorriso; fondale bianco pieno e uniforme, nessuna ombra sullo sfondo; maglietta sportiva grigio chiaro identica per tutti, girocollo, senza loghi, numeri, scritte, stemmi o sponsor; luce morbida frontale da studio, stessa luce, stessa distanza e stessa altezza di camera nei quattro riquadri; stile fotografico naturale, pelle realistica, niente filtri, niente effetto illustrazione; nessun testo, cornice o filigrana. I quattro volti (alto sinistra, alto destra, basso sinistra, basso destra): 1. Uomo coreano di 19 anni, carnagione chiara, capelli neri a scodella corta, rasato, viso ovale, palpebra singola e labbra sottili. 2. Uomo coreano di 26 anni, carnagione olivastra, capelli neri lunghi a mezza coda, barba: pizzetto leggero, viso allungato, zigomi scavati. 3. Uomo coreano di 30 anni, carnagione media dorata, capelli neri pettinati di lato con volume, rasato, viso ovale, naso largo in punta. 4. Uomo coreano di 23 anni, carnagione abbronzata, capelli neri a spazzola, rasato, viso quadrato, orecchie sporgenti. I quattro volti devono essere chiaramente diversi per tratti del viso, naso, occhi, sopracciglia e forma della testa.",
+      "volti": [
+        {
+          "id": "ai-1133",
+          "categoria": "giocatore",
+          "eta": 19,
+          "carnagione": "chiara",
+          "capelli": "neri a scodella corta",
+          "barba": "rasato",
+          "viso": "ovale",
+          "tratto": "palpebra singola e labbra sottili",
+          "paese": "coreano"
+        },
+        {
+          "id": "ai-1134",
+          "categoria": "giocatore",
+          "eta": 26,
+          "carnagione": "olivastra",
+          "capelli": "neri lunghi a mezza coda",
+          "barba": "pizzetto leggero",
+          "viso": "allungato",
+          "tratto": "zigomi scavati",
+          "paese": "coreano"
+        },
+        {
+          "id": "ai-1135",
+          "categoria": "giocatore",
+          "eta": 30,
+          "carnagione": "media dorata",
+          "capelli": "neri pettinati di lato con volume",
+          "barba": "rasato",
+          "viso": "ovale",
+          "tratto": "naso largo in punta",
+          "paese": "coreano"
+        },
+        {
+          "id": "ai-1136",
+          "categoria": "giocatore",
+          "eta": 23,
+          "carnagione": "abbronzata",
+          "capelli": "neri a spazzola",
+          "barba": "rasato",
+          "viso": "quadrato",
+          "tratto": "orecchie sporgenti",
+          "paese": "coreano"
+        }
+      ]
+    },
+    {
+      "numero": 10,
+      "prompt": "Crea un'unica immagine quadrata 1024×1024 divisa in una griglia 2×2 di quattro ritratti fotografici realistici, senza bordi né spazi tra i riquadri. Regole uguali per tutti e quattro i ritratti: persona adulta inventata, calciatore professionista, non somigliante a nessuna persona reale o famosa; inquadratura a mezzo busto, testa e spalle, viso centrato, sguardo in camera, espressione neutra o leggero sorriso; fondale bianco pieno e uniforme, nessuna ombra sullo sfondo; maglietta sportiva grigio chiaro identica per tutti, girocollo, senza loghi, numeri, scritte, stemmi o sponsor; luce morbida frontale da studio, stessa luce, stessa distanza e stessa altezza di camera nei quattro riquadri; stile fotografico naturale, pelle realistica, niente filtri, niente effetto illustrazione; nessun testo, cornice o filigrana. I quattro volti (alto sinistra, alto destra, basso sinistra, basso destra): 1. Uomo coreano di 21 anni, carnagione media dorata, capelli neri medi spettinati, rasato, viso a cuore, occhi grandi. 2. Uomo coreano di 28 anni, carnagione chiara, capelli neri corti sfumati alti, rasato, viso largo, viso piatto e mento largo. 3. Uomo coreano di 31 anni, carnagione abbronzata, capelli neri rasati a zero, barba: baffi e barba corti, viso tondo, sopracciglia rade. 4. Uomo coreano di 33 anni, carnagione chiara, capelli neri corti ordinati, rasato, viso allungato, fronte alta. I quattro volti devono essere chiaramente diversi per tratti del viso, naso, occhi, sopracciglia e forma della testa.",
+      "volti": [
+        {
+          "id": "ai-1137",
+          "categoria": "giocatore",
+          "eta": 21,
+          "carnagione": "media dorata",
+          "capelli": "neri medi spettinati",
+          "barba": "rasato",
+          "viso": "a cuore",
+          "tratto": "occhi grandi",
+          "paese": "coreano"
+        },
+        {
+          "id": "ai-1138",
+          "categoria": "giocatore",
+          "eta": 28,
+          "carnagione": "chiara",
+          "capelli": "neri corti sfumati alti",
+          "barba": "rasato",
+          "viso": "largo",
+          "tratto": "viso piatto e mento largo",
+          "paese": "coreano"
+        },
+        {
+          "id": "ai-1139",
+          "categoria": "giocatore",
+          "eta": 31,
+          "carnagione": "abbronzata",
+          "capelli": "neri rasati a zero",
+          "barba": "baffi e barba corti",
+          "viso": "tondo",
+          "tratto": "sopracciglia rade",
+          "paese": "coreano"
+        },
+        {
+          "id": "ai-1140",
+          "categoria": "giocatore",
+          "eta": 33,
+          "carnagione": "chiara",
+          "capelli": "neri corti ordinati",
+          "barba": "rasato",
+          "viso": "allungato",
+          "tratto": "fronte alta",
+          "paese": "coreano"
+        }
+      ]
+    },
+    {
+      "numero": 11,
+      "prompt": "Crea un'unica immagine quadrata 1024×1024 divisa in una griglia 2×2 di quattro ritratti fotografici realistici, senza bordi né spazi tra i riquadri. Regole uguali per tutti e quattro i ritratti: persona adulta inventata, calciatore professionista, non somigliante a nessuna persona reale o famosa; inquadratura a mezzo busto, testa e spalle, viso centrato, sguardo in camera, espressione neutra o leggero sorriso; fondale bianco pieno e uniforme, nessuna ombra sullo sfondo; maglietta sportiva grigio chiaro identica per tutti, girocollo, senza loghi, numeri, scritte, stemmi o sponsor; luce morbida frontale da studio, stessa luce, stessa distanza e stessa altezza di camera nei quattro riquadri; stile fotografico naturale, pelle realistica, niente filtri, niente effetto illustrazione; nessun testo, cornice o filigrana. I quattro volti (alto sinistra, alto destra, basso sinistra, basso destra): 1. Uomo coreano di 18 anni, carnagione olivastra, capelli neri folti corti, rasato, viso tondo, viso da ragazzo. 2. Uomo coreano di 25 anni, carnagione chiara, capelli grigio argento tinti corti, radice nera, rasato, viso triangolare, mento sottile e naso dritto. 3. Uomo coreano di 27 anni, carnagione abbronzata, capelli neri mossi corti, barba: barba rada, viso quadrato, naso schiacciato da contrasti di gioco. 4. Uomo coreano di 29 anni, carnagione olivastra, capelli neri con ciuffo alzato, rasato, viso ovale, sopracciglia arcuate. I quattro volti devono essere chiaramente diversi per tratti del viso, naso, occhi, sopracciglia e forma della testa.",
+      "volti": [
+        {
+          "id": "ai-1141",
+          "categoria": "giocatore",
+          "eta": 18,
+          "carnagione": "olivastra",
+          "capelli": "neri folti corti",
+          "barba": "rasato",
+          "viso": "tondo",
+          "tratto": "viso da ragazzo",
+          "paese": "coreano"
+        },
+        {
+          "id": "ai-1142",
+          "categoria": "giocatore",
+          "eta": 25,
+          "carnagione": "chiara",
+          "capelli": "grigio argento tinti corti, radice nera",
+          "barba": "rasato",
+          "viso": "triangolare",
+          "tratto": "mento sottile e naso dritto",
+          "paese": "coreano"
+        },
+        {
+          "id": "ai-1143",
+          "categoria": "giocatore",
+          "eta": 27,
+          "carnagione": "abbronzata",
+          "capelli": "neri mossi corti",
+          "barba": "barba rada",
+          "viso": "quadrato",
+          "tratto": "naso schiacciato da contrasti di gioco",
+          "paese": "coreano"
+        },
+        {
+          "id": "ai-1144",
+          "categoria": "giocatore",
+          "eta": 29,
+          "carnagione": "olivastra",
+          "capelli": "neri con ciuffo alzato",
+          "barba": "rasato",
+          "viso": "ovale",
+          "tratto": "sopracciglia arcuate",
+          "paese": "coreano"
+        }
+      ]
+    },
+    {
+      "numero": 12,
+      "prompt": "Crea un'unica immagine quadrata 1024×1024 divisa in una griglia 2×2 di quattro ritratti fotografici realistici, senza bordi né spazi tra i riquadri. Regole uguali per tutti e quattro i ritratti: persona adulta inventata, calciatore professionista, non somigliante a nessuna persona reale o famosa; inquadratura a mezzo busto, testa e spalle, viso centrato, sguardo in camera, espressione neutra o leggero sorriso; fondale bianco pieno e uniforme, nessuna ombra sullo sfondo; maglietta sportiva grigio chiaro identica per tutti, girocollo, senza loghi, numeri, scritte, stemmi o sponsor; luce morbida frontale da studio, stessa luce, stessa distanza e stessa altezza di camera nei quattro riquadri; stile fotografico naturale, pelle realistica, niente filtri, niente effetto illustrazione; nessun testo, cornice o filigrana. I quattro volti (alto sinistra, alto destra, basso sinistra, basso destra): 1. Uomo coreano di 22 anni, carnagione chiara, capelli neri lisci lunghi fino agli occhi aperti ai lati, rasato, viso allungato, collo sottile. 2. Uomo coreano di 24 anni, carnagione media dorata, capelli neri cortissimi a pelle sui lati, rasato, viso largo, collo taurino. 3. Uomo coreano di 30 anni, carnagione chiara, capelli castano scuro con riga laterale, barba: barba di tre giorni, viso ovale, occhi sottili e sorriso accennato. 4. Uomo coreano di 34 anni, carnagione abbronzata, capelli neri stempiati corti, rasato, viso quadrato, zigomi alti. I quattro volti devono essere chiaramente diversi per tratti del viso, naso, occhi, sopracciglia e forma della testa.",
+      "volti": [
+        {
+          "id": "ai-1145",
+          "categoria": "giocatore",
+          "eta": 22,
+          "carnagione": "chiara",
+          "capelli": "neri lisci lunghi fino agli occhi aperti ai lati",
+          "barba": "rasato",
+          "viso": "allungato",
+          "tratto": "collo sottile",
+          "paese": "coreano"
+        },
+        {
+          "id": "ai-1146",
+          "categoria": "giocatore",
+          "eta": 24,
+          "carnagione": "media dorata",
+          "capelli": "neri cortissimi a pelle sui lati",
+          "barba": "rasato",
+          "viso": "largo",
+          "tratto": "collo taurino",
+          "paese": "coreano"
+        },
+        {
+          "id": "ai-1147",
+          "categoria": "giocatore",
+          "eta": 30,
+          "carnagione": "chiara",
+          "capelli": "castano scuro con riga laterale",
+          "barba": "barba di tre giorni",
+          "viso": "ovale",
+          "tratto": "occhi sottili e sorriso accennato",
+          "paese": "coreano"
+        },
+        {
+          "id": "ai-1148",
+          "categoria": "giocatore",
+          "eta": 34,
+          "carnagione": "abbronzata",
+          "capelli": "neri stempiati corti",
+          "barba": "rasato",
+          "viso": "quadrato",
+          "tratto": "zigomi alti",
+          "paese": "coreano"
+        }
+      ]
+    }
+  ]
+}

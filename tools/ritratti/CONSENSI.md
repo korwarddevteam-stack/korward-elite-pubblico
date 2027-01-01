@@ -53,3 +53,8 @@ Risposta esatta di Antonio: AUTORIZZO RIGENERA-18
 Richiesta: un commit sul ramo poc/marioprada-character-system con 100 WebP del LOTTO-01, manifest, controlli, report e bozze dei lotti successivi già preparati. Quantità: 1 commit, 121 file preparati (100 ritratti). Costo: €0. Nessun push, merge, deploy, modifica a main o PNG grezzo incluso.
 Risposta esatta di Antonio: AUTORIZZO COMMIT
 
+
+
+## 2027-01-01 18:38 +01:00 — LOTTO-ASIA
+Richiesta (scheda «Come creo i 48 volti nuovi per Giappone e Corea del Sud?»): 12 fogli 1024×1024 con gpt-image-1-mini medium, 48 volti inventati, circa 0,16 USD.
+Scelta di Antonio sulla scheda: «OpenAI dal tuo PC, circa 0,16 $». Vale per i 12 fogli, una volta sola: niente rigenerazioni oltre quella cifra.
