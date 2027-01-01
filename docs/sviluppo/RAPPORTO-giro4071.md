@@ -31,3 +31,14 @@ Su GitHub (corsa 53085542953) la partita vera col seme 7 è finita senza nessun 
 - `consegna-1861`: finestra più lunga, la rincorsa (3888-3890) fa partire il calcio più tardi.
 - `marcatore-nominato-3599`, `piedi-portiere-2029`, `tiro-subito-3697`, `volo-fuori-1624`, `parata-705`: tempo di scena e non di parete, oppure una seconda prova dichiarata quando la scena non è stata giudicata.
 - `caricamento-1201`: il braccio rosso spegne anche il 2756, che lo copriva. `piede-598`: nel braccio rosso si accetta anche la mediana con almeno due scarti larghi.
+
+## Giro 4075 (PO-4302) — solo prove
+
+Censimento di 20 prove (cross, tiri, difesa, duelli) sulla 851, corsa GitHub 53142045955: 15 verdi, 5 rosse. Il gioco non cambia.
+- `duello-testa-3670`: chiedeva una quota assoluta (1,95 u). Nel seme 582 ora salta un giocatore più basso, che sale di 0,45 u e arriva a 1,91. Ora si misura quanto sale (verde ≥ 0,3, rosso ≤ 0,22).
+- `primo-passo-3179`: dal 3959 l'uscita insieme passa per uno stacco di camera, letto come uno scatto di 160 cm. Il fotogramma dello stacco non si giudica, i due bracci spengono il 3959 e la ripresa dura 15 s.
+- `riparte-2784`: il rosso non separava perché 3202 e 3289 liberano già l'eroe. Il rosso li spegne e si giudica solo nel seme 68; il verde resta su tutti e due. Controprova: con 3202 e 3289 spenti ma il 2784 acceso l'eroe riparte (10,3 u).
+- `tiri-2189`: «in volo» vuole due fotogrammi di fila, perché in gi116 una finta prima del tiro contava come tiro. Il verde KO ora stampa chi sta sulla linea e si ripete una volta.
+- `sguardo-pallone-2325`: verde sul banco, su GitHub la scena 31 non era stata giudicata. Non toccata.
+
+**Residuo nel gioco, non corretto**: in gi6, circa una volta su sei a macchina carica, un difensore fermo contro il palo (x 48,9 z 3,2) non può scostarsi e il pallone che entra gli passa a 0,2 u dalla scarpa. Mandarlo verso il centro lo farebbe correre davanti al portiere.
