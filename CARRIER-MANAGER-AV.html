@@ -83750,11 +83750,19 @@ const _ROSSI3657=['3661','3657','3501','3561','3562','3563','3596','3625'];/* ch
 function _calma3657(){return typeof window!=='undefined'&&_ROSSI3657.some(g=>window['__CPM_NO_G'+g])?12:4;}
 function dopoVelo3441(f,passi,quiete){let calmo=0,vista=false;const iv=setInterval(()=>{if(_VELATI1029>0){vista=true;calmo=0;return;}if(++calmo>=(passi||(vista?5:(quiete||_calma3657())))){clearInterval(iv);try{f();}catch(_e){}}},300);return()=>clearInterval(iv);}
 function preparaParata3441(data,player){try{if(!data||!(data.isChampion||(data.euro&&data.euro.champion))||(!data.prima4088&&typeof vista4088==='function'&&vista4088(player,data.season))/* [giro 4088] gia' vista prima della Nazionale */||(typeof window!=='undefined'&&(window.__CPM_NO_PARATA198||window.__CPM_NO_G2716)))return false;return preparaScena3441('parata',React.createElement(ParataBus3D,parataDa3441(data,player)));}catch(_e){return false;}}
-function ParataCompleta198({club,euroWin=false,avatarId=0,heroNum=10,coachName=null,rosa=null,nome=null}){
+/* [giro 3957 · PO-4184, Antonio 30/12 17:15 «Sì, ok.» e 1/1 «Tutte e quattro»] LA PARATA HA UN FINALE. Girava in tondo finche' non si premeva «Continua». Ora dopo le quattro riprese (28,4 s, quando
+   prima si tornava alla prima) il pullman rallenta e si ferma, la camera si alza dall'eroe a tutta la via, partono i coriandoli, e la scena sfuma nella chiusura: da li' non si disegna piu' niente.
+   Il finale c'e' solo dove qualcuno lo ascolta (`finale`, dato da VistaParata4088): la scena montata da sola gira come prima. Tempi in secondi di scena dall'inizio.
+   Rosso __CPM_NO_G3957, guardiano parata-finale-3957 */
+const FIN3957={da:28.4,frena:5,sale:6.2,sfuma:5.6,ferma:8.2,p:[13,13.5,31],a:[0,6.2,-4]};
+function _g3957(){return !(typeof window!=='undefined'&&window.__CPM_NO_G3957);}
+/* la strada fatta fin qui, in secondi di marcia piena: fino a `da` e' il tempo, poi la frenata costante la porta a da+frena/2 */
+function strada3957(t){const k=Math.max(0,Math.min(FIN3957.frena,t-FIN3957.da));return t<=FIN3957.da?t:FIN3957.da+k-k*k/(2*FIN3957.frena);}
+function ParataCompleta198({club,euroWin=false,avatarId=0,heroNum=10,coachName=null,rosa=null,nome=null,finale=null}){
   const rosso=!!(typeof window!=='undefined'&&window.__CPM_NO_PARATA198);
   React.useEffect(()=>{try{AudioMgr.corteo2757(true,(club&&club.id)||'');}catch(_e){}return()=>{try{AudioMgr.corteo2757(false);}catch(_e){}};},[]);/* [giro 2757] la voce della gente lungo la via */
   return(<>
-    <ScenaPronta3441 k="parata"><ParataBus3D club={club} euroWin={euroWin} avatarId={avatarId} heroNum={heroNum} coachName={coachName} rosa={rosa} nome={nome} senzaCorpi={rosso&&!(typeof window!=='undefined'&&window.__CPM_NO949)}/></ScenaPronta3441>
+    <ScenaPronta3441 k="parata"><ParataBus3D club={club} euroWin={euroWin} avatarId={avatarId} heroNum={heroNum} coachName={coachName} rosa={rosa} nome={nome} finale={finale} senzaCorpi={rosso&&!(typeof window!=='undefined'&&window.__CPM_NO949)}/></ScenaPronta3441>
     {rosso&&<ParataScena2D club={club} avatarId={avatarId} heroNum={heroNum}/>}
   </>);}
 if(typeof window!=='undefined'){try{window.__CPM_PARATA198_C=ParataCompleta198;}catch(_e){}}
@@ -85365,7 +85373,8 @@ function _busFesta2625(o){const {T,scene,bus,wheels,awayHex,sigla}=o,B=(a,b,c)=>
    giocatori) il tetto era la scocca stessa: una distesa liscia del colore del club, lunga 16 m e larga 6, che sembrava una piattaforma e non un pullman.
    Ora un pavimento di gomma antiscivolo (doghe, giunti, bordo giallo) dentro il parapetto. Rosso __CPM_NO_G2611. */
 function _g2611(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G2611);}catch(_e){return true;}}
-function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false,coachName=null,rosa=null,nome=null}){
+function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false,coachName=null,rosa=null,nome=null,finale=null}){
+  const fin3957=React.useRef(null);fin3957.current=finale;/* [giro 3957] preparata di nascosto la scena non ha ancora chi la ascolta: lo riceve quando si apre */
   /* [7.949 — DIFETTO MIO DELLA 7.948, GIA' SPEDITO E QUI CORRETTO.] La sostituzione che ha aggiunto
      `!senzaCorpi` alle tre cerimonie ha toccato ANCHE questa, che pero' non aveva quel parametro: alla
      partenza della parata `senzaCorpi` era una variabile non dichiarata e la scena LANCIAVA. Il guardiano
@@ -86009,11 +86018,15 @@ function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false,coachN
          l'eroe non superava 0,116 dell'altezza del quadro e su due era un omino fra gli altri; qui sta a ~0,3, il piu' grande del tetto, viso e trofeo leggibili */
     ];
     const SHOT_T=7.5,BLEND=1.6;const W1755=_g1755()&&_g705&&window.__CPM_PAR1755&&window.__CPM_PAR1755.copie2828?window.__CPM_PAR1755:null;const _v23a=new THREE.Vector3(),_v23b=new THREE.Vector3();/* vettori riusati: zero allocazioni per fotogramma */
-    let veste3918=false;let raf=0,alive=true,t0=performance.now(),tPrev=t0;
+    let detto3957=false,spari3957=false;let veste3918=false;let raf=0,alive=true,t0=performance.now(),tPrev=t0;
     const cpos=new THREE.Vector3(...SHOTS[0].p),caim=new THREE.Vector3(...SHOTS[0].a);
     const CR1029=new Map();let _crN=0;/* [giro 1029] capelli a 1024 di questa scena */
     const tick=()=>{if(!alive)return;raf=requestAnimationFrame(tick);if(_ferma3441(renderer)){t0=tPrev=performance.now();return;}/* [giro 3441] dietro la schermata l'orologio resta all'inizio */if(veste3918){const n=performance.now();t0+=n-tPrev;tPrev=n;return;}/* [giro 3918] mentre la squadra si veste, sotto il velo, non si disegna: ogni fotogramma allungava l'attesa */
-      const now=performance.now(),el2=(now-t0)/1000,dt=Math.min(0.06,(now-tPrev)/1000);tPrev=now;
+      const now=performance.now(),F39=fin3957.current&&_g3957()&&SHOTS.length===4?FIN3957:null;if(F39&&(now-tPrev>4000||renderer.__velo1029&&renderer.__velo1029.velato))t0+=now-tPrev;/* [giro 3957] app in secondo piano, o velo d'attesa ancora chiuso: il giro non si consuma senza nessuno che guarda */
+      const el2=(now-t0)/1000,dt=Math.min(0.06,(now-tPrev)/1000);tPrev=now;
+      const u39=F39?el2-F39.da:-1,via39=u39>0?strada3957(el2):el2,v39=u39>0?Math.max(0,1-u39/F39.frena):1,q39=u39>0?Math.min(1,u39/F39.sale):0,c39=q39*q39*(3-2*q39);/* via39 strada · v39 velocita' (1..0) · c39 salita della camera (0..1) */
+      if(u39>=F39?.sfuma&&!detto3957){detto3957=true;try{fin3957.current();}catch(_e){}}
+      if(u39>=F39?.ferma){cancelAnimationFrame(raf);alive=false;if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_FIN3957)window.__CPM_FIN3957.ferma=+el2.toFixed(2);return;}/* la chiusura copre tutto: niente piu' disegni */
       if(mixers.length)mixers.forEach(m=>m.update(dt));
       if(el2<15||(_crN++)%30===0)_capelliRidotti1029(scene,CR1029,1024);/* ogni fotogramma finche' i corpi arrivano: la copia entra PRIMA del primo disegno, cosi' la trama a 2048 non sale mai sulla scheda */
       /* il mondo scorre incontro al bus, wrap invisibile sul periodo */
@@ -86025,13 +86038,13 @@ function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false,coachN
          del mondo il pullman andava verso -z — di muso avanti e di marcia indietro, esattamente cio' che
          il PO ha visto. Ora la via scorre verso -z (stesso periodo, stesso ciclo, nessun salto) e il
          pullman avanza dove guarda. */
-      worldGrp.position.z=PERIOD-((el2*SPEED)%PERIOD);
+      worldGrp.position.z=PERIOD-((via39*SPEED)%PERIOD);
       /* bus: sospensioni che respirano + ruote che girano */
-      bus.position.y=Math.sin(el2*1.7)*0.06;bus.rotation.z=Math.sin(el2*1.1)*0.008;
-      wheels.forEach(w=>{w.rotation.x+=SPEED*dt/1.05;});/* [7.469.0] con l'asse ruota su x, avanzare verso +z vuol dire rotazione CRESCENTE: col segno vecchio le ruote giravano al contrario del moto — coerenti con la marcia indietro, non col rotolamento */
+      bus.position.y=Math.sin(el2*1.7)*0.06;bus.rotation.z=Math.sin(el2*1.1)*0.008*v39;
+      wheels.forEach(w=>{w.rotation.x+=SPEED*v39*dt/1.05;});/* [7.469.0] con l'asse ruota su x, avanzare verso +z vuol dire rotazione CRESCENTE: col segno vecchio le ruote giravano al contrario del moto — coerenti con la marcia indietro, non col rotolamento */
       if(eroe23&&eroe23._ik1711){_dis1583(eroe23);_dis1025(eroe23);eroe23._ik1711=0;}
       if(eroe23)alzataRipristina(eroe23);/* [alzata] gli angoli d'ingresso prima della clip */
-      if(eroe23&&_g838){const _s838=Math.sin(el2*0.70);eroe23.rotation.y=0.5*Math.sign(_s838)*Math.pow(Math.abs(_s838),0.6);cup.rotation.y=eroe23.rotation.y;}/* il trofeo si volta con lui: fermo, una mano arrivava tesa e l'altra piegata (alzata-trofeo: gomiti 170/137) *//* [giro 838 PO-655] l'eroe non resta impalato verso la camera: mostra il trofeo ora a un lato della via ora all'altro (±29 gradi, sosta sui lati, periodo ~9 s). Assoluto, mai accumulato */
+      if(eroe23&&_g838){const _s838=Math.sin(el2*0.70);eroe23.rotation.y=0.5*Math.sign(_s838)*Math.pow(Math.abs(_s838),0.6)*(1-c39);cup.rotation.y=eroe23.rotation.y;}/* il trofeo si volta con lui: fermo, una mano arrivava tesa e l'altra piegata (alzata-trofeo: gomiti 170/137) *//* [giro 838 PO-655] l'eroe non resta impalato verso la camera: mostra il trofeo ora a un lato della via ora all'altro (±29 gradi, sosta sui lati, periodo ~9 s). Assoluto, mai accumulato */
       men.forEach(m=>{const c=m._cg23;if(!c)return;if(c.loop705){c.mx.update(dt);try{const B=_ossa23(m);if(typeof _corrPostura23==='function')_corrPostura23(B);if(typeof _spalle146==='function')_spalle146(B,null,_g1618()?_petto1613(c.clip705):0);}catch(_e){}return;}const a=c.apice||c.d*0.34;c.act.time=c.eroe?a:Math.max(0,a-c.d*(0.05+0.05*Math.sin(el2*c.sp+c.ph)));c.mx.update(dt);
         try{if(typeof _corrPostura23==='function')_corrPostura23(_ossa23(m));}catch(_e){}});
       if(men.length&&men[0]._s1163){const q=(Math.floor(el2*60))%3;for(let i=0;i<men.length;i++)if(i%3===q||men[i]._cg23&&men[i]._cg23.eroe)_appoggia1163(men[i],bus);}/* [giro 1163] le suole sul piano del tetto (un terzo dei corpi per fotogramma, l'eroe sempre) */
@@ -86085,9 +86098,9 @@ function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false,coachN
              come area arrotondata a 0, statura 0,05-1,42 m): restano alti quanto sono e rientrano da dietro le camere a z -54, a 80 u dalla camera. 
              Rosso __CPM_NO_G1040A = comportamento di prima. */
           for(let i=0;i<tif705.length;i++){const f=tif705[i];f.acc+=dt;if((i&1)===par){if(_fr1029){_fr1029.s.center.copy(f.av.position);_fr1029.s.center.y+=0.9*(f.av.scale.y/(f.s0.y||1));if(!_fr1029.f.intersectsSphere(_fr1029.s)){_salt1029++;if(_no1040)continue;f._fuori1040=1;}else f._fuori1040=0;}else f._fuori1040=0;if(!f._fuori1040){_agg1029++;f.mx.update(f.acc);f.acc=0;if(!(typeof window!=='undefined'&&window.__CPM_NO_GSPALLE)&&typeof _spalle146==='function'){try{_spalle146(_ossa23(f.av),null,_clip3408(f.mx));}catch(_e){}}}}try{if(typeof window!=='undefined'){const W=window.__CPM_PAR1029||(window.__CPM_PAR1029={agg:0,salt:0,fot:0});W.agg+=_agg1029;W.salt+=_salt1029;W.fot++;}}catch(_e1029){}/* meta' dei mixer per fotogramma, col tempo accumulato *//* [giro spalle-scene] i tifosi lungo la via avevano spalle/anche 2,07-2,16 (la regola delle spalle non passava): ora passa dopo il loro mixer, nello stesso fotogramma. Rosso __CPM_NO_GSPALLE */
-          const p=f.av.position;p.z-=SPEED*dt;if(f.v34){/* [giro 2534] a 33 u dalla camera chi resta indietro rientra nella folla dietro di lui e torna davanti da dietro la camera */if(p.z<0){p.z+=48;p.x=f.v34.x;p.y=f.v34.y;}else if(p.z<5){const u=1-p.z/5;p.x=f.v34.x+(-15.6-f.v34.x)*u;p.y=p.x<-12.2?0.25:0;}}else if(p.z<-54)p.z+=96;const k=(p.z<-44&&_no1040)?Math.max(0.001,(p.z+54)/10):1;if(f.k!==k){f.k=k;f.av.scale.set(f.s0.x*k,f.s0.y*k,f.s0.z*k);}if(_fr1029&&!_no1040){const S=_fr1029.s2||(_fr1029.s2=new THREE.Sphere(new THREE.Vector3(),2.4));S.center.copy(p);S.center.y+=0.9*f.k;S.radius=(f.v34||f.lon34?1.5:2.4)*Math.max(0.3,f.k);f.av.visible=_fr1029.f.intersectsSphere(S)&&!(f.lon34&&p.distanceTo(cam.position)>30);/* [giro 2534] oltre 30 u, dall'altra parte della via, davanti alla folla leggera: il corpo intero non si disegna, e paga chi sta vicino */if(f.av.visible&&f.acc>0.12&&!(typeof window!=='undefined'&&window.__CPM_NO_G3336)){f.mx.update(f.acc);f.acc=0;f._fuori1040=0;if(typeof _spalle146==='function'){try{_spalle146(_ossa23(f.av),null,_clip3408(f.mx));}catch(_e){}}}/* [giro 3336 · PO-3563] chi entra nel quadro era fermo alla posa di quando ne era uscito e si aggiornava uno o due fotogrammi dopo: braccia ferme, poi uno scatto (gomito da 31 a 90 gradi) che il giro limitato del gomito inseguiva con l'avambraccio fuori dalla cerniera. Ora si mette al passo nel fotogramma in cui entra */}else if(!f.av.visible)f.av.visible=true;if(f.R){f.R.kid.visible=f.av.visible;if(f.av.visible)_tieni1108(f.R);}}}/* [giro 705] i tifosi scorrono con la via */
-      if(tifo1737p)tifo1737p.passo(el2,0.6);
-      for(let _f=0;_f<folla833.length;_f++){const U=folla833[_f].U;U.uT.value=el2;U.uEx.value=0.6+0.2*Math.sin(el2*0.7);}/* [giro 969] tutte le bande *//* [giro 833] la folla della partita fa festa: tempo dello shader e tifo che ondeggia */
+          const p=f.av.position;p.z-=SPEED*v39*dt;if(f.v34){/* [giro 2534] a 33 u dalla camera chi resta indietro rientra nella folla dietro di lui e torna davanti da dietro la camera */if(p.z<0){p.z+=48;p.x=f.v34.x;p.y=f.v34.y;}else if(p.z<5){const u=1-p.z/5;p.x=f.v34.x+(-15.6-f.v34.x)*u;p.y=p.x<-12.2?0.25:0;}}else if(p.z<-54)p.z+=96;const k=(p.z<-44&&_no1040)?Math.max(0.001,(p.z+54)/10):1;if(f.k!==k){f.k=k;f.av.scale.set(f.s0.x*k,f.s0.y*k,f.s0.z*k);}if(_fr1029&&!_no1040){const S=_fr1029.s2||(_fr1029.s2=new THREE.Sphere(new THREE.Vector3(),2.4));S.center.copy(p);S.center.y+=0.9*f.k;S.radius=(f.v34||f.lon34?1.5:2.4)*Math.max(0.3,f.k);f.av.visible=_fr1029.f.intersectsSphere(S)&&!(f.lon34&&p.distanceTo(cam.position)>30);/* [giro 2534] oltre 30 u, dall'altra parte della via, davanti alla folla leggera: il corpo intero non si disegna, e paga chi sta vicino */if(f.av.visible&&f.acc>0.12&&!(typeof window!=='undefined'&&window.__CPM_NO_G3336)){f.mx.update(f.acc);f.acc=0;f._fuori1040=0;if(typeof _spalle146==='function'){try{_spalle146(_ossa23(f.av),null,_clip3408(f.mx));}catch(_e){}}}/* [giro 3336 · PO-3563] chi entra nel quadro era fermo alla posa di quando ne era uscito e si aggiornava uno o due fotogrammi dopo: braccia ferme, poi uno scatto (gomito da 31 a 90 gradi) che il giro limitato del gomito inseguiva con l'avambraccio fuori dalla cerniera. Ora si mette al passo nel fotogramma in cui entra */}else if(!f.av.visible)f.av.visible=true;if(f.R){f.R.kid.visible=f.av.visible;if(f.av.visible)_tieni1108(f.R);}}}/* [giro 705] i tifosi scorrono con la via */
+      if(tifo1737p)tifo1737p.passo(el2,0.6+0.4*c39);
+      for(let _f=0;_f<folla833.length;_f++){const U=folla833[_f].U;U.uT.value=el2;U.uEx.value=Math.min(1,0.6+0.2*Math.sin(el2*0.7)+0.4*c39);}/* [giro 969] tutte le bande *//* [giro 833] la folla della partita fa festa: tempo dello shader e tifo che ondeggia */
       if(folla23.length){const q=(Math.floor(el2*60))%4;folla23.forEach(F=>{const o=F.o;for(let i=q;i<F.n;i+=4){const p=F.P[i],j=Math.abs(Math.sin(el2*3.2+p.ph))*0.35;
           o.position.set(p.x,p.h*0.55+0.25+j,p.z);o.scale.set(1,p.h,1);o.rotation.set(0,0,0);o.updateMatrix();F.bodyM.setMatrixAt(i,o.matrix);
           o.position.set(p.x,p.h*1.15+0.45+j,p.z);o.scale.set(1,1,1);o.updateMatrix();F.headM.setMatrixAt(i,o.matrix);
@@ -86106,6 +86119,8 @@ function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false,coachN
       const _al1029=_g1029n();smokes.forEach((sm,si)=>{for(let i=0;i<sm.n;i++){sm.sp[i*3+1]+=sm.sv[i]*dt;sm.sp[i*3]+=Math.sin(el2+i)*0.15*dt;if(_al1029){sm.sp[i*3]+=(sm.sp[i*3]-sm.sx)*0.12*dt;sm.sp[i*3+2]+=(sm.sp[i*3+2]-sm.sz)*0.12*dt;}/* [giro 1029] il pennacchio si allarga salendo */
         if(sm.sp[i*3+1]>9+ (si%3)){sm.sp[i*3+1]=0.3;sm.sp[i*3]=sm.sx+(Math.random()-0.5)*1.2;sm.sp[i*3+2]=sm.sz+(Math.random()-0.5)*1.2;}}
         sm.g.attributes.position.needsUpdate=true;});
+      if(u39>1.2&&!spari3957){spari3957=true;for(let i=0;i<CN;i+=2){const s=i%4?1:-1,a=R(i*3+5),b=R(i*7+11);cpv[i*3]=s*(3.6+a);cpv[i*3+1]=4.5;cpv[i*3+2]=-8+17*R(i*5+2);cvv[i]=[-s*(0.4+2.6*b),9+6*a,(R(i*11+1)-0.5)*3];}}/* [giro 3957] i coriandoli sparati dai due fianchi del pullman: meta' di quelli che gia' cadono */
+      if(spari3957)for(let i=0;i<CN;i+=2)if(cvv[i][1]>-1.8)cvv[i][1]=Math.max(-1.8,cvv[i][1]-9*dt);
       for(let i=0;i<CN;i++){cpv[i*3]+=cvv[i][0]*dt;cpv[i*3+1]+=cvv[i][1]*dt;cpv[i*3+2]+=cvv[i][2]*dt;if(cpv[i*3+1]<0.2){cpv[i*3+1]=16+Math.random()*10;cpv[i*3]=(Math.random()-0.5)*44;cpv[i*3+2]=(Math.random()-0.5)*70;}}
       for(const _g of cgs)_g.attributes.position.needsUpdate=true;
       /* la regia: quale inquadratura tocca, e con che peso di transizione */
@@ -86114,7 +86129,9 @@ function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false,coachN
       const A=SHOTS[si],B=SHOTS[ni],ww=w2*w2*(3-2*w2);
       cpos.set(A.p[0]+(B.p[0]-A.p[0])*ww+Math.sin(el2*0.35)*1.4,A.p[1]+(B.p[1]-A.p[1])*ww+Math.sin(el2*0.5)*0.5,A.p[2]+(B.p[2]-A.p[2])*ww);
       caim.set(A.a[0]+(B.a[0]-A.a[0])*ww,A.a[1]+(B.a[1]-A.a[1])*ww,A.a[2]+(B.a[2]-A.a[2])*ww);
-      cam.position.copy(cpos);cam.lookAt(caim);if(W1755)_copia2828(THREE,W1755,cam,SHOTS,PERIOD,SPEED,SHOT_T,el2,ww);
+      if(u39>0){/* [giro 3957] dal primo piano dell'eroe a tutta la via, senza stacco */const P=SHOTS[3],y=1-c39;cpos.set(P.p[0]*y+F39.p[0]*c39+Math.sin(el2*0.35)*1.4*y,P.p[1]*y+F39.p[1]*c39+Math.sin(el2*0.5)*0.5*y,P.p[2]*y+F39.p[2]*c39);caim.set(P.a[0]*y+F39.a[0]*c39,P.a[1]*y+F39.a[1]*c39,P.a[2]*y+F39.a[2]*c39);}
+      if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_FIN3957)Object.assign(window.__CPM_FIN3957,{t:el2,v:SPEED*v39,via:via39*SPEED,z:worldGrp.position.z,cam:[cpos.x,cpos.y,cpos.z],detto:detto3957});/* testimone, nei due bracci */
+      cam.position.copy(cpos);cam.lookAt(caim);if(W1755)_copia2828(THREE,W1755,cam,SHOTS,PERIOD,SPEED,SHOT_T,via39,u39>0?(c39>0.3&&via39<30?1:0):ww);
       if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_PARCAM192&&eroe23){try{const _e=new THREE.Vector3();eroe23.getWorldPosition(_e);cam.position.set(_e.x+1.2,_e.y+1.9,_e.z+3.4);cam.lookAt(_e.x,_e.y+1.9,_e.z);}catch(_e){}}/* [giro 192] solo collaudo: primo piano sull'eroe con la coppa */
       men.forEach(m=>{if(m._cg23&&m._cg23.eroe)_dita1029(m);});if(_omb1029p)try{_omb1029p.agg(men);}catch(_e){}/* [giro 1029] subito prima del disegno: le dita dell'eroe (presa sul trofeo) non entrano nel palmo */
       _antiZ1241(scene,'parata',renderer);renderer.render(scene,cam);misuraCorpi212('parata',scene,cam);if(typeof window!=='undefined'&&window.__CPM_G240W)misuraPelle240('parata',renderer,scene,cam);if(((st240.f=(st240.f|0)+1)%20)===0||st240.f<90)for(const m240 of men)rifaiPelle240(m240);/* [giro 212] testimone dei corpi, solo con __CPM_G212W */};
@@ -87305,9 +87322,14 @@ function esito3516(d,player){const lg=(d.club&&d.club.lg)||"",pos=d.playerPos,n=
   if(d.isChampion||(d.euro&&d.euro.champion)||(player&&player.cup&&player.cup.champion))return 'festa';if(gio)return pos>=0&&pos<=2?'festa':'cosi';if(alta&&pos>=n-3)return 'giu';
   if(cop&&!alta)return pos>=0&&pos<=2?'festa':'cosi';return pos>=0&&pos<postiEuropa530(lg)?'festa':'cosi';}
 /* [giro 4088 · PO-4315] la vista della parata, la stessa a fine stagione e alla W.39 prima del torneo della Nazionale (prima = «Poi si parte per …») */
-function VistaParata4088({club,euroWin,player,rosa,onContinue,prima=null}){return(
+function VistaParata4088({club,euroWin,player,rosa,onContinue,prima=null}){const[chiusa,setChiusa]=React.useState(false);/* [giro 3957] la scena dice quando e' finita */const finisce=React.useCallback(()=>setChiusa(true),[]);return(
     <div data-cpm={prima?"parata4088":undefined} style={{position:"fixed",inset:0,zIndex:400}}>
-      <ParataCompleta198 club={club} euroWin={!!euroWin} avatarId={player?.avatarId||0} heroNum={player?.jerseyNum||10} coachName={player?.coach?.name||null} rosa={rosa} nome={player?.name||null}/>
+      <ParataCompleta198 club={club} euroWin={!!euroWin} avatarId={player?.avatarId||0} heroNum={player?.jerseyNum||10} coachName={player?.coach?.name||null} rosa={rosa} nome={player?.name||null} finale={finisce}/>
+      {/* [giro 3957] la chiusura: la via sfuma nel blu della notte, restano lo stemma e una riga; «Continua» c'e' sempre */}
+      <div data-cpm="fine3957" data-chiusa={chiusa?"1":"0"} aria-hidden={!chiusa} style={{position:"absolute",inset:0,pointerEvents:"none",opacity:chiusa?1:0,transition:"opacity 1.8s ease-in-out",background:"linear-gradient(180deg,#1a244a 0%,#111936 100%)",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:14,padding:"0 28px",textAlign:"center"}}>
+        {/* stemma e testo entrano quando la via e' quasi sparita: sopra il pullman non si leggevano */}
+        <div style={{display:"flex",flexDirection:"column",alignItems:"center",gap:14,opacity:chiusa?1:0,transition:"opacity 0.9s ease-out 1.2s"}}>{chiusa&&<><TeamBadge team={club} size={96}/><div style={{fontSize:FS.title,fontWeight:900,color:"#fff"}}>Che giornata!</div><div style={{fontSize:FS.bodyLg,color:"rgba(255,255,255,0.85)",maxWidth:300}}>La città si è fermata per voi. Questa festa non la dimentica nessuno.</div></>}</div>
+      </div>
       {/* [giro 2757] sui palazzi accesi la riga del club non si leggeva: una sfumatura scura dietro al titolo, che si perde prima della scena */}
       {_g2757()&&<div data-velo2757="1" style={{position:"absolute",top:0,left:0,right:0,height:132,pointerEvents:"none",background:"linear-gradient(180deg,rgba(26,36,74,0.72) 0%,rgba(26,36,74,0.70) 62%,rgba(26,36,74,0) 100%)"}}/>}
       <div style={{position:"absolute",top:26,left:0,right:0,textAlign:"center",pointerEvents:"none"}}>
