@@ -23,7 +23,7 @@ await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 80, everyNthFr
 const marks = []; const t1 = Date.now();
 while ((await ph()) === 'walkout' && Date.now() - t1 < 900000) { const s = await p.evaluate(() => { const K = window.__CPM_WALK245 || []; return K.length ? K[K.length - 1].s : null; }); if (s != null) marks.push([Date.now() / 1000, s]); if (s != null && s > MAXS) break; if (E.CPM_SHOTFW) { const nf2 = await p.evaluate(() => (window.__CPM_G3807 || {}).fuochi || 0); if (nf2 > (globalThis._lf || 0)) { globalThis._lf = nf2; await p.screenshot({ path: `${OUT}/fw-${nf2}.png` }); } } await sleep(250); }
 try { await cdp.send('Page.stopScreencast'); } catch (e) {}
-const g = await p.evaluate(() => ({ c: window.__CPM_COREO244 || null, e: window.__CPM_T1732ERR || window.__CPM_ING206ERR || null, x: window.__CPM_G4070 || null }));
+const g = await p.evaluate(() => ({ c: window.__CPM_COREO244 || null, e: window.__CPM_T1732ERR || window.__CPM_ING206ERR || null, x: window.__CPM_G4125 || null }));
 await ctx.close(); await b.close(); srv.close();
 fs.writeFileSync(`${OUT}/tempi.json`, JSON.stringify({ marks, ft, g }));
 console.log(JSON.stringify(g), 'campioni', marks.length, 'scena', marks.length ? marks[marks.length - 1][1] : null, 'parete', ((Date.now() - t1) / 1000).toFixed(0)); process.exit(0);

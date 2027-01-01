@@ -126,7 +126,7 @@
     "pronta-3444": "node pronta-3444.mjs",
     "pronta-3444:rosso": "CPM_ROSSO=1 node pronta-3444.mjs",
     "coreo-occasione-2703": "node coreo-occasione-2703.mjs",
-    "coreo-nuove-4070": "node coreo-nuove-4070.mjs",
+    "coreo-nuove-4125": "node coreo-nuove-4125.mjs",
     "braccia-vicino-2705": "node braccia-vicino-2705.mjs",
     "sagome-2706": "node sagome-2706.mjs",
     "lingua-tifo-2945": "node lingua-tifo-2945.mjs",

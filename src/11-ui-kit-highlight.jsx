@@ -2717,10 +2717,10 @@ function torce1733(parent,liste,alto){
       "gl_PointSize=clamp(uH*1.05*projectionMatrix[1][1]*0.5/-mv.z,5.0,30.0)*step(0.01,on);}",
     fragmentShader:"varying float vA;\nvoid main(){float d=length(gl_PointCoord-0.5)*2.0;if(d>1.0)discard;float c=smoothstep(0.34,0.10,d),h=pow(1.0-d,2.6)*0.55;gl_FragColor=vec4(vec3(0.93,0.97,1.0)*(c+h)*vA,1.0);}"}));
   m.frustumCulled=false;m.raycast=()=>{};m.visible=false;m.renderOrder=6;m.name='torce1733';parent.add(m);return {m,U,n:S.length};}
-/* [giro 4070 · coreografie nuove — rosso __CPM_NO_G4070] LE STELLE. Di notte ogni tifoso della curva alza il telefono acceso: chi sta dentro il disegno
+/* [giro 4125 · coreografie nuove — rosso __CPM_NO_G4125] LE STELLE. Di notte ogni tifoso della curva alza il telefono acceso: chi sta dentro il disegno
    (maschera(u,v) = 1) ha la luce bianca, gli altri la coprono col cartoncino colorato del club. Prima si accendono dal basso verso l'alto, poi il disegno
    respira e ogni tanto un'onda di luce corre da un capo all'altro. Un punto per tifoso vero (niente luci sui posti vuoti), una sola geometria. */
-function stelle4070(posti,uvDi,maschera,c1){
+function stelle4125(posti,uvDi,maschera,c1){
   const P=[],A=[],col=new THREE.Color(c1);for(let i=0;i<posti.length;i+=4){const uv=uvDi(posti[i],posti[i+1],posti[i+2]);if(!uv)continue;const h=(Math.imul((i>>2)+7,2654435761)>>>0)/4294967296;
     P.push(posti[i]+Math.sin(posti[i+3])*0.3,posti[i+1]+1.85+h*0.35,posti[i+2]+Math.cos(posti[i+3])*0.3);A.push(uv[0],uv[1],maschera(uv[0],uv[1])?1:0,h);}
   if(P.length<90)return null;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('aS',new THREE.Float32BufferAttribute(A,4));
@@ -2732,7 +2732,7 @@ function stelle4070(posti,uvDi,maschera,c1){
       "float lit=aS.z*on2;vec3 bi=vec3(1.0,0.97,0.90),cl=uC*1.35+vec3(0.06);vC=mix(bi*0.55,mix(cl,bi*1.15,lit),on2)*on*(0.82+0.18*sin(uT*2.1+aS.w*40.0))*(1.0+1.1*ond);\n"+
       "gl_PointSize=clamp(uH*(0.95+0.45*lit)*projectionMatrix[1][1]*0.5/-mv.z,4.0,26.0)*step(0.01,on);}",
     fragmentShader:"varying vec3 vC;\nvoid main(){float d=length(gl_PointCoord-0.5)*2.0;if(d>1.0)discard;float c=smoothstep(0.55,0.15,d),h=pow(1.0-d,2.2)*0.5;gl_FragColor=vec4(vC*(c+h),1.0);}"}));
-  m.frustumCulled=false;m.raycast=()=>{};m.visible=false;m.renderOrder=7;m.name='stelle4070';return {m,U,n:A.length/4,accese:A.filter((v,i)=>i%4===2&&v>0).length};}
+  m.frustumCulled=false;m.raycast=()=>{};m.visible=false;m.renderOrder=7;m.name='stelle4125';return {m,U,n:A.length/4,accese:A.filter((v,i)=>i%4===2&&v>0).length};}
 /* [giro 1736 · PO-1963 — rosso __CPM_NO_G1736] LE GARE CHE CONTANO. Il bandierone copre-settore: una tela sola stesa sulle teste dell'anello basso, che si
    srotola dall'alto e ondeggia sotto le mani di chi la regge. a/b = [x,y] del bordo alto e basso (l'anello e' un piano inclinato), semi = mezza larghezza. */
 function _g1736(){return !(typeof window!=='undefined'&&window.__CPM_NO_G1736);}
@@ -2865,7 +2865,7 @@ function tessere1732(posti,tx,modo,uvDi,cella){
       "float ap=clamp(uA*1.7-0.45*iT.w-0.25*iT.z,0.0,1.0);ap=ap*ap*(3.0-2.0*ap);",
       "vec3 p=vec3(position);float a=mix(1.75,-0.10+0.22*(iT.z-0.5)+0.05*sin(uTm*2.3+iT.z*40.0),ap);",
       "float lato=0.0,gy=0.10*(fract(iT.z*7.3)-0.5);",
-      /* [giro 4070 · coreografie nuove — rosso __CPM_NO_G4070] IL CARTONE: la tela e' un foglio di NC x NR fotogrammi e uOf.x conta i fotogrammi passati.
+      /* [giro 4125 · coreografie nuove — rosso __CPM_NO_G4125] IL CARTONE: la tela e' un foglio di NC x NR fotogrammi e uOf.x conta i fotogrammi passati.
          Ogni colonna cambia fotogramma con un fronte che corre lungo la curva (SP = quanti fotogrammi di ritardo fra un capo e l'altro); il cartoncino si chiude
          di taglio prima del cambio e si riapre dopo, come le mani che lo girano. Dopo l'ultimo fotogramma se ne tengono HO fermi, poi si ricomincia. */
       film?("float lf=max(0.0,uOf.x-"+f4(cella[4])+"*iT.x-0.05*iT.z);float L=float("+(cella[2]*cella[3])+"+"+cella[5]+"),fs=mod(floor(lf),L),fr=min(fs,float("+(cella[2]*cella[3]-1)+")),ff=fract(lf);"+
