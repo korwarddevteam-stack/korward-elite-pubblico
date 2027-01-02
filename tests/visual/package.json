@@ -3217,6 +3217,7 @@
     "occasioni-2408": "node occasioni-2408.mjs && TIPO=finale node occasioni-2408.mjs && TIPO=mondiale-quarti node occasioni-2408.mjs && TIPO=normale node occasioni-2408.mjs && FL=__CPM_NO_G2408 node occasioni-2408.mjs",
     "siedi-3826": "node siedi-3826.mjs",
     "data-3861": "node data-3861.mjs",
+    "locandina-4153": "node locandina-4153.mjs && CPM_ROSSO=1 node locandina-4153.mjs",
     "volto-salvataggio": "node volto-salvataggio.mjs",
     "conv-3862": "node conv-3862.mjs && ! CPM_ROSSO=1 node conv-3862.mjs",
     "festa-volti-3921": "node festa-volti-3921.mjs && ! CPM_ROSSO=1 node festa-volti-3921.mjs",

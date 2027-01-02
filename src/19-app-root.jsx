@@ -895,7 +895,7 @@ function Leva3757({ico,t,s,on,f,prima,cpm}){return(<button type="button" role="s
   {ico&&<Ico2797 k={ico} d={22} col={TINTE.sec}/>}<Testi3757 t={t} s={s}/>
   <span aria-hidden="true" style={{position:"relative",flexShrink:0,width:46,height:26,borderRadius:RAD.pill,background:on?TH.success:"#4b5364",transition:"background .2s"}}><span style={{position:"absolute",top:3,left:on?23:3,width:20,height:20,borderRadius:"50%",background:"#fff",transition:"left .2s"}}/></span></button>);}
 /* due o tre scelte affiancate, quella attiva e' chiara */
-function Scelte3757({nome,cpm,v,voci,f}){return(<span role="radiogroup" aria-label={nome} data-cpm={cpm} style={{display:"flex",gap:6}}>{voci.map(([k,t,d])=><button key={k} type="button" role="radio" aria-checked={v===k} data-senza-lingua={cpm==="lingua3410"?"1":undefined} onClick={()=>f(k)} className="cpm-press cpm-focus"
+function Scelte3757({nome,cpm,v,voci,f,senzaLingua}){return(<span role="radiogroup" aria-label={nome} data-cpm={cpm} style={{display:"flex",gap:6}}>{voci.map(([k,t,d,e])=><button key={k} type="button" role="radio" aria-checked={v===k} aria-label={e&&e!==t?e:undefined} data-senza-lingua={senzaLingua?"1":undefined} onClick={()=>f(k)} className="cpm-press cpm-focus"
   style={{flex:"1 1 0",minWidth:0,minHeight:44,padding:"0 4px",borderRadius:RAD.md,cursor:"pointer",fontFamily:"inherit",fontSize:d||FS.small,fontWeight:FW.bold,background:v===k?TINTE.testo:TINTE.tasto,color:v===k?TINTE.bg:TINTE.testo,border:"1px solid "+(v===k?TINTE.testo:TINTE.bordo)}}>{t}</button>)}</span>);}
 function Audio3757({cfg,rinfresca}){/* un cursore per voce; a zero la voce e' spenta, muoverlo la riaccende: niente interruttore accanto */
   const muovi=(k,p)=>{try{if(p>0){AudioMgr.setVol(k,posVol921(p));if(!cfg.on[k])AudioMgr.setOn(k,true);if(cfg.mute)AudioMgr.toggleMute();}else if(cfg.on[k])AudioMgr.setOn(k,false);}catch(_e){}rinfresca();};
@@ -915,7 +915,7 @@ function ritmo3757(){const P={fretta:false,anim:false,scossa:false};try{P.fretta
 function Opzioni3757({pag,vai,gruppi,onMenu,strumenti,onPrivacy,piede}){
   const[cfg,setCfg]=useState(()=>{try{return AudioMgr.getCfg();}catch(_e){return null;}}),rinfresca=()=>{try{setCfg(AudioMgr.getCfg());}catch(_e){}};
   const[lv,setLv]=useState(()=>livelloTesto235());const testo=v=>{try{localStorage.setItem("cpm-testo-grande",String(v));}catch(_e){}applicaTesto234(v);setLv(v);try{window.dispatchEvent(new CustomEvent("cpm-testo234"));}catch(_e){}};
-  const C=k=>gruppi&&gruppi.carriera.find(x=>x.k===k),salva=C("salva"),L=window.__CPM_LANG||"it";
+  const C=k=>gruppi&&gruppi.carriera.find(x=>x.k===k),salva=C("salva");
   const info=_g1250m()||!window.__CPM_NO_G118P;
   if(pag==="audio")return cfg?<Audio3757 cfg={cfg} rinfresca={rinfresca}/>:null;
   if(pag==="ritmo")return <Ritmo3757/>;
@@ -930,7 +930,6 @@ function Opzioni3757({pag,vai,gruppi,onMenu,strumenti,onPrivacy,piede}){
       {cfg&&<Leva3757 prima cpm="suono3757" ico={cfg.mute?"silenzio":"immagine"} t="Suono" s={cfg.mute?"Tutto spento":"Acceso"} on={!cfg.mute} f={()=>{try{if(!AudioMgr.toggleMute())AudioMgr.preview("sfx");}catch(_e){}rinfresca();}}/>}
       <div data-cpm="lettura234" style={{..._riga3757(!cfg),flexWrap:"wrap",rowGap:SP.sm,paddingBottom:12}}><Ico2797 k="lettere" d={22} col={TINTE.sec}/><Testi3757 t="Grandezza del testo"/>
         <span style={{flex:"1 0 100%"}}><Scelte3757 nome="Grandezza del testo" cpm="gradini235" v={lv} f={testo} voci={[[0,"Normale",12],[15,"Grande",14],[30,"Massimo",16]]}/></span></div>
-      {window.__CPM_LINGUA_APERTA&&<div style={{..._riga3757(),flexWrap:"wrap",rowGap:SP.sm,paddingBottom:12}}><Ico2797 k="europa" d={22} col={TINTE.sec}/><Testi3757 t="Lingua"/><span style={{flex:"1 0 100%"}}><Scelte3757 nome="Lingua" cpm="lingua3410" v={L} f={vaiLingua3410} voci={[["it","Italiano"],["en","English"]]}/></span></div>}
       {salva&&<div style={_riga3757()}><Ico2797 k="salva" d={22} col={TINTE.sec}/><Testi3757 t="Salva la carriera" s={salva.s}/>
         <button type="button" data-cpm="salva3757" aria-label="Salva la carriera" onClick={salva.f} className="cpm-press cpm-focus" style={{flexShrink:0,minHeight:44,padding:"0 16px",borderRadius:RAD.md,border:0,background:TINTE.testo,color:TINTE.bg,fontFamily:"inherit",fontSize:FS.small,fontWeight:FW.bold,cursor:"pointer"}}>Salva</button></div>}
     </Lista3757>
@@ -954,7 +953,7 @@ function SettingsScreen({onClose,onExitToMenu,strumenti,gruppi}){
   );
   return(
     <div {...(_g234()?{role:"dialog","aria-modal":"true","aria-labelledby":"opzioni234"}:{})} ref={rif97} style={{position:'fixed',inset:0,zIndex:9998,background:TH.bg,display:'flex',flexDirection:'column'}}>
-      {_F2794()&&_g234()?<Testa2940 id="opzioni234" titolo={pag3757?pag3757.t:"Opzioni"} ico={_o?null:"opzioni"} onBack={pag3757?()=>setPag3757(null):null} onClose={onClose}/>:<div style={{flexShrink:0,display:'flex',alignItems:'center',justifyContent:'space-between',padding:'14px 16px',borderBottom:`1px solid ${TH.divider||TH.cardBorder}`,background:TH.card}}>
+      {_F2794()&&_g234()?<Testa2940 id="opzioni234" titolo={pag3757?pag3757.t:"Opzioni"} ico={_o?null:"opzioni"} vis={_s&&!pag3757&&window.__CPM_LINGUA_APERTA?<LinguaMenu corta={livelloTesto235()>0||window.innerWidth<380} style={{position:"relative",top:"auto",right:"auto"}}/>:null}/* [giro 3757, seguito] la lingua sta nella testata, come nel menu iniziale: da riga a se' spingeva la prima pagina oltre lo schermo */ onBack={pag3757?()=>setPag3757(null):null} onClose={onClose}/>:<div style={{flexShrink:0,display:'flex',alignItems:'center',justifyContent:'space-between',padding:'14px 16px',borderBottom:`1px solid ${TH.divider||TH.cardBorder}`,background:TH.card}}>
         {_g234()?<h1 id="opzioni234" style={{margin:0,fontSize:FS.bodyLg,fontWeight:FW.black,color:TH.text}}>⚙️ Opzioni</h1>:<div style={{fontSize:FS.bodyLg,fontWeight:FW.black,color:TH.text}}>⚙️ Opzioni</div>}
         <button onClick={onClose} className="cpm-press" aria-label="Chiudi" style={{width:(_tocco292()||_g114())?44:34,height:(_tocco292()||_g114())?44:34,borderRadius:'50%',border:`1px solid ${TH.cardBorder}`,background:'transparent',color:TH.text,cursor:'pointer',fontFamily:'inherit',fontSize:FS.bodyLg}}>✕</button>
       </div>}
@@ -1166,28 +1165,18 @@ function SettingsQuickBtn({onOpen}){
    diversi (rivedi intro, ecc)»] barra di navigazione della HOME — STESSE classi/stile della nav bar della carriera
    (.cpm-nav-bar/.cpm-nav-tabs, bottom su mobile, sidebar su desktop) con azioni proprie della home: Home (attiva) ·
    Intro (rivedi) · Importa (salvataggio .json) · Opzioni (impostazioni). Sostituisce il FAB e i bottoni sparsi. */
-/* [giro 235] la misura delle voci della barra di carriera (_NAV954, src/18), per la barra della Home */
-const _NAV235=(att)=>({fontFamily:"'Barlow Condensed','Barlow',sans-serif",fontSize:FS.caption,fontWeight:att?FW.bold:600,letterSpacing:"0.01em",textTransform:"uppercase",lineHeight:1.2,whiteSpace:"nowrap"});
 function HomeNavBar({onImport,onSettings}){
   const fileRef=React.useRef(null);
   const cellStyle=(border)=>({flex:"1 1 0",minWidth:52,padding:"10px 6px 6px",border:"none",borderLeft:border?`1px solid ${TH.cardBorder}`:"none",background:"transparent",cursor:"pointer",fontFamily:"inherit",color:TH.faint,borderTop:"2px solid transparent",transition:"all .15s"});
   return(
-    <div className={"cpm-nav-bar"+" cpm-v2nav"} style={{zIndex:100}}>
-      <div className="cpm-nav-tabs" style={{background:TH.navBg,borderTop:"1px solid "+TH.cardBorder}}>
-        {_g235()?(<>{/* [giro 235 · PO-458 / G195-12] LO STESSO MENU FUORI E DENTRO LA CARRIERA: voci di solo testo nel carattere e nella misura
-            della barra di carriera (_NAV954 in src/18: Barlow Condensed, maiuscolo, voce attiva col filo), stessa altezza, la voce attiva
-            dichiarata (aria-current). Le azioni restano quelle della Home. Rosso __CPM_NO_G235: icona sopra e parola sotto, come prima. */}
-          {[["Home","Home",null,true],["Rivedi l'intro","Rivedi intro",()=>{try{AudioMgr.unlock();}catch(_e){}try{window.dispatchEvent(new CustomEvent('cpm-replay-intro'));}catch(_e){}},false],
-            ["Importa salvataggio (.json)","Importa",()=>{try{fileRef.current&&fileRef.current.click();}catch(_e){}},false],
-            ["Impostazioni","Opzioni",()=>{try{AudioMgr.unlock();}catch(_e){}if(onSettings)onSettings();},false]].map(([ti,l,fn,act])=>(
-            <button key={l} title={ti} aria-label={l} aria-current={act?"page":undefined} data-suono={l==="Opzioni"?"apri":undefined} className={act?"cpm-tab-act":""} onClick={fn||undefined}
-              style={{flex:"1 1 auto",minWidth:0,padding:"15px 1px 14px",border:"none",background:"transparent",cursor:act?"default":"pointer",fontFamily:"inherit",color:act?TH.brandText:TH.faint,borderTop:`2px solid ${act?TH.primary:"transparent"}`,transition:"all .15s"}}>
-              <div style={_NAV235(act)}>{l}</div></button>))}</>):(<>
+    <div className={"cpm-nav-bar"+" cpm-v2nav"} style={{zIndex:100,...(_g4153()?{zoom:1.12}:{})}}>{/* in carriera la barra sta dentro lo scorritore ingrandito a 1,12: stessa misura qui */}
+      {_g235()?<BarraVoci fil voci={[{id:"home",ico:"casaMenu",l:"Home",title:"Home",att:true},{id:"intro",ico:"filmato",l:"Rivedi intro",title:"Rivedi l'intro",f:()=>{try{AudioMgr.unlock();}catch(_e){}try{window.dispatchEvent(new CustomEvent('cpm-replay-intro'));}catch(_e){}}},
+        {id:"importa",ico:"importa",l:"Importa",title:"Importa salvataggio (.json)",f:()=>{try{fileRef.current&&fileRef.current.click();}catch(_e){}}},{id:"opzioni",ico:"opzioni",l:"Opzioni",title:"Impostazioni",suono:"apri",f:()=>{try{AudioMgr.unlock();}catch(_e){}if(onSettings)onSettings();}}]}/>:<div className="cpm-nav-tabs" style={{background:TH.navBg,borderTop:"1px solid "+TH.cardBorder}}>
         <button title="Home" className="cpm-tab-act" style={{...cellStyle(false),color:TH.brandText,borderTop:`2px solid ${TH.primary}`,cursor:"default"}}><div style={{fontSize:FS.subhead}}>🏠</div><div style={{fontSize:FS.caption,marginTop:1,letterSpacing:.3}}>Home</div></button>
         <button title="Rivedi l'intro" onClick={()=>{try{AudioMgr.unlock();}catch(_e){}try{window.dispatchEvent(new CustomEvent('cpm-replay-intro'));}catch(_e){}}} style={cellStyle(false)}><div style={{fontSize:FS.subhead}}>🎬</div><div style={{fontSize:FS.caption,marginTop:1,letterSpacing:.3}}>Rivedi intro</div></button>
         <button title="Importa salvataggio (.json)" onClick={()=>{try{fileRef.current&&fileRef.current.click();}catch(_e){}}} style={cellStyle(false)}><div style={{fontSize:FS.subhead}}>📂</div><div style={{fontSize:FS.caption,marginTop:1,letterSpacing:.3}}>Importa</div></button>
-        <button title="Impostazioni" data-suono="apri" onClick={()=>{try{AudioMgr.unlock();}catch(_e){}if(onSettings)onSettings();}} style={cellStyle(true)}><div style={{fontSize:FS.subhead}}>⚙️</div><div style={{fontSize:FS.caption,marginTop:1,letterSpacing:.3}}>Opzioni</div></button></>)}
-      </div>
+        <button title="Impostazioni" data-suono="apri" onClick={()=>{try{AudioMgr.unlock();}catch(_e){}if(onSettings)onSettings();}} style={cellStyle(true)}><div style={{fontSize:FS.subhead}}>⚙️</div><div style={{fontSize:FS.caption,marginTop:1,letterSpacing:.3}}>Opzioni</div></button>
+      </div>}{/* [giro 235 · giro 4153] lo stesso menu fuori e dentro la carriera: il componente e' uno solo (src/17). Rosso __CPM_NO_G235 */}
       <input ref={fileRef} type="file" accept=".json" style={{display:"none"}} onChange={e=>{if(e.target.files[0]&&onImport)onImport(e.target.files[0]);e.target.value="";}}/>
     </div>
   );

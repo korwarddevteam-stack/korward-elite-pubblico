@@ -53,7 +53,7 @@ if (PARTI.includes('partita') || PARTI.includes('app')) { const p = await apri({
   s = await finche(p, s => s.pausa === 'false', 20); await indietro(p); s = await st(p); if (!s.domanda) s = await indietro(p);
   const prima = await p.evaluate(() => ({ ck: window.__CPM_CLOCK(), sc: JSON.stringify(window.__CPM_SCORE && window.__CPM_SCORE()) })); await tocca(p, 'esci4069-si'); await sleep(1500);
   memoriaPartita = await p.evaluate(() => ({ 'cpm-v3': localStorage.getItem('cpm-v3'), 'cpm-match-resume': localStorage.getItem('cpm-match-resume') })); s = await st(p); await foto(p, 'menu');
-  dice(!s.fase && /Elimina/.test(s.testo) && /Continua/.test(s.testo) && !!memoriaPartita['cpm-match-resume'], '«Esci» porta al menu e la partita resta sul telefono');
+  dice(!s.fase && /Nuova carriera/.test(s.testo) && /Continua/.test(s.testo) && !!memoriaPartita['cpm-match-resume'], '«Esci» porta al menu e la partita resta sul telefono');
   await tocca(p, '^Continua'); s = await finche(p, s => !!s.fase && s.fase !== 'matchday', 60); const dopo = await p.evaluate(() => ({ ck: window.__CPM_CLOCK && window.__CPM_CLOCK(), sc: JSON.stringify(window.__CPM_SCORE && window.__CPM_SCORE()) })); dice(dopo.ck >= prima.ck && dopo.ck <= prima.ck + 3 && dopo.sc === prima.sc, `«Continua» riporta in campo: ${prima.ck}' ${prima.sc} → ${dopo.ck}' ${dopo.sc}`);
   /* fino al fischio */
   await p.evaluate(() => window.__CPM_AUTOPLAY(true, { seed: 5, policy: 'seeded', tickMs: 60 })); for (let i = 0; i < 700; i++) { await sleep(500); if ((await p.evaluate(() => window.__CPM_PHASE && window.__CPM_PHASE())) === 'ended') break; } await p.evaluate(() => window.__CPM_AUTOPLAY(false)); await sleep(2500);
