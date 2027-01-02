@@ -1,10 +1,10 @@
 {
-  "versione": "7.999.862",
-  "precedente": "7.999.861",
+  "versione": "7.999.863",
+  "precedente": "7.999.862",
   "quando": "2026-12-31T10:00:00Z",
   "tag": null,
   "modo": "manuale-PO",
   "corsa_treno": "gate completo sul ramo",
-  "nota": "Schermate fuori standard nello stile del gioco: errori, numero di maglia, 404 e privacy.",
+  "nota": "Schermata iniziale nuova: le carriere scorrono di lato, tasti e barra in basso gli stessi del gioco, lingua nella testata delle Opzioni, volto giusto nella scheda del salvataggio.",
   "data": "2026-12-21T12:10:00Z"
 }
