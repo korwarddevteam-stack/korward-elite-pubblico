@@ -12,6 +12,8 @@ const srv = await startServer(); const port = srv.address().port; const b = awai
 for (const [W, H] of DIM) {
   const mob = W < 900;
   const ctx = await b.newContext({ viewport: { width: W, height: H }, isMobile: mob, hasTouch: mob, deviceScaleFactor: +(process.env.DSF || 2) }); await installCdnRoutes(ctx); const page = await ctx.newPage();
+  if (process.env.CPU) { const cdp = await ctx.newCDPSession(page); await cdp.send('Emulation.setCPUThrottlingRate', { rate: +process.env.CPU }); } /* CPU=4: telefono lento; stampa i fotogrammi della sigla */
+  await page.addInitScript(() => { window.__FR4190 = []; let t0 = 0; const f = t => { if (document.querySelector('[data-cpm="regia3838"]')) { if (t0) window.__FR4190.push(t - t0); t0 = t; } else t0 = 0; requestAnimationFrame(f); }; requestAnimationFrame(f); });
   const errs = []; page.on('pageerror', e => errs.push(String(e.message).slice(0, 160)));
   await page.addInitScript(o => { window.__CPM_GLB = false; window.__CPM_G2794 = 1; window.__CPM_REGIA3838 = 1; if (o.rosso) window.__CPM_NO_G4190 = 1;
     localStorage.setItem('cpm-filo', '1'); if (o.grande) localStorage.setItem('cpm-testo-grande', '1');
@@ -31,6 +33,7 @@ for (const [W, H] of DIM) {
     await page.screenshot({ path: `${OUT}/${tag}-sigla-${String(k).padStart(2, '0')}-${f}.png` }); if (f === 'fine') break; }
   try { await page.click('[data-cpm="salta-regia3838"]', { timeout: 2000 }); } catch (e) {}
   await sleep(1800); await page.screenshot({ path: `${OUT}/${tag}-campo.png` });
+  if (process.env.CPU) { const z = (await page.evaluate(() => window.__FR4190)).sort((x, y) => x - y); console.log(tag, 'CPU x' + process.env.CPU, 'fotogrammi', z.length, 'mediana', Math.round(z[z.length >> 1]), 'ms · p95', Math.round(z[Math.floor(z.length * .95)]), 'ms · sopra 50 ms', z.filter(x => x > 50).length); }
   console.log(tag, 'errori', errs.length, errs.slice(0, 2).join(' | '));
   await ctx.close();
 }
