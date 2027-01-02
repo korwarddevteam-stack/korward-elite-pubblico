@@ -1495,7 +1495,7 @@ async function generateScoutReport(opponentClub,playerStats,recentMatches){
    l'elisione del nome. Qui si corregge la frase finita, per ogni nazione nota: articolo (il/lo/la/l'), preposizioni articolate
    (del/al/dal/nel/sul) e la «a»/«da»/«di»/«in»/«su» semplice davanti al nome. Funzione pura (guardiano carriera3-94). */
 const NAZ_ART94={Italia:"l'",Spagna:"la ",Francia:"la ",Germania:"la ",Inghilterra:"l'",Portogallo:"il ",Brasile:"il ",Argentina:"l'",Olanda:"l'",Belgio:"il ",
-  Croazia:"la ",Uruguay:"l'",Svizzera:"la ",Danimarca:"la ",Polonia:"la ",Austria:"l'",Svezia:"la ",Messico:"il ",Giappone:"il ",Marocco:"il ",Senegal:"il ",Colombia:"la ",Serbia:"la ",Turchia:"la ",Scozia:"la ",Galles:"il ",Irlanda:"l'",Norvegia:"la ",Grecia:"la ",Ucraina:"l'",Nigeria:"la ",Camerun:"il ",Cile:"il ",Canada:"il ",Australia:"l'"};
+  Croazia:"la ",Uruguay:"l'",Svizzera:"la ",Danimarca:"la ",Polonia:"la ",Austria:"l'",Svezia:"la ",Messico:"il ",Giappone:"il ",Marocco:"il ",Senegal:"il ",Colombia:"la ",Serbia:"la ",Turchia:"la ",Scozia:"la ",Galles:"il ",Irlanda:"l'",Norvegia:"la ",Grecia:"la ",Ucraina:"l'",Nigeria:"la ",Camerun:"il ",Cile:"il ",Ecuador:"l'",Paraguay:"il ","Perù":"il ",Venezuela:"il ",Bolivia:"la ",Canada:"il ",Australia:"l'"};
 function artNaz94(txt){if(typeof txt!=="string"||(typeof window!=="undefined"&&window.__CPM_NO_C3D6))return txt;let t=txt;
   for(const n in NAZ_ART94){if(t.indexOf(n)<0)continue;const a=NAZ_ART94[n];const el=a==="l'";const f=a==="la ";
     const P={di:el?"dell'":f?"della ":"del ",a:el?"all'":f?"alla ":"al ",da:el?"dall'":f?"dalla ":"dal ",in:el?"nell'":f?"nella ":"nel ",su:el?"sull'":f?"sulla ":"sul "};
@@ -1830,7 +1830,7 @@ const NAME_BY_NAT={
    Nomi e cognomi comuni inventati; l'audit (FIRST/LAST) li scansiona come gli altri. nomiNazione713(bandiera): il vivaio di NAME_BY_NAT
    se c'e', altrimenti quello del giro 713 (proprio o della nazione affine: Uruguay -> Argentina, Stati Uniti -> Inghilterra, ...). */
 const NOMI_NAZ713={"slavo":{first:["Ivan", "Marko", "Petar", "Nikola", "Tomislav", "Dario", "Josip", "Ante", "Mateusz", "Kamil", "Bartosz", "Filip", "Dominik", "Stefan", "Milan", "Bojan", "Damjan", "Jakub", "Krzysztof", "Igor", "Zoran", "Mario"],last:["Kovač", "Horvat", "Babić", "Marić", "Jurić", "Novak", "Pavlović", "Petrović", "Nikolić", "Jelić", "Stanković", "Đorđević", "Kowalczyk", "Nowicki", "Wiśniewski", "Zieliński", "Kamiński", "Mazur", "Krawczyk", "Grabowski", "Vuković", "Lončar", "Radić", "Perić", "Tomić", "Barić", "Matić", "Šimunović", "Lisowski", "Majewski"]},"nordico":{first:["Mads", "Rasmus", "Anders", "Mikkel", "Jonas", "Emil", "Oskar", "Viktor", "Gustav", "Nils", "Erik", "Johan", "Magnus", "Frederik", "Linus", "Henrik", "Sebastian", "Kasper", "Joakim", "Elias"],last:["Nielsen", "Jensen", "Hansen", "Pedersen", "Andersen", "Larsen", "Sørensen", "Rasmussen", "Johansson", "Karlsson", "Lindqvist", "Bergström", "Holm", "Lund", "Dahl", "Nyberg", "Sandberg", "Åberg", "Lindgren", "Ekström", "Mortensen", "Kjærgaard", "Thomsen", "Madsen", "Vestergaard", "Hedlund", "Wahlberg", "Strand", "Engström", "Holmqvist"]},"arabo":{first:["Youssef", "Hamza", "Omar", "Karim", "Mehdi", "Anas", "Ayoub", "Bilal", "Tarek", "Ahmed", "Mostafa", "Amr", "Hossam", "Khaled", "Nabil", "Rachid", "Samir", "Walid", "Ismail", "Adel"],last:["El Amrani", "Benali", "Bennani", "Tazi", "Ouali", "Chakir", "Idrissi", "Alaoui", "Berrada", "Lahlou", "Haddad", "Mansour", "Soufiani", "Abdelaziz", "Shawky", "Rizk", "Saber", "Gamal", "Chraibi", "Fawzy", "El Mansouri", "Bouzid", "Kettani", "Sebti", "Zerouali", "Naciri", "Tahiri", "Farouk", "Lamrani", "Nour"]},"africa":{first:["Moussa", "Ibrahima", "Cheikh", "Pape", "Mamadou", "Abdou", "Chinedu", "Emeka", "Tunde", "Kwame", "Kofi", "Yaw", "Samuel", "Joseph", "Emmanuel", "Junior", "Désiré", "Franck", "Olivier", "Stéphane", "Ikenna", "Daniel"],last:["Diop", "Ndiaye", "Seck", "Fall", "Faye", "Thiam", "Cissé", "Gueye", "Mbaye", "Diallo", "Okafor", "Eze", "Nwosu", "Adeyemi", "Okoro", "Mensah", "Agyeman", "Owusu", "Asante", "Appiah", "Nkoulou", "Mbarga", "Ekotto", "Fotso", "Abena", "Ngono", "Oduya", "Danso", "Ofori", "Nwachukwu"]},"giappone":{first:["Haruto", "Sota", "Yuto", "Riku", "Kaito", "Takumi", "Ren", "Daiki", "Kenta", "Shota", "Ryo", "Yuki", "Hiroki", "Naoki", "Taiga", "Kazuki", "Shun", "Kohei", "Yusuke", "Takeru"],last:["Sato", "Suzuki", "Takahashi", "Tanaka", "Watanabe", "Ito", "Yamamoto", "Nakamura", "Kobayashi", "Saito", "Kato", "Yoshida", "Yamada", "Sasaki", "Matsumoto", "Inoue", "Kimura", "Hayashi", "Shimizu", "Mori", "Ikeda", "Hashimoto", "Ishikawa", "Ogawa", "Fujita", "Okada", "Goto", "Hasegawa", "Murakami", "Kondo"]},"corea":{first:["Min-jun", "Seo-jun", "Do-yun", "Ji-ho", "Ha-jun", "Jun-woo", "Hyun-woo", "Ji-hoon", "Dong-hyun", "Sung-min", "Tae-yang", "Woo-jin", "Jae-won", "Kyung-ho", "Sang-woo", "Young-jae", "Seung-ho", "Chan-woo", "Joon-ho", "Hyun-soo"],last:["Kim", "Lee", "Park", "Choi", "Jung", "Kang", "Cho", "Yoon", "Jang", "Lim", "Han", "Oh", "Seo", "Shin", "Kwon", "Hwang", "Ahn", "Song", "Jeon", "Hong", "Yoo", "Ko", "Moon", "Yang", "Bae", "Baek", "Heo", "Nam", "Noh", "Byun"/* [giro 1145, nomi-368] era «Ha»: in cronaca si legge come il verbo («Ha calcia...») */]}};
-const ALIAS_NAZ713={"🇺🇾":"🇦🇷","🇭🇷":"slavo","🇲🇽":"🇦🇷","🇨🇴":"🇦🇷","🇨🇭":"🇩🇪","🇩🇰":"nordico","🇲🇦":"arabo","🇸🇳":"africa","🇯🇵":"giappone","🇺🇸":"🏴󠁧󠁢󠁥󠁮󠁧󠁿","🇷🇸":"slavo","🇵🇱":"slavo","🇸🇪":"nordico","🇰🇷":"corea","🇳🇬":"africa","🇨🇱":"🇦🇷","🇦🇺":"🏴󠁧󠁢󠁥󠁮󠁧󠁿","🇨🇲":"africa","🇪🇬":"arabo","🇬🇭":"africa","🇨🇦":"🏴󠁧󠁢󠁥󠁮󠁧󠁿"};
+const ALIAS_NAZ713={"🇺🇾":"🇦🇷","🇭🇷":"slavo","🇲🇽":"🇦🇷","🇨🇴":"🇦🇷","🇨🇭":"🇩🇪","🇩🇰":"nordico","🇲🇦":"arabo","🇸🇳":"africa","🇯🇵":"giappone","🇺🇸":"🏴󠁧󠁢󠁥󠁮󠁧󠁿","🇷🇸":"slavo","🇵🇱":"slavo","🇸🇪":"nordico","🇰🇷":"corea","🇳🇬":"africa","🇨🇱":"🇦🇷","🇪🇨":"🇦🇷","🇵🇾":"🇦🇷","🇵🇪":"🇦🇷","🇻🇪":"🇦🇷","🇧🇴":"🇦🇷","🇦🇺":"🏴󠁧󠁢󠁥󠁮󠁧󠁿","🇨🇲":"africa","🇪🇬":"arabo","🇬🇭":"africa","🇨🇦":"🏴󠁧󠁢󠁥󠁮󠁧󠁿"};
 function nomiNazione713(flag){const b=NAME_BY_NAT[flag];if(b)return b;if(typeof window!=="undefined"&&window.__CPM_NO_G713)return null;const a=ALIAS_NAZ713[flag];if(!a)return null;return NAME_BY_NAT[a]||NOMI_NAZ713[a]||null;}
 // ===== Fase 4: Copyright anti-regression validator (centralised, dev-only) =====
 // BRANDS: substring scan on club/league/stadium/record fields. PLAYERS: exact-token scan on name pools.
@@ -2250,7 +2250,7 @@ function convocati947(nt,season,gen){try{
     for(const k of ord){const L=cand[k];for(let j=0;j<L.length;j++){const x=L[j];if(usati.has(x.name)||(perClub[x.clubId]|0)>=_MAXCLUB947)continue;L.splice(j,1);return x;}}return null;};
   for(let i=0;i<gen.length;i++){const q=gen[i];if(!q)continue;const x=prendi(_rep947(q.role));if(!x)continue;
     usati.add(x.name);perClub[x.clubId]=(perClub[x.clubId]|0)+1;
-    const r={...q,name:x.name,club:x.club,clubId:x.clubId};delete r.naz;out[i]=r;}
+    const r={...q,name:x.name,club:x.club,clubId:x.clubId,rep4158:x.rep};delete r.naz;out[i]=r;}
   /* un nome generato rimasto (posto non coperto) non puo' ripetere un convocato */
   const tutti23=new Set(out.filter(q=>q&&q.clubId).map(q=>q.name));
   for(let i=0;i<out.length;i++){const q=out[i];if(q&&!q.clubId&&tutti23.has(q.name))out[i]={...q,name:q.name+" Jr."};}
@@ -2315,7 +2315,7 @@ function _no871(){try{return typeof window!=='undefined'&&!!window.__CPM_NO_G871
 function _mix871(x){x=(x>>>0);x^=x>>>16;x=Math.imul(x,0x7feb352d);x^=x>>>15;x=Math.imul(x,0x846ca68b);x^=x>>>16;return x>>>0;}
 function seme871(club,season){const h=_mix871(hashStr(((club&&club.id)||"x")+"|spogliatoio871|"+(season||1)));return{on:h%100<34,week:5+(h>>>8)%9};}
 function anniClub871(club,season,i){const ss=Math.max(1,season||1);const ph=Math.abs(hashStr((club?.id||"x")+"_ph_"+i))%7;
-  {const a=arr3244(club,i,ss);if(a)return ss-a.s+1;}
+  {const a=arr3244(club,i,ss);if(a)return ss-a.s+1+(a.resta?Math.max(1,a.anni||1):0);}/* [giro 4161] chi non se n'e' mai andato tiene i suoi anni */
   {const r=_dep878(club,i,ss);if(r){const g=Math.floor((ss+ph)/7),g0=Math.floor((r.s+ph)/7);if(g<=g0+1)return ss-r.s+1;}}/* [giro 878] chi e' arrivato al posto del ceduto conta dalla stagione della cessione */
   return ((ss+ph)%7)+1;}
 function senatori871(club,season){try{
@@ -2421,6 +2421,23 @@ function arr3244(club,i,ss){if(!_PART878.length||_no3244())return null;const id=
 function registro3244(p){try{if(_no3244())return[];const out=[];for(const r of (p&&p.exArrivi)||[]){if(!r||!r.cl||!(r.slot>=0)||!r.nome)continue;
   out.push({...r,arr:1});if(r.daId&&r.daSlot>=1)out.push({cl:r.daId,slot:r.daSlot,s:r.s,nome:r.nome,a3244:1});}return out;}catch(_e){return[];}}
 function _club3244(id,n){return CLUBS.find(c=>c&&!c.isU18&&((id&&c.id===id)||(!id&&c.n===n)))||null;}
+/* [giro 4161 · PO-4388, Antonio 02/01 «Non ho capito, non era già in squadra con me??»] CEDUTO E RICOMPRATO NELLA STESSA ESTATE. Al cambio di
+   stagione partenze437 cedeva un compagno dello spogliatoio (Espinosa, Manchester → Tyneside) e una settimana dopo acquisto3244 lo ricomprava
+   dallo stesso club: «Nuovo acquisto · Torna Espinosa» di uno che a giugno era ancora in rosa. Ora il ceduto sta via almeno una stagione intera.
+   Carriere gia' iniziate: ripara4161 trova quei ritorni (stesso club, stagione dopo la cessione) e li trasforma in «non se n'e' mai andato»
+   (resta:1): il giocatore resta in rosa coi suoi anni, spariscono solo la cessione e il ritorno raccontati. Rosso window.__CPM_NO_G4161. */
+function _no4161(){try{return typeof window!=='undefined'&&!!window.__CPM_NO_G4161;}catch(_e){return false;}}
+function ripara4161(p){try{
+  if(_no4161()||!p||!Array.isArray(p.exArrivi)||!p.exArrivi.length)return p;
+  const via=[];const exArrivi=p.exArrivi.map(r=>{if(!r||r.resta||r.gia)return r;
+    const x=(p.exCompagni437||[]).find(y=>y&&y.nome===r.nome&&y.tipo==="tornato"&&y.s===r.s-1&&y.da===r.insieme);if(!x)return r;
+    const c=_club3244(null,r.insieme);if(!((c&&c.id===r.cl)||(p.club&&p.club.id===r.cl&&p.club.n===r.insieme)))return r;
+    via.push({n:r.nome,s:r.s});return{...r,resta:1};});
+  if(!via.length)return p;
+  const falso=(d)=>!!d&&via.some(v=>(d.season===v.s&&d.headline==="Torna un vecchio compagno · "+v.n)||(d.season===v.s-1&&d.week===38&&String(d.headline||"").indexOf(v.n+" passa ")===0));
+  const o={...p,exArrivi,exCompagni437:p.exCompagni437.filter(y=>!(y&&y.tipo==="tornato"&&via.some(v=>v.n===y.nome&&v.s-1===y.s))),diary:(p.diary||[]).filter(d=>!falso(d))};
+  if(p.saluti437&&Array.isArray(p.saluti437.list))o.saluti437={...p.saluti437,list:p.saluti437.list.filter(y=>!(y&&via.some(v=>v.n===y.nome&&v.s===p.saluti437.s)))};
+  return o;}catch(_e){return p;}}
 function acquisto3244(p){try{
   if(_no3244()||!p||!p.club||!p.club.id||(p.proStatus||"u18")!=="pro"||p.loan||(p.week||1)>2)return null;
   const sn=p.season||1,cid=p.club.id,chiave=sn+"|"+cid;if(sn<2||p.exArriviS===chiave)return null;
@@ -2430,7 +2447,7 @@ function acquisto3244(p){try{
   const insieme=(n)=>{const L=H.filter(h=>h.clubId!==cid&&Array.isArray(h.mates)&&h.mates.includes(n));return L.length?{club:L[L.length-1].club,id:L[L.length-1].clubId,anni:L.length}:null;};
   const cand=[];
   for(const x of p.exCompagni437||[]){if(!x||x.tipo!=="ceduto"||!x.nome||presi.has(x.nome)||inRosa.has(x.nome)||x.nome===p.name)continue;
-    const da=_club3244(x.clubId,x.club);if(!da)continue;const eta=(x.eta||26)+Math.max(1,sn-(x.s||sn));if(eta>33)continue;
+    const da=_club3244(x.clubId,x.club);if(!da||(!_no4161()&&da.id!==cid&&sn-(x.s||sn)<2)/* [giro 4161] ceduto l'estate appena passata: prima gioca almeno una stagione altrove */)continue;const eta=(x.eta||26)+Math.max(1,sn-(x.s||sn));if(eta>33)continue;
     const vecchio=_club3244(null,x.da)||(H.find(h=>h.club===x.da)?_club3244(H.find(h=>h.club===x.da).clubId):null)||(p.club.n===x.da?p.club:null);if(!vecchio)continue;
     const R=generateTeamRoster(vecchio,x.s||1,true)||[];const k=R.findIndex(q=>q&&q.name===x.nome);if(k<0)continue;
     const st=insieme(x.nome);const anni=Math.max(1,H.filter(h=>h.clubId===vecchio.id&&(h.season||1)<=(x.s||sn)).length);
@@ -2463,7 +2480,7 @@ function applica3244(p,q){if(!p||p.exArriviS===q.chiave)return p;const o={...p,e
   o.diary=capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:"🤝",headline:t.titolo,body:t.corpo,color:"#2563eb"}]);
   return o;}
 /* l'arrivo di QUESTA stagione nel club di adesso (per la presentazione del mercato) */
-function ex3244(p){try{if(_no3244()||!p||!p.club)return[];return(p.exArrivi||[]).filter(a=>a&&a.cl===p.club.id&&a.s===(p.season||1));}catch(_e){return[];}}
+function ex3244(p){try{if(_no3244()||!p||!p.club)return[];return(p.exArrivi||[]).filter(a=>a&&!a.resta&&a.cl===p.club.id&&a.s===(p.season||1));}catch(_e){return[];}}
 /* [giro 3243 · PO-3470, Antonio 27/12 «quando c'è qualche compagno o ex compagno di squadra convocato con me raccontalo»]
    CHI C'E' CON TE IN NAZIONALE. Fonte unica per diario, avviso, partita e scena dei convocati: la rosa vera della Nazionale
    (generateTeamRoster sulla nazionale, giro 947: ogni convocato porta il suo club). Compagno = gioca nel tuo club di adesso; ex = lo
@@ -2514,6 +2531,32 @@ function ritrovi4027(p,opp){try{
       const L=(generateTeamRoster(c,sn,true)||[]).filter(q=>q&&q.name&&q.name!==p.name&&!out.some(y=>y.n===q.name)).map(q=>({n:q.name,tipo:"ex",club:c.n,id:c.id,anni:R.filter(r=>r.has(q.name)).length,qui:true})).filter(x=>x.anni>0);
       L.sort((a,b)=>(noti.has(b.n)-noti.has(a.n))||b.anni-a.anni);out.push(...L);}}
   if(_RIT4027.size>30)_RIT4027.clear();_RIT4027.set(k,out);return out;}catch(_e){return[];}}
+/* [giro 4158 · PO-4385, Antonio 02/01 «La formazione avversaria sembra completamente inventata e senza senso, non c'è neanche un ex titolare?!»]
+   MISURATO (Italia-Spagna, stagione 11, la sua foto): i nomi erano veri, tutti di CF Madrid e FC Catalunya, ma i conoscenti annunciati un tocco
+   prima stavano tutti in panchina; su 358 gare di Nazionale con almeno un conoscente convocato, in 134 nessuno era titolare. Il CT avversario ora
+   schiera chi conosci, se l'ha convocato e nel suo reparto: prende il posto dell'ultimo scelto (il piu' debole) fra gli sconosciuti, al massimo
+   due per reparto e un portiere. Chi ha lo stesso cognome di uno dei tuoi lascia il posto a un convocato vero, invece di cambiare cognome.
+   Solo scambi fra i ventitre' convocati: nessun nome nuovo, nessun campo salvato. Ruolo e linea restano al posto, nome, club e numero alla persona.
+   Rosso __CPM_NO_G4158. Guardiano undici-4158. */
+function _no4158(){try{return typeof window!=='undefined'&&!!window.__CPM_NO_G4158;}catch(_e){return false;}}
+function undici4158(ro,p,opp,own){try{
+  if(_no4158()||!Array.isArray(ro)||!p||!opp||!/-nt$/.test(String(opp.id||""))||!ro.some(q=>q&&q.clubId))return ro;
+  const C=convocati3243(p,opp.n||opp.name),noti=C.club.concat(C.ex.slice().sort((a,b)=>b.anni-a.anni)).map(x=>x.nome),N=new Set(noti);
+  const cog=n=>_cog3243(n||"").toLowerCase(),viet=new Set((own||[]).map(q=>cog(q&&q.name)).filter(Boolean)),R=ro.slice();
+  const suo=q=>q.rep4158||_rep947(q.role),posto=i=>_rep947(ro[i].role),va=(q,i)=>{const r=suo(q),s=posto(i);return r===s||(r==="J"&&s!=="P");};
+  const cambia=(i,j)=>{const a=R[i],b=R[j];R[i]={...b,role:a.role,ln:a.ln};R[j]={...a,role:b.role,ln:b.ln};if(a.ln==null)delete R[i].ln;if(b.ln==null)delete R[j].ln;};
+  for(const n of noti){const j=R.findIndex(q=>q&&q.name===n);if(j<11||viet.has(cog(n)))continue;
+    let best=-1;for(let i=10;i>=0;i--){const t=R[i];if(!t||N.has(t.name)||!va(R[j],i))continue;const s=posto(i),gia=R.slice(0,11).filter((q,k)=>q&&posto(k)===s&&N.has(q.name)).length;if(gia>=(s==="P"?1:2))continue;
+      if(best<0||cog(t.name)===cog(n))best=i;}
+    if(best>=0)cambia(best,j);}
+  for(let i=0;i<11;i++){if(!R[i]||!viet.has(cog(R[i].name)))continue;const su=new Set(R.slice(0,11).map(q=>q&&cog(q.name)));
+    const j=R.findIndex((q,k)=>k>10&&q&&q.clubId&&va(q,i)&&!viet.has(cog(q.name))&&!su.has(cog(q.name)));if(j>0)cambia(i,j);}
+  return R;}catch(_e){return ro;}}
+/* chi ritrovi: prima chi parte titolare, cosi' il volto grande della prepartita e' uno che poi vedi in campo */
+function primaTitolari4158(L,rosa){if(_no4158()||!Array.isArray(L)||!Array.isArray(rosa)||!rosa.some(q=>q&&q.clubId))return L;
+  const T=new Set(rosa.slice(0,11).map(q=>q&&q.name));return L.filter(x=>T.has(x.n)).concat(L.filter(x=>!T.has(x.n)));}
+/* sotto il nome, nelle formazioni della Nazionale: il club di ognuno, e chi e' (o e' stato) tuo compagno */
+function club4158(player,nazioni){const M=new Map();if(_no4158())return M;try{for(const n of nazioni||[]){if(!n||typeof NAT_CLUB_DATA==="undefined"||!NAT_CLUB_DATA[n])continue;const C=convocati3243(player,n);C.club.forEach(x=>M.set(x.nome,"compagno"));C.ex.forEach(x=>M.set(x.nome,"ex"));}}catch(_e){}return M;}
 /* il legame in poche parole; «qui» = era proprio il club che affronti, e il nome non si ripete */
 function legame4027(x){const dove=artClub1426(x.club||"","a");
   if(x.qui)return x.tipo==="mister"?(x.anni>1?"Il tuo mister lì per "+x.anni+" stagioni":"Il tuo mister quando giocavi lì"):(x.anni>1?"Insieme lì per "+x.anni+" stagioni":"Insieme lì per una stagione");
@@ -2544,7 +2587,7 @@ function frasi3243(p,opp){try{
   return out;}catch(_e){return[];}}
 /* uno solo, per la partita: prima il compagno di club, altrimenti l'ex */
 function uno3243(p){const C=convocati3243(p);if(C.club.length)return{...C.club[0],ex:false};return C.ex.length?{...C.ex[0],ex:true}:null;}
-if(typeof window!=='undefined'){try{window.__CPM_AZZ3243={convocati:convocati3243,frasi:frasi3243,acquisto:acquisto3244,applica:applica3244,testo:testo3244,registro:registro3244,partenze:partenze878,registra:partenzeSet878};}catch(_e){}}
+if(typeof window!=='undefined'){try{window.__CPM_AZZ3243={ripara:ripara4161,anni:anniClub871,dellAnno:ex3244,convocati:convocati3243,frasi:frasi3243,acquisto:acquisto3244,applica:applica3244,testo:testo3244,registro:registro3244,partenze:partenze878,registra:partenzeSet878};}catch(_e){}}
 if(typeof window!=='undefined'){try{window.__CPM_SPOGLIATOIO871={seme:seme871,senatori:senatori871,anni:anniClub871,dati:spogliatoio871,perdente:perdente871};}catch(_e){}}
 /* [giro 639 PO-823 · Antonio 05/12 «i numeri dei giocatori delle squadre devono essere personalizzati, non devono andare sempre
    dall'1 all'11»] MISURATO: formazioni (src/13 withNums), campo 2D (src/15, progressivo per squadra), pagelle (_uomo918: i+1),

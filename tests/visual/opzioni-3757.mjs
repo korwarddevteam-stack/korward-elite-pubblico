@@ -31,6 +31,9 @@ const prova = async (nome, W, H, testo) => {
   const rapidi = await page.$('[data-cpm="rapide3757"]'); if (!rapidi) { dice('mancano i comandi rapidi'); await page.close(); return; }
   sani(S, 'prima pagina'); const sv = S.bt.find(x => x.t === 'Salva la carriera'); if (!sv || sv.giu > H) dice('«Salva» non si vede subito');
   if (S.righe.join('|') !== 'audio|ritmo|guida|copia|info|menu') dice('voci ' + S.righe.join('|'));
+  /* la lingua sta nella testata della prima pagina */
+  if (await page.$$eval('[data-cpm="lingua-menu"] [role=radio]', x => x.map(e => e.getAttribute('aria-label') || e.textContent).join()) !== 'Italiano,English') dice('manca la scelta della lingua');
+  if (await page.$eval('#opzioni234', e => { const g = document.createRange(); g.selectNodeContents(e); return new Set([...g.getClientRects()].map(r => Math.round(r.top))).size; }) > 1) dice('il titolo va a capo');
   /* suono */
   const m0 = !!(await audio()).mute; await page.click('[data-cpm="suono3757"]'); await sleep(200); if (!!(await audio()).mute === m0) dice('«Suono» non cambia niente');
   if (await page.getAttribute('[data-cpm="suono3757"]', 'aria-checked') !== String(m0)) dice('«Suono» non dice il suo stato'); await page.click('[data-cpm="suono3757"]');

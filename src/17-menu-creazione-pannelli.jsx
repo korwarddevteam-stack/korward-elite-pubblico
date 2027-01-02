@@ -358,12 +358,18 @@ function scaldaContinua3473(slots){try{if(_fatto3473||window.__CPM_NO_G3473)retu
   const t=setTimeout(()=>idle(()=>{_fatto3473=true;const a=performance.now();try{AudioMgr.prepara3473();}catch(_e){}W.audio=performance.now()-a;
     storage.load(v.slot).then(d=>{if(d&&d.player&&typeof migratePlayer==='function'&&!(typeof troppoNuovo399==='function'&&troppoNuovo399(d)))idle(()=>{const b=performance.now();let p=d.player;try{p=(migratePlayer(d.player)||{}).player||p;}catch(_e){}W.migra=performance.now()-b;idle(()=>scaldaModello3627(p));});}).catch(()=>{});}),500);
   return()=>{vivo=false;clearTimeout(t);document.removeEventListener('pointerdown',via,true);};}catch(_e){}}
+/* [voce nuova 1/1/2027] IL VOLTO NELLA SCHEDA DEL SALVATAGGIO E' QUELLO DELLA CARRIERA. La scheda del menu passava alla figurina solo il nome, e all'avvio (nessuna carriera aperta) il volto
+   usciva sorteggiato dal nome: un altro uomo. Ora e' quello scelto alla creazione (`volto`, src/08 listSlots) e per le carriere di prima della scelta il primo dell'aspetto, la stessa regola di
+   voltoEroeId23. Guardiano volto-salvataggio, rosso __CPM_NO_GVOLTOSALV. */
+function VoltoSalvataggio({s,larg}){const [,ridis]=React.useReducer(x=>x+1,0);
+  React.useEffect(()=>{if(VOLTI23.idx)return;VOLTI23.ascolta.add(ridis);return()=>{VOLTI23.ascolta.delete(ridis);};},[]);
+  const no=typeof window!=="undefined"&&window.__CPM_NO_GVOLTOSALV,v=no?undefined:s.volto!=null?s.volto:candidatiEroe23(s.avatarId)[0];return <Figurina tipo="giocatore" chiave={s.name} voltoId={v} larg={larg}/>;}
 function HomeScreen({onNew,onLoad,onDelete,onImport,slots,provini4069=null}){
   useEffect(()=>scaldaContinua3473(slots),[slots]);
   useEffect(()=>{_via3667=false;return lascia3667;},[]);/* [giro 3667] */
   const _dk=window.innerWidth>=640;
   const[copia331,setCopia331]=useState(null);
-  const[confirmDel,setConfirmDel]=useState(null);
+  const[confirmDel,setConfirmDel]=useState(null);const vista4153=useRef(null);/* [giro 4153] la carriera della scheda in vista */
   const[crediti238,setCrediti238]=useState(false);/* [PO-238] */
   /* [giro 1535 · PO-1762] col testo grande (200%) la testata col logo cresceva fino a 700 px e «Continua» finiva SOTTO la barra in basso
      (845-898 px, barra da 847): la schermata d'avvio non diceva come entrare. Se il tasto principale (Continua, o la prima «Nuova
@@ -385,8 +391,9 @@ function HomeScreen({onNew,onLoad,onDelete,onImport,slots,provini4069=null}){
       if(_scrive386(e))return;/* [7.386.0] chi scrive tiene la tastiera */
       if(e.target.tagName==="INPUT"||confirmDel!==null)return;
       if(e.key==="Enter"){
+        if(_g4153()&&(document.querySelector('[role=dialog]')||(e.target.closest&&e.target.closest("button"))))return;/* [giro 4153] Invio su un tasto preme quel tasto */
         e.preventDefault();
-        const firstFilled=slots.findIndex(Boolean);
+        const firstFilled=_g4153()&&vista4153.current!=null?vista4153.current:_g4153()&&ultimaMenu(slots)>=0?ultimaMenu(slots):slots.findIndex(Boolean);/* [giro 4153] Invio = «Continua» della scheda in vista */
         if(firstFilled>=0)onLoad(firstFilled);
         else{const firstEmpty=slots.findIndex(s=>!s);if(firstEmpty>=0)onNew(firstEmpty);}
       }
@@ -403,6 +410,9 @@ function HomeScreen({onNew,onLoad,onDelete,onImport,slots,provini4069=null}){
   React.useEffect(()=>{if(!hasAny)preparaVolti3003();},[hasAny]);/* [giro 3003] chi comincia ora vedra' subito i volti: arrivano mentre legge il titolo */
   const _basso3003=!hasAny&&_g3000(3003)&&(window.innerHeight||900)<700;/* [giro 3003] a 360x640 i tre passi finivano sotto la barra: la testata lascia loro il posto */
   if(!hasAny&&_g3000(3019))return(<><Titolo3019 provini={provini4069} onVai={()=>onNew(0)} onCrediti={()=>setCrediti238(true)}/>{crediti238&&<Crediti238 onClose={()=>setCrediti238(false)}/>}</>);/* [giro 3019 · PO-3246] il titolo di chi non ha ancora una carriera */
+  if(hasAny&&_g4153())return(<>{confirmDel!==null&&<EliminaMenu i={confirmDel} onNo={()=>setConfirmDel(null)} onSi={()=>{onDelete(confirmDel);setConfirmDel(null);}}/>}
+    <MenuCarriere vista={vista4153} slots={slots} provini={provini4069} onLoad={onLoad} onNew={onNew} onElimina={setConfirmDel} onCrediti={()=>setCrediti238(true)} copia={copia331} onCopia={async()=>{const r=await salvaCopia331();setCopia331(r.n?`Copia salvata: ${r.n} ${r.n===1?"carriera":"carriere"} nel file ${r.nome}.`:"Nessuna carriera da copiare.");}}/>
+    {crediti238&&<Crediti238 onClose={()=>setCrediti238(false)}/>}</>);
   const allFull=slots.every(Boolean);// card di sovrascrittura solo quando non c'è alcuno slot vuoto
   return(
     <div ref={rad1535} data-stretto1535={_s1535?"1":undefined} className={piena114()/* [giro 114 G184-04] menu iniziale a schermata piena */+" cpm-home284"/* [giro 284 PO-542] colonna della Home da PC: regole in src/19, solo da 900 px */} style={{width:"100%"}}>
@@ -469,7 +479,7 @@ function HomeScreen({onNew,onLoad,onDelete,onImport,slots,provini4069=null}){
                 e le tre righe di testo troncano con i puntini invece di sbriciolarsi. */}
             <div style={{display:"flex",alignItems:"center",gap:8,flexWrap:"wrap"}}>
               <div style={{display:"flex",alignItems:"center",gap:8,flex:"1 1 210px",minWidth:0}}>
-                <Figurina tipo="giocatore" chiave={s.name} larg={33}/>
+                <VoltoSalvataggio s={s} larg={33}/>
                 <div style={{flex:1,minWidth:0}}>
                   <div style={{fontWeight:800,fontSize:FS.body,color:TH.text,marginBottom:1,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{s.name}</div>
                   {s.figlioDi&&!_no857()&&<div data-cpm="figlio857-slot" style={{fontSize:FS.caption,color:TH.txAmber,fontWeight:FW.bold,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>👨‍👦 Figlio di {s.figlioDi}</div>}
@@ -1231,6 +1241,12 @@ const NAT_DATA={
   "Egitto":{flag:"🇪🇬",col:"#C8102E",col2:"#fff",opp:"Ghana"},
   "Ghana":{flag:"🇬🇭",col:"#fff",col2:"#000",opp:"Canada"},
   "Canada":{flag:"🇨🇦",col:"#D80621",col2:"#fff",opp:"Uruguay"},
+  /* [giro 4140] le altre cinque sudamericane: avversarie della Coppa del Sudamerica e della Coppa delle Nazioni di Brasile e Argentina */
+  "Ecuador":{flag:"🇪🇨",col:"#FFDD00",col2:"#034EA2",opp:"Paraguay"},
+  "Paraguay":{flag:"🇵🇾",col:"#D52B1E",col2:"#fff",opp:"Perù"},
+  "Perù":{flag:"🇵🇪",col:"#fff",col2:"#D91023",opp:"Venezuela"},
+  "Venezuela":{flag:"🇻🇪",col:"#7B1E3A",col2:"#FCD116",opp:"Bolivia"},
+  "Bolivia":{flag:"🇧🇴",col:"#007A33",col2:"#F9E300",opp:"Ecuador"},
 };
 const NAT_CLUB_DATA={
   "Italia":{id:"it-nt",a:"ITA",p:82,c:"#003399",c2:"#fff",nat:"🇮🇹"},
@@ -1266,7 +1282,26 @@ const NAT_CLUB_DATA={
   "Egitto":{id:"egy-nt",a:"EGY",p:72,c:"#C8102E",c2:"#fff",nat:"🇪🇬"},
   "Ghana":{id:"gha-nt",a:"GHA",p:71,c:"#fff",c2:"#000",nat:"🇬🇭"},
   "Canada":{id:"can-nt",a:"CAN",p:71,c:"#D80621",c2:"#fff",nat:"🇨🇦"},
+  "Ecuador":{id:"ecu-nt",a:"ECU",p:77,c:"#FFDD00",c2:"#034EA2",nat:"🇪🇨"},
+  "Paraguay":{id:"par-nt",a:"PAR",p:75,c:"#D52B1E",c2:"#fff",nat:"🇵🇾"},
+  "Perù":{id:"per-nt",a:"PER",p:73,c:"#fff",c2:"#D91023",nat:"🇵🇪"},
+  "Venezuela":{id:"ven-nt",a:"VEN",p:72,c:"#7B1E3A",c2:"#FCD116",nat:"🇻🇪"},
+  "Bolivia":{id:"bol-nt",a:"BOL",p:70,c:"#007A33",c2:"#F9E300",nat:"🇧🇴"},
 };
+/* [giro 4140 · PO-4367, Antonio 01/01/2027 «Se fai scegliere quella nazione deve avere anche un campionato continentale alla stregua dell'europeo» e «la coppa
+   delle nazioni sud americana anche»] COPPA DEL SUDAMERICA. Brasile e Argentina sono le due nazioni non europee che si possono scegliere: nelle stagioni
+   dell'Europeo (%4===2) giocavano la Coppa delle Nazioni contro le europee e nelle dispari niente. Ora hanno il calendario delle europee: dispari Coppa delle
+   Nazioni fra sudamericane, %4===2 Coppa del Sudamerica, %4===0 Mondiale. Il torneo e' lo stesso oggetto euroMondiale con type = SUD4140: 12 nazioni (10
+   sudamericane + 2 invitate), niente qualificazioni, girone da quattro, poi QUARTI, semifinale, finale. Chi riconosce un torneo grande chiede a emGrande4140.
+   Rosso __CPM_NO_G4140 = com'era. Guardiano sudamerica-4140. */
+const SUD4140="Coppa del Sudamerica";
+const SA4140=["Brasile","Argentina","Uruguay","Colombia","Ecuador","Paraguay","Cile","Perù","Venezuela","Bolivia"];
+const POOL4140=[...SA4140,"Messico","Stati Uniti"];
+function _g4140(){return !(typeof window!=='undefined'&&window.__CPM_NO_G4140);}
+function sud4140(nation){return _g4140()&&SA4140.includes(nation);}
+function emGrande4140(t){return t==="Europeo"||t==="Mondiale"||t===SUD4140;}
+/* il primo turno dopo il girone: con dodici squadre si passa ai quarti */
+function primoKo4140(t){return t===SUD4140?"quarti":"r16";}
 /* [PO-440 · questionario 21/12 «Sì, falla»] IL MONDIALE (E L'EUROPEO) COME CAMMINO. Prima le qualificazioni vivevano solo nella
    stagione del torneo: 2-4 gare contro avversari sorteggiati, «qualificato» se si arrivava a meta' dei punti, nessuna classifica.
    Ora un girone vero di cinque nazionali della stessa zona (Europa, Sudamerica, Africa, Asia, Nord America; per l'Europeo solo
@@ -1593,7 +1628,7 @@ function convocazione848(p,k){/* k: {tipo:'national'|'nationsCup'|'euroMondiale'
   try{if(!p||!k)return null;const fatte=p.convocazioni848||{};const nation=p.nation||"Italia";const nd=NAT_DATA[nation]||{flag:"🏳️"};
     const caps=p.nationalCaps||0,opp=k.opp||"Avversario",chiavi=[];let comp="Amichevole",torneo=null,inizio=true;
     if(k.tipo==="euroMondiale"){const em=p.euroMondiale||{};const t=em.type||"Torneo";
-      if(em.phase==="group"){comp=t+" · fase finale";inizio=(em.groupMatchIdx||0)===0;if((inizio||_g2463())&&(t==="Europeo"||t==="Mondiale"))torneo=t+"|"+(em.season||p.season||1);}/* [giro 2463] se la prima del girone e' stata simulata la scena arriva alla prima gara giocata (una volta per edizione) */
+      if(em.phase==="group"){comp=t+" · fase finale";inizio=(em.groupMatchIdx||0)===0;if((inizio||_g2463())&&emGrande4140(t))torneo=t+"|"+(em.season||p.season||1);}/* [giro 2463] se la prima del girone e' stata simulata la scena arriva alla prima gara giocata (una volta per edizione) */
       else if(em.phase==="qualificazioni"){comp="Qualificazioni "+t;inizio=(em.qualMatchIdx||0)===0;}
       else{comp=t+" · eliminazione diretta";inizio=false;}}
     else if(k.tipo==="nationsCup"){const q=p.nationsCupQueue||{};comp="Coppa delle Nazioni";inizio=(q.matchIdx||0)===0;}
@@ -1606,10 +1641,10 @@ function convocazione848(p,k){/* k: {tipo:'national'|'nationsCup'|'euroMondiale'
     if(_br3988&&!chiavi.length){const d=dati3988(p,_br3988,opp);if(d)return{grande:true,chiavi:["t:"+_br3988.chiave],dati:d};}
     if(_br3988&&chiavi.length)chiavi.push("t:"+_br3988.chiave);/* la prima chiamata assoluta ha la sua scena, con dentro le avversarie del girone */
     if(!chiavi.length&&k.tipo==="euroMondiale"&&_g2462()){const em=p.euroMondiale||{},t=em.type||"";/* [giro 2462] vigilia di semifinale e finale */
-      if(em.phase!=="group"&&em.phase!=="qualificazioni"&&(em.koPhase==="semi"||em.koPhase==="final")&&(t==="Europeo"||t==="Mondiale")){
+      if(em.phase!=="group"&&em.phase!=="qualificazioni"&&(em.koPhase==="semi"||em.koPhase==="final")&&emGrande4140(t)){
         const vig=t+"|"+(em.season||p.season||1)+"|"+em.koPhase;if(!(fatte.tornei||[]).includes(vig)){const d=vigilia2462(p,k,vig);if(d)return{grande:true,chiavi:["t:"+vig],dati:d};}}}
     if(chiavi.length){const prima=chiavi[0]==="prima",tt=torneo?torneo.split("|")[0]:null;
-      const titolo=prima&&tt?"Prima convocazione · "+tt:prima?"Prima convocazione in Nazionale":"Convocato per "+(tt==="Europeo"?"l'":"il ")+tt;/* [giro 2692] «per il Europeo» */
+      const titolo=prima&&tt?"Prima convocazione · "+tt:prima?"Prima convocazione in Nazionale":"Convocato per "+(tt==="Europeo"?"l'":tt===SUD4140?"la ":"il ")+tt;/* [giro 2692] «per il Europeo» */
       return{grande:true,chiavi,dati:{titolo,punteggio:nd.flag+" "+nation,avversario:"Si comincia contro "+opp+" · "+comp,
         facce:[{eroe:true,id:p.avatarId||0}],voci:[{n:(caps+1)+"ª",et:"presenza",oro:true},{n:p.nationalGoals||0,et:"gol in Nazionale"}],k848:1,
         scena2461:scena2461(p,k,{torneo:tt,host:tt?((p.euroMondiale||{}).host||null):null,gruppo:tt?((p.euroMondiale||{}).groupOpponents||[]):[],comp,idx:tt?((p.euroMondiale||{}).groupMatchIdx|0):0,
@@ -1630,7 +1665,7 @@ function fuoriLista3247(p){try{if(!_g3247()||!_g848()||!p||(p.proStatus||"u18")!
     const soglia=(NAT_CALL_LEVEL_1485[p.nation||"Italia"]||72)-8,o=Math.round(p.ovr||60),caps=p.nationalCaps||0;if(!caps&&o<soglia-6)return null;
     const motivo=o<soglia?"Al CT serve un valore di almeno "+soglia+": tu sei a "+o+".":caps<3?(caps?"Hai solo "+caps+(caps===1?" presenza":" presenze")+" in Nazionale":"Non hai ancora presenze in Nazionale")+": il CT ha scelto chi ne ha di più.":"Il CT ha scelto altri: fagli cambiare idea sul campo.";
     const sc=scena2461(p,{opp:""},{torneo:c.tipo,host:null,gruppo:[],fuori:1,motivo});return sc?{chiavi:["t:"+k],torneo:c.tipo,motivo,dati:{titolo:"Fuori dalla lista",scena2461:sc}}:null;}catch(_e){return null;}}
-function segnaFuori3247(p,r){const k=r.chiavi[0].slice(2);if(((p.convocazioni848||{}).tornei||[]).includes(k))return p;const n=segnaConvocazione848(p,r.chiavi),e=r.per?r.per:r.torneo==="Coppa delle Nazioni"?"la Coppa delle Nazioni":r.torneo==="Mondiale"?"il Mondiale":"l'Europeo";
+function segnaFuori3247(p,r){const k=r.chiavi[0].slice(2);if(((p.convocazioni848||{}).tornei||[]).includes(k))return p;const n=segnaConvocazione848(p,r.chiavi),e=r.per?r.per:r.torneo==="Coppa delle Nazioni"?"la Coppa delle Nazioni":r.torneo==="Mondiale"?"il Mondiale":r.torneo===SUD4140?"la Coppa del Sudamerica":"l'Europeo";
   return{...n,log:["😔 Lista per "+e+": il CT non ti ha chiamato. "+r.motivo,...(p.log||[])].slice(0,60),diary:capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"fuori3247",e:"😔",headline:"Fuori dalla lista per "+e,body:r.motivo+" Alla prossima ci voglio essere.",color:TH.warning}])};}
 function segnaConvocazione848(p,chiavi){const f=p.convocazioni848||{};let prima=!!f.prima;const tornei=(f.tornei||[]).slice();
   (chiavi||[]).forEach(c=>{if(c==="prima")prima=true;else if(c.indexOf("t:")===0&&!tornei.includes(c.slice(2)))tornei.push(c.slice(2));});
@@ -1682,11 +1717,11 @@ function vigilia2462(p,k,chiave){try{const em=p.euroMondiale||{},t=em.type||"Tor
   if(typeof window!=='undefined'&&window.__CPM_NO_G2463){const TF=[["La curva","Siamo tutti con voi, fino alla fine!"],["Tua madre","Sono fiera di te. Dormi tranquillo stanotte."],["Il tuo primo allenatore","Ricordati da dove sei partito. Divertiti."],["@ultras_"+String(nation).toLowerCase().replace(/[^a-z]/g,""),"Un paese intero in piazza domani sera!"],["Un bambino di 9 anni","Domani gioco anch'io con la tua maglia!"],["Tuo fratello","Già pronto il divano. Fai un gol per me."]];
     tifosi=[0,1,2].map(i=>TF[(h+i*5)%TF.length]).filter((x,i,a)=>a.indexOf(x)===i);}
   else{tifosi=[padre?["Tuo padre · "+padre,"Domani ti guardo io dal divano, come facevi tu con me. Goditela."]:["La tua famiglia","Tutti davanti alla TV domani sera. Siamo fieri di te, comunque vada."],
-      golT>0?["La curva",golT+" gol in questo "+t+". Domani ne vogliamo un altro!"]:["La curva","Il gol arriva quando conta. Siamo tutti con te!"],
+      golT>0?["La curva",t===SUD4140?golT+" gol in questa "+t+". Domani ne vogliamo un altro!":golT+" gol in questo "+t+". Domani ne vogliamo un altro!"]:["La curva","Il gol arriva quando conta. Siamo tutti con te!"],
       capitano?["Lo spogliatoio","Capitano, domani ti seguiamo. Guidaci tu."]:(p.season|0)>=3?["Il tuo primo allenatore","Ricordati da dove sei partito. Divertiti."]:["Un bambino di 9 anni","Domani gioco anch'io con la tua maglia!"]];}
   const titolo=(fase==="final"?"Vigilia della finale · ":"Vigilia della semifinale · ")+t;
   return{titolo,punteggio:nd.flag+" "+nation,avversario:"Domani contro "+opp,facce:[{eroe:true,id:p.avatarId||0}],voci:[],k848:1,
-    scena2461:{tipo:"vigilia",fase,torneo:t,host:em.host||null,opp,oppFlag:flagDi(opp),nation,flag:nd.flag,col:nd.col||"#1e3a8a",col2:nd.col2||"#ffffff",
+    scena2461:{tipo:"vigilia",fase,torneo:t,...(t===SUD4140?{del:"della "+t,al:"alla "+t}:{}),host:em.host||null,opp,oppFlag:flagDi(opp),nation,flag:nd.flag,col:nd.col||"#1e3a8a",col2:nd.col2||"#ffffff",
       ct:(ct&&ct.name)||"Il CT",frase:FR[h%FR.length],tifosi,cammino,golT,capitano,eroe:p.name||"Tu",n:0,gruppi:[],rep:"C",num:p.jerseyNum||10,caps:p.nationalCaps||0,girone:[]}};}catch(_e){return null;}}
 /* [giro 2464 · PO-2691, seguito di PO-2688] COME FINISCE IL TORNEO. Misurato su main: dopo l'ultima gara di un Europeo/Mondiale
    (vinto, finale persa o eliminazione) il gioco tornava alla Home con un avviso di una riga; la premiazione in campo c'e' solo per
@@ -1696,7 +1731,7 @@ function vigilia2462(p,k,chiave){try{const em=p.euroMondiale||{},t=em.type||"Tor
      · eliminazione: «Fuori ai quarti» (o ai gironi) · il cammino · i numeri · il CT.
    I numeri sono quelli veri (gare, gol e voti di questa edizione, natHistory + la gara appena finita). Rosso __CPM_NO_G2464. */
 function _g2464(){return _g2461()&&!(typeof window!=='undefined'&&window.__CPM_NO_G2464);}
-function chiusura2464(p,em,result,esito,fuoriFase){try{if(!_g2464()||!p||!em)return null;const t=em.type||"Torneo";if(t!=="Europeo"&&t!=="Mondiale")return null;
+function chiusura2464(p,em,result,esito,fuoriFase){try{if(!_g2464()||!p||!em)return null;const t=em.type||"Torneo";if(!emGrande4140(t))return null;
   const nation=p.nation||"Italia",nd=NAT_DATA[nation]||{flag:"🏳️",col:"#1e3a8a",col2:"#ffffff"};
   const flagDi=o=>(NAT_DATA[o]||{}).flag||((typeof NAT_CLUB_DATA!=="undefined"&&NAT_CLUB_DATA[o])||{}).nat||"🏳️";
   const r0=result||{},gm=(em.groupMatches||[]).slice(),ko=(em.koResults||[]).slice(),isGrp=fuoriFase==="group";
@@ -1711,16 +1746,16 @@ function chiusura2464(p,em,result,esito,fuoriFase){try{if(!_g2464()||!p||!em)ret
   const voto=voti.length?(voti.reduce((a,b)=>a+b,0)/voti.length):null;
   const ct=(typeof ctDiNazione==="function"&&ctDiNazione(nation,ss))||null;
   const fase=isGrp?"ai gironi":({r16:"agli ottavi",quarti:"ai quarti",semi:"in semifinale",final:"in finale"})[em.koPhase]||"";
-  const titoloGrande=esito==="campione"?(t==="Mondiale"?"Campioni del mondo":"Campioni d'Europa"):esito==="finale"?"Finale persa":"Fuori "+fase;
+  const titoloGrande=esito==="campione"?(t==="Mondiale"?"Campioni del mondo":t===SUD4140?"Campioni del Sudamerica":"Campioni d'Europa"):esito==="finale"?"Finale persa":"Fuori "+fase;
   const frase=esito==="campione"?"Ve lo ricorderete per tutta la vita. E io con voi. Grazie.":esito==="finale"?"Fa male, e deve far male. Ma a testa alta: siamo arrivati dove quasi nessuno arriva.":
-    isGrp?"Non era il nostro torneo. Si riparte domani, dal primo allenamento.":"Siamo usciti lottando. Da qui si costruisce il prossimo "+t+".";
+    isGrp?"Non era il nostro torneo. Si riparte domani, dal primo allenamento.":t===SUD4140?"Siamo usciti lottando. Da qui si costruisce la prossima "+t+".":"Siamo usciti lottando. Da qui si costruisce il prossimo "+t+".";
   const padre=p.famiglia&&p.famiglia.padre&&p.famiglia.padre.nome?String(p.famiglia.padre.nome):null;
   const msg=esito==="campione"?[[padre?"Tuo padre · "+padre:"La tua famiglia","Non riusciamo a smettere di piangere. Sei nella storia."],["La curva",gol>0?gol+" gol e una coppa. Eroe nazionale!":"Campioni! Questa notte non dorme nessuno!"]]:
     esito==="finale"?[[padre?"Tuo padre · "+padre:"La tua famiglia","Siamo fieri di te. Sempre."],["La curva","Grazie ragazzi. Ci avete fatto sognare."]]:
     [[padre?"Tuo padre · "+padre:"La tua famiglia","Torna a casa, ti aspettiamo. Siamo con te."],["La curva",gol>1?"I tuoi "+gol+" gol non bastavano. Alla prossima.":gol===1?"Il tuo gol non è bastato. Alla prossima.":"Testa alta, ci rifaremo."]];
-  const titolo=(esito==="campione"?"Fine del "+t+" · trionfo":esito==="finale"?"Fine del "+t+" · argento":"Fine del "+t)+(em.host?" in "+em.host:"");
+  const titolo=t===SUD4140?(esito==="campione"?"Fine della "+t+" · trionfo":esito==="finale"?"Fine della "+t+" · argento":"Fine della "+t):(esito==="campione"?"Fine del "+t+" · trionfo":esito==="finale"?"Fine del "+t+" · argento":"Fine del "+t)+(em.host?" in "+em.host:"");
   return{titolo,punteggio:nd.flag+" "+nation,avversario:titoloGrande,facce:[{eroe:true,id:p.avatarId||0}],voci:[],k848:1,dopo:"dashboard",
-    scena2461:{tipo:"chiusura",esito,torneo:t,host:em.host||null,titoloGrande,nation,flag:nd.flag,col:nd.col||"#1e3a8a",col2:nd.col2||"#ffffff",
+    scena2461:{tipo:"chiusura",esito,torneo:t,...(t===SUD4140?{del:"della "+t,al:"in "+t}:{}),host:em.host||null,titoloGrande,nation,flag:nd.flag,col:nd.col||"#1e3a8a",col2:nd.col2||"#ffffff",
       ct:(ct&&ct.name)||"Il CT",frase,tifosi:msg,cammino,gare,gol,voto:voto!=null?voto.toFixed(1):null,eroe:p.name||"Tu",
       opp:r0.opponent||"",oppFlag:flagDi(r0.opponent),n:0,gruppi:[],rep:"C",num:p.jerseyNum||10,caps:p.nationalCaps||0,girone:[]}};}catch(_e){return null;}}
 if(typeof window!=='undefined'){window.__CPM_CHIUSURA2464=chiusura2464;}
@@ -1903,24 +1938,25 @@ if(typeof window!=='undefined'){try{window.__CPM_RITROVO3243F={ritrovo:ritrovo32
    Rosso window.__CPM_NO_G3988 = com'era. */
 function _g3988(){try{return !(typeof window!=='undefined'&&window.__CPM_NO_G3988);}catch(_e){return true;}}
 function _breve3988(){return _g3988()&&_g848()&&_g2461()&&!(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&!window.__CPM_SCENE3988);}
-const COMP3988={Europeo:{sigla:"EURO",col:"#1b4fc0",tipo:"europeo"},Mondiale:{sigla:"MND",col:"#f5c542",tipo:"mondiale"},"Coppa delle Nazioni":{sigla:"CdN",col:"#12a08f",tipo:"nazioni"},"Qualificazioni Europeo":{sigla:"Q·EUR",col:"#6f78e0",tipo:"nazioni"},"Qualificazioni Mondiale":{sigla:"Q·MND",col:"#6f78e0",tipo:"nazioni"}};
+const COMP3988={Europeo:{sigla:"EURO",col:"#1b4fc0",tipo:"europeo"},Mondiale:{sigla:"MND",col:"#f5c542",tipo:"mondiale"},"Coppa delle Nazioni":{sigla:"CdN",col:"#12a08f",tipo:"nazioni"},"Coppa del Sudamerica":{sigla:"SUD",col:"#f5c542",tipo:"sudamerica"},"Qualificazioni Europeo":{sigla:"Q·EUR",col:"#6f78e0",tipo:"nazioni"},"Qualificazioni Mondiale":{sigla:"Q·MND",col:"#6f78e0",tipo:"nazioni"}};
 const EU3988=["Italia","Spagna","Francia","Germania","Inghilterra","Portogallo","Olanda","Belgio"];
 /* le gare che restano, con l'etichetta della giornata */
 function _gare3988(L){return(L||[]).filter(Boolean).slice(0,4).map((n,i)=>({n,gara:(i+1)+"ª gara"}));}
 /* chi potresti trovare piu' avanti: solo le Nazionali che possono ancora capitare nei turni a eliminazione */
 function dopo3989(p,tipo,gruppo){try{const c=p.cammino440,via=new Set([p.nation||"Italia",...(gruppo||[]),...((c&&c.tipo===tipo&&c.sT===(p.season||1)&&c.squadre)||[])]);
-  return incroci3989(p,(tipo==="Europeo"?EU3988:Object.keys(NAT_DATA)).filter(n=>!via.has(n))).filter(x=>x.persone.length);}catch(_e){return[];}}
+  return incroci3989(p,(tipo==="Europeo"?EU3988:tipo===SUD4140?POOL4140:Object.keys(NAT_DATA).filter(n=>n===p.nation||!_SOLOSA4140.includes(n))).filter(n=>!via.has(n))).filter(x=>x.persone.length);}catch(_e){return[];}}
 /* la competizione che comincia adesso con la sua lista breve, o null. Pura */
 function breve3988(p,k,senza){try{if(!_breve3988()||!p||(p.proStatus||"u18")!=="pro")return null;const s=p.season||1,fatte=(p.convocazioni848||{}).tornei||[];let comp=null,chiave=null,avv=[],solo=false,turno="";
   if(k.tipo==="nationsCup"){const q=p.nationsCupQueue||{};if((q.matchIdx||0)>0)return null;comp="Coppa delle Nazioni";chiave=comp+"|"+(q.season||s);avv=_gare3988((q.opponents||[]).slice(0,3));}
-  else if(k.tipo==="euroMondiale"){const em=p.euroMondiale||{},t=em.type;if(t!=="Europeo"&&t!=="Mondiale")return null;
+  else if(k.tipo==="euroMondiale"){const em=p.euroMondiale||{},t=em.type;if(!emGrande4140(t))return null;
     if(em.phase==="qualificazioni"){comp="Qualificazioni "+t;chiave=comp+"|"+(em.season||s);avv=_gare3988([...new Set((em.qualOpponents||[]).slice(em.qualMatchIdx||0))]);}
     else if(em.phase==="group"){if(!senza)return null;comp=t;chiave=t+"|"+(em.season||s)+"|senza";avv=_gare3988((em.groupOpponents||[]).slice(em.groupMatchIdx||0));}
     else{if(senza||(em.koPhase!=="r16"&&em.koPhase!=="quarti"))return null;comp=t;solo=true;turno=em.koPhase==="r16"?"Ottavi di finale":"Quarti di finale";chiave=t+"|"+(em.season||s)+"|"+em.koPhase;avv=[{n:k.opp||em.koOpponent,gara:turno}];if(!incroci3989(p,avv)[0].persone.length)return null;}}
   else if(k.tipo==="national"){const md=(p.calendar||[]).find(m=>m&&m.type==="national"&&!m.played&&m.week===(p.week||1)&&m.q440);if(!md)return null;const c=p.cammino440||{},t=(/(Mondiale|Europeo)/.exec(md.competition||"")||[])[1]||c.tipo;if(t!=="Europeo"&&t!=="Mondiale")return null;
     comp="Qualificazioni "+t;chiave=comp+"|"+(c.sT||s);const w=p.week||1;avv=_gare3988([...new Set((c.turni||[]).filter(x=>x&&!x.ris&&(x.s>s||(x.s===s&&x.w>=w))).map(x=>x.avv))]);if(!avv.length)avv=[{n:k.opp,gara:"1ª gara"}];}
   if(!chiave||fatte.includes(chiave))return null;return{comp,chiave,avv,solo,turno};}catch(_e){return null;}}
-const PER3988={Europeo:"l'Europeo",Mondiale:"il Mondiale","Coppa delle Nazioni":"la Coppa delle Nazioni","Qualificazioni Europeo":"le qualificazioni all'Europeo","Qualificazioni Mondiale":"le qualificazioni al Mondiale",Amichevoli:"la sosta delle Nazionali"};
+const _SOLOSA4140=["Ecuador","Paraguay","Perù","Venezuela","Bolivia"];/* non sono fra le 32 del Mondiale */
+const PER3988={Europeo:"l'Europeo",Mondiale:"il Mondiale","Coppa del Sudamerica":"la Coppa del Sudamerica","Coppa delle Nazioni":"la Coppa delle Nazioni","Qualificazioni Europeo":"le qualificazioni all'Europeo","Qualificazioni Mondiale":"le qualificazioni al Mondiale",Amichevoli:"la sosta delle Nazionali"};
 function _per3988(comp){return PER3988[comp]||comp;}
 /* i dati della scena breve: gli stessi della scena grande (rosa vera, CT, compagni), piu' le avversarie con chi ritrovi */
 function dati3988(p,b,opp,senza){const base=scena2461(p,{opp:opp||""},{torneo:null,comp:b.comp,...(senza?{fuori:1,motivo:senza}:{})});if(!base)return null;
@@ -1936,6 +1972,7 @@ function motivo3988(p,minimo){const soglia=(NAT_CALL_LEVEL_1485[p.nation||"Itali
 function fuoriBreve3988(p){try{if(!_breve3988()||!p||(p.proStatus||"u18")!=="pro"||(p.week||1)<=38||p.addioNaz441)return null;const s=p.season||1,nat=p.nation||"Italia";if(!NAT_CLUB_DATA[nat])return null;const t=natTorneo706(s,nat);if(!t)return null;
   const cdn=t==="Coppa delle Nazioni",em=p.euroMondiale,q=p.nationsCupQueue,wm=p.worldMemory||[],k=t+"|"+s+"|fuori";if(((p.convocazioni848||{}).tornei||[]).includes(k))return null;
   if(cdn){if((q&&(q.season||s)===s)||wm.some(m=>m&&m.type==="nations_cup"&&m.season===s))return null;if((p.nationalCaps||0)>=2&&!p.contractExpired&&!assente1482(p))return null;}
+  else if(t===SUD4140){if((em&&em.season===s)||(q&&(q.season||s)===s)||wm.some(m=>m&&(m.type==="euro_mondiale"||m.type==="nations_cup")&&m.season===s))return null;if((p.nationalCaps||0)>=3&&!p.contractExpired)return null;}/* [giro 4140] niente qualificazioni: il gruppo lo decide solo il CT */
   else{const c=p.cammino440;if((em&&em.season===s)||wm.some(m=>m&&m.type==="euro_mondiale"&&m.season===s))return null;if(!c||c.sT!==s||!c.fatto||!(c.esito&&c.esito.q)||c.tipo!==t)return null;}
   const motivo=motivo3988(p,cdn?2:3),dati=dati3988(p,{comp:t,avv:[]},"",motivo);return dati?{chiavi:["t:"+k],torneo:t,motivo,dati}:null;}catch(_e){return null;}}
 /* [giro 4026 · PO-4253, Antonio 31/12 «prima della scena della convocazione, già c'era gioca partita X e quello è uno spoiler»] FINCHÉ LA LISTA NON È USCITA NIENTE LA RIVELA.
@@ -1984,15 +2021,14 @@ function parata4088(p){try{if(!_g4088()||!p||(p.proStatus||"u18")!=="pro"||(p.we
     const camp=i===0&&st.some(t=>(t.played||0)>0),eu=!!(p.euro&&p.euro.champion);if(!camp&&!eu)return null;
     const q=p.nationsCupQueue,em=p.euroMondiale;let t=null;
     if(q&&q.active&&!q.done){if(!(q.matchIdx||0))t="la Coppa delle Nazioni";}
-    else if(em&&em.active&&!em.done){if(em.phase==="group"&&!(em.groupMatchIdx||0)&&!(em.matches||[]).length&&!_emInAttesa(em,p))t=(em.type==="Mondiale"?"il Mondiale":"l'Europeo");}/* torneo gia' cominciato: la parata resta a fine stagione */
-    else{const a=typeof attesa4026==='function'?attesa4026(p):null;if(a&&a.nome)t=/Mondiale/.test(a.nome)?"il Mondiale":/Europeo/.test(a.nome)?"l'Europeo":/Nazioni/.test(a.nome)?"la Coppa delle Nazioni":"il torneo della Nazionale";}
+    else if(em&&em.active&&!em.done){if(em.phase==="group"&&!(em.groupMatchIdx||0)&&!(em.matches||[]).length&&!_emInAttesa(em,p))t=(em.type==="Mondiale"?"il Mondiale":em.type===SUD4140?"la Coppa del Sudamerica":"l'Europeo");}/* torneo gia' cominciato: la parata resta a fine stagione */
+    else{const a=typeof attesa4026==='function'?attesa4026(p):null;if(a&&a.nome)t=/Mondiale/.test(a.nome)?"il Mondiale":/Europeo/.test(a.nome)?"l'Europeo":/Sudamerica/.test(a.nome)?"la Coppa del Sudamerica":/Nazioni/.test(a.nome)?"la Coppa delle Nazioni":"il torneo della Nazionale";}
     if(!t)return null;
-    const di={"l'Europeo":"dell'Europeo","il Mondiale":"del Mondiale","la Coppa delle Nazioni":"della Coppa delle Nazioni"}[t]||"del torneo della Nazionale";
-    return{season:sn,club:c,camp,euroWin:eu,torneo:t,di,isChampion:camp,euro:eu?p.euro:null};}catch(_e){return null;}}
-/* la parata vista: la riga di registro e il diario dicono che e' venuta prima della partenza */
+    return{season:sn,club:c,camp,euroWin:eu,torneo:t,isChampion:camp,euro:eu?p.euro:null};}catch(_e){return null;}}
+/* la parata vista: registro e diario. [giro 4157 · PO-4384] mai il torneo della Nazionale: la lista non e' ancora uscita */
 function fatta4088(p,d){if(!d)return p;const n=(d.club&&(d.club.n||d.club.name))||"club",sn=d.season||p.season||1,cosa=d.camp&&d.euroWin?"scudetto e coppa europea":d.euroWin?"la coppa europea":"lo scudetto";
-  return{...p,parata4088:sn,log:[`🚌 Parata con i tifosi del ${n} per ${cosa}: adesso ${d.torneo}.`,...(p.log||[])].slice(0,60),
-    diary:capDiary([...(p.diary||[]),{season:sn,week:39,type:"parata4088",e:"🚌",headline:"La città in festa",body:`Parata del ${n} per ${cosa}, prima di partire per ${d.torneo}.`,color:TH.goldText}])};}
+  return{...p,parata4088:sn,log:[`🚌 Parata con i tifosi del ${n} per ${cosa}.`,...(p.log||[])].slice(0,60),
+    diary:capDiary([...(p.diary||[]),{season:sn,week:39,type:"parata4088",e:"🚌",headline:"La città in festa",body:`Parata del ${n} per ${cosa}: la città si è fermata per voi.`,color:TH.goldText}])};}
 function rivela4026(p){const L=p.lista4026,n={...p,vista4026:(p.season||1)+"|"+(p.week||1)};delete n.lista4026;return L&&L.log?{...n,log:[L.log,...(p.log||[])].slice(0,60)}:n;}
 /* nella Home, al posto della prossima partita: la stessa carta per tutti */
 function Lista4026({player,per,nome}){const nd=NAT_DATA[player.nation||"Italia"]||{flag:"🏳️"};
@@ -2007,13 +2043,14 @@ function scaldaVolti3988(S){try{if(!S)return;const L=[...(S.compagni||[]),...[].
 function Emblema3988({nome,size=150}){const r=React.useRef(null);React.useEffect(()=>{const c=r.current;if(!c)return;try{const g=c.getContext("2d");g.clearRect(0,0,320,320);emblemaComp1360(g,160,160,146,COMP3988[nome]||COMP3988["Coppa delle Nazioni"]);}catch(_e){}},[nome]);
   return <_CANVAS3981 ref={r} data-cpm="emblema3988" width={320} height={320} style={{width:size,height:size,display:"block",filter:"drop-shadow(0 14px 30px rgba(0,0,0,.55))"}}/>;}
 /* la sigla del torneo: l'Europeo e' una corona di dodici stelle d'oro che si compone sul blu, il Mondiale un globo con le orbite d'oro */
-function Sigla3988({S}){const eu=S.torneo==="Europeo",oro="#f5c542",R=122,naz=(eu?EU3988:["Brasile","Argentina","Francia","Spagna","Giappone","Marocco","Stati Uniti","Senegal","Australia"]).filter(n=>n!==S.nation);
+function Sigla3988({S}){const eu=S.torneo==="Europeo",su=S.torneo===SUD4140,oro="#f5c542",R=122,naz=(eu?EU3988:su?SA4140:["Brasile","Argentina","Francia","Spagna","Giappone","Marocco","Stati Uniti","Senegal","Australia"]).filter(n=>n!==S.nation);
   const st="M0-10 2.5-3.2 9.5-3.1 3.9 1.2 5.9 8.1 0 4 -5.9 8.1 -3.9 1.2 -9.5-3.1 -2.5-3.2Z";
   return(<div data-cpm="sigla3988" data-torneo={S.torneo} style={{position:"relative",width:300,height:300,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,...((typeof window!=="undefined"&&window.innerHeight<700)?{transform:"scale(.78)",margin:"-44px 0 -30px"}:{})}}>
-    <span style={{position:"absolute",inset:-90,borderRadius:RAD.pill,background:"radial-gradient(circle,"+(eu?"rgba(46,108,240,.75)":"rgba(245,197,66,.42)")+" 0%,"+(eu?"rgba(18,48,140,.45)":"rgba(140,96,20,.25)")+" 42%,rgba(4,8,18,0) 70%)",animation:"cpm2461In .8s ease-out both"}}/>
+    <span style={{position:"absolute",inset:-90,borderRadius:RAD.pill,background:"radial-gradient(circle,"+(eu?"rgba(46,108,240,.75)":su?"rgba(30,170,90,.7)":"rgba(245,197,66,.42)")+" 0%,"+(eu?"rgba(18,48,140,.45)":su?"rgba(8,84,44,.45)":"rgba(140,96,20,.25)")+" 42%,rgba(4,8,18,0) 70%)",animation:"cpm2461In .8s ease-out both"}}/>
     {Array.from({length:10},(_, i)=><span key={"r"+i} style={{position:"absolute",left:"50%",top:"50%",width:4,height:230,marginLeft:-2,transformOrigin:"50% 0",transform:"rotate("+i*36+"deg)",background:"linear-gradient(180deg,"+(eu?"rgba(150,190,255,.0)":"rgba(255,226,140,0)")+" 30%,"+(eu?"rgba(150,190,255,.35)":"rgba(255,226,140,.32)")+" 60%,rgba(255,255,255,0))",animation:"cpm3988Raggio 2.6s ease-in-out "+(i%5)*0.16+"s infinite alternate"}}/>)}
     <svg width="300" height="300" viewBox="-150 -150 300 300" aria-hidden style={{position:"absolute",inset:0,overflow:"visible"}}>
-      {eu?<g style={{animation:"cpm3988Gira 26s linear infinite",transformOrigin:"0 0"}}>{Array.from({length:12},(_, i)=>{const a=i*Math.PI/6-Math.PI/2;return <g key={i} transform={"translate("+(Math.cos(a)*R).toFixed(1)+" "+(Math.sin(a)*R).toFixed(1)+")"}><path d={st} fill={oro} style={{animation:"cpm3988Stella .55s cubic-bezier(.2,.9,.3,1.3) "+(0.15+i*0.09).toFixed(2)+"s both"}}/></g>;})}</g>
+      {su?<g style={{animation:"cpm3988Gira 40s linear infinite",transformOrigin:"0 0"}}>{/* [giro 4140] il sole che gira: sedici raggi, uno lungo e uno corto */}{Array.from({length:16},(_, i)=><g key={i} transform={"rotate("+i*22.5+")"}><path d={i%2?"M-5 -94 L0 -116 L5 -94Z":"M-8 -94 L0 -134 L8 -94Z"} fill={oro} style={{animation:"cpm3988Stella .55s cubic-bezier(.2,.9,.3,1.3) "+(0.15+i*0.06).toFixed(2)+"s both"}}/></g>)}</g>
+        :eu?<g style={{animation:"cpm3988Gira 26s linear infinite",transformOrigin:"0 0"}}>{Array.from({length:12},(_, i)=>{const a=i*Math.PI/6-Math.PI/2;return <g key={i} transform={"translate("+(Math.cos(a)*R).toFixed(1)+" "+(Math.sin(a)*R).toFixed(1)+")"}><path d={st} fill={oro} style={{animation:"cpm3988Stella .55s cubic-bezier(.2,.9,.3,1.3) "+(0.15+i*0.09).toFixed(2)+"s both"}}/></g>;})}</g>
         :[[0,"26s"],[60,"32s"],[120,"38s"]].map(([g,d],i)=><g key={i} transform={"rotate("+g+")"}><ellipse rx={138} ry={52} fill="none" stroke={oro} strokeWidth="1.6" strokeDasharray="700" opacity=".8" style={{animation:"cpm3988Orbita 1.3s ease-out "+(0.2+i*0.25)+"s both"}}/><circle r="5" fill={oro}><animateMotion dur={(3+i*0.7)+"s"} repeatCount="indefinite" path="M-138 0A138 52 0 1 1 138 0A138 52 0 1 1 -138 0"/></circle></g>)}
     </svg>
     <div style={{position:"relative",animation:"cpm2461Flip .9s cubic-bezier(.2,0,0,1) .35s both"}}><Emblema3988 nome={S.torneo} size={156}/></div>
@@ -2207,7 +2244,7 @@ function Convocati2461({dati,onChiudi}){
           <g clipPath="url(#sag2461)"><rect x="-30" y="0" width="26" height="104" fill="url(#luce2461)" style={{animation:"cpm2461Luce 1.2s ease-in-out .8s both"}}/></g>
         </svg>
       </div>
-      <div style={{...occh,color:_C2461.oro,animation:"cpm2461In .4s ease-out .6s both"}}>{torneo?"La tua maglia per "+(S.torneo==="Mondiale"?"il Mondiale":"l'Europeo"):"La tua prima maglia della Nazionale"}</div>
+      <div style={{...occh,color:_C2461.oro,animation:"cpm2461In .4s ease-out .6s both"}}>{torneo?"La tua maglia per "+(S.torneo==="Mondiale"?"il Mondiale":S.torneo===SUD4140?"la Coppa del Sudamerica":"l'Europeo"):"La tua prima maglia della Nazionale"}</div>
       <div style={{fontSize:FS.bodyLg,color:_C2461.testo,animation:"cpm2461In .4s ease-out .9s both"}}>{S.flag} {S.nation} · numero {S.num} · presenza n. {S.caps+1}</div>
     </div>);}
   else if(k==="notte")corpo=(<div key="no" style={{flex:1,display:"flex",flexDirection:"column",justifyContent:_giu,alignItems:"center",textAlign:"center",gap:SP.md,position:"relative"}}>
@@ -2299,7 +2336,7 @@ function Convocati2461({dati,onChiudi}){
         <div style={{background:_C2461.rosso,color:"#ffffff",fontSize:FS.caption,fontWeight:FW.black,padding:"0 "+SP.sm+"px",display:"flex",alignItems:"center",letterSpacing:1}}>ULTIM'ORA</div>
         <div style={{flex:1,background:_quadri2797()?"rgba(8,12,24,0.88)":"rgba(255,255,255,0.08)",overflow:"hidden",position:"relative"}}>
           <span style={{position:"absolute",display:"block",whiteSpace:"nowrap",top:4,fontSize:FS.caption,fontWeight:FW.bold,color:_C2461.testo,animation:"cpm2461Ticker 9s linear infinite"}}>
-            {chi?(S.flag+" "+S.nation+" · "+S.titoloGrande.toLowerCase()+" "+(S.al||("al "+S.torneo))+(S.host?" in "+S.host:"")+(S.gol>0?" · "+S.gol+" gol per "+S.eroe:"")):vig?(S.flag+" "+S.nation+" – "+S.opp+" "+S.oppFlag+" · "+(S.fase==="final"?"finale":"semifinale")+" "+(S.del||("del "+S.torneo))+" domani"+(S.host?" in "+S.host:"")+" · "+S.ct+" ha deciso la formazione"):<>{S.flag} {S.nation} · {S.ct} ha scelto i {S.n} per {S.torneo==="Europeo"?"l'":"il "}{S.torneo}{S.host?" in "+S.host:""}{_g4026()&&["annuncio","apertura","reparto","lista"].includes(k)?"":<> · c'è anche {S.eroe}</>}</>}</span>
+            {chi?(S.flag+" "+S.nation+" · "+S.titoloGrande.toLowerCase()+" "+(S.al||("al "+S.torneo))+(S.host?" in "+S.host:"")+(S.gol>0?" · "+S.gol+" gol per "+S.eroe:"")):vig?(S.flag+" "+S.nation+" – "+S.opp+" "+S.oppFlag+" · "+(S.fase==="final"?"finale":"semifinale")+" "+(S.del||("del "+S.torneo))+" domani"+(S.host?" in "+S.host:"")+" · "+S.ct+" ha deciso la formazione"):<>{S.flag} {S.nation} · {S.ct} ha scelto i {S.n} per {S.torneo==="Europeo"?"l'":S.torneo===SUD4140?"la ":"il "}{S.torneo}{S.host?" in "+S.host:""}{_g4026()&&["annuncio","apertura","reparto","lista"].includes(k)?"":<> · c'è anche {S.eroe}</>}</>}</span>
         </div>
       </div>}
       {fermo(b)?<Leggi key={"l"+b}>{corpo}</Leggi>:corpo}
@@ -3412,6 +3449,11 @@ function colClub1964(p,cid){const hs=((p&&p.history)||[]).filter(h=>h&&h.clubId=
 function storico1964(p){const c=parteClub1964(p);return c.d?{gClub1964:c.g,mClub1964:c.m}:{};}
 function fuoriCT1485(p){if(typeof window!=='undefined'&&window.__CPM_NO_G1485)return true;
   return (p&&p.ovr||70)<(NAT_CALL_LEVEL_1485[p&&p.nation]||72)-8;}
+/* [giro 4149 · PO-4376] «Non sei nella lista per il prossimo torneo» arrivava anche prima della lista, mentre la Home dice ancora «Segui le convocazioni»: uno
+   spoiler (Antonio 31/12, giro 4026). Ora il CT telefona solo dopo una lista di questa stagione, o di questo ciclo di qualificazione, gia' vista e senza di te.
+   Rosso __CPM_NO_G4149. */
+function dopoLista4149(p){if(!p||!_g4026()||(typeof window!=='undefined'&&window.__CPM_NO_G4149))return true;if(attesa4026(p))return false;const s=p.season||1,sT=(p.cammino440||{}).sT;
+  return _viste4026(p).some(k=>{const m=/^(.*)\|(\d+)\|(fuori|senza)$/.exec(k);return !!m&&(+m[2]===s||(/^Qualificazioni/.test(m[1])&&+m[2]===sT));});}
 /* [giro 1961 · PO-2188] COGNOMI UNICI NELLA CLASSIFICA MARCATORI. Quindici cognomi per diciassette club: due «Schmidt» o «Costa»
    nella stessa lega erano certi (misurato: Victor, Robert e Lucas Schmidt ai primi tre posti della Lega A). Ora, nell'ordine degli id
    dei club, chi trova il cognome gia' preso passa al primo libero della lista di riserva (stesso seme): nessun cognome ripetuto e
@@ -4784,7 +4826,7 @@ function migratePlayer(player){if(typeof window!=="undefined"&&window.__CPM_NO_G
     //   ⚠️ migratePlayer è TOP-LEVEL: natOppPool/NAT_POOL_* vivono in CareerApp → pool INLINE (specchio 1:1
     //   delle const di CareerApp — se cambiano lì, cambiare anche qui).
     if(newP.euroMondiale?.active&&!newP.euroMondiale.host){
-      const _hp41=(newP.euroMondiale.type==="Mondiale")?["Italia","Spagna","Francia","Germania","Inghilterra","Portogallo","Olanda","Belgio","Brasile","Argentina"]:["Italia","Spagna","Francia","Germania","Inghilterra","Portogallo","Olanda","Belgio"];
+      const _hp41=newP.euroMondiale.type===SUD4140?SA4140:(newP.euroMondiale.type==="Mondiale")?["Italia","Spagna","Francia","Germania","Inghilterra","Portogallo","Olanda","Belgio","Brasile","Argentina"]:["Italia","Spagna","Francia","Germania","Inghilterra","Portogallo","Olanda","Belgio"];
       newP={...newP,euroMondiale:{...newP.euroMondiale,host:_hp41[hashStr((newP.nation||"Italia")+(newP.euroMondiale.type||"Europeo")+(newP.euroMondiale.season||newP.season||1)+"|host")%Math.max(1,_hp41.length)]||"Italia"}};
       changed=true;
     }
@@ -5227,7 +5269,7 @@ function posto1426(n,prep){const P={"":["il ","l'"],"a":["al ","all'"],"di":["de
 function alPosto1426(n){return posto1426(n,"a");}
 /* [giro 1426] Le nazionali vogliono l'articolo: «contro la Francia», «dal Portogallo», «contro gli Stati Uniti»
    (prima «contro Francia», «Sconfitti in FINALE da Francia»). I club restano come sono («contro FC Sardo»). */
-const _NAZ1426={"Italia":"f","Spagna":"f","Francia":"f","Germania":"f","Inghilterra":"fv","Portogallo":"m","Brasile":"m","Argentina":"fv","Olanda":"fv","Belgio":"m","Uruguay":"mv","Croazia":"f","Messico":"m","Colombia":"f","Svizzera":"f","Danimarca":"f","Marocco":"m","Senegal":"m","Giappone":"m","Stati Uniti":"p","Serbia":"f","Polonia":"f","Svezia":"f","Turchia":"f","Corea del Sud":"f","Nigeria":"f","Cile":"m","Australia":"fv","Camerun":"m","Egitto":"mv","Ghana":"m","Canada":"m"};
+const _NAZ1426={"Italia":"f","Spagna":"f","Francia":"f","Germania":"f","Inghilterra":"fv","Portogallo":"m","Brasile":"m","Argentina":"fv","Olanda":"fv","Belgio":"m","Uruguay":"mv","Croazia":"f","Messico":"m","Colombia":"f","Svizzera":"f","Danimarca":"f","Marocco":"m","Senegal":"m","Giappone":"m","Stati Uniti":"p","Serbia":"f","Polonia":"f","Svezia":"f","Turchia":"f","Corea del Sud":"f","Nigeria":"f","Cile":"m","Ecuador":"mv","Paraguay":"m","Perù":"m","Venezuela":"m","Bolivia":"f","Australia":"fv","Camerun":"m","Egitto":"mv","Ghana":"m","Canada":"m"};
 const _ART1426={"":{f:"la ",m:"il ",fv:"l'",mv:"l'",p:"gli "},"contro":{f:"contro la ",m:"contro il ",fv:"contro l'",mv:"contro l'",p:"contro gli "},"da":{f:"dalla ",m:"dal ",fv:"dall'",mv:"dall'",p:"dagli "},"di":{f:"della ",m:"del ",fv:"dell'",mv:"dell'",p:"degli "},"a":{f:"alla ",m:"al ",fv:"all'",mv:"all'",p:"agli "},"con":{f:"con la ",m:"con il ",fv:"con l'",mv:"con l'",p:"con gli "}};
 /* [giro 1783 · PO-2010] «La prima maglia della Italia»: MISURATO in tre carriere vere (diario, esordio in Nazionale). Nella tabella
    l'Italia era «f» invece di «fv», cioe' «della/la/alla Italia». Ora un nome che comincia per vocale prende sempre l'apostrofo
@@ -5416,13 +5458,28 @@ const ACCESO2794=true;/* L'INTERRUTTORE PER TUTTI: con true il filo e' l'interfa
    di prima (i guardiani vecchi la misurano), salvo __CPM_G2794 */
 const _F2794=(()=>{let v=null;return ()=>{try{if(typeof window==="undefined")return false;if(window.__CPM_G2794!=null)return !!window.__CPM_G2794;
   if(v==null){const q=((window.location.search||"").match(/[?&]filo=([01])\b/)||[])[1]||safeLS.get("cpm-filo");v=q==="1"||(q!=="0"&&ACCESO2794&&!/[?&]cpmtest=1/.test(window.location.search||""));}return v;}catch(_e){return false;}};})();
+/* [giro 4153, seguito · Antonio 2/1/2027 «i pulsanti sono uguali come stile a quelli del gioco?», «soprattutto la barra in basso»] LA BARRA IN BASSO E' UNA SOLA:
+   la stessa per la carriera (src/18) e per il menu iniziale (HomeNavBar, src/19). Prima erano due scritture simili e si erano separate. */
+const _NAV954=(att)=>({fontFamily:"'Barlow Condensed','Barlow',sans-serif",fontSize:FS.caption,
+    fontWeight:att?FW.bold:600,letterSpacing:(typeof window!=="undefined"&&window.__CPM_NO_UFF13)?"0.06em":"0.01em",textTransform:"uppercase",lineHeight:1.2,whiteSpace:"nowrap"});/* [7.999.14] sette voci nella barra: spaziatura stretta, mai a capo */
+function BarraVoci({voci,fil}){return(<>
+      <style>{"@media(max-width:899px){.cpm-v2nav .cpm-nav-tabs[data-fil2797] button{min-height:50px!important;padding:5px 1px 4px!important}.cpm-v2nav .cpm-nav-tabs[data-fil2797] button::before{display:none!important}}"}</style>
+      {!(typeof window!=="undefined"&&window.__CPM_NO_G1538)&&<style>{".cpm-nav-tabs[data-k1538] button>div{zoom:var(--k1538)}"}</style>}
+      <div className="cpm-nav-tabs" data-fil2797={fil?"1":undefined} ref={(el)=>{try{if(!el){_stacca3084();return;}if(window.__CPM_NO_G1538)return;const fit=()=>{try{el.removeAttribute("data-k1538");el.style.removeProperty("--k1538");const sw=el.scrollWidth,cw=el.clientWidth;
+          if(!window.__CPM_NO_G1547&&getComputedStyle(el).flexDirection!=="column"&&cw>0){/* [giro 1547 · PO-1774] col testo grande (130% di sistema + testo grande del gioco, o 200%) le voci stavano dentro la barra ma ATTACCATE: 0-1 px fra «Carriera», «Agente» e «Ufficio», che si leggevano come una parola sola. Ora lo zoom delle scritte lascia almeno 8 px fra una voce e l'altra; col testo normale (10-13 px di spazio) non cambia niente. Rosso __CPM_NO_G1547. */
+            const _ls=[...el.querySelectorAll("button>div")],_n=_ls.length;let _sw=0;for(const d of _ls){const _r=document.createRange();_r.selectNodeContents(d);_sw+=_r.getBoundingClientRect().width;}
+            const _k=_n&&_sw>0?Math.max(0.5,Math.min(1,Math.floor((el.getBoundingClientRect().width-4-_n*8)/_sw*100)/100)):1;if(_k<1){el.setAttribute("data-k1538","1");el.style.setProperty("--k1538",String(_k));}}
+          else if(getComputedStyle(el).flexDirection!=="column"&&cw>0&&sw>cw+1){let k=1;el.setAttribute("data-k1538","1");
+            for(let i=0;i<4&&el.scrollWidth>el.clientWidth+1&&k>0.6;i++){k=Math.max(0.6,Math.floor(k*(el.clientWidth-4)/el.scrollWidth*100)/100);el.style.setProperty("--k1538",String(k));}}}catch(_f){}};/* lo zoom tocca solo le scritte: si stringe a passi finche' la barra ci sta */
+        fit();if(!el._fit1538){el._fit1538=1;if(!_ascolta3084(el,fit,null))window.addEventListener("resize",fit);setTimeout(fit,1200);}}catch(_e){}}} style={{background:TH.navBg,borderTop:"1px solid "+TH.cardBorder,overflowX:"auto",WebkitOverflowScrolling:"touch",scrollbarWidth:"none"}}>
+        {voci.map(t=>{const _act=t.att;return(<button key={t.id} className={_act?"cpm-tab-act":""} onClick={t.f} title={t.title} data-suono={t.suono} {...(_g234()?{"aria-current":_act?"page":undefined,"aria-label":t.l}:{})}/* [giro 234 PO-459] la voce attiva si dichiara */ style={{flex:(typeof window!=="undefined"&&window.__CPM_NO_BARRA72)?"1 1 0":"1 1 auto"/* [giro 72 collaudo 172 B1 «a 360 px CARRIERA e AGENTE quasi attaccate» — rosso __CPM_NO_BARRA72] bottoni di larghezza UGUALE: lo spazio fra due etichette dipendeva dalla loro lunghezza (misurato a 360 px: 12,6 px fra Carriera e Agente contro 17-19 fra le altre). Base = contenuto, lo spazio libero si divide in parti uguali: stesso spazio fra tutte le voci */,minWidth:(typeof window!=="undefined"&&window.__CPM_NO_UFF13)?52:0,padding:(typeof window!=="undefined"&&window.__CPM_NO_UFF13)?"15px 6px 14px":fil?"6px 1px 4px":"15px 1px 14px",border:"none",background:"transparent"/* [21/09 · PO «aumenta un po' l'altezza dei pulsanti menu'»] togliendo icona e riga del tasto (7.955) la voce era rimasta bassa: il bersaglio del dito torna sopra i 44 px consigliati per il tocco */,cursor:"pointer",fontFamily:"inherit",color:_act?TH.brandText:TH.faint,borderTop:`2px solid ${_act?TH.primary:"transparent"}`,transition:"all .15s"}}>{fil&&<span aria-hidden="true" style={{display:"flex",justifyContent:"center",marginBottom:2}}><Ico2797 k={t.ico} d={20} col={_act?TINTE.bg:TINTE.sec}/></span>}<div style={_NAV954(_act)}>{t.l}</div></button>);})}
+      </div></>);}
 /* [giro 2940] una scelta dentro una finestra: la stessa forma ovunque */
 const scelta2940=()=>({display:"block",width:"100%",minHeight:52,padding:"12px 14px",borderRadius:RAD.md,border:"1px solid "+TINTE.tasto,background:TINTE.tasto,color:TINTE.testo,fontFamily:"inherit",textAlign:"left",cursor:"pointer"});
 const _css2794=()=>`[data-pan2940] button[style*="text-align: left"][style*="background: transparent"],[data-pan2940] button[style*="text-align:left"][style*="background:transparent"],[data-pan2940] button[style*="text-align: left"][style*="background: rgb(13, 15, 20)"],[data-cpm="intervista231"] [data-cpm="risposta24"]{background:${TINTE.tasto}!important;border:1px solid ${TINTE.tasto}!important;border-radius:${RAD.md}px!important;min-height:48px}
 [data-cpm="intervista231"] .cpm-pan150{background:${TINTE.sup}!important;border:1px solid ${TINTE.bordo}!important}[data-cpm="intervista231"] [data-cpm="giornalista1577"]{color:${TINTE.testo}!important}
 [data-cpm="momento2794"][data-solo="1"] .f2794-corpo button{background:rgba(232,179,75,.16)!important;color:#e8b34b!important;border:1px solid #e8b34b!important}.f2796 button,.f2796 .cpm-t40.cpm-t40h.cpm-press{min-height:44px!important}.f2796 [data-cpm="porte2794"]{margin-bottom:0!important}.f2794-altre{display:contents}.f2794-altre[data-ap="0"]>*:not([data-cpm="pop224"]){display:none!important}
 .f2794-gara [data-cpm="avanza23"]{display:none!important}
-@media(max-width:899px){.cpm-v2nav:has([data-cpm="barra2794"]) .cpm-nav-tabs button{min-height:50px!important;padding:5px 1px 4px!important}.cpm-v2nav:has([data-cpm="barra2794"]) .cpm-nav-tabs button::before{display:none!important}}
 .f2794-corpo button{text-transform:none!important;letter-spacing:0!important}
 .cpm-velo150>.cpm-pan150{position:relative;z-index:1}.cpm-velo150[data-busto2797] [data-doppio2797]{display:none!important}
 .cpm-velo150[data-basso3095] [data-cpm="finestra-testa"]{min-height:0!important;padding:8px 16px 6px!important;background:none!important;border-bottom:0!important}
@@ -5650,14 +5707,14 @@ function fatto3956(p){try{
       LEGA=["campioni","fine","primi","vittorie","imbattuti","derby"],PERS=["primo-gol","traguardo","tripletta","arrivo","ritorno","doppietta","decisivo","assist","gol"];
     let T=null;
     if(inf){const n=p.injuryWeeks;T={k:"infortunio",v:["Stop forzato: ancora "+n+(n===1?" settimana":" settimane")+" ai box. Recupera bene, il campo ti aspetta.","Il fisico chiede una pausa: "+n+(n===1?" settimana":" settimane")+" e torni. Io intanto tengo caldo il microfono."],c:["Ancora "+n+(n===1?" settimana":" settimane")+" di stop. Dalla cabina si sente la mancanza: torna presto.","Infortunio in corso, "+n+(n===1?" settimana":" settimane")+" di recupero. Un campione si vede anche da come rientra."]};}
-    else if((tt==="Europeo"||tt==="Mondiale")&&E.phase!=="done"){
-      const al=tt==="Mondiale"?"al Mondiale":"all'Europeo",del=tt==="Mondiale"?"del Mondiale":"dell'Europeo",G=(E.groupOpponents||[]).filter(Boolean),N=G.length||3,ix=E.groupMatchIdx|0,op=G[ix],oc=op?" "+artNaz1426(op,"contro"):"",oC=op?" "+artNaz1426(op,"con"):"";
+    else if(emGrande4140(tt)&&E.phase!=="done"){
+      const al=tt==="Mondiale"?"al Mondiale":tt===SUD4140?"alla Coppa del Sudamerica":"all'Europeo",del=tt==="Mondiale"?"del Mondiale":tt===SUD4140?"della Coppa del Sudamerica":"dell'Europeo",G=(E.groupOpponents||[]).filter(Boolean),N=G.length||3,ix=E.groupMatchIdx|0,op=G[ix],oc=op?" "+artNaz1426(op,"contro"):"",oC=op?" "+artNaz1426(op,"con"):"";
       if(E.phase==="qualificazioni"){let q=null;try{q=qual1662(p,E);}catch(_e){}const tx=q&&q.g&&q.tot?" Gara "+q.g+" di "+q.tot+".":"";
         T={k:"torneo",v:["Qualificazioni "+del+" in corso: ogni punto avvicina la Nazionale al torneo."+tx,"Il campionato aspetta: questa settimana si lotta per un posto "+al+"."+tx],c:["Settimana di qualificazioni "+del+". Il torneo si costruisce adesso, punto dopo punto."+tx,"Maglia azzurra e posta in gioco alta: si decide chi va "+al+"."+tx]};}
       else if(E.phase==="group"||!E.phase){
         const prima=ix===0,ultima=ix>=N-1&&N>1;let st=0;/* 0 in gioco · 1 gia' qualificata · -1 gia' eliminata: la stessa classifica del girone, con la peggiore e la migliore ultima gara */
         if(ultima&&op&&typeof qualGirone1254==="function"){try{const gm=E.groupMatches||[],tag=(E.type||"Euro")+"|"+(E.season||p.season||1),P=(a,b)=>qualGirone1254(nz,G,[...gm,{opp:op,homeScore:a,awayScore:b,won:a>b,drew:a===b}],tag);const peg=P(0,3),mig=P(3,0);st=peg?1:!mig?-1:0;if(st===1){const I=(a,b)=>natGroupTable(nz,G,[...gm,{opp:op,homeScore:a,awayScore:b,won:a>b,drew:a===b}],tag).findIndex(r=>r&&r.isPlayer);st=I(0,3)===0?2:I(3,0)>0?3:1;}}catch(_e){}}
-        T={k:"torneo",v:[prima?"Si parte! La Nazionale debutta "+al+oc+". Il campionato per ora lo lasciamo da parte.":ultima?(st===1?"Già agli ottavi "+del+": l'ultima del girone"+oc+" vale il primo posto.":st===2?"Primo posto del girone già vostro: l'ultima"+oc+" serve a rifiatare e a non farsi male.":st===3?"Agli ottavi "+del+" da seconda: l'ultima del girone"+oc+" non cambia la posizione.":st===-1?(tt==="Mondiale"?"Il Mondiale":"L'Europeo")+" per voi è chiuso: l'ultima del girone"+oc+" è solo per l'onore.":"Ultima del girone "+del+oc+": dentro o fuori. Tutti con te!"):"Girone "+del+": "+ix+(ix===1?" gara":" gare")+" su "+N+(op?", adesso"+oc:"")+". Il campionato può aspettare.",
+        T={k:"torneo",v:[prima?"Si parte! La Nazionale debutta "+al+oc+". Il campionato per ora lo lasciamo da parte.":ultima?(st===1?(tt===SUD4140?"Già ai quarti ":"Già agli ottavi ")+del+": l'ultima del girone"+oc+" vale il primo posto.":st===2?"Primo posto del girone già vostro: l'ultima"+oc+" serve a rifiatare e a non farsi male.":st===3?(tt===SUD4140?"Ai quarti ":"Agli ottavi ")+del+" da seconda: l'ultima del girone"+oc+" non cambia la posizione.":st===-1?(tt==="Mondiale"?"Il Mondiale":tt===SUD4140?"La Coppa del Sudamerica":"L'Europeo")+" per voi è "+(tt===SUD4140?"chiusa":"chiuso")+": l'ultima del girone"+oc+" è solo per l'onore.":"Ultima del girone "+del+oc+": dentro o fuori. Tutti con te!"):"Girone "+del+": "+ix+(ix===1?" gara":" gare")+" su "+N+(op?", adesso"+oc:"")+". Il campionato può aspettare.",
           prima?"Esordio "+al+(op?oC:"")+": emozione da prima volta, anche per me.":ultima?(st===1?"Qualificazione in tasca"+(op?": "+oc.trim()+" si gioca il primo posto":": ora il primo posto")+".":st===2?"Girone vinto in anticipo: nell'ultima"+oc+" si può far rifiatare qualcuno.":st===3?"Qualificazione in tasca, secondo posto sicuro: l'ultima"+oc+" è solo una rifinitura.":st===-1?"Girone andato: l'ultima"+oc+" vale l'orgoglio.":"Giornata decisiva "+al+(op?oC:"")+": si gioca tutto in novanta minuti."):"Settimana di Nazionale: "+ix+(ix===1?" partita giocata":" partite giocate")+" su "+N+(op?", ora"+oc:"")+"."],
           c:[prima?"Prima giornata "+del+(op?": la Nazionale"+oc:"")+". Il microfono è pronto, la voce un po' meno.":ultima?(st===1?"Qualificati: l'ultima del girone"+oc+" decide il primo posto.":st===2?"Primi del girone con una gara d'anticipo: l'ultima"+oc+" è solo da amministrare.":st===3?"Secondi nel girone, ormai certi: l'ultima"+oc+" non muove la classifica.":st===-1?"Torneo compromesso: l'ultima del girone"+oc+" è da giocare con dignità.":"Ultima giornata del girone "+del+oc+". Qui non c'è domani: si dice tutto stasera."):"Girone "+del+": "+ix+(ix===1?" gara disputata":" gare disputate")+" su "+N+(op?", poi"+oc:"")+". Si fa sul serio.",
           prima?"Il torneo comincia"+(op?oC:"")+": i taccuini sono aperti, le cartine pronte.":ultima?(st===1?"Ottavi in tasca: resta l'ultima"+oc+" per il primo posto.":st===2?"Girone già archiviato: resta l'ultima"+oc+", a primo posto già vostro.":st===3?"Ottavi assicurati, secondo posto fisso: resta l'ultima"+oc+".":st===-1?"Restano novanta minuti"+oc+": onore e basta.":"Resta una gara nel girone"+(op?","+oc:"")+". Il conto lo faremo al fischio finale."):"Siamo a "+ix+" su "+N+" nel girone"+(op?": avanti"+oC:"")+"."]};}
@@ -6518,7 +6575,7 @@ function Benvenuto3018({onIndietro,onFine}){const[n,setN]=useState(0),c=_GRANATA
   const salta=<button type="button" data-cpm="salta3018" onClick={onFine} className="cpm-press cpm-focus" style={{minHeight:44,border:0,background:"none",color:TINTE.testo,fontFamily:"inherit",fontSize:FS.body,fontWeight:FW.bold,cursor:"pointer"}}>Salta</button>;
   if(!n)return(<Scena3000 key="b0" cpm="benvenuto3018" dati={{"data-passo":0}} luogo="stadio" club={c} indietro={onIndietro} sopra={sopra} occhiello={"In diretta su "+TELECRONISTI[0].em} titolo="Benvenuto!"
     piede={<><Tasto3000 cpm="benvenuto3018-avanti" onClick={()=>setN(1)}>Piacere mio</Tasto3000>{salta}</>}>
-    <Voce3018 chi={0}>Sono la voce delle tue partite: ogni tua giocata la racconto io.</Voce3018><Voce3018 chi={1}>{_g3758()?"E io ti spiego come si gioca, un passo alla volta. Siamo con te fino al tuo primo club.":"E io te la spiego. Ti accompagniamo noi fino alla tua prima squadra."}</Voce3018></Scena3000>);
+    <Voce3018 chi={0}>Sono la voce delle tue partite: ti racconto la gara mentre si gioca.</Voce3018><Voce3018 chi={1}>{_g3758()?"E io ti spiego come si gioca, un passo alla volta. Siamo con te nei tuoi primi passi.":"E io te la spiego. Ti accompagniamo noi fino alla tua prima squadra."}</Voce3018></Scena3000>);
   return(<Scena3000 key="b1" cpm="benvenuto3018" dati={{"data-passo":1}} luogo="citta" club={c} indietro={()=>setN(0)} sopra={<Busto3000 chiave="avatar-0" tinta={c.c}/>} titolo="Il calciatore sei tu" chi={1} voce={_g3758()?"Non guidi una squadra: guidi un solo giocatore, dai 17 anni al ritiro.":"Non alleni una squadra: sei un giocatore, e vivi la sua carriera dalla Primavera."}
     piede={<><Tasto3000 cpm="benvenuto3018-crea" onClick={onFine}>Crea il tuo calciatore</Tasto3000></>}>
         {/* [giro 3758 · PO-3985, Antonio 29/12 «spiega meglio»] da dove si parte, cosa si decide, cosa succede fra due partite, dove si arriva */}
@@ -6694,9 +6751,13 @@ function PrimaVisita3004({k,player}){const ch="cpm-prima3004-"+k,[su,setSu]=useS
    memoria dopo il primo avvio), il marchio grande, un solo tasto principale, i tre passi su una riga. Stesse voci di prima: Nuova carriera,
    Come si inizia, Crediti, Leggende, installazione, barra in basso. Non scorre a 384x758 ne' a 360x640. Finche' la foto non arriva si vede il
    cielo di notte: il tasto c'e' subito. Rosso window.__CPM_NO_G3019 = titolo di prima. */
-function Titolo3019({onVai,onCrediti,provini=null}){
+/* [giro 4153, copertina · Antonio 2/1/2027 «spingi sull'immagine di copertina della schermata iniziale, è il biglietto da visita iniziale»; fra tre copertine ha scelto la 2] il 10 di spalle davanti alla curva: calciatore
+   e stadio girati nel 3D del gioco, luci e coriandoli aggiunti al montaggio; il volto non si vede, quindi vale per qualsiasi calciatore. Ha un file suo (foto-3 resta al filmato) con l'impronta nel nome, perche' sw.js non riscarica un nome
+   uguale; il numero finisce a VOLTO. Se non arriva torna la foto di prima. Rosso __CPM_NO_COPERTINA4153. */
+const LOCANDINA4153="./assets/apertura/locandina-5a010c615b84.webp";
+function Titolo3019({onVai,onCrediti,provini=null,carriera=null}){
   const VOLTO=0.425/* dove finisce il volto nella foto */,[ok,setOk]=useState(false),[mis,setMis]=useState(null);
-  const rad=React.useRef(null),testi=React.useRef(null),src=typeof _fo2995==='function'?_fo2995(3):"";
+  const rad=React.useRef(null),testi=React.useRef(null),vecchia=typeof _fo2995==='function'?_fo2995(3):"",[src,setSrc]=useState(_g4153()&&!window.__CPM_NO_COPERTINA4153?LOCANDINA4153:vecchia);
   /* la foto (648x1296) si alza quanto serve perche' il volto resti sopra il marchio: dipende da quanto spazio prendono i testi (telefono piccolo,
      testo grande, riga dell'installazione), quindi si misura e si rimisura quando cambia */
   React.useLayoutEffect(()=>{const f=()=>{try{const R=rad.current,T=testi.current;if(!R||!T)return;const n=[R.clientWidth,R.clientHeight,T.offsetTop].map(Math.round);setMis(p=>p&&p.every((x,i)=>x===n[i])?p:n);}catch(_e){}};
@@ -6705,36 +6766,88 @@ function Titolo3019({onVai,onCrediti,provini=null}){
   const L=mis?mis[0]:400,H=mis?mis[1]:760,su=mis?mis[2]:380,pc=L>=640,basso=H<660;
   const lf=pc?Math.max(L*0.5,H*0.62):L,af=lf*2,topF=pc?-af*0.09:Math.min(0,Math.max(-af*0.2,su-14-VOLTO*af));
   const om="0 2px 14px rgba(5,8,16,0.9)",dk=a=>"rgba(13,15,20,"+a+")";
-  const kw=basso?58:pc?84:66;
+  const kw=basso?(carriera?44:58):pc?84:66;
   const marchio=<div style={{textAlign:"center"}}>
     <div {...(_g401()?{role:"heading","aria-level":1,"aria-label":"Korward Elite","data-cpm":"home401-titolo"}:{})} style={{filter:"drop-shadow(0 3px 12px rgba(5,8,16,0.75))",lineHeight:1,whiteSpace:"nowrap"}}>
       <div style={{fontFamily:"'Barlow','Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif",fontWeight:900,fontSize:kw,letterSpacing:-0.5,lineHeight:1,color:TINTE.testo}}>K<BallO em={0.74} va="-0.04em"/>rward</div>
       <div style={{fontFamily:"'KWScript','Segoe Script','Snell Roundhand','Apple Chancery',cursive",fontSize:Math.round(kw*0.74),lineHeight:1,letterSpacing:1,color:TINTE.oro,marginTop:-Math.round(kw*0.1)}}>Elite</div></div>
-    <div style={{fontSize:FS.body,fontWeight:FW.semibold,color:TINTE.testo,marginTop:basso?4:8,textShadow:om}}>Simulatore di carriera calcistica</div>
-    <div style={{fontSize:FS.small,color:TINTE.testo,opacity:.85,marginTop:2,textShadow:om}}>Da promessa a leggenda</div></div>;
+    {!carriera&&<div style={{fontSize:FS.body,fontWeight:FW.semibold,color:TINTE.testo,marginTop:basso?4:8,textShadow:om}}>Simulatore di carriera calcistica</div>}
+    {!carriera&&<div style={{fontSize:FS.small,color:TINTE.testo,opacity:.85,marginTop:2,textShadow:om}}>Da promessa a leggenda</div>}</div>;
   return(<div ref={rad} data-cpm="titolo3019" data-foto={ok?1:0} style={{position:"fixed",inset:0,zIndex:1,overflow:"hidden",background:"radial-gradient(120% 60% at 50% 0%,#2a2350 0%,"+TINTE.bg+" 70%)"}}>
     <style>{`@keyframes t3019z{from{transform:scale(1.07)}to{transform:scale(1)}}@keyframes t3019s{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-      .cpm-root .cpm-v2nav{background:transparent!important}.cpm-root .cpm-v2nav .cpm-nav-tabs{background:rgba(13,15,20,0.5)!important;border-color:rgba(255,255,255,0.1)!important}
+      ${_g4153()?"":`.cpm-root .cpm-v2nav{background:transparent!important}.cpm-root .cpm-v2nav .cpm-nav-tabs{background:rgba(13,15,20,0.5)!important;border-color:rgba(255,255,255,0.1)!important}
       .cpm-root .cpm-v2nav .cpm-nav-tabs button.cpm-tab-act{background:transparent!important}.cpm-root .cpm-v2nav .cpm-nav-tabs button.cpm-tab-act::before{background:${TINTE.oro}!important}
-      .cpm-root .cpm-v2nav .cpm-nav-tabs button div{color:${TINTE.testo}!important}
+      .cpm-root .cpm-v2nav .cpm-nav-tabs button div{color:${TINTE.testo}!important}`}
       @media (prefers-reduced-motion: reduce){[data-cpm="titolo3019"] *{animation:none!important}}`}</style>
     {pc&&<img src={src} alt="" aria-hidden="true" style={{position:"absolute",inset:"-6%",width:"112%",height:"112%",objectFit:"cover",filter:"blur(30px) brightness(.4)"}}/>}
     <div style={{position:"absolute",top:topF,height:af,width:lf,...(pc?{right:0,WebkitMaskImage:"linear-gradient(90deg,transparent 0%,#000 34%)",maskImage:"linear-gradient(90deg,transparent 0%,#000 34%)"}:{left:(L-lf)/2})}}>
-      <img data-cpm="titolo3019-foto" src={src} alt="" fetchpriority="high" decoding="async" onLoad={()=>setOk(true)} style={{display:"block",width:"100%",height:"100%",objectFit:"cover",transformOrigin:"50% 35%",opacity:ok?1:0,transition:"opacity .5s ease",animation:ok?"t3019z 7s cubic-bezier(.2,.6,.3,1) both":"none"}}/></div>
+      <img data-cpm="titolo3019-foto" src={src} alt="" fetchpriority="high" decoding="async" onLoad={()=>setOk(true)} onError={()=>{if(src!==vecchia)setSrc(vecchia);}} style={{display:"block",width:"100%",height:"100%",objectFit:"cover",transformOrigin:"50% 35%",opacity:ok?1:0,transition:"opacity .5s ease",animation:ok?"t3019z 7s cubic-bezier(.2,.6,.3,1) both":"none"}}/></div>
     {pc?<div style={{position:"absolute",inset:0,background:"linear-gradient(90deg,"+dk(0.9)+" 0%,"+dk(0.75)+" 45%,"+dk(0)+" 75%)"}}/>:
       <div style={{position:"absolute",left:0,right:0,bottom:0,top:su-60,background:"linear-gradient(180deg,"+dk(0)+" 0px,"+dk(0.45)+" 70px,"+dk(0.88)+" 150px,"+dk(0.97)+" 250px,"+TINTE.bg+" 100%)"}}/>}
-    <VersioneTestata269 col="rgba(255,255,255,0.85)" style={{position:"absolute",top:"calc(12px + env(safe-area-inset-top, 0px))",right:pc?64:12,zIndex:1}}/>
-    <div ref={testi} style={{position:"absolute",display:"flex",flexDirection:"column",gap:basso?10:16,...(pc?{left:"calc(50% - 330px)",width:400,top:"50%",transform:"translateY(-50%)",gap:22}:{left:20,right:20,bottom:"calc("+(basso?74:80)+"px + env(safe-area-inset-bottom, 0px))"})}}>
+    <VersioneTestata269 col="rgba(255,255,255,0.85)" style={{position:"absolute",top:"calc("+(_g4153()?(basso?25:64):12)+"px + env(safe-area-inset-top, 0px))",right:pc?64:basso&&_g4153()?180:12,zIndex:1}}/>{/* [giro 4153] sotto la scelta della lingua; sui telefoni bassi fra audio e lingua, o finiva sul marchio */}
+    {_g4153()&&<LinguaMenu/>}
+    <div ref={testi} style={{position:"absolute",display:"flex",flexDirection:"column",gap:basso?10:16,...(pc?{left:"calc(50% - 350px)",width:400,padding:"0 20px",top:"50%",transform:"translateY(-50%)",gap:22}:{left:0,right:0,padding:"0 20px",bottom:"calc("+(_g4153()?(basso?84:94):basso?74:80)+"px + env(safe-area-inset-bottom, 0px))"}),...(carriera?{maxHeight:pc?"calc(100% - 40px)":"calc(100% - "+(basso?144:160)+"px)",overflowY:"auto",overflowX:"hidden",overscrollBehavior:"contain"}:{})}}>
       <div style={{animation:"t3019s .5s ease-out both"}}>{marchio}</div>
-      {!provini&&_g401()&&<ol data-cpm="home401-come" aria-label="Come si inizia" style={{listStyle:"none",margin:0,padding:0,display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:8}}>
+      {carriera}
+      {!carriera&&!provini&&_g401()&&<ol data-cpm="home401-come" aria-label="Come si inizia" style={{listStyle:"none",margin:0,padding:0,display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:8}}>
         {["Crea il tuo calciatore","Gioca tre provini","Scegli il club"].map((t,i)=><li key={i} style={{display:"flex",flexDirection:"column",alignItems:"center",textAlign:"center",gap:4,minWidth:0}}>
           <span aria-hidden="true" style={{fontFamily:"'Barlow Condensed','Barlow',sans-serif",fontSize:FS.title,fontWeight:800,lineHeight:1,color:TINTE.oro}}>{i+1}</span>
           <span style={{fontSize:FS.small,lineHeight:1.25,color:TINTE.testo,fontWeight:FW.semibold,textWrap:"balance"}}>{t}</span></li>)}</ol>}
       {provini&&<button data-cpm="provini4069" onClick={provini.fn} className="cpm-press cpm-focus" style={{width:"100%",minHeight:basso?54:60,padding:"12px 18px",border:"none",borderRadius:RAD.md,background:TINTE.testo,color:TINTE.bg,fontFamily:"'Barlow Condensed','Barlow',sans-serif",fontSize:FS.h,fontWeight:800,lineHeight:1.1,cursor:"pointer"}}>{provini.offerte?"Torna alle offerte dei club":"Riprendi i provini"}</button>}{/* [giro 4069] chi e' uscito dai provini li ritrova qui: al posto dei tre passi, e «Nuova carriera» diventa il secondo tasto */}
-      <button data-cpm="home-cta" data-main1535="1" onClick={onVai} className="cpm-press cpm-focus" style={{width:"100%",minHeight:basso?54:60,padding:"12px 18px",border:"none",borderRadius:RAD.md,background:TINTE.testo,color:TINTE.bg,fontFamily:"'Barlow Condensed','Barlow',sans-serif",fontSize:FS.h,fontWeight:800,lineHeight:1.1,cursor:"pointer",boxShadow:"0 12px 34px -12px rgba(232,180,74,0.65)",...(provini?{minHeight:48,background:"rgba(255,255,255,0.1)",color:TINTE.testo,fontSize:FS.bodyLg,boxShadow:"none"}:{})}}>Nuova carriera</button>
+      {!carriera&&<button data-cpm="home-cta" data-main1535="1" onClick={onVai} className="cpm-press cpm-focus" style={{width:"100%",minHeight:basso?54:60,padding:"12px 18px",border:"none",borderRadius:RAD.md,background:TINTE.testo,color:TINTE.bg,fontFamily:"'Barlow Condensed','Barlow',sans-serif",fontSize:FS.h,fontWeight:800,lineHeight:1.1,cursor:"pointer",boxShadow:"0 12px 34px -12px rgba(232,180,74,0.65)",...(provini?{minHeight:48,background:"rgba(255,255,255,0.1)",color:TINTE.testo,fontSize:FS.bodyLg,boxShadow:"none"}:{})}}>Nuova carriera</button>}
       <PwaInstallBanner/><BottoneLeggende382/>
-      {crediti238On()&&<button data-cpm="crediti254-pulsante" onClick={onCrediti} className="cpm-press cpm-focus" style={{alignSelf:"center",minHeight:44,margin:"-8px 0",padding:"0 20px",border:"none",background:"transparent",color:TINTE.testo,fontFamily:"inherit",fontSize:FS.small,fontWeight:FW.semibold,cursor:"pointer"}}>Crediti</button>}
+      {!carriera&&crediti238On()&&<button data-cpm="crediti254-pulsante" onClick={onCrediti} className="cpm-press cpm-focus" style={{alignSelf:"center",minHeight:44,margin:"-8px 0",padding:"0 20px",border:"none",background:"transparent",color:TINTE.testo,fontFamily:"inherit",fontSize:FS.small,fontWeight:FW.semibold,cursor:"pointer"}}>Crediti</button>}
     </div></div>);}
+/* [giro 4153 · PO-4380 — Antonio 1/1/2027 «La schermata iniziale non mi convince proprio», «Il menù è pure diverso»; scelta sulla scheda: «1 Locandina, subito»]
+   CHI HA GIA' UNA CARRIERA VEDE LA STESSA LOCANDINA DI CHI COMINCIA (Titolo3019): l'ultima carriera giocata in una scheda coi colori del club e «Continua», le altre
+   in righe come quelle di Opzioni, poi Nuova carriera, Salva una copia e Crediti; la barra in basso ha le icone come in carriera e la lingua si sceglie in alto. Prima c'erano
+   lo stadio a forme piatte e tasti di un altro stile. Tre carriere col testo grande: la colonna scorre. Guardiano locandina-4153, rosso __CPM_NO_G4153 = schermata di prima. */
+function _g4153(){return !(typeof window!=="undefined"&&window.__CPM_NO_G4153);}
+Object.assign(ICO2797,{casaMenu:"M4 11l8-7 8 7v9h-5v-6H9v6H4z",importa:"M12 4v10M8 10.500l4 4 4-4M5 19h14",piu:"M12 5v14M5 12h14",cestino:"M5 7h14M10 7V4.500h4V7M7 7l1 13h8l1-13M10.500 11v5M13.500 11v5"});
+const clubMenu=s=>{const n=_renameClub6(s.club);return [...CLUBS,...U18_CLUBS,...U18_CLUBS_P2].find(c=>c.n===n)||{n,c:"#8e1f33",c2:"#f4f1ea",a:n.slice(0,3).toUpperCase()};};
+const doveMenu=s=>s.retired?"Carriera conclusa, stagione "+s.season:"Stagione "+s.season+", settimana "+s.week;
+function EliminaMenu({i,onNo,onSi}){return(<Modal open quadro={{cinema:0}} onClose={onNo} width={340} title="Eliminare il salvataggio?"><div style={{fontSize:FS.body,color:TH.text,lineHeight:1.45,marginBottom:SP.lg}}>I progressi della carriera nello slot {i+1} saranno persi per sempre.</div>
+  <div style={{display:"flex",gap:SP.sm}}><Btn onClick={onNo} v="secondary" fw>Annulla</Btn><Btn onClick={onSi} v="danger" fw>Elimina</Btn></div></Modal>);}
+/* [giro 4153, seguito] posti pieni: prima di partire si conferma col nome. La carriera vecchia resta nel telefono finche' la nuova non ha scelto il club (onChoose, src/19) */
+function SostituisciMenu({nome,onNo,onSi}){return(<Modal open quadro={{cinema:0}} onClose={onNo} width={340} title={"Sostituire "+nome+"?"}><div data-cpm="sostituisci4153" style={{fontSize:FS.body,color:TH.text,lineHeight:1.45,marginBottom:SP.lg}}>Questa carriera resta finché non scegli il club di quella nuova. Da quel momento sarà persa per sempre.</div>
+  <div style={{display:"flex",gap:SP.sm}}><Btn onClick={onNo} v="secondary" fw>Annulla</Btn><Btn onClick={onSi} v="danger" fw>Sostituisci</Btn></div></Modal>);}
+/* la stessa forma delle scelte di Opzioni (Scelte3757) */
+function LinguaMenu({style,corta}){return(<div data-cpm="lingua-menu" style={{position:"absolute",top:"calc(12px + env(safe-area-inset-top, 0px))",right:window.innerWidth>=640?64:12,zIndex:3,flexShrink:0,width:"max-content",minWidth:corta?102:158,...style}}>
+  <Scelte3757 nome="Lingua" senzaLingua v={window.__CPM_LANG||"it"} f={vaiLingua3410} voci={[["it",corta?"IT":"Italiano",0,"Italiano"],["en",corta?"EN":"English",0,"English"]]}/></div>);}
+const ContinuaMenu=({onClick,t="Continua",h=60,style,prima=true})=><button type="button" data-main1535={prima?"1":undefined} onClick={onClick} className="cpm-press cpm-focus" style={{width:"100%",minHeight:h,padding:"10px 18px",border:"none",borderRadius:RAD.md,background:TINTE.testo,color:TINTE.bg,...fsTV(FS.h,800),lineHeight:1.1,cursor:"pointer",...style}}>{t}</button>;
+const CestinoMenu=({onClick,nome})=><button type="button" aria-label={"Elimina "+nome} onClick={onClick} className="cpm-press cpm-focus" style={{flexShrink:0,width:48,minHeight:48,display:"flex",alignItems:"center",justifyContent:"center",borderRadius:RAD.md,border:"1px solid "+TINTE.bordo,background:TINTE.tasto,color:TINTE.sec,cursor:"pointer"}}><Ico2797 k="cestino" d={22}/></button>;
+/* la scheda di una carriera: fascia del club, «Continua» e il suo cestino. Tutte alte uguali: il logo sopra non si sposta mai */
+const SchedaCarriera=({s,prima,attiva,sola,onVai,onElimina})=>{const rotta=s.corrupted||s.error,club=rotta?null:clubMenu(s),riga={display:"block",fontSize:FS.small,lineHeight:1.3,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"};
+  return(<div style={{height:"100%",boxSizing:"border-box",display:"flex",flexDirection:"column",borderRadius:RAD.lg,border:"1px solid "+(attiva?TINTE.oro:TINTE.bordo),background:"rgba(26,30,39,0.94)",overflow:"hidden"}}>
+    <div style={{flex:1,display:"flex",alignItems:"center",gap:SP.md,minHeight:sola?113:87,padding:(sola?21:8)+"px 14px"/* da sola e' 26 px piu' alta: il posto dei puntini, cosi' il logo non si sposta */,background:rotta?TINTE.sup:scena2797(club)}}>{rotta?<Ico2797 k="segno" d={30} col={TINTE.rosso}/>:<VoltoSalvataggio s={s} larg={44}/>}
+      <span style={{flex:1,minWidth:0}}><b style={{display:"block",...fsTV(FS.title,FW.bold),lineHeight:1.15,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:rotta?"normal":"nowrap"}}>{rotta?"Salvataggio non leggibile":s.name}</b>{!rotta&&<><span style={riga}>{club.n}</span><span className="cpm-num" style={riga}>{doveMenu(s)}</span>{s.figlioDi&&!_no857()&&<span data-cpm="figlio857-slot" style={{...riga,color:TINTE.oro,fontWeight:FW.semibold}}>Figlio di {s.figlioDi}</span>}</>}</span>{!rotta&&<OvrRing value={s.ovr} size={46}/>}</div>
+    <div style={{display:"flex",gap:SP.sm,padding:10,justifyContent:"flex-end"}}>{!rotta&&<ContinuaMenu t={s.retired?"Rivivi il finale":"Continua"} h={56} prima={prima} onClick={onVai}/>}<CestinoMenu nome={s.name||"il salvataggio"} onClick={onElimina}/></div></div>);};
+/* [giro 4153, seguito · Antonio 2/1/2027 «ma non è meglio a scorrimento? altrimenti la scritta sale e viene coperta la copertina?»] LE CARRIERE SCORRONO DI LATO, una
+   scheda alla volta, la prima e' l'ultima giocata; il bordo della vicina spunta e i puntini dicono quante sono. Si cambia col dito, toccando i puntini o la scheda che
+   spunta, e con le frecce della tastiera. Le schede partono a 20 px dal bordo: il gesto Indietro di Android resta libero. */
+function CaroselloCarriere({voci,onVai,onElimina,vista}){const box=useRef(null),[q,setQ]=useState(0),n=voci.length,k=Math.min(q,n-1);
+  useEffect(()=>{if(vista)vista.current=voci[k]&&!voci[k].s.corrupted&&!voci[k].s.error?voci[k].i:null;});
+  const passo=()=>{const b=box.current;return b&&b.children.length>1?b.children[1].offsetLeft-b.children[0].offsetLeft:0;};
+  const vai=x=>{const b=box.current,p=passo();x=Math.max(0,Math.min(n-1,x));if(!b||!p)return;const calmo=document.documentElement.classList.contains("cpm-riduci234")||(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);setQ(x);b.scrollTo({left:x*p,behavior:calmo?"auto":"smooth"});};
+  const tasto=e=>{const d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(d&&n>1){e.preventDefault();vai(k+d);}};
+  React.useEffect(()=>{if(n<2)return;const f=e=>{if(_scrive386(e)||document.querySelector('[role=dialog]'))return;tasto(e);};window.addEventListener("keydown",f);return()=>window.removeEventListener("keydown",f);});
+  return(<div data-cpm="carriere4153" role="group" aria-label="Le tue carriere">
+    <style>{".carriere4153::-webkit-scrollbar{display:none}"}</style>
+    <div ref={box} className="carriere4153" onScroll={()=>{const p=passo();if(p)setQ(Math.round(box.current.scrollLeft/p));}} style={{display:"flex",gap:6,margin:"0 -20px",padding:"0 20px",overflowX:n>1?"auto":"hidden",overflowY:"hidden",scrollSnapType:"x mandatory",scrollPaddingInline:20,scrollbarWidth:"none",overscrollBehaviorX:"contain"}}>
+      {voci.map((x,j)=><div key={x.i} data-carriera={x.i} aria-current={j===k?"true":undefined} onClickCapture={e=>{if(j!==k){e.preventDefault();e.stopPropagation();vai(j);}}} style={{flex:"0 0 100%",minWidth:0,scrollSnapAlign:"start",scrollSnapStop:"always"}}><SchedaCarriera s={x.s} prima={!j} attiva={j===k} sola={n<2} onVai={()=>onVai(x.i)} onElimina={()=>onElimina(x.i)}/></div>)}</div>
+    {n>1&&<div data-cpm="puntini4153" style={{display:"flex",justifyContent:"center",marginTop:-10,marginBottom:-8,position:"relative"}}>{voci.map((x,j)=><button key={x.i} type="button" aria-label={"Carriera "+(j+1)+" di "+n} aria-current={j===k?"true":undefined} onClick={()=>vai(j)} className="cpm-focus" style={{width:44,height:44,padding:0,border:0,background:"transparent",display:"flex",alignItems:"center",justifyContent:"center",cursor:"pointer"}}><span aria-hidden="true" style={{width:j===k?20:8,height:8,borderRadius:RAD.pill,background:j===k?TINTE.oro:"rgba(244,241,234,0.55)",transition:"width .2s"}}/></button>)}</div>}</div>);}
+/* l'ultima carriera giocata fra quelle leggibili, -1 se non ce n'e' */
+function ultimaMenu(slots){let m=-1;(slots||[]).forEach((s,i)=>{if(s&&!s.corrupted&&!s.error&&(m<0||(s.savedAt||0)>(slots[m].savedAt||0)))m=i;});return m;}
+function MenuCarriere({slots,provini,onLoad,onNew,onElimina,onCrediti,copia,onCopia,vista}){
+  const libero=slots.findIndex(s=>!s),voci=slots.map((s,i)=>({s,i})).filter(x=>x.s).sort((x,y)=>{const g=z=>z.s.corrupted||z.s.error?-1:z.s.savedAt||0;return g(y)-g(x)||x.i-y.i;});
+  const nomeDi=i=>(slots[i]&&slots[i].name)||"Salvataggio "+(i+1);const [scelta,setScelta]=useState(false),[via,setVia]=useState(null),nuova=()=>libero>=0?onNew(libero):setScelta(true);
+  const foglio=scelta&&<BottomSheet onClose={()=>setScelta(false)} title="Quale carriera sostituisci?"><div style={{padding:SP.lg,display:"flex",flexDirection:"column",gap:SP.sm}}><div style={{fontSize:FS.body,color:TINTE.testo}}>I tre posti sono pieni. Scegli quale lasciare: poi ti chiediamo conferma.</div>{slots.map((x,i)=><Btn key={i} v="secondary" fw onClick={()=>{setScelta(false);setVia(i);}}>{nomeDi(i)}</Btn>)}</div></BottomSheet>;
+  const voce=(t,f,cpm)=><Btn key={t} v="secondary" data-cpm={cpm} onClick={f} style={{flex:"1 1 0",minWidth:0,minHeight:50,padding:"6px 4px",fontSize:FS.small,lineHeight:1.15}}>{t}</Btn>;/* il tasto secondario del gioco */
+  const terna=<div style={{display:"flex",gap:SP.sm,flexShrink:0}}>{voce("Nuova carriera",nuova)}{voce("Salva una copia",onCopia,"copia-331-tasto")}{voce("Crediti",onCrediti,"crediti254-pulsante")}</div>;
+  const esito=copia&&<div role="status" data-cpm="copia-331-testo" style={{fontSize:FS.small,color:TINTE.testo,textAlign:"center",lineHeight:1.35}}>{copia}</div>;
+  return(<>{foglio}{via!==null&&<SostituisciMenu nome={nomeDi(via)} onNo={()=>setVia(null)} onSi={()=>onNew(via)}/>}<Titolo3019 provini={provini} carriera={<div style={{display:"flex",flexDirection:"column",gap:SP.sm,animation:"t3019s .5s .08s ease-out both"}}>
+    <CaroselloCarriere voci={voci} onVai={onLoad} onElimina={onElimina} vista={vista}/>
+    {terna}{esito}</div>}/></>);}
 /* [giro 4109 · PO-4336] LA VOCE DI UNA PERSONA DEL CLUB (direttore sportivo, medico): ruolo, nome e cio' che dice, nato dai fatti veri
    (paroleDS/paroleMedico in src/09). Il nome sta in un nodo suo: la traduzione inglese riconosce le frasi intere. */
 function Voce4109({ruolo,nome,frasi,tinta,cpm}){if(!frasi||!frasi.length)return null;return(

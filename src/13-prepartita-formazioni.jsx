@@ -746,7 +746,7 @@ function MatchdayCard({homeTeam,awayTeam,stadium,stadiumKind=null,attendance,lea
   },[onContinue]);
   const leagueName=league||(homeTeam?.isU18?(homeTeam?.lg||"Primavera"):(homeTeam?.lg||"Campionato"));
   // Sprint 99: competition identity
-  const _isNatComp99=leagueName==="Nazionale"||leagueName==="Europeo"||leagueName==="Mondiale"||leagueName==="Coppa delle Nazioni"||(typeof leagueName==="string"&&leagueName.indexOf("Qualif.")===0);/* [6.47.0] le competizioni nazionali specifiche usano lo stile NAT (verde 🌍) con la loro etichetta */
+  const _isNatComp99=leagueName==="Nazionale"||leagueName==="Europeo"||leagueName==="Mondiale"||leagueName==="Coppa delle Nazioni"||leagueName===SUD4140||(typeof leagueName==="string"&&leagueName.indexOf("Qualif.")===0);/* [6.47.0] le competizioni nazionali specifiche usano lo stile NAT (verde 🌍) con la loro etichetta */
   const _compId99=(leagueName==="UCL"||leagueName==="KCC")?"UCL":(leagueName==="UEL"||leagueName==="KEC")?"UEL":(leagueName==="UECL"||leagueName==="KCF")?"UECL":(leagueName&&String(leagueName).indexOf("Coppa Nazionale")===0)?"CUP":_isNatComp99?"NAT":"LEAGUE";/* [7.180.0 collaudo PO «nelle coppe il prepartita deve prendere il colore della COMPETIZIONE, non la bandiera»] le gare europee arrivano con la SIGLA (KEC/KCC/KCF) e cadevano nel bucket LEAGUE col gradiente-bandiera; anche la Coppa Nazionale tier-aware («Coppa Nazionale Lega B») non matchava l uguaglianza stretta */
   const _lgFlag=leagueFlagBg(homeTeam?.nat);/* [7.148.0] sfondo bandiera nazionale per il banner di campionato */
   const _compStyle99={UCL:{bg:"linear-gradient(135deg,#1e3a8a,#2563eb)",e:"⭐",label:"Korward Champions Cup",col:"#93c5fd"},UEL:{bg:"linear-gradient(135deg,#9a3412,#f97316)",e:"🌍",label:"Korward Europa Cup",col:"#fed7aa"},UECL:{bg:"linear-gradient(135deg,#4c1d95,#7c3aed)",e:"🌍",label:"Korward Conference Cup",col:"#ddd6fe"},CUP:{bg:"linear-gradient(135deg,#713f12,#f59e0b)",e:"🏆",label:"Coppa Nazionale",col:"#fef08a"},NAT:{bg:"linear-gradient(135deg,#064e3b,#059669)",e:"🌍",label:"Competizione Nazionale",col:"#6ee7b7"},LEAGUE:{bg:_lgFlag||`linear-gradient(135deg,${homeTeam?.c||"#1e293b"},${homeTeam?.c2||"#334155"})`,e:"⚽",label:leagueName,col:"rgba(255,255,255,0.85)",flag:!!_lgFlag}};
@@ -1053,7 +1053,8 @@ const NAZ_DIVISE={"it-nt":["#f2f1ec","#0b5d3b"],"es-nt":["#f2f1ec","#13204a"],"f
   "den-nt":["#f2f1ec","#15151c"],"mar-nt":["#f2f1ec","#006233"],"sen-nt":["#f2f1ec","#fdef42"],"jpn-nt":["#f2f1ec","#c8102e"],"usa-nt":["#f2f1ec","#c8102e"],
   "srb-nt":["#f2f1ec","#12337a"],"pol-nt":["#dc143c","#12337a"],"swe-nt":["#12477f","#f2f1ec"],"tur-nt":["#f2f1ec","#15151c"],"kor-nt":["#f2f1ec","#15151c"],
   "nga-nt":["#f2f1ec","#15151c"],"chi-nt":["#f2f1ec","#12337a"],"aus-nt":["#00573a","#12337a"],"cmr-nt":["#fcd116","#c8102e"],"egy-nt":["#f2f1ec","#15151c"],
-  "gha-nt":["#c8102e","#fcd116"],"can-nt":["#f2f1ec","#15151c"]};
+  "gha-nt":["#c8102e","#fcd116"],"can-nt":["#f2f1ec","#15151c"],
+  "ecu-nt":["#12337a","#f2f1ec"],"par-nt":["#f2f1ec","#12337a"],"per-nt":["#c8102e","#15151c"],"ven-nt":["#f2f1ec","#15151c"],"bol-nt":["#f2f1ec","#15151c"]};
 const _naz3939=club=>!!(club&&/-nt$/.test(String(club.id||""))&&!(typeof window!=='undefined'&&window.__CPM_NO_G3939));
 const kitPatternFor=(club,stemma,indosso)=>{
   if(!club)return null;
@@ -1236,6 +1237,10 @@ function Scena3838({tipo,homeTeam,awayTeam,player,hRows,aRows,homeKit,awayKit,lb
   const loro={team:eroeCasa?awayTeam:homeTeam,rows:eroeCasa?aRows:hRows,kit:eroeCasa?awayKit:homeKit};loro.nc=_num3838(loro.kit,loro.team);
   /* solo banco: __CPM_MOD3838={noi:"3-5-2",loro:"5-3-2"} rimette gli stessi undici nel modulo chiesto (prova dei moduli affollati) */
   try{const M=(typeof _CPM_TEST!=="undefined"&&_CPM_TEST&&typeof window!=="undefined")?window.__CPM_MOD3838:null;if(M)[[nostri,M.noi],[loro,M.loro]].forEach(([sd,m])=>{if(!m)return;const tut=[...sd.rows].reverse().flat();const c=[1,...String(m).split("-").map(Number)];if(c.reduce((a,b)=>a+b,0)!==tut.length)return;let k=0;sd.rows=c.map(x=>{const r=tut.slice(k,k+x);k+=x;return r;}).reverse();});}catch(_e){}
+  /* [giro 4158] in Nazionale sotto ogni nome c'e' il suo club; compagni ed ex compagni in oro */
+  const noti4158=React.useMemo(()=>club4158(player,[homeTeam,awayTeam].filter(t=>t&&/-nt$/.test(String(t.id||""))).map(t=>t.n||t.name)),[]);// eslint-disable-line
+  const stretto4158=W<400&&FS.caption>13;/* testo grande su un telefono piccolo: fra una riga e l'altra non c'e' posto, il conoscente si riconosce dal nome in oro */
+  const sigla4158=pl=>{if(_no4158()||!pl||!pl.clubId||(player&&pl.name===player.name))return null;const c=CLUBS.find(x=>x&&x.id===pl.clubId);if(!c||!c.a)return null;const t=noti4158.get(pl.name);return{t:t==="compagno"?"Compagno":t==="ex"?"Ex · "+c.a:c.a,noto:!!t,dice:t==="compagno"?"Tuo compagno di club":t==="ex"?"Tuo ex compagno, oggi "+c.n:c.n};};
   const cH=(homeTeam&&homeTeam.c)||"#334155",cA=(awayTeam&&awayTeam.c)||"#334155";
   const stadio=(()=>{try{return getStadiumName(homeTeam);}catch(_e){return "";}})();
   const _dby3838=(()=>{try{return typeof isDerby==="function"?isDerby(homeTeam&&homeTeam.id,awayTeam&&awayTeam.id):null;}catch(_e){return null;}})();
@@ -1408,7 +1413,8 @@ function Scena3838({tipo,homeTeam,awayTeam,player,hRows,aRows,homeKit,awayKit,lb
         {(()=>{const nm=String(_cogn3838(pl.name)||"").toUpperCase();const wa=aw||(fx?Math.max(62,fx*1.55):(pc?96:Math.round(74*sc+6)));
           /* [giro 3838] il cognome non diventa «SETTECE…»: se non ci sta si stringe in larghezza (mai sotto il 60%) */
           const tw=(typeof _largTesto23==="function")?_largTesto23(nm,FS.caption,FW.black)+12:0;const sx=fx&&tw>wa&&!(typeof window!=="undefined"&&window.__CPM_NO_G3838L)?Math.max(0.6,wa/tw):1;
-          return(<span data-nome3838="1" style={{...(fx?{position:"relative",zIndex:4,marginTop:window.__CPM_NO_G3838S?(fx<34?-14:-11):3,boxShadow:"0 1px 4px rgba(0,0,0,.5)"}:{}),...(sx<1?{display:"inline-block",transform:`scaleX(${sx.toFixed(3)})`,transformOrigin:"center"}:{maxWidth:"100%",overflow:"hidden",textOverflow:"ellipsis"}),padding:"1px 5px",borderRadius:RAD.xs,background:isP?"rgba(253,214,99,.92)":"rgba(5,8,16,.78)",color:isP?"#1a1405":TINTE.testo,fontFamily:FONT_TV,fontWeight:FW.black,fontSize:FS.caption,textTransform:"uppercase",whiteSpace:"nowrap",lineHeight:1.25}}>{nm}</span>);})()}</div></div>);};
+          return(<span data-nome3838="1" data-oro4158={stretto4158&&noti4158.has(pl.name)?"1":undefined} style={{...(fx?{position:"relative",zIndex:4,marginTop:window.__CPM_NO_G3838S?(fx<34?-14:-11):3,boxShadow:"0 1px 4px rgba(0,0,0,.5)"}:{}),...(sx<1?{display:"inline-block",transform:`scaleX(${sx.toFixed(3)})`,transformOrigin:"center"}:{maxWidth:"100%",overflow:"hidden",textOverflow:"ellipsis"}),padding:"1px 5px",borderRadius:RAD.xs,background:isP?"rgba(253,214,99,.92)":"rgba(5,8,16,.78)",color:isP?"#1a1405":stretto4158&&noti4158.has(pl.name)?TINTE.oro:TINTE.testo,fontFamily:FONT_TV,fontWeight:FW.black,fontSize:FS.caption,textTransform:"uppercase",whiteSpace:"nowrap",lineHeight:1.25}}>{nm}</span>);})()}
+        {(()=>{const q=!stretto4158&&sigla4158(pl);return q&&<span data-club4158={q.noto?"noto":"1"} title={q.dice} aria-label={q.dice} style={{...(tondo&&side.rows[side.rows.length-1].includes(pl)?{position:"absolute",left:`calc(50% + ${Math.round(fz/2)+8}px)`,top:Math.round(fz/2-7)}/* il portiere sta sul bordo basso del campo: il club va di fianco al volto */:{position:"relative",marginTop:-2}),zIndex:4,fontFamily:FONT_TV,fontWeight:FW.bold,fontSize:FS.caption,lineHeight:1.05,color:q.noto?TINTE.oro:"rgba(255,255,255,.88)",textShadow:"0 1px 2px #000,0 0 3px #000",whiteSpace:"nowrap"}}>{q.t}</span>;})()}</div></div>);};
   const chipModulo=(side,stile)=>(<div style={{position:"absolute",zIndex:900,display:"flex",alignItems:"center",gap:6,padding:"4px 10px 4px 4px",borderRadius:RAD.pill||999,background:"rgba(5,8,16,.78)",border:"1px solid rgba(255,255,255,.18)",...stile}}><TeamBadge team={side.team} size={22}/><span style={{fontFamily:FONT_TV,fontWeight:FW.black,fontSize:FS.subhead,color:TINTE.testo,letterSpacing:.5}}>{modulo3838(side.rows)}</span></div>);
   const prato=(c1)=>({background:`repeating-linear-gradient(${pc?"90deg":"0deg"},rgba(255,255,255,.045) 0 ${pc?"6.25%":"8.33%"},transparent ${pc?"6.25%":"8.33%"} ${pc?"12.5%":"16.66%"}),radial-gradient(ellipse at 50% 0%,${_rgba3838(c1||"#1e7a3a",0.35)},transparent 60%),linear-gradient(180deg,#14532d,#166534 55%,#15803d)`});
   /* telefono: una squadra in verticale, attacco in alto (lontano), portiere in basso (vicino) */
@@ -2408,13 +2414,10 @@ class MatchErrorBoundary extends React.Component{
   componentDidCatch(err,info){this.setState({err,info});logErr168("partita",err,info&&info.componentStack);}/* [PO-168] anche nel registro */
   render(){
     if(this.state.err){
-      const msg=this.state.err?.message||String(this.state.err);
-      const stack=(this.state.info?.componentStack||"").slice(0,600);
-      return<div style={{padding:20,background:"#1e0a0a",color:"#fca5a5",fontFamily:"monospace",fontSize:FS.small,borderRadius:RAD.md,margin:12,border:"1px solid #dc2626"}}>
-        <div style={{fontWeight:900,fontSize:FS.bodyLg,marginBottom:8}}>💥 ERRORE LiveMatch</div>
-        <div style={{background:"#0f0707",padding:10,borderRadius:RAD.sm,marginBottom:8,wordBreak:"break-all",color:"#f87171"}}>{msg}</div>
-        {stack&&<div style={{background:"#0f0707",padding:10,borderRadius:RAD.sm,fontSize:FS.caption,color:"#9ca3af",whiteSpace:"pre-wrap"}}>{stack}</div>}
-        <button onClick={()=>this.setState({err:null,info:null})} style={{marginTop:9,padding:"6px 16px",background:"#dc2626",color:"#fff",border:"none",borderRadius:RAD.sm,cursor:"pointer",fontWeight:700}}>↩ Riprova</button>
+      return<div data-cpm="errore-partita-4138" style={{padding:20,background:TINTE.sup,color:TINTE.testo,fontFamily:"'Barlow','Segoe UI',sans-serif",fontSize:FS.body,borderRadius:RAD.md,margin:12,border:"1px solid "+TINTE.bordo,textAlign:"center"}}>
+        <div style={{fontWeight:900,fontSize:FS.title,marginBottom:8,fontFamily:"'Barlow Condensed','Barlow',sans-serif",textTransform:"uppercase",letterSpacing:1}}>La partita si è fermata</div>
+        <div style={{color:TINTE.sec,lineHeight:1.5,marginBottom:8}}>La tua carriera è al sicuro. Riprova: se si ferma ancora, il dettaglio è nel registro errori (Opzioni, Segnala un problema).</div>
+        <button onClick={()=>this.setState({err:null,info:null})} style={{marginTop:9,padding:"11px 22px",background:TINTE.testo,color:TINTE.bg,border:"none",borderRadius:RAD.sm,cursor:"pointer",fontWeight:800,fontSize:FS.body,fontFamily:"inherit"}}>Riprova</button>
       </div>;
     }
     return this.props.children;

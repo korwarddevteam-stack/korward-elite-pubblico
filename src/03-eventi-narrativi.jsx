@@ -2440,7 +2440,7 @@ const CAREER_MOMENTS=[
      {txt:"😔 «Quante volte ancora...»",ef:{morale:-5,form:-3},mem:"Quel momento ti scosse nel profondo. Non eri di pietra."},
    ]},
   {id:"cm_nazionale_escluso",name:"La Telefonata del CT",
-   trigger:(p)=>p.proStatus==="pro"&&(p.nationalCaps||0)>=5&&!(p.euroMondiale&&p.euroMondiale.active)&&!(p.nationsCupQueue&&p.nationsCupQueue.active&&!p.nationsCupQueue.done)&&!(p.calendar||[]).some(m=>m&&m.type==="national"&&!m.played)&&fuoriCT1485(p)/* [giro 1485] solo se sei davvero fuori dalla lista */ /* [7.161.0 M3] mai «escluso dalla lista» mentre GIOCHI il torneo o hai una convocazione in calendario */,
+   trigger:(p)=>p.proStatus==="pro"&&(p.nationalCaps||0)>=5&&!(p.euroMondiale&&p.euroMondiale.active)&&!(p.nationsCupQueue&&p.nationsCupQueue.active&&!p.nationsCupQueue.done)&&!(p.calendar||[]).some(m=>m&&m.type==="national"&&!m.played)&&fuoriCT1485(p)&&dopoLista4149(p)/* [giro 1485] solo se sei davvero fuori dalla lista */ /* [7.161.0 M3] mai «escluso dalla lista» mentre GIOCHI il torneo o hai una convocazione in calendario */,
    prob:0.04,
    txt:"📞 Il CT ti chiama personalmente: «Non sei nella lista per il prossimo torneo. So che fa male. Devi tornare al top.»",
    choices:[
@@ -3191,8 +3191,8 @@ function sfuma3814(p){try{if(!_g3814()||!p||(p.proStatus||"u18")!=="pro"||p.reti
   const T=torneo3818(p);
   if(T&&W>=2&&W<=5){
     const tm=(p.teammates||[]).filter(m=>m&&m.name).sort((a,b)=>(b.bond||0)-(a.bond||0)||String(a.name).localeCompare(String(b.name)))[R?1:0];
-    const chi=tm?tm.name:((p.coach&&p.coach.name)||"Un compagno"),dove=T.tipo==="Mondiale"?"al Mondiale":"all'Europeo",gol=T.gol>0?(T.gol===1?" E quel gol l'abbiamo visto tutti.":" E quei "+T.gol+" gol li abbiamo visti tutti."):"";
-    const txt=T.vinto?chi+" ti salta addosso appena entri nello spogliatoio: «Campione "+(T.tipo==="Mondiale"?"del mondo":"d'Europa")+"!"+gol+" Adesso però qui si riparte da zero.»"
+    const chi=tm?tm.name:((p.coach&&p.coach.name)||"Un compagno"),dove=T.tipo==="Mondiale"?"al Mondiale":T.tipo===SUD4140?"alla Coppa del Sudamerica":"all'Europeo",gol=T.gol>0?(T.gol===1?" E quel gol l'abbiamo visto tutti.":" E quei "+T.gol+" gol li abbiamo visti tutti."):"";
+    const txt=T.vinto?chi+" ti salta addosso appena entri nello spogliatoio: «Campione "+(T.tipo==="Mondiale"?"del mondo":T.tipo===SUD4140?"del Sudamerica":"d'Europa")+"!"+gol+" Adesso però qui si riparte da zero.»"
       :T.fase==="Finale"?chi+" ti aspetta al campo: «La finale persa "+dove+" brucia, lo so. Ma ci sei arrivato."+gol+" Adesso riportala qui, quella fame.»"
       :chi+" ti viene incontro: «Ti ho visto "+dove+(T.fase==="Girone"?", fuori nel girone":", fuori "+(T.fase==="Semifinale"?"in semifinale":"agli "+T.fase.toLowerCase()).replace("agli quarti","ai quarti"))+"."+gol+" Brutta estate, ma qui nessuno te lo fa pesare: pensiamo al campionato.»";
     return{campi:{torneo3818:{s:S,c:1}},txt:"🌍 "+txt,diario:{season:S,week:W,type:"story",e:"🌍",headline:"Di ritorno "+dove,body:txt,color:"#6366f1"}};}
@@ -3202,7 +3202,7 @@ function sfuma3814(p){try{if(!_g3814()||!p||(p.proStatus||"u18")!=="pro"||p.reti
 function torneo3818(p){try{if(typeof window!=="undefined"&&window.__CPM_NO_G3818)return null;const S=p.season||1,P=S-1;
   if(P<1||(p.torneo3818&&p.torneo3818.s===S))return null;
   const ORD=["Girone","Ottavi","Quarti","Semifinale","Finale"];let tipo=null,fase=-1,gol=0,n=0;
-  (p.natHistory||[]).forEach(h=>{if(!h||(h.season||0)!==P||h.assente)return;const m=/^(Europeo|Mondiale) · (.+)$/.exec(String(h.comp||""));if(!m)return;
+  (p.natHistory||[]).forEach(h=>{if(!h||(h.season||0)!==P||h.assente)return;const m=/^(Europeo|Mondiale|Coppa del Sudamerica) · (.+)$/.exec(String(h.comp||""));if(!m)return;
     tipo=m[1];n++;gol+=h.goals||0;fase=Math.max(fase,ORD.indexOf(m[2]));});
   if(!tipo||!n||fase<0)return null;
   const vinto=(p.trophies||[]).some(t=>t&&t.type==="int"&&(t.season||0)===P&&t.league===tipo);
