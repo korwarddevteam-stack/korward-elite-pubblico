@@ -9,7 +9,7 @@ import { startServer, launchBrowser, installCdnRoutes, sleep } from './lib/harne
 const save = JSON.parse(fs.readFileSync(new URL('./fixtures/save-190-s12-ovr93.json', import.meta.url)));
 const NOMI = (process.env.CPM_NOMI || 'p926-0,p926-1').split(','), PAR = Math.max(1, +(process.env.CPM_PAR || 2));
 const ROSSO = !!process.env.CPM_ROSSO, SPEED = process.env.CPM_SPEED || '2', CAP = +(process.env.CPM_CAP || 480000);
-export async function partite926(nomi = NOMI, { rosso = ROSSO, par = PAR } = {}) {
+export async function partite926(nomi = NOMI, { rosso = ROSSO, par = PAR, init = null, leggi = null, ogni = null, cap = CAP } = {}) {
   const srv = await startServer(); const url = `http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`; const b = await launchBrowser();
   async function partita(voce, idx) {
     const [nome, semeS] = String(voce).split(':'); const seme = semeS ? +semeS : idx + 1;/* «nome:seme»: la stessa partita anche fuori dall'elenco completo */
@@ -22,6 +22,7 @@ export async function partite926(nomi = NOMI, { rosso = ROSSO, par = PAR } = {})
     if (!process.env.CPM_EROE_PUN1147 && pl.stats) { pl.stats.tecnica = Math.min(+pl.stats.tecnica || 60, 40); pl.stats.tiro = Math.min(+pl.stats.tiro || 60, 40); }
     await page.addInitScript(([s, sp, r]) => { window.__CPM_GLB = false; window.__CPM_REC = true; window.__CPM_PRESENT = 1; window.__CPM_OST926 = 1;/* [giro 3305] ogni punizione vicina si calcia in porta (solo banco, uguale nei due bracci): nelle partite di prova ne capitava una sola */ if (r) window.__CPM_NO_G926 = 1;
       localStorage.setItem('cpm-match-speed', sp); localStorage.setItem('cpm-v3', JSON.stringify(s)); }, [sv, SPEED, rosso]);
+    if (init) await page.addInitScript(init);/* [giro 4155] il testimone di chi importa la partita */
     const t0 = Date.now();
     try {
       await page.goto(url, { waitUntil: 'load', timeout: 90000 });
@@ -34,15 +35,17 @@ export async function partite926(nomi = NOMI, { rosso = ROSSO, par = PAR } = {})
       await page.evaluate((s) => window.__CPM_AUTOPLAY && window.__CPM_AUTOPLAY(true, { seed: s, policy: 'seeded', tickMs: 150 }), seme);
     } catch (e) { await ctx.close(); return { nome, err: 'apertura: ' + String(e.message).slice(0, 120) }; }
     let ph = ''; const vis = []; const visti = new Set();
-    while (Date.now() - t0 < CAP) {
+    while (Date.now() - t0 < cap) {
       const s = await page.evaluate(() => { const V = document.querySelector('[data-cpm="visione204"]'); return { ph: window.__CPM_PHASE && window.__CPM_PHASE(), vis: V ? V.innerText.replace(/\s+/g, ' ') : null }; }).catch(() => ({}));
       ph = s.ph || ph; if (s.vis) { const k = s.vis; if (!visti.has(k)) { visti.add(k); vis.push({ txt: k, ph: s.ph }); } }
+      if (ogni) await ogni(page, nome, s).catch(() => {});
       if (ph === 'ended' || ph === 'ceremony') break; await sleep(300);
     }
     const R = await page.evaluate(() => ({ m: window.__CPM_PUN926M || [], w: (window.__CPM_PUN926 || []).map(w => ({ key: w.key, esito: w.esito, u: w.u, fd: w.fd, spot: w.spot, ball: w.ball, muro: (w.muro || []).filter(Boolean).map(q => [q.x, q.z]), km: w.km ? [w.km.x, w.km.z] : null })),
       pun: (() => { try { return window.__CPM_MOTORE_OBJ()._cfg.eroe.pun || null; } catch (e) { return null; } })() })).catch(e => ({ err: String(e.message) }));
+    const X = leggi ? await page.evaluate(leggi).catch(e => ({ err: String(e.message) })) : null;
     await ctx.close();
-    return { nome, fine: ph, s: Math.round((Date.now() - t0) / 1000), errs: errs.length, errTxt: errs.slice(0, 3), vis, ...R };
+    return { nome, x: X, fine: ph, s: Math.round((Date.now() - t0) / 1000), errs: errs.length, errTxt: errs.slice(0, 3), vis, ...R };
   }
   const res = []; let next = 0;
   async function lav() { while (next < nomi.length) { const i = next++; const r = await partita(nomi[i], i); res.push(r);
