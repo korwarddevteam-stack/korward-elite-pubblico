@@ -2024,12 +2024,11 @@ function parata4088(p){try{if(!_g4088()||!p||(p.proStatus||"u18")!=="pro"||(p.we
     else if(em&&em.active&&!em.done){if(em.phase==="group"&&!(em.groupMatchIdx||0)&&!(em.matches||[]).length&&!_emInAttesa(em,p))t=(em.type==="Mondiale"?"il Mondiale":em.type===SUD4140?"la Coppa del Sudamerica":"l'Europeo");}/* torneo gia' cominciato: la parata resta a fine stagione */
     else{const a=typeof attesa4026==='function'?attesa4026(p):null;if(a&&a.nome)t=/Mondiale/.test(a.nome)?"il Mondiale":/Europeo/.test(a.nome)?"l'Europeo":/Sudamerica/.test(a.nome)?"la Coppa del Sudamerica":/Nazioni/.test(a.nome)?"la Coppa delle Nazioni":"il torneo della Nazionale";}
     if(!t)return null;
-    const di={"l'Europeo":"dell'Europeo","il Mondiale":"del Mondiale","la Coppa delle Nazioni":"della Coppa delle Nazioni","la Coppa del Sudamerica":"della Coppa del Sudamerica"}[t]||"del torneo della Nazionale";
-    return{season:sn,club:c,camp,euroWin:eu,torneo:t,di,isChampion:camp,euro:eu?p.euro:null};}catch(_e){return null;}}
-/* la parata vista: la riga di registro e il diario dicono che e' venuta prima della partenza */
+    return{season:sn,club:c,camp,euroWin:eu,torneo:t,isChampion:camp,euro:eu?p.euro:null};}catch(_e){return null;}}
+/* la parata vista: registro e diario. [giro 4157 · PO-4384] mai il torneo della Nazionale: la lista non e' ancora uscita */
 function fatta4088(p,d){if(!d)return p;const n=(d.club&&(d.club.n||d.club.name))||"club",sn=d.season||p.season||1,cosa=d.camp&&d.euroWin?"scudetto e coppa europea":d.euroWin?"la coppa europea":"lo scudetto";
-  return{...p,parata4088:sn,log:[`🚌 Parata con i tifosi del ${n} per ${cosa}: adesso ${d.torneo}.`,...(p.log||[])].slice(0,60),
-    diary:capDiary([...(p.diary||[]),{season:sn,week:39,type:"parata4088",e:"🚌",headline:"La città in festa",body:`Parata del ${n} per ${cosa}, prima di partire per ${d.torneo}.`,color:TH.goldText}])};}
+  return{...p,parata4088:sn,log:[`🚌 Parata con i tifosi del ${n} per ${cosa}.`,...(p.log||[])].slice(0,60),
+    diary:capDiary([...(p.diary||[]),{season:sn,week:39,type:"parata4088",e:"🚌",headline:"La città in festa",body:`Parata del ${n} per ${cosa}: la città si è fermata per voi.`,color:TH.goldText}])};}
 function rivela4026(p){const L=p.lista4026,n={...p,vista4026:(p.season||1)+"|"+(p.week||1)};delete n.lista4026;return L&&L.log?{...n,log:[L.log,...(p.log||[])].slice(0,60)}:n;}
 /* nella Home, al posto della prossima partita: la stessa carta per tutti */
 function Lista4026({player,per,nome}){const nd=NAT_DATA[player.nation||"Italia"]||{flag:"🏳️"};
