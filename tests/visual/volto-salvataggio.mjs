@@ -13,8 +13,8 @@ Object.assign(uno.player, { name: 'Marco Riva', avatarId: 2, voltoEroe: 832 }); 
 await p.addInitScript(([a, c, r]) => { if (r) window.__CPM_NO_GVOLTOSALV = 1; localStorage.setItem('cpm-v3', a); localStorage.setItem('cpm-v3-s2', c); }, [JSON.stringify(uno), JSON.stringify(due), ROSSO]);
 await p.goto(`http://localhost:${srv.address().port}/CARRIER-MANAGER-AV.html?cpmtest=1`, { waitUntil: 'load', timeout: 120000 });
 /* si aspettano i due volti disegnati, non un tempo fisso */
-await p.waitForFunction(() => VOLTI23.idx && document.querySelectorAll('.cpm-slots [data-cpm-figurina] img').length >= 2, null, { timeout: 90000 });
-const r = await p.evaluate(() => { const nome = u => String(u || '').split('/').pop(), v = [...document.querySelectorAll('.cpm-slots [data-cpm-figurina] img')].map(i => nome(i.getAttribute('src')));
+await p.waitForFunction(() => VOLTI23.idx && document.querySelectorAll('[data-cpm=titolo3019] [data-cpm-figurina] img').length >= 2, null, { timeout: 90000 });
+const r = await p.evaluate(() => { const nome = u => String(u || '').split('/').pop(), v = [...document.querySelectorAll('[data-cpm=titolo3019] [data-cpm-figurina] img')].map(i => nome(i.getAttribute('src')));
   const dalNome = n => nome(voltoUrl('giocatore', n)); return { v, attesi: [832, candidatiEroe23(5)[0]].map(n => nome(_fileVolto23(n))), nomi: ['Marco Riva', 'Luca Neri'].map(dalNome) }; });
 await b.close(); srv.close();
 let V = true; for (const [i, k, t] of [[0, 'S', 'volto scelto'], [1, 'V', 'carriera senza volto scelto']]) { const separa = r.attesi[i] !== r.nomi[i], ok = separa && r.v[i] === r.attesi[i]; V = V && ok; console.log(`  ${ok ? '✓' : '✗'} ${k} · ${t}: in scheda ${r.v[i]}, atteso ${r.attesi[i]} (dal nome uscirebbe ${r.nomi[i]}${separa ? '' : ', uguale: la prova non separa'})`); }
