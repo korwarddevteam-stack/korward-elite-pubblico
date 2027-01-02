@@ -11434,7 +11434,7 @@ function SeasonEndScreen({data,player,onNewSeason,onRetire,notifBusy,farewell,av
             <span style={{fontSize:FS.body}}>{d.e||"📌"}</span>
             <div style={{flex:1,minWidth:0}}>
               <div style={{fontSize:FS.caption,fontWeight:800,color:_F2794()?TINTE.testo:d.color||TH.text}}>{d.headline}</div>
-              {d.body&&<div style={{fontSize:FS.caption,color:TH.muted,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{String(d.body).slice(0,90)}</div>}
+              {d.body&&<div style={{fontSize:FS.caption,color:TH.muted,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{window.__LINGUA&&window.__LINGUA.taglia?window.__LINGUA.taglia(String(d.body),90):String(d.body).slice(0,90)}</div>}
             </div>
             <span style={{fontSize:FS.caption,color:TH.faint,flexShrink:0}}>{via2549(2555)?"sett. ":"W"}{d.week||"–"}</span>
           </div>))}

@@ -61,7 +61,7 @@
     c=c.filter(function(o,i){return c.indexOf(o)===i&&(deboli||o.n>8);}).sort(function(a,b){return b.n-a.n;});
     var best=null,bv=1e9;for(var i=0;i<c.length;i++){SPESA++;var m=rx(c[i]).exec(s);if(!m||!conti(c[i],m)||(!deboli&&m.slice(1).some(function(x){return x&&FRASE.test(x);})))continue;var r=riempi(c[i],m,p),v=resti(r);if(v<bv){best=r;bv=v;if(!v)break;}}return best;};
   /* si divide dal separatore piu' forte al piu' debole; il punto resta attaccato alla sua frase */
-  var SEP=[/(\n+)/,/(\s+(?=[«“])|(?<=[»”])\s+)/,/(\s+·\s+|\s+\|\s+)/,/((?<=[.!?…][»”"')]*)(?<![\s(]\p{Lu}\.)(?<!^\p{Lu}\.)\s+(?=[^\p{Ll}\s]))/u,/(\s+[—–→←]\s+)/,/(:\s+)/,/(,\s+|\s*[()«»"“”/]\s*|\s+\+\s*)/];
+  var SEP=[/(\n+)/,/(\s+(?=[«“])|(?<=[»”])\s+)/,/(\s+·\s+|\s+\|\s+)/,/((?<=[.!?…][»”"')]*)(?<![\s(]\p{Lu}\.)(?<!^\p{Lu}\.)\s+(?=[^\p{Ll}\s]))/u,/(\s+[—–→←]\s+)/,/(:\s+)/,/(")/,/(,\s+|\s*[()«»"“”/]\s*|\s+\+\s*)/];
   /* a pezzi, ma prima si cerca il tratto piu' lungo che nel dizionario sta intero */
   var INT=new Map();
   var intero=function(t,p){var c=INT.get(t);if(c!==undefined)return c;c=intero0(t,p);if(INT.size>5000)INT.clear();INT.set(t,c);return c;};
@@ -76,6 +76,7 @@
     if(s in ES)return ES[s];
     var g;if(/^[VNP](?: [VNP])+$/.test(s))return s.replace(/[VNP]/g,function(c){return {V:'W',N:'D',P:'L'}[c];});
     if(/^\d+V \d+N \d+P$/.test(s))return s.replace('V','W').replace('N','D').replace('P','L');
+    if((g=/^([A-Z]{2,4}) · ([tc])$/.exec(s)))return g[1]+' · '+(g[2]==='c'?'h':'a');/* in casa, in trasferta: home, away */
     if((g=/^(\d\d) anni$/.exec(s))&&+g[1]>14)return 'aged '+g[1];
     if((g=/^([^.!?:·]+?)(\s+\d+\s?[-–]\s?\d+\s+)([^.!?:·\d]+)$/.exec(s))&&!/ [a-zà-ù]/.test(s))return tr(g[1],p+1)+g[2]+tr(g[3],p+1);
     var t=s.trim(),pre,post;if(t!==s){pre=s.slice(0,s.indexOf(t));post=s.slice(pre.length+t.length);return pre+tr(t,p)+post;}
@@ -147,7 +148,14 @@
     /* un componente che restituisce una stringa (EmoText) non passa da createElement: React ne fa un nodo di testo */
     var cT=Document.prototype.createTextNode;Document.prototype.createTextNode=function(v){return cT.call(this,typeof v==='string'&&v.length>1?tr(v):v);};
     var dV=Object.getOwnPropertyDescriptor(Node.prototype,'nodeValue');Object.defineProperty(Node.prototype,'nodeValue',{configurable:true,enumerable:true,get:dV.get,set:function(v){dV.set.call(this,typeof v==='string'&&v.length>1&&!(this.parentNode&&fuori(this.parentNode))?tr(v):v);}});
-    Object.defineProperty(HTMLElement.prototype,'innerText',{configurable:true,enumerable:true,get:function(){var s=dI.get.call(this);if(!LET.test(s))return s;testi(this,function(x){var a=x.trim(),b=a&&indietro(a);if(b&&b!==a){if(s.indexOf(a)>=0)s=s.replace(a,function(){return b;});else if(s.indexOf(a.toUpperCase())>=0)s=s.replace(a.toUpperCase(),function(){return b.toUpperCase();});}});return s;},
+    /* [giro 3413 · PO-3640] si va nell'ordine della pagina e si cambiano solo pezzi interi: prima ogni «L» della forma (una sconfitta) cambiava la prima L
+       di tutto il blocco riletto («Deutsche Siga», «Vorldwide» nella rilettura, mai a schermo) */
+    var ALNUM=/[\p{L}\p{N}]/u,nascosto=function(e){try{return e.checkVisibility?!e.checkVisibility({checkVisibilityCSS:true}):false;}catch(_e){return false;}};
+    var visti=function(n,cb){for(var c=n.firstChild;c;c=c.nextSibling){if(c.nodeType===3){if(c.nodeValue.trim())cb(c.nodeValue);}else if(c.nodeType===1&&!fuori(c)&&!nascosto(c))visti(c,cb);}};
+    var trova=function(s,a,da){for(var i=s.indexOf(a,da);i>=0;i=s.indexOf(a,i+1)){if(!(i&&ALNUM.test(s[i-1])&&ALNUM.test(a[0]))&&!(s[i+a.length]&&ALNUM.test(s[i+a.length])&&ALNUM.test(a[a.length-1])))return i;}return -1;};
+    Object.defineProperty(HTMLElement.prototype,'innerText',{configurable:true,enumerable:true,get:function(){var s=dI.get.call(this);if(!LET.test(s))return s;var da=0;visti(this,function(x){
+        var a=x.trim().replace(/\s+/g,' '),b=indietro(a),i=trova(s,a,da);if(i<0){a=a.toUpperCase();b=b.toUpperCase();i=trova(s,a,da);}if(i<0)return;
+        if(b!==a)s=s.slice(0,i)+b+s.slice(i+a.length);da=i+b.length;});return s;},
       set:function(v){dI.set.call(this,typeof v==='string'?tr(v):v);}});
     Object.defineProperty(Element.prototype,'innerHTML',{configurable:true,enumerable:true,get:dH.get,set:function(v){dH.set.call(this,fuori(this)?v:html(v));}});
     var gA=Element.prototype.getAttribute,sA=Element.prototype.setAttribute;
@@ -158,5 +166,7 @@
   [Number.prototype,Date.prototype].forEach(function(P){['toLocaleString','toLocaleDateString','toLocaleTimeString'].forEach(function(k){var o=P[k];if(!o)return;P[k]=function(l,x){return o.call(this,typeof l==='string'&&/^it/.test(l)?'en-GB':l,x);};});});
   ['alert','confirm'].forEach(function(k){var o=W[k];W[k]=function(m){return o.call(W,typeof m==='string'?tr(m):m);};});
   document.documentElement.lang='en';
-  W.__LINGUA={codice:'en',tr:tr,installa:installa,indietro:indietro,resti:resti,messaggi:Object.keys(D).length};
+  /* [giro 3413 · PO-3640] chi accorcia un testo a mano lo fa dopo la traduzione: un pezzo tagliato non sta nel dizionario */
+  var taglia=function(s,n){var r=tr(s).slice(0,n);if(!MEM.has(r))MEM.set(r,r);return r;};
+  W.__LINGUA={codice:'en',tr:tr,taglia:taglia,installa:installa,indietro:indietro,resti:resti,messaggi:Object.keys(D).length};
 })();

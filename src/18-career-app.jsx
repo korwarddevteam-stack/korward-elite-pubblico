@@ -667,7 +667,7 @@ function tasti2758(n){let k=0;const w=(x)=>{if(!x)return;if(Array.isArray(x)){x.
 /* la voce dell'elenco ricavata dal riquadro: simbolo, titolo, una riga di contesto, corpo senza cornice ne' titolo ripetuto */
 function voce2758(k,node,o){const v={k,node,...(o||{})};try{if(React.isValidElement(node)&&node.type===Card){const f=cardInFinestra230(node),em=/^\s*((?:\p{Extended_Pictographic}|\p{Emoji_Presentation})(?:\uFE0F|\u200D(?:\p{Extended_Pictographic}|\p{Emoji_Presentation}))*)\s*/u;
     let t=testo2758(f.title),b=testo2758(f.body);const mt=t.match(em),mb=b.match(em);if(mt)t=t.slice(mt[0].length);if(mb)b=b.slice(mb[0].length);
-    v.e=v.e||(mt&&mt[1])||(mb&&mb[1])||"⚡";v.t=v.t||t||"Una scelta da fare";if(v.s==null)v.s=(grassetto2758(f.body)||b).slice(0,90);if(tasti2758(node)<2)v.apri=true;
+    v.e=v.e||(mt&&mt[1])||(mb&&mb[1])||"⚡";v.t=v.t||t||"Una scelta da fare";if(v.s==null){const x=grassetto2758(f.body)||b,L=window.__LINGUA;v.s=L&&L.taglia?L.taglia(x,90):x.slice(0,90);}/* [giro 3413 · PO-3640] in inglese si traduce la frase intera e poi si accorcia */if(tasti2758(node)<2)v.apri=true;
     const dt={};Object.keys(node.props).forEach(x=>{if(/^data-/.test(x))dt[x]=node.props[x];});
     v.corpo=v.corpo||<div {...dt} style={{padding:SP.md,background:TH.card}}>{f.body}{f.footer?<div style={{marginTop:SP.sm}}>{f.footer}</div>:null}</div>;
     if(node.props.momento!=null)v.node=React.cloneElement(node,{momentoAperto:true});}}catch(_e){}
