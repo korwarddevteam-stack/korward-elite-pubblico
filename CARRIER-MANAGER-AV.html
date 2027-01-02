@@ -111662,7 +111662,7 @@ const getThisWeekMatchday=()=>{
     try{if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST))(window.__CPM_G1006=window.__CPM_G1006||[]).push({w:player.week||1,az,dec:coachDecision.status,modo:player.modoPartita903||null});}catch(_e){}
     if(az==="simula"){if(simula302&&!player.injured&&_gSimConf()){const _md=showMatchPrompt;_simConf.chiedi({opp:_md.opponentName,comp:compSimConf(_md,_enSimConf())},()=>_sim(null),()=>{setSimula302(false);setShowMatchPrompt(null);});return;}return _sim(null);}/* [conferma Simula · Antonio 31/12] il Simula della Home chiede prima conferma (rosso __CPM_NO_GSIMCONF) */
     if(az==="primavera")return _sim("Questa settimana la Primavera gioca senza di te");
-    if(az==="squalifica")return _sim("Sei squalificato: la partita viene simulata");
+    if(az==="squalifica")return _sim((!showMatchPrompt.opponentName||(typeof window!=='undefined'&&window.__CPM_NO_G3920))?"Sei squalificato: la partita viene simulata":"Sei squalificato: la partita contro "+showMatchPrompt.opponentName+" ("+compSimConf(showMatchPrompt,false)+") viene simulata");/* [giro 3920] il toast dice QUALE partita (avversario e competizione), non solo «la partita» */
     if(az==="non_convocato")return _sim(coachDecision.reason?("Non convocato: "+coachDecision.reason):"Non convocato: la partita viene simulata");
     const _mem903=(_g903()&&_g1027()&&["intera","salta","solo"].includes(player.modoPartita903)&&showMatchPrompt.type!=="national"&&!_c912)?player.modoPartita903:null;
     modoChiesto903Ref.current=_mem903;
