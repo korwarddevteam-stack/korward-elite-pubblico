@@ -1,10 +1,10 @@
 {
-  "versione": "7.999.863",
-  "precedente": "7.999.862",
+  "versione": "7.999.864",
+  "precedente": "7.999.863",
   "quando": "2026-12-31T10:00:00Z",
   "tag": null,
   "modo": "manuale-PO",
   "corsa_treno": "gate completo sul ramo",
-  "nota": "Schermata iniziale nuova: le carriere scorrono di lato, tasti e barra in basso gli stessi del gioco, lingua nella testata delle Opzioni, volto giusto nella scheda del salvataggio.",
+  "nota": "Copertina nuova della schermata iniziale (4154).",
   "data": "2026-12-21T12:10:00Z"
 }
