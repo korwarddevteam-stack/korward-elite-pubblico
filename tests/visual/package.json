@@ -1599,6 +1599,7 @@
     "lotteria-191": "node lotteria-191.mjs",
     "piazzato-204": "node piazzato-204.mjs",
     "punizione-926": "node punizione-926.mjs",
+    "gol-visione-4155": "node gol-visione-4155.mjs && CPM_ROSSO=1 node gol-visione-4155.mjs",
     "punizione-932": "node punizione-932.mjs",
     "punizione-1129": "node punizione-1129.mjs",
     "tabellone-214": "node tabellone-214.mjs",

@@ -806,7 +806,7 @@ function creaMotorePossesso(cfg){const _W14=_interruttori1336(cfg);/* [giro 1336
     const adv=advDi(P.x,l);const mx=Math.max(0.5,(100-adv)*1.05),my=Math.abs(P.y-50)*0.68;const dist=_ip(mx,my);
     const ang=Math.max(0.02,Math.atan2(7.32*mx,mx*mx+my*my-3.66*3.66<0?0.01:mx*mx+my*my-3.66*3.66));
     let x=1/(1+Math.exp(-(K2.xg0+K2.xgAng*ang-K2.xgDist*dist)));
-    if(intent==='freekick')x=Math.min(x,0.06);if(intent==='header')x*=K2.testa;
+    if(intent==='freekick'){if(_W14.__CPM_GOLPUN4155&&(new URLSearchParams(window.location.search||'')).get('cpmtest')==='1')return 0.9;/* [giro 4155] solo banco: la punizione calciata in porta finisce quasi sempre in gol */x=Math.min(x,0.06);}if(intent==='header')x*=K2.testa;
     x*=(press<2?0.75:press<4?0.9:1);x*=Math.exp(K2.forzaXg*vantDi(l));return clamp(x,0.005,0.9);};
   const esitoTiroV2=(P,intent,ctx)=>{const pr=(ctx&&ctx.pressRaw!=null)?ctx.pressRaw:4;let xg=xgV2(P,intent,pr);
     /* [7.999.129 PO-202, decisione PO 04/10 «entrambe le leve, a meta'»] Nella partita VISSUTA (cfg.fin202) i tiri degli avversari sono
