@@ -39,3 +39,16 @@ Parole di Antonio: «ma non è meglio a scorrimento? altrimenti la scritta sale 
 - **Guardiano** `locandina-4153`, sezioni nuove: V (logo fermo e sotto il volto con 0-3 carriere a 384x758, 360x640, 412x915), B (barra uguale a quella della carriera), A (dito, puntini, scheda che spunta, frecce, Invio).
 - LEZIONE: `Input.synthesizeScrollGesture` non muove uno scorrimento orizzontale su questo banco; il dito si prova con `Input.dispatchTouchEvent`.
 - Non girati: gate completo, sentinelle. Gia' rossi su main: prima-partita-237, tocco-213.
+
+## Seguito: la copertina (2/1/2027)
+
+Parole di Antonio, 01:10 di Roma: «spingi sull'immagine di copertina della schermata iniziale, è il biglietto da visita iniziale». Fra tre copertine montate nella schermata vera (1 rovesciata, 2 il 10 di spalle, 3 primo piano) ha scritto «2» alle 01:27, poi «Cura i dettagli!».
+
+- File nuovo `assets/apertura/locandina-<impronta>.webp`, 864x1728, circa 79 KB (la foto di prima, `foto-3.jpg`, ne pesa 124 e resta al filmato d'apertura). L'impronta nel nome serve perché `sw.js` non riscarica un nome uguale.
+- Calciatore, curva e stadio sono girati nel 3D del gioco (partita vera, notte, esultanza «arms_up»); fari, fumo, coriandoli, sfocatura e vignettatura sono aggiunti al montaggio. Il volto non si vede, quindi vale per qualsiasi calciatore.
+- Dettagli corretti dopo averla ingrandita: controluce troppo bianco su maglia e gambe, contorni a scalini (calciatore girato al doppio e ridotto), nome sulla maglia incurvato dalle braccia alzate e ora quasi dritto, coriandoli con bordo scuro, rettangoli rossi grandi dei coriandoli del gioco tolti, corpo all'86% così con le carriere le mani stanno sotto i tasti della lingua a 384x758.
+- Limite: a 360x640 con le carriere le mani restano in parte dietro i tasti.
+- Se il file non arriva torna `foto-3.jpg`. Interruttore rosso `__CPM_NO_COPERTINA4153`.
+- `locandina-4153` ha due prove in più (K): il file nuovo si vede, e senza file torna la foto di prima.
+- Non girati: gate completo, sentinelle, griglia-mobile (cambia una sola immagine).
+- Voce nuova: copertina della schermata iniziale. Il numero lo assegna il treno.
