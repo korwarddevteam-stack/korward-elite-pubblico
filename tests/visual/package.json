@@ -3068,6 +3068,7 @@
     "battito-3977": "node battito-3977.mjs",
     "applausi-3150": "node applausi-3150.mjs",
     "lite-mani-3151": "node lite-mani-3151.mjs",
+    "lite-mani-dentro": "node lite-mani-dentro.mjs",
     "mani-attesa-3152": "node mani-attesa-3152.mjs",
     "braccia-vere-3197": "node braccia-vere-3197.mjs",
     "braccia-sempre-3199": "node braccia-sempre-3199.mjs",
