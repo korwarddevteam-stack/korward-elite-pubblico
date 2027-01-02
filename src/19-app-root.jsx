@@ -1781,15 +1781,14 @@ class RootErrorBoundary extends React.Component{
   render(){
     if(!this.state.err)return this.props.children;
     return(
-      <div style={{position:"fixed",inset:0,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:16,padding:24,background:"#0f172a",color:"#e2e8f0",fontFamily:"'Barlow','Segoe UI',sans-serif",textAlign:"center",zIndex:99999}}>
-        <div style={{fontSize:42}}>⚠️</div>
-        <div style={{fontSize:FS.title,fontWeight:900}}>Qualcosa è andato storto</div>
-        <div style={{fontSize:FS.body,maxWidth:360,opacity:0.85,lineHeight:1.5}}>La tua carriera è <b>al sicuro</b> sul dispositivo. Ricarica per riprendere da dove eri; puoi anche tornare al menu o scaricare un backup di sicurezza.</div>
+      <div style={{position:"fixed",inset:0,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:16,padding:24,background:TINTE.bg,color:TINTE.testo,fontFamily:"'Barlow','Segoe UI',sans-serif",textAlign:"center",zIndex:99999}}>
+        <div style={{fontSize:FS.title,fontWeight:900,fontFamily:"'Barlow Condensed','Barlow',sans-serif",textTransform:"uppercase",letterSpacing:1}}>Qualcosa è andato storto</div>
+        <div style={{fontSize:FS.body,maxWidth:360,color:TINTE.sec,lineHeight:1.5}}>La tua carriera è <b>al sicuro</b> sul dispositivo. Ricarica per riprendere da dove eri; puoi anche tornare al menu o scaricare un backup di sicurezza.</div>
         <div style={{display:"flex",gap:10,flexWrap:"wrap",justifyContent:"center",marginTop:6}}>
-          <button onClick={()=>location.reload()} style={{padding:"11px 22px",borderRadius:RAD.sm,border:"none",background:"#2563eb",color:"#fff",fontWeight:800,fontSize:FS.body,cursor:"pointer",fontFamily:"inherit"}}>↻ Ricarica</button>
-          <button onClick={()=>{try{localStorage.setItem("cpm-active","");localStorage.setItem("cpm-match-resume","");}catch(e){}location.reload();}} style={{padding:"11px 22px",borderRadius:RAD.sm,border:"1px solid #334155",background:"transparent",color:"#e2e8f0",fontWeight:700,fontSize:FS.body,cursor:"pointer",fontFamily:"inherit"}}>🏠 Torna al menu</button>{/* [7.149.0] azzera l'auto-ripresa (carriera + partita) → il boot torna alla home: valvola anti crash-loop */}
-          <button onClick={()=>this._backup()} style={{padding:"11px 22px",borderRadius:RAD.sm,border:"1px solid #334155",background:"transparent",color:"#e2e8f0",fontWeight:700,fontSize:FS.body,cursor:"pointer",fontFamily:"inherit"}}>📁 Scarica backup</button>
-          {!_no168()&&<button data-cpm="crash-log-168" onClick={()=>esportaErrLog168()} style={{padding:"11px 22px",borderRadius:RAD.sm,border:"1px solid #334155",background:"transparent",color:"#e2e8f0",fontWeight:700,fontSize:FS.body,cursor:"pointer",fontFamily:"inherit"}}>🧾 Esporta registro errori</button>}{/* [PO-168] da passare allo sviluppo */}
+          <button onClick={()=>location.reload()} style={{padding:"11px 22px",borderRadius:RAD.sm,border:"none",background:TINTE.testo,color:TINTE.bg,fontWeight:800,fontSize:FS.body,cursor:"pointer",fontFamily:"inherit"}}>Ricarica</button>
+          <button onClick={()=>{try{localStorage.setItem("cpm-active","");localStorage.setItem("cpm-match-resume","");}catch(e){}location.reload();}} style={{padding:"11px 22px",borderRadius:RAD.sm,border:"1px solid #3a4150",background:TINTE.tasto,color:TINTE.testo,fontWeight:700,fontSize:FS.body,cursor:"pointer",fontFamily:"inherit"}}>Torna al menu</button>{/* [7.149.0] azzera l'auto-ripresa (carriera + partita) → il boot torna alla home: valvola anti crash-loop */}
+          <button onClick={()=>this._backup()} style={{padding:"11px 22px",borderRadius:RAD.sm,border:"1px solid #3a4150",background:TINTE.tasto,color:TINTE.testo,fontWeight:700,fontSize:FS.body,cursor:"pointer",fontFamily:"inherit"}}>Scarica backup</button>
+          {!_no168()&&<button data-cpm="crash-log-168" onClick={()=>esportaErrLog168()} style={{padding:"11px 22px",borderRadius:RAD.sm,border:"1px solid #3a4150",background:TINTE.tasto,color:TINTE.testo,fontWeight:700,fontSize:FS.body,cursor:"pointer",fontFamily:"inherit"}}>Esporta registro errori</button>}{/* [PO-168] da passare allo sviluppo */}
         </div>
       </div>
     );
