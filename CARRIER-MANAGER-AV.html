@@ -16498,7 +16498,7 @@ function _no871(){try{return typeof window!=='undefined'&&!!window.__CPM_NO_G871
 function _mix871(x){x=(x>>>0);x^=x>>>16;x=Math.imul(x,0x7feb352d);x^=x>>>15;x=Math.imul(x,0x846ca68b);x^=x>>>16;return x>>>0;}
 function seme871(club,season){const h=_mix871(hashStr(((club&&club.id)||"x")+"|spogliatoio871|"+(season||1)));return{on:h%100<34,week:5+(h>>>8)%9};}
 function anniClub871(club,season,i){const ss=Math.max(1,season||1);const ph=Math.abs(hashStr((club?.id||"x")+"_ph_"+i))%7;
-  {const a=arr3244(club,i,ss);if(a)return ss-a.s+1;}
+  {const a=arr3244(club,i,ss);if(a)return ss-a.s+1+(a.resta?Math.max(1,a.anni||1):0);}/* [giro 4161] chi non se n'e' mai andato tiene i suoi anni */
   {const r=_dep878(club,i,ss);if(r){const g=Math.floor((ss+ph)/7),g0=Math.floor((r.s+ph)/7);if(g<=g0+1)return ss-r.s+1;}}/* [giro 878] chi e' arrivato al posto del ceduto conta dalla stagione della cessione */
   return ((ss+ph)%7)+1;}
 function senatori871(club,season){try{
@@ -16604,6 +16604,23 @@ function arr3244(club,i,ss){if(!_PART878.length||_no3244())return null;const id=
 function registro3244(p){try{if(_no3244())return[];const out=[];for(const r of (p&&p.exArrivi)||[]){if(!r||!r.cl||!(r.slot>=0)||!r.nome)continue;
   out.push({...r,arr:1});if(r.daId&&r.daSlot>=1)out.push({cl:r.daId,slot:r.daSlot,s:r.s,nome:r.nome,a3244:1});}return out;}catch(_e){return[];}}
 function _club3244(id,n){return CLUBS.find(c=>c&&!c.isU18&&((id&&c.id===id)||(!id&&c.n===n)))||null;}
+/* [giro 4161 · PO-4388, Antonio 02/01 «Non ho capito, non era già in squadra con me??»] CEDUTO E RICOMPRATO NELLA STESSA ESTATE. Al cambio di
+   stagione partenze437 cedeva un compagno dello spogliatoio (Espinosa, Manchester → Tyneside) e una settimana dopo acquisto3244 lo ricomprava
+   dallo stesso club: «Nuovo acquisto · Torna Espinosa» di uno che a giugno era ancora in rosa. Ora il ceduto sta via almeno una stagione intera.
+   Carriere gia' iniziate: ripara4161 trova quei ritorni (stesso club, stagione dopo la cessione) e li trasforma in «non se n'e' mai andato»
+   (resta:1): il giocatore resta in rosa coi suoi anni, spariscono solo la cessione e il ritorno raccontati. Rosso window.__CPM_NO_G4161. */
+function _no4161(){try{return typeof window!=='undefined'&&!!window.__CPM_NO_G4161;}catch(_e){return false;}}
+function ripara4161(p){try{
+  if(_no4161()||!p||!Array.isArray(p.exArrivi)||!p.exArrivi.length)return p;
+  const via=[];const exArrivi=p.exArrivi.map(r=>{if(!r||r.resta||r.gia)return r;
+    const x=(p.exCompagni437||[]).find(y=>y&&y.nome===r.nome&&y.tipo==="tornato"&&y.s===r.s-1&&y.da===r.insieme);if(!x)return r;
+    const c=_club3244(null,r.insieme);if(!((c&&c.id===r.cl)||(p.club&&p.club.id===r.cl&&p.club.n===r.insieme)))return r;
+    via.push({n:r.nome,s:r.s});return{...r,resta:1};});
+  if(!via.length)return p;
+  const falso=(d)=>!!d&&via.some(v=>(d.season===v.s&&d.headline==="Torna un vecchio compagno · "+v.n)||(d.season===v.s-1&&d.week===38&&String(d.headline||"").indexOf(v.n+" passa ")===0));
+  const o={...p,exArrivi,exCompagni437:p.exCompagni437.filter(y=>!(y&&y.tipo==="tornato"&&via.some(v=>v.n===y.nome&&v.s-1===y.s))),diary:(p.diary||[]).filter(d=>!falso(d))};
+  if(p.saluti437&&Array.isArray(p.saluti437.list))o.saluti437={...p.saluti437,list:p.saluti437.list.filter(y=>!(y&&via.some(v=>v.n===y.nome&&v.s===p.saluti437.s)))};
+  return o;}catch(_e){return p;}}
 function acquisto3244(p){try{
   if(_no3244()||!p||!p.club||!p.club.id||(p.proStatus||"u18")!=="pro"||p.loan||(p.week||1)>2)return null;
   const sn=p.season||1,cid=p.club.id,chiave=sn+"|"+cid;if(sn<2||p.exArriviS===chiave)return null;
@@ -16613,7 +16630,7 @@ function acquisto3244(p){try{
   const insieme=(n)=>{const L=H.filter(h=>h.clubId!==cid&&Array.isArray(h.mates)&&h.mates.includes(n));return L.length?{club:L[L.length-1].club,id:L[L.length-1].clubId,anni:L.length}:null;};
   const cand=[];
   for(const x of p.exCompagni437||[]){if(!x||x.tipo!=="ceduto"||!x.nome||presi.has(x.nome)||inRosa.has(x.nome)||x.nome===p.name)continue;
-    const da=_club3244(x.clubId,x.club);if(!da)continue;const eta=(x.eta||26)+Math.max(1,sn-(x.s||sn));if(eta>33)continue;
+    const da=_club3244(x.clubId,x.club);if(!da||(!_no4161()&&da.id!==cid&&sn-(x.s||sn)<2)/* [giro 4161] ceduto l'estate appena passata: prima gioca almeno una stagione altrove */)continue;const eta=(x.eta||26)+Math.max(1,sn-(x.s||sn));if(eta>33)continue;
     const vecchio=_club3244(null,x.da)||(H.find(h=>h.club===x.da)?_club3244(H.find(h=>h.club===x.da).clubId):null)||(p.club.n===x.da?p.club:null);if(!vecchio)continue;
     const R=generateTeamRoster(vecchio,x.s||1,true)||[];const k=R.findIndex(q=>q&&q.name===x.nome);if(k<0)continue;
     const st=insieme(x.nome);const anni=Math.max(1,H.filter(h=>h.clubId===vecchio.id&&(h.season||1)<=(x.s||sn)).length);
@@ -16646,7 +16663,7 @@ function applica3244(p,q){if(!p||p.exArriviS===q.chiave)return p;const o={...p,e
   o.diary=capDiary([...(p.diary||[]),{season:p.season||1,week:p.week||1,type:"story",e:"🤝",headline:t.titolo,body:t.corpo,color:"#2563eb"}]);
   return o;}
 /* l'arrivo di QUESTA stagione nel club di adesso (per la presentazione del mercato) */
-function ex3244(p){try{if(_no3244()||!p||!p.club)return[];return(p.exArrivi||[]).filter(a=>a&&a.cl===p.club.id&&a.s===(p.season||1));}catch(_e){return[];}}
+function ex3244(p){try{if(_no3244()||!p||!p.club)return[];return(p.exArrivi||[]).filter(a=>a&&!a.resta&&a.cl===p.club.id&&a.s===(p.season||1));}catch(_e){return[];}}
 /* [giro 3243 · PO-3470, Antonio 27/12 «quando c'è qualche compagno o ex compagno di squadra convocato con me raccontalo»]
    CHI C'E' CON TE IN NAZIONALE. Fonte unica per diario, avviso, partita e scena dei convocati: la rosa vera della Nazionale
    (generateTeamRoster sulla nazionale, giro 947: ogni convocato porta il suo club). Compagno = gioca nel tuo club di adesso; ex = lo
@@ -16727,7 +16744,7 @@ function frasi3243(p,opp){try{
   return out;}catch(_e){return[];}}
 /* uno solo, per la partita: prima il compagno di club, altrimenti l'ex */
 function uno3243(p){const C=convocati3243(p);if(C.club.length)return{...C.club[0],ex:false};return C.ex.length?{...C.ex[0],ex:true}:null;}
-if(typeof window!=='undefined'){try{window.__CPM_AZZ3243={convocati:convocati3243,frasi:frasi3243,acquisto:acquisto3244,applica:applica3244,testo:testo3244,registro:registro3244,partenze:partenze878,registra:partenzeSet878};}catch(_e){}}
+if(typeof window!=='undefined'){try{window.__CPM_AZZ3243={ripara:ripara4161,anni:anniClub871,dellAnno:ex3244,convocati:convocati3243,frasi:frasi3243,acquisto:acquisto3244,applica:applica3244,testo:testo3244,registro:registro3244,partenze:partenze878,registra:partenzeSet878};}catch(_e){}}
 if(typeof window!=='undefined'){try{window.__CPM_SPOGLIATOIO871={seme:seme871,senatori:senatori871,anni:anniClub871,dati:spogliatoio871,perdente:perdente871};}catch(_e){}}
 /* [giro 639 PO-823 · Antonio 05/12 «i numeri dei giocatori delle squadre devono essere personalizzati, non devono andare sempre
    dall'1 all'11»] MISURATO: formazioni (src/13 withNums), campo 2D (src/15, progressivo per squadra), pagelle (_uomo918: i+1),
@@ -113265,6 +113282,7 @@ const getThisWeekMatchday=()=>{
   /* la saga VISIBILE questa settimana: quella gia' in corso col suo episodio maturo, altrimenti la
      prima che si accende dai fatti. Mai due insieme (budget d'attenzione della dashboard). */
   try{partenzeSet878(partenze878(player));}catch(_e){}
+  useEffect(()=>{if(player.exArrivi)setPlayer(p=>ripara4161(p));},[player.exArrivi]);/* [giro 4161] chi era stato ceduto e ricomprato nella stessa estate non se n'e' mai andato */
   useEffect(()=>{try{const q=acquisto3244(player);if(!q)return;/* [giro 3244] il club compra un tuo ex compagno */
     setPlayer(p=>applica3244(p,q));if(q.arrivo){if(_g3243v()){setArrivo3244(q.arrivo);return;}/* [giro 3243 grafica] l'arrivo si vede in faccia */const t=testo3244(q.arrivo);setTimeout(()=>notify(t.avviso,TH.accent),900);}}catch(_e){}},[player.season,player.week,player.club&&player.club.id,player.proStatus]);// eslint-disable-line
   try{eroeClubNaz947(player&&player.proStatus==="pro"&&player.club?player.club.id:null);}catch(_e){}/* [Nazionale dai club] lo slot 10 del club dell'eroe non si convoca *//* [giro 878] la rosa del club sa del senatore ceduto (dato del salvataggio), a ogni disegno */

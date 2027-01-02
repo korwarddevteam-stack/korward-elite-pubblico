@@ -4950,6 +4950,7 @@ const getThisWeekMatchday=()=>{
   /* la saga VISIBILE questa settimana: quella gia' in corso col suo episodio maturo, altrimenti la
      prima che si accende dai fatti. Mai due insieme (budget d'attenzione della dashboard). */
   try{partenzeSet878(partenze878(player));}catch(_e){}
+  useEffect(()=>{if(player.exArrivi)setPlayer(p=>ripara4161(p));},[player.exArrivi]);/* [giro 4161] chi era stato ceduto e ricomprato nella stessa estate non se n'e' mai andato */
   useEffect(()=>{try{const q=acquisto3244(player);if(!q)return;/* [giro 3244] il club compra un tuo ex compagno */
     setPlayer(p=>applica3244(p,q));if(q.arrivo){if(_g3243v()){setArrivo3244(q.arrivo);return;}/* [giro 3243 grafica] l'arrivo si vede in faccia */const t=testo3244(q.arrivo);setTimeout(()=>notify(t.avviso,TH.accent),900);}}catch(_e){}},[player.season,player.week,player.club&&player.club.id,player.proStatus]);// eslint-disable-line
   try{eroeClubNaz947(player&&player.proStatus==="pro"&&player.club?player.club.id:null);}catch(_e){}/* [Nazionale dai club] lo slot 10 del club dell'eroe non si convoca *//* [giro 878] la rosa del club sa del senatore ceduto (dato del salvataggio), a ogni disegno */
