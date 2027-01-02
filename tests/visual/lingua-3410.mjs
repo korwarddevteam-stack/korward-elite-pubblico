@@ -4,7 +4,8 @@
    (2) assets/lingua/en.js corrisponde al dizionario di tools/lingua/diz (tools/lingua-build.mjs --check);
    (3) in inglese le scritte con parole italiane sono al massimo il 2% (club, persone e marchi restano come sono);
    (4) in inglese il gioco rilegge dal DOM le scritte in italiano, e il salvataggio dopo il giro e' lo stesso dell'italiano;
-   (5) zero errori di pagina.
+   (5) zero errori di pagina;
+   (6) un blocco con lettere isolate (la forma V N P) si rilegge intero: «Deutsche Liga» non diventa «Neutsche Piga».
    Prova del rosso: CPM_ROSSO=1 serve un dizionario quasi vuoto e DEVE far cadere (3). Uscita: 0 verde, 1 rosso, 2 non giudicato (= rosso). */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -39,10 +40,15 @@ async function giro(lingua) {
     for (const s of sezioni) { passi.push([s, await clic(`^(${s})\\b`)]); await sleep(450); await libera(); await clic(`^‹ ?${t}`); await sleep(250); }
   }
   await sleep(1200);
+  /* [giro 3413 · PO-3640] (6) una lettera da sola («L», «W» della forma) non deve cambiare le altre parole quando il gioco rilegge il blocco */
+  const riletto = lingua ? await page.evaluate(() => { const d = document.createElement('div'); d.style.cssText = 'position:fixed;left:0;top:0';
+    for (const t of ['Deutsche Liga', 'Worldwide', 'V', 'N', 'P', 'La tua stagione', 'Scegli']) { const x = document.createElement('div'); x.textContent = t; d.appendChild(x); }
+    document.body.appendChild(d); const w = document.createTreeWalker(d, 4), v = []; while (w.nextNode()) v.push(w.currentNode.nodeValue);
+    const o = { schermo: v, letto: d.innerText.split(/\n+/) }; d.remove(); return o; }) : null;
   const r = await page.evaluate(() => ({ motore: !!window.__LINGUA, log: window.__CPM_LINGUA_LOG, save: localStorage.getItem('cpm-v3'), lang: document.documentElement.lang,
     nativo: /native code/.test(Function.prototype.toString.call(Object.getOwnPropertyDescriptor(Node.prototype, 'textContent').get)),
     resti: window.__LINGUA ? Object.values(window.__CPM_LINGUA_LOG).filter(v => window.__LINGUA.resti(v) > 0) : [] }));
-  await ctx.close(); return { ...r, err, chieste, passi };
+  await ctx.close(); return { ...r, riletto, err, chieste, passi };
 }
 const [it, en] = await Promise.all([ROSSO ? null : giro(''), giro('en')]);
 await br.close(); srv.close();
@@ -59,6 +65,9 @@ if (it) {
   if (nuovi.length) guai.push(`nel salvataggio inglese ci sono ${nuovi.length} testi che in italiano non ci sono: ${JSON.stringify(nuovi.slice(0, 5))}`);
 }
 if (en.err.length) guai.push('errori in inglese: ' + en.err.join(' | '));
+if (!ROSSO) { const t = en.riletto; console.log('rilettura', JSON.stringify(t));
+  if (t.letto.join('|') !== 'Deutsche Liga|Worldwide|V|N|P|La tua stagione|Scegli') guai.push('il gioco rilegge male un blocco con lettere isolate: ' + t.letto.join('|'));
+  if (t.schermo[3] !== 'D' || t.schermo[4] !== 'L') guai.push('le lettere della forma non sono tradotte a schermo: ' + t.schermo.join('|')); }
 const n = Object.keys(en.log).length;
 console.log(`scritte in inglese ${n} · con parole italiane ${en.resti.length} · sezioni aperte ${aperti(en)}/${en.passi.length}`);
 for (const x of en.resti.slice(0, 12)) console.log('   ', JSON.stringify(x).slice(0, 160));
