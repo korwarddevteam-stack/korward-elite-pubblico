@@ -2088,15 +2088,21 @@ if(typeof window!=="undefined"){window.__CPM_DSM={dsDelClub,medicoDelClub,parole
    attaccante: e' quello dell'eroe o del rivale. I NOMI restano per indice di slot (la rosa e' la stessa gente).
    Funzione e non costante: la chiama anche l'audit di copyright al caricamento, prima che una const sarebbe pronta. */
 function moduliTab112(){if(moduliTab112._t)return moduliTab112._t;
-  const S=(ro,ln,y,k)=>({ro,ln,y,k});
+  const S=(ro,ln,y,k,r600)=>(r600?{ro,ln,y,k,r600}:{ro,ln,y,k});
   moduliTab112._t={
-    "4-3-3":[S("Difensore",1,12,"D"),S("Difensore",1,38,"D"),S("Terzino",1,62,"D"),S("Terzino",1,88,"D"),S("Mediano",2,25,"M"),S("Centrocampista",2,50,"M"),S("Trequartista",2,75,"M"),S("Ala",3,22,"A"),S("Ala",3,78,"A"),S("Centravanti",3,50,"CF")],
+    /* [giro ruoli-433 · Antonio 02/01/2027 «controlla» sui titolari fuori ruolo] nel 4-3-3 il «Difensore» dello slot 1 stava sulla fascia
+       (y 12: in partita il posto e' quello, tabelle storiche di sagoma112) e il «Terzino» dello slot 3 in mezzo (y 62). Ora i terzini
+       sono sulle fasce e i centrali in mezzo, come negli altri moduli. I posti in partita non cambiano: cambia il nome del ruolo.
+       Il numero di maglia si sceglie ancora col ruolo di prima (`ro600`): nessuno cambia numero. Rosso __CPM_NO_RUOLI433. */
+    "4-3-3":(typeof window!=='undefined'&&window.__CPM_NO_RUOLI433)?[S("Difensore",1,12,"D"),S("Difensore",1,38,"D"),S("Terzino",1,62,"D"),S("Terzino",1,88,"D"),S("Mediano",2,25,"M"),S("Centrocampista",2,50,"M"),S("Trequartista",2,75,"M"),S("Ala",3,22,"A"),S("Ala",3,78,"A"),S("Centravanti",3,50,"CF")]
+      :[S("Terzino",1,12,"D","Difensore"),S("Difensore",1,38,"D"),S("Difensore",1,62,"D","Terzino"),S("Terzino",1,88,"D"),S("Mediano",2,25,"M"),S("Centrocampista",2,50,"M"),S("Trequartista",2,75,"M"),S("Ala",3,22,"A"),S("Ala",3,78,"A"),S("Centravanti",3,50,"CF")],
     "4-4-2":[S("Terzino",1,12,"D"),S("Difensore",1,38,"D"),S("Difensore",1,62,"D"),S("Terzino",1,88,"D"),S("Esterno",2,14,"M"),S("Mediano",2,38,"M"),S("Centrocampista",2,62,"M"),S("Esterno",2,86,"M"),S("Attaccante",3,36,"P"),S("Centravanti",3,64,"P")],
     "3-5-2":[S("Difensore",1,25,"D"),S("Difensore",1,50,"D"),S("Difensore",1,75,"D"),S("Esterno",2,10,"M"),S("Mediano",2,30,"M"),S("Centrocampista",2,50,"M"),S("Mezzala",2,70,"M"),S("Esterno",2,90,"M"),S("Attaccante",3,36,"P"),S("Centravanti",3,64,"P")],
     "4-2-3-1":[S("Terzino",1,12,"D"),S("Difensore",1,38,"D"),S("Difensore",1,62,"D"),S("Terzino",1,88,"D"),S("Mediano",2,36,"DM"),S("Mediano",2,64,"DM"),S("Ala",3,18,"AM"),S("Trequartista",3,50,"AM"),S("Ala",3,82,"AM"),S("Centravanti",4,50,"CF")],
     "5-3-2":[S("Terzino",1,10,"D"),S("Difensore",1,30,"D"),S("Difensore",1,50,"D"),S("Difensore",1,70,"D"),S("Terzino",1,90,"D"),S("Mediano",2,25,"M"),S("Centrocampista",2,50,"M"),S("Mezzala",2,75,"M"),S("Attaccante",3,36,"P"),S("Centravanti",3,64,"P")]};
   return moduliTab112._t;}
 const MODULI_112_ELENCO=["4-3-3","4-4-2","3-5-2","4-2-3-1","5-3-2"];
+function _noPy433(){try{return typeof window!=='undefined'&&!!window.__CPM_NO_RUOLI433;}catch(_e){return false;}}
 function _no112(){try{return typeof window!=='undefined'&&!!window.__CPM_NO_G112;}catch(_e){return false;}}
 /* [giro 228 · PO-493] SIGLA DEL RUOLO MOSTRATA (decisione PO 16/11): tre lettere maiuscole al posto del ruolo per esteso nelle liste
    di giocatori, perche' «CENTROCAMPISTA» + etichetta jolly/U21 tagliava il nome a 360 px. E' solo TESTO MOSTRATO: le regex che
@@ -2165,7 +2171,7 @@ function lineeModulo112(f){const t=moduliTab112()[f]||moduliTab112()["4-3-3"];co
 /* rimette ruoli e linee di un modulo sui primi 11 di una rosa gia' fatta, nomi intatti: serve quando il modulo mostrato
    (tattica AI) non e' quello del club. Lo slot 10 dell'eroe resta com'e'. */
 function rosaConModulo112(roster,f){const t=moduliTab112()[moduloValido112(f)||"4-3-3"];if(!Array.isArray(roster))return roster;
-  return roster.map((r,i)=>{if(!r||i===0||i>10)return r;const q=t[i-1];if(i===10&&r.ln==null)return r;return {...r,role:q.ro,ln:q.ln};});}
+  return roster.map((r,i)=>{if(!r||i===0||i>10)return r;const q=t[i-1];if(i===10&&r.ln==null)return r;const o={...r,role:q.ro,ln:q.ln};if(!_noPy433())o.py112=q.y;else delete o.py112;return o;});}
 /* [giro 886 · PO-913 — Antonio 07/12 09:13 «in ogni rosa ci devono essere almeno 2/3 stranieri, max 5!». Rosso __CPM_NO_G886]
    MISURATO (stranieri-886, CPM_MISURA=1): 288 rose di club su 288 con 0 stranieri — tutti i 23 nomi venivano dal vivaio della bandiera
    del club. ORA ogni rosa di club ha da 2 a 5 stranieri (numero fisso per club, dal suo hash: 2/3/4/5 alla pari), su slot fissi del club;
@@ -2290,11 +2296,11 @@ function generateTeamRoster(club,season,senzaNum1236){/* [giro 1236 PO-1463] sen
     if(typeof _CR_FULLNAMES!=="undefined"&&_CR_FULLNAMES.has((_fn+" "+_ln).toLowerCase()))_ln=lastPool[(i+_off+7)%lastPool.length];// [5.96.0 CR-1] mai un nome+cognome di calciatore reale in rosa
     if(!(typeof window!=='undefined'&&window.__CPM_NO_ROSA49)){for(let _k=1;_usati49.has(_fn+" "+_ln)&&_k<lastPool.length;_k++){_ln=lastPool[(i+_off+_k)%lastPool.length];if(typeof _CR_FULLNAMES!=="undefined"&&_CR_FULLNAMES.has((_fn+" "+_ln).toLowerCase()))continue;}}
     if(!_no368()){for(let _k=1;(_equivoco368(_ln)||_usati49.has(_fn+" "+_ln)||(typeof _CR_FULLNAMES!=="undefined"&&_CR_FULLNAMES.has((_fn+" "+_ln).toLowerCase())))&&_k<lastPool.length;_k++)_ln=lastPool[(i+_off+_k)%lastPool.length];}/* [giro 368 PO-417] un cognome che si legge come parola della cronaca («Testa», «Cross»: «Cross di Cross», «TESTA addosso») scala al cognome successivo del pool; tocca SOLO chi lo portava (rosso __CPM_NO_G368) */
-    if(_a3244){_usati49.add(_a3244.nome);if(_mod112&&i<=10)return{name:_a3244.nome,role,ln:i===0?0:_q112.ln,...(_a3244.naz&&_a3244.naz!==nat?{naz:_a3244.naz}:{})};
+    if(_a3244){_usati49.add(_a3244.nome);if(_mod112&&i<=10)return{name:_a3244.nome,role,ln:i===0?0:_q112.ln,...(_q112&&!_noPy433()?{py112:_q112.y}:{}),...(_q112&&_q112.r600?{ro600:_q112.r600}:{}),...(_a3244.naz&&_a3244.naz!==nat?{naz:_a3244.naz}:{})};
       return{name:_a3244.nome,role,...(_a3244.naz&&_a3244.naz!==nat?{naz:_a3244.naz}:{})};}
     _usati49.add(_fn+" "+_ln);
     let _naz886=null;if(_st886&&_st886.has(i)){const _f=straniero886(club,i,_gen,_usati49);if(_f){_fn=_f.fn;_ln=_f.ln;_naz886=_f.naz;_usati49.add(_fn+" "+_ln);}}/* [giro 886] il nome locale resta fra gli usati: gli altri slot non scalano diversamente */
-    if(_mod112&&i<=10)return{name:`${_fn} ${_ln}`,role,ln:i===0?0:_q112.ln,...(_naz886?{naz:_naz886}:{})};
+    if(_mod112&&i<=10)return{name:`${_fn} ${_ln}`,role,ln:i===0?0:_q112.ln,...(_q112&&!_noPy433()?{py112:_q112.y}:{}),...(_q112&&_q112.r600?{ro600:_q112.r600}:{}),...(_naz886?{naz:_naz886}:{})};
     return{name:`${_fn} ${_ln}`,role,...(_naz886?{naz:_naz886}:{})};});
   /* [Nazionale dai club] una Nazionale («-nt») convoca i giocatori veri dei club con quella bandiera; i nomi generati qui sopra
      restano solo come riserva per i posti che i club non coprono */
@@ -2627,7 +2633,7 @@ function _moderni600(role,tit){
 function _prefMaglie600(cid,q,tit){/* ordine di preferenza FISSO della persona: sorteggio pesato senza reimmissione (chiave -ln(u)/peso,
    u dal seme club+nome e dal numero). Non dipende da cosa hanno preso gli altri. */
   const seed=Math.abs(hashStr(cid+"_num600_"+((q&&q.name)||"x")))||7;
-  return _moderni600(q&&q.role,tit).map(([c,w])=>{const h=(Math.imul((seed^Math.imul(c,0x9E3779B1))>>>0,2654435761)>>>0)%1000003;return[c,-Math.log((h+1)/1000004)/w];}).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);}
+  return _moderni600(q&&(q.ro600||q.role),tit).map(([c,w])=>{const h=(Math.imul((seed^Math.imul(c,0x9E3779B1))>>>0,2654435761)>>>0)%1000003;return[c,-Math.log((h+1)/1000004)/w];}).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);}
 function _primoLibero600(pref,used,tit){for(const c of pref)if(!used.has(c))return c;const st=tit?2:24;for(let d=0;d<99;d++){const c=((st-1+d)%99)+1;if(!used.has(c))return c;}return 0;}
 function _segno3244(cid){let k="";for(const r of _PART878)if(r&&(r.arr||r.a3244)&&r.cl===cid)k+="|"+r.slot+r.nome+r.s;return k;}
 function _maglieBase600(club,ss,roster){
@@ -2649,7 +2655,7 @@ function maglie600(club,season,riservato,roster){
   const ss=Math.max(1,season||1),cid=String((club&&(club.id||club.n))||"x"),rs=(riservato>=1&&riservato<=99)?(riservato|0):0;
   const B=_maglieBase600(club,ss,roster);if(!rs)return B.n;
   const j=B.n.indexOf(rs);if(j<0)return B.n;
-  const out=B.n.slice(),used=new Set(out);used.add(rs);out[j]=_primoLibero600(_prefMaglie600(cid,B.R[j].name?{name:B.R[j].name,role:(roster&&roster[j]&&roster[j].role)||((generateTeamRoster(club,ss)[j]||{}).role)}:null,j<=10),used,j<=10);
+  const out=B.n.slice(),used=new Set(out);used.add(rs);out[j]=_primoLibero600(_prefMaglie600(cid,B.R[j].name?(()=>{const q0=(roster&&roster[j]&&roster[j].role)?roster[j]:(generateTeamRoster(club,ss)[j]||{});return{name:B.R[j].name,role:q0.role,ro600:q0.ro600};})():null,j<=10),used,j<=10);
   return out;}
 /* [giro 639 PO-823 — Antonio 05/12 14:32, questionario: «Uno libero dal ruolo»] il numero con cui parte un giocatore NUOVO (campo
    jerseyNum assente: la migrazione di CareerApp lo riempie una volta sola): la sua preferenza da titolare per il ruolo (seme nome+

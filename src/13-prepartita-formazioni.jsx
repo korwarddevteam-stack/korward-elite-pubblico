@@ -1167,6 +1167,9 @@ function rosterRows(roster){
     roster.forEach((p,i)=>{if(!p)return;const entry={...p,num:p.num||i+1};let ln=p.ln;
       if(ln==null){const r=(p.role||"").toUpperCase();ln=(r==="GK"||r==="POR"||r.includes("PORTIERE"))?0:(r==="DEF"||r.includes("DIFENSORE")||r.includes("TERZINO"))?1:(r==="MID"||r==="CEN"||r.includes("CENTROCAMPISTA")||r.includes("MEDIANO")||r.includes("MEZZALA")||r.includes("ESTERNO"))?Math.min(2,mx):mx;}
       (L[ln]=L[ln]||[]).push(entry);});
+    /* [giro ruoli-433] dentro la riga, da sinistra a destra col posto del modulo (py112): il centravanti del 4-3-3 stava a destra perche'
+       la riga seguiva l'ordine degli slot (ala, ala, centravanti). Se uno della riga non ha il posto, l'ordine di sempre. */
+    if(!(typeof window!=='undefined'&&window.__CPM_NO_RUOLI433))Object.keys(L).forEach(k=>{const r=L[k];if(r.length>1&&r.every(q=>typeof q.py112==="number"))r.sort((a,b)=>a.py112-b.py112);});
     return Object.keys(L).map(Number).sort((a,b)=>b-a).map(k=>L[k]);}
   const gk=[],def=[],mid=[],att=[];
   roster.forEach((p,i)=>{
