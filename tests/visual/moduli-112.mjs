@@ -63,7 +63,7 @@ async function misuraCoppia(casa, ospite, rosso, w, h, sigla, forza) {
     out.play = await page.evaluate(() => { try { return String(window.__CPM_CAREER.playMatch()); } catch (e) { return 'ERR ' + e.message; } });
     await page.waitForFunction(() => window.__CPM_PHASE && window.__CPM_PHASE(), null, { timeout: 30000 }); await sleep(1500);
     for (let i = 0; i < 12 && !(await page.evaluate(() => !!document.querySelector('[data-cpm="formazioni23"]'))); i++) {
-      try { await page.getByRole('button', { name: /Vedi le formazioni/i }).first().click({ timeout: 1500 }); } catch (e) { await page.keyboard.press('Enter'); }
+      try { await page.getByRole('button', { name: /Vedi le formazioni|^Gioca la partita/i }).first().click({ timeout: 1500 }); }/* [giro 4164] il pre-partita ora ha «Gioca la partita» (Formazioni, ingresso...): con solo Invio la prova saltava le formazioni e misurava a partita iniziata */ catch (e) { await page.keyboard.press('Enter'); }
       await sleep(1200); }
     await sleep(1500);
     const _rosa = async (ci, oi) => page.evaluate(([ci, oi]) => {
