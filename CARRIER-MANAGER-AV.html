@@ -63880,9 +63880,6 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
   const score=React.useMemo(()=>_nasc4155?{...scoreV4155,home:Math.max(0,scoreV4155.home-1)}:scoreV4155,[_nasc4155,scoreV4155]);
   const coda4155Ref=useRef([]);
   const dopoTiro4155=useCallback((f)=>{const v=vis204Ref.current;if(v&&v.gol4155&&!v.svelato4155){coda4155Ref.current.push(f);return true;}return false;},[]);
-  /* [giro 4155] il calcio di un compagno finito in gol in un battito PRECEDENTE e' gia' nel tabellone e nella cronaca: la sua scena (giri 204 e
-     932) arriverebbe a gol gia' assegnato, quindi non si apre. Gli altri esiti, e i calci dell'eroe, si vedono come prima. */
-  const _gia4155=(u)=>!!(u&&String(u.esito||"")==="goal"&&!u.eroe&&!(typeof window!=='undefined'&&window.__CPM_NO_G4155));
   const _svela4155=()=>{const q=coda4155Ref.current;coda4155Ref.current=[];for(const f of q){try{f();}catch(_e){}}};
   useEffect(()=>{if(vis204&&!vis204Rev&&phase==="playing")return;if(vis204)vis204.svelato4155=true;if(coda4155Ref.current.length)_svela4155();},[vis204,vis204Rev,phase]);// eslint-disable-line
   useEffect(()=>{if(!vis204){setVis204Rev(false);return;}setVis204Rev(false);const _pz926=!!vis204.pun926;/* [giro 926] la punizione ha rincorsa e volo piu' lunghi: esito a 2,9 s, scena 5 s */
@@ -67768,7 +67765,7 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
             if(_CPM_TEST&&typeof window!=='undefined'&&window.__CPM_PROVA_PUN1129&&_o191.origine.kind==="punizione"){try{(window.__CPM_ST1129=window.__CPM_ST1129||[]).push({min:nx|0,occ:_o191.min|0,attesa:!!_s191.attesa,fermo:_s191.kind,ult:_s191.ult?{lato:_s191.ult.lato,intent:_s191.ult.intent,min:_s191.ult.min,eroe:!!_s191.ult.eroe}:null});}catch(_e){}}/* [giro 1005 PO-1129] testimone: cosa trova la scena della punizione quando chiede lo stato al motore */
             if(_s191.attesa){_M191.chiedi.attendiPiazzato&&_M191.chiedi.attendiPiazzato();try{cpmEv("piazzato191",{min:nx|0,stato:"attesa"});}catch(_e){}}
             else if(_s191.ult&&_s191.ult.lato==="home"&&_s191.ult.intent===(_o191.origine.kind==="rigore"?"penalty":"freekick")&&(_s191.ult.min|0)>=((_o191.min|0)-2)){/* [giro 191 v2, misura r187d-25] calciato DAVVERO: l'ultimo tiro del motore e' quel piazzato, della nostra squadra, dopo l'occasione. Il solo fermo vuoto non basta: un'altra scena aperta nel frattempo lo svuota senza calcio, e negare la scena faceva sparire il rigore */_gia191=true;occEroe879Ref.current=null;
-              if(_o191.origine.kind==="rigore"&&!(typeof window!=='undefined'&&window.__CPM_NO_G204)&&!vis204Ref.current&&!_gia4155(_s191.ult)){try{const _u=_s191.ult,_e=String(_u.esito||""),_ty=(_u.to&&_u.to.y!=null)?+_u.to.y:50;
+              if(_o191.origine.kind==="rigore"&&!(typeof window!=='undefined'&&window.__CPM_NO_G204)&&!vis204Ref.current){try{const _u=_s191.ult,_e=String(_u.esito||""),_ty=(_u.to&&_u.to.y!=null)?+_u.to.y:50;
                 const _n204=(vis204N.current|0);vis204N.current=_n204+1;
                 const _v={key:1000+_n204*10+(_u.eroe?8:0),/* src/12 sceglie il battitore dall'indice: floor(key/2)%5===4 -> eroe, altrimenti un compagno */side:"H",dir:_ty<48.5?-1:(_ty>51.5?1:0),high:false,
                   scored:_e==="goal",wide:_e==="wide"||_e==="post",post:_e==="post",nome:_u.nome||null,esito:_e,min:_u.min|0,eroe:!!_u.eroe,t0:Date.now()};
@@ -67779,10 +67776,10 @@ function LiveMatch({player,opponent,context="career",primoProvino=false,provinoN
                  (giro 204 qui sopra) e come la punizione del compagno (giro 926): la scena del piazzato non si apre (mai un secondo calcio),
                  si apre la scena di sola visione della punizione (vis926Da: punto del fallo, sempre fuori area via fuoriArea343, barriera,
                  portiere, esito del motore) con l'eroe battitore se nel motore ha calciato lui. Testimone __CPM_PUN932M. */
-              else if(_o191.origine.kind==="punizione"&&_s191.ult.intent==="freekick"){const _u=_s191.ult;const _no932=(typeof window!=='undefined'&&(window.__CPM_NO_G932||window.__CPM_NO_G926||window.__CPM_NO_G204));const _ap932=!_no932&&!vis204Ref.current&&!!_u.from&&!_gia4155(_u);
+              else if(_o191.origine.kind==="punizione"&&_s191.ult.intent==="freekick"){const _u=_s191.ult;const _no932=(typeof window!=='undefined'&&(window.__CPM_NO_G932||window.__CPM_NO_G926||window.__CPM_NO_G204));const _ap932=!_no932&&!vis204Ref.current&&!!_u.from;
                 if(_ap932){try{const _v=vis926Da({esito:_u.esito,from:_u.from,to:_u.to,chi:{nome:_u.nome}},_u.min|0);_v.eroe=!!_u.eroe;_v.eroe932=true;vis204Ref.current=_v;setVis204(_v);setCutFx({key:Date.now(),dur:520});
                   cpmEv("punizione932",{min:nx|0,esito:_v.esito,nome:_v.nome,eroe:_v.eroe,x:_v.pun926.x,y:_v.pun926.y});}catch(_e932){}}
-                if(typeof window!=='undefined'&&(window.__CPM_REC||_CPM_TEST)){try{(window.__CPM_PUN932M=window.__CPM_PUN932M||[]).push({min:nx|0,clock:clockRef.current|0,ult:{..._u},aperta:!!_ap932,perche:_ap932?null:(_no932?'rosso':vis204Ref.current?'altra-visione':_gia4155(_u)?'gol-gia-contato':'senza-punto')});}catch(_e){}}}
+                if(typeof window!=='undefined'&&(window.__CPM_REC||_CPM_TEST)){try{(window.__CPM_PUN932M=window.__CPM_PUN932M||[]).push({min:nx|0,clock:clockRef.current|0,ult:{..._u},aperta:!!_ap932,perche:_ap932?null:(_no932?'rosso':vis204Ref.current?'altra-visione':'senza-punto')});}catch(_e){}}}
               try{cpmEv("piazzato191",{min:nx|0,stato:"calciato",ult:_s191.ult});if(typeof window!=='undefined'&&window.__CPM_REC)(window.__CPM_PEN94=window.__CPM_PEN94||[]).push({min:nx|0,t:'scena_negata191',ult:_s191.ult});}catch(_e){}}}}catch(_e191){}}
         /* [giro 653 PO-835 — L'ANGOLO DEL TIRO DEVIATO SI DA' ANCHE SE UN'ALTRA SCENA E' PRONTA. Rosso __CPM_NO_G653]
            MISURATO (sonda misura-653, partite vere in autoplay): 1 scena su 11 chiusa in gioco fluido apre la successiva al primo battito,

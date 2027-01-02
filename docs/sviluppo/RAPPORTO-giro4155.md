@@ -11,11 +11,12 @@ battito, il live apriva la scena e nello stesso istante aggiornava tabellone, ri
 
 **Correzione** (src/15). Motore, `scoreRef`, salvataggio e sorteggi non cambiano. `score` e `matchEvents` disegnati tolgono il gol finche' l'esito
 non e' scritto; cronaca, coro, grafica, audio e avviso vanno nella coda `dopoTiro4155`, che si svuota all'esito o alla chiusura della scena.
-La visione di un calcio gia' calciato in un battito precedente (giri 204 e 932) non si apre piu' se e' il gol di un compagno gia' in tabellone.
 Vale anche per il rigore del compagno (stesso percorso; i gol misurati sopra sono tutti su punizione).
 
 **Solo banco.** `__CPM_GOLPUN4155` in src/14, letto solo con `?cpmtest=1`.
 
-**Visto e non toccato.** Se il motore conta il gol al minuto dopo e subito si apre un'altra scena, il tabellone cambia alla fine di quella (era cosi' anche prima).
+**Visto e non toccato.** La visione di un calcio gia' calciato in un battito PRECEDENTE (giri 204 e 932) arriva a gol gia' in tabellone: nel gioco il
+ponte del giro 191 la evita, si presenta solo provocata sul banco. Saltarla rendeva rossa piazzato-204, quindi resta com'era.
+Se il motore conta il gol al minuto dopo e subito si apre un'altra scena, il tabellone cambia alla fine di quella (era cosi' anche prima).
 
 Guardiano: `npm run gol-visione-4155` (verde e rosso), nella riga src/15 della MAPPA. Voce nuova: PO-4382.
