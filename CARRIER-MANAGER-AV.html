@@ -14994,12 +14994,18 @@ const AudioMgr=(function(){
   const _g3497On=()=>!(typeof window!=='undefined'&&(window.__CPM_NO_G3497||window.__CPM_NO_G3496));
   /* [giro 3520 · PO-3747] Antonio 28/12 su «Generic trailer music» dopo una sconfitta: «più grintoso». MISURATO: 3 secondi di silenzio in testa e 2,2 colpi al
      secondo, il meno ritmato di tutti (gli altri 3,3-5,2). Tolto. Dopo una sconfitta «Tamburi di battaglia» (nostro, tools/audio-3520; Antonio 28/12 «Scegli tu» fra tre campioni), a turno coi tamburi; una stagione senza traguardi non ha piu' il brano da salotto. */
-  const BRANI96={vigilia:['vigilia-b','vigilia-c'],riunione:['vigilia-b','vigilia-c'],notte:['vigilia'],vittoria:['vittoria','vittoria-b'],sconfitta:['riscossa','vigilia-c'],vita:['vita','vita-b'],presidente:['presidente'],tenera:['tenera'],
-    sfida:['sfida','vigilia-c'],addio:['vittoria-b','vita-b'],/* [giro 3584] un brano solo si ripeteva subito dopo una vittoria, a giorni alterni *//* [giro 3522 · PO-3749] tribal house nostra: «Terrazza» d'estate, «Notte» in palestra e sul pullman */estate:['terrazza','vita-b'],bonghi:['bonghi','vigilia-c'],corteo:['bonghi']};let _ult96={},_nult96=0;
-  const _file96=k=>{const W=typeof window!=='undefined'?window:{},L=BRANI96[k];if(W.__CPM_NO_G3496)return k==='riunione'?'vigilia-b':k==='notte'?'vigilia':k==='vigilia'?k:L[0];if(W.__CPM_NO_G3497&&k==='vigilia')return k;
+  /* [giro 3586 · PO-3813] Antonio 02/01 «In alcune scene 3D ci sono delle musiche malinconiche, davvero tristi … nel brindisi di Natale c'è una canzone che sembra di un funerale».
+     Il titolo non basta («Happy moments» era il pianoforte del brindisi): MISURATI tutti i brani, colpi al secondo. Via dalle scene i lenti (1,8-4,0: tenera, sfida, vittoria-b,
+     presidente, vita) e «The Ancient Legend», solenne; restano quelli da 4,5 in su. File e valori in tests/visual/momenti-3519.mjs. Rosso window.__CPM_NO_G3586: la tabella di prima (LENTI96). */
+  const LENTI96={notte:['vigilia'],vittoria:['vittoria','vittoria-b'],vita:['vita','vita-b'],presidente:['presidente'],tenera:['tenera'],brindisi:['tenera'],sfida:['sfida','vigilia-c'],addio:['vittoria-b','vita-b']};
+  const _g3586=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3586);const AVV96='music/career/avventura-loop';/* un nome con la barra e' un percorso intero */
+  const _liv96=(k,F)=>F===AVV96?0.6:F==='terrazza'&&k==='vita'?0.8:k==='tenera'&&_g3586()?0.8:1;/* brani registrati piu' forti degli altri */
+  const BRANI96={vigilia:['vigilia-b','vigilia-c'],riunione:['vigilia-b','vigilia-c'],notte:['vigilia-c','vigilia-b'],vittoria:['vittoria','bonghi'],sconfitta:['riscossa','vigilia-c'],vita:['vita-b','terrazza'],presidente:['vita-b','music/career/avventura-loop'],tenera:['terrazza','vita-b'],brindisi:['terrazza','bonghi'],
+    sfida:['riscossa','vigilia-c'],addio:['vittoria','vita-b'],/* [giro 3584] un brano solo si ripeteva subito dopo una vittoria, a giorni alterni *//* [giro 3522 · PO-3749] tribal house nostra: «Terrazza» d'estate, «Notte» in palestra e sul pullman */estate:['terrazza','vita-b'],bonghi:['bonghi','vigilia-c'],corteo:['bonghi']};let _ult96={},_nult96=0;
+  const _file96=k=>{const W=typeof window!=='undefined'?window:{},L=(!_g3586()&&LENTI96[k])||BRANI96[k];if(W.__CPM_NO_G3496)return k==='riunione'?'vigilia-b':k==='notte'?'vigilia':k==='vigilia'?k:L[0];if(W.__CPM_NO_G3497&&k==='vigilia')return k;
     const g=/^(vittoria|vita)$/.test(k)?Math.floor(Date.now()/864e5):0,O=L.map((_,i)=>L[(i+g)%L.length]);let m=O[0];/* la prima volta: da un giorno all'altro si parte da un brano diverso */
     if(!W.__CPM_NO_G3519)O.forEach(f=>{if((_ult96[f]||0)<(_ult96[m]||0))m=f;});_ult96[m]=++_nult96;return m;};
-  const T96={vigilia:{g:0.42,loop:true},riunione:{g:0.34,loop:true,solo97:1},notte:{g:0.3,loop:true,solo97:1},vittoria:{g:0.5,loop:false,dopo:1.2},sconfitta:{g:0.42,loop:false,dopo:1.2},vita:{g:0.34,loop:true},presidente:{g:0.3,loop:true},/* [giro 3513] nozze e nascita · addio · arrivo, rientro e contestazione */tenera:{g:0.34,loop:true,n:1},addio:{g:0.34,loop:true,n:1},sfida:{g:0.32,loop:true,n:1},estate:{g:0.38,loop:true,n:1},bonghi:{g:0.38,loop:true,n:1},corteo:{g:0.55,loop:true,n:1}};
+  const T96={vigilia:{g:0.42,loop:true},riunione:{g:0.34,loop:true,solo97:1},notte:{g:0.3,loop:true,solo97:1},vittoria:{g:0.5,loop:false,dopo:1.2},sconfitta:{g:0.42,loop:false,dopo:1.2},vita:{g:0.34,loop:true},presidente:{g:0.3,loop:true},/* [giro 3513] nozze e nascita · addio · arrivo, rientro e contestazione */tenera:{g:0.34,loop:true,n:1},brindisi:{g:0.42,loop:true,n:1},addio:{g:0.34,loop:true,n:1},sfida:{g:0.32,loop:true,n:1},estate:{g:0.38,loop:true,n:1},bonghi:{g:0.38,loop:true,n:1},corteo:{g:0.55,loop:true,n:1}};
   const _t96={pila:[],ora:null,src:null,g:null,gen:0,finito:{},n:{},log:[]};
   function _spegni96(){const s=_t96.src,g=_t96.g;_t96.gen++;_t96.ora=null;_t96.src=null;_t96.g=null;if(!s)return;
     try{g.gain.cancelScheduledValues(now());g.gain.setTargetAtTime(0.0001,now(),0.35);s.onended=()=>{try{s.disconnect();g.disconnect();s.buffer=null;}catch(_e){}};s.stop(now()+1.8);}catch(_e){}}
@@ -15007,8 +15013,8 @@ const AudioMgr=(function(){
     if(_fes882.on||(_cer161&&!_cor22)||_inno1010.on||(typeof window!=='undefined'&&window.__CPM_NO_G2696))k=null;
     if(k===_t96.ora)return;_spegni96();if(!k||_t96.finito[k]||SILENT()||!ready||!ctx||!cfg.on.music)return;
     const D=T96[k],gen=_t96.gen,F=_file96(k);_t96.ora=k;_t96.file=F;
-    _tryFetchDecode(['ogg','mp3'].map(e=>A149+'music/temi/2696-'+F+'.'+e),0,buf=>{if(gen!==_t96.gen)return;const g=ctx.createGain(),s=ctx.createBufferSource(),t=now()+(D.dopo||0);
-      g.gain.setValueAtTime(0.0001,now());_apre3517(g.gain,_p96(k),F,t,0.4);g.connect(dest('music'));s.buffer=buf;s.loop=D.loop;s.connect(g);_corpo3517(s,g,F);s.start(t);_t96.src=s;_t96.g=g;_t96.n[k]=(_t96.n[k]||0)+1;
+    _tryFetchDecode(['ogg','mp3'].map(e=>A149+(F.indexOf('/')>0?F:'music/temi/2696-'+F)+'.'+e),0,buf=>{if(gen!==_t96.gen)return;const g=ctx.createGain(),s=ctx.createBufferSource(),t=now()+(D.dopo||0);
+      g.gain.setValueAtTime(0.0001,now());_apre3517(g.gain,_p96(k)*_liv96(k,F),F,t,0.4);g.connect(dest('music'));s.buffer=buf;s.loop=D.loop;s.connect(g);_corpo3517(s,g,F);s.start(t);_t96.src=s;_t96.g=g;_t96.n[k]=(_t96.n[k]||0)+1;
       _t96.log.push(k);if(_t96.log.length>40)_t96.log.shift();if(!D.loop)s.onended=()=>{if(_t96.src!==s)return;_t96.finito[k]=1;_spegni96();};},()=>{if(gen===_t96.gen&&!_t96.src)_t96.ora=null;}/* [giro 3493] rete assente: si ritenta alla prossima scena */);}catch(_e){}}
   function tema(k,su){if(!T96[k]||(T96[k].solo97&&!_g3497On())||(T96[k].n&&!_g3513On()))return;const i=_t96.pila.lastIndexOf(k);if(su){_t96.pila.push(k);}else if(i>=0){_t96.pila.splice(i,1);if(_t96.pila.indexOf(k)<0)delete _t96.finito[k];}_scegli96();}
   if(typeof window!=='undefined')window.__CPM_TEMA2696=()=>({ora:_t96.ora,file:_t96.file||null,pila:_t96.pila.slice(),suona:!!_t96.src,s:_t96.src&&_t96.src.buffer?_t96.src.buffer.duration:0,n:{..._t96.n},log:_t96.log.slice()});
@@ -15085,13 +15091,17 @@ const AudioMgr=(function(){
     return f;}
   function _suona93(k,i,beat,g,f){const L=tf93.buf[k];if(!L||!tf93.g)return;const b=L[i%L.length]||L.find(Boolean);if(!b)return;
     const t=tf93.t0+beat*Q93-(k==='mani'||k==='poche'?T93.maniAnt:0);if(t<ctx.currentTime-0.02)return;
-    const s=ctx.createBufferSource();s.buffer=b;const a=ctx.createGain();a.gain.value=g*G93[k];s.connect(a);a.connect(f.chi==='ospiti'?tf93.go:tf93.g);s.start(Math.max(t,ctx.currentTime));
+    const s=ctx.createBufferSource();s.buffer=b;const a=ctx.createGain();a.gain.value=g*G93[k]*(/^(mani|poche)$/.test(k)&&_g3586b()?1.6:1);s.connect(a);a.connect(f.chi==='ospiti'?tf93.go:tf93.g);s.start(Math.max(t,ctx.currentTime));
     tf93.vivi.push(s);s.onended=()=>{try{s.disconnect();a.disconnect();}catch(_e){}const j=tf93.vivi.indexOf(s);if(j>=0)tf93.vivi.splice(j,1);};
     if(tf93.log.length<4000)tf93.log.push([k,+t.toFixed(4),+beat.toFixed(3),f.chi,f.lv]);}
   function _programma93(f){if(!f||f.fatta||!f.chi||tf93.src!=='a'||!tf93.g)return;f.fatta=true;const B=f.k*T93.FR,osp=f.chi==='ospiti',pic=osp||f.n<=1,m=(f.n<=1?0.8:f.n<=3?0.85:1)*(f.lv===1?0.7:f.lv===2?0.85:1);
     try{f.col.forEach((b,j)=>_suona93(pic?'solo':'tamburo',j,B+b,m*(b%4===0?1.15:b%1?0.6:0.85),f));
       f.mani.forEach((b,j)=>_suona93(pic?'poche':'mani',j,B+b,m,f));f.rul.forEach(b=>_suona93('rullo',0,B+b,m*(b%1?0.7:1),f));
-      if(!pic)f.gri.forEach(b=>_suona93('grido',0,B+b,m,f));if(f.coro>=0)_suona93(pic?'pochi':'coro',f.coro,B,m,f);}catch(_e){}}
+      if(!pic)f.gri.forEach(b=>_suona93('grido',0,B+b,m,f));if(f.coro>=0){if(!_g3586b())_suona93(pic?'pochi':'coro',f.coro,B,m,f);else if(!pic)[3,7].forEach(b=>_suona93('grido',0,B+b,m*0.8,f));}}catch(_e){}}
+  /* [giro 3586] Antonio 02/01 «Durante la partita c'è una musichetta in sottofondo che sembra Games of Thrones. Deve essere più … da stadio, tipo cori, applausi». MISURATO: in campo nessun brano suona; la
+     «musichetta» sono i cori generati da noi, una melodia in la minore cantata sui tamburi. Tolta la melodia: restano pubblico registrato, tamburi, battimani piu' forti e «eh!» della curva.
+     Cori nuovi dopo la produzione (PO-4395). Rosso window.__CPM_NO_G3586B. */
+  const _g3586b=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3586B);
   function _avanza93(){if(!tf93.on||(_sosp&&_g3493On()))return;const b=_ora93(),k=Math.floor(b/T93.FR);
     if(tf93.k!==k){tf93.cur=(tf93.next&&tf93.next.k===k)?tf93.next:_frase93(k);tf93.next=null;tf93.k=k;}
     if(!tf93.next&&(k+1)*T93.FR-b<T93.anticipo/Q93)tf93.next=_frase93(k+1);
@@ -91675,7 +91685,7 @@ function snellisci3900(T,av,k){try{const v=new T.Vector3(),a=new T.Vector3(),b=n
 const BRACCIO_PRES=1.09;
 const _g3101=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G3101);
 function DiscorsoStage2588({dati=null,club=null,avatarId=0,heroNum=10,heroName="",compagni=[],mister=null,trofei=null,onFine=null}){
-  useScena3513('gente',(dati||{}).tipo==='natale'?'tenera':'presidente');const D=dati||{},nat=D.tipo==='natale'&&!D.cena/* addobbi */,tr=D.luogo==='trattoria',con=D.tipo==='conforto'||!!D.cena;const ref=React.useRef(null);const [beat,setBeat]=React.useState(0);const [scelta,setScelta]=React.useState(null);const sRef=React.useRef(null),fineRef=React.useRef(false),cb=React.useRef(onFine);cb.current=onFine;
+  useScena3513('gente',(dati||{}).tipo==='natale'?'brindisi':'presidente');const D=dati||{},nat=D.tipo==='natale'&&!D.cena/* addobbi */,tr=D.luogo==='trattoria',con=D.tipo==='conforto'||!!D.cena;const ref=React.useRef(null);const [beat,setBeat]=React.useState(0);const [scelta,setScelta]=React.useState(null);const sRef=React.useRef(null),fineRef=React.useRef(false),cb=React.useRef(onFine);cb.current=onFine;
   const conScelta=!!(D.scelte&&D.scelte.length);
   const finisci=React.useCallback(come=>{if(fineRef.current)return;fineRef.current=true;try{if(window.__CPM_G2588)window.__CPM_G2588.fine=come;}catch(_e){}try{if(cb.current)cb.current(come,sRef.current);}catch(_e){}},[]);
   const scegli=k=>{if(sRef.current||fineRef.current)return;sRef.current=k;setScelta(k);try{if(window.__CPM_G2588)window.__CPM_G2588.scelta=k;}catch(_e){}};

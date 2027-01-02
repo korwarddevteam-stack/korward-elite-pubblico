@@ -41,7 +41,8 @@ srv.close();
 const L = B.t.log, S = B.s, vic = (b, j) => { let m = null, d = 9; for (const s of S) if (s[0] != null && Math.abs(s[0] - b) < d) { d = Math.abs(s[0] - b); m = s; } return d < 0.05 ? m[j] : null; };
 const tipi = L.reduce((o, l) => (o[l[0]] = (o[l[0]] || 0) + 1, o), {});
 ok('B pagina e file', B.ok && !B.errs.length && B.t.caricati === 12, `${B.t.caricati} file decodificati ${B.errs.join()}`);
-ok('B tamburi, mani e cori suonano', (tipi.tamburo || 0) >= 20 && (tipi.mani || 0) >= 8 && (tipi.coro || 0) >= 3, JSON.stringify(tipi));
+/* [giro 3586] Antonio 02/01: la melodia dei cori generati sembrava la sigla di una serie. In campo niente melodia, la curva batte e grida «eh!» */
+ok('B tamburi, mani e «eh!» suonano, nessuna melodia', (tipi.tamburo || 0) >= 20 && (tipi.mani || 0) >= 8 && (tipi.grido || 0) >= 6 && !tipi.coro && !tipi.pochi, JSON.stringify(tipi));
 const fuori = L.filter(l => Math.abs((l[1] + (l[0] === 'mani' || l[0] === 'poche' ? 0.05 : 0) - B.t.t0) / B.t.q - l[2]) > 0.01); ok('B ogni colpo sulla griglia', L.length > 40 && !fuori.length, `${L.length} colpi, ${fuori.length} fuori`);
 /* la mano si giudica sul colpo VISTO: l'orologio della scena toglie il ritardo dell'uscita; qui si usa la distanza dal minimo vicino (±60 ms) */
 const giu = (b, js) => { let m = null; for (const s of S) if (s[0] != null && Math.abs(s[0] - b) < 0.16 && (s[1] || s[2])) for (const j of js) if (m == null || s[j] < m) m = s[j]; return m; };

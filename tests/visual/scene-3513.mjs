@@ -11,7 +11,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { sito, apriSito, registra, aMp3, loud, sleep, ROOT } from './lib/audio-172.mjs';
 const CAMP = process.env.CPM_CAMPIONI || '', TMP = CAMP || fs.mkdtempSync(path.join(os.tmpdir(), 'scene3513-')); fs.mkdirSync(TMP, { recursive: true });
-const AMB = ['ufficio', 'infermeria', 'palestra', 'casa', 'strada', 'gente', 'campo', 'cortile', 'contesta'], TEMI = ['tenera', 'addio', 'sfida'], FILE = { tenera: 'tenera', addio: 'vittoria-b', sfida: 'sfida' };/* [giro 3518] niente brani tristi */
+const AMB = ['ufficio', 'infermeria', 'palestra', 'casa', 'strada', 'gente', 'campo', 'cortile', 'contesta'], TEMI = ['tenera', 'addio', 'sfida'], FILE = { tenera: 'terrazza', addio: 'vittoria', sfida: 'riscossa' };/* [giri 3518 e 3586] niente brani tristi ne' lenti */
 const SIGLE = ['career.contract', 'career.renew', 'career.callup', 'career.milestone', 'career.record'];
 async function braccio(rosso) {
   const n0 = rosso ? 'prima' : 'dopo', { srv, url } = sito(), R = { errs: [], amb: {}, temi: {}, sigle: {}, crono: {} }, extra = rosso ? () => { ['3', '4', '5'].forEach(k => { window['__CPM_NO_G351' + k] = true; }); } : null;
