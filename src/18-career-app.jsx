@@ -3147,7 +3147,7 @@ const getThisWeekMatchday=()=>{
     try{if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST))(window.__CPM_G1006=window.__CPM_G1006||[]).push({w:player.week||1,az,dec:coachDecision.status,modo:player.modoPartita903||null});}catch(_e){}
     if(az==="simula"){if(simula302&&!player.injured&&_gSimConf()){const _md=showMatchPrompt;_simConf.chiedi({opp:_md.opponentName,comp:compSimConf(_md,_enSimConf())},()=>_sim(null),()=>{setSimula302(false);setShowMatchPrompt(null);});return;}return _sim(null);}/* [conferma Simula · Antonio 31/12] il Simula della Home chiede prima conferma (rosso __CPM_NO_GSIMCONF) */
     if(az==="primavera")return _sim("Questa settimana la Primavera gioca senza di te");
-    if(az==="squalifica")return _sim("Sei squalificato: la partita viene simulata");
+    if(az==="squalifica")return _sim((!showMatchPrompt.opponentName||(typeof window!=='undefined'&&window.__CPM_NO_G3920))?"Sei squalificato: la partita viene simulata":"Sei squalificato: la partita contro "+showMatchPrompt.opponentName+" ("+compSimConf(showMatchPrompt,false)+") viene simulata");/* [giro 3920] il toast dice QUALE partita (avversario e competizione), non solo «la partita» */
     if(az==="non_convocato")return _sim(coachDecision.reason?("Non convocato: "+coachDecision.reason):"Non convocato: la partita viene simulata");
     const _mem903=(_g903()&&_g1027()&&["intera","salta","solo"].includes(player.modoPartita903)&&showMatchPrompt.type!=="national"&&!_c912)?player.modoPartita903:null;
     modoChiesto903Ref.current=_mem903;
@@ -4239,7 +4239,7 @@ const getThisWeekMatchday=()=>{
   /* [giro 1780] l'uscita da Europeo o Mondiale ha la sua riga nel diario (prima la raccontava solo un avviso: misurato nelle carriere
      del giro 1666-1668, Europeo fuori ai gironi e agli ottavi, Mondiale perso in finale, diario muto). Rosso __CPM_NO_G1780. */
   const uscitaEM1780=(p,em,result,koPhase)=>{const t=em.type||"Torneo",n=p.nation||"Italia",opp=result.opponent||"l'avversaria";
-    const pen=!!result.drew;const ris=`${result.homeScore}-${result.awayScore}${pen?", poi i rigori":""}`;
+    const pen=!!result.drew&&!!koPhase;/* [giro 3920] ai gironi non ci sono rigori: «poi i rigori» solo nelle fasi a eliminazione */const ris=`${result.homeScore}-${result.awayScore}${pen?", poi i rigori":""}`;
     const tu=result.assente1482?" Tu l'hai vissuta da fuori, infortunato.":(result.goals||0)>0?" Il tuo gol non è bastato.":"";
     if(!koPhase)return{season:p.season||1,week:p.week||1,type:"euro_mondiale_out",e:"😔",headline:`${t}: fuori ai gironi`,body:`${n} chiude il girone con ${em.groupPts|0} punt${(em.groupPts|0)===1?"o":"i"}: passavano le prime due. L'ultima con ${opp} finisce ${ris}.${tu}`};
     const fase={r16:"agli ottavi",quarti:"ai quarti",semi:"in semifinale",final:"in finale"}[koPhase]||"nella fase finale";
