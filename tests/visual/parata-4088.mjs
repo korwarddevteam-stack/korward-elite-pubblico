@@ -13,6 +13,7 @@
    Rosso __CPM_NO_G4088: come prima (E dice «Segui le convocazioni» e la parata arriva a fine stagione).
    Uso: CPM_CHROME=/opt/pw-browsers/chromium node parata-4088.mjs (CPM_SOLO=E,N · CPM_PARTE=verde|rosso · CPM_FOTO=<cartella>) */
 if (!process.env.CPM_CHROME) process.env.CPM_CHROME = '/opt/pw-browsers/chromium';
+import { toccaParata4156 } from './tocca-parata-4156.mjs';
 import { apriCarriera166, sleep } from './lib/partita-166.mjs';
 const FOTO = process.env.CPM_FOTO || '', SOLO = process.env.CPM_SOLO ? process.env.CPM_SOLO.split(',') : null;
 /* [giro 4157 · PO-4384, Antonio 02/01 «non deve nemmeno spoilerare eventuale convocazione»] prima della lista ne' il tasto ne' la parata ne' registro e diario nominano la Nazionale o il torneo */
@@ -44,9 +45,7 @@ async function giro(C, rosso) {
     await home(); O.tasto = await tasto(); await foto('1-home');
     dice(C.primo.test(O.tasto), `tasto «${O.tasto}»`); if (C.poi && !rosso) dice(!SPOILER.test(O.tasto), `il tasto anticipa la Nazionale: «${O.tasto}»`);
     if (C.poi && !rosso) {
-      const ok = await P.evaluate(() => { const b = [...document.querySelectorAll('button')].filter(x => /parata/i.test(x.innerText) && x.getBoundingClientRect().width > innerWidth * .4).pop(); if (b) b.click(); return !!b; });
-      dice(ok, 'manca il tasto della parata');
-      const vista = await P.waitForSelector('[data-cpm="parata4088"]', { timeout: 20000 }).then(() => 1, () => 0); dice(vista, 'il tasto non apre la parata');
+      const T = await toccaParata4156(P), vista = T.aperta; dice(T.tasto, 'manca il tasto della parata'); dice(vista, 'il tasto non apre la parata');
       await sleep(3000); O.par = await P.evaluate(() => (document.querySelector('[data-cpm="parata4088"]') || {}).innerText || ''); await foto('2-parata');
       dice(/LA PARATA/.test(O.par) && !SPOILER.test(O.par), 'la parata non c\'e\' o anticipa la Nazionale: ' + O.par.replace(/\s+/g, ' ').slice(0, 200));
       if (C.titolo) dice(C.titolo.test(O.par), 'titolo: ' + O.par.replace(/\s+/g, ' ').slice(0, 120));
