@@ -2115,10 +2115,10 @@ function poolPost183(p,r,posta){
     if(v.titoloVinto||v.titoloPerso)F.delete("f_titolo");
     if(v.salvezzaCerta||v.retroCerta)F.delete("f_salvezza");
     if(a2850.titolo)F.add("f_titolo_vinto");if(a2850.salvezza)F.add("f_salvo");if(a2850.retro)F.add("f_retro");}
-  const okF=q=>q.ctx.some(c=>F.has(c))&&(g211/* il risultato lo giudica coerente211 (r211 prima di r) */||!q.r||q.r.indexOf(res)>=0)&&(!q.c||F.has(q.c))&&!mem.has(hIv183(q))&&_okIv183(q,p,v)&&(g211?coerente211(q,res,es):!q.g211);
+  const okF=q=>!fuoriNaz4160(q,r,p)/* [giro 4160] */&&q.ctx.some(c=>F.has(c))&&(g211/* il risultato lo giudica coerente211 (r211 prima di r) */||!q.r||q.r.indexOf(res)>=0)&&(!q.c||F.has(q.c))&&!mem.has(hIv183(q))&&_okIv183(q,p,v)&&(g211?coerente211(q,res,es):!q.g211);
   const tierA=IV_FATTI183.filter(q=>okF(q)&&q.ctx.some(c=>_POSTA183.indexOf(c)>=0));
   const tierB=IV_FATTI183.filter(q=>okF(q)&&!q.ctx.some(c=>_POSTA183.indexOf(c)>=0));
-  const tierC=INTERVIEW_QS.filter(q=>q.ctx.indexOf(res)>=0&&!mem.has(hIv183(q))&&_okIv183(q,p,v)&&(!g211||coerente211(q,res,es)));
+  const tierC=INTERVIEW_QS.filter(q=>q.ctx.indexOf(res)>=0&&!fuoriNaz4160(q,r,p)&&!mem.has(hIv183(q))&&_okIv183(q,p,v)&&(!g211||coerente211(q,res,es)));
   /* fra i fatti, prima quelli scritti con una condizione sulla partita (il tuo gol, il voto…), che sono i piu' specifici */
   const tierC1=tierC.filter(q=>q.cond&&/matchResult|isHome/.test(String(q.cond)));
   /* [giro 211] a eliminazione diretta, fra i fatti della posta prima quelli che parlano dell'esito del turno */
@@ -2277,7 +2277,21 @@ IV_FATTI183.push(...IV_POST4078);
 /* LA STORIA DELLA STAGIONE: serie di gol, digiuno, serie di risultati, ultimo risultato. `esclusa` = la partita appena giocata
    (gia' nella storia o no), `r` = il suo risultato, che si conta in coda. Solo la stagione in corso: a campionato non iniziato non c'e'
    niente da dire (regola del giro 1024). */
-function storia4078(p,r){const sn=(p&&p.season)||1;let L=((p&&p.matchHistory)||[]).filter(m=>m&&(m.season||sn)===sn);
+/* [giro 4160 · PO-4387, Antonio 02/01 dalla foto: dopo Italia-Spagna 2-1 «Sono 13 vittorie di fila», e la gara prima l'Italia aveva perso
+   col Portogallo] matchHistory ha solo le gare del CLUB: in Nazionale serie, digiuno e ultimo risultato erano quelli del club con in coda la
+   gara della Nazionale. Ora la gara della Nazionale si legge nella sua storia (natHistory, stagione in corso), il club nella sua. Chi
+   chiama senza risultato dice `naz`. Rosso __CPM_NO_G4160. */
+const _NAZ4160=/^(national|nationsCup|euroMondiale)/;
+/* dopo una gara della Nazionale tacciono le domande che parlano della stagione, del mercato o del posto nel CLUB; e «Adesso torni al club»
+   solo dopo una gara della sosta: nei tornei d'estate c'e' la gara dopo, o le vacanze. */
+const _CLUB4160=/stagion|quest'anno|settimana|mercato|miglior prestazione|specialità|in questa maglia|in squadra\?|posto in formazione|ti schiera|posizione diversa|campionato|il club|la società|al solito livello|tuo solito livello|momento di forma|forma (?:non|calante|smagliante)/i;
+function fuoriNaz4160(q,r,p){if(!_g4160()||!r||!_NAZ4160.test(String(r.context||"")))return false;
+  if(/torni al club/i.test(String(q.q||"")))return ((p&&p.week)||1)>38||!/^(national|euroMondiale_qualif)$/.test(String(r.context));
+  return !(q.ctx||[]).some(c=>c==="f_nazionale")&&_CLUB4160.test(String(q.q||"")+" "+(q.a||[]).map(x=>x&&x.txt).join(" "));}
+function _g4160(){try{return !(typeof window!=="undefined"&&window.__CPM_NO_G4160);}catch(_e){return true;}}
+function storia4078(p,r,naz){const sn=(p&&p.season)||1,N=_g4160()&&(r?_NAZ4160.test(String(r.context||"")):!!naz);
+  let L=N?((p&&p.natHistory)||[]).filter(m=>m&&(m.season||sn)===sn).map(m=>({opponent:m.opp,goals:m.goals|0,won:!!m.won,drew:!!m.drew,rating:m.assente?null:m.rating==null?6:m.rating,homeScore:m.hs,awayScore:m.as,isHome:true}))
+    :((p&&p.matchHistory)||[]).filter(m=>m&&(m.season||sn)===sn);
   if(r){const u=L[L.length-1];if(u&&u.opponent===r.opponent&&(u.goals|0)===(r.goals|0)&&!!u.won===!!r.won&&!!u.drew===!!r.drew)L=L.slice(0,-1);
     L=[...L,{goals:r.goals|0,won:!!r.won,drew:!!r.drew,rating:r.rating==null?6:r.rating,homeScore:r.homeScore,awayScore:r.awayScore,isHome:r.isHome}];}
   const gioc=L.filter(m=>m.rating!=null&&!m.injured&&!m.svincolato&&!m.squalificato);
@@ -2291,7 +2305,7 @@ function storia4078(p,r){const sn=(p&&p.season)||1;let L=((p&&p.matchHistory)||[
 const _ATT4078=p=>/^att/i.test(String((p&&p.position)||"Attaccante"));
 /* I FATTI PRIMA DELLA PARTITA (chiavi di pv4078), coi numeri da mettere nella domanda */
 function fattiPre4078(p,md,derby){const F=new Set(),N={};if(!p)return{F,N};try{
-  const S=storia4078(p,null),pro=(p.proStatus||"u18")==="pro";
+  const S=storia4078(p,null,!!md&&_NAZ4160.test(String(md.type||""))),pro=(p.proStatus||"u18")==="pro";
   if(S.n===0)F.add("inizio");
   if(S.dig>=3&&_ATT4078(p)){F.add("digiuno");N.digiuno=S.dig;}
   if(S.ser>=2){F.add("serieGol");N.serieGol=S.ser;}

@@ -43,6 +43,14 @@ const natCupStake686=(q)=>{
    coda dopo. L'avversario della finale resta a carico del chiamante (dipende dal pool della nazione e
    dal seme di stagione): la REGOLA e' quando la coda si allunga e quando si chiude, ed e' questa.
    `__CPM_CAREER.natCupNext` la espone al banco. */
+/* [giro 4159 · PO-4386, Antonio 02/01 «risultati sballati, con il Portogallo abbiamo perso»: «P Italia vs Portogallo 0-0», «V Italia vs Spagna
+   0-0»] la scheda leggeva m.hs/m.as, ma le gare della coppa si salvano con homeScore/awayScore (natCupNext700, qui sotto): il punteggio
+   usciva sempre 0-0. Il dato c'e' anche nei salvataggi vecchi; se manca si cerca nella storia della Nazionale, se no non si scrive niente.
+   Rosso __CPM_NO_G4159. */
+function risNaz4159(p,q,m){if(typeof window!=="undefined"&&window.__CPM_NO_G4159)return (m.hs||0)+"–"+(m.as||0);
+  let a=m.homeScore??m.hs,b=m.awayScore??m.as;
+  if(a==null||b==null){const h=((p&&p.natHistory)||[]).find(x=>x&&x.season===(q&&q.season)&&x.opp===m.opp&&/^Coppa delle Nazioni/.test(x.comp||"")&&!!x.won===!!m.won&&!!x.drew===!!m.drew);a=h?h.hs:null;b=h?h.as:null;}
+  return a==null||b==null?null:a+"–"+b;}
 const natCupNext700=(q,res,finalOpp)=>{
   if(!q)return q;
   const idx=(q.matchIdx||0)+1;
@@ -17043,7 +17051,7 @@ const getThisWeekMatchday=()=>{
         const natCol=ndExtra.col||nd.c||"#1e40af";
         const caps=player.nationalCaps||0;
         const natGoals=player.nationalGoals||0;
-        const q=_pv4026.nationsCupQueue||null;
+        const q=_pv4026.nationsCupQueue||null;const _no4159=typeof window!=="undefined"&&!!window.__CPM_NO_G4159;
         const em=_pv4026.euroMondiale||null;
         const _bar=(won,drew)=><span className="cpm-num" style={{fontSize:FS.caption,fontWeight:FW.bold,color:won?TH.winFg:drew?TH.drawFg:TH.lossFg,background:won?TH.winBg:drew?TH.drawBg:TH.lossBg,padding:"1px 7px",borderRadius:RAD.pill,minWidth:18,textAlign:"center",display:"inline-block"}}>{won?"V":drew?"N":"P"}</span>;/* [7.999.49 parte A] glossario V/N/P */
         const _gate49=(NAT_CALL_LEVEL[natName]||72)-8,_ovr49=player.ovr||60;
@@ -17204,7 +17212,7 @@ const getThisWeekMatchday=()=>{
                 <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",marginBottom:8}}>
                   <div>
                     <div style={{fontSize:FS.caption,color:TH.txBlue,textTransform:"uppercase",letterSpacing:1.5,fontWeight:700}}>Coppa delle Nazioni</div>
-                    <div style={{fontSize:FS.caption,color:TH.muted}}>Stagione {q.season} · Partita {(q.matchIdx||0)+1}/3</div>
+                    <div style={{fontSize:FS.caption,color:TH.muted}}>Stagione {q.season} · {q.isFinal&&(q.matchIdx||0)>=(q.opponents||[]).length-1&&!_no4159?"Finale":`Partita ${(q.matchIdx||0)+1}/3`}</div>
                   </div>
                   <div style={{textAlign:"right"}}>
                     <div style={{fontSize:FS.title,fontWeight:900,color:TH.txBlue,lineHeight:1}}>{q.pts||0}<span style={{fontSize:FS.caption,color:TH.muted}}>/9</span></div>
@@ -17217,7 +17225,7 @@ const getThisWeekMatchday=()=>{
                       <div key={i} style={{display:"flex",alignItems:"center",gap:6,padding:"3px 0"}}>
                         {_bar(m.won,m.drew)}
                         <span style={{flex:1,fontSize:FS.caption,color:TH.text}}>{natName} vs {m.opp}</span>
-                        <span style={{fontSize:FS.caption,fontWeight:700,color:TH.text}}>{m.hs||0}–{m.as||0}</span>
+                        {(()=>{const ris=risNaz4159(player,q,m);return ris?<span data-cpm="ris-naz4159" style={{fontSize:FS.caption,fontWeight:700,color:TH.text}}>{ris}</span>:null;})()}
                       </div>
                     ))}
                   </div>
@@ -17226,7 +17234,7 @@ const getThisWeekMatchday=()=>{
                 {(q.opponents||[]).length>0&&(()=>{
                   const _gN=q.isFinal?Math.max(0,(q.opponents||[]).length-1):(q.opponents||[]).length;const _gt=natGroupTable(natName,(q.opponents||[]).slice(0,_gN),(q.matches||[]).slice(0,_gN),"nations|"+(q.season||1));/* [giro 1254] la finale non e' una giornata del girone */
                   return(<div style={{marginBottom:8,borderTop:"1px solid "+TH.cardBorder,paddingTop:8}}>
-                    <div style={{fontSize:FS.caption,color:TH.faint,textTransform:"uppercase",letterSpacing:1,marginBottom:4,fontWeight:_W1380}}>Classifica girone · Trofeo con 7+ punti</div>
+                    <div style={{fontSize:FS.caption,color:TH.faint,textTransform:"uppercase",letterSpacing:1,marginBottom:4,fontWeight:_W1380}}>Classifica girone · {_no4159?"Trofeo con 7+ punti":"In finale con 4+ punti"}{/* [giro 4159] il trofeo si vince in finale (7.41.0), la soglia dei 7 punti non esiste piu' */}</div>
                     {_gt.map((row,i)=>(
                       <div key={i} style={{display:"flex",alignItems:"center",gap:6,padding:"3px 5px",borderRadius:RAD.xs,marginBottom:1,background:row.isPlayer?"#1d4ed818":i<2?"#16a34a0d":"transparent"}}>
                         <span style={{fontSize:FS.caption,fontWeight:700,color:i<2?TH.txGreen:TH.faint,minWidth:12,textAlign:"right"}}>{i+1}</span>
@@ -17771,7 +17779,7 @@ const getThisWeekMatchday=()=>{
                   :em.qualified?<span style={{fontSize:FS.caption,color:TH.txGreen,background:TH.winBg,padding:"4px 12px",borderRadius:RAD.xl,fontWeight:700}}>✅ {em.koPhase==="semi"?"Semifinale":"Fase KO"}</span>
                   :<span style={{fontSize:FS.caption,color:_g517()?TH.txBlue:"#0891b2",background:_g517()?TH.bgBlue:"#e0f2fe",/* [giro 517] era 3,21:1 */padding:"4px 12px",borderRadius:RAD.xl,fontWeight:700}}>{_qual2553?`Qualificazioni · gara ${qual1662(player,em).g} di ${qual1662(player,em).tot} · ${qual1662(player,em).pt} punti`:`Fase a gironi · ${em.groupMatchIdx||0}/3`}</span>}
                 </div>
-                {_qual2553?<div style={{fontSize:FS.caption,color:TH.muted}}>{luogo2794("Il girone e la classifica sono in Carriera › Nazionale.")}</div>:<div style={{fontSize:FS.caption,color:TH.muted}}>Punti girone: {em.groupPts||0}/9{(em.groupMatches||[]).length>0&&<span> · {(em.groupMatches||[]).filter(m=>m.played).length}/{(em.groupMatches||[]).length} partite</span>}</div>}
+                {_qual2553?<div style={{fontSize:FS.caption,color:TH.muted}}>{luogo2794("Il girone e la classifica sono in Carriera › Nazionale.")}</div>:<div style={{fontSize:FS.caption,color:TH.muted}}>Punti girone: {em.groupPts||0}/9{(em.groupMatches||[]).length>0&&<span> · {(em.groupMatches||[]).length}/{(em.groupOpponents||[]).length||3} partite{/* [giro 4159] m.played non esiste: diceva sempre 0 */}</span>}</div>}
               </Card></Fisarmonica>
             )}
             {/* [7.183.0 collaudo PO] card «Palmares» RIMOSSA: ridondante — la Bacheca Trofei completa
