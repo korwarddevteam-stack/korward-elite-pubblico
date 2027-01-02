@@ -1350,7 +1350,7 @@ function Scena3838({tipo,homeTeam,awayTeam,player,hRows,aRows,homeKit,awayKit,lb
     let fp=0;for(let i=0;i<=passo;i++)fp+=_seq3838[i].ms;const resta=window.__CPM_NO_G3838C?_seq3838[passo].ms:Math.max(_N3983?30:Math.round(_seq3838[passo].ms*.55),fp-tr);
     const P=_seq3838[passo];setVista(P.si);let t2=0;
     const pronti=()=>{const el=_pre3838.current;if(!el)return true;const im=el.querySelectorAll("img");if(!im.length)return false;for(const i of im)if(!(i.complete&&i.naturalWidth>0))return false;return true;};
-    const avanti=(att)=>{const Q=_seq3838[passo+1];if(Q&&Q.f==="reparto"&&P.f!=="reparto"&&att<1500&&!window.__CPM_NO_G3838F&&!pronti()){_t0R3838.current+=100;t2=setTimeout(()=>avanti(att+100),100);return;}setPasso(x=>x<0?x:x+1);};
+    const avanti=(att)=>{if(document.hidden&&_g4193()){const n0=performance.now();t2=setTimeout(()=>{_t0R3838.current+=performance.now()-n0;avanti(att);},250);return;}/* [giro 4193 · PO-4420] app nascosta: la sigla aspetta */const Q=_seq3838[passo+1];if(Q&&Q.f==="reparto"&&P.f!=="reparto"&&att<1500&&!window.__CPM_NO_G3838F&&!pronti()){_t0R3838.current+=100;t2=setTimeout(()=>avanti(att+100),100);return;}setPasso(x=>x<0?x:x+1);};
     const t=setTimeout(()=>avanti(0),resta);return()=>{clearTimeout(t);clearTimeout(t2);};},[passo]);
   const regia=passo>=0&&passo<_seq3838.length?_seq3838[passo]:null;
   /* [giro 3838b · foto di Antonio da PC 1605x938] su una finestra bassa la pagina deve stare tutta nello schermo: testata e duello compatti,
@@ -1368,7 +1368,9 @@ function Scena3838({tipo,homeTeam,awayTeam,player,hRows,aRows,homeKit,awayKit,lb
     mis();addEventListener('resize',mis);return()=>removeEventListener('resize',mis);},[_bassa3839,!!regia]);
   /* [giro 3838b] mentre la regia e' in onda i lavori 3D di preparazione (teste a fette, src/16) aspettano: sul telefono lento facevano fermi di 0,15-0,25 s */
   React.useEffect(()=>{if(!regia||!_S3839)return;try{window.__CPM_INONDA3839=Date.now();}catch(_e){}return()=>{try{window.__CPM_INONDA3839=0;}catch(_e){}};},[!!regia]);
-  const saltaRegia=()=>{setPasso(-1);setVista(0);};
+  /* [giro 4193 · PO-4420] il terzo tocco di un triplo tocco sul «Salta» dell'arrivo cadeva sul «Salta» della sigla, appena comparso nello stesso punto: la sigla spariva senza essersi vista */
+  const _nata4193=React.useRef(null);React.useLayoutEffect(()=>vista2985(_nata4193),[]);
+  const saltaRegia=(e)=>{if(_g4193()&&tocco2985(e,_nata4193.current))return;setPasso(-1);setVista(0);};
   /* chi si vede sul campo durante la regia: la squadra gia' presentata tutta, quella in scena fino al reparto in onda */
   const visto=(si,ri,isP)=>{if(!regia)return true;if(regia.f==="sfida")return false;if(si<regia.si)return true;if(si>regia.si)return false;
     if(regia.f==="titolo")return false;if(regia.f==="reparto")return ri>=regia.ri&&!isP;if(regia.f==="eroe")return !isP;return true;};

@@ -15752,7 +15752,7 @@ function Pullman1020({club=null,opp=null,stadio="",onFine=null,neutro=false,comp
     const bus3660={};_BUS3660.add(bus3660);const lascia3341=PAR?_testimoni3341():null;const host=ref.current;const G={pronta:false,t0:performance.now(),tScena:0,bus:[],quadro:[],stadio:nomeStadio,club:nomeClub,tifosi:0,frecce:0,errore:null,fine:null,fineS:null};
     try{window.__CPM_G1020=G;}catch(_e){}
     let alive=true,raf=0,tPronta=-1,tAvvio=performance.now();const st3464={};
-    const ritmo=()=>{if(PAR)return ritmo3342();const now=performance.now();if(tPronta<0&&(G.pronta||now-tAvvio>5000))tPronta=now-_prima2051('pullman');let s=tPronta<0?-1:(now-tPronta)/1000;
+    let nasc4193=nascosta4193();const ritmo=()=>{if(PAR)return ritmo3342();const now=performance.now(),nh=nascosta4193()-nasc4193;if(nh>0){nasc4193+=nh;tAvvio+=nh;if(tPronta>=0)tPronta+=nh;}/* [giro 4193 · PO-4420] */if(tPronta<0&&(G.pronta||now-tAvvio>5000))tPronta=now-_prima2051('pullman');let s=tPronta<0?-1:(now-tPronta)/1000;
       try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_FERMA1020!=null&&s>+window.__CPM_FERMA1020){s=+window.__CPM_FERMA1020;tPronta=now-s*1000;}}catch(_e){}/* solo banco: la cronologia ferma (foto) */
       G.tScena=+s.toFixed(2);if(s>=TEMPI1020.fermo&&!G.nero){G.nero=true;setNero(true);}
       if(s>=TEMPI1020.fine){if(G.fineS==null)G.fineS=G.tScena;finisci('fine');}return s;};
@@ -16409,7 +16409,7 @@ function Aereo1348({club=null,opp=null,stadio="",onFine=null}){
     const host=ref.current;const G={pronta:false,t0:performance.now(),tScena:0,aereo:[],quadro:[],stadio:nomeStadio,club:nomeClub,lampi:0,luciBlu:0,errore:null,fine:null,fineS:null,pezzi:0};
     try{window.__CPM_G1348=G;}catch(_e){}
     let alive=true,raf=0,tPronta=-1,tAvvio=performance.now();const st3464={};
-    const ritmo=()=>{const now=performance.now();if(tPronta<0&&(G.pronta||now-tAvvio>5000))tPronta=now-_prima2051('aereo');let s=tPronta<0?-1:(now-tPronta)/1000;
+    let nasc4193=nascosta4193();const ritmo=()=>{const now=performance.now(),nh=nascosta4193()-nasc4193;if(nh>0){nasc4193+=nh;tAvvio+=nh;if(tPronta>=0)tPronta+=nh;}/* [giro 4193 · PO-4420] */if(tPronta<0&&(G.pronta||now-tAvvio>5000))tPronta=now-_prima2051('aereo');let s=tPronta<0?-1:(now-tPronta)/1000;
       try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_FERMA1348!=null&&s>+window.__CPM_FERMA1348){s=+window.__CPM_FERMA1348;tPronta=now-s*1000;}}catch(_e){}/* solo banco: la cronologia ferma (foto) */
       G.tScena=+s.toFixed(2);if(s>=TEMPI1348.fermo&&!G.nero){G.nero=true;setNero(true);}
       if(s>=TEMPI1348.fine){if(G.fineS==null)G.fineS=G.tScena;finisci('fine');}return s;};

@@ -19390,7 +19390,15 @@ const _BTN_SIZE={sm:{padding:"7px 12px",minHeight:36,get fontSize(){return FS.sm
 const ATTESA2985=typeof window!=='undefined'&&window.__CPM_NO_G3891?700:350;/* [giro 3891 · PO-4118] era 700: chi tocca «Gioca» mezzo secondo dopo averlo visto non deve toccare due volte */
 /* da quando la schermata SI VEDE: il secondo fotogramma dopo il montaggio (su un telefono lento fra montaggio e disegno passa anche mezzo secondo); prima, ogni tocco e' ancora di quella vecchia */
 const vista2985=ref=>{ref.current=Infinity;let a=requestAnimationFrame(()=>{a=requestAnimationFrame(()=>{ref.current=performance.now();});});return()=>cancelAnimationFrame(a);};
-const tocco2985=(e,nata)=>{try{if(window.__CPM_NO_G2985||nata==null)return false;const n=(e&&e.nativeEvent)||e;if(!n||!n.detail)return false;return n.timeStamp-nata<ATTESA2985;}catch(_e){return false;}};
+const tocco2985=(e,nata)=>{try{if(window.__CPM_NO_G2985||nata==null)return false;const n=(e&&e.nativeEvent)||e;if(!n||!n.detail)return false;const no=n.timeStamp-nata<ATTESA2985;if(no)lascia4193(n);return no;}catch(_e){return false;}};
+/* [giro 4193 · PO-4420 · collaudo sulla 869] un tocco scartato qui non fa partire niente, ma lo strato dei tasti (tocco213, src/19) restava ad aspettare l'azione e ingoiava i tocchi dopo per 4 secondi:
+   «Gioca la partita» sembrava morto. Chi scarta un tocco libera il suo tasto. Rosso __CPM_NO_G4193 */
+const _g4193=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G4193);
+const lascia4193=n=>{const b=n.target&&n.target.closest&&n.target.closest('button,[role="button"]');if(b&&_g4193())setTimeout(()=>{try{window.__CPM_LASCIA213(b);}catch(_e){}},0);};
+/* [giro 4193 · PO-4420] L'APP NASCOSTA FERMA L'OROLOGIO DELLE SCENE: millisecondi passati con la pagina nascosta, compreso il tratto in corso. Una scena a tempo sposta in avanti il suo inizio di quanto cresce
+   questo numero; senza, al ritorno l'arrivo era gia' finito. Rosso __CPM_NO_G4193 */
+const nascosta4193=(()=>{let tot=0,da=null;const ora=()=>performance.now();if(typeof document!=='undefined')document.addEventListener('visibilitychange',()=>{if(document.hidden){if(da==null)da=ora();}else if(da!=null){tot+=ora()-da;da=null;}},true);
+  return()=>_g4193()?tot+(da!=null?ora()-da:0):0;})();
 const Btn=({children,onClick,v="primary",disabled=false,style={},fw=false,size="md",icon,loading=false,className="",suClub=false,tinta235=null,...rest})=>{
   if(_g235()&&v==="green")v="primary";/* [giro 235] «Fai girare il nome» era il quarto stile del tasto principale: ora e' il tasto principale */
   const vs={
@@ -56951,7 +56959,7 @@ function Scena3838({tipo,homeTeam,awayTeam,player,hRows,aRows,homeKit,awayKit,lb
     let fp=0;for(let i=0;i<=passo;i++)fp+=_seq3838[i].ms;const resta=window.__CPM_NO_G3838C?_seq3838[passo].ms:Math.max(_N3983?30:Math.round(_seq3838[passo].ms*.55),fp-tr);
     const P=_seq3838[passo];setVista(P.si);let t2=0;
     const pronti=()=>{const el=_pre3838.current;if(!el)return true;const im=el.querySelectorAll("img");if(!im.length)return false;for(const i of im)if(!(i.complete&&i.naturalWidth>0))return false;return true;};
-    const avanti=(att)=>{const Q=_seq3838[passo+1];if(Q&&Q.f==="reparto"&&P.f!=="reparto"&&att<1500&&!window.__CPM_NO_G3838F&&!pronti()){_t0R3838.current+=100;t2=setTimeout(()=>avanti(att+100),100);return;}setPasso(x=>x<0?x:x+1);};
+    const avanti=(att)=>{if(document.hidden&&_g4193()){const n0=performance.now();t2=setTimeout(()=>{_t0R3838.current+=performance.now()-n0;avanti(att);},250);return;}/* [giro 4193 · PO-4420] app nascosta: la sigla aspetta */const Q=_seq3838[passo+1];if(Q&&Q.f==="reparto"&&P.f!=="reparto"&&att<1500&&!window.__CPM_NO_G3838F&&!pronti()){_t0R3838.current+=100;t2=setTimeout(()=>avanti(att+100),100);return;}setPasso(x=>x<0?x:x+1);};
     const t=setTimeout(()=>avanti(0),resta);return()=>{clearTimeout(t);clearTimeout(t2);};},[passo]);
   const regia=passo>=0&&passo<_seq3838.length?_seq3838[passo]:null;
   /* [giro 3838b · foto di Antonio da PC 1605x938] su una finestra bassa la pagina deve stare tutta nello schermo: testata e duello compatti,
@@ -56969,7 +56977,9 @@ function Scena3838({tipo,homeTeam,awayTeam,player,hRows,aRows,homeKit,awayKit,lb
     mis();addEventListener('resize',mis);return()=>removeEventListener('resize',mis);},[_bassa3839,!!regia]);
   /* [giro 3838b] mentre la regia e' in onda i lavori 3D di preparazione (teste a fette, src/16) aspettano: sul telefono lento facevano fermi di 0,15-0,25 s */
   React.useEffect(()=>{if(!regia||!_S3839)return;try{window.__CPM_INONDA3839=Date.now();}catch(_e){}return()=>{try{window.__CPM_INONDA3839=0;}catch(_e){}};},[!!regia]);
-  const saltaRegia=()=>{setPasso(-1);setVista(0);};
+  /* [giro 4193 · PO-4420] il terzo tocco di un triplo tocco sul «Salta» dell'arrivo cadeva sul «Salta» della sigla, appena comparso nello stesso punto: la sigla spariva senza essersi vista */
+  const _nata4193=React.useRef(null);React.useLayoutEffect(()=>vista2985(_nata4193),[]);
+  const saltaRegia=(e)=>{if(_g4193()&&tocco2985(e,_nata4193.current))return;setPasso(-1);setVista(0);};
   /* chi si vede sul campo durante la regia: la squadra gia' presentata tutta, quella in scena fino al reparto in onda */
   const visto=(si,ri,isP)=>{if(!regia)return true;if(regia.f==="sfida")return false;if(si<regia.si)return true;if(si>regia.si)return false;
     if(regia.f==="titolo")return false;if(regia.f==="reparto")return ri>=regia.ri&&!isP;if(regia.f==="eroe")return !isP;return true;};
@@ -92385,7 +92395,7 @@ function Pullman1020({club=null,opp=null,stadio="",onFine=null,neutro=false,comp
     const bus3660={};_BUS3660.add(bus3660);const lascia3341=PAR?_testimoni3341():null;const host=ref.current;const G={pronta:false,t0:performance.now(),tScena:0,bus:[],quadro:[],stadio:nomeStadio,club:nomeClub,tifosi:0,frecce:0,errore:null,fine:null,fineS:null};
     try{window.__CPM_G1020=G;}catch(_e){}
     let alive=true,raf=0,tPronta=-1,tAvvio=performance.now();const st3464={};
-    const ritmo=()=>{if(PAR)return ritmo3342();const now=performance.now();if(tPronta<0&&(G.pronta||now-tAvvio>5000))tPronta=now-_prima2051('pullman');let s=tPronta<0?-1:(now-tPronta)/1000;
+    let nasc4193=nascosta4193();const ritmo=()=>{if(PAR)return ritmo3342();const now=performance.now(),nh=nascosta4193()-nasc4193;if(nh>0){nasc4193+=nh;tAvvio+=nh;if(tPronta>=0)tPronta+=nh;}/* [giro 4193 · PO-4420] */if(tPronta<0&&(G.pronta||now-tAvvio>5000))tPronta=now-_prima2051('pullman');let s=tPronta<0?-1:(now-tPronta)/1000;
       try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_FERMA1020!=null&&s>+window.__CPM_FERMA1020){s=+window.__CPM_FERMA1020;tPronta=now-s*1000;}}catch(_e){}/* solo banco: la cronologia ferma (foto) */
       G.tScena=+s.toFixed(2);if(s>=TEMPI1020.fermo&&!G.nero){G.nero=true;setNero(true);}
       if(s>=TEMPI1020.fine){if(G.fineS==null)G.fineS=G.tScena;finisci('fine');}return s;};
@@ -93042,7 +93052,7 @@ function Aereo1348({club=null,opp=null,stadio="",onFine=null}){
     const host=ref.current;const G={pronta:false,t0:performance.now(),tScena:0,aereo:[],quadro:[],stadio:nomeStadio,club:nomeClub,lampi:0,luciBlu:0,errore:null,fine:null,fineS:null,pezzi:0};
     try{window.__CPM_G1348=G;}catch(_e){}
     let alive=true,raf=0,tPronta=-1,tAvvio=performance.now();const st3464={};
-    const ritmo=()=>{const now=performance.now();if(tPronta<0&&(G.pronta||now-tAvvio>5000))tPronta=now-_prima2051('aereo');let s=tPronta<0?-1:(now-tPronta)/1000;
+    let nasc4193=nascosta4193();const ritmo=()=>{const now=performance.now(),nh=nascosta4193()-nasc4193;if(nh>0){nasc4193+=nh;tAvvio+=nh;if(tPronta>=0)tPronta+=nh;}/* [giro 4193 · PO-4420] */if(tPronta<0&&(G.pronta||now-tAvvio>5000))tPronta=now-_prima2051('aereo');let s=tPronta<0?-1:(now-tPronta)/1000;
       try{if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_FERMA1348!=null&&s>+window.__CPM_FERMA1348){s=+window.__CPM_FERMA1348;tPronta=now-s*1000;}}catch(_e){}/* solo banco: la cronologia ferma (foto) */
       G.tScena=+s.toFixed(2);if(s>=TEMPI1348.fermo&&!G.nero){G.nero=true;setNero(true);}
       if(s>=TEMPI1348.fine){if(G.fineS==null)G.fineS=G.tScena;finisci('fine');}return s;};
@@ -128294,6 +128304,7 @@ const TIENI213=120,ROTELLA213=300,TETTO213=4000,GUARDIA213=1500;
   const cieco3891=(el,C,P)=>{if(el===P.el&&el.matches('[aria-pressed],[aria-expanded],[role="switch"],[data-ripeti3891]'))return false;const v=vis3891&&vis3891.prima;
     const soglia=el.matches('[data-calma3891]')?700:CIECO3891;/* chi salta una pagina che non torna (i premi della stagione) chiede piu' tempo */if(!v||v.c!==P)return C.t-P.t<soglia;if(v.fin)return false;if(v.t==null||!(v.el===el||v.el.contains(el)||el.contains(v.el)))return true;if(window.__CPM_D3891)window.__CPM_D3891.push([el.textContent.slice(0,20),Math.round(C.t-v.t)]);return C.t-v.t<soglia;};
   const fine=(el)=>{const a=attese.get(el);if(!a)return;if(window.__CPM_FOTO213&&/cpmtest=1/.test(location.search))return;/* solo foto di collaudo: la rotellina resta per la fotografia */attese.delete(el);clearTimeout(a.tr);clearTimeout(a.tt);if(a.ov){a.ov.remove();}el.removeAttribute("data-rotella213");if(!attese.size&&oss){oss.disconnect();oss=null;}};
+  window.__CPM_LASCIA213=fine;/* [giro 4193 · PO-4420] chi scarta di proposito un tocco libera il tasto */
   const rotella=(el)=>{const a=attese.get(el);if(!a||a.ov||!el.isConnected)return;const r=el.getBoundingClientRect();const d=document.createElement("span");d.className="cpm-rotella213";d.setAttribute("aria-hidden","true");
     const lato=Math.max(14,Math.min(20,Math.round(r.height*0.42)));d.style.width=d.style.height=lato+"px";d.style.color=getComputedStyle(el).color;
     d.style.left=Math.round(r.width>=90?r.right-lato-10:r.left+r.width/2-lato/2)+"px";d.style.top=Math.round(r.top+r.height/2-lato/2)+"px";

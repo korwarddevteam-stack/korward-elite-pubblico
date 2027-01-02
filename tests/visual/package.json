@@ -1079,6 +1079,7 @@
     "muscoli-3960": "node muscoli-3960.mjs",
     "muscoli-3960:rosso": "CPM_ROSSO=1 node muscoli-3960.mjs",
     "nome-maglia-3610": "node nome-maglia-3610.mjs",
+    "arrivo-maldestro-4193": "node arrivo-maldestro-4193.mjs",
     "arrivo-prima-4182": "node arrivo-prima-4182.mjs",
     "pullman-1020": "node pullman-1020.mjs",
     "pullman-1361": "node pullman-1361.mjs",

@@ -105,7 +105,15 @@ const _BTN_SIZE={sm:{padding:"7px 12px",minHeight:36,get fontSize(){return FS.sm
 const ATTESA2985=typeof window!=='undefined'&&window.__CPM_NO_G3891?700:350;/* [giro 3891 · PO-4118] era 700: chi tocca «Gioca» mezzo secondo dopo averlo visto non deve toccare due volte */
 /* da quando la schermata SI VEDE: il secondo fotogramma dopo il montaggio (su un telefono lento fra montaggio e disegno passa anche mezzo secondo); prima, ogni tocco e' ancora di quella vecchia */
 const vista2985=ref=>{ref.current=Infinity;let a=requestAnimationFrame(()=>{a=requestAnimationFrame(()=>{ref.current=performance.now();});});return()=>cancelAnimationFrame(a);};
-const tocco2985=(e,nata)=>{try{if(window.__CPM_NO_G2985||nata==null)return false;const n=(e&&e.nativeEvent)||e;if(!n||!n.detail)return false;return n.timeStamp-nata<ATTESA2985;}catch(_e){return false;}};
+const tocco2985=(e,nata)=>{try{if(window.__CPM_NO_G2985||nata==null)return false;const n=(e&&e.nativeEvent)||e;if(!n||!n.detail)return false;const no=n.timeStamp-nata<ATTESA2985;if(no)lascia4193(n);return no;}catch(_e){return false;}};
+/* [giro 4193 · PO-4420 · collaudo sulla 869] un tocco scartato qui non fa partire niente, ma lo strato dei tasti (tocco213, src/19) restava ad aspettare l'azione e ingoiava i tocchi dopo per 4 secondi:
+   «Gioca la partita» sembrava morto. Chi scarta un tocco libera il suo tasto. Rosso __CPM_NO_G4193 */
+const _g4193=()=>!(typeof window!=='undefined'&&window.__CPM_NO_G4193);
+const lascia4193=n=>{const b=n.target&&n.target.closest&&n.target.closest('button,[role="button"]');if(b&&_g4193())setTimeout(()=>{try{window.__CPM_LASCIA213(b);}catch(_e){}},0);};
+/* [giro 4193 · PO-4420] L'APP NASCOSTA FERMA L'OROLOGIO DELLE SCENE: millisecondi passati con la pagina nascosta, compreso il tratto in corso. Una scena a tempo sposta in avanti il suo inizio di quanto cresce
+   questo numero; senza, al ritorno l'arrivo era gia' finito. Rosso __CPM_NO_G4193 */
+const nascosta4193=(()=>{let tot=0,da=null;const ora=()=>performance.now();if(typeof document!=='undefined')document.addEventListener('visibilitychange',()=>{if(document.hidden){if(da==null)da=ora();}else if(da!=null){tot+=ora()-da;da=null;}},true);
+  return()=>_g4193()?tot+(da!=null?ora()-da:0):0;})();
 const Btn=({children,onClick,v="primary",disabled=false,style={},fw=false,size="md",icon,loading=false,className="",suClub=false,tinta235=null,...rest})=>{
   if(_g235()&&v==="green")v="primary";/* [giro 235] «Fai girare il nome» era il quarto stile del tasto principale: ora e' il tasto principale */
   const vs={
