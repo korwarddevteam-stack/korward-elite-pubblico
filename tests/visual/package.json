@@ -1875,6 +1875,7 @@
     "guanti-201": "node guanti-201.mjs",
     "formazioni-204": "node formazioni-204.mjs",
     "moduli-112": "node moduli-112.mjs",
+    "ruoli-433": "node ruoli-433.mjs",
     "ripartenza-207": "node ripartenza-207.mjs",
     "ripartenza-piazzato": "node ripartenza-piazzato-27.mjs",
     "ripartenza-1620": "CPM_DOPO1620=1 node ripartenza-piazzato-27.mjs",
