@@ -3263,6 +3263,7 @@
     "lite-2809": "node lite-2809.mjs && CPM_ROSSO=1 node lite-2809.mjs",
     "gente-2580": "node gente-2580.mjs && CPM_ROSSO=1 node gente-2580.mjs",
     "riunione-2789": "node riunione-2789.mjs",
+    "vigilia-simula-4190": "node vigilia-simula-4190.mjs && CPM_BRACCIO=gioca node vigilia-simula-4190.mjs && CPM_ROSSO=1 node vigilia-simula-4190.mjs",
     "riunione-gioca-4170": "node riunione-gioca-4170.mjs && CPM_ROSSO=1 node riunione-gioca-4170.mjs",
     "trame-3981": "node trame-3981.mjs",
     "pantaloni-3989": "node pantaloni-3989.mjs",
