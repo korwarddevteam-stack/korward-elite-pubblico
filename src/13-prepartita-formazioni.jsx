@@ -1215,6 +1215,19 @@ function _rgba3838(h,a){try{const c=hexToRgb(h);return "rgba("+c.r+","+c.g+","+c
    i giocatori entrano (insieme: 53/s). La camera del telefono si muove solo con transform (prima animava anche top: un calcolo di pagina a
    ogni passo). Rosso __CPM_NO_G3839 = com'era. */
 const _S3839=!(typeof window!=="undefined"&&window.__CPM_NO_G3839);
+/* [giro 4183 · PO-4410 · Antonio 02/01/2027 «Disegna meglio il campo nella scena di ingresso delle formazioni»] il prato delle formazioni ridisegnato:
+   le righe avevano 1,3 unita' del disegno (13 px su PC: «vectorEffect» stava sul gruppo e non si eredita) e, semitrasparenti, raddoppiavano il bianco
+   dove si toccano; cerchi a 32 lati; lunetta che sbordava nell'area. Ora righe in pixel veri (1,5-2,6 px) in un solo strato, area e area piccola
+   aperte sulla linea di fondo, curve a 48-120 lati, lunetta tagliata sul bordo dell'area, quarti di cerchio agli angoli, porte, erba a 18 strisce
+   di taglio con la luce che cala verso la camera. Rosso __CPM_NO_G4183 = campo di prima. */
+const _N4183=!(typeof window!=="undefined"&&window.__CPM_NO_G4183);
+/* grana dell'erba: una piastrella 128x128 fatta una volta sola (seme fisso), poi solo ripetuta dal browser: niente filtri che si ricalcolano */
+/* fascia dei nomi nella sigla: con un club dal colore chiaro (bianco, grigio, giallo) il testo bianco spariva sul fondo del club. Lì il fondo
+   diventa scuro e il colore del club resta nel bordo */
+function _chiaro4183(h){try{const q=hexToRgb(h);return (0.2126*q.r+0.7152*q.g+0.0722*q.b)/255>0.55;}catch(e){return false;}}
+let _grana4183c=null;function _grana4183(){if(_grana4183c!=null)return _grana4183c;_grana4183c="";try{const N=128,cv=document.createElement("canvas");cv.width=cv.height=N;const g=cv.getContext("2d");let z=4183;const r=()=>((z=(z*1103515245+12345)&0x7fffffff)/0x7fffffff);
+  for(let k=0;k<1400;k++){const x=r()*N,y=r()*N,l=r()<0.5;g.fillStyle=l?"rgba(210,255,200,"+(0.05+r()*0.08).toFixed(3)+")":"rgba(0,20,0,"+(0.06+r()*0.1).toFixed(3)+")";g.fillRect(x,y,1,1+r()*2.2);}
+  _grana4183c=cv.toDataURL("image/png");}catch(e){}return _grana4183c;}
 const _F3983=!(typeof window!=="undefined"&&window.__CPM_NO_G3983F);/* [giro 3983 · Antonio 31/12 00:48 «non mi piace che per alcuni giocatori mostri la figurina e per altri, toglila a tutti»] nelle formazioni (sigla e campo, telefono e PC) ogni giocatore, eroe compreso, e' un volto tondo col cognome sotto: niente piu' figurine. Il duello iniziale resta. Rosso __CPM_NO_G3983F */
 const _R3983=!(typeof window!=="undefined"&&(window.__CPM_NO_G3983R||window.__CPM_NO_G3952));/* [giro 3983 · Antonio 31/12 00:27 «deve essere più lenta la "lettura" delle formazioni»] ogni reparto resta 1,2 s + 0,32 s a giocatore (prima 0,8 + 0,15): il tempo di leggere volto e nome. Rosso __CPM_NO_G3983R = 3954 */
 const _L3952=!(typeof window!=="undefined"&&window.__CPM_NO_G3952);/* [giro 3952b · Antonio 30/12 15:13 «le formazioni sembrerebbero ok, solo un po' piu' lente e sfumate»] passi della regia circa 1,4 volte piu' lunghi, camera 1,1 s, volti che entrano in dissolvenza morbida senza rimbalzo. Rosso __CPM_NO_G3952 = 3952 */
@@ -1469,7 +1482,7 @@ function Scena3838({tipo,homeTeam,awayTeam,player,hRows,aRows,homeKit,awayKit,lb
       {pieno&&luci}{L}{pieno&&sovra()}{pieno&&tastoSalta}</div>);};
   const _REP3838=(side,ri)=>{const n=side.rows.length;return ri===n-1?"Portiere":ri===0?"Attacco":ri===n-2?"Difesa":(n>=5&&ri===1)?"Trequarti":(n>=6&&ri===n-3)?"Mediana":"Centrocampo";};
   const sovra=()=>{if(!regia)return null;const side=regia.si===0?nostri:loro;const c1=(side.team&&side.team.c)||"#334155",c2=(side.team&&side.team.c2)||"#ffffff";
-    const fascia=(fig,testa,corpo,grande)=>(<div key={passo} className="cpm-a3838" style={{position:"absolute",left:pc?"18%":8,right:pc?"18%":8,bottom:pc?16:10,zIndex:3000,display:"flex",alignItems:"center",gap:SP.md,padding:grande?SP.md:`${SP.sm}px ${SP.md}px`,borderRadius:RAD.md,background:`linear-gradient(100deg,${_rgba3838(c1,0.96)},${_rgba3838(c1,0.82)} 55%,rgba(5,8,16,.92))`,borderLeft:"6px solid "+c2,boxShadow:"0 10px 28px rgba(0,0,0,.6)",animation:"cpmSx3838 .32s ease-out backwards"}}>
+    const fascia=(fig,testa,corpo,grande)=>(<div key={passo} className="cpm-a3838" style={{position:"absolute",left:pc?"18%":8,right:pc?"18%":8,bottom:pc?16:10,zIndex:3000,display:"flex",alignItems:"center",gap:SP.md,padding:grande?SP.md:`${SP.sm}px ${SP.md}px`,borderRadius:RAD.md,background:(_N4183&&_chiaro4183(c1))?`linear-gradient(100deg,rgba(14,20,34,.97),rgba(8,12,22,.94) 55%,rgba(5,8,16,.94))`:`linear-gradient(100deg,${_rgba3838(c1,0.96)},${_rgba3838(c1,0.82)} 55%,rgba(5,8,16,.92))`,borderLeft:"6px solid "+((_N4183&&_chiaro4183(c1))?c1:c2),boxShadow:"0 10px 28px rgba(0,0,0,.6)",animation:"cpmSx3838 .32s ease-out backwards"}}>
       {fig}<div style={{minWidth:0,flex:1}}><div style={{fontSize:FS.caption,fontWeight:FW.bold,letterSpacing:1.5,textTransform:"uppercase",color:grande?TINTE.oro:"rgba(255,255,255,.8)"}}>{testa}</div>
       <div style={{fontFamily:FONT_TV,fontWeight:FW.black,fontSize:grande?(pc?FS.display:FS.h):FS.title,lineHeight:1.05,color:TINTE.testo,textTransform:"uppercase",whiteSpace:grande?"nowrap":"normal",overflow:"hidden",textOverflow:"ellipsis"}}>{corpo}</div></div></div>);
     if(regia.f==="sfida"){const fl=pc?230:Math.min(150,Math.round(((typeof window!=="undefined"&&window.innerWidth)||384)*0.38));
@@ -1528,12 +1541,31 @@ function Scena3838({tipo,homeTeam,awayTeam,player,hRows,aRows,homeKit,awayKit,lb
     if(EE.length){const mn=Math.min(...EE.map(e=>e.fx));EE.forEach(e=>{if(!window.__CPM_NO_G3838U)e.a[10]=Math.min(e.fx,Math.ceil(mn*1.25));L.push(gettone(...e.a));});}
     const pol=pts=>pts.map(([l,t])=>W2(l,t).map(a=>a.toFixed(2)).join(",")).join(" ");
     const rett=(l0,l1,t0,t1)=>pol([[l0,t0],[l1,t0],[l1,t1],[l0,t1],[l0,t0]]);
-    const arco=(lc,tc,r,a0,a1)=>pol(Array.from({length:33},(_,k)=>{const a=a0+(a1-a0)*k/32;return[lc+r*Math.cos(a),tc+r*Math.sin(a)];}));
+    const arco=(lc,tc,r,a0,a1,nS=32)=>pol(Array.from({length:nS+1},(_,k)=>{const a=a0+(a1-a0)*k/nS;return[lc+r*Math.cos(a),tc+r*Math.sin(a)];}));
+    const _sw4183=+Math.max(1.5,Math.min(2.6,lp/520)).toFixed(2);/* [giro 4183] righe in pixel veri: sottili e uguali in ogni verso */const _id4183=(meta?"m"+soloSi:V?"v":"o")+(pieno?"p":"");const _tp4183=pieno&&regia&&_N4183?58:8;/* nella sigla il tasto «Salta» sta in alto a destra: la targhetta del modulo scende sotto */
     const aA=Math.acos(5.5/9.15);
     const _spc=_dx3838&&!V&&!meta;const c1=((meta&&soloSi===1?loro:(_spc?loro:nostri)).team||{}).c||"#ffffff",c2=((_spc?nostri:loro).team&&(_spc?nostri:loro).team.c)||"#ffffff";
     const _mSide=meta?(soloSi===1?loro:nostri):null;
     const campoEl=(<div data-cpm="campo3838" data-vero3838="1" data-asp3838={K.asp.toFixed(4)} onClick={regia?saltaRegia:undefined} style={{position:"relative",width:"100%",aspectRatio:String(K.asp.toFixed(4)),margin:"0 auto",...(pieno?{maxHeight:"100%",maxWidth:`calc((100vh - ${pc?28:16}px) * ${K.asp.toFixed(4)})`}:(pc?{maxWidth:_bassa3839&&_hc3839?`${Math.round(_hc3839*K.asp)}px`:`calc(clamp(440px,calc(100vh - 520px),680px) * ${K.asp.toFixed(4)})`}:{})),borderRadius:RAD.md,overflow:"hidden",isolation:window.__CPM_NO_G3838T?undefined:"isolate",background:"#0a1a10",border:"1px solid rgba(255,255,255,.12)"}}>
-      <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" style={{position:"absolute",inset:0,width:"100%",height:"100%"}}>
+      {_N4183?(<svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" style={{position:"absolute",inset:0,width:"100%",height:"100%"}}>
+        <defs><linearGradient id={"erba4183"+_id4183} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#2f8a45"/><stop offset=".55" stopColor="#23733a"/><stop offset="1" stopColor="#1b5f30"/></linearGradient>
+          <clipPath id={"fuori4183a"+_id4183}><polygon points={pol([[16.5,-40],[60,-40],[60,40],[16.5,40]])}/></clipPath><clipPath id={"fuori4183b"+_id4183}><polygon points={pol([[45,-40],[88.5,-40],[88.5,40],[45,40]])}/></clipPath></defs>
+        <polygon points={pol([[-4,-37],[109,-37],[109,37],[-4,37]])} fill="#174f2a"/>
+        <polygon points={pol([[-1.2,-35.2],[106.2,-35.2],[106.2,35.2],[-1.2,35.2]])} fill={"url(#erba4183"+_id4183+")"}/>
+        {Array.from({length:18},(_,k)=>{const a=k*105/18,b2=(k+1)*105/18;return <polygon key={k} points={pol([[a,-35.2],[b2,-35.2],[b2,35.2],[a,35.2]])} fill={k%2?"rgba(0,0,0,.055)":"rgba(255,255,255,.05)"}/>;})}
+        <polygon points={pol([[0,-34],[52.5,-34],[52.5,34],[0,34]])} fill={_rgba3838(c1,0.07)}/><polygon points={pol([[52.5,-34],[105,-34],[105,34],[52.5,34]])} fill={_rgba3838(c2,0.07)}/>
+        <g opacity=".86">{/* un solo strato bianco: dove due righe si toccano (angoli, linea di fondo) il bianco non raddoppia */}
+          <g fill="none" stroke="#f4f7f2" strokeWidth={_sw4183} strokeLinejoin="miter" strokeLinecap="butt">
+            {[rett(0,105,-34,34),pol([[52.5,-34],[52.5,34]]),arco(52.5,0,9.15,0,Math.PI*2,120),
+              pol([[0,-20.16],[16.5,-20.16],[16.5,20.16],[0,20.16]]),pol([[105,-20.16],[88.5,-20.16],[88.5,20.16],[105,20.16]]),
+              pol([[0,-9.16],[5.5,-9.16],[5.5,9.16],[0,9.16]]),pol([[105,-9.16],[99.5,-9.16],[99.5,9.16],[105,9.16]]),
+              arco(0,-34,1,0,Math.PI/2,12),arco(0,34,1,-Math.PI/2,0,12),arco(105,-34,1,Math.PI/2,Math.PI,12),arco(105,34,1,Math.PI,Math.PI*1.5,12)
+            ].map((pt,k)=><polyline key={k} points={pt} vectorEffect="non-scaling-stroke"/>)}
+            <polyline points={arco(11,0,9.15,-aA-0.08,aA+0.08,48)} clipPath={"url(#fuori4183a"+_id4183+")"} vectorEffect="non-scaling-stroke"/><polyline points={arco(94,0,9.15,Math.PI-aA-0.08,Math.PI+aA+0.08,48)} clipPath={"url(#fuori4183b"+_id4183+")"} vectorEffect="non-scaling-stroke"/></g>
+          <g fill="#f4f7f2">{[[52.5,0,.34],[11,0,.3],[94,0,.3]].map(([l,t,r],k)=><polygon key={k} points={arco(l,t,r,0,Math.PI*2,20)}/>)}</g></g>
+        <g fill="rgba(255,255,255,.16)" stroke="rgba(255,255,255,.75)" strokeWidth={_sw4183*0.8} strokeLinejoin="miter">{/* le porte, dietro la linea di fondo */}
+          <polygon points={pol([[0,-3.66],[-1.8,-3.66],[-1.8,3.66],[0,3.66]])} vectorEffect="non-scaling-stroke"/><polygon points={pol([[105,-3.66],[106.8,-3.66],[106.8,3.66],[105,3.66]])} vectorEffect="non-scaling-stroke"/></g></svg>)
+      :<svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" style={{position:"absolute",inset:0,width:"100%",height:"100%"}}>
         <polygon points={pol([[-4,-37],[109,-37],[109,37],[-4,37]])} fill="#14532d"/>
         {Array.from({length:14},(_,k)=>k%2?null:<polygon key={k} points={pol([[k*7.5,-34],[(k+1)*7.5,-34],[(k+1)*7.5,34],[k*7.5,34]])} fill="rgba(255,255,255,.05)"/>)}
         <polygon points={pol([[0,-34],[52.5,-34],[52.5,34],[0,34]])} fill={_rgba3838(c1,0.10)}/><polygon points={pol([[52.5,-34],[105,-34],[105,34],[52.5,34]])} fill={_rgba3838(c2,0.10)}/>
@@ -1543,9 +1575,10 @@ function Scena3838({tipo,homeTeam,awayTeam,player,hRows,aRows,homeKit,awayKit,lb
           <polyline points={rett(0,5.5,-9.16,9.16)}/><polyline points={rett(105,99.5,-9.16,9.16)}/>
           <polyline points={arco(11,0,9.15,-aA,aA)}/><polyline points={arco(94,0,9.15,Math.PI-aA,Math.PI+aA)}/>
           <polyline points={rett(0,-1.6,-3.66,3.66)}/><polyline points={rett(105,106.6,-3.66,3.66)}/></g>
-        <g fill="rgba(255,255,255,.7)">{[[52.5,0],[11,0],[94,0]].map(([l,t],k)=>{const[x,y]=W2(l,t);return <ellipse key={k} cx={x} cy={y} rx=".5" ry={(0.5*K.asp).toFixed(2)}/>;})}</g></svg>
+        <g fill="rgba(255,255,255,.7)">{[[52.5,0],[11,0],[94,0]].map(([l,t],k)=>{const[x,y]=W2(l,t);return <ellipse key={k} cx={x} cy={y} rx=".5" ry={(0.5*K.asp).toFixed(2)}/>;})}</g></svg>}
+      {_N4183&&_grana4183()&&<div aria-hidden="true" data-grana4183="1" style={{position:"absolute",inset:0,backgroundImage:`url(${_grana4183()})`,backgroundSize:"96px 96px",opacity:.9}}/>}
       <div aria-hidden="true" style={{position:"absolute",inset:0,background:"radial-gradient(ellipse at 50% -20%,rgba(255,255,255,.14),transparent 55%),radial-gradient(ellipse at 50% 130%,rgba(0,0,0,.45),transparent 60%)"}}/>
-      {!meta&&chipModulo(nostri,V?{left:6,bottom:6}:(_spc?{right:8,top:8}:{left:8,top:8}))}{!meta&&chipModulo(loro,V?{right:6,top:6}:(_spc?{left:8,top:8}:{right:8,top:8}))}
+      {!meta&&chipModulo(nostri,V?{left:6,bottom:6}:(_spc?{right:8,top:_tp4183}:{left:8,top:8}))}{!meta&&chipModulo(loro,V?{right:6,top:6}:(_spc?{left:8,top:8}:{right:8,top:_tp4183}))}
       {L}{pieno&&luci}</div>);
     if(!meta)return campoEl;
     /* meta' campo: la targhetta del modulo sta sopra il prato, mai sopra un giocatore */
