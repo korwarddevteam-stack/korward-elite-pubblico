@@ -2,7 +2,7 @@
 /* [giro 3517 · PO-3744] GUARDIANO dei volumi e delle dissolvenze — `npm run volumi-3517` (verde e rosso insieme, ~1 minuto e mezzo). Vuole dist-web fresca.
    Registra l'uscita vera del gioco:
    A. altoparlante del telefono (solo sopra 350 Hz): i tamburi della vigilia si sentono, almeno 6 dB piu' del rosso; in cuffia il volume resta entro 3 dB.
-   B. l'apertura della presentazione e del tema tenero sale di almeno 2,5 dB.
+   B. l'apertura della presentazione sale di almeno 2,5 dB.
    C. un secondo e mezzo dopo lo spegnimento la musica del menu sta ancora sfumando; nel rosso e' gia' tagliata. Dopo 3 s c'e' silenzio in tutti e due.
    D. il brusio della Home di carriera sta almeno 2 dB sotto la musica del menu.
    Il rosso (__CPM_NO_G3517) deve fallire in ogni riga. */
@@ -29,7 +29,7 @@ async function braccio(rosso) {
 const [v, r] = [await braccio(false), await braccio(true)], st = [], num = (...a) => a.every(x => typeof x === 'number' && isFinite(x));
 const C = x => num(x.coda, x.silenzio) && x.coda > -75 && x.silenzio < -75, D = x => num(x.home, x.carriera) && x.home - x.carriera >= 2;
 st.push(['A tamburi: +6 dB sull\'altoparlante, cuffia entro 3 dB', num(v.tamburiTel, r.tamburiTel, v.tamburi, r.tamburi) && v.tamburiTel - r.tamburiTel >= 6 && Math.abs(v.tamburi - r.tamburi) <= 3]);
-for (const k of ['tenera', 'presentazione']) st.push([`B apertura «${k}» piu' forte di almeno 2,5 dB`, num(v[k], r[k]) && v[k] - r[k] >= 2.5]);
+for (const k of ['presentazione'])/* [giro 3586] il tema tenero ora parte subito forte: non gli serve la salita */ st.push([`B apertura «${k}» piu' forte di almeno 2,5 dB`, num(v[k], r[k]) && v[k] - r[k] >= 2.5]);
 for (const [n, f] of [['C la musica del menu finisce di sfumare', C], ['D Home di carriera sotto il menu', D]]) st.push([n, f(v)], [n.slice(0, 1) + ' · il rosso si vede', !f(r)]);
 st.push(['nessun errore di pagina', !v.errs.length]);
 console.log('MISURE dopo  ' + JSON.stringify(v)); console.log('MISURE prima ' + JSON.stringify(r)); st.forEach(([n, o]) => console.log((o ? '✓ ' : '✗ ') + n));

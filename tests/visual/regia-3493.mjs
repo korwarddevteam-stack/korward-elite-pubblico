@@ -67,8 +67,8 @@ const G = {
   'C1 il colpo esce dal lato del pallone': x => x.sinistra >= 3 && x.destra <= -3,
   'C2 pubblico largo': x => x.letto.cor < 0.8,
   'D temi a turno': x => Object.values(x.temi).every(l => l[0] && l[1] && l[0] !== l[1]),
-  'D2 vigilia coi tamburi, diversi da quelli della riunione appena sentita': x => x.temi.vigilia[0] === 'vigilia-c' && x.temi.vigilia[1] === 'vigilia-b',
-  'D3 riunione coi tamburi, notte col brano calmo': x => x.riunione === 'vigilia-b' && x.notte === 'vigilia',
+  'D2 vigilia coi tamburi, diversi da quelli della riunione appena sentita': x => x.temi.vigilia[0] === 'vigilia-b' && x.temi.vigilia[1] === 'vigilia-c'/* [giro 3586] prima si sente «notte», ora coi tamburi vigilia-c */,
+  'D3 riunione coi tamburi, notte con gli altri tamburi'/* [giro 3586] via il brano solenne */: x => x.riunione === 'vigilia-b' && x.notte === 'vigilia-c',
 };
 const st = []; for (const [n, f] of Object.entries(G)) { let a = false, c = true; try { a = f(v); } catch (e) { a = false; } try { c = f(r); } catch (_e) { c = false; } st.push([n + ' · verde', a]); st.push([n + ' · il rosso si vede', !c]); }
 const reg = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/audio/LICENZE.json'), 'utf8')).altri, cred = fs.readFileSync(path.join(ROOT, 'src/17-menu-creazione-pannelli.jsx'), 'utf8'), guai = [];
