@@ -2250,7 +2250,7 @@ function convocati947(nt,season,gen){try{
     for(const k of ord){const L=cand[k];for(let j=0;j<L.length;j++){const x=L[j];if(usati.has(x.name)||(perClub[x.clubId]|0)>=_MAXCLUB947)continue;L.splice(j,1);return x;}}return null;};
   for(let i=0;i<gen.length;i++){const q=gen[i];if(!q)continue;const x=prendi(_rep947(q.role));if(!x)continue;
     usati.add(x.name);perClub[x.clubId]=(perClub[x.clubId]|0)+1;
-    const r={...q,name:x.name,club:x.club,clubId:x.clubId};delete r.naz;out[i]=r;}
+    const r={...q,name:x.name,club:x.club,clubId:x.clubId,rep4158:x.rep};delete r.naz;out[i]=r;}
   /* un nome generato rimasto (posto non coperto) non puo' ripetere un convocato */
   const tutti23=new Set(out.filter(q=>q&&q.clubId).map(q=>q.name));
   for(let i=0;i<out.length;i++){const q=out[i];if(q&&!q.clubId&&tutti23.has(q.name))out[i]={...q,name:q.name+" Jr."};}
@@ -2514,6 +2514,32 @@ function ritrovi4027(p,opp){try{
       const L=(generateTeamRoster(c,sn,true)||[]).filter(q=>q&&q.name&&q.name!==p.name&&!out.some(y=>y.n===q.name)).map(q=>({n:q.name,tipo:"ex",club:c.n,id:c.id,anni:R.filter(r=>r.has(q.name)).length,qui:true})).filter(x=>x.anni>0);
       L.sort((a,b)=>(noti.has(b.n)-noti.has(a.n))||b.anni-a.anni);out.push(...L);}}
   if(_RIT4027.size>30)_RIT4027.clear();_RIT4027.set(k,out);return out;}catch(_e){return[];}}
+/* [giro 4158 · PO-4385, Antonio 02/01 «La formazione avversaria sembra completamente inventata e senza senso, non c'è neanche un ex titolare?!»]
+   MISURATO (Italia-Spagna, stagione 11, la sua foto): i nomi erano veri, tutti di CF Madrid e FC Catalunya, ma i conoscenti annunciati un tocco
+   prima stavano tutti in panchina; su 358 gare di Nazionale con almeno un conoscente convocato, in 134 nessuno era titolare. Il CT avversario ora
+   schiera chi conosci, se l'ha convocato e nel suo reparto: prende il posto dell'ultimo scelto (il piu' debole) fra gli sconosciuti, al massimo
+   due per reparto e un portiere. Chi ha lo stesso cognome di uno dei tuoi lascia il posto a un convocato vero, invece di cambiare cognome.
+   Solo scambi fra i ventitre' convocati: nessun nome nuovo, nessun campo salvato. Ruolo e linea restano al posto, nome, club e numero alla persona.
+   Rosso __CPM_NO_G4158. Guardiano undici-4158. */
+function _no4158(){try{return typeof window!=='undefined'&&!!window.__CPM_NO_G4158;}catch(_e){return false;}}
+function undici4158(ro,p,opp,own){try{
+  if(_no4158()||!Array.isArray(ro)||!p||!opp||!/-nt$/.test(String(opp.id||""))||!ro.some(q=>q&&q.clubId))return ro;
+  const C=convocati3243(p,opp.n||opp.name),noti=C.club.concat(C.ex.slice().sort((a,b)=>b.anni-a.anni)).map(x=>x.nome),N=new Set(noti);
+  const cog=n=>_cog3243(n||"").toLowerCase(),viet=new Set((own||[]).map(q=>cog(q&&q.name)).filter(Boolean)),R=ro.slice();
+  const suo=q=>q.rep4158||_rep947(q.role),posto=i=>_rep947(ro[i].role),va=(q,i)=>{const r=suo(q),s=posto(i);return r===s||(r==="J"&&s!=="P");};
+  const cambia=(i,j)=>{const a=R[i],b=R[j];R[i]={...b,role:a.role,ln:a.ln};R[j]={...a,role:b.role,ln:b.ln};if(a.ln==null)delete R[i].ln;if(b.ln==null)delete R[j].ln;};
+  for(const n of noti){const j=R.findIndex(q=>q&&q.name===n);if(j<11||viet.has(cog(n)))continue;
+    let best=-1;for(let i=10;i>=0;i--){const t=R[i];if(!t||N.has(t.name)||!va(R[j],i))continue;const s=posto(i),gia=R.slice(0,11).filter((q,k)=>q&&posto(k)===s&&N.has(q.name)).length;if(gia>=(s==="P"?1:2))continue;
+      if(best<0||cog(t.name)===cog(n))best=i;}
+    if(best>=0)cambia(best,j);}
+  for(let i=0;i<11;i++){if(!R[i]||!viet.has(cog(R[i].name)))continue;const su=new Set(R.slice(0,11).map(q=>q&&cog(q.name)));
+    const j=R.findIndex((q,k)=>k>10&&q&&q.clubId&&va(q,i)&&!viet.has(cog(q.name))&&!su.has(cog(q.name)));if(j>0)cambia(i,j);}
+  return R;}catch(_e){return ro;}}
+/* chi ritrovi: prima chi parte titolare, cosi' il volto grande della prepartita e' uno che poi vedi in campo */
+function primaTitolari4158(L,rosa){if(_no4158()||!Array.isArray(L)||!Array.isArray(rosa)||!rosa.some(q=>q&&q.clubId))return L;
+  const T=new Set(rosa.slice(0,11).map(q=>q&&q.name));return L.filter(x=>T.has(x.n)).concat(L.filter(x=>!T.has(x.n)));}
+/* sotto il nome, nelle formazioni della Nazionale: il club di ognuno, e chi e' (o e' stato) tuo compagno */
+function club4158(player,nazioni){const M=new Map();if(_no4158())return M;try{for(const n of nazioni||[]){if(!n||typeof NAT_CLUB_DATA==="undefined"||!NAT_CLUB_DATA[n])continue;const C=convocati3243(player,n);C.club.forEach(x=>M.set(x.nome,"compagno"));C.ex.forEach(x=>M.set(x.nome,"ex"));}}catch(_e){}return M;}
 /* il legame in poche parole; «qui» = era proprio il club che affronti, e il nome non si ripete */
 function legame4027(x){const dove=artClub1426(x.club||"","a");
   if(x.qui)return x.tipo==="mister"?(x.anni>1?"Il tuo mister lì per "+x.anni+" stagioni":"Il tuo mister quando giocavi lì"):(x.anni>1?"Insieme lì per "+x.anni+" stagioni":"Insieme lì per una stagione");
