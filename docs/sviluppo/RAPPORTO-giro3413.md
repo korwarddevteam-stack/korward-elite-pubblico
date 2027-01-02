@@ -20,7 +20,7 @@ accorcia (`__LINGUA.taglia`). Senza inglese la riga è la stessa di prima.
 - `lingua-pronta-4150`, `lingua-avvio-3411`: verde e rosso come attesi.
 - Braccio italiano di `lingua-3410`: nessuna richiesta del dizionario, letture del browser originali, stesso salvataggio.
 
-## Visto e non toccato (riguarda l'italiano)
-«⚽ Terzi segna su assist di primavera!»: il cognome del compagno arriva come «primavera» quando il nome finisce per «Primavera». È un difetto del testo italiano.
+## Falso allarme
+«Terzi segna su assist di primavera!» non è un difetto: nel salvataggio di prova `primavera-s1-w20-da690.json` il giocatore si chiama «Vecchio primavera».
 
 Se en.js va in conflitto: `node tools/lingua-build.mjs`, mai a mano.
