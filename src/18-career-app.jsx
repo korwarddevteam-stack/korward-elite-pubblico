@@ -1448,7 +1448,7 @@ function CareerApp({player:init,currentSlot=0,onRefreshSlots,lang="IT",toggleLan
     _pp912Ref.current={src:pl,out};return out;};
   const[lastSaved,setLastSaved]=useState(null);           // timestamp
   const[nationalCallupData,setNationalCallupData]=useState(null);
-  const[festa848,setFesta848]=useState(null);const[ritScena3243,setRitScena3243]=useState(null);const[arrivo3244,setArrivo3244]=useState(null);/* [giro 3243 grafica] */const vig2513Ref=React.useRef(null);/* [giro 2513] */const[riun2789,setRiun2789]=useState(null);const riun2789Ref=React.useRef(null);/* [giro 2789 · PO-3016] la riunione tecnica: {md,opp,motivo,poi} *//* [giro 848 PO-914] festa della convocazione prima della partita: {dati,chiavi} */
+  const[festa848,setFesta848]=useState(null);const[ritScena3243,setRitScena3243]=useState(null);const[arrivo3244,setArrivo3244]=useState(null);/* [giro 3243 grafica] */const vig2513Ref=React.useRef(null);/* [giro 2513] */const[riun2789,setRiun2789]=useState(null);const riun2789Ref=React.useRef(null);const riuGioca4170Ref=React.useRef('');/* [giro da assegnare · Antonio 02/01 «non avevo cliccato gioca la partita, ma vai al prossimo momento»] settimana (stagione|settimana) in cui la corsa si e' fermata: li' la riunione tecnica non parte da sola, aspetta «Gioca» *//* [giro 2789 · PO-3016] la riunione tecnica: {md,opp,motivo,poi} *//* [giro 848 PO-914] festa della convocazione prima della partita: {dati,chiavi} */
   const[retirementData,setRetirementData]=useState(null);
   const[currentMatchDerby,setCurrentMatchDerby]=useState(null);
   const[interviewModal,setInterviewModal]=useState(null); // {q, paper, opponent, matchCtx}
@@ -3347,6 +3347,7 @@ const getThisWeekMatchday=()=>{
       if(typeof window!=='undefined'&&(_CPM_TEST||_SIT_TEST)){try{(window.__CPM_SALTA153=window.__CPM_SALTA153||[]).push({motivo,s:player.season||1,w:player.week||1,sett,partite:mh.length,passi:_salta163Ref.current.passi,auto:(st.scelte||[]).length,...(extra||{})});}catch(_e){}}
     }catch(_e){setSaltaFine163({motivo,sett:0,partite:0,v:0,n:0,pe:0,g:0,a:0,scelte:[]});}
     if(typeof recupera2588==="function"&&recupera2588(player,st.s0,st.w0)!==player)setPlayer(p=>recupera2588(p,st.s0,st.w0));/* [giro 2590] la corsa ha saltato il brindisi del presidente: lo si ritrova a questa stessa fermata, nessuna fermata in piu' */
+    if(!(typeof window!=='undefined'&&window.__CPM_NO_GRIU4170))riuGioca4170Ref.current=(player.season||1)+"|"+(player.week||1);/* la riunione del big match di questa settimana si apre con «Gioca», non subito dopo l'ultima scena della corsa */
     setSalta163(null);};
   /* [giro 194 · PO-410] il riepilogo della corsa resta finche' il giocatore non fa la prossima azione (gioca, simula, vive la
      settimana, nuova corsa) e poi sparisce da solo: si fotografa lo stato quando compare, si chiude quando cambia o si entra in campo. */
@@ -11062,7 +11063,8 @@ const getThisWeekMatchday=()=>{
         &&!(transferOffer||richiamo198||svinc198||negoModal||weekLiveModal||interviewModal||monthlyReviewModal||careerMomentModal||agentIntro||coachModal||showMatchPrompt)&&!_att354()&&(
         (()=>{const _ok876=()=>setPlayer(p=>p.compito876?{...p,compito876:{...p.compito876,visto:true}}:p),md=_g2789()?getThisWeekMatchday():null,opp=md&&(CLUBS.find(c=>c.id===md.opponentId)||null);
           /* [giro 2789 · PO-3016] il big match di campionato: la riunione tecnica prende il posto del mister a bordo campo, col suo stesso compito */
-          if(md&&opp&&(riun2789||ok3534!==chiave2789(player,md)))return null;/* [giro 3534] non e' ancora pronta, o si sta gia' vedendo da «Gioca» */
+          if(md&&opp&&(riun2789||ok3534!==chiave2789(player,md)))return null;
+          if(md&&opp&&riuGioca4170Ref.current===(player.season||1)+"|"+(player.week||1))return null;/* [giro da assegnare] arrivati con «Vai al prossimo momento»: la riunione e' di «Gioca» (ramo qui sopra, src/18 riga del discorso), non una scena che parte da sola. Rosso __CPM_NO_GRIU4170 *//* [giro 3534] non e' ancora pronta, o si sta gia' vedendo da «Gioca» */
           if(!md&&_g2789()&&typeof _g3534==='function'&&_g3534())return null;/* la partita e' gia' passata: il compito non ha piu' senso */
           if(md&&opp)return <Riunione2789 dati={()=>_dati3534(md,opp)} player={player} onFine={r=>{_ok876();segnaRiun2789(md,r);}}/>;
           return <BordoCampo876 compito={player.compito876} club={player.club} coachName={player.coach?.name||"mister"} onOk={_ok876}/>;})()
