@@ -1,10 +1,10 @@
 {
-  "versione": "7.999.866",
-  "precedente": "7.999.865",
+  "versione": "7.999.867",
+  "precedente": "7.999.866",
   "quando": "2026-12-31T10:00:00Z",
   "tag": null,
   "modo": "manuale-PO",
   "corsa_treno": "gate completo sul ramo",
-  "nota": "Correzioni: in Nazionale gli avversari hanno compagni ed ex compagni titolari (4158); la parata parte sempre e non anticipa la convocazione (4156-4157); Coppa delle Nazioni senza 0-0 falsi e conferenza sulla Nazionale (4159-4160); un compagno ceduto non torna subito (4161); il gol di un compagno su punizione o rigore si conta dopo il tiro (4155).",
+  "nota": "La Rosa non mette più i titolari fuori ruolo: nel 4-3-3 terzini sulle fasce e centrali in mezzo, e il campo ordina ogni riga coi posti del modulo (4164).",
   "data": "2026-12-21T12:10:00Z"
 }
