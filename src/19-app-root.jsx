@@ -895,7 +895,7 @@ function Leva3757({ico,t,s,on,f,prima,cpm}){return(<button type="button" role="s
   {ico&&<Ico2797 k={ico} d={22} col={TINTE.sec}/>}<Testi3757 t={t} s={s}/>
   <span aria-hidden="true" style={{position:"relative",flexShrink:0,width:46,height:26,borderRadius:RAD.pill,background:on?TH.success:"#4b5364",transition:"background .2s"}}><span style={{position:"absolute",top:3,left:on?23:3,width:20,height:20,borderRadius:"50%",background:"#fff",transition:"left .2s"}}/></span></button>);}
 /* due o tre scelte affiancate, quella attiva e' chiara */
-function Scelte3757({nome,cpm,v,voci,f}){return(<span role="radiogroup" aria-label={nome} data-cpm={cpm} style={{display:"flex",gap:6}}>{voci.map(([k,t,d])=><button key={k} type="button" role="radio" aria-checked={v===k} onClick={()=>f(k)} className="cpm-press cpm-focus"
+function Scelte3757({nome,cpm,v,voci,f,senzaLingua}){return(<span role="radiogroup" aria-label={nome} data-cpm={cpm} style={{display:"flex",gap:6}}>{voci.map(([k,t,d,e])=><button key={k} type="button" role="radio" aria-checked={v===k} aria-label={e&&e!==t?e:undefined} data-senza-lingua={senzaLingua?"1":undefined} onClick={()=>f(k)} className="cpm-press cpm-focus"
   style={{flex:"1 1 0",minWidth:0,minHeight:44,padding:"0 4px",borderRadius:RAD.md,cursor:"pointer",fontFamily:"inherit",fontSize:d||FS.small,fontWeight:FW.bold,background:v===k?TINTE.testo:TINTE.tasto,color:v===k?TINTE.bg:TINTE.testo,border:"1px solid "+(v===k?TINTE.testo:TINTE.bordo)}}>{t}</button>)}</span>);}
 function Audio3757({cfg,rinfresca}){/* un cursore per voce; a zero la voce e' spenta, muoverlo la riaccende: niente interruttore accanto */
   const muovi=(k,p)=>{try{if(p>0){AudioMgr.setVol(k,posVol921(p));if(!cfg.on[k])AudioMgr.setOn(k,true);if(cfg.mute)AudioMgr.toggleMute();}else if(cfg.on[k])AudioMgr.setOn(k,false);}catch(_e){}rinfresca();};
@@ -1165,28 +1165,18 @@ function SettingsQuickBtn({onOpen}){
    diversi (rivedi intro, ecc)»] barra di navigazione della HOME — STESSE classi/stile della nav bar della carriera
    (.cpm-nav-bar/.cpm-nav-tabs, bottom su mobile, sidebar su desktop) con azioni proprie della home: Home (attiva) ·
    Intro (rivedi) · Importa (salvataggio .json) · Opzioni (impostazioni). Sostituisce il FAB e i bottoni sparsi. */
-/* [giro 235] la misura delle voci della barra di carriera (_NAV954, src/18), per la barra della Home */
-const _NAV235=(att)=>({fontFamily:"'Barlow Condensed','Barlow',sans-serif",fontSize:FS.caption,fontWeight:att?FW.bold:600,letterSpacing:"0.01em",textTransform:"uppercase",lineHeight:1.2,whiteSpace:"nowrap"});
-function HomeNavBar({onImport,onSettings,locanda}){
+function HomeNavBar({onImport,onSettings}){
   const fileRef=React.useRef(null);
   const cellStyle=(border)=>({flex:"1 1 0",minWidth:52,padding:"10px 6px 6px",border:"none",borderLeft:border?`1px solid ${TH.cardBorder}`:"none",background:"transparent",cursor:"pointer",fontFamily:"inherit",color:TH.faint,borderTop:"2px solid transparent",transition:"all .15s"});
   return(
-    <div className={"cpm-nav-bar"+" cpm-v2nav"} style={{zIndex:100}}>
-      <div className="cpm-nav-tabs" style={{background:TH.navBg,borderTop:"1px solid "+TH.cardBorder}}>
-        {_g235()?(<>{/* [giro 235 · PO-458 / G195-12] LO STESSO MENU FUORI E DENTRO LA CARRIERA: voci di solo testo nel carattere e nella misura
-            della barra di carriera (_NAV954 in src/18: Barlow Condensed, maiuscolo, voce attiva col filo), stessa altezza, la voce attiva
-            dichiarata (aria-current). Le azioni restano quelle della Home. Rosso __CPM_NO_G235: icona sopra e parola sotto, come prima. */}
-          {[["Home","Home",null,true],["Rivedi l'intro","Rivedi intro",()=>{try{AudioMgr.unlock();}catch(_e){}try{window.dispatchEvent(new CustomEvent('cpm-replay-intro'));}catch(_e){}},false],
-            ["Importa salvataggio (.json)","Importa",()=>{try{fileRef.current&&fileRef.current.click();}catch(_e){}},false],
-            ["Impostazioni","Opzioni",()=>{try{AudioMgr.unlock();}catch(_e){}if(onSettings)onSettings();},false]].map(([ti,l,fn,act])=>(
-            <button key={l} title={ti} aria-label={l} aria-current={act?"page":undefined} data-suono={l==="Opzioni"?"apri":undefined} className={act?"cpm-tab-act":""} onClick={fn||undefined}
-              style={{flex:"1 1 auto",minWidth:0,padding:_g4153()?"6px 1px 4px":"15px 1px 14px",border:"none",background:"transparent",cursor:act?"default":"pointer",fontFamily:"inherit",color:act?TH.brandText:TH.faint,borderTop:`2px solid ${act?TH.primary:"transparent"}`,transition:"all .15s"}}>
-              {_g4153()&&<span aria-hidden="true" style={{display:"flex",justifyContent:"center",marginBottom:2}}><Ico2797 k={{Home:"casaMenu","Rivedi intro":"filmato",Importa:"importa",Opzioni:"opzioni"}[l]} d={20} col={act&&!locanda?TINTE.bg:act?TINTE.testo:TINTE.sec}/></span>}<div style={_NAV235(act)}>{l}</div></button>))}</>):(<>
+    <div className={"cpm-nav-bar"+" cpm-v2nav"} style={{zIndex:100,...(_g4153()?{zoom:1.12}:{})}}>{/* in carriera la barra sta dentro lo scorritore ingrandito a 1,12: stessa misura qui */}
+      {_g235()?<BarraVoci fil voci={[{id:"home",ico:"casaMenu",l:"Home",title:"Home",att:true},{id:"intro",ico:"filmato",l:"Rivedi intro",title:"Rivedi l'intro",f:()=>{try{AudioMgr.unlock();}catch(_e){}try{window.dispatchEvent(new CustomEvent('cpm-replay-intro'));}catch(_e){}}},
+        {id:"importa",ico:"importa",l:"Importa",title:"Importa salvataggio (.json)",f:()=>{try{fileRef.current&&fileRef.current.click();}catch(_e){}}},{id:"opzioni",ico:"opzioni",l:"Opzioni",title:"Impostazioni",suono:"apri",f:()=>{try{AudioMgr.unlock();}catch(_e){}if(onSettings)onSettings();}}]}/>:<div className="cpm-nav-tabs" style={{background:TH.navBg,borderTop:"1px solid "+TH.cardBorder}}>
         <button title="Home" className="cpm-tab-act" style={{...cellStyle(false),color:TH.brandText,borderTop:`2px solid ${TH.primary}`,cursor:"default"}}><div style={{fontSize:FS.subhead}}>🏠</div><div style={{fontSize:FS.caption,marginTop:1,letterSpacing:.3}}>Home</div></button>
         <button title="Rivedi l'intro" onClick={()=>{try{AudioMgr.unlock();}catch(_e){}try{window.dispatchEvent(new CustomEvent('cpm-replay-intro'));}catch(_e){}}} style={cellStyle(false)}><div style={{fontSize:FS.subhead}}>🎬</div><div style={{fontSize:FS.caption,marginTop:1,letterSpacing:.3}}>Rivedi intro</div></button>
         <button title="Importa salvataggio (.json)" onClick={()=>{try{fileRef.current&&fileRef.current.click();}catch(_e){}}} style={cellStyle(false)}><div style={{fontSize:FS.subhead}}>📂</div><div style={{fontSize:FS.caption,marginTop:1,letterSpacing:.3}}>Importa</div></button>
-        <button title="Impostazioni" data-suono="apri" onClick={()=>{try{AudioMgr.unlock();}catch(_e){}if(onSettings)onSettings();}} style={cellStyle(true)}><div style={{fontSize:FS.subhead}}>⚙️</div><div style={{fontSize:FS.caption,marginTop:1,letterSpacing:.3}}>Opzioni</div></button></>)}
-      </div>
+        <button title="Impostazioni" data-suono="apri" onClick={()=>{try{AudioMgr.unlock();}catch(_e){}if(onSettings)onSettings();}} style={cellStyle(true)}><div style={{fontSize:FS.subhead}}>⚙️</div><div style={{fontSize:FS.caption,marginTop:1,letterSpacing:.3}}>Opzioni</div></button>
+      </div>}{/* [giro 235 · giro 4153] lo stesso menu fuori e dentro la carriera: il componente e' uno solo (src/17). Rosso __CPM_NO_G235 */}
       <input ref={fileRef} type="file" accept=".json" style={{display:"none"}} onChange={e=>{if(e.target.files[0]&&onImport)onImport(e.target.files[0]);e.target.value="";}}/>
     </div>
   );
@@ -1707,7 +1697,7 @@ function App(){
             <Btn data-cpm="esci4069-no" data-indietro3984="1" v="primary" onClick={_resta4069} style={{flex:"0 1 42%",minHeight:48}}>Resta</Btn>
           </div></div></Modal>}{/* [giro 4069] */}
       <div className="cpm-scroll">{ch}</div>
-      {phase==="home"&&<HomeNavBar locanda={_g4153()} onImport={importSave} onSettings={()=>setShowSettings(true)}/>}{/* [7.134.0 collaudo PO «riproporre la navbar anche in home con pulsanti diversi»] */}
+      {phase==="home"&&<HomeNavBar onImport={importSave} onSettings={()=>setShowSettings(true)}/>}{/* [7.134.0 collaudo PO «riproporre la navbar anche in home con pulsanti diversi»] */}
     </div>
   );
   {const _m=(typeof window!=='undefined'&&(window.location.search||"").match(/[?&]sit=(\d+)/));if(_m&&collaudoAperto471()/* [giro 471] */)return wrap(<SitTest sitN={parseInt(_m[1],10)}/>);}// 5.43.1: ?sit=N → Situation Test Mode (bypassa il flow normale)
