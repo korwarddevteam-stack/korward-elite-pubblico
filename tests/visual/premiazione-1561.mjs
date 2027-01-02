@@ -29,6 +29,10 @@ const r0 = await page.evaluate(() => { const C = window.__CPM_CAREER, p = C.snap
   C.patch({ cup: { ...(p.cup || {}), active: true, eliminated: false, round: 4, currentRound: 4 }, calendar: [...(p.calendar || []).filter(m => m !== o && m.week !== o.week), md] }); return 'ok'; });
 await sleep(1500); try { await page.evaluate(() => window.__CPM_CAREER.dismiss()); } catch (e) {}
 await page.evaluate(() => window.__CPM_CAREER.playMatch());
+/* [giro 4190] la vigilia della finale (giro 2513) riporta alla Home e la partita parte col secondo «Gioca», come per il giocatore */
+await page.waitForFunction(() => !!document.querySelector('[data-cpm="convocazione848"]'), null, { timeout: 15000 }).catch(() => {});
+await page.waitForFunction(() => !document.querySelector('[data-cpm="convocazione848"]'), null, { timeout: 120000 }).catch(() => {});
+await sleep(1500); if (!(await page.evaluate(() => !!window.__CPM_PHASE))) { try { await page.evaluate(() => window.__CPM_CAREER.dismiss()); } catch (e) {} await page.evaluate(() => window.__CPM_CAREER.playMatch()); }
 await page.waitForFunction(() => window.__CPM_PHASE && window.__CPM_PHASE() === 'playing', null, { timeout: 120000 }).catch(() => {});
 await page.evaluate(() => window.__CPM_AUTOPLAY && window.__CPM_AUTOPLAY(true, { seed: 712, policy: 'shot', tickMs: 150 }));
 await sleep(6000);
