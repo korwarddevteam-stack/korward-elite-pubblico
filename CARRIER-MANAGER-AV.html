@@ -108237,9 +108237,13 @@ function PrimaVisita3004({k,player}){const ch="cpm-prima3004-"+k,[su,setSu]=useS
    memoria dopo il primo avvio), il marchio grande, un solo tasto principale, i tre passi su una riga. Stesse voci di prima: Nuova carriera,
    Come si inizia, Crediti, Leggende, installazione, barra in basso. Non scorre a 384x758 ne' a 360x640. Finche' la foto non arriva si vede il
    cielo di notte: il tasto c'e' subito. Rosso window.__CPM_NO_G3019 = titolo di prima. */
+/* [giro 4153, copertina · Antonio 2/1/2027 «spingi sull'immagine di copertina della schermata iniziale, è il biglietto da visita iniziale»; fra tre copertine ha scelto la 2] il 10 di spalle davanti alla curva: calciatore
+   e stadio girati nel 3D del gioco, luci e coriandoli aggiunti al montaggio; il volto non si vede, quindi vale per qualsiasi calciatore. Ha un file suo (foto-3 resta al filmato) con l'impronta nel nome, perche' sw.js non riscarica un nome
+   uguale; il numero finisce a VOLTO. Se non arriva torna la foto di prima. Rosso __CPM_NO_COPERTINA4153. */
+const LOCANDINA4153="./assets/apertura/locandina-5a010c615b84.webp";
 function Titolo3019({onVai,onCrediti,provini=null,carriera=null}){
   const VOLTO=0.425/* dove finisce il volto nella foto */,[ok,setOk]=useState(false),[mis,setMis]=useState(null);
-  const rad=React.useRef(null),testi=React.useRef(null),src=typeof _fo2995==='function'?_fo2995(3):"";
+  const rad=React.useRef(null),testi=React.useRef(null),vecchia=typeof _fo2995==='function'?_fo2995(3):"",[src,setSrc]=useState(_g4153()&&!window.__CPM_NO_COPERTINA4153?LOCANDINA4153:vecchia);
   /* la foto (648x1296) si alza quanto serve perche' il volto resti sopra il marchio: dipende da quanto spazio prendono i testi (telefono piccolo,
      testo grande, riga dell'installazione), quindi si misura e si rimisura quando cambia */
   React.useLayoutEffect(()=>{const f=()=>{try{const R=rad.current,T=testi.current;if(!R||!T)return;const n=[R.clientWidth,R.clientHeight,T.offsetTop].map(Math.round);setMis(p=>p&&p.every((x,i)=>x===n[i])?p:n);}catch(_e){}};
@@ -108263,7 +108267,7 @@ function Titolo3019({onVai,onCrediti,provini=null,carriera=null}){
       @media (prefers-reduced-motion: reduce){[data-cpm="titolo3019"] *{animation:none!important}}`}</style>
     {pc&&<img src={src} alt="" aria-hidden="true" style={{position:"absolute",inset:"-6%",width:"112%",height:"112%",objectFit:"cover",filter:"blur(30px) brightness(.4)"}}/>}
     <div style={{position:"absolute",top:topF,height:af,width:lf,...(pc?{right:0,WebkitMaskImage:"linear-gradient(90deg,transparent 0%,#000 34%)",maskImage:"linear-gradient(90deg,transparent 0%,#000 34%)"}:{left:(L-lf)/2})}}>
-      <img data-cpm="titolo3019-foto" src={src} alt="" fetchpriority="high" decoding="async" onLoad={()=>setOk(true)} style={{display:"block",width:"100%",height:"100%",objectFit:"cover",transformOrigin:"50% 35%",opacity:ok?1:0,transition:"opacity .5s ease",animation:ok?"t3019z 7s cubic-bezier(.2,.6,.3,1) both":"none"}}/></div>
+      <img data-cpm="titolo3019-foto" src={src} alt="" fetchpriority="high" decoding="async" onLoad={()=>setOk(true)} onError={()=>{if(src!==vecchia)setSrc(vecchia);}} style={{display:"block",width:"100%",height:"100%",objectFit:"cover",transformOrigin:"50% 35%",opacity:ok?1:0,transition:"opacity .5s ease",animation:ok?"t3019z 7s cubic-bezier(.2,.6,.3,1) both":"none"}}/></div>
     {pc?<div style={{position:"absolute",inset:0,background:"linear-gradient(90deg,"+dk(0.9)+" 0%,"+dk(0.75)+" 45%,"+dk(0)+" 75%)"}}/>:
       <div style={{position:"absolute",left:0,right:0,bottom:0,top:su-60,background:"linear-gradient(180deg,"+dk(0)+" 0px,"+dk(0.45)+" 70px,"+dk(0.88)+" 150px,"+dk(0.97)+" 250px,"+TINTE.bg+" 100%)"}}/>}
     <VersioneTestata269 col="rgba(255,255,255,0.85)" style={{position:"absolute",top:"calc("+(_g4153()?(basso?25:64):12)+"px + env(safe-area-inset-top, 0px))",right:pc?64:basso&&_g4153()?180:12,zIndex:1}}/>{/* [giro 4153] sotto la scelta della lingua; sui telefoni bassi fra audio e lingua, o finiva sul marchio */}
