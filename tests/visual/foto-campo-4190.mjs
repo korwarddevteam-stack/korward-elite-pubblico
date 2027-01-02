@@ -24,11 +24,12 @@ for (const [W, H] of DIM) {
   await page.waitForFunction(() => !!window.__CPM_CAREER, null, { timeout: 30000 }); await sleep(1500);
   try { await page.evaluate(() => window.__CPM_CAREER.dismiss()); } catch (e) {}
   if (process.env.AVV) await page.evaluate(([id, nm]) => { const C = window.__CPM_CAREER, p = C.snapshot(); const cal = (p.calendar || []).map(m => m.played ? m : { ...m, opponentId: id, opponentName: nm }); C.patch({ calendar: cal }); }, [process.env.AVV, process.env.AVVN || process.env.AVV]); /* AVV=fenk AVVN='FC Kadıköy': avversario dal colore chiaro */
+  if (process.env.COL) await page.evaluate(c => { const C = window.__CPM_CAREER, p = C.snapshot(); C.patch({ club: { ...p.club, c, color: c } }); }, process.env.COL); /* COL=#f5f5f5: il nostro club con un colore chiaro */
   await page.evaluate(() => window.__CPM_CAREER.playMatch());
   await page.waitForFunction(() => window.__CPM_PHASE && window.__CPM_PHASE() === 'matchday', null, { timeout: 30000 }); await sleep(800);
   await page.getByText('GIOCA LA PARTITA', { exact: false }).first().click({ timeout: 8000 });
   await page.waitForFunction(() => window.__CPM_PHASE() === 'formations' && !!document.querySelector('[data-vero3838]'), null, { timeout: 20000 });
-  const tag = `${mob ? 'telefono' : 'pc'}-${W}${process.env.GRANDE ? '-grande' : ''}${process.env.AVV ? '-' + process.env.AVV : ''}${process.env.ROSSO ? '-prima' : ''}`;
+  const tag = `${mob ? 'telefono' : 'pc'}-${W}${process.env.GRANDE ? '-grande' : ''}${process.env.AVV ? '-' + process.env.AVV : ''}${process.env.ROSSO ? '-prima' : ''}${process.env.COL ? '-chiaro' : ''}`;
   for (let k = 0; k < PASSI; k++) { await sleep(1200); const f = await page.evaluate(() => { const r = document.querySelector('[data-regia3838]'); return r ? r.getAttribute('data-regia3838') : (document.querySelector('[data-cpm="regia3838"]') ? 'campo' : 'fine'); });
     await page.screenshot({ path: `${OUT}/${tag}-sigla-${String(k).padStart(2, '0')}-${f}.png` }); if (f === 'fine') break; }
   try { await page.click('[data-cpm="salta-regia3838"]', { timeout: 2000 }); } catch (e) {}
