@@ -7474,7 +7474,11 @@ function _inFila3559(k,o){_CODA3559.delete(k);_CODA3559.set(k,{...o,t:performanc
   _giro3559=setInterval(()=>{if(typeof window!=='undefined'&&window.__CPM_IN_PARTITA923)_CODA3559.clear();/* dopo la partita i dati sono altri */const ora=performance.now();for(const [q,o] of _CODA3559)if(ora-o.t>60000)_CODA3559.delete(q);
     if(!_CODA3559.size){clearInterval(_giro3559);_giro3559=0;return;}if(_VELATI1029>0||_poca3658()&&document.hidden)return;const sotto3656=_davanti3526();if(sotto3656&&![..._CODA3559.keys()].some(q=>_segue3656(q)))return;/* mai due caricamenti insieme, mai sotto una scena che si guarda (tranne il suo seguito, giro 3656) */for(const [q,o] of _CODA3559)if((!sotto3656||_segue3656(q))&&!(q==='scelta'&&_g3712()&&_CODA3559.has('presentazione'))&&posto3559(q)){_CODA3559.delete(q);preparaScena3441(q,o.elemento,o.firma,o.misura);return;}},500);}
 function _cedi3559(k){const P=_PR3441.get(k);buttaScena3441(k);if(P)_inFila3559(k,{elemento:P.elemento,firma:P.firma,misura:P.misura});}
-function buttaScena3441(k){_CODA3559.delete(k);const P=_PR3441.get(k);if(!P)return;_PR3441.delete(k);if(!P.preso&&!(typeof window!=='undefined'&&window.__CPM_NO_G3576))_VIA3576.add(P.el);setTimeout(()=>{try{P.root.unmount();}catch(_e){}try{P.el.remove();}catch(_e){}_VIA3576.delete(P.el);},0);}
+/* [giro 4156 · PO-4383, Antonio 02/01 «La parata non è partita»] UNA SCENA PRESA E' DI CHI LA STA MOSTRANDO. La parata pronta dietro la Home passava alla schermata, e nello stesso istante la pulizia della carriera
+   («non sei a fine stagione: butta la parata») la smontava: restavano titolo e «Continua» sulla pagina scura, senza neanche la tela che la rete 3707 cerca. Ora una scena presa la smonta solo
+   ScenaPronta3441 quando si chiude (sua). Vale per tutte le scene preparate. Rosso window.__CPM_NO_G4156, guardiano parata-nera-4156 */
+function _g4156(){try{return !window.__CPM_NO_G4156;}catch(_e){return true;}}
+function buttaScena3441(k,sua){_CODA3559.delete(k);const P=_PR3441.get(k);if(!P||(P.preso&&!sua&&_g4156()))return;_PR3441.delete(k);if(!P.preso&&!(typeof window!=='undefined'&&window.__CPM_NO_G3576))_VIA3576.add(P.el);setTimeout(()=>{try{P.root.unmount();}catch(_e){}try{P.el.remove();}catch(_e){}_VIA3576.delete(P.el);},0);}
 /* [giro 3717 · PO-3944, Antonio 28/12 «Mi raccomando, all'ottimizzazione 3D»] LA SCENA SI PREPARA NELLA MISURA IN CUI SI APRE. Dentro il gioco le schermate sono ingrandite (zoom 1,12 su .cpm-scroll), chi aspetta fuori no:
    si montava a 384x758 e si apriva a 343x677, quindi al tocco ogni scena pronta rifaceva la tela e l'inquadratura. La firma in piu' sta in una fascia bassa e si preparava a tutto schermo.
    Rosso window.__CPM_NO_G3717, guardiano misura-3717 */
@@ -7492,7 +7496,7 @@ function preparaScena3441(k,elemento,firma='',misura=''){/* [giro 3504] misura =
 function ScenaPronta3441({k,firma='',children}){const ref=React.useRef(null);const[P]=React.useState(()=>{_CODA3559.delete(k);_SCELTI3578.delete(k);if(_poca3658())for(const [q,P] of [..._PR3441])if(q!==k&&!P.preso&&!_segue3656(q,k))_cedi3559(q);/* [giro 3658] */if(_g3559())for(const q of _altre3559(k).monta)if(_DIETRO3559.has(q)&&!_segue3656(q,k)||q==='scelta'&&_g3562()&&_PRIMA3562.includes(k)||q==='impegno'&&_strada3776(k))_cedi3559(q);/* due caricamenti insieme rimettevano il velo sulla scena appena aperta */const q=_PR3441.get(k);if(!q||q.preso)return null;if(q.firma===firma)return q;buttaScena3441(k);return null;});React.useLayoutEffect(()=>{if(P)P.root.render(<Nascosta3745.Provider value={false}>{children}</Nascosta3745.Provider>);});
   React.useLayoutEffect(()=>{if(!P||!ref.current)return;P.preso=true;if(_altra3687(k))_lascia3687(1200);const w=P.el.clientWidth,h=P.el.clientHeight;ref.current.appendChild(P.el);P.el.setAttribute('data-pronta3441','presa');P.el.removeAttribute('aria-hidden');
     P.el.style.cssText='position:absolute;inset:0;overflow:hidden;';_w3441(k,{presa:Math.round(performance.now()),misure:[w,h,P.el.clientWidth,P.el.clientHeight]});if(P.el.clientWidth!==w||P.el.clientHeight!==h)try{window.dispatchEvent(new Event('resize'));}catch(_e){}
-    return()=>buttaScena3441(k);},[]);// eslint-disable-line
+    return()=>buttaScena3441(k,true);},[]);// eslint-disable-line
   return P?<div ref={ref} style={{position:"absolute",inset:0}}/>:<React.Fragment>{children}</React.Fragment>;}
 /* [giro 3537 · PO-3764] la consegna della fascia: la card «Nuovo capitano» aspetta nella Home, e intanto lo spogliatoio si prepara. Chi prepara e chi apre danno gli stessi dati.
    Rosso window.__CPM_NO_G3537 */
@@ -9799,7 +9803,7 @@ function ParataBus3D({club,euroWin,avatarId=0,heroNum=10,senzaCorpi=false,coachN
       const el2=(now-t0)/1000,dt=Math.min(0.06,(now-tPrev)/1000);tPrev=now;
       const u39=F39?el2-F39.da:-1,via39=u39>0?strada3957(el2):el2,v39=u39>0?Math.max(0,1-u39/F39.frena):1,q39=u39>0?Math.min(1,u39/F39.sale):0,c39=q39*q39*(3-2*q39);/* via39 strada · v39 velocita' (1..0) · c39 salita della camera (0..1) */
       if(u39>=F39?.sfuma&&!detto3957){detto3957=true;try{fin3957.current();}catch(_e){}}
-      if(u39>=F39?.ferma){cancelAnimationFrame(raf);alive=false;if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_FIN3957)window.__CPM_FIN3957.ferma=+el2.toFixed(2);return;}/* la chiusura copre tutto: niente piu' disegni */
+      if(u39>=F39?.ferma){cancelAnimationFrame(raf);alive=false;if(typeof _CPM_TEST!=='undefined'&&_CPM_TEST&&window.__CPM_FIN3957)window.__CPM_FIN3957.ferma=+el2.toFixed(2);if(_g4156())_R3707.delete(renderer);/* [giro 4156] ferma per scelta: la rete 3707 la credeva bloccata e dopo 8 s toccava «Continua» da sola */return;}/* la chiusura copre tutto: niente piu' disegni */
       if(mixers.length)mixers.forEach(m=>m.update(dt));
       if(el2<15||(_crN++)%30===0)_capelliRidotti1029(scene,CR1029,1024);/* ogni fotogramma finche' i corpi arrivano: la copia entra PRIMA del primo disegno, cosi' la trama a 2048 non sale mai sulla scheda */
       /* il mondo scorre incontro al bus, wrap invisibile sul periodo */
@@ -11096,10 +11100,14 @@ function RigaCoppa666({c,color}){const n=(c.w&&(c.w.n||c.w.name))||"";
 function esito3516(d,player){const lg=(d.club&&d.club.lg)||"",pos=d.playerPos,n=(d.finalStandings&&d.finalStandings.length)||18,cop=LEAGUE_PAIRS.find(([u,l])=>u===lg||l===lg)||null,gio=/^Primavera/i.test(lg),alta=!!cop&&cop[0]===lg;
   if(d.isChampion||(d.euro&&d.euro.champion)||(player&&player.cup&&player.cup.champion))return 'festa';if(gio)return pos>=0&&pos<=2?'festa':'cosi';if(alta&&pos>=n-3)return 'giu';
   if(cop&&!alta)return pos>=0&&pos<=2?'festa':'cosi';return pos>=0&&pos<postiEuropa530(lg)?'festa':'cosi';}
-/* [giro 4088 · PO-4315] la vista della parata, la stessa a fine stagione e alla W.39 prima del torneo della Nazionale (prima = «Poi si parte per …») */
-function VistaParata4088({club,euroWin,player,rosa,onContinue,prima=null}){const[chiusa,setChiusa]=React.useState(false);/* [giro 3957] la scena dice quando e' finita */const finisce=React.useCallback(()=>setChiusa(true),[]);return(
-    <div data-cpm={prima?"parata4088":undefined} style={{position:"fixed",inset:0,zIndex:400}}>
-      <ParataCompleta198 club={club} euroWin={!!euroWin} avatarId={player?.avatarId||0} heroNum={player?.jerseyNum||10} coachName={player?.coach?.name||null} rosa={rosa} nome={player?.name||null} finale={finisce}/>
+/* [giro 4088 · PO-4315] la vista della parata, la stessa a fine stagione e alla W.39 prima del torneo della Nazionale (prima = aperta alla W.39).
+   [giro 4157 · PO-4384, Antonio 02/01 «non deve nemmeno spoilerare eventuale convocazione»] qui non si nomina mai la Nazionale: la riga «Poi si parte per …» diceva la convocazione prima della lista.
+   [giro 4156] se per 6 s non c'e' nessuna tela (la grafica 3D non parte) si vede la chiusura, che se la tela arriva tardi si toglie; il fondo e' il blu della notte, non la pagina scura */
+function VistaParata4088({club,euroWin,player,rosa,onContinue,prima=null}){const[finita,setFinita]=React.useState(false);/* [giro 3957] la scena dice quando e' finita */const finisce=React.useCallback(()=>setFinita(true),[]);
+  const[vuota,setVuota]=React.useState(false),box=React.useRef(null),chiusa=finita||vuota;
+  React.useEffect(()=>{if(!_g4156())return;let n=0;const iv=setInterval(()=>{if(document.hidden||!box.current)return;const c=[...box.current.querySelectorAll('canvas')].some(x=>x.getBoundingClientRect().height>50);n=c?0:n+1;setVuota(n>=6);},1000);return()=>clearInterval(iv);},[]);return(
+    <div ref={box} data-cpm={prima?"parata4088":undefined} style={{position:"fixed",inset:0,zIndex:400,background:_g4156()?"linear-gradient(180deg,#1a244a 0%,#111936 100%)":undefined}}>
+      <Rete2569 onFine={()=>{if(_g4156())setVuota(true);}}><ParataCompleta198 club={club} euroWin={!!euroWin} avatarId={player?.avatarId||0} heroNum={player?.jerseyNum||10} coachName={player?.coach?.name||null} rosa={rosa} nome={player?.name||null} finale={finisce}/></Rete2569>
       {/* [giro 3957] la chiusura: la via sfuma nel blu della notte, restano lo stemma e una riga; «Continua» c'e' sempre */}
       <div data-cpm="fine3957" data-chiusa={chiusa?"1":"0"} aria-hidden={!chiusa} style={{position:"absolute",inset:0,pointerEvents:"none",opacity:chiusa?1:0,transition:"opacity 1.8s ease-in-out",background:"linear-gradient(180deg,#1a244a 0%,#111936 100%)",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:14,padding:"0 28px",textAlign:"center"}}>
         {/* stemma e testo entrano quando la via e' quasi sparita: sopra il pullman non si leggevano */}
@@ -11111,7 +11119,6 @@ function VistaParata4088({club,euroWin,player,rosa,onContinue,prima=null}){const
         <div style={{fontSize:FS.caption,fontWeight:800,letterSpacing:3,color:"#ffd34d",textShadow:"0 2px 10px rgba(0,0,0,0.8)"}}>🚌 LA PARATA</div>
         <div style={{fontSize:FS.title,fontWeight:900,color:"#fff",textShadow:"0 2px 12px rgba(0,0,0,0.85)",marginTop:4}}>{euroWin?"CAMPIONI D'EUROPA!":"CAMPIONI!"}</div>
         <div style={{fontSize:FS.small,color:"rgba(255,255,255,0.85)",textShadow:"0 1px 8px rgba(0,0,0,0.8)",marginTop:2}}>{club?.n||""} · la città in festa</div>
-        {prima&&<div data-cpm="prima4088" style={{fontSize:FS.small,fontWeight:700,color:"#ffd34d",textShadow:"0 1px 8px rgba(0,0,0,0.8)",marginTop:4}}>Poi si parte per {prima}</div>}
       </div>
       <button onClick={onContinue} style={{position:"absolute",bottom:26,left:"50%",transform:"translateX(-50%)",padding:"12px 34px",borderRadius:RAD.md,border:"none",background:_filo2940()?TINTE.testo:"#7f1d2d",color:_filo2940()?TINTE.bg:"#fff",fontWeight:800,fontSize:FS.bodyLg,boxShadow:"0 4px 18px rgba(0,0,0,0.5)"}}>Continua →</button>
     </div>

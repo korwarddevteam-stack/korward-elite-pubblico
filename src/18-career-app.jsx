@@ -6494,7 +6494,7 @@ const getThisWeekMatchday=()=>{
         if(_dopo)return null;return(<div style={{marginBottom:_sb(SP.md)}}><TitoloV2 cpm="stagione-v2" occhiello={(lg?lg+" \u00b7 ":"")+"St. "+(player.season||1)} titolo={tab==="standings"?"Classifica":tab==="calendar"?"Calendario":"Coppe"}
           destra={tab==="standings"&&gap?<div style={{display:"flex",flexDirection:"column",alignItems:"flex-end",gap:6}}><span data-cpm="vetta-v2" data-ob298={r298?r298.ob+"/"+r298.usato:undefined} className="cpm-num" style={{...fsTV(FS.title,FW.bold),color:mi===0?TINTE.oro:TINTE.testo,textTransform:"uppercase"}}>{gap}</span><FormaV2 lista={player.matchHistory} lato={20}/></div>:null}/></div>);};
   const getContinuaState=()=>{
-    {const _p=parata4088(player);if(_p)return{label:"🚌 La parata dei campioni",sub:"Prima "+_p.di+", la festa con i tifosi",color:TH.goldText,disabled:false,action:"parata4088"};}/* [giro 4088] prima la parata, poi la lista */
+    {if(parata4088(player))return{label:"🚌 La parata dei campioni",sub:"La città ti aspetta per la festa"/* [giro 4157] niente Nazionale: la lista non e' uscita */,color:TH.goldText,disabled:false,action:"parata4088"};}/* [giro 4088] prima la parata, poi la lista */
     {const _a=attesa4026(player);if(_a&&_a.pronta)return{label:"📋 Segui le convocazioni",sub:"Il CT annuncia la lista per "+_a.per,color:TH.txBlue,disabled:false,action:"lista4026"};}/* [giro 4026] stesse parole per chi e' chiamato e per chi no */
     if(player.injured){
       const iWeeks=player.injuryWeeks||1;
