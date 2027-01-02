@@ -74,7 +74,7 @@ async function scenario(sc, vista) {
     try { await page.evaluate(() => window.__CPM_CAREER.dismiss()); } catch (e) {}
     await page.evaluate(() => window.__CPM_CAREER.playMatch());
     const ph = () => page.evaluate(() => window.__CPM_PHASE && window.__CPM_PHASE()).catch(() => null);
-    for (let k = 0; k < 70; k++) { const p = await ph(); if (p === 'walkout') break;
+    for (let k = 0; k < 70; k++) { const p = await ph(); if (p === 'walkout') break; /* [collaudo 02/01] la vigilia della finale (giro 2462) chiude su Home: si rigioca la partita */ if (k%10===9) await page.evaluate(() => window.__CPM_CAREER.playMatch()).catch(() => {});
       await page.evaluate(() => { const bs = [...document.querySelectorAll('button')].filter(b => b.offsetParent !== null); const x = bs.find(b => /Vedi le formazioni|Ingresso in campo|Diplomatico|Siamo pronti|Continua/i.test(b.textContent || '') && !/Salta/i.test(b.textContent || '')); if (x) x.click(); }).catch(() => {}); await sleep(900); }
     out.walk = (await ph()) === 'walkout';
     const tS = () => page.evaluate(() => { const W = window.__CPM_G245W || []; return W.length ? W[W.length - 1].t : 0; }).catch(() => 0);
